@@ -515,3 +515,45 @@ fn test_adornment_fits_measures_the_title_in_columns_not_bytes() {
     assert_eq!(adornment_fits(text, &"=".repeat(15)), AdornmentFit::Covers);
     assert_eq!(text.len(), 17);
 }
+
+#[test]
+fn test_detect_adornment_refuses_a_marked_line_as_an_underlined_title() {
+    // Given — lines docutils reads as a bullet item, an option-list item, a
+    // line-block line and a doctest block before it ever looks for an
+    // underline below them
+    for title in ["- Title", "* Title", "-a  Description", "| a", ">>> x"] {
+        let lines = vec![title, "======="];
+
+        // When
+        let result = detect_adornment(&lines, 0);
+
+        // Then
+        assert_eq!(result, None, "{title:?} must not be a section title");
+    }
+}
+
+#[test]
+fn test_detect_adornment_keeps_unmarked_lookalikes_as_underlined_titles() {
+    // Given — lines that only resemble a marker, which docutils reads as text
+    // and so as the title of the underline below them
+    for title in [
+        "-Title",
+        "--long",
+        "1. Title",
+        "#. Title",
+        "(a) Title",
+        "|a",
+    ] {
+        let lines = vec![title, "======="];
+
+        // When
+        let result = detect_adornment(&lines, 0);
+
+        // Then
+        assert_eq!(
+            result.map(|detected| detected.text),
+            Some(title.to_string()),
+            "{title:?} must stay a section title"
+        );
+    }
+}

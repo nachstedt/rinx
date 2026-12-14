@@ -4,6 +4,7 @@
 //! [`dispatch`] owns the loop and the `parse` entry points; each construct
 //! module is tried in turn and either claims some lines or declines.
 
+mod block_marker;
 mod block_quote;
 mod bullet_list;
 mod comment;
@@ -27,8 +28,11 @@ mod transition;
 #[cfg(test)]
 mod block_lines_tests;
 #[cfg(test)]
+mod marked_line_tests;
+#[cfg(test)]
 mod pipeline_tests;
 
+pub(crate) use block_marker::opens_marked_block;
 pub use dispatch::{Parsed, PrefixParse, parse, parse_prefix};
 pub(crate) use dispatch::{parse_blocks, written_extent};
 #[cfg(test)]
