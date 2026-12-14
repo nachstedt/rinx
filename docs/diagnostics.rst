@@ -377,6 +377,12 @@ list.bullet-changed
 Adjacent bullet lists with different bullet characters and no blank line
 between them.
 
+list.bullet-no-blank-line
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A bullet list ended by a less-indented line directly after it, with no blank
+line in between, such as ``- Title`` directly over ``=======``.
+
 list.enumerated-start-not-one
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

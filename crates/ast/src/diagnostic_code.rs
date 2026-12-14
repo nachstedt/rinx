@@ -256,6 +256,9 @@ diagnostic_codes! {
     /// Adjacent bullet lists with different bullet characters and no blank line
     /// between them.
     ListBulletChanged => "list.bullet-changed",
+    /// A bullet list ended by a less-indented line directly after it, with no
+    /// blank line in between, such as `- Title` directly over `=======`.
+    ListBulletNoBlankLine => "list.bullet-no-blank-line",
     /// An enumerated list starting at an ordinal other than one. The list keeps
     /// its start value.
     ListEnumeratedStartNotOne => "list.enumerated-start-not-one",
