@@ -141,6 +141,7 @@ details of a single construct belong in its ADR.
 - When a build's output outgrows a platform limit, shrink it at its source.
 - Gate CI on hard failures and only report soft signals such as new warnings and timings.
 - Test every integration the documentation promises in CI, and keep a configuration snippet the docs show in a file a test runs and the page includes.
+- Replay in CI every check a release's downstream registries run, on their platforms, so a release never discovers a failure first.
 - Keep docs/compatibility.rst neutral and brief, naming only what is missing or deviates; a row is 🔶 partial while something we intend to implement is missing, and a gap left out to keep a change small is not a deliberate deviation.
 - Every user-visible change adds a bullet to CHANGELOG.md's `[Unreleased]` in the same pull request; refactors, CI, tests and dependency bumps do not.
 - Keep manual checklists (e.g. the PR template) to what a human must judge.

@@ -51,6 +51,18 @@ You can check a release's preparation locally before tagging: with a
 throwaway local tag, `.github/workflows/release_prep.sh vX.Y.Z` prints the
 release notes or the reason it would refuse.
 
+## The registry's presubmit
+
+CI replays `.bcr/presubmit.yml` on every pull request: the **Bazel / BCR
+presubmit** jobs run each of its tasks on each of its platforms and Bazel
+versions. Linux runs in the registry's own images (`gcr.io/bazel-public/*`),
+which lack things GitHub's runners have, such as system fonts. A green `main`
+therefore passes the registry's presubmit too.
+`.github/workflows/bcr_presubmit_matrix.sh` expands the file into the matrix.
+It fails on a platform it has no GitHub runner for, so add the platform there
+when adding it to the presubmit. It also fails when the presubmit doesn't test
+the oldest Bazel that `MODULE.bazel`'s `bazel_compatibility` admits.
+
 ## If a step fails
 
 - **ci or release:** nothing was published. Fix the problem, delete the tag

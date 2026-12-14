@@ -309,11 +309,50 @@ jobs:
     - name: Run init from Sphinx test
       run: ./tests/test_init_from_sphinx.sh
 
-    # rinx as a dependency of another module, the shape the Bazel Central
-    # Registry's presubmit checks and every user has.
-    - name: Build and test the smoke module
-      working-directory: e2e/smoke
-      run: bazel test //...
+  # The Bazel Central Registry's presubmit (.bcr/presubmit.yml), replayed on
+  # every pull request so a release never learns of a failure from the registry
+  # first: rinx as a dependency of another module (the smoke module, the shape
+  # every user has), on each platform and Bazel version the registry tests.
+  bcr-presubmit-matrix:
+    name: Bazel / BCR presubmit matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Expand .bcr/presubmit.yml
+      id: matrix
+      run: |
+        matrix=$(.github/workflows/bcr_presubmit_matrix.sh)
+        jq . <<<"$matrix"
+        echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  bcr-presubmit:
+    name: Bazel / BCR presubmit (${{ matrix.platform }}, ${{ matrix.bazel }})
+    needs: bcr-presubmit-matrix
+    runs-on: ${{ matrix.runner }}
+    # The Linux platforms run in the registry's own images, privileged for
+    # Bazel's sandbox as on Bazel CI. macOS runs on GitHub's runner, which, like
+    # those images, has bazelisk installed as `bazel`.
+    container:
+      image: ${{ matrix.container }}
+      options: --privileged
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.bcr-presubmit-matrix.outputs.matrix) }}
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Run the presubmit tasks
+      env:
+        USE_BAZEL_VERSION: ${{ matrix.bazel }}
+        SCRIPT: ${{ matrix.script }}
+      run: |
+        bazel version
+        bash -o errexit -o xtrace -c "$SCRIPT"
 
   # Both benchmark corpora, whose rendered sites the Pages workflows publish
   # next to the documentation. A corpus that stops building fails CI; new
@@ -762,7 +801,7 @@ jobs:
   ci-ok:
     name: CI result
     if: always()
-    needs: [rust-lint, rust-test, rust-coverage, fuzz-smoke, rust-package, bazel, benchmarks, python, rinx-binary, vscode-lint, vscode, vscode-package, vscode-vsix, editor-neovim, editor-emacs, editor-helix]
+    needs: [rust-lint, rust-test, rust-coverage, fuzz-smoke, rust-package, bazel, bcr-presubmit, benchmarks, python, rinx-binary, vscode-lint, vscode, vscode-package, vscode-vsix, editor-neovim, editor-emacs, editor-helix]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
