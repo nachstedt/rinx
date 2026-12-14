@@ -1607,8 +1607,9 @@ until every document has been indexed. Compilation therefore belongs to
 compiles and the set it validates cannot drift apart. The render action writes
 each diagram's expanded source, and a per-document compile turns it into an
 SVG; an edit that leaves a diagram's text unchanged starts no JVM. The layout
-engine is ELK, which ships inside the PlantUML jar, so no Graphviz <code>dot</code>
-needs to be installed and a diagram looks the same on every machine. See
+engine is ELK, which ships inside the PlantUML jar, and the text is measured
+with DejaVu fonts the build brings, so neither a Graphviz <code>dot</code> nor any fonts
+need to be installed, and a diagram looks the same on every Linux machine. See
 <code>docs/decisions/012-entity-diagrams.md</code>.</p>
 <h2 id="migrating-from-sphinx-needs">Migrating from sphinx-needs</h2>
 <p><code>examples/entities/entities.toml</code> reproduces the built-in vocabulary — <code>req</code>,
