@@ -37,6 +37,15 @@ import type { DiagramsMessage } from './diagrams';
 import { PanelClient, PreviewPanel, SyncReport } from './preview';
 import { IndexStatus, IndexStatusItem, STATUS_METHOD } from './status';
 
+/**
+ * Anything with a `dispose`, as `ExtensionContext.subscriptions` holds:
+ * `vscode.Disposable` is a class, and neither our own classes nor the
+ * listeners other extensions return are instances of it.
+ */
+interface DisposableLike {
+    dispose(): unknown;
+}
+
 // A log channel rather than a plain one: the language client writes its own
 // messages and traces into it, and requires one. It also timestamps each line.
 const outputChannel = vscode.window.createOutputChannel('Rinx', { log: true });
@@ -157,7 +166,7 @@ function settingsFor(uri: string): vscode.WorkspaceConfiguration {
  * environment selected.
  */
 class ConfInterpreters implements vscode.Disposable {
-    private readonly listeners: vscode.Disposable[] = [];
+    private readonly listeners: DisposableLike[] = [];
     private python: Promise<PythonExtensionApi | undefined> | undefined;
 
     constructor(private readonly notify: () => void) {
@@ -207,7 +216,7 @@ async function startServer(
     statusItem: IndexStatusItem,
     bundled: string | undefined,
     fetcher: InventoryFetcher,
-    subscriptions: vscode.Disposable[],
+    subscriptions: DisposableLike[],
 ): Promise<void> {
     let binary = 'rinx';
     try {
@@ -262,7 +271,7 @@ const MANIFEST_REBUILD_DELAY_MS = 2000;
  * `rinx.autoDiscover` changed.
  */
 class BazelManifests implements vscode.Disposable {
-    private readonly listeners: vscode.Disposable[] = [];
+    private readonly listeners: DisposableLike[] = [];
     private readonly scanner = new BazelScanner(log);
     private readonly rebuild: ReturnType<typeof debounced>;
 
