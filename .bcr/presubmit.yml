@@ -2,8 +2,11 @@
 #
 # Windows is absent on purpose: the rules drive their actions through bash,
 # and rules_rs resolves crates only for the platforms `MODULE.bazel` lists.
+#
+# Debian is absent until PlantUML brings its own fonts: the debian13 image has
+# none, and diagrams fail there (#457). Add it back once that is fixed.
 matrix:
-  platform: ["debian11", "ubuntu2204", "macos", "macos_arm64"]
+  platform: ["ubuntu2204", "macos", "macos_arm64"]
   bazel: ["8.x", "9.x"]
 tasks:
   verify_targets:
@@ -18,7 +21,7 @@ tasks:
 bcr_test_module:
   module_path: "e2e/smoke"
   matrix:
-    platform: ["debian11", "ubuntu2204", "macos", "macos_arm64"]
+    platform: ["ubuntu2204", "macos", "macos_arm64"]
     bazel: ["8.x", "9.x"]
   tasks:
     run_test_module:
