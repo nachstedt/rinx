@@ -99,6 +99,16 @@ Two adornments with no title between them stay text too, reported as
 ##################
 ------------------
 
+A line that opens a bullet list, an option list, a line block or a doctest
+block is never a section title, as in docutils. The block ends at the
+underline, which becomes a transition. A bullet list that ends without a blank
+line is reported as ``list.bullet-no-blank-line``:
+
+.. noqa: list.bullet-no-blank-line
+
+- Not a title
+=============
+
 A section title may only stand at the top level of a document, not inside a
 block quote, a list, a table or a directive's content. One written there is
 reported as ``heading.unexpected``. It still renders, but takes no level from
