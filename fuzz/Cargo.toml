@@ -56,3 +56,11 @@ path = "fuzz_targets/pyconf.rs"
 test = false
 doc = false
 bench = false
+
+# frizbee's SIMD matchers are generic, so they compile inside rinx_lsp; under
+# cargo-fuzz's sanitizer and coverage instrumentation, LLVM takes some eleven
+# minutes over them at full optimization, and well under one at none. That
+# costs lsp_session some 30% of its executions per second; parse and
+# pyconf do not run this crate's code.
+[profile.release.package.rinx_lsp]
+opt-level = 0
