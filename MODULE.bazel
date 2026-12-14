@@ -62,6 +62,38 @@ http_file(
     downloaded_file_path = "plantuml.jar",
 )
 
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+# The font PlantUML measures every label with (`rules/plantuml.bzl`), so a
+# diagram neither needs fonts on the host nor changes with the ones it has.
+# Only the faces Java's logical fonts map to are exposed.
+http_archive(
+    name = "dejavu_fonts",
+    urls = ["https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.tar.bz2"],
+    sha256 = "fa9ca4d13871dd122f61258a80d01751d603b4d3ee14095d65453b4e846e17d7",
+    strip_prefix = "dejavu-fonts-ttf-2.37",
+    build_file_content = """
+filegroup(
+    name = "fonts",
+    srcs = ["LICENSE"] + ["ttf/%s.ttf" % face for face in [
+        "DejaVuSans",
+        "DejaVuSans-Bold",
+        "DejaVuSans-Oblique",
+        "DejaVuSans-BoldOblique",
+        "DejaVuSerif",
+        "DejaVuSerif-Bold",
+        "DejaVuSerif-Italic",
+        "DejaVuSerif-BoldItalic",
+        "DejaVuSansMono",
+        "DejaVuSansMono-Bold",
+        "DejaVuSansMono-Oblique",
+        "DejaVuSansMono-BoldOblique",
+    ]],
+    visibility = ["//visibility:public"],
+)
+""",
+)
+
 # ── Python toolchain ──────────────────────────────────────────────────────────
 
 bazel_dep(name = "rules_python", version = "2.0.0")

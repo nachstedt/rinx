@@ -139,6 +139,8 @@ details of a single construct belong in its ADR.
 - A transform whose output only feeds the next step of the same process needs no intermediate artefact; give it a debugging flag instead.
 - Measure a plausible-sounding build optimization before keeping it, and record what an accepted regression costs, measured, in its ADR.
 - When a build's output outgrows a platform limit, shrink it at its source.
+- Treat whatever a build tool reads from the host, such as fonts or a cache in the home directory, as an undeclared input, and make the tool bring its own.
+- A fix that stays within an existing design needs no ADR; explain its mechanism where the code lives.
 - Gate CI on hard failures and only report soft signals such as new warnings and timings.
 - Test every integration the documentation promises in CI, and keep a configuration snippet the docs show in a file a test runs and the page includes.
 - Replay in CI every check a release's downstream registries run, on their platforms, so a release never discovers a failure first.

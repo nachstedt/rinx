@@ -68,6 +68,16 @@ licences (the `plantuml-mit`, `plantuml-asl`, `plantuml-bsd`, `plantuml-epl` and
 `plantuml-lgpl` artifacts on Maven Central), should a project prefer one of
 those.
 
+## DejaVu fonts
+
+PlantUML measures and draws diagram text with the [DejaVu](https://dejavu-fonts.github.io/)
+fonts, which `MODULE.bazel` fetches as the `dejavu_fonts` repository, pinned by
+version and `sha256`, so that diagrams need no fonts on the host and do not
+change with the ones it has. They are under the Bitstream Vera and Arev font
+licences (permissive; the `LICENSE` file in the archive). Like the PlantUML
+jar, they are downloaded by the consuming Bazel build rather than vendored.
+The generated SVGs name a font family only; they do not embed the fonts.
+
 ## Everything else
 
 The remaining dependencies are listed in each crate's `Cargo.toml` and resolved

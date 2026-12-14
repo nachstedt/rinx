@@ -294,6 +294,9 @@ jobs:
     - name: Run diagram cache firewall test
       run: ./tests/test_diagram_cache_firewall.sh
 
+    - name: Run diagram fonts test
+      run: ./tests/test_diagram_fonts.sh
+
     - name: Run intersphinx test
       run: ./tests/test_intersphinx.sh
 
