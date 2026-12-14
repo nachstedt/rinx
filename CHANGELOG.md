@@ -9,6 +9,12 @@ incompatible ways.
 
 ## [Unreleased]
 
+### Fixed
+
+- Diagrams build on hosts without system fonts, such as minimal Docker images
+  and remote-execution workers, and no longer change with the fonts a Linux
+  host has: PlantUML draws with a bundled DejaVu font.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

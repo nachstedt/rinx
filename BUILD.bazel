@@ -23,10 +23,12 @@ java_binary(
 )
 
 # What rules/site.bzl runs: the binary above, pinned to the Java runtime the
-# jar's ELK layout needs whatever the consuming build's flags say.
+# jar's ELK layout needs whatever the consuming build's flags say, and drawing
+# with the bundled DejaVu fonts whatever fonts the host has.
 plantuml_tool(
     name = "plantuml_tool",
     binary = ":plantuml_binary",
+    fonts = ["@dejavu_fonts//:fonts"],
     visibility = ["//visibility:public"],
 )
 
