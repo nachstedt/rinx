@@ -13,7 +13,7 @@ own examples, tests and scripts, and is invisible to such a user.
 
 module(
     name = "rinx",
-    version = "0.2.0",
+    version = "0.2.1",
     bazel_compatibility = [">=8.7.0"],
 )
 
