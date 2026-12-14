@@ -1,14 +1,18 @@
 [
   {
-    "version": "v0.2.0",
-    "url": "https://nachstedt.github.io/rinx/v0.2.0/",
-    "name": "v0.2.0 (latest)",
+    "version": "v0.2.1",
+    "url": "https://nachstedt.github.io/rinx/v0.2.1/",
+    "name": "v0.2.1 (latest)",
     "preferred": true
   },
   {
     "version": "main",
     "name": "main (development)",
     "url": "https://nachstedt.github.io/rinx/main/"
+  },
+  {
+    "version": "v0.2.0",
+    "url": "https://nachstedt.github.io/rinx/v0.2.0/"
   },
   {
     "version": "v0.1.0",
