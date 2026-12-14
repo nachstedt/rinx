@@ -88,7 +88,7 @@ as likely a transition missing its blank line:
 
 .. noqa: heading.missing-underline
 
-##################
+++++++++++++++++++
 Never closed
 
 Two adornments with no title between them stay text too, reported as

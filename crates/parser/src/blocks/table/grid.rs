@@ -10,7 +10,7 @@ use std::collections::BTreeMap;
 
 use super::geometry::{
     ColumnRun, GridCtx, RowKind, build_row_cells, classify_row, column_runs, is_border_line,
-    local_dividers,
+    is_grid_table_top, local_dividers,
 };
 
 /// Resolves one row-block (the content lines strictly between two
@@ -197,7 +197,7 @@ pub(crate) fn try_parse_grid_table(
 ) -> Option<(usize, Node)> {
     let first_line = lines[start_i].trim_end();
     let indent = indent_width(first_line);
-    if !is_border_line(strip_indent(first_line, indent), false) {
+    if !is_grid_table_top(strip_indent(first_line, indent)) {
         return None;
     }
 
