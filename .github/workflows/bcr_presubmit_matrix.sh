@@ -6,7 +6,9 @@
 #
 # One entry per platform and Bazel version, each carrying the shell commands of
 # every presubmit task that runs there, and the GitHub runner and container
-# image standing in for the registry's platform. The Linux platforms run in
+# image standing in for the registry's platform. Exactly one entry per runner
+# has `save_cache` set: the jobs on one runner share a repository cache, and
+# only that job saves it. The Linux platforms run in
 # the registry's own images (gcr.io/bazel-public/*, built from
 # bazelbuild/continuous-integration's buildkite/docker): GitHub's runners have
 # what those lack, such as the system fonts PlantUML needs (#457).
@@ -78,5 +80,8 @@ yq -o=json .bcr/presubmit.yml | jq --compact-output --arg min_bazel "$min_bazel"
   | group_by([.platform, .bazel])
   | map({platform: .[0].platform, bazel: .[0].bazel, script: (map(.script) | join(" && "))}
         + runner(.[0].platform))
+  | group_by(.runner)
+  | map((.[0].save_cache = true) | map(.save_cache //= false))
+  | flatten
   | {include: .}
 '

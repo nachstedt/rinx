@@ -349,6 +349,23 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 
+    # Without a cache, every job downloads every dependency, all at once from
+    # GitHub's shared addresses, and Maven Central answers the PlantUML jar
+    # with 429 Too Many Requests. Bazel's repository cache is keyed by content
+    # hash, so the jobs on one runner share one, and a dependency it lacks is
+    # simply downloaded. Set in the user's .bazelrc, so the presubmit's own
+    # commands stay exactly the registry's.
+    - name: Point Bazel at a repository cache
+      run: echo "common --repository_cache=$HOME/.cache/bazel-repository" >> "$HOME/.bazelrc"
+
+    - name: Restore the repository cache
+      id: repository-cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.cache/bazel-repository
+        key: bazel-repository-${{ matrix.runner }}-${{ hashFiles('MODULE.bazel', 'MODULE.bazel.lock', 'e2e/smoke/MODULE.bazel', 'e2e/smoke/MODULE.bazel.lock') }}
+        restore-keys: bazel-repository-${{ matrix.runner }}-
+
     - name: Run the presubmit tasks
       env:
         USE_BAZEL_VERSION: ${{ matrix.bazel }}
@@ -356,6 +373,17 @@ jobs:
       run: |
         bazel version
         bash -o errexit -o xtrace -c "$SCRIPT"
+
+    # One job per runner saves (`save_cache` from bcr_presubmit_matrix.sh), and
+    # only on main, whose caches every pull request can restore (a release's
+    # tag could not share its own). The repository's 10 GB cache budget then
+    # holds one copy per runner rather than one per job.
+    - name: Save the repository cache
+      if: github.ref == 'refs/heads/main' && matrix.save_cache && steps.repository-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.cache/bazel-repository
+        key: ${{ steps.repository-cache.outputs.cache-primary-key }}
 
   # Both benchmark corpora, whose rendered sites the Pages workflows publish
   # next to the documentation. A corpus that stops building fails CI; new

@@ -63,6 +63,13 @@ It fails on a platform it has no GitHub runner for, so add the platform there
 when adding it to the presubmit. It also fails when the presubmit doesn't test
 the oldest Bazel that `MODULE.bazel`'s `bazel_compatibility` admits.
 
+The jobs share a Bazel repository cache per GitHub runner, which `main` saves
+from one job per runner and pull requests only restore. Without it, a dozen
+jobs download every dependency at once, and Maven Central rate-limits the
+PlantUML jar (`429 Too Many Requests`). A pull request that changes a
+`MODULE.bazel` or its lockfile restores `main`'s older cache and downloads
+only what changed.
+
 ## If a step fails
 
 - **ci or release:** nothing was published. Fix the problem, delete the tag
