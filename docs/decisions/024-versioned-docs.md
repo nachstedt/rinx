@@ -43,7 +43,7 @@ What other projects do:
 /latest/                redirects into the newest release
 /vX.Y.Z/                one per release, immutable
 /main/                  rebuilt on every merge to main
-/pr/<N>/                one per open pull request, removed when it closes
+/pr/<N>/                one per open pull request, removed within a day after it closes
 /docs/…, /example-site/…  redirects for the URLs published before this
 ```
 
@@ -109,7 +109,7 @@ older `main/` back.
 | the release workflow's `finalize` succeeded | `vX.Y.Z/` (and so `latest/`) |
 | `workflow_dispatch` with a tag | the same, to backfill a release (first: `v0.1.0`) |
 | CI succeeded on a pull request | `pr/<N>/`, with CI's benchmark sites, and a sticky comment linking it |
-| a pull request closed | removes `pr/<N>/` |
+| daily | removes `pr/<N>/` of every pull request no longer open |
 | monthly | squashes the branch |
 
 ### 3. Previews are built unprivileged and published privileged
@@ -119,8 +119,15 @@ already builds both sites on a pull request, with a read-only token. It now
 also uploads them, with the pull request's number, as an artifact. A separate
 workflow triggered by `workflow_run` downloads that artifact and publishes it.
 It holds write permissions, but it never checks out or runs the pull request's
-code; it only copies static files. The cleanup workflow uses
-`pull_request_target` and is safe for the same reason.
+code; it only copies static files.
+
+The cleanup is a daily sweep, not a reaction to a pull request closing. It
+first used `pull_request_target`, which GitHub's default Actions policy has
+blocked on public repositories since December 2026, and `pull_request` holds
+no write access for a fork's pull request. The sweep runs the default branch's
+code and takes nothing from any pull request, only the list of open ones, from
+which it removes every other `pr/<N>/`. A preview therefore outlives its pull
+request by up to a day, and a cleanup that failed is caught up on the next run.
 
 On a pull request from a fork, CI runs the fork's own `ci.yml`, so the
 artifact is entirely the fork's to choose. The files are acceptable: they are

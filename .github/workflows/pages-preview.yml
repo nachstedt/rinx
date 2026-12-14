@@ -2,7 +2,7 @@
 # gh-pages branch, with the benchmark sites CI rendered under
 # pr/<N>/benchmarks/, and links it from the pull request
 # (docs/decisions/024-versioned-docs.md). pages-preview-cleanup.yml removes it
-# when the pull request closes.
+# within a day after the pull request closes.
 #
 # CI builds the sites with the pull request's code and a read-only token, and
 # uploads them. This workflow holds write access and therefore never checks out
@@ -136,7 +136,7 @@ jobs:
         cat > "$RUNNER_TEMP/comment.md" <<EOF
         **Preview** of ${HEAD_SHA:0:7}: [documentation](${URL}docs/index.html) · [example site](${URL}example-site/examples/index.html)${benchmarks}
 
-        GitHub Pages takes a minute or two to serve it. It is removed when this pull request closes.
+        GitHub Pages takes a minute or two to serve it. It is removed within a day after this pull request closes.
         EOF
         gh pr comment "$NUMBER" --repo "$GITHUB_REPOSITORY" \
           --body-file "$RUNNER_TEMP/comment.md" --edit-last --create-if-none

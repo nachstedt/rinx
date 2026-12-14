@@ -5,7 +5,7 @@ directory (docs/decisions/024-versioned-docs.md):
 
     main/           rebuilt on every merge to main
     vX.Y.Z/         one per release, never overwritten without --force
-    pr/<N>/         one per open pull request
+    pr/<N>/         one per open pull request, pruned once it closes
     latest/         redirects into the newest release
     docs/, …        redirects for the URLs published before versions existed
     versions.json   the default theme's version switcher reads this
@@ -27,6 +27,8 @@ regenerated from the tree anyway, so re-applying the change is always exact.
         --benchmarks-dir _benchmarks
     python3 scripts/publish_pages.py remove --pages-dir _pages \
         --base-url https://nachstedt.github.io/rinx/ --slot pr/42
+    python3 scripts/publish_pages.py prune-previews --pages-dir _pages \
+        --base-url https://nachstedt.github.io/rinx/ --open 41 43
     python3 scripts/publish_pages.py squash --pages-dir _pages
 
 `--pages-dir` is any clone of the repository whose `origin` can be pushed to;
@@ -58,8 +60,8 @@ WORK_BRANCH = "publish-pages"
 BOT_NAME = "github-actions[bot]"
 BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com"
 # Writers are not queued (a GitHub concurrency group keeps only one pending
-# run and cancels the rest), so a burst of them — a merge, its CI's preview
-# cleanup, a release — races here instead; enough attempts, spread out by a
+# run and cancels the rest), so a burst of them — a merge, a preview, the
+# daily preview prune, a release — races here instead; enough attempts, spread out by a
 # random wait growing with each, lets every one of them land.
 PUSH_ATTEMPTS = 10
 RETRY_WAIT_SECONDS = 3.0
@@ -381,6 +383,27 @@ def remove_slot(root: Path, slot: Slot, *, force: bool) -> None:
         parent.rmdir()
 
 
+def list_previews(root: Path) -> list[int]:
+    """The pull-request numbers with a preview on the branch, smallest first."""
+    previews = root / PREVIEWS_DIR
+    if not previews.is_dir():
+        return []
+    return sorted(
+        int(entry.name)
+        for entry in previews.iterdir()
+        if entry.is_dir() and PREVIEW_PATTERN.fullmatch(f"{PREVIEWS_DIR}/{entry.name}")
+    )
+
+
+def stale_previews(root: Path, open_numbers: set[int]) -> list[Slot]:
+    """The previews on the branch whose pull request is not among `open_numbers`."""
+    return [
+        Slot(SlotKind.PREVIEW, f"{PREVIEWS_DIR}/{number}")
+        for number in list_previews(root)
+        if number not in open_numbers
+    ]
+
+
 def is_version_directory(entry: Path) -> bool:
     """Whether `entry`, at the branch's root, holds published builds rather than derived files."""
     return entry.is_dir() and (
@@ -569,7 +592,7 @@ def squash_branch(repo: Path) -> None:
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
-    """The command line: `publish`, `remove` or `squash`."""
+    """The command line: `publish`, `remove`, `prune-previews` or `squash`."""
     parser = argparse.ArgumentParser(
         description="Publish rinx's sites, one version at a time, to the gh-pages branch."
     )
@@ -597,6 +620,14 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     remove.add_argument("--slot", type=Slot.parse, required=True)
     remove.add_argument("--force", action="store_true")
 
+    prune = commands.add_parser(
+        "prune-previews", help="remove the previews of every pull request not open"
+    )
+    add_common(prune)
+    prune.add_argument("--base-url", required=True)
+    # Required even when empty, so that a forgotten flag cannot mean "none open".
+    prune.add_argument("--open", type=int, nargs="*", required=True, metavar="NUMBER")
+
     squash = commands.add_parser("squash", help="squash the branch into one commit")
     add_common(squash)
     return parser.parse_args(argv)
@@ -610,6 +641,11 @@ def run(args: argparse.Namespace) -> None:
         return
 
     base_url = normalize_base_url(args.base_url)
+    if args.command == "prune-previews":
+        change = pruning(set(args.open), base_url)
+        publish_change(repo, change, "Remove the previews of closed pull requests")
+        return
+
     slot: Slot = args.slot
     if args.command == "publish":
         build = Build(
@@ -640,6 +676,18 @@ def removing(slot: Slot, base_url: str, *, force: bool) -> Callable[[Path], obje
 
     def change(root: Path) -> None:
         remove_slot(root, slot, force=force)
+        refresh_derived_files(root, base_url)
+
+    return change
+
+
+def pruning(open_numbers: set[int], base_url: str) -> Callable[[Path], object]:
+    """The change removing the preview of every pull request not in `open_numbers`."""
+
+    def change(root: Path) -> None:
+        for slot in stale_previews(root, open_numbers):
+            print(f"Removing {slot.path}")
+            remove_slot(root, slot, force=False)
         refresh_derived_files(root, base_url)
 
     return change

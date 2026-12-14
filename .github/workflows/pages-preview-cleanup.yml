@@ -1,48 +1,50 @@
-# Removes a pull request's preview (pages-preview.yml) from the gh-pages
-# branch once the pull request is closed or merged.
+# Removes from the gh-pages branch the preview (pages-preview.yml) of every
+# pull request that is no longer open.
 #
-# pull_request_target, so it holds write access for a pull request from a fork
-# too. That is safe only because it never checks out or runs the pull
-# request's code: it checks out the default branch for the publisher, and
-# takes nothing from the pull request but its number.
+# A daily sweep rather than a reaction to a pull request closing: GitHub's
+# default Actions policy blocks `pull_request_target` on public repositories,
+# and `pull_request` holds no write access for a pull request from a fork. A
+# sweep needs neither. It runs the default branch's code and takes nothing from
+# any pull request, only the list of open ones, so it also catches up on a
+# cleanup that was missed. A preview stays up to a day after its pull request
+# closes.
+#
+# A preview published between the listing and this run's push is removed with
+# the rest; its pull request's next CI run publishes it again.
 name: Pages preview cleanup
 
 on:
-  pull_request_target:
-    types: [ closed ]
+  schedule:
+  - cron: '17 3 * * *'
+  workflow_dispatch:
 
 permissions: {}
 
 jobs:
-  remove:
+  prune:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
-      pull-requests: write
+      pull-requests: read
     env:
       GH_TOKEN: ${{ github.token }}
-      NUMBER: ${{ github.event.pull_request.number }}
     steps:
     - uses: actions/checkout@v7
       with:
         ref: ${{ github.event.repository.default_branch }}
 
-    # Removing a preview that was never published changes nothing, and pushes
-    # nothing.
-    - name: Remove pr/${{ github.event.pull_request.number }}
+    # A failed listing fails the job: an empty list would remove every preview.
+    - name: Remove the previews of closed pull requests
       env:
         BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
       run: |
+        set -euo pipefail
+        open=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].number')
+        echo "Open pull requests:" $open
         cp scripts/publish_pages.py "$RUNNER_TEMP/"
-        python3 "$RUNNER_TEMP/publish_pages.py" remove \
+        # shellcheck disable=SC2086 # one argument per number
+        python3 "$RUNNER_TEMP/publish_pages.py" prune-previews \
           --pages-dir . \
           --base-url "$BASE_URL" \
-          --slot "pr/$NUMBER"
-
-    # Edits the comment linking the preview, if one was ever posted.
-    - name: Say so on the pull request
-      run: |
-        gh pr comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --edit-last \
-          --body "**Preview** removed, since this pull request is closed." \
-          || echo "No preview comment to update."
+          --open $open
