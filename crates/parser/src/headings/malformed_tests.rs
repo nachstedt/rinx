@@ -185,6 +185,29 @@ fn test_parse_reports_an_overline_directly_above_prose() {
 }
 
 #[test]
+fn test_parse_reads_a_plus_overline_above_prose_as_no_grid_table() {
+    // Given — `+` lines are adornments; a grid table opens with `+-`
+    let input = "Para\n\n++++++++++++++++++\nNever closed\n";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then — only the missing underline is reported, and the lines stay text
+    assert!(headings(&doc).is_empty(), "{:?}", doc.nodes);
+    assert!(
+        !doc.nodes
+            .iter()
+            .any(|node| matches!(node, Node::Table { .. })),
+        "{:?}",
+        doc.nodes
+    );
+    assert_eq!(
+        diagnostic_codes(&doc),
+        vec![DiagnosticCode::HeadingMissingUnderline]
+    );
+}
+
+#[test]
 fn test_parse_reports_two_adornments_with_no_title_between_them() {
     // Given
     let input = "Intro.\n\n=====\n-----\n\nText.\n";

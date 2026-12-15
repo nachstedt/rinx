@@ -9,6 +9,11 @@ incompatible ways.
 
 ## [Unreleased]
 
+### Fixed
+
+- A line of only `+` characters, such as a section overline, is no longer
+  read as the top border of a grid table.
+
 ## [0.2.1] - 2026-12-14
 
 ### Fixed

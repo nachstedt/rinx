@@ -18,6 +18,16 @@ pub(super) fn is_border_line(line: &str, allow_equals: bool) -> bool {
         .all(|&c| c == '+' || c == '-' || (allow_equals && c == '='))
 }
 
+/// Whether `line` opens a grid table, as docutils' `grid_table_top_pat`
+/// (`\+-[-+]+-\+ *$`) decides: a `+`/`-` border that starts with `+-` and
+/// ends with `-+`.
+///
+/// Stricter than [`is_border_line`] because a top border must not take a
+/// line of only `+` characters, which is a section adornment or transition.
+pub(super) fn is_grid_table_top(line: &str) -> bool {
+    line.len() >= 5 && line.starts_with("+-") && line.ends_with("-+") && is_border_line(line, false)
+}
+
 #[derive(Debug, Clone, Copy)]
 pub(super) enum RowKind {
     Border { has_equals: bool },
@@ -323,6 +333,80 @@ mod tests {
     #[test]
     fn test_is_border_line_rejects_too_short_line() {
         assert!(!is_border_line("++", false));
+    }
+
+    // --- is_grid_table_top ---
+
+    #[test]
+    fn test_is_grid_table_top_accepts_dash_borders() {
+        // Given
+        let tops = ["+---+---+", "+-+-+", "+-----+"];
+
+        // When
+        let accepted: Vec<bool> = tops.iter().map(|line| is_grid_table_top(line)).collect();
+
+        // Then
+        assert_eq!(accepted, vec![true, true, true]);
+    }
+
+    #[test]
+    fn test_is_grid_table_top_rejects_a_line_of_only_plus_signs() {
+        // Given — a section overline or transition
+        let line = "++++++";
+
+        // When
+        let accepted = is_grid_table_top(line);
+
+        // Then
+        assert!(!accepted);
+    }
+
+    #[test]
+    fn test_is_grid_table_top_rejects_a_line_not_opening_with_plus_dash() {
+        // Given
+        let line = "++---+";
+
+        // When
+        let accepted = is_grid_table_top(line);
+
+        // Then
+        assert!(!accepted);
+    }
+
+    #[test]
+    fn test_is_grid_table_top_rejects_a_line_not_closing_with_dash_plus() {
+        // Given
+        let line = "+---++";
+
+        // When
+        let accepted = is_grid_table_top(line);
+
+        // Then
+        assert!(!accepted);
+    }
+
+    #[test]
+    fn test_is_grid_table_top_rejects_a_line_shorter_than_the_pattern() {
+        // Given
+        let line = "+-+";
+
+        // When
+        let accepted = is_grid_table_top(line);
+
+        // Then
+        assert!(!accepted);
+    }
+
+    #[test]
+    fn test_is_grid_table_top_rejects_an_equals_border() {
+        // Given — only a header separator may use `=`
+        let line = "+===+===+";
+
+        // When
+        let accepted = is_grid_table_top(line);
+
+        // Then
+        assert!(!accepted);
     }
 
     // --- classify_row ---
