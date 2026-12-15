@@ -31,7 +31,7 @@ struct RawItem {
 /// the line's text starts at — one past the bar and its run of spaces — or
 /// `None` when the line doesn't open a line-block item at all, e.g. `|foo`
 /// (a bar directly followed by non-space text, which is not a marker).
-fn match_line_block_marker(line: &str) -> Option<usize> {
+pub(super) fn match_line_block_marker(line: &str) -> Option<usize> {
     let rest = line.strip_prefix('|')?;
     let spaces = rest.chars().take_while(|c| *c == ' ').count();
     if spaces == 0 && !rest.is_empty() {

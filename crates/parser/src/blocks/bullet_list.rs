@@ -48,6 +48,9 @@ pub(super) fn try_parse_bullet_list(
     let mut i = start_i;
     let mut current_bullet = None;
     let mut list_indent = 0;
+    // Whether a different bullet ended the list, which `ListBulletChanged`
+    // reports in its own words.
+    let mut ended_by_bullet_change = false;
 
     while i < lines.len() {
         let line = lines[i].trim_end();
@@ -75,6 +78,7 @@ pub(super) fn try_parse_bullet_list(
                                 ctx.line_span(i, line),
                             ));
                         }
+                        ended_by_bullet_change = true;
                         break;
                     }
                 }
@@ -137,16 +141,24 @@ pub(super) fn try_parse_bullet_list(
     }
 
     if items.is_empty() {
-        None
-    } else {
-        Some((
-            i - start_i,
-            Node::BulletList {
-                bullet: current_bullet.unwrap(),
-                items,
-            },
-        ))
+        return None;
     }
+    let ended_on_text = i < lines.len() && !lines[i - 1].trim().is_empty();
+    if ended_on_text && !ended_by_bullet_change {
+        diagnostics.push(Diagnostic::at(
+            DiagnosticCode::ListBulletNoBlankLine,
+            "Bullet list ends without a blank line; unexpected unindent.",
+            // The last line the list consumed: the unindent is what follows it.
+            ctx.line_span(i - 1, lines[i - 1]),
+        ));
+    }
+    Some((
+        i - start_i,
+        Node::BulletList {
+            bullet: current_bullet.unwrap(),
+            items,
+        },
+    ))
 }
 
 #[cfg(test)]
@@ -303,5 +315,74 @@ mod tests {
                 assert_eq!(l2_items[0].nodes.len(), 2); // Paragraph and Level 3 BulletList
             }
         }
+    }
+
+    /// The codes of every diagnostic parsing `input` reports, in order.
+    fn diagnostic_codes(input: &str) -> Vec<DiagnosticCode> {
+        parse_document("test.rst", input)
+            .diagnostics
+            .iter()
+            .map(|d| d.code)
+            .collect()
+    }
+
+    #[test]
+    fn test_diagnostic_codes_lists_every_reported_code() {
+        // Given / When / Then
+        assert_eq!(
+            diagnostic_codes("* Item 1\n- Item 2"),
+            [DiagnosticCode::ListBulletChanged]
+        );
+    }
+
+    #[test]
+    fn test_parse_bullet_list_warns_when_an_unindent_ends_it_without_a_blank_line() {
+        // Given
+        let input = "- a\n- b\nParagraph.";
+
+        // When
+        let doc = parse_document("test.rst", input);
+
+        // Then — reported on the list's last line, as docutils words it
+        assert_eq!(doc.diagnostics.len(), 1);
+        let diagnostic = &doc.diagnostics[0];
+        assert_eq!(diagnostic.code, DiagnosticCode::ListBulletNoBlankLine);
+        assert_eq!(
+            diagnostic.message,
+            "Bullet list ends without a blank line; unexpected unindent."
+        );
+        assert_eq!(diagnostic.span.map(|span| span.start.line), Some(2));
+    }
+
+    #[test]
+    fn test_parse_bullet_list_warns_when_an_underline_ends_it() {
+        // Given / When / Then
+        assert_eq!(
+            diagnostic_codes("- Title\n=======\n\nNext."),
+            [DiagnosticCode::ListBulletNoBlankLine]
+        );
+    }
+
+    #[test]
+    fn test_parse_bullet_list_does_not_warn_when_a_blank_line_ends_it() {
+        // Given / When / Then
+        assert_eq!(diagnostic_codes("- a\n- b\n\nParagraph."), []);
+    }
+
+    #[test]
+    fn test_parse_bullet_list_does_not_warn_at_the_end_of_input() {
+        // Given / When / Then
+        assert_eq!(diagnostic_codes("- a\n- b"), []);
+    }
+
+    #[test]
+    fn test_parse_bullet_list_reports_a_changed_bullet_only_once() {
+        // Given — the changed bullet is what ends the list, and is reported
+        // as that
+        // When / Then
+        assert_eq!(
+            diagnostic_codes("* Item 1\n- Item 2\n\nNext."),
+            [DiagnosticCode::ListBulletChanged]
+        );
     }
 }

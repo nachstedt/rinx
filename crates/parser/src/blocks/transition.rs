@@ -7,7 +7,12 @@ use crate::context::ParseCtx;
 ///
 /// A transition is a single line of 4 or more repeated identical ASCII punctuation
 /// characters (e.g. `----` or `====`), with a blank line (or document boundary)
-/// immediately before and after it.
+/// immediately after it.
+///
+/// The line before it is not looked at, as in docutils: this is only asked at
+/// the start of a block, and a block may start straight after one that ended
+/// without a blank line, such as the `=======` left behind when `- Title` over
+/// `=======` reads as a one-item bullet list.
 ///
 /// The RST spec also says a transition should not begin or end the document, nor
 /// immediately follow another transition; violations are reported as diagnostics
@@ -26,9 +31,8 @@ pub(super) fn try_parse_transition(
         return None;
     }
 
-    let preceded_by_blank = i == 0 || lines[i - 1].trim().is_empty();
     let followed_by_blank = i + 1 >= lines.len() || lines[i + 1].trim().is_empty();
-    if !preceded_by_blank || !followed_by_blank {
+    if !followed_by_blank {
         return None;
     }
 
@@ -135,10 +139,12 @@ mod tests {
     }
 
     #[test]
-    fn test_try_parse_transition_returns_none_without_preceding_blank_line() {
-        // Given
-        let lines = vec!["Some text", "----", ""];
-        let nodes = Vec::new();
+    fn test_try_parse_transition_matches_without_preceding_blank_line() {
+        // Given — a rule starting a block straight after one that ended
+        // without a blank line, such as a list cut short by an unindent:
+        // docutils reads it as a transition all the same
+        let lines = vec!["- item", "----", "", "Text"];
+        let nodes = vec![Node::paragraph(Vec::new())];
         let mut diagnostics = Diagnostics::default();
         // When
         let result = try_parse_transition(
@@ -149,7 +155,8 @@ mod tests {
             &ParseCtx::with_domain(Domain::Py),
         );
         // Then
-        assert!(result.is_none());
+        assert_eq!(result, Some((1, Node::Transition { block: None })));
+        assert!(diagnostics.is_empty());
     }
 
     #[test]

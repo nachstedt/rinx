@@ -19,7 +19,7 @@ use rinx_ast::Node;
 /// transition, which needs four or more *identical* punctuation characters —
 /// `>>>` is too short to be one and `>>>>` has no space, so neither construct
 /// can be mistaken for the other.
-fn opens_doctest_block(line: &str) -> bool {
+pub(super) fn opens_doctest_block(line: &str) -> bool {
     let trimmed = line.trim_start();
     match trimmed.strip_prefix(">>>") {
         Some(rest) => rest.is_empty() || rest.starts_with(' '),

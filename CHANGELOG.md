@@ -9,10 +9,19 @@ incompatible ways.
 
 ## [Unreleased]
 
+### Added
+
+- `list.bullet-no-blank-line` warns when a bullet list ends without a blank
+  line, as docutils does.
+
 ### Fixed
 
 - A line of only `+` characters, such as a section overline, is no longer
   read as the top border of a grid table.
+- A line opening a bullet list, an option list, a line block or a doctest
+  block, such as `- Title`, is no longer a section title when an underline
+  follows it. As in docutils, the block ends there and the underline becomes a
+  transition.
 
 ## [0.2.1] - 2026-12-14
 

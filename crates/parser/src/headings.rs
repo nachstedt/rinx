@@ -1,5 +1,5 @@
 use super::inline::{SourceMap, parse_inline_text_mapped};
-use crate::blocks::written_extent;
+use crate::blocks::{opens_marked_block, written_extent};
 use crate::context::{ParseCtx, SectionTitles};
 use crate::diagnostics::Diagnostics;
 use crate::width::column_width;
@@ -192,10 +192,13 @@ fn detect_overlined_title(lines: &[&str], i: usize) -> Option<DetectedHeading> {
 /// The title + underline form starting at line `i`, both in column 0.
 ///
 /// A long adornment is never the title here: docutils reads it as an
-/// overline, which is [`find_malformed_overline`]'s business.
+/// overline, which is [`find_malformed_overline`]'s business. Nor is a line
+/// that opens a marked block, such as `- Title`: docutils tries those markers
+/// before it reads a line as text, and only text can carry an underline.
 fn detect_underlined_title(lines: &[&str], i: usize) -> Option<DetectedHeading> {
     let line = lines.get(i)?;
-    if line.starts_with(char::is_whitespace) || is_long_adornment(line) {
+    if line.starts_with(char::is_whitespace) || is_long_adornment(line) || opens_marked_block(line)
+    {
         return None;
     }
     let underline = column_zero_adornment(lines.get(i + 1)?)?;
