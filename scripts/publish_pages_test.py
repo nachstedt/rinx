@@ -452,6 +452,105 @@ class TestRemoveSlot:
         assert not (root / "v1.0.0").exists()
 
 
+class TestListPreviews:
+    def test_lists_nothing_without_a_pr_directory(self, root: Path) -> None:
+        # Given
+        write(root / "main/index.html")
+
+        # When
+        numbers = publish_pages.list_previews(root)
+
+        # Then
+        assert numbers == []
+
+    def test_lists_the_preview_numbers_in_numeric_order(self, root: Path) -> None:
+        # Given
+        for number in (12, 7, 100):
+            write(root / f"pr/{number}/index.html")
+
+        # When
+        numbers = publish_pages.list_previews(root)
+
+        # Then
+        assert numbers == [7, 12, 100]
+
+    def test_ignores_what_names_no_preview(self, root: Path) -> None:
+        # Given
+        write(root / "pr/7/index.html")
+        write(root / "pr/07/index.html")
+        write(root / "pr/abc/index.html")
+        write(root / "pr/8")
+
+        # When
+        numbers = publish_pages.list_previews(root)
+
+        # Then
+        assert numbers == [7]
+
+
+class TestStalePreviews:
+    @pytest.fixture
+    def previews(self, root: Path) -> Path:
+        for number in (5, 6, 7):
+            write(root / f"pr/{number}/index.html")
+        return root
+
+    def test_finds_none_while_every_pull_request_is_open(self, previews: Path) -> None:
+        # When
+        stale = publish_pages.stale_previews(previews, {5, 6, 7, 8})
+
+        # Then
+        assert stale == []
+
+    def test_finds_every_preview_once_no_pull_request_is_open(self, previews: Path) -> None:
+        # When
+        stale = publish_pages.stale_previews(previews, set())
+
+        # Then
+        assert stale == [Slot.parse("pr/5"), Slot.parse("pr/6"), Slot.parse("pr/7")]
+
+    def test_finds_those_of_closed_pull_requests(self, previews: Path) -> None:
+        # When
+        stale = publish_pages.stale_previews(previews, {6})
+
+        # Then
+        assert stale == [Slot.parse("pr/5"), Slot.parse("pr/7")]
+
+
+class TestPruning:
+    def test_removes_only_the_previews_of_closed_pull_requests(
+        self, root: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        # Given
+        write(root / "main/docs/index.html")
+        write(root / "v1.0.0/docs/index.html")
+        write(root / "pr/5/docs/index.html")
+        write(root / "pr/6/docs/index.html")
+
+        # When
+        publish_pages.pruning({6}, BASE_URL)(root)
+
+        # Then
+        assert not (root / "pr/5").exists()
+        assert (root / "pr/6/docs/index.html").is_file()
+        assert (root / "main/docs/index.html").is_file()
+        assert (root / "v1.0.0/docs/index.html").is_file()
+        assert "Removing pr/5" in capsys.readouterr().out
+
+    def test_removes_the_pr_directory_and_refreshes_the_derived_files(self, root: Path) -> None:
+        # Given
+        write(root / "main/docs/index.html")
+        write(root / "pr/5/docs/index.html")
+
+        # When
+        publish_pages.pruning(set(), BASE_URL)(root)
+
+        # Then
+        assert not (root / "pr").exists()
+        assert (root / "versions.json").is_file()
+        assert (root / "index.html").is_file()
+
+
 class TestIsVersionDirectory:
     def test_tells_version_directories_from_derived_ones(self, root: Path) -> None:
         # Given
@@ -901,6 +1000,42 @@ class TestMain:
 
         # Then
         assert removed == 0
+        assert not any(name.startswith("pr/") for name in branch_files(remote))
+
+    def test_prunes_the_previews_of_closed_pull_requests(
+        self, remote: Path, tmp_path: Path, builds: tuple[Path, Path]
+    ) -> None:
+        # Given previews of pull requests 5, 6 and 7, of which only 6 is open
+        repo = clone(remote, tmp_path / "pages")
+        docs, examples = builds
+        common = ["--pages-dir", str(repo), "--base-url", BASE_URL]
+        sites = ["--docs", str(docs), "--examples", str(examples)]
+        for number in (5, 6, 7):
+            publish_pages.main(["publish", *common, "--slot", f"pr/{number}", *sites])
+
+        # When
+        status = publish_pages.main(["prune-previews", *common, "--open", "6", "9"])
+
+        # Then
+        assert status == 0
+        previews = {name.split("/")[1] for name in branch_files(remote) if name.startswith("pr/")}
+        assert previews == {"6"}
+
+    def test_prunes_every_preview_when_no_pull_request_is_open(
+        self, remote: Path, tmp_path: Path, builds: tuple[Path, Path]
+    ) -> None:
+        # Given
+        repo = clone(remote, tmp_path / "pages")
+        docs, examples = builds
+        common = ["--pages-dir", str(repo), "--base-url", BASE_URL]
+        sites = ["--docs", str(docs), "--examples", str(examples)]
+        publish_pages.main(["publish", *common, "--slot", "pr/5", *sites])
+
+        # When
+        status = publish_pages.main(["prune-previews", *common, "--open"])
+
+        # Then
+        assert status == 0
         assert not any(name.startswith("pr/") for name in branch_files(remote))
 
     def test_publishes_benchmarks_given_on_the_command_line(
