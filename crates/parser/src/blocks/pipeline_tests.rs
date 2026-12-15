@@ -5,7 +5,7 @@
 
 use crate::parse_document;
 use rinx_ast::TargetName;
-use rinx_ast::{CodeLanguage, Directive, InlineNode, Named, Node, Position, Span};
+use rinx_ast::{CodeLanguage, DiagnosticCode, Directive, InlineNode, Named, Node, Position, Span};
 
 #[test]
 fn test_parse_returns_empty_document_for_empty_input() {
@@ -841,5 +841,160 @@ fn test_parse_records_where_an_equation_s_label_was_written() {
     assert_eq!(
         written_name_spans(input),
         vec![Some(columns(2, 12, 17)), Some(columns(7, 11, 13))]
+    );
+}
+
+fn paragraph_text(node: &Node) -> &str {
+    let Node::Paragraph { content, .. } = node else {
+        panic!("Expected Paragraph, got {node:?}");
+    };
+    match content.as_slice() {
+        [InlineNode::Text(text)] => text.as_str(),
+        other => panic!("Expected one Text, got {other:?}"),
+    }
+}
+
+fn codes(doc: &rinx_ast::Document) -> Vec<DiagnosticCode> {
+    doc.diagnostics.iter().map(|d| d.code).collect()
+}
+
+#[test]
+fn test_parse_warns_when_no_literal_block_follows_a_double_colon() {
+    // Given
+    let input = "Text::\n\nNext\n";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then — the paragraph keeps its ":" and no empty literal block is built
+    assert_eq!(doc.nodes.len(), 2, "{:?}", doc.nodes);
+    assert_eq!(paragraph_text(&doc.nodes[0]), "Text:");
+    assert_eq!(paragraph_text(&doc.nodes[1]), "Next");
+    assert_eq!(codes(&doc), [DiagnosticCode::LiteralBlockExpected]);
+}
+
+#[test]
+fn test_parse_warns_when_a_double_colon_ends_the_input() {
+    // Given / When / Then
+    for input in ["Text::", "Text::\n", "Text::\n\n", "Text::\n\n\n\n"] {
+        let doc = parse_document("test.rst", input);
+        assert_eq!(doc.nodes.len(), 1, "{input:?}: {:?}", doc.nodes);
+        assert_eq!(
+            codes(&doc),
+            [DiagnosticCode::LiteralBlockExpected],
+            "{input:?}"
+        );
+    }
+}
+
+#[test]
+fn test_parse_warns_for_a_standalone_double_colon_with_nothing_after_it() {
+    // Given
+    let input = "::\n\nNext\n";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    assert_eq!(doc.nodes.len(), 1, "{:?}", doc.nodes);
+    assert_eq!(paragraph_text(&doc.nodes[0]), "Next");
+    assert_eq!(codes(&doc), [DiagnosticCode::LiteralBlockExpected]);
+}
+
+#[test]
+fn test_parse_warns_for_a_double_colon_ending_a_list_item() {
+    // Given
+    let input = "- Item::\n\n- Two\n";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    assert_eq!(codes(&doc), [DiagnosticCode::LiteralBlockExpected]);
+}
+
+#[test]
+fn test_parse_places_the_missing_literal_block_warning_on_the_double_colon() {
+    // Given — a two-line paragraph whose second line ends in "::"
+    let input = "Some\ntext::\n\nNext\n";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    let span = doc.diagnostics[0].span.expect("a span");
+    assert_eq!(span.start, Position::new(2, 5));
+    assert_eq!(span.end, Position::new(2, 7));
+}
+
+#[test]
+fn test_parse_lets_noqa_suppress_the_missing_literal_block_warning() {
+    // Given
+    let input = ".. noqa: literal-block.expected\n\nText::\n\nNext\n";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    let reported: Vec<_> =
+        rinx_ast::retain_reportable(&doc.diagnostics, &doc.suppressions).collect();
+    assert!(reported.is_empty(), "{reported:?}");
+}
+
+#[test]
+fn test_parse_reads_a_quoted_literal_block() {
+    // Given
+    let input = "Text::\n\n> quoted\n> more\n\nNext\n";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    assert_eq!(doc.nodes.len(), 3, "{:?}", doc.nodes);
+    let Node::LiteralBlock { content, .. } = &doc.nodes[1] else {
+        panic!("Expected LiteralBlock, got {:?}", doc.nodes[1]);
+    };
+    assert_eq!(content, "> quoted\n> more");
+    assert_eq!(paragraph_text(&doc.nodes[2]), "Next");
+    assert!(doc.diagnostics.is_empty(), "{:?}", doc.diagnostics);
+}
+
+#[test]
+fn test_parse_reads_the_line_ending_a_quoted_literal_block_as_its_own_block() {
+    // Given — docutils' "Inconsistent literal block quoting."
+    let input = "Text::\n\n> q\nr\n";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    assert_eq!(doc.nodes.len(), 3, "{:?}", doc.nodes);
+    assert_eq!(paragraph_text(&doc.nodes[2]), "r");
+    assert_eq!(
+        crate::diagnostics::lines_reported(input, DiagnosticCode::LiteralBlockInconsistentQuoting),
+        [4]
+    );
+}
+
+#[test]
+fn test_parse_reads_an_indented_line_after_a_quoted_literal_block_as_a_block_quote() {
+    // Given — docutils' "Unexpected indentation."
+    let input = "Text::\n\n> q\n  r\n";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    assert!(
+        matches!(doc.nodes.last(), Some(Node::BlockQuote { .. })),
+        "{:?}",
+        doc.nodes
+    );
+    assert_eq!(
+        crate::diagnostics::lines_reported(
+            input,
+            DiagnosticCode::LiteralBlockUnexpectedIndentation
+        ),
+        [4]
     );
 }

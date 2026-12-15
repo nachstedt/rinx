@@ -214,3 +214,21 @@ Because the two directives are genuinely different spellings rather than
 aliases, each accepts only its own options: ``:linenos:`` on a ``.. code::``
 is reported as an unknown option, and so is ``:number-lines:`` on a
 ``.. code-block::``.
+
+Quoted Literal Blocks
+---------------------
+
+A ``::`` need not be followed by an indented block. Lines at the paragraph's
+own indentation that all start with the same punctuation character form a
+literal block too, quote characters included — handy for quoting a mail or a
+shell transcript without re-indenting it:
+
+.. highlight:: none
+
+The reviewer wrote::
+
+> Looks good to me.
+> Ship it once CI is green.
+
+A ``::`` followed by neither is reported as a warning, and the paragraph keeps
+its single colon.

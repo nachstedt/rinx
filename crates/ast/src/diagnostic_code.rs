@@ -269,6 +269,18 @@ diagnostic_codes! {
     /// blank line in between.
     ListEnumeratedNoBlankLine => "list.enumerated-no-blank-line",
 
+    // --- Literal blocks ------------------------------------------------------
+    /// A paragraph ending in `::` followed by neither an indented nor a quoted
+    /// literal block. The paragraph keeps its single `:`, and no literal block
+    /// is built.
+    LiteralBlockExpected => "literal-block.expected",
+    /// A quoted literal block ended by a line not starting with its quote
+    /// character, which is read as the next block instead.
+    LiteralBlockInconsistentQuoting => "literal-block.inconsistent-quoting",
+    /// A quoted literal block ended by an indented line, which is read as a
+    /// block quote instead.
+    LiteralBlockUnexpectedIndentation => "literal-block.unexpected-indentation",
+
     // --- Block quotes --------------------------------------------------------
     /// A block quote ended because a less-indented line followed it directly,
     /// with no blank line in between.
