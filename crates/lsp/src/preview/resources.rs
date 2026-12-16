@@ -7,6 +7,7 @@
 use std::collections::BTreeMap;
 use std::io;
 use std::path::{Path, PathBuf};
+use std::time::SystemTime;
 
 use rinx_renderer::{ImageLocator, image_data_uri, image_media_type};
 
@@ -53,6 +54,8 @@ pub(crate) struct SourceImages<'a> {
     pub(crate) locations: Option<&'a BTreeMap<PathBuf, PathBuf>>,
     /// Reads the bytes of an image the client does not serve.
     pub(crate) read_image: &'a dyn Fn(&Path) -> io::Result<Vec<u8>>,
+    /// Reads when an image the client serves was last modified.
+    pub(crate) image_modified: &'a dyn Fn(&Path) -> io::Result<SystemTime>,
 }
 
 impl SourceImages<'_> {
@@ -75,15 +78,34 @@ impl SourceImages<'_> {
     }
 }
 
+/// `href` with a query naming when its file was `modified`, so the client
+/// loads a changed file anew rather than showing the copy it cached — as VS
+/// Code's Markdown preview versions each local resource. Unknown, or before
+/// the epoch, the address is kept as it is.
+fn versioned(href: String, modified: io::Result<SystemTime>) -> String {
+    let since_epoch = modified
+        .ok()
+        .and_then(|modified| modified.duration_since(SystemTime::UNIX_EPOCH).ok());
+    match since_epoch {
+        Some(since_epoch) => format!("{href}?v={}", since_epoch.as_nanos()),
+        None => href,
+    }
+}
+
 impl ImageLocator for SourceImages<'_> {
     fn image_href(&self, resolved: &Path) -> Option<String> {
         let file = self.file_of(resolved);
-        self.resources.href(&file).or_else(|| self.embedded(&file))
+        match self.resources.href(&file) {
+            Some(href) => Some(versioned(href, (self.image_modified)(&file))),
+            None => self.embedded(&file),
+        }
     }
 }
 
 #[cfg(test)]
 mod tests {
+    use std::time::Duration;
+
     use super::*;
 
     #[test]
@@ -126,9 +148,14 @@ mod tests {
         }
     }
 
+    /// A file system on which no image's modification time can be read.
+    fn no_modified(_: &Path) -> io::Result<SystemTime> {
+        Err(io::Error::new(io::ErrorKind::NotFound, "not found"))
+    }
+
     /// The images of a source root `/work/docs`, served within `folders`,
     /// generated where `locations` say, the file `/work/docs/logo.png`
-    /// holding `PNG` and every other unreadable.
+    /// holding `PNG` and every other unreadable, no modification time known.
     fn images_of<'a>(
         folders: &'a [PathBuf],
         locations: Option<&'a BTreeMap<PathBuf, PathBuf>>,
@@ -139,6 +166,7 @@ mod tests {
             source_root: Path::new("/work/docs"),
             locations,
             read_image,
+            image_modified: &no_modified,
         }
     }
 
@@ -245,5 +273,62 @@ mod tests {
             href.as_deref(),
             Some("https://webview/work/docs/img/logo.png")
         );
+    }
+
+    #[test]
+    fn test_source_images_version_a_served_image_by_its_modification_time() {
+        // Given — an image last modified 1.5 seconds after the epoch
+        let folders = [PathBuf::from("/work")];
+        let read = one_image("/work/docs/logo.png", b"PNG");
+        let modified = |_: &Path| Ok(SystemTime::UNIX_EPOCH + Duration::from_millis(1500));
+        let images = SourceImages {
+            image_modified: &modified,
+            ..images_of(&folders, None, &read)
+        };
+
+        // When
+        let href = images.image_href(Path::new("logo.png"));
+
+        // Then — a changed file is a new address, which no cache holds
+        assert_eq!(
+            href.as_deref(),
+            Some("https://webview/work/docs/logo.png?v=1500000000")
+        );
+    }
+
+    #[test]
+    fn test_versioned_appends_the_nanoseconds_since_the_epoch() {
+        // Given
+        let modified = SystemTime::UNIX_EPOCH + Duration::from_nanos(42);
+
+        // When
+        let href = versioned("https://webview/a.png".to_string(), Ok(modified));
+
+        // Then
+        assert_eq!(href, "https://webview/a.png?v=42");
+    }
+
+    #[test]
+    fn test_versioned_keeps_the_address_without_a_modification_time() {
+        // Given
+        let unknown = no_modified(Path::new("/work/a.png"));
+
+        // When
+        let href = versioned("https://webview/a.png".to_string(), unknown);
+
+        // Then
+        assert_eq!(href, "https://webview/a.png");
+    }
+
+    #[test]
+    fn test_versioned_keeps_the_address_of_a_file_modified_before_the_epoch() {
+        // Given
+        let modified = SystemTime::UNIX_EPOCH - Duration::from_secs(1);
+
+        // When
+        let href = versioned("https://webview/a.png".to_string(), Ok(modified));
+
+        // Then
+        assert_eq!(href, "https://webview/a.png");
     }
 }

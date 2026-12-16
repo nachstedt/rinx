@@ -61,7 +61,11 @@ suite('Preview (e2e)', () => {
         });
         const src = /<img [^>]*src="([^"]*)"/.exec(page)?.[1] ?? '';
         assert.ok(src.startsWith('https://'), page);
-        assert.ok(src.endsWith(workspaceFile('sphinx/logo.svg').path), page);
+        // — versioned by when the file was modified, so an edit is not
+        // shown as the webview cached it
+        const [address, version] = src.split('?v=');
+        assert.ok(address.endsWith(workspaceFile('sphinx/logo.svg').path), page);
+        assert.match(version ?? '', /^\d+$/, page);
     });
 
     test('the preview draws a diagram, with no JVM', async () => {

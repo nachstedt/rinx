@@ -801,9 +801,11 @@ Checked by hand on CPython's `Doc/` over stdio: every image of
 `library/pathlib.rst` and `using/windows.rst` links a file in the source tree.
 
 Not done here: an image outside every workspace folder, or one Bazel
-generates, is not shown (issue #331); an image edited on the disk may show the
-webview's cached copy until the page loads again (issue #332); `:download:`
-links and compiled diagrams keep their site addresses (#40, #24).
+generates, is not shown (issue #331); `:download:` links and compiled diagrams
+keep their site addresses (#40, #24). Since issue #332 a linked image's address
+names when its file was modified (`?v=`), and the panel renders the page again
+when an image of the workspace changes, so an edited image is not shown as the
+webview cached it.
 
 ### 40. Preview navigation ✅ (#335)
 

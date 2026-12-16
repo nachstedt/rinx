@@ -3,6 +3,7 @@ import * as vscode from 'vscode';
 import { SCROLL_SYNC, THROTTLED } from '../../scrollSync';
 import {
     escapeHtml,
+    IMAGE_FILES,
     isExternalHref,
     LatestRequest,
     messagePage,
@@ -22,6 +23,17 @@ import {
 } from '../../preview';
 
 suite('Preview Test Suite', () => {
+    test('IMAGE_FILES: watches every type of image the renderer knows', () => {
+        // Given — the extensions of rinx_renderer's IMAGE_MEDIA_TYPES
+        const extensions = ['svg', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'avif', 'ico', 'bmp'];
+
+        // When
+        const watched = /^\*\*\/\*\.\{(.*)\}$/.exec(IMAGE_FILES)?.[1].split(',');
+
+        // Then
+        assert.deepStrictEqual(watched, extensions);
+    });
+
     test('escapeHtml: escapes what HTML gives a meaning', () => {
         assert.strictEqual(escapeHtml('<a href="x">&</a>'), '&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;');
     });

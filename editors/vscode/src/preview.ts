@@ -8,7 +8,10 @@
 // The page links its stylesheet and images where they lie, under the address
 // the webview serves the file system at (`resourceRoot`), which reaches the
 // workspace folders alone (`localResourceRoots`) — the server links nothing
-// outside them.
+// outside them. A linked image's address names when its file was modified
+// (`?v=`), and the panel asks for the page again whenever an image of the
+// workspace changes, so an image edited on disk is loaded anew rather than
+// shown as the webview cached it.
 //
 // A page is loaded into the webview once; every later page of the same panel
 // is posted to it and swapped into the open document by the script loaded
@@ -86,6 +89,12 @@ export interface PreviewClient {
 export interface PreviewLinkClient {
     sendRequest(method: string, params: PreviewLinkParams): Promise<PreviewLinkResult | null>;
 }
+
+/**
+ * The images of the workspace whose change asks for the page again: those of
+ * a type the renderer knows (`IMAGE_MEDIA_TYPES` in rinx_renderer).
+ */
+export const IMAGE_FILES = '**/*.{svg,png,jpg,jpeg,gif,webp,avif,ico,bmp}';
 
 /** How long after the last edit the page is asked for again. */
 export const PREVIEW_DELAY_MS = 150;
@@ -651,6 +660,13 @@ export class PreviewPanel {
             null,
             this.disposables,
         );
+        // An image edited on disk is linked under a new address, which the
+        // webview loads anew rather than showing the copy it cached.
+        const images = vscode.workspace.createFileSystemWatcher(IMAGE_FILES);
+        images.onDidChange(() => this.scheduleUpdate(), null, this.disposables);
+        images.onDidCreate(() => this.scheduleUpdate(), null, this.disposables);
+        images.onDidDelete(() => this.scheduleUpdate(), null, this.disposables);
+        this.disposables.push(images);
         vscode.window.onDidChangeActiveTextEditor((editor) => this.followEditor(editor), null, this.disposables);
         vscode.workspace.onDidChangeWorkspaceFolders(
             () => {

@@ -903,6 +903,7 @@ impl ServerState {
             source_root: &source_root,
             resources: resource_root.map(|address| ResourceRoot::new(address, &self.folders)),
             read_image: &|path: &Path| std::fs::read(path),
+            image_modified: &|path: &Path| std::fs::metadata(path)?.modified(),
             source_lines: source_map,
         };
         render_preview(document, project.project_index(), &settings, &read)

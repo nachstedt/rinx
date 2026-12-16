@@ -4,6 +4,7 @@
 use std::collections::BTreeMap;
 use std::io;
 use std::path::{Path, PathBuf};
+use std::time::SystemTime;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
@@ -68,6 +69,9 @@ pub struct PreviewSettings<'a> {
     pub resources: Option<ResourceRoot<'a>>,
     /// Reads the bytes of an image the client does not serve, to embed it.
     pub read_image: &'a dyn Fn(&Path) -> io::Result<Vec<u8>>,
+    /// Reads when an image the client serves was last modified, to version
+    /// its address.
+    pub image_modified: &'a dyn Fn(&Path) -> io::Result<SystemTime>,
     /// Where the document's blocks were written, when the page is to name
     /// each one's line.
     pub source_lines: Option<&'a SourceMap>,
@@ -158,6 +162,7 @@ pub fn render_preview(
         source_root: settings.source_root,
         locations: settings.bundled.map(|bundled| &bundled.locations),
         read_image: settings.read_image,
+        image_modified: settings.image_modified,
     });
     let output = rinx_renderer::render_with_page_assets(
         document,
@@ -224,6 +229,7 @@ pub fn render_preview_alone(
         source_root: Path::new(""),
         resources: None,
         read_image: &no_image,
+        image_modified: &no_modification_time,
         source_lines,
     };
     render_preview(document, &index, &settings, read)
@@ -235,6 +241,18 @@ fn no_image(path: &Path) -> io::Result<Vec<u8>> {
         io::ErrorKind::NotFound,
         format!(
             "`{}` is not read for a page served no files",
+            path.display()
+        ),
+    ))
+}
+
+/// Knows no image's modification time: a page no client serves files to
+/// versions no address.
+fn no_modification_time(path: &Path) -> io::Result<SystemTime> {
+    Err(io::Error::new(
+        io::ErrorKind::NotFound,
+        format!(
+            "`{}` is not versioned for a page served no files",
             path.display()
         ),
     ))
@@ -329,6 +347,7 @@ mod tests {
             source_root: Path::new("/work"),
             resources: resource_root.map(|address| ResourceRoot::new(address, &folders)),
             read_image: &image_disk(&[]),
+            image_modified: &no_modification_time,
             source_lines: None,
         };
         render_preview(&document, &index, &settings, &disk(files))
@@ -369,6 +388,7 @@ mod tests {
             source_root: Path::new("/work"),
             resources: Some(ResourceRoot::new("https://webview/", folders)),
             read_image: &image_disk(images),
+            image_modified: &no_modification_time,
             source_lines: None,
         };
         render_preview(&document, &index, &settings, &disk(&[])).unwrap()
@@ -387,6 +407,18 @@ mod tests {
     }
 
     #[test]
+    fn test_no_modification_time_knows_none() {
+        // Given
+        let path = Path::new("/work/logo.png");
+
+        // When
+        let modified = no_modification_time(path);
+
+        // Then
+        assert_eq!(modified.unwrap_err().kind(), io::ErrorKind::NotFound);
+    }
+
+    #[test]
     fn test_render_preview_names_each_blocks_line_given_the_source_map() {
         // Given
         let parsed = rinx_parser::parse("index.rst", DOCUMENT, &rinx_parser::ParseCtx::default());
@@ -399,6 +431,7 @@ mod tests {
             source_root: Path::new("/work"),
             resources: None,
             read_image: &no_image,
+            image_modified: &no_modification_time,
             source_lines: Some(&parsed.source_map),
         };
 

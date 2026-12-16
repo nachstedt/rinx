@@ -184,6 +184,42 @@ fn test_preview_links_an_image_where_it_lies_under_the_resource_root() {
 }
 
 #[test]
+fn test_preview_versions_an_image_on_disk_by_its_modification_time() {
+    // Given — the image exists, so it was last modified at some time
+    let page = "Intro\n=====\n\n.. image:: logo.png\n";
+    let (workspace, mut state) = scanned(
+        "preview_image_version",
+        &[
+            ("docs/conf.py", "project = 'Images'\n"),
+            ("docs/index.rst", INDEX),
+            ("docs/guide/intro.rst", page),
+            ("docs/guide/logo.png", "PNG"),
+        ],
+    );
+    handle_notification(&mut state, workspace.open("docs/guide/intro.rst", page));
+    let mut request = preview(workspace.uri("docs/guide/intro.rst"));
+    request.params["resourceRoot"] = serde_json::json!("https://webview/");
+
+    // When
+    let response = handle_request(&mut state, request);
+
+    // Then — the address changes with the file, so no stale copy is shown
+    let image = workspace.uri("docs/guide/logo.png");
+    let modified = std::fs::metadata(workspace.root.join("docs/guide/logo.png"))
+        .and_then(|metadata| metadata.modified())
+        .unwrap()
+        .duration_since(std::time::SystemTime::UNIX_EPOCH)
+        .unwrap()
+        .as_nanos();
+    let src = format!(
+        "src=\"https://webview{}?v={modified}\"",
+        image.path().as_str()
+    );
+    let page = page_of(&response);
+    assert!(page.contains(&src), "{page}");
+}
+
+#[test]
 fn test_preview_links_an_image_into_the_site_without_a_resource_root() {
     // Given
     let page = "Intro\n=====\n\n.. image:: logo.png\n";
