@@ -21,7 +21,7 @@ use crate::object_type::StdObjectType;
 /// would serialize as `{"py":"class"}`, and `serde_json` rejects non-string
 /// map keys — the hand-written impl renders/parses the flat `"py:class"`
 /// form instead, which both stays a valid map key and matches the
-/// `domain:objtype` shape used elsewhere (e.g. [`crate::object_naming::build_domain_object_key`]).
+/// `domain:objtype` shape used elsewhere (e.g. [`crate::object_naming::domain_object_anchor`]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum ObjectType {
     Py(PyObjectType),
@@ -79,7 +79,7 @@ impl ObjectType {
     /// `as_str()` alone is ambiguous between domains that happen to share an
     /// object-type name (though today only `function` does: `py:function`
     /// vs `c:function`). Distinct from
-    /// [`crate::object_naming::build_domain_object_key`]'s
+    /// [`crate::object_naming::domain_object_anchor`]'s
     /// `"domain:objtype:name"` anchor-key form, which additionally includes
     /// a specific object's name.
     #[must_use]

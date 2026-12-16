@@ -32,8 +32,8 @@ Both :exc:`Fault` and :class:`Fault` refer to the same object.
         "expected no broken links, got {:?}",
         output.broken_links
     );
-    assert!(output.html.contains("<dt id=\"py:class:fault\">"));
-    assert_eq!(output.html.matches("#py:class:fault\"").count(), 2);
+    assert!(output.html.contains("<dt id=\"py:class:Fault\">"));
+    assert_eq!(output.html.matches("#py:class:Fault\"").count(), 2);
 }
 
 #[test]
@@ -58,8 +58,8 @@ Use :class:`Fault` to catch it.
         "expected no broken links, got {:?}",
         output.broken_links
     );
-    assert!(output.html.contains("<dt id=\"py:exception:fault\">"));
-    assert!(output.html.contains("#py:exception:fault\""));
+    assert!(output.html.contains("<dt id=\"py:exception:Fault\">"));
+    assert!(output.html.contains("#py:exception:Fault\""));
 }
 
 #[test]
@@ -98,12 +98,12 @@ Invalidate the cache via :meth:`ZoneInfo.clear_cache`.
     assert!(
         output
             .html
-            .contains("<dt id=\"py:method:zoneinfo.zoneinfo.clear_cache\">")
+            .contains("<dt id=\"py:method:zoneinfo.ZoneInfo.clear_cache\">")
     );
     assert!(
         output
             .html
-            .contains("#py:method:zoneinfo.zoneinfo.clear_cache\"")
+            .contains("#py:method:zoneinfo.ZoneInfo.clear_cache\"")
     );
     // And — the `classmethod` prefix label is rendered, from the forced flag.
     assert!(
@@ -180,9 +180,9 @@ See :meth:`Traits.register` for details.
     assert!(
         output
             .html
-            .contains("<dt id=\"py:method:traits.register\">")
+            .contains("<dt id=\"py:method:Traits.register\">")
     );
-    assert!(output.html.contains("#py:method:traits.register\""));
+    assert!(output.html.contains("#py:method:Traits.register\""));
     assert!(
         output
             .html

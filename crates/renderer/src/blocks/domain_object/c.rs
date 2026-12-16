@@ -49,8 +49,8 @@ pub(super) fn render_cmdoption(
             &qualified_names[..]
         };
         for (spec_index, qualified_name) in anchored_names.iter().enumerate() {
-            let key = rinx_ast::build_domain_object_key(object_type, qualified_name);
-            let id_attr = html_escape::encode_double_quoted_attribute(key.as_str());
+            let anchor = rinx_ast::domain_object_anchor(object_type, qualified_name);
+            let id_attr = html_escape::encode_double_quoted_attribute(&anchor);
             if spec_index == 0 {
                 let _ = write!(dt_open, " id=\"{id_attr}\"");
             } else {
@@ -123,7 +123,7 @@ mod tests {
 
         // Then
         assert!(result.contains("<dl class=\"c macro\">"));
-        assert!(result.contains("<dt id=\"c:macro:max\">"));
+        assert!(result.contains("<dt id=\"c:macro:MAX\">"));
         assert!(result.contains("<code class=\"sig-name\">MAX(a, b)</code>"));
     }
     #[test]
@@ -152,9 +152,9 @@ mod tests {
         // Then — the struct's own anchor, and the nested member auto-qualified
         // against it, agreeing with what the analyzer would index.
         assert!(result.contains("<dl class=\"c struct\">"));
-        assert!(result.contains("<dt id=\"c:struct:data\">"));
+        assert!(result.contains("<dt id=\"c:struct:Data\">"));
         assert!(result.contains("<dl class=\"c member\">"));
-        assert!(result.contains("<dt id=\"c:member:data.count\">"));
+        assert!(result.contains("<dt id=\"c:member:Data.count\">"));
         assert!(result.contains("<code class=\"sig-name\">int count</code>"));
     }
     #[test]
@@ -176,7 +176,7 @@ mod tests {
 
         // Then
         assert!(result.contains("<dl class=\"c union\">"));
-        assert!(result.contains("<dt id=\"c:union:number\">"));
+        assert!(result.contains("<dt id=\"c:union:Number\">"));
     }
     #[test]
     fn test_render_formats_c_member_domain_object_flat_dotted_signature() {
@@ -197,7 +197,7 @@ mod tests {
 
         // Then
         assert!(result.contains("<dl class=\"c member\">"));
-        assert!(result.contains("<dt id=\"c:member:pytypeobject.tp_bases\">"));
+        assert!(result.contains("<dt id=\"c:member:PyTypeObject.tp_bases\">"));
         assert!(result.contains("<code class=\"sig-name\">PyObject *PyTypeObject.tp_bases</code>"));
     }
     #[test]
@@ -232,9 +232,9 @@ mod tests {
 
         // Then
         assert!(result.contains("<dl class=\"c type\">"));
-        assert!(result.contains("<dt id=\"c:type:pymemallocatordomain\">"));
+        assert!(result.contains("<dt id=\"c:type:PyMemAllocatorDomain\">"));
         assert!(result.contains("<dl class=\"c macro\">"));
-        assert!(result.contains("<dt id=\"c:macro:pymemallocatordomain.pymem_domain_raw\">"));
+        assert!(result.contains("<dt id=\"c:macro:PyMemAllocatorDomain.PYMEM_DOMAIN_RAW\">"));
     }
     #[test]
     fn test_render_formats_c_function_nested_in_py_class_is_not_qualified_by_it() {
@@ -305,9 +305,9 @@ mod tests {
 
         // Then
         assert!(result.contains("<dl class=\"c type\">"));
-        assert!(result.contains("<dt id=\"c:type:data\">"));
+        assert!(result.contains("<dt id=\"c:type:Data\">"));
         assert!(result.contains("<dl class=\"c member\">"));
-        assert!(result.contains("<dt id=\"c:member:data.count\">"));
+        assert!(result.contains("<dt id=\"c:member:Data.count\">"));
     }
     #[test]
     fn test_render_formats_c_type_domain_object_typedef_alias_signature() {
@@ -352,7 +352,7 @@ mod tests {
         let result = render_doc(&doc);
 
         // Then
-        assert!(result.contains("<dt id=\"c:type:py_tracefunc\">"));
+        assert!(result.contains("<dt id=\"c:type:Py_tracefunc\">"));
         assert!(!result.contains("<dt id=\"c:type:int\">"));
         assert!(result.contains(
             "<code class=\"sig-name\">int (*Py_tracefunc)(PyObject *obj, int what)</code>"
@@ -376,7 +376,7 @@ mod tests {
         let result = render_doc(&doc);
 
         // Then
-        assert!(!result.contains("id=\"c:type:hidden\""));
+        assert!(!result.contains("id=\"c:type:Hidden\""));
         assert!(result.contains("<code class=\"sig-name\">Hidden</code>"));
     }
 }
@@ -462,7 +462,7 @@ mod pipeline_tests {
         let output = render(&doc, &index, &doc.path);
 
         // Then
-        assert!(output.html.contains("<dt id=\"std:cmdoption:dis.-o\">"));
+        assert!(output.html.contains("<dt id=\"std:cmdoption:dis.-O\">"));
     }
     #[test]
     fn test_render_cmdoption_with_no_index_has_no_anchor() {

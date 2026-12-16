@@ -78,6 +78,7 @@ details of a single construct belong in its ADR.
 
 - Read the reference implementation's actual source, and transcribe its tables rather than re-deriving them from memory.
 - Reproduce its observable outcome rather than its literal operation, since your own normalizing types can turn its miss into a hit.
+- Normalize a name only the way the reference implementation does for that namespace, giving each namespace its own key type, so names it tells apart never collide.
 - Fix a deviation for every construct that shares its cause, not only the one reported, checking each against the reference implementation's actual output.
 - Keep its default for anything that changes rendered output, so adopting the tool never alters a site that did not ask for it.
 - Deviate deliberately where it is silently permissive or discards what the source expressed, and comment why so nobody "fixes" it back.

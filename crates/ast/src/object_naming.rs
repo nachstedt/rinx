@@ -8,7 +8,6 @@
 //! from inside it.
 
 use crate::object_type::ObjectType;
-use crate::target_name::TargetName;
 
 /// Extracts the referenceable name from a `py:*` domain object signature.
 ///
@@ -77,17 +76,21 @@ pub fn extract_option_name(spec: &str) -> String {
     format!("{sigil}{}", &rest[..flag_body_len])
 }
 
-/// Builds the qualified [`TargetName`] key shared by domain object
-/// registration (analyzer) and cross-reference resolution (renderer), so
-/// both always agree on the key for the same object.
+/// The `id` a domain object's definition renders with, and so the fragment
+/// every link to it uses — `domain:objtype:name`, e.g. `py:class:pkg.Greeter`.
+///
+/// One function shared by the definition, a reference, the general index, the
+/// module index and the written `objects.inv`, so none can point somewhere the
+/// others do not. The name keeps its case: `-X` and `-x` are two options, and
+/// two objects must not share one `id`.
 #[must_use]
-pub fn build_domain_object_key(object_type: ObjectType, name: &str) -> TargetName {
-    TargetName::new(&format!(
+pub fn domain_object_anchor(object_type: ObjectType, name: &str) -> String {
+    format!(
         "{}:{}:{}",
         object_type.domain().as_str(),
         object_type.as_str(),
         name
-    ))
+    )
 }
 
 #[cfg(test)]
@@ -352,57 +355,57 @@ mod tests {
     }
 
     #[test]
-    fn test_build_domain_object_key_produces_expected_format() {
+    fn test_domain_object_anchor_produces_expected_format() {
         // Given
         let object_type = ObjectType::Py(PyObjectType::Function);
         let name = "foo";
 
         // When
-        let key = build_domain_object_key(object_type, name);
+        let anchor = domain_object_anchor(object_type, name);
 
         // Then
-        assert_eq!(key.as_str(), "py:function:foo");
+        assert_eq!(anchor, "py:function:foo");
     }
 
     #[test]
-    fn test_build_domain_object_key_distinguishes_domains() {
+    fn test_domain_object_anchor_distinguishes_domains() {
         // Given
         let py_type = ObjectType::Py(PyObjectType::Function);
         let c_type = ObjectType::C(CObjectType::Function);
         let name = "foo";
 
         // When
-        let py_key = build_domain_object_key(py_type, name);
-        let c_key = build_domain_object_key(c_type, name);
+        let py_key = domain_object_anchor(py_type, name);
+        let c_key = domain_object_anchor(c_type, name);
 
         // Then
         assert_ne!(py_key, c_key);
     }
 
     #[test]
-    fn test_build_domain_object_key_for_module() {
+    fn test_domain_object_anchor_for_module() {
         // Given
         let object_type = ObjectType::Py(PyObjectType::Module);
         let name = "mypackage.mymodule";
 
         // When
-        let key = build_domain_object_key(object_type, name);
+        let anchor = domain_object_anchor(object_type, name);
 
         // Then
-        assert_eq!(key.as_str(), "py:module:mypackage.mymodule");
+        assert_eq!(anchor, "py:module:mypackage.mymodule");
     }
 
     #[test]
-    fn test_build_domain_object_key_for_data_is_shared_by_data_and_const_roles() {
+    fn test_domain_object_anchor_for_data_is_shared_by_data_and_const_roles() {
         // Given
         let object_type = ObjectType::Py(PyObjectType::Data);
         let name = "DEFAULT_TIMEOUT";
 
         // When — both `:py:data:` and `:py:const:` resolve to the same
         // `ObjectType`, so both must build this same key.
-        let key = build_domain_object_key(object_type, name);
+        let anchor = domain_object_anchor(object_type, name);
 
-        // Then — `TargetName` normalizes to lowercase.
-        assert_eq!(key.as_str(), "py:data:default_timeout");
+        // Then — the name keeps its case
+        assert_eq!(anchor, "py:data:DEFAULT_TIMEOUT");
     }
 }

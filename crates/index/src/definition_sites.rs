@@ -10,7 +10,7 @@
 
 use std::collections::BTreeMap;
 
-use rinx_ast::{EntityId, ObjectType, Position, SectionId, TargetName};
+use rinx_ast::{EntityId, ObjectName, ObjectType, Position, SectionId, TargetName};
 
 /// What a definition is, as the index names it: the key a lookup by the
 /// index's own maps arrives with.
@@ -23,7 +23,7 @@ pub enum DefinitionKey {
     Term(TargetName),
     /// A domain object of one type — a key of
     /// [`crate::ProjectIndex::domain_objects`] and one of its types.
-    Object(ObjectType, TargetName),
+    Object(ObjectType, ObjectName),
     /// A `.. math::` `:label:` — a key of [`crate::ProjectIndex::equations`].
     Equation(TargetName),
     /// An entity — a key of [`crate::ProjectIndex::entities`].

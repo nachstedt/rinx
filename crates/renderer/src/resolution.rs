@@ -7,9 +7,12 @@
 //! `:any:` alike; [`any`] resolves `:any:` by asking all three, and the index,
 //! about every kind of target at once. The first two are built once per page,
 //! and all are read from [`crate::blocks`] and [`crate::inline`] alike, which
-//! is why they live here rather than inside either tree.
+//! is why they live here rather than inside either tree. [`case_folded`] is
+//! what the first two consult once a reference has missed, to tell its author
+//! the name differs only in case.
 
 mod any;
+mod case_folded;
 mod document;
 mod domain_object;
 mod entity;

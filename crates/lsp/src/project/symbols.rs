@@ -50,7 +50,6 @@ impl DocumentSymbols {
         let sites = analysis.definition_sites();
         let titles = section_titles(document);
         let terms = term_spellings(document);
-        let fragment = analysis.index_fragment();
         // An entity is a label too, recorded at the same site; every
         // reference to it names the entity, so it is listed once, as one.
         let entity_labels: BTreeMap<TargetName, Position> = sites
@@ -79,10 +78,9 @@ impl DocumentSymbols {
                             .to_string(),
                         SymbolKind::ENUM_MEMBER,
                     ),
-                    DefinitionKey::Object(object_type, name) => (
-                        fragment.domain_object_spelling(name).to_string(),
-                        symbol_kind(*object_type),
-                    ),
+                    DefinitionKey::Object(object_type, name) => {
+                        (name.as_str().to_string(), symbol_kind(*object_type))
+                    }
                     DefinitionKey::Equation(name) => {
                         (name.as_str().to_string(), SymbolKind::NUMBER)
                     }

@@ -44,7 +44,7 @@ fn test_render_resolves_bare_reference_after_current_module_directive() {
     assert!(
         output
             .html
-            .contains("href=\"../library/enum.html#py:class:enum.enum\"")
+            .contains("href=\"../library/enum.html#py:class:enum.Enum\"")
     );
 }
 #[test]
@@ -137,11 +137,11 @@ fn test_render_c_namespace_null_inside_c_type_body_unqualifies_nested_macro_anch
     let output = render(&doc, &index, &doc.path);
 
     // Then
-    assert!(output.html.contains("<dt id=\"c:macro:pymem_domain_raw\">"));
+    assert!(output.html.contains("<dt id=\"c:macro:PYMEM_DOMAIN_RAW\">"));
     assert!(
         !output
             .html
-            .contains("c:macro:pymemallocatordomain.pymem_domain_raw")
+            .contains("c:macro:PyMemAllocatorDomain.PYMEM_DOMAIN_RAW")
     );
 }
 #[test]

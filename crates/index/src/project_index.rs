@@ -4,7 +4,7 @@ use crate::{
     EntityFieldHistory, EntityRecord, EntityUpdateRecord, EquationLocation, ExternalInventory,
     GenIndexEntry, GenIndexRedirect, ModuleEntry, NumberingStep, NumrefTarget,
 };
-use rinx_ast::{AttributeValue, EntityId, ObjectType, SectnumOptions, TargetName};
+use rinx_ast::{AttributeValue, EntityId, ObjectName, ObjectType, SectnumOptions, TargetName};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -92,26 +92,20 @@ pub struct ProjectIndex {
     /// Sphinx treats as mutually aliasable for the same name (see
     /// [`ObjectType::role_alias_candidates`]) — e.g. `CPython` documents
     /// `Fault` via `.. class::` but references it via `:exc:`.
-    #[serde(default)]
-    pub domain_objects: BTreeMap<TargetName, BTreeMap<ObjectType, String>>,
-    /// Each `domain_objects` key as its definition spelled it.
     ///
-    /// The key is a [`TargetName`], which lowercases, and that is right for
-    /// resolving a reference but wrong for anything *publishing* the name: a
-    /// written `objects.inv` must say `pkg.Greeter`, since Sphinx resolves a
-    /// Python name case-sensitively against it. Written by
-    /// [`Self::insert_domain_object`] alone, so the two maps cannot disagree
-    /// about which names exist.
+    /// The key is an [`ObjectName`], the name as its definition spelled it:
+    /// Sphinx keys these names case-sensitively, so `PyObject_Malloc` and
+    /// `PyObject_MALLOC` are two objects, and a written `objects.inv` names
+    /// each as it was written.
     #[serde(default)]
-    pub domain_object_spellings: BTreeMap<TargetName, String>,
+    pub domain_objects: BTreeMap<ObjectName, BTreeMap<ObjectType, String>>,
     /// Every indexed `.. py:module::`, keyed like `domain_objects` so a
-    /// resolved `:mod:` finds its entry by the name it resolved to; the
-    /// spelling to show comes from [`Self::domain_object_spelling`].
+    /// resolved `:mod:` finds its entry by the name it resolved to.
     /// Per-document data, merged last-writer-wins like `domain_objects`. A
     /// module written with `:no-index:` is absent, as it is from Sphinx's own
     /// `modules`.
     #[serde(default)]
-    pub modules: BTreeMap<TargetName, ModuleEntry>,
+    pub modules: BTreeMap<ObjectName, ModuleEntry>,
     /// Entries for the site-wide general index page, accumulated (not
     /// deduplicated) across every document — the same term legitimately
     /// appearing from multiple locations is expected, not an error.
@@ -221,11 +215,8 @@ impl ProjectIndex {
         qualified_name: &str,
         doc_path: impl Into<String>,
     ) {
-        let key = TargetName::new(qualified_name);
-        self.domain_object_spellings
-            .insert(key.clone(), qualified_name.to_string());
         self.domain_objects
-            .entry(key)
+            .entry(ObjectName::new(qualified_name))
             .or_default()
             .insert(object_type, doc_path.into());
     }
@@ -259,15 +250,6 @@ impl ProjectIndex {
     #[must_use]
     pub fn document_title(&self, doc_path: &str) -> Option<&str> {
         self.document_titles.get(doc_path).map(String::as_str)
-    }
-
-    /// A domain object's name as its definition spelled it, falling back to
-    /// the normalized key for an index written before spellings were kept.
-    #[must_use]
-    pub fn domain_object_spelling<'a>(&'a self, key: &'a TargetName) -> &'a str {
-        self.domain_object_spellings
-            .get(key)
-            .map_or(key.as_str(), String::as_str)
     }
 
     /// The current value of one attribute on one entity, after every applied
@@ -381,8 +363,6 @@ impl ProjectIndex {
         self.documents.extend(other.documents);
         self.document_outlines.extend(other.document_outlines);
         self.toctrees.extend(other.toctrees);
-        self.domain_object_spellings
-            .extend(other.domain_object_spellings);
         self.genindex_entries.extend(other.genindex_entries);
         self.genindex_redirects.extend(other.genindex_redirects);
         self.sectnum.extend(other.sectnum);
@@ -404,10 +384,10 @@ impl ProjectIndex {
     fn merge_domain_objects(
         &mut self,
         contested: &mut AmbiguousDefinitions,
-        mut incoming: BTreeMap<TargetName, BTreeMap<ObjectType, String>>,
-        mut incoming_contested: BTreeMap<TargetName, BTreeMap<ObjectType, BTreeSet<String>>>,
+        mut incoming: BTreeMap<ObjectName, BTreeMap<ObjectType, String>>,
+        mut incoming_contested: BTreeMap<ObjectName, BTreeMap<ObjectType, BTreeSet<String>>>,
     ) {
-        let names: BTreeSet<TargetName> = incoming
+        let names: BTreeSet<ObjectName> = incoming
             .keys()
             .chain(incoming_contested.keys())
             .cloned()
@@ -453,7 +433,7 @@ mod tests {
         let object_type = ObjectType::from_directive_name(domain, objtype_str)?;
         index
             .domain_objects
-            .get(&TargetName::new(name))?
+            .get(&ObjectName::new(name))?
             .get(&object_type)
     }
 
@@ -620,14 +600,14 @@ mod tests {
         let mut stale = ProjectIndex::default();
         stale
             .modules
-            .insert(TargetName::new("abc"), ModuleEntry::new("library/abc.rst"));
+            .insert(ObjectName::new("abc"), ModuleEntry::new("library/abc.rst"));
         stale.modules.insert(
-            TargetName::new("zlib"),
+            ObjectName::new("zlib"),
             ModuleEntry::new("library/zlib.rst"),
         );
         let mut fresh = ProjectIndex::default();
         fresh.modules.insert(
-            TargetName::new("abc"),
+            ObjectName::new("abc"),
             ModuleEntry {
                 synopsis: Some("Abstract base classes.".to_string()),
                 ..ModuleEntry::new("library/abc.rst")
@@ -639,10 +619,10 @@ mod tests {
 
         // Then — the fresh entry wins, the untouched one is kept
         assert_eq!(
-            stale.modules[&TargetName::new("abc")].synopsis.as_deref(),
+            stale.modules[&ObjectName::new("abc")].synopsis.as_deref(),
             Some("Abstract base classes.")
         );
-        assert!(stale.modules.contains_key(&TargetName::new("zlib")));
+        assert!(stale.modules.contains_key(&ObjectName::new("zlib")));
     }
 
     #[test]
@@ -818,7 +798,7 @@ mod tests {
         );
         assert_eq!(
             first.ambiguous_definitions.domain_object(
-                &TargetName::new("bytearray"),
+                &ObjectName::new("bytearray"),
                 ObjectType::Py(PyObjectType::Class)
             ),
             Some(&BTreeSet::from(["a.rst".to_string(), "b.rst".to_string()]))
@@ -831,7 +811,7 @@ mod tests {
             let mut index = ProjectIndex::default();
             index.insert_domain_object(ObjectType::Py(PyObjectType::Module), "os", doc);
             index.modules.insert(
-                TargetName::new("os"),
+                ObjectName::new("os"),
                 crate::ModuleEntry {
                     doc_path: doc.to_string(),
                     synopsis: None,
@@ -892,7 +872,7 @@ mod tests {
     }
 
     #[test]
-    fn test_insert_domain_object_keeps_the_written_spelling() {
+    fn test_insert_domain_object_keys_by_the_written_spelling() {
         // Given
         let mut index = ProjectIndex::default();
 
@@ -904,40 +884,92 @@ mod tests {
         );
 
         // Then
-        let key = TargetName::new("pkg.Greeter");
-        assert!(index.domain_objects.contains_key(&key));
-        assert_eq!(index.domain_object_spelling(&key), "pkg.Greeter");
-    }
-
-    #[test]
-    fn test_domain_object_spelling_falls_back_to_the_key() {
-        // Given — an index deserialized from before spellings were kept
-        let index = ProjectIndex::default();
-        let key = TargetName::new("pkg.Greeter");
-
-        // When / Then
-        assert_eq!(index.domain_object_spelling(&key), "pkg.greeter");
-    }
-
-    #[test]
-    fn test_merge_carries_domain_object_spellings() {
-        // Given
-        let mut stale = ProjectIndex::default();
-        let mut fresh = ProjectIndex::default();
-        fresh.insert_domain_object(
-            ObjectType::Py(rinx_ast::PyObjectType::Function),
-            "pkg.Helper",
-            "api.rst",
+        assert!(
+            index
+                .domain_objects
+                .contains_key(&ObjectName::new("pkg.Greeter"))
         );
+        assert!(
+            !index
+                .domain_objects
+                .contains_key(&ObjectName::new("pkg.greeter"))
+        );
+    }
+
+    #[test]
+    fn test_insert_domain_object_keeps_names_differing_only_in_case_apart() {
+        // Given — CPython's `c-api/allocation.rst` and `c-api/memory.rst`
+        let mut index = ProjectIndex::default();
 
         // When
-        stale.merge(fresh);
+        index.insert_domain_object(
+            ObjectType::C(CObjectType::Macro),
+            "PyObject_MALLOC",
+            "c-api/allocation.rst",
+        );
+        index.insert_domain_object(
+            ObjectType::C(CObjectType::Function),
+            "PyObject_Malloc",
+            "c-api/memory.rst",
+        );
 
         // Then
         assert_eq!(
-            stale.domain_object_spelling(&TargetName::new("pkg.helper")),
-            "pkg.Helper"
+            lookup_domain_object(&index, "c:macro:PyObject_MALLOC"),
+            Some(&"c-api/allocation.rst".to_string())
         );
+        assert_eq!(
+            lookup_domain_object(&index, "c:function:PyObject_Malloc"),
+            Some(&"c-api/memory.rst".to_string())
+        );
+        assert_eq!(
+            lookup_domain_object(&index, "c:function:PyObject_MALLOC"),
+            None
+        );
+    }
+
+    #[test]
+    fn test_merge_does_not_contest_options_differing_only_in_case() {
+        // Given — `python -X` and `python -x`, written in two documents
+        let option = ObjectType::Std(rinx_ast::StdObjectType::Cmdoption);
+        let mut index = ProjectIndex::default();
+        index.insert_domain_object(option, "-X", "a.rst");
+        let mut other = ProjectIndex::default();
+        other.insert_domain_object(option, "-x", "b.rst");
+
+        // When
+        index.merge(other);
+
+        // Then
+        assert!(index.ambiguous_definitions.is_empty());
+        assert_eq!(index.domain_objects.len(), 2);
+    }
+
+    #[test]
+    fn test_merge_of_names_differing_in_case_does_not_depend_on_order() {
+        // Given
+        let document = |object_type, name, doc_path| {
+            let mut index = ProjectIndex::default();
+            index.insert_domain_object(object_type, name, doc_path);
+            index
+        };
+        let first = || document(ObjectType::C(CObjectType::Macro), "PyObject_FREE", "a.rst");
+        let second = || {
+            document(
+                ObjectType::C(CObjectType::Function),
+                "PyObject_Free",
+                "b.rst",
+            )
+        };
+
+        // When
+        let mut forward = first();
+        forward.merge(second());
+        let mut backward = second();
+        backward.merge(first());
+
+        // Then
+        assert_eq!(forward, backward);
     }
 
     #[test]

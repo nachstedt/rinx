@@ -35,9 +35,10 @@
 //!    each peel — stopping at the first hit.
 //! 4. Otherwise: unresolved.
 
-use rinx_ast::{InventorySelector, ObjectType, StdObjectType, TargetName};
+use rinx_ast::{InventorySelector, ObjectName, ObjectType, StdObjectType};
 use rinx_index::{ExternalInventory, ProjectIndex};
 
+use super::case_folded::CaseFoldedNames;
 use super::external::OPTION_ENTRY_TYPE;
 use super::{ExternalHit, resolve_external};
 
@@ -62,11 +63,16 @@ pub(crate) enum OptionResolution<'a> {
 /// Resolves `:option:` references against one [`ProjectIndex`].
 pub(crate) struct OptionResolver<'a> {
     index: &'a ProjectIndex,
+    /// Lazily derived: only a reference that missed asks it.
+    case_folded: CaseFoldedNames<'a>,
 }
 
 impl<'a> OptionResolver<'a> {
     pub(crate) fn new(index: &'a ProjectIndex) -> Self {
-        Self { index }
+        Self {
+            index,
+            case_folded: CaseFoldedNames::new(index),
+        }
     }
 
     /// The other sites' inventories this resolver searches after its own
@@ -103,29 +109,38 @@ impl<'a> OptionResolver<'a> {
         ambient_program: Option<&str>,
         target: &str,
     ) -> Option<OptionResolution<'a>> {
-        if let Some(resolution) = self.lookup(ambient_program, target) {
-            return Some(resolution);
+        local_candidates(ambient_program, target)
+            .into_iter()
+            .find_map(|qualified_name| self.lookup(qualified_name))
+    }
+
+    /// The options of this site a reference to `target` would have resolved
+    /// to had it matched case — `-X` for a `-x` no `.. option::` defines.
+    ///
+    /// Searches [`Self::resolve_local`]'s candidates in its order and
+    /// answers with the first that has any. Empty for an `:external:`
+    /// reference, which never searches this site.
+    pub(crate) fn case_variants(
+        &self,
+        ambient_program: Option<&str>,
+        target: &str,
+        selector: &InventorySelector,
+    ) -> Vec<String> {
+        if !selector.allows_local() {
+            return Vec::new();
         }
-        if ambient_program.is_some()
-            && let Some(resolution) = self.lookup(None, target)
-        {
-            return Some(resolution);
-        }
-        if target.contains(char::is_whitespace) {
-            let words: Vec<&str> = target.split_whitespace().collect();
-            let mut accumulated = String::new();
-            for (i, word) in words.iter().enumerate().take(words.len() - 1) {
-                if i > 0 {
-                    accumulated.push('-');
-                }
-                accumulated.push_str(word);
-                let remainder = words[i + 1..].join(" ");
-                if let Some(resolution) = self.lookup(Some(&accumulated), &remainder) {
-                    return Some(resolution);
-                }
-            }
-        }
-        None
+        local_candidates(ambient_program, target)
+            .iter()
+            .map(|candidate| {
+                self.case_folded
+                    .other_spellings(candidate)
+                    .into_iter()
+                    .filter(|spelling| self.lookup(spelling.as_str().to_string()).is_some())
+                    .map(|spelling| spelling.as_str().to_string())
+                    .collect::<Vec<_>>()
+            })
+            .find(|spellings| !spellings.is_empty())
+            .unwrap_or_default()
     }
 
     /// Searches the other sites' inventories, which list a program's option
@@ -152,16 +167,11 @@ impl<'a> OptionResolver<'a> {
             .or_else(|| resolve_external(inventories, &entry_types, target, selector))
     }
 
-    /// Looks up one exact `(program, optname)` pair, qualified exactly like
-    /// [`rinx_scope::ProgramScope::qualify`] so a lookup here and a
-    /// definition's index key can never disagree about the key shape.
-    fn lookup(&self, program: Option<&str>, optname: &str) -> Option<OptionResolution<'a>> {
-        let qualified_name = match program {
-            Some(program) => format!("{program}.{optname}"),
-            None => optname.to_string(),
-        };
+    /// Looks up one option by its program-qualified name — defined, or
+    /// contested by several documents.
+    fn lookup(&self, qualified_name: String) -> Option<OptionResolution<'a>> {
         let object_type = ObjectType::Std(StdObjectType::Cmdoption);
-        let name = TargetName::new(&qualified_name);
+        let name = ObjectName::new(&qualified_name);
         if let Some(documents) = self
             .index
             .ambiguous_definitions
@@ -183,9 +193,106 @@ impl<'a> OptionResolver<'a> {
     }
 }
 
+/// The program-qualified names a reference to `target` written under
+/// `ambient_program` tries, in the order of steps 1 to 3 above — qualified
+/// exactly like [`rinx_scope::ProgramScope::qualify`], so a lookup and a
+/// definition's index key can never disagree about the key shape.
+fn local_candidates(ambient_program: Option<&str>, target: &str) -> Vec<String> {
+    let qualify = |program: Option<&str>, optname: &str| match program {
+        Some(program) => format!("{program}.{optname}"),
+        None => optname.to_string(),
+    };
+    let mut candidates = vec![qualify(ambient_program, target)];
+    if ambient_program.is_some() {
+        candidates.push(qualify(None, target));
+    }
+    let words: Vec<&str> = target.split_whitespace().collect();
+    let mut accumulated = String::new();
+    for (i, word) in words.iter().enumerate().take(words.len().saturating_sub(1)) {
+        if i > 0 {
+            accumulated.push('-');
+        }
+        accumulated.push_str(word);
+        candidates.push(qualify(Some(&accumulated), &words[i + 1..].join(" ")));
+    }
+    candidates
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_local_candidates_tries_ambient_program_then_bare_then_peeled_programs() {
+        // Given — `:option:`-m py_compile --quiet`` under `.. program:: python`
+        let target = "python -m py_compile --quiet";
+
+        // When
+        let candidates = local_candidates(Some("dis"), target);
+
+        // Then
+        assert_eq!(
+            candidates,
+            vec![
+                "dis.python -m py_compile --quiet",
+                "python -m py_compile --quiet",
+                "python.-m py_compile --quiet",
+                "python--m.py_compile --quiet",
+                "python--m-py_compile.--quiet",
+            ]
+        );
+    }
+
+    #[test]
+    fn test_local_candidates_of_a_bare_target_with_no_program_is_the_target() {
+        // Given
+        let target = "-X";
+
+        // When
+        let candidates = local_candidates(None, target);
+
+        // Then
+        assert_eq!(candidates, vec!["-X"]);
+    }
+
+    #[test]
+    fn test_case_variants_names_the_option_spelled_otherwise() {
+        // Given
+        let index = index_with_option("-X", "using/cmdline.rst");
+        let resolver = OptionResolver::new(&index);
+
+        // When
+        let variants = resolver.case_variants(None, "-x", &InventorySelector::Any);
+
+        // Then
+        assert_eq!(variants, vec!["-X"]);
+    }
+
+    #[test]
+    fn test_case_variants_follows_the_ambient_program() {
+        // Given
+        let index = index_with_option("dis.-O", "library/dis.rst");
+        let resolver = OptionResolver::new(&index);
+
+        // When
+        let variants = resolver.case_variants(Some("dis"), "-o", &InventorySelector::Any);
+
+        // Then
+        assert_eq!(variants, vec!["dis.-O"]);
+    }
+
+    #[test]
+    fn test_case_variants_ignores_this_site_for_an_external_only_reference() {
+        // Given
+        let index = index_with_option("-X", "using/cmdline.rst");
+        let resolver = OptionResolver::new(&index);
+
+        // When
+        let variants = resolver.case_variants(None, "-x", &InventorySelector::ExternalOnly);
+
+        // Then
+        assert!(variants.is_empty());
+    }
 
     fn index_with_option(qualified_name: &str, doc_path: &str) -> ProjectIndex {
         let mut index = ProjectIndex::default();
@@ -249,18 +356,13 @@ mod tests {
     #[test]
     fn test_resolve_finds_option_qualified_by_ambient_program() {
         // Given
-        let index = index_with_option("dis.-o", "library/dis.rst");
+        let index = index_with_option("dis.-O", "library/dis.rst");
         let resolver = OptionResolver::new(&index);
 
         // When
         let resolution = resolver.resolve(Some("dis"), "-O", &rinx_ast::InventorySelector::Any);
 
-        // Then — the returned `qualified_name` preserves the case the
-        // reference was written with (`"dis.-O"`, not `"dis.-o"`); the index
-        // lookup itself is case-insensitive via `TargetName`, and whatever
-        // case survives here is re-normalized again when the anchor `id` is
-        // built (`build_domain_object_key`), so this doesn't affect the
-        // resolved link.
+        // Then
         assert_eq!(
             resolution,
             OptionResolution::Resolved {
@@ -275,18 +377,46 @@ mod tests {
         // Given — the confirmed `dis.rst` shape: `-X` is a *global* Python
         // option (registered with no program), referenced from a page whose
         // ambient program is `dis`.
-        let index = index_with_option("-x", "using/cmdline.rst");
+        let index = index_with_option("-X", "using/cmdline.rst");
         let resolver = OptionResolver::new(&index);
 
         // When
         let resolution = resolver.resolve(Some("dis"), "-X", &rinx_ast::InventorySelector::Any);
 
-        // Then — case preserved, same rationale as the test above.
+        // Then
         assert_eq!(
             resolution,
             OptionResolution::Resolved {
                 qualified_name: "-X".to_string(),
                 doc_path: "using/cmdline.rst",
+            }
+        );
+    }
+
+    #[test]
+    fn test_resolve_tells_options_differing_only_in_case_apart() {
+        // Given — CPython's `python -X` and `python -x`, two distinct options
+        let mut index = index_with_option("-X", "using/cmdline.rst");
+        index.insert_domain_object(ObjectType::Std(StdObjectType::Cmdoption), "-x", "flags.rst");
+        let resolver = OptionResolver::new(&index);
+
+        // When
+        let upper = resolver.resolve(None, "-X", &rinx_ast::InventorySelector::Any);
+        let lower = resolver.resolve(None, "-x", &rinx_ast::InventorySelector::Any);
+
+        // Then
+        assert_eq!(
+            upper,
+            OptionResolution::Resolved {
+                qualified_name: "-X".to_string(),
+                doc_path: "using/cmdline.rst",
+            }
+        );
+        assert_eq!(
+            lower,
+            OptionResolution::Resolved {
+                qualified_name: "-x".to_string(),
+                doc_path: "flags.rst",
             }
         );
     }
@@ -395,7 +525,7 @@ mod pipeline_tests {
         let mut index = ProjectIndex::default();
         index.insert_domain_object(
             rinx_ast::ObjectType::Std(rinx_ast::StdObjectType::Cmdoption),
-            "dis.-o",
+            "dis.-O",
             "library/dis.rst",
         );
 
@@ -404,7 +534,7 @@ mod pipeline_tests {
 
         // Then
         assert!(output.html.contains(
-            "<a class=\"reference internal\" href=\"library/dis.html#std:cmdoption:dis.-o\">"
+            "<a class=\"reference internal\" href=\"library/dis.html#std:cmdoption:dis.-O\">"
         ));
         assert!(output.broken_links.is_empty());
     }
@@ -428,7 +558,44 @@ mod pipeline_tests {
         // Then
         assert!(output.html.contains("class=\"broken-link\""));
         assert_eq!(output.broken_links.len(), 1);
-        assert_eq!(output.broken_links[0].kind, BrokenLinkKind::OptionReference);
+        assert_eq!(
+            output.broken_links[0].kind,
+            BrokenLinkKind::OptionReference {
+                case_variants: Vec::new()
+            }
+        );
         assert_eq!(output.broken_links[0].target, "-Z");
+    }
+
+    #[test]
+    fn test_render_option_reference_missed_by_case_names_the_spelling() {
+        // Given — `-X` defined, `-x` referenced
+        let doc = Document::new(
+            "test.rst".to_string(),
+            vec![Node::paragraph(vec![InlineNode::OptionReference {
+                display: "-x".to_string(),
+                target: "-x".to_string(),
+                span: None,
+                inventory: rinx_ast::InventorySelector::Any,
+            }])],
+        );
+        let mut index = ProjectIndex::default();
+        index.insert_domain_object(
+            rinx_ast::ObjectType::Std(rinx_ast::StdObjectType::Cmdoption),
+            "-X",
+            "using/cmdline.rst",
+        );
+
+        // When
+        let output = render(&doc, &index, &doc.path);
+
+        // Then
+        assert_eq!(output.broken_links.len(), 1);
+        assert_eq!(
+            output.broken_links[0].kind,
+            BrokenLinkKind::OptionReference {
+                case_variants: vec!["-X".to_string()]
+            }
+        );
     }
 }

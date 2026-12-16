@@ -165,8 +165,8 @@ pub(crate) fn scoped_reference_target(
 #[cfg(test)]
 mod tests {
     use rinx_ast::{
-        Directive, Document, EntityId, InventorySelector, Node, ObjectType, PyObjectType,
-        SectionId, StdObjectType, TargetName, TargetSearchOrder,
+        Directive, Document, EntityId, InventorySelector, Node, ObjectName, ObjectType,
+        PyObjectType, SectionId, StdObjectType, TargetName, TargetSearchOrder,
     };
     use rinx_entity::EntitySchema;
     use rinx_index::{
@@ -453,12 +453,12 @@ mod tests {
         let found = target_of(&index, vec![current_module], reference);
 
         // Then
-        let anchor = rinx_ast::build_domain_object_key(function, "pkg.run");
+        let anchor = rinx_ast::domain_object_anchor(function, "pkg.run");
         assert_eq!(
             found,
             Some(
                 in_document("pkg.run", "api.rst", Some(anchor.as_str()))
-                    .defined_as(DefinitionKey::Object(function, TargetName::new("pkg.run")))
+                    .defined_as(DefinitionKey::Object(function, ObjectName::new("pkg.run")))
             )
         );
     }
@@ -483,12 +483,12 @@ mod tests {
         let found = target_of(&index, vec![program], reference);
 
         // Then
-        let anchor = rinx_ast::build_domain_object_key(option, "tool.-v");
+        let anchor = rinx_ast::domain_object_anchor(option, "tool.-v");
         assert_eq!(
             found,
             Some(
                 in_document("tool.-v", "cli.rst", Some(anchor.as_str()))
-                    .defined_as(DefinitionKey::Object(option, TargetName::new("tool.-v")))
+                    .defined_as(DefinitionKey::Object(option, ObjectName::new("tool.-v")))
             )
         );
     }

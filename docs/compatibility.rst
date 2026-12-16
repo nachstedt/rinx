@@ -909,8 +909,8 @@ Standard (``std``)
      - Status
      - Notes
    * - ``.. option::`` / ``.. cmdoption::`` and ``:option:``
-     - ✅ ℹ️
-     - - Keys are case-insensitive, so ``-X`` and ``-x`` collide.
+     - ✅
+     -
    * - ``.. program::``
      - ✅
      -

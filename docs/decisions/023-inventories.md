@@ -145,9 +145,10 @@ Writing it forced two fixes that are not about inventories:
   recorded in `ProjectIndex::target_anchors`. Before this, a local `:ref:` to
   an entity linked to an `id` that did not exist.
 
-`domain_objects` keys are lowercased `TargetName`s, which is right for lookup
-and wrong for publishing: Sphinx resolves Python names case-sensitively. The
-definition's spelling is kept beside the key in `domain_object_spellings`.
+`domain_objects` keys were lowercased `TargetName`s, which is wrong for
+publishing: Sphinx resolves Python names case-sensitively. The definition's
+spelling was first kept beside the key in `domain_object_spellings`; ADR 051
+replaced that by keying domain objects by their spelling.
 
 The format itself lives in the leaf crate `rinx_inventory`, since the
 worker writes one, the index holds one and the AST names one. A real

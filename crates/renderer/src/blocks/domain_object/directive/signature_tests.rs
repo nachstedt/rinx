@@ -74,9 +74,9 @@ fn test_render_domain_object_emits_one_dt_per_declared_name() {
     let result = render_doc(&doc);
 
     // Then — one anchor per alias, all inside a single `<dl>`/`<dd>` pair.
-    assert!(result.contains("<dt id=\"py:data:af_unix\">"));
-    assert!(result.contains("<dt id=\"py:data:af_inet\">"));
-    assert!(result.contains("<dt id=\"py:data:af_inet6\">"));
+    assert!(result.contains("<dt id=\"py:data:AF_UNIX\">"));
+    assert!(result.contains("<dt id=\"py:data:AF_INET\">"));
+    assert!(result.contains("<dt id=\"py:data:AF_INET6\">"));
     assert_eq!(result.matches("<dt id=").count(), 3);
     assert_eq!(result.matches("<dd>").count(), 1);
     assert_eq!(result.matches("<dl class=").count(), 1);
@@ -147,8 +147,8 @@ fn test_render_domain_object_qualifies_every_alias_by_the_current_module() {
     let result = render_doc(&doc);
 
     // Then
-    assert!(result.contains("<dt id=\"py:data:socket.af_unix\">"));
-    assert!(result.contains("<dt id=\"py:data:socket.af_inet\">"));
+    assert!(result.contains("<dt id=\"py:data:socket.AF_UNIX\">"));
+    assert!(result.contains("<dt id=\"py:data:socket.AF_INET\">"));
 }
 #[test]
 fn test_render_domain_object_module_option_overrides_the_anchor_id() {
@@ -203,10 +203,10 @@ fn test_render_domain_object_module_option_overrides_the_anchor_id() {
     let result = render_doc(&doc);
 
     // Then — the class and its nested method render under the override...
-    assert!(result.contains("<dt id=\"py:class:multiprocessing.managers.sharedmemorymanager\">"));
+    assert!(result.contains("<dt id=\"py:class:multiprocessing.managers.SharedMemoryManager\">"));
     assert!(
         result.contains(
-            "<dt id=\"py:method:multiprocessing.managers.sharedmemorymanager.get_server\">"
+            "<dt id=\"py:method:multiprocessing.managers.SharedMemoryManager.get_server\">"
         )
     );
     // ...but the later sibling, with no override of its own, is restored

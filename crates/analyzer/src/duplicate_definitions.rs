@@ -72,7 +72,7 @@ pub(super) fn collect_duplicate_definition_diagnostics(
                         "{}:{} '{}' is also described in {others}, so neither description is a target; mark all but one with :no-index:.",
                         object_type.domain().as_str(),
                         object_type.as_str(),
-                        index.domain_object_spelling(name)
+                        name.as_str()
                     )
                 },
             );
@@ -118,7 +118,7 @@ fn quote_all<'a>(documents: impl Iterator<Item = &'a String>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{EntityId, ObjectType, PyObjectType};
+    use rinx_ast::{EntityId, ObjectName, ObjectType, PyObjectType};
 
     fn claimants(documents: &[&str]) -> BTreeSet<String> {
         documents.iter().map(ToString::to_string).collect()
@@ -177,15 +177,12 @@ mod tests {
         index
             .ambiguous_definitions
             .domain_objects
-            .entry(TargetName::new("bytearray"))
+            .entry(ObjectName::new("bytearray"))
             .or_default()
             .insert(
                 ObjectType::Py(PyObjectType::Class),
                 claimants(&["a.rst", "b.rst"]),
             );
-        index
-            .domain_object_spellings
-            .insert(TargetName::new("bytearray"), "bytearray".to_string());
 
         // When
         let reported = flat(&collect_duplicate_definition_diagnostics(&index));

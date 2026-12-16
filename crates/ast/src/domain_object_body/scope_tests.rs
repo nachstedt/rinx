@@ -1,5 +1,5 @@
 use super::*;
-use crate::object_naming::build_domain_object_key;
+use crate::object_naming::domain_object_anchor;
 
 #[test]
 fn test_deduce_local_scope_lends_all_new_segments_for_classes() {
@@ -218,14 +218,27 @@ fn test_deduce_local_scope_returns_empty_for_c_domain_objects() {
 }
 
 #[test]
-fn test_build_domain_object_key_for_attribute() {
+fn test_domain_object_anchor_for_attribute_keeps_the_case() {
     // Given
     let object_type = ObjectType::Py(PyObjectType::Attribute);
     let name = "Greeter.name";
 
     // When
-    let key = build_domain_object_key(object_type, name);
+    let anchor = domain_object_anchor(object_type, name);
 
     // Then
-    assert_eq!(key.as_str(), "py:attribute:greeter.name");
+    assert_eq!(anchor, "py:attribute:Greeter.name");
+}
+
+#[test]
+fn test_domain_object_anchors_of_names_differing_in_case_differ() {
+    // Given — `python -X` and `python -x`, two distinct options
+    let option = ObjectType::Std(crate::object_type::StdObjectType::Cmdoption);
+
+    // When
+    let upper = domain_object_anchor(option, "-X");
+    let lower = domain_object_anchor(option, "-x");
+
+    // Then
+    assert_ne!(upper, lower);
 }

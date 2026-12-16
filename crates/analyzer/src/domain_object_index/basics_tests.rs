@@ -22,7 +22,7 @@ fn lookup_domain_object<'a>(index: &'a ProjectIndex, flat_key: &str) -> Option<&
     let object_type = ObjectType::from_directive_name(domain, objtype_str)?;
     index
         .domain_objects
-        .get(&TargetName::new(name))?
+        .get(&ObjectName::new(name))?
         .get(&object_type)
 }
 
@@ -105,7 +105,7 @@ fn test_analyze_records_a_modules_synopsis_platform_and_deprecation() {
 
     // Then
     assert_eq!(
-        index.modules.get(&TargetName::new("greetings")),
+        index.modules.get(&ObjectName::new("greetings")),
         Some(&rinx_index::ModuleEntry {
             doc_path: "api.rst".to_string(),
             synopsis: Some("Greeting utilities.".to_string()),
@@ -126,7 +126,7 @@ fn test_analyze_records_a_module_without_an_index_entry() {
     let index = analyze(&doc);
 
     // Then
-    assert!(index.modules.contains_key(&TargetName::new("greetings")));
+    assert!(index.modules.contains_key(&ObjectName::new("greetings")));
     assert!(lookup_domain_object(&index, "py:module:greetings").is_some());
     assert!(index.genindex_entries.is_empty());
 }
@@ -276,7 +276,7 @@ fn test_analyze_registers_cmdoption_domain_object_qualified_by_program() {
 
     // Then
     assert_eq!(
-        lookup_domain_object(&index, "std:cmdoption:dis.-o"),
+        lookup_domain_object(&index, "std:cmdoption:dis.-O"),
         Some(&"dis.rst".to_string())
     );
 }
@@ -451,7 +451,7 @@ fn test_analyze_registers_distinct_keys_for_same_name_in_different_domains() {
     assert_eq!(
         index
             .domain_objects
-            .get(&TargetName::new("add"))
+            .get(&ObjectName::new("add"))
             .map(std::collections::BTreeMap::len),
         Some(2)
     );

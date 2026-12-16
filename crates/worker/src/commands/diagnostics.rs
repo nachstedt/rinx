@@ -481,10 +481,13 @@ mod tests {
             renderer::BrokenLinkKind::Hyperlink,
             renderer::BrokenLinkKind::AnonymousReference,
             renderer::BrokenLinkKind::TermReference,
-            renderer::BrokenLinkKind::OptionReference,
-            renderer::BrokenLinkKind::DomainObjectReference(rinx_ast::ObjectType::Py(
-                rinx_ast::PyObjectType::Function,
-            )),
+            renderer::BrokenLinkKind::OptionReference {
+                case_variants: Vec::new(),
+            },
+            renderer::BrokenLinkKind::DomainObjectReference {
+                object_type: rinx_ast::ObjectType::Py(rinx_ast::PyObjectType::Function),
+                case_variants: Vec::new(),
+            },
             renderer::BrokenLinkKind::AmbiguousDomainObjectReference {
                 object_type: rinx_ast::ObjectType::Py(rinx_ast::PyObjectType::Function),
                 candidates: Vec::new(),

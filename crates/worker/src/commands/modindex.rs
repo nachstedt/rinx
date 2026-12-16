@@ -73,7 +73,7 @@ mod tests {
             "library/abc.rst",
         );
         index.modules.insert(
-            rinx_ast::TargetName::new("abc"),
+            rinx_ast::ObjectName::new("abc"),
             rinx_index::ModuleEntry {
                 synopsis: Some("Abstract base classes.".to_string()),
                 ..rinx_index::ModuleEntry::new("library/abc.rst")

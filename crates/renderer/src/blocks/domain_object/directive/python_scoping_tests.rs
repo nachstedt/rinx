@@ -211,9 +211,9 @@ fn test_render_composes_module_and_class_qualifiers_in_id() {
     // When
     let result = render_doc(&doc);
 
-    // Then — id is lowercased, matching `TargetName`'s normalization
-    assert!(result.contains("<dt id=\"py:class:types.dynamicclassattribute\">"));
-    assert!(result.contains("<dt id=\"py:method:types.dynamicclassattribute.__get__\">"));
+    // Then — the id keeps the names' case
+    assert!(result.contains("<dt id=\"py:class:types.DynamicClassAttribute\">"));
+    assert!(result.contains("<dt id=\"py:method:types.DynamicClassAttribute.__get__\">"));
 }
 #[test]
 fn test_render_qualifies_method_nested_in_exception_id() {
@@ -282,9 +282,8 @@ fn test_render_does_not_double_qualify_already_qualified_nested_attribute() {
     // When
     let result = render_doc(&doc);
 
-    // Then — not doubled to "py:attribute:stopiteration.stopiteration.value"
-    // (`TargetName` lowercases keys, same as every other domain object test).
-    assert!(result.contains("<dt id=\"py:attribute:stopiteration.value\">"));
+    // Then — not doubled to "py:attribute:StopIteration.StopIteration.value"
+    assert!(result.contains("<dt id=\"py:attribute:StopIteration.value\">"));
 }
 #[test]
 fn test_render_class_stack_does_not_leak_across_sibling_classes() {
@@ -397,8 +396,8 @@ fn test_render_dotted_method_scopes_its_body_without_leaking_to_siblings() {
 
     // Then — the nested attribute is scoped by the method's prefix, and
     // the following sibling is untouched by that scope.
-    assert!(result.contains("<dt id=\"py:method:zipfile.open\">"));
-    assert!(result.contains("<dt id=\"py:attribute:zipfile.mode\">"));
+    assert!(result.contains("<dt id=\"py:method:ZipFile.open\">"));
+    assert!(result.contains("<dt id=\"py:attribute:ZipFile.mode\">"));
     assert!(result.contains("<dt id=\"py:function:is_zipfile\">"));
-    assert!(!result.contains("py:function:zipfile.is_zipfile"));
+    assert!(!result.contains("py:function:ZipFile.is_zipfile"));
 }

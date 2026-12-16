@@ -30,8 +30,8 @@ A typical traverse function calls the :c:func:`Py_VISIT` macro.
         "expected no broken links, got {:?}",
         output.broken_links
     );
-    assert!(output.html.contains("<dt id=\"c:macro:py_visit\">"));
-    assert_eq!(output.html.matches("#c:macro:py_visit\"").count(), 1);
+    assert!(output.html.contains("<dt id=\"c:macro:Py_VISIT\">"));
+    assert_eq!(output.html.matches("#c:macro:Py_VISIT\"").count(), 1);
 }
 
 #[test]
@@ -58,8 +58,8 @@ The reference count is accessible via :c:macro:`Py_REFCNT`.
         "expected no broken links, got {:?}",
         output.broken_links
     );
-    assert!(output.html.contains("<dt id=\"c:function:py_refcnt\">"));
-    assert_eq!(output.html.matches("#c:function:py_refcnt\"").count(), 1);
+    assert!(output.html.contains("<dt id=\"c:function:Py_REFCNT\">"));
+    assert_eq!(output.html.matches("#c:function:Py_REFCNT\"").count(), 1);
 }
 
 #[test]

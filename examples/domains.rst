@@ -853,6 +853,22 @@ options from another tool's page — e.g. ``dis.rst`` referencing
 ``ast.rst``'s ``--feature-version`` as
 ``:option:`--feature-version <ast --feature-version>```.
 
+.. option:: -X <option>
+
+   Set an implementation-specific option. This is a different flag from
+   ``-x`` above. Object and option names are case-sensitive, as in Sphinx, so
+   each has its own anchor: :option:`-X` and :option:`-x` link to different
+   places.
+
+A reference that differs from a definition only in case does not resolve.
+Its warning suggests the spelling it may have meant. Here
+``:c:macro:`max``` is reported with "did you mean 'MAX'?", and the comment
+before it keeps this ``strict_links`` site building:
+
+.. noqa: link.broken-object
+
+:c:macro:`max`
+
 .. _module-options-example:
 
 Module Options and the Python Module Index

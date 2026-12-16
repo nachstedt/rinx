@@ -96,7 +96,7 @@ Call :meth:`.TarFile.close` when done.
         "expected no broken links, got {:?}",
         output.broken_links
     );
-    assert!(output.html.contains("#py:method:shutil.tarfile.close\""));
+    assert!(output.html.contains("#py:method:shutil.TarFile.close\""));
 }
 
 #[test]
@@ -132,7 +132,7 @@ Call :meth:`.close` when done.
         vec![renderer::BrokenLink {
             kind: renderer::BrokenLinkKind::AmbiguousDomainObjectReference {
                 object_type: ast::ObjectType::Py(ast::PyObjectType::Method),
-                candidates: vec!["tarfile.close".to_string(), "zipfile.close".to_string()],
+                candidates: vec!["TarFile.close".to_string(), "ZipFile.close".to_string()],
             },
             target: "close".to_string(),
             // The role sits on the document's thirteenth line, five

@@ -170,7 +170,10 @@ Supported:
   ``:no-index:`` (for a second description of something documented
   elsewhere), ``:no-index-entry:`` and ``:no-contents-entry:``, a signature
   may wrap with a trailing backslash, and an option the object does not take
-  is reported as ``directive.unknown-option``.
+  is reported as ``directive.unknown-option``. Object and option names are
+  case-sensitive, as in Sphinx: ``PyObject_Malloc`` and ``PyObject_MALLOC``
+  are two objects, and a reference that differs only in case is reported
+  with the spelling it may have meant.
 - Linking to other sites through their ``objects.inv``, and writing one; see
   :ref:`intersphinx`.
 

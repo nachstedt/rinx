@@ -36,7 +36,7 @@ pub fn relative_doc_href(target_doc: &str, doc_path: &str) -> String {
 /// The `id` an entity's anchor carries, and the fragment a link to it uses.
 ///
 /// One function rather than two spellings, so a reference and the definition
-/// it points at cannot drift — the same reason `build_domain_object_key`
+/// it points at cannot drift — the same reason `rinx_ast::domain_object_anchor`
 /// exists for domain objects. It sits beside [`relative_doc_href`] because a
 /// complete link to an entity is the two joined, and three phases now build
 /// one.

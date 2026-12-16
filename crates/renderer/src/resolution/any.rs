@@ -31,7 +31,7 @@
 //! Another site's inventory is searched only when nothing local answers, and
 //! the first listing wins — intersphinx reports no ambiguity for `:any:`.
 
-use rinx_ast::{Domain, InventorySelector, ObjectType, TargetName, TargetSearchOrder};
+use rinx_ast::{Domain, InventorySelector, ObjectName, ObjectType, TargetName, TargetSearchOrder};
 use rinx_index::{EquationLocation, ProjectIndex, SpecialPage};
 use rinx_scope::Scope;
 
@@ -241,7 +241,7 @@ impl<'a> AnyResolver<'_, 'a> {
     fn objects_named(&self, domain: Domain, qualified_name: &str) -> Vec<AnyHit<'a>> {
         self.index
             .domain_objects
-            .get(&TargetName::new(qualified_name))
+            .get(&ObjectName::new(qualified_name))
             .into_iter()
             .flatten()
             .filter(|(object_type, _)| object_type.domain() == domain)

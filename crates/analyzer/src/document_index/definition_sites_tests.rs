@@ -8,7 +8,7 @@ use super::*;
 use rinx_ast::{
     AdmonitionKind, AttributeValue, DescriptionFlags, DomainObjectBody, EntityBody, EntityId,
     GlossaryEntry, GlossaryTerm, InlineNode, LinkDestination, ModuleOptions, NonEmptyVector,
-    ObjectType, Position, PyObjectType, SectionId, Span, TableSource,
+    ObjectName, ObjectType, Position, PyObjectType, SectionId, Span, TableSource,
 };
 use rinx_index::{DefinitionKey, DefinitionSite, DefinitionSites, NameRange};
 
@@ -208,7 +208,7 @@ fn test_analyze_with_sites_records_every_signature_of_a_domain_object_qualified_
     let function_type = ObjectType::Py(PyObjectType::Function);
     for name in ["shapes.area", "shapes.size"] {
         assert_eq!(
-            sites.get(&DefinitionKey::Object(function_type, TargetName::new(name))),
+            sites.get(&DefinitionKey::Object(function_type, ObjectName::new(name))),
             Some(&site_at(3, 25)),
             "{name}"
         );
@@ -216,7 +216,7 @@ fn test_analyze_with_sites_records_every_signature_of_a_domain_object_qualified_
     assert_eq!(
         sites.get(&DefinitionKey::Object(
             ObjectType::Py(PyObjectType::Module),
-            TargetName::new("shapes")
+            ObjectName::new("shapes")
         )),
         Some(&site_at(1, 20))
     );
