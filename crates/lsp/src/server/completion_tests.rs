@@ -109,6 +109,25 @@ fn test_completion_lists_every_label_with_its_title() {
 }
 
 #[test]
+fn test_completion_lists_labels_for_the_std_spelling_of_ref() {
+    // Given
+    let (workspace, mut state) = server_with_notes("complete_std_ref", "See :std:ref:`\n");
+
+    // When
+    let response = handle_request(
+        &mut state,
+        completion(workspace.uri("guide/notes.rst"), 0, 14),
+    );
+
+    // Then
+    let list = list(&response).expect("items");
+    assert_eq!(
+        shown(&list),
+        [("install".to_string(), Some("Installing".to_string()))]
+    );
+}
+
+#[test]
 fn test_completion_names_documents_relative_to_the_current_one() {
     // Given
     let (workspace, mut state) = server_with_notes("complete_doc", "See :doc:`se`\n");

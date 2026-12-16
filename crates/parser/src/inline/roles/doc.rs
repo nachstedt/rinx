@@ -11,8 +11,7 @@ use crate::explicit_title::split_optional_title;
 use crate::inline::regexes::DOC_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
-/// `:doc:`, also spelled `:std:doc:` — the only `std` role here Sphinx
-/// documents with its domain written out as often as without.
+/// `:doc:`, also spelled `:std:doc:`.
 pub(crate) const SPEC: RoleSpec = RoleSpec {
     names: &["doc"],
     domains: &[Domain::Std],

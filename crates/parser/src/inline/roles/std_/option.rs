@@ -1,19 +1,19 @@
-use rinx_ast::InlineNode;
+use rinx_ast::{Domain, InlineNode};
 
 use crate::explicit_title::split_display_and_target;
 use crate::inline::regexes::OPTION_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
-/// The role this module reads, as the role table lists it.
+/// `:option:`, also spelled `:std:option:`.
 pub(crate) const SPEC: RoleSpec = RoleSpec {
     names: &["option"],
-    domains: &[],
+    domains: &[Domain::Std],
     external: ExternalPrefix::Accepted,
     doc: "Reference a command-line option of a program.",
 };
 
-/// Builds the `InlineNode` for a matched `:option:` role. Unlike the
-/// `py`/`c` domain-object roles, `:option:` does no per-domain resolution —
+/// Builds the `InlineNode` for a matched `:option:` (or `:std:option:`)
+/// role. Unlike the `py`/`c` domain-object roles, `:option:` does no per-domain resolution —
 /// there is only one `std`-domain object type it can mean — so, unlike
 /// [`super::super::py::func::handle_func_match`] and friends, this takes no
 /// `default_domain` parameter.
