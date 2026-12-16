@@ -123,6 +123,11 @@
             
           </li>
         
+          <li class="toctree-l2">
+            <a href="code_blocks.html#quoted-literal-blocks">Quoted Literal Blocks</a>
+            
+          </li>
+        
               </ul>
             </details>
             
@@ -511,6 +516,17 @@ argument in the same way, but writes line numbering as a single
 aliases, each accepts only its own options: <code>:linenos:</code> on a <code>.. code::</code>
 is reported as an unknown option, and so is <code>:number-lines:</code> on a
 <code>.. code-block::</code>.</p>
+<h2 id="quoted-literal-blocks">Quoted Literal Blocks</h2>
+<p>A <code>::</code> need not be followed by an indented block. Lines at the paragraph's
+own indentation that all start with the same punctuation character form a
+literal block too, quote characters included — handy for quoting a mail or a
+shell transcript without re-indenting it:</p>
+<p>The reviewer wrote:</p>
+<div class="highlight hl-code"><pre>
+&gt; Looks good to me.
+&gt; Ship it once CI is green.</pre></div>
+<p>A <code>::</code> followed by neither is reported as a warning, and the paragraph keeps
+its single colon.</p>
 
       
       <nav class="page-relations">
