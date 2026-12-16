@@ -127,7 +127,7 @@ right delimiters (parentheses, square brackets, curly braces or triple
 quotes), or after specifying a decorator.</p>
 </li>
 </ul>
-<span id=""></span>
+<span id="index-0"></span>
 <ul>
 <li><p>The three dots form of the <a href="library/stdtypes.html#bltin-ellipsis-object">Ellipsis</a> object.</p>
 </li>
@@ -160,8 +160,8 @@ used by convention as a <a class="reference internal" href="glossary.html#term-t
 annotations of global variables, class attributes, and functions
 can be retrieved by calling <a class="reference internal" href="library/annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">annotationlib.get_annotations</code></a>
 on modules, classes, and functions, respectively.</p>
-<p>See <a class="reference internal" href="glossary.html#term-variable-annotation"><span class="xref std std-term">variable annotation</span></a>, <a class="reference internal" href="glossary.html#term-function-annotation"><span class="xref std std-term">function annotation</span></a>, <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>,
-<span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0526/"><strong>PEP 526</strong></a>, and <span class="target" id="index-2"></span><a class="pep reference external" href="https://peps.python.org/pep-0649/"><strong>PEP 649</strong></a>, which describe this functionality.
+<p>See <a class="reference internal" href="glossary.html#term-variable-annotation"><span class="xref std std-term">variable annotation</span></a>, <a class="reference internal" href="glossary.html#term-function-annotation"><span class="xref std std-term">function annotation</span></a>, <span class="target" id="index-6"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>,
+<span class="target" id="index-7"></span><a class="pep reference external" href="https://peps.python.org/pep-0526/"><strong>PEP 526</strong></a>, and <span class="target" id="index-8"></span><a class="pep reference external" href="https://peps.python.org/pep-0649/"><strong>PEP 649</strong></a>, which describe this functionality.
 Also see <a href="howto/annotations.html#annotations-howto">Annotations Best Practices</a>
 for best practices on working with annotations.</p>
 </dd>
@@ -192,12 +192,12 @@ See the <a href="reference/expressions.html#calls">Calls</a> section for the rul
 Syntactically, any expression can be used to represent an argument; the
 evaluated value is assigned to the local variable.</p>
 <p>See also the <a class="reference internal" href="glossary.html#term-parameter"><span class="xref std std-term">parameter</span></a> glossary entry, the FAQ question on
-<a href="faq/programming.html#faq-argument-vs-parameter">the difference between arguments and parameters</a>, and <span class="target" id="index-3"></span><a class="pep reference external" href="https://peps.python.org/pep-0362/"><strong>PEP 362</strong></a>.</p>
+<a href="faq/programming.html#faq-argument-vs-parameter">the difference between arguments and parameters</a>, and <span class="target" id="index-9"></span><a class="pep reference external" href="https://peps.python.org/pep-0362/"><strong>PEP 362</strong></a>.</p>
 </dd>
   <dt id="term-asynchronous-context-manager">asynchronous context manager</dt>
   <dd><p>An object which controls the environment seen in an
 :keyword:`async with` statement by defining <a class="reference internal" href="reference/datamodel.html#py:method:object.__aenter__"><code class="xref py method docutils literal">__aenter__</code></a> and
-<a class="reference internal" href="reference/datamodel.html#py:method:object.__aexit__"><code class="xref py method docutils literal">__aexit__</code></a> methods.  Introduced by <span class="target" id="index-4"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
+<a class="reference internal" href="reference/datamodel.html#py:method:object.__aexit__"><code class="xref py method docutils literal">__aexit__</code></a> methods.  Introduced by <span class="target" id="index-10"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
 </dd>
   <dt id="term-asynchronous-generator">asynchronous generator</dt>
   <dd><p>A function which returns an <a class="reference internal" href="glossary.html#term-asynchronous-generator-iterator"><span class="xref std std-term">asynchronous generator iterator</span></a>.  It
@@ -221,19 +221,19 @@ the body of the asynchronous generator function until the next
 execution state (including local variables and pending
 try-statements).  When the <em>asynchronous generator iterator</em> effectively
 resumes with another awaitable returned by <a class="reference internal" href="reference/datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">__anext__</code></a>, it
-picks up where it left off.  See <span class="target" id="index-5"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a> and <span class="target" id="index-6"></span><a class="pep reference external" href="https://peps.python.org/pep-0525/"><strong>PEP 525</strong></a>.</p>
+picks up where it left off.  See <span class="target" id="index-11"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a> and <span class="target" id="index-12"></span><a class="pep reference external" href="https://peps.python.org/pep-0525/"><strong>PEP 525</strong></a>.</p>
 </dd>
   <dt id="term-asynchronous-iterable">asynchronous iterable</dt>
   <dd><p>An object, that can be used in an :keyword:`async for` statement.
 Must return an <a class="reference internal" href="glossary.html#term-asynchronous-iterator"><span class="xref std std-term">asynchronous iterator</span></a> from its
-<a class="reference internal" href="reference/datamodel.html#py:method:object.__aiter__"><code class="xref py method docutils literal">__aiter__</code></a> method.  Introduced by <span class="target" id="index-7"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
+<a class="reference internal" href="reference/datamodel.html#py:method:object.__aiter__"><code class="xref py method docutils literal">__aiter__</code></a> method.  Introduced by <span class="target" id="index-13"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
 </dd>
   <dt id="term-asynchronous-iterator">asynchronous iterator</dt>
   <dd><p>An object that implements the <a class="reference internal" href="reference/datamodel.html#py:method:object.__aiter__"><code class="xref py method docutils literal">__aiter__</code></a> and <a class="reference internal" href="reference/datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">__anext__</code></a>
 methods.  <a class="reference internal" href="reference/datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">__anext__</code></a> must return an <a class="reference internal" href="glossary.html#term-awaitable"><span class="xref std std-term">awaitable</span></a> object.
 :keyword:`async for` resolves the awaitables returned by an asynchronous
 iterator's <a class="reference internal" href="reference/datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">__anext__</code></a> method until it raises a
-<a class="reference internal" href="library/exceptions.html#py:exception:StopAsyncIteration"><code class="xref py exception docutils literal">StopAsyncIteration</code></a> exception.  Introduced by <span class="target" id="index-8"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
+<a class="reference internal" href="library/exceptions.html#py:exception:StopAsyncIteration"><code class="xref py exception docutils literal">StopAsyncIteration</code></a> exception.  Introduced by <span class="target" id="index-14"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
 </dd>
   <dt id="term-attached-thread-state">attached thread state</dt>
   <dd><p>A <a class="reference internal" href="glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> that is active for the current OS thread.</p>
@@ -267,7 +267,7 @@ and would instead need to be retrieved with <a class="reference internal" href="
   <dt id="term-awaitable">awaitable</dt>
   <dd><p>An object that can be used in an :keyword:`await` expression.  Can be
 a <a class="reference internal" href="glossary.html#term-coroutine"><span class="xref std std-term">coroutine</span></a> or an object with an <a class="reference internal" href="reference/datamodel.html#py:method:object.__await__"><code class="xref py method docutils literal">__await__</code></a> method.
-See also <span class="target" id="index-9"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
+See also <span class="target" id="index-15"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
 </dd>
   <dt id="term-bdfl">BDFL</dt>
   <dd><p>Benevolent Dictator For Life, a.k.a. <a href="https://gvanrossum.github.io/">Guido van Rossum</a>, Python's creator.</p>
@@ -396,12 +396,12 @@ context</span></a>.</p>
 </dd>
   <dt id="term-context-management-protocol">context management protocol</dt>
   <dd><p>The <a class="reference internal" href="reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> and <a class="reference internal" href="reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> methods called
-by the :keyword:`with` statement.  See <span class="target" id="index-10"></span><a class="pep reference external" href="https://peps.python.org/pep-0343/"><strong>PEP 343</strong></a>.</p>
+by the :keyword:`with` statement.  See <span class="target" id="index-16"></span><a class="pep reference external" href="https://peps.python.org/pep-0343/"><strong>PEP 343</strong></a>.</p>
 </dd>
   <dt id="term-context-manager">context manager</dt>
   <dd><p>An object which implements the <a class="reference internal" href="glossary.html#term-context-management-protocol"><span class="xref std std-term">context management protocol</span></a> and
 controls the environment seen in a :keyword:`with` statement.  See
-<span class="target" id="index-11"></span><a class="pep reference external" href="https://peps.python.org/pep-0343/"><strong>PEP 343</strong></a>.</p>
+<span class="target" id="index-17"></span><a class="pep reference external" href="https://peps.python.org/pep-0343/"><strong>PEP 343</strong></a>.</p>
 </dd>
   <dt id="term-context-variable">context variable</dt>
   <dd><p>A variable whose value depends on which context is the <a class="reference internal" href="glossary.html#term-current-context"><span class="xref std std-term">current
@@ -410,7 +410,7 @@ objects.  Context variables are primarily used to isolate state between
 concurrent asynchronous tasks.</p>
 </dd>
   <dt id="term-contiguous">contiguous</dt>
-  <dd><span id=""></span>
+  <dd><span id="index-1"></span>
 <p>A buffer is considered contiguous exactly if it is either
 <em>C-contiguous</em> or <em>Fortran contiguous</em>.  Zero-dimensional buffers are
 C and Fortran contiguous.  In one-dimensional arrays, the items
@@ -425,14 +425,14 @@ Fortran contiguous arrays, the first index varies the fastest.</p>
 entered at one point and exited at another point.  Coroutines can be
 entered, exited, and resumed at many different points.  They can be
 implemented with the :keyword:`async def` statement.  See also
-<span class="target" id="index-12"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
+<span class="target" id="index-18"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
 </dd>
   <dt id="term-coroutine-function">coroutine function</dt>
   <dd><p>A function which returns a <a class="reference internal" href="glossary.html#term-coroutine"><span class="xref std std-term">coroutine</span></a> object.  A coroutine
 function may be defined with the :keyword:`async def` statement,
 and may contain :keyword:`await`, :keyword:`async for`, and
 :keyword:`async with` keywords.  These were introduced
-by <span class="target" id="index-13"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
+by <span class="target" id="index-19"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
 </dd>
   <dt id="term-cpython">CPython</dt>
   <dd><p>The canonical implementation of the Python programming language, as
@@ -560,7 +560,7 @@ core and with user code.</p>
   <dt id="term-f-strings">f-strings</dt>
   <dd><p>String literals prefixed with <code>f</code> or <code>F</code> are commonly called
 "f-strings" which is short for
-<a href="reference/lexical_analysis.html#f-strings">formatted string literals</a>.  See also <span class="target" id="index-14"></span><a class="pep reference external" href="https://peps.python.org/pep-0498/"><strong>PEP 498</strong></a>.</p>
+<a href="reference/lexical_analysis.html#f-strings">formatted string literals</a>.  See also <span class="target" id="index-20"></span><a class="pep reference external" href="https://peps.python.org/pep-0498/"><strong>PEP 498</strong></a>.</p>
 </dd>
   <dt id="term-file-object">file object</dt>
   <dd><p>An object exposing a file-oriented API (with methods such as
@@ -606,13 +606,13 @@ entry finders</span></a> for use with <a class="reference internal" href="librar
 division operator is <code>//</code>.  For example, the expression <code>11 // 4</code>
 evaluates to <code>2</code> in contrast to the <code>2.75</code> returned by float true
 division.  Note that <code>(-11) // 4</code> is <code>-3</code> because that is <code>-2.75</code>
-rounded <em>downward</em>. See <span class="target" id="index-15"></span><a class="pep reference external" href="https://peps.python.org/pep-0238/"><strong>PEP 238</strong></a>.</p>
+rounded <em>downward</em>. See <span class="target" id="index-21"></span><a class="pep reference external" href="https://peps.python.org/pep-0238/"><strong>PEP 238</strong></a>.</p>
 </dd>
   <dt id="term-free-threading">free threading</dt>
   <dd><p>A threading model where multiple threads can run Python bytecode
 simultaneously within the same interpreter.  This is in contrast to
 the <a class="reference internal" href="glossary.html#term-global-interpreter-lock"><span class="xref std std-term">global interpreter lock</span></a> which allows only one thread to
-execute Python bytecode at a time.  See <span class="target" id="index-16"></span><a class="pep reference external" href="https://peps.python.org/pep-0703/"><strong>PEP 703</strong></a>.</p>
+execute Python bytecode at a time.  See <span class="target" id="index-22"></span><a class="pep reference external" href="https://peps.python.org/pep-0703/"><strong>PEP 703</strong></a>.</p>
 </dd>
   <dt id="term-free-variable">free variable</dt>
   <dd><p>Formally, as defined in the <a href="reference/executionmodel.html#bind_names">language execution model</a>, a free
@@ -637,7 +637,7 @@ return value:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">sum_two_numbers</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">a</span></span><span class="hl-meta hl-function hl-parameters hl-annotation hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-parameter hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">int</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">b</span></span><span class="hl-meta hl-function hl-parameters hl-annotation hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-parameter hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">int</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"> </span><span class="hl-meta hl-function hl-annotation hl-return hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-return hl-python">-&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">int</span></span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">   <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">b</span></span></span></pre></div>
 <p>Function annotation syntax is explained in section <a href="reference/compound_stmts.html#function">Function definitions</a>.</p>
-<p>See <a class="reference internal" href="glossary.html#term-variable-annotation"><span class="xref std std-term">variable annotation</span></a> and <span class="target" id="index-17"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>,
+<p>See <a class="reference internal" href="glossary.html#term-variable-annotation"><span class="xref std std-term">variable annotation</span></a> and <span class="target" id="index-23"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>,
 which describe this functionality.
 Also see <a href="howto/annotations.html#annotations-howto">Annotations Best Practices</a>
 for best practices on working with annotations.</p>
@@ -660,7 +660,7 @@ when it will (or did) become the default:</p>
 performs garbage collection via reference counting and a cyclic garbage
 collector that is able to detect and break reference cycles.  The
 garbage collector can be controlled using the <a class="reference internal" href="library/gc.html#py:module:gc" title="gc: Interface to the cycle-detecting garbage collector."><code class="xref py module docutils literal">gc</code></a> module.</p>
-<span id=""></span>
+<span id="index-2"></span>
 </dd>
   <dt id="term-generator">generator</dt>
   <dd><p>A function which returns a <a class="reference internal" href="glossary.html#term-generator-iterator"><span class="xref std std-term">generator iterator</span></a>.  It looks like a
@@ -678,7 +678,7 @@ execution state (including local variables and pending
 try-statements).  When the <em>generator iterator</em> resumes, it picks up where
 it left off (in contrast to functions which start fresh on every
 invocation).</p>
-<span id=""></span>
+<span id="index-3"></span>
 </dd>
   <dt id="term-generator-expression">generator expression</dt>
   <dd><p>An <a class="reference internal" href="glossary.html#term-expression"><span class="xref std std-term">expression</span></a> that returns an <a class="reference internal" href="glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a>.  It looks like a normal expression
@@ -695,7 +695,7 @@ generates values for an enclosing function:</p>
 for different types. Which implementation should be used during a call is
 determined by the dispatch algorithm.</p>
 <p>See also the <a class="reference internal" href="glossary.html#term-single-dispatch"><span class="xref std std-term">single dispatch</span></a> glossary entry, the
-<a class="reference internal" href="library/functools.html#py:function:functools.singledispatch"><code class="xref py function docutils literal">functools.singledispatch</code></a> decorator, and <span class="target" id="index-18"></span><a class="pep reference external" href="https://peps.python.org/pep-0443/"><strong>PEP 443</strong></a>.</p>
+<a class="reference internal" href="library/functools.html#py:function:functools.singledispatch"><code class="xref py function docutils literal">functools.singledispatch</code></a> decorator, and <span class="target" id="index-24"></span><a class="pep reference external" href="https://peps.python.org/pep-0443/"><strong>PEP 443</strong></a>.</p>
 </dd>
   <dt id="term-generic-type">generic type</dt>
   <dd><p>A <a class="reference internal" href="glossary.html#term-type"><span class="xref std std-term">type</span></a> that can be parameterized; typically a
@@ -703,7 +703,7 @@ determined by the dispatch algorithm.</p>
 <a class="reference internal" href="library/stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>. Used for <a class="reference internal" href="glossary.html#term-type-hint"><span class="xref std std-term">type hints</span></a> and
 <a class="reference internal" href="glossary.html#term-annotation"><span class="xref std std-term">annotations</span></a>.</p>
 <p>For more details, see <a href="library/stdtypes.html#types-genericalias">generic alias types</a>,
-<span class="target" id="index-19"></span><a class="pep reference external" href="https://peps.python.org/pep-0483/"><strong>PEP 483</strong></a>, <span class="target" id="index-20"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>, <span class="target" id="index-21"></span><a class="pep reference external" href="https://peps.python.org/pep-0585/"><strong>PEP 585</strong></a>, and the <a class="reference internal" href="library/typing.html#py:module:typing" title="typing: Support for type hints (see :pep:`484`)."><code class="xref py module docutils literal">typing</code></a> module.</p>
+<span class="target" id="index-25"></span><a class="pep reference external" href="https://peps.python.org/pep-0483/"><strong>PEP 483</strong></a>, <span class="target" id="index-26"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>, <span class="target" id="index-27"></span><a class="pep reference external" href="https://peps.python.org/pep-0585/"><strong>PEP 585</strong></a>, and the <a class="reference internal" href="library/typing.html#py:module:typing" title="typing: Support for type hints (see :pep:`484`)."><code class="xref py module docutils literal">typing</code></a> module.</p>
 </dd>
   <dt id="term-gil">GIL</dt>
   <dd><p>See <a class="reference internal" href="glossary.html#term-global-interpreter-lock"><span class="xref std std-term">global interpreter lock</span></a>.</p>
@@ -726,7 +726,7 @@ build configuration. After building Python with this option, code must be
 run with <a class="reference internal" href="using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X gil=0</code></a> or after setting the :envvar:`PYTHON_GIL=0 &lt;PYTHON_GIL&gt;`
 environment variable. This feature enables improved performance for
 multi-threaded applications and makes it easier to use multi-core CPUs
-efficiently. For more details, see <span class="target" id="index-22"></span><a class="pep reference external" href="https://peps.python.org/pep-0703/"><strong>PEP 703</strong></a>.</p>
+efficiently. For more details, see <span class="target" id="index-28"></span><a class="pep reference external" href="https://peps.python.org/pep-0703/"><strong>PEP 703</strong></a>.</p>
 <p>In prior versions of Python's C API, a function might declare that it
 requires the GIL to be held in order to use it. This refers to having an
 <a class="reference internal" href="glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>.</p>
@@ -759,7 +759,7 @@ which ships with the standard distribution of Python.</p>
 </dd>
   <dt id="term-immortal">immortal</dt>
   <dd><p><em>Immortal objects</em> are a CPython implementation detail introduced
-in <span class="target" id="index-23"></span><a class="pep reference external" href="https://peps.python.org/pep-0683/"><strong>PEP 683</strong></a>.</p>
+in <span class="target" id="index-29"></span><a class="pep reference external" href="https://peps.python.org/pep-0683/"><strong>PEP 683</strong></a>.</p>
 <p>If an object is immortal, its <a class="reference internal" href="glossary.html#term-reference-count"><span class="xref std std-term">reference count</span></a> is never modified,
 and therefore it is never deallocated while the interpreter is running.
 For example, <a class="reference internal" href="library/constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> and <a class="reference internal" href="library/constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> are immortal in CPython.</p>
@@ -926,7 +926,7 @@ See also:</p>
 </li>
 <li><p><a class="reference internal" href="library/importlib.html#py:class:importlib.abc.Loader"><code class="xref py class docutils literal">importlib.abc.Loader</code></a></p>
 </li>
-<li><p><span class="target" id="index-24"></span><a class="pep reference external" href="https://peps.python.org/pep-0302/"><strong>PEP 302</strong></a></p>
+<li><p><span class="target" id="index-30"></span><a class="pep reference external" href="https://peps.python.org/pep-0302/"><strong>PEP 302</strong></a></p>
 </li>
 </ul>
 </dd>
@@ -939,7 +939,7 @@ See also:</p>
 <p>See also the <a class="reference internal" href="glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a>.</p>
 </dd>
   <dt id="term-magic-method">magic method</dt>
-  <dd><span id=""></span>
+  <dd><span id="index-4"></span>
 <p>An informal synonym for <a class="reference internal" href="glossary.html#term-special-method"><span class="xref std std-term">special method</span></a>.</p>
 </dd>
   <dt id="term-mapping">mapping</dt>
@@ -1042,7 +1042,7 @@ and specifically are not like a <a class="reference internal" href="glossary.htm
 have no <code>__init__.py</code> file.</p>
 <p>Namespace packages allow several individually installable packages to have a common parent package.
 Otherwise, it is recommended to use a <a class="reference internal" href="glossary.html#term-regular-package"><span class="xref std std-term">regular package</span></a>.</p>
-<p>For more information, see <span class="target" id="index-25"></span><a class="pep reference external" href="https://peps.python.org/pep-0420/"><strong>PEP 420</strong></a> and <a href="reference/import.html#reference-namespace-package">Namespace packages</a>.</p>
+<p>For more information, see <span class="target" id="index-31"></span><a class="pep reference external" href="https://peps.python.org/pep-0420/"><strong>PEP 420</strong></a> and <a href="reference/import.html#reference-namespace-package">Namespace packages</a>.</p>
 <p>See also <a class="reference internal" href="glossary.html#term-module"><span class="xref std std-term">module</span></a>.</p>
 </dd>
   <dt id="term-nested-scope">nested scope</dt>
@@ -1140,7 +1140,7 @@ above.</p>
 default values for some optional arguments.</p>
 <p>See also the <a class="reference internal" href="glossary.html#term-argument"><span class="xref std std-term">argument</span></a> glossary entry, the FAQ question on
 <a href="faq/programming.html#faq-argument-vs-parameter">the difference between arguments and parameters</a>, the <a class="reference internal" href="library/inspect.html#py:class:inspect.Parameter"><code class="xref py class docutils literal">inspect.Parameter</code></a> class, the
-<a href="reference/compound_stmts.html#function">Function definitions</a> section, and <span class="target" id="index-26"></span><a class="pep reference external" href="https://peps.python.org/pep-0362/"><strong>PEP 362</strong></a>.</p>
+<a href="reference/compound_stmts.html#function">Function definitions</a> section, and <span class="target" id="index-32"></span><a class="pep reference external" href="https://peps.python.org/pep-0362/"><strong>PEP 362</strong></a>.</p>
 </dd>
   <dt id="term-path-entry">path entry</dt>
   <dd><p>A single location on the <a class="reference internal" href="glossary.html#term-import-path"><span class="xref std std-term">import path</span></a> which the <a class="reference internal" href="glossary.html#term-path-based-finder"><span class="xref std std-term">path
@@ -1170,7 +1170,7 @@ the <a class="reference internal" href="library/os.html#py:class:os.PathLike"><c
 <a class="reference internal" href="library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> file system path by calling the <a class="reference internal" href="library/os.html#py:function:os.fspath"><code class="xref py function docutils literal">os.fspath</code></a> function;
 <a class="reference internal" href="library/os.html#py:function:os.fsdecode"><code class="xref py function docutils literal">os.fsdecode</code></a> and <a class="reference internal" href="library/os.html#py:function:os.fsencode"><code class="xref py function docutils literal">os.fsencode</code></a> can be used to guarantee a
 <a class="reference internal" href="library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <a class="reference internal" href="library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> result instead, respectively. Introduced
-by <span class="target" id="index-27"></span><a class="pep reference external" href="https://peps.python.org/pep-0519/"><strong>PEP 519</strong></a>.</p>
+by <span class="target" id="index-33"></span><a class="pep reference external" href="https://peps.python.org/pep-0519/"><strong>PEP 519</strong></a>.</p>
 </dd>
   <dt id="term-pep">PEP</dt>
   <dd><p>Python Enhancement Proposal. A PEP is a design document
@@ -1183,11 +1183,11 @@ features, for collecting community input on an issue, and for documenting
 the design decisions that have gone into Python. The PEP author is
 responsible for building consensus within the community and documenting
 dissenting opinions.</p>
-<p>See <span class="target" id="index-28"></span><a class="pep reference external" href="https://peps.python.org/pep-0001/"><strong>PEP 1</strong></a>.</p>
+<p>See <span class="target" id="index-34"></span><a class="pep reference external" href="https://peps.python.org/pep-0001/"><strong>PEP 1</strong></a>.</p>
 </dd>
   <dt id="term-portion">portion</dt>
   <dd><p>A set of files in a single directory (possibly stored in a zip file)
-that contribute to a namespace package, as defined in <span class="target" id="index-29"></span><a class="pep reference external" href="https://peps.python.org/pep-0420/"><strong>PEP 420</strong></a>.</p>
+that contribute to a namespace package, as defined in <span class="target" id="index-35"></span><a class="pep reference external" href="https://peps.python.org/pep-0420/"><strong>PEP 420</strong></a>.</p>
 </dd>
   <dt id="term-positional-argument">positional argument</dt>
   <dd><p>See <a class="reference internal" href="glossary.html#term-argument"><span class="xref std std-term">argument</span></a>.</p>
@@ -1206,7 +1206,7 @@ a "solution of last resort" - every attempt will still be made to find
 a backwards compatible resolution to any identified problems.</p>
 <p>This process allows the standard library to continue to evolve over
 time, without locking in problematic design errors for extended periods
-of time.  See <span class="target" id="index-30"></span><a class="pep reference external" href="https://peps.python.org/pep-0411/"><strong>PEP 411</strong></a> for more details.</p>
+of time.  See <span class="target" id="index-36"></span><a class="pep reference external" href="https://peps.python.org/pep-0411/"><strong>PEP 411</strong></a> for more details.</p>
 </dd>
   <dt id="term-provisional-package">provisional package</dt>
   <dd><p>See <a class="reference internal" href="glossary.html#term-provisional-api"><span class="xref std std-term">provisional API</span></a>.</p>
@@ -1234,7 +1234,7 @@ people unfamiliar with Python sometimes use a numerical counter instead:</p>
   <dt id="term-qualified-name">qualified name</dt>
   <dd><p>A dotted name showing the "path" from a module's global scope to a
 class, function or method defined in that module, as defined in
-<span class="target" id="index-31"></span><a class="pep reference external" href="https://peps.python.org/pep-3155/"><strong>PEP 3155</strong></a>.  For top-level functions and classes, the qualified name
+<span class="target" id="index-37"></span><a class="pep reference external" href="https://peps.python.org/pep-3155/"><strong>PEP 3155</strong></a>.  For top-level functions and classes, the qualified name
 is the same as the object's name:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">C</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -1331,7 +1331,7 @@ and will not emit warnings.</p>
 <p>See <a href="https://peps.python.org/pep-0387/#soft-deprecation">PEP 387: Soft Deprecation</a>.</p>
 </dd>
   <dt id="term-special-method">special method</dt>
-  <dd><span id=""></span>
+  <dd><span id="index-5"></span>
 <p>A method that is called implicitly by Python to execute a certain
 operation on a type, such as addition.  Such methods have names starting
 and ending with double underscores.  Special methods are documented in
@@ -1453,7 +1453,7 @@ For example:</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">remove_gray_shades</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">colors</span></span><span class="hl-meta hl-function hl-parameters hl-annotation hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-parameter hl-python">:</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">list</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"> </span><span class="hl-meta hl-function hl-annotation hl-return hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-return hl-python">-&gt;</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">list</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
-<p>See <a class="reference internal" href="library/typing.html#py:module:typing" title="typing: Support for type hints (see :pep:`484`)."><code class="xref py module docutils literal">typing</code></a> and <span class="target" id="index-32"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>, which describe this functionality.</p>
+<p>See <a class="reference internal" href="library/typing.html#py:module:typing" title="typing: Support for type hints (see :pep:`484`)."><code class="xref py module docutils literal">typing</code></a> and <span class="target" id="index-38"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>, which describe this functionality.</p>
 </dd>
   <dt id="term-type-hint">type hint</dt>
   <dd><p>An <a class="reference internal" href="glossary.html#term-annotation"><span class="xref std std-term">annotation</span></a> that specifies the expected type for a variable, a class
@@ -1464,13 +1464,13 @@ They can also aid IDEs with code completion and refactoring.</p>
 <p>Type hints of global variables, class attributes, and functions,
 but not local variables, can be accessed using
 <a class="reference internal" href="library/typing.html#py:function:typing.get_type_hints"><code class="xref py function docutils literal">typing.get_type_hints</code></a>.</p>
-<p>See <a class="reference internal" href="library/typing.html#py:module:typing" title="typing: Support for type hints (see :pep:`484`)."><code class="xref py module docutils literal">typing</code></a> and <span class="target" id="index-33"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>, which describe this functionality.</p>
+<p>See <a class="reference internal" href="library/typing.html#py:module:typing" title="typing: Support for type hints (see :pep:`484`)."><code class="xref py module docutils literal">typing</code></a> and <span class="target" id="index-39"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>, which describe this functionality.</p>
 </dd>
   <dt id="term-universal-newlines">universal newlines</dt>
   <dd><p>A manner of interpreting text streams in which all of the following are
 recognized as ending a line: the Unix end-of-line convention <code>'\n'</code>,
 the Windows convention <code>'\r\n'</code>, and the old Macintosh convention
-<code>'\r'</code>.  See <span class="target" id="index-34"></span><a class="pep reference external" href="https://peps.python.org/pep-0278/"><strong>PEP 278</strong></a> and <span class="target" id="index-35"></span><a class="pep reference external" href="https://peps.python.org/pep-3116/"><strong>PEP 3116</strong></a>, as well as
+<code>'\r'</code>.  See <span class="target" id="index-40"></span><a class="pep reference external" href="https://peps.python.org/pep-0278/"><strong>PEP 278</strong></a> and <span class="target" id="index-41"></span><a class="pep reference external" href="https://peps.python.org/pep-3116/"><strong>PEP 3116</strong></a>, as well as
 <a href="#" class="broken-link"><code class="xref py function docutils literal">bytes.splitlines</code></a> for an additional use.</p>
 </dd>
   <dt id="term-variable-annotation">variable annotation</dt>
@@ -1485,8 +1485,8 @@ the Windows convention <code>'\r\n'</code>, and the old Macintosh convention
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">count</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">int</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span></span></pre></div>
 <p>Variable annotation syntax is explained in section <a href="reference/simple_stmts.html#annassign">Annotated assignment statements</a>.</p>
-<p>See <a class="reference internal" href="glossary.html#term-function-annotation"><span class="xref std std-term">function annotation</span></a>, <span class="target" id="index-36"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>
-and <span class="target" id="index-37"></span><a class="pep reference external" href="https://peps.python.org/pep-0526/"><strong>PEP 526</strong></a>, which describe this functionality.
+<p>See <a class="reference internal" href="glossary.html#term-function-annotation"><span class="xref std std-term">function annotation</span></a>, <span class="target" id="index-42"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>
+and <span class="target" id="index-43"></span><a class="pep reference external" href="https://peps.python.org/pep-0526/"><strong>PEP 526</strong></a>, which describe this functionality.
 Also see <a href="howto/annotations.html#annotations-howto">Annotations Best Practices</a>
 for best practices on working with annotations.</p>
 </dd>

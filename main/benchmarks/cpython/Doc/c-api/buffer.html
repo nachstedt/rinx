@@ -378,13 +378,13 @@ that the logical structure would have if it were copied to a contiguous
 representation.</p>
 <p>Accessing <code>((char *)buf)[0] up to ((char *)buf)[len-1]</code> is only valid
 if the buffer has been obtained by a request that guarantees contiguity. In
-most cases such a request will be <a class="reference internal" href="buffer.html#c:macro:PyBUF_SIMPLE"><code class="xref c macro docutils literal">PyBUF_SIMPLE</code></a> or <a href="#" class="broken-link"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a>.</p>
+most cases such a request will be <a class="reference internal" href="buffer.html#c:macro:PyBUF_SIMPLE"><code class="xref c macro docutils literal">PyBUF_SIMPLE</code></a> or <a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a>.</p>
 </dd>
 </dl>
 <dl class="c member">
   <dt id="c:member:Py_buffer.readonly"><code class="sig-name">int readonly</code></dt>
   <dd><p>An indicator of whether the buffer is read-only. This field is controlled
-by the <a href="#" class="broken-link"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a> flag.</p>
+by the <a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a> flag.</p>
 </dd>
 </dl>
 <dl class="c member">
@@ -392,14 +392,14 @@ by the <a href="#" class="broken-link"><code class="xref c macro docutils litera
   <dd><p>Item size in bytes of a single element. Same as the value of <a class="reference internal" href="../library/struct.html#py:function:struct.calcsize"><code class="xref py function docutils literal">struct.calcsize</code></a>
 called on non-<code>NULL</code> <a class="reference internal" href="buffer.html#c:member:Py_buffer.format"><code class="xref c member docutils literal">format</code></a> values.</p>
 <p>Important exception: If a consumer requests a buffer without the
-<a href="#" class="broken-link"><code class="xref c macro docutils literal">PyBUF_FORMAT</code></a> flag, <a class="reference internal" href="buffer.html#c:member:Py_buffer.format"><code class="xref c member docutils literal">format</code></a> will
+<a class="reference internal" href="buffer.html#c:macro:PyBUF_FORMAT"><code class="xref c macro docutils literal">PyBUF_FORMAT</code></a> flag, <a class="reference internal" href="buffer.html#c:member:Py_buffer.format"><code class="xref c member docutils literal">format</code></a> will
 be set to  <code>NULL</code>,  but <a class="reference internal" href="buffer.html#c:member:Py_buffer.itemsize"><code class="xref c member docutils literal">itemsize</code></a> still has
 the value for the original format.</p>
 <p>If <a class="reference internal" href="buffer.html#c:member:Py_buffer.shape"><code class="xref c member docutils literal">shape</code></a> is present, the equality
 <code>product(shape) * itemsize == len</code> still holds and the consumer
 can use <a class="reference internal" href="buffer.html#c:member:Py_buffer.itemsize"><code class="xref c member docutils literal">itemsize</code></a> to navigate the buffer.</p>
 <p>If <a class="reference internal" href="buffer.html#c:member:Py_buffer.shape"><code class="xref c member docutils literal">shape</code></a> is <code>NULL</code> as a result of a <a class="reference internal" href="buffer.html#c:macro:PyBUF_SIMPLE"><code class="xref c macro docutils literal">PyBUF_SIMPLE</code></a>
-or a <a href="#" class="broken-link"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a> request, the consumer must disregard
+or a <a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a> request, the consumer must disregard
 <a class="reference internal" href="buffer.html#c:member:Py_buffer.itemsize"><code class="xref c member docutils literal">itemsize</code></a> and assume <code>itemsize == 1</code>.</p>
 </dd>
 </dl>
@@ -408,7 +408,7 @@ or a <a href="#" class="broken-link"><code class="xref c macro docutils literal"
   <dd><p>A <em>NULL</em> terminated string in <a class="reference internal" href="../library/struct.html#py:module:struct" title="struct: Interpret bytes as packed binary data."><code class="xref py module docutils literal">struct</code></a> module style syntax describing
 the contents of a single item. If this is <code>NULL</code>, <code>"B"</code> (unsigned bytes)
 is assumed.</p>
-<p>This field is controlled by the <a href="#" class="broken-link"><code class="xref c macro docutils literal">PyBUF_FORMAT</code></a> flag.</p>
+<p>This field is controlled by the <a class="reference internal" href="buffer.html#c:macro:PyBUF_FORMAT"><code class="xref c macro docutils literal">PyBUF_FORMAT</code></a> flag.</p>
 </dd>
 </dl>
 <dl class="c member">
@@ -504,7 +504,7 @@ can be used to request a simple writable buffer.</p>
 </dl>
 <dl class="c macro">
   <dt id="c:macro:PyBUF_WRITEABLE"><code class="sig-name">PyBUF_WRITEABLE</code></dt>
-  <dd><p>This is a <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a> alias to <a href="#" class="broken-link"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a>.</p>
+  <dd><p>This is a <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a> alias to <a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a>.</p>
 </dd>
 </dl>
 <dl class="c macro">
@@ -514,10 +514,10 @@ be filled in correctly. Otherwise, this field MUST be <code>NULL</code>.</p>
 </dd>
 </dl>
 </blockquote>
-<p><a href="#" class="broken-link"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a> can be |'d to any of the flags in the next section.
-Since <a class="reference internal" href="buffer.html#c:macro:PyBUF_SIMPLE"><code class="xref c macro docutils literal">PyBUF_SIMPLE</code></a> is defined as 0, <a href="#" class="broken-link"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a>
+<p><a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a> can be |'d to any of the flags in the next section.
+Since <a class="reference internal" href="buffer.html#c:macro:PyBUF_SIMPLE"><code class="xref c macro docutils literal">PyBUF_SIMPLE</code></a> is defined as 0, <a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a>
 can be used as a stand-alone flag to request a simple writable buffer.</p>
-<p><a href="#" class="broken-link"><code class="xref c macro docutils literal">PyBUF_FORMAT</code></a> must be |'d to any of the flags except <a class="reference internal" href="buffer.html#c:macro:PyBUF_SIMPLE"><code class="xref c macro docutils literal">PyBUF_SIMPLE</code></a>, because
+<p><a class="reference internal" href="buffer.html#c:macro:PyBUF_FORMAT"><code class="xref c macro docutils literal">PyBUF_FORMAT</code></a> must be |'d to any of the flags except <a class="reference internal" href="buffer.html#c:macro:PyBUF_SIMPLE"><code class="xref c macro docutils literal">PyBUF_SIMPLE</code></a>, because
 the latter already implies format <code>B</code> (unsigned bytes). <code class="xref c macro docutils literal">PyBUF_FORMAT</code> cannot be
 used on its own.</p>
 <h3 id="shape-strides-suboffsets">shape, strides, suboffsets</h3>
@@ -1026,7 +1026,7 @@ with writability set according to <em>readonly</em>. <em>buf</em> is interpreted
 of unsigned bytes.</p>
 <p>The <em>flags</em> argument indicates the request type. This function always fills in
 <em>view</em> as specified by flags, unless <em>buf</em> has been designated as read-only
-and <a href="#" class="broken-link"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a> is set in <em>flags</em>.</p>
+and <a class="reference internal" href="buffer.html#c:macro:PyBUF_WRITABLE"><code class="xref c macro docutils literal">PyBUF_WRITABLE</code></a> is set in <em>flags</em>.</p>
 <p>On success, set <code>view-&gt;obj</code> to a new reference to <em>exporter</em> and
 return 0. Otherwise, raise <a class="reference internal" href="../library/exceptions.html#py:exception:BufferError"><code class="xref py exception docutils literal">BufferError</code></a>, set
 <code>view-&gt;obj</code> to <code>NULL</code> and return <code>-1</code>;</p>

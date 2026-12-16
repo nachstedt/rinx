@@ -584,16 +584,16 @@ found there as <a class="reference internal" href="http.cookies.html#py:class:ht
   <dd></dd>
 </dl>
 </blockquote>
-<p>The attribute <a href="#" class="broken-link"><code class="xref py attribute docutils literal">httponly</code></a> specifies that the cookie is only transferred
+<p>The attribute <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.httponly"><code class="xref py attribute docutils literal">httponly</code></a> specifies that the cookie is only transferred
 in HTTP requests, and is not accessible through JavaScript. This is intended
 to mitigate some forms of cross-site scripting.</p>
-<p>The attribute <a href="#" class="broken-link"><code class="xref py attribute docutils literal">samesite</code></a> controls when the browser sends the cookie with
+<p>The attribute <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.samesite"><code class="xref py attribute docutils literal">samesite</code></a> controls when the browser sends the cookie with
 cross-site requests. This helps to mitigate CSRF attacks. Valid values are
 "Strict" (only sent with same-site requests), "Lax" (sent with same-site
 requests and top-level navigations), and "None" (sent with same-site and
 cross-site requests). When using "None", the "secure" attribute must also
 be set, as required by modern browsers.</p>
-<p>The attribute <a href="#" class="broken-link"><code class="xref py attribute docutils literal">partitioned</code></a> indicates to user agents that these
+<p>The attribute <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.partitioned"><code class="xref py attribute docutils literal">partitioned</code></a> indicates to user agents that these
 cross-site cookies <em>should</em> only be available in the same top-level context
 that the cookie was first set in. For this to be accepted by the user agent,
 you <strong>must</strong> also set <code>Secure</code>.</p>
@@ -616,11 +616,11 @@ setting them.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>Added support for the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">samesite</code></a> attribute.</p>
+<p>Added support for the <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.samesite"><code class="xref py attribute docutils literal">samesite</code></a> attribute.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>Added support for the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">partitioned</code></a> attribute.</p>
+<p>Added support for the <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.partitioned"><code class="xref py attribute docutils literal">partitioned</code></a> attribute.</p>
 </div>
 </dd>
 </dl>
