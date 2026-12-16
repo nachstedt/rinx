@@ -2,12 +2,9 @@
 //! document.
 //!
 //! Kept as its own document-order pass rather than an arm inside
-//! [`super::document_index::index_nodes`] for two reasons. Numbering is
-//! inherently sequential, so folding it in would mean threading a mutable
-//! counter through that recursive matcher purely for this one variant; and
-//! `index_nodes` ends in a catch-all `_ => {}`, so a `Directive` arm there is
-//! the one kind of registration the compiler cannot check you remembered to
-//! write.
+//! [`super::document_index::index_nodes`] because numbering is inherently
+//! sequential, so folding it in would mean threading a mutable counter
+//! through that recursive walk purely for this one variant.
 //!
 //! Only labeled equations are numbered, and the count restarts in every
 //! document — Sphinx's behaviour with `math_number_all` and `math_numfig`

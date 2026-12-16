@@ -9,87 +9,33 @@
 //! walking the tree in lockstep, which would silently desync if either one's
 //! recursion shape ever drifted from the other's.
 
-use rinx_ast::{Directive, InlineNode, Node, for_each_inline_list_mut};
+use rinx_ast::{
+    ChildMut, Directive, InlineNode, Node, for_each_child_mut, for_each_inline_list_mut,
+};
 
 /// Walks `nodes` mutably, in document order, assigning `format!("index-{n}")`
-/// to every `Directive::Index`'s `id` field. Recurses into exactly the
-/// container shapes `rinx_analyzer::index_nodes` also recurses into
-/// (bullet/enumerated/definition lists, tables, admonition/version-change/seealso
-/// bodies, domain-object bodies) — anything outside that set (e.g. nested
-/// inside a glossary entry's definition) is a placement the analyzer
-/// wouldn't index either, so no id is needed there.
+/// to every `Directive::Index`'s `id` field, wherever it is nested.
+/// Descends through [`for_each_child_mut`], the mutable twin of the
+/// [`rinx_ast::for_each_child`] that `rinx_analyzer::index_nodes` descends
+/// through, so every `.. index::` the analyzer records has an id here.
 ///
 /// The assigned id is unique **within this document only** — pair it with
 /// `doc_path` wherever it's used downstream.
 pub(super) fn assign_index_ids(nodes: &mut [Node], counter: &mut usize) {
     for node in nodes {
-        match node {
-            Node::Directive {
-                directive: Directive::Index { id, .. },
-                ..
-            } => {
-                *id = format!("index-{counter}");
-                *counter += 1;
-            }
-            Node::Directive {
-                directive:
-                    Directive::Admonition { body, .. }
-                    | Directive::VersionChange { body, .. }
-                    | Directive::SeeAlso { body },
-                ..
-            } => {
-                assign_index_ids(body, counter);
-            }
-            // The three sphinx-design containers. Their bodies are ordinary
-            // content, so an `.. index::` written in one needs an id like any
-            // other — and without these arms it would silently get none.
-            Node::Directive {
-                directive: Directive::Dropdown(dropdown),
-                ..
-            } => {
-                assign_index_ids(&mut dropdown.body, counter);
-            }
-            Node::Directive {
-                directive: Directive::Grid(grid),
-                ..
-            } => {
-                assign_index_ids(&mut grid.body, counter);
-            }
-            Node::Directive {
-                directive: Directive::GridItem(item),
-                ..
-            } => {
-                assign_index_ids(&mut item.body, counter);
-            }
-            Node::Directive {
-                directive: Directive::DomainObject { object: obj, .. },
-                ..
-            } => {
-                assign_index_ids(obj.body_mut(), counter);
-            }
-            Node::BulletList { items, .. } | Node::EnumeratedList { items, .. } => {
-                for item in items {
-                    assign_index_ids(&mut item.nodes, counter);
-                }
-            }
-            Node::DefinitionList { items } => {
-                for item in items {
-                    assign_index_ids(&mut item.definition, counter);
-                }
-            }
-            Node::Table {
-                header_rows,
-                body_rows,
-                ..
-            } => {
-                for row in header_rows.iter_mut().chain(body_rows.iter_mut()) {
-                    for cell in &mut row.cells {
-                        assign_index_ids(&mut cell.content, counter);
-                    }
-                }
-            }
-            _ => {}
+        if let Node::Directive {
+            directive: Directive::Index { id, .. },
+            ..
+        } = node
+        {
+            *id = format!("index-{counter}");
+            *counter += 1;
         }
+        for_each_child_mut(node, &mut |child| {
+            if let ChildMut::Nodes(children) = child {
+                assign_index_ids(children, counter);
+            }
+        });
     }
 }
 
@@ -99,11 +45,10 @@ pub(super) fn assign_index_ids(nodes: &mut [Node], counter: &mut usize) {
 ///
 /// Sphinx numbers both kinds from one per-document counter, so the two
 /// share it here and no id can repeat. A second walk rather than one
-/// interleaved with the first, because an inline role can sit in content
-/// [`assign_index_ids`] does not reach — a glossary definition, a dropdown's
-/// title — and the analyzer finds these with the inline walker whose reach
-/// this one shares. The order differs from Sphinx's when both kinds appear;
-/// an anchor's name is not something a reader links to.
+/// interleaved with the first, because the analyzer finds these roles with
+/// the inline walker, whose reach this one shares. The order differs from
+/// Sphinx's when both kinds appear; an anchor's name is not something a
+/// reader links to.
 ///
 /// Runs after substitutions are resolved, so each use of a `replace`
 /// definition holding a `:pep:` or an `:index:` gets an anchor of its own,
@@ -298,6 +243,74 @@ mod tests {
         } else {
             panic!("Expected BulletList");
         }
+    }
+
+    #[test]
+    fn test_assign_index_ids_recurses_into_block_quote_content() {
+        // Given
+        let mut nodes = vec![Node::BlockQuote {
+            content: vec![index_directive()],
+            attribution: None,
+            block: None,
+        }];
+        let mut counter = 0;
+
+        // When
+        assign_index_ids(&mut nodes, &mut counter);
+
+        // Then
+        let Node::BlockQuote { content, .. } = &nodes[0] else {
+            panic!("Expected BlockQuote");
+        };
+        assert_eq!(id_of(&content[0]), "index-0");
+    }
+
+    #[test]
+    fn test_assign_index_ids_recurses_into_option_list_descriptions() {
+        // Given
+        let mut nodes = vec![Node::OptionList {
+            items: vec![rinx_ast::OptionListItem {
+                options: vec![],
+                description: vec![index_directive()],
+                block: None,
+            }],
+        }];
+        let mut counter = 0;
+
+        // When
+        assign_index_ids(&mut nodes, &mut counter);
+
+        // Then
+        let Node::OptionList { items } = &nodes[0] else {
+            panic!("Expected OptionList");
+        };
+        assert_eq!(id_of(&items[0].description[0]), "index-0");
+    }
+
+    #[test]
+    fn test_assign_index_ids_recurses_into_glossary_definitions() {
+        // Given
+        let mut nodes = vec![Node::directive(Directive::Glossary {
+            entries: vec![rinx_ast::GlossaryEntry {
+                terms: vec![rinx_ast::GlossaryTerm::unplaced("term")],
+                definition: vec![index_directive()],
+            }],
+            sorted: false,
+        })];
+        let mut counter = 0;
+
+        // When
+        assign_index_ids(&mut nodes, &mut counter);
+
+        // Then
+        let Node::Directive {
+            directive: Directive::Glossary { entries, .. },
+            ..
+        } = &nodes[0]
+        else {
+            panic!("Expected Glossary");
+        };
+        assert_eq!(id_of(&entries[0].definition[0]), "index-0");
     }
 
     fn pep_paragraph() -> Node {

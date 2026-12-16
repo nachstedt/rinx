@@ -14,6 +14,7 @@
 use std::collections::BTreeMap;
 
 use crate::block_id::BlockId;
+use crate::children::{Child, for_each_child};
 use crate::directive::Directive;
 use crate::inline_node::InlineNode;
 use crate::link_destination::{HyperlinkTarget, LinkDestination};
@@ -22,7 +23,7 @@ use crate::node::Node;
 use crate::source_map::SourceMap;
 use crate::span::Span;
 use crate::target_name::TargetName;
-use crate::visit::{Child, for_each_child, walk_nodes};
+use crate::visit::walk_nodes;
 
 /// One explicit target a document defines.
 #[derive(Debug, Clone, PartialEq, Eq)]
