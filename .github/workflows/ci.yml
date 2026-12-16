@@ -8,16 +8,28 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-  # release.yaml runs the full CI again on the tagged commit before releasing.
+  # release.yaml runs the full CI again on the tagged commit before releasing,
+  # and nightly.yml runs it on main every night, both with macOS.
   workflow_call:
+    inputs:
+      # GitHub's macOS arm64 runners are too scarce to gate every push: their
+      # jobs often end without a runner ever taking them. Pull requests and
+      # main therefore test Linux only, and the nightly run and a release add
+      # macOS, re-running jobs no runner took (nightly-triage.yml).
+      macos:
+        description: Also run the jobs that test macOS.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 # A newer push to a pull request supersedes its running checks; runs on main
-# and on a release tag always finish.
+# and on a release tag always finish. Called by nightly.yml or release.yaml,
+# `github.workflow` is the caller's name, so the nightly run on main never
+# queues behind, or displaces, a push's.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -327,6 +339,8 @@ jobs:
 
     - name: Expand .bcr/presubmit.yml
       id: matrix
+      env:
+        RINX_CI_MACOS: ${{ inputs.macos }}
       run: |
         matrix=$(.github/workflows/bcr_presubmit_matrix.sh)
         jq . <<<"$matrix"
@@ -337,8 +351,9 @@ jobs:
     needs: bcr-presubmit-matrix
     runs-on: ${{ matrix.runner }}
     # The Linux platforms run in the registry's own images, privileged for
-    # Bazel's sandbox as on Bazel CI. macOS runs on GitHub's runner, which, like
-    # those images, has bazelisk installed as `bazel`.
+    # Bazel's sandbox as on Bazel CI. macOS, when the `macos` input asks for
+    # it, runs on GitHub's runner, which, like those images, has bazelisk
+    # installed as `bazel`.
     container:
       image: ${{ matrix.container }}
       options: --privileged
@@ -446,8 +461,8 @@ jobs:
     strategy:
       matrix:
         # Linux for every VS Code and editor job; macOS for the packaged
-        # extension's.
-        os: [ubuntu-latest, macos-latest]
+        # extension's, when the `macos` input asks for it.
+        os: ${{ fromJSON(inputs.macos && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
     steps:
     - uses: actions/checkout@v7
 
@@ -653,7 +668,8 @@ jobs:
         retention-days: 14
 
   # The end-to-end tests against that VSIX installed into a clean VS Code,
-  # rather than against the checkout, on Linux and macOS. The `bundled`
+  # rather than against the checkout, on Linux, and on macOS when the `macos`
+  # input asks for it. The `bundled`
   # variant packages the rinx binary into the VSIX (`npm run package:bundled`)
   # and sets no rinx.binaryPath, so the server is the one the VSIX carries.
   vscode-vsix:
@@ -664,7 +680,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: ${{ fromJSON(inputs.macos && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
         variant: [plain, bundled]
     defaults:
       run:

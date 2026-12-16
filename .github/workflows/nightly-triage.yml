@@ -1,0 +1,73 @@
+# Looks at every failed Nightly or Release run, the two that test macOS.
+#
+# GitHub's macOS arm64 runners are scarce: a job often ends, failed or
+# cancelled, without a runner ever taking it. When every failure of a run is
+# such a job, this re-runs the failed jobs, up to the fifth attempt; the
+# re-run's own completion brings it back here. Any other failure, or the last
+# attempt still short of runners, opens an issue (or comments on the open one),
+# since nobody watches a scheduled run. A re-run never hides a failing test.
+#
+# The classification is classify_failed_jobs.sh's.
+name: Nightly triage
+
+on:
+  workflow_run:
+    workflows: [Nightly, Release]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  triage:
+    name: Re-run or report
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+      issues: write
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Classify the failed jobs
+      id: classify
+      env:
+        GH_TOKEN: ${{ github.token }}
+        RUN_ID: ${{ github.event.workflow_run.id }}
+        ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+      run: |
+        failed=$(gh api --paginate --slurp \
+            "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" \
+          | jq '{jobs: map(.jobs[])}' \
+          | .github/workflows/classify_failed_jobs.sh)
+        jq . <<<"$failed"
+        echo "failed=$failed" >> "$GITHUB_OUTPUT"
+
+    - name: Re-run the jobs no runner took
+      if: fromJSON(steps.classify.outputs.failed).retry && github.event.workflow_run.run_attempt < 5
+      env:
+        GH_TOKEN: ${{ github.token }}
+        RUN_ID: ${{ github.event.workflow_run.id }}
+      run: gh run rerun "$RUN_ID" --failed --repo "$GITHUB_REPOSITORY"
+
+    - name: Report the failure
+      if: ${{ !(fromJSON(steps.classify.outputs.failed).retry && github.event.workflow_run.run_attempt < 5) }}
+      env:
+        GH_TOKEN: ${{ github.token }}
+        WORKFLOW: ${{ github.event.workflow_run.name }}
+        ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        RUN_URL: ${{ github.event.workflow_run.html_url }}
+        FAILED: ${{ steps.classify.outputs.failed }}
+      run: |
+        title="The $WORKFLOW run failed"
+        jobs=$(jq -r '.jobs[] | "- \(.name): \(if .kind == "runner" then "no runner took it" else "failed" end)"' <<<"$FAILED")
+        body="Attempt $ATTEMPT of $RUN_URL failed:
+
+        ${jobs:-- no job failed; the run itself did (check its annotations)}"
+        existing=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+        if [ -n "$existing" ]; then
+          gh issue comment "$existing" --body "$body"
+        else
+          gh issue create --title "$title" --body "$body"
+        fi
