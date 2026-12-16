@@ -3,11 +3,10 @@ use rinx_index::{DefinitionKey, GenIndexEntry, ModuleEntry, ProjectIndex};
 use rinx_scope::{DefinitionNames, DocumentScopes};
 
 use super::definition_spans::DefinitionSpans;
-use super::document_index::index_nodes;
 
 /// Registers a single `Directive::DomainObject`, written at `span`, under the
-/// names `scopes` qualified it to, and recurses into its body. Split out of
-/// [`index_nodes`] to keep that function's line count manageable.
+/// names `scopes` qualified it to. Its body is indexed once by
+/// `index_nodes`, no matter how many names the object declares.
 pub(super) fn index_domain_object(
     obj: &rinx_ast::DomainObjectBody,
     span: Option<Span>,
@@ -34,9 +33,6 @@ pub(super) fn index_domain_object(
             }
         }
     }
-    // The body is indexed exactly once, no matter how many names the object
-    // declares — the aliases share it rather than each owning a copy.
-    index_nodes(obj.body(), doc_path, index, spans, scopes);
 }
 
 /// Registers `obj`, written at `span`, as a target under `qualified_name`,

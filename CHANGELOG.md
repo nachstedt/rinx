@@ -35,6 +35,10 @@ incompatible ways.
 
 ### Fixed
 
+- A domain object, entity, `.. index::` entry or captioned figure written in a
+  block quote, an option list's description or a glossary definition is
+  indexed, so a reference to it resolves. Before, it was rendered but a link to
+  it was reported broken.
 - `:std:ref:`, `:std:term:` and `:std:option:`, the `std`-domain spellings
   Sphinx accepts, are read as the roles they name, and the language server
   completes their targets. Before, they were left as text.

@@ -1,8 +1,8 @@
 use std::collections::BTreeSet;
 
 use rinx_ast::{
-    Directive, Document, ExplicitTargetKind, IndexEntry, InlineNode, Named, Node, SourceMap,
-    TableRow, TargetName, allocate_section_ids, duplicate_explicit_targets, explicit_targets,
+    Child, Directive, Document, ExplicitTargetKind, IndexEntry, InlineNode, Named, Node, SourceMap,
+    TargetName, allocate_section_ids, duplicate_explicit_targets, explicit_targets, for_each_child,
     for_each_inline_list,
 };
 use rinx_index::{
@@ -239,31 +239,13 @@ fn index_inline_index_entries(nodes: &[Node], doc_path: &str, index: &mut Projec
     });
 }
 
-/// Records a `.. entity-update::`/`.. needextend::` so `apply_entity_updates`
-/// can act on it once every document is merged, and indexes its body as
-/// ordinary content belonging to this document — a target or entity written
-/// in the justification is reached exactly as a dropdown's body is.
-fn index_entity_update(
-    update: &rinx_ast::EntityUpdate,
-    doc_path: &str,
-    index: &mut ProjectIndex,
-    spans: &mut DefinitionSpans<'_>,
-    scopes: &DocumentScopes,
-) {
-    index.entity_updates.push(EntityUpdateRecord {
-        doc_path: doc_path.to_string(),
-        update: update.clone(),
-    });
-    index_nodes(&update.body, doc_path, index, spans, scopes);
-}
-
-/// Records one entity, its link target, and everything inside its sections.
-fn index_entity_and_its_sections(
+/// Records one entity and its link target. Its sections are body content,
+/// which [`index_nodes`] descends into as into any other container.
+fn index_entity(
     entity: &rinx_ast::EntityBody,
     doc_path: &str,
     index: &mut ProjectIndex,
     spans: &mut DefinitionSpans<'_>,
-    scopes: &DocumentScopes,
 ) {
     super::entity_index::index_entity(entity, doc_path, index);
     spans.record_named(
@@ -279,21 +261,18 @@ fn index_entity_and_its_sections(
     index
         .target_anchors
         .insert(name, rinx_index::entity_anchor(entity.id.value().as_str()));
-    // Every section is body content and may hold definitions of its own — a
-    // target, a nested entity, a glossary. Recursing keeps this walk mirroring
-    // `render_nodes`, as the module doc requires.
-    for section in &entity.sections {
-        index_nodes(&section.body, doc_path, index, spans, scopes);
-    }
 }
 
-/// Recursively registers targets, glossary terms, and domain objects found
-/// anywhere in `nodes`, including inside table cells, list items, and
-/// directive bodies — not just at the document's top level. This mirrors
-/// the recursion shape `render_nodes` (in the renderer crate) uses, since a
-/// definition nested in a container still needs to be indexed for
-/// cross-references to resolve, exactly like it's still rendered with a
-/// working anchor.
+/// Recursively registers targets, glossary terms, domain objects and every
+/// other definition found anywhere in `nodes` — in a list item, a table cell,
+/// a block quote, a glossary definition or a directive body, not just at the
+/// document's top level — since a definition nested in a container still
+/// needs to be indexed for cross-references to resolve, exactly like it's
+/// still rendered with a working anchor.
+///
+/// What each construct contributes is [`index_node`]'s; where its children
+/// are is [`for_each_child`]'s, whose match is exhaustive, so a container
+/// added later is descended into here without anyone remembering to.
 ///
 /// `scopes` holds the names every domain object in the document is qualified
 /// to — computed once, in one walk, by [`DocumentScopes`], so the keys indexed
@@ -307,79 +286,55 @@ pub(super) fn index_nodes(
 ) {
     record_target_titles(nodes, index);
     for node in nodes {
-        match node {
-            Node::Directive { directive: Directive::Entity(entity), .. } => {
-                index_entity_and_its_sections(entity, doc_path, index, spans, scopes);
+        index_node(node, doc_path, index, spans, scopes);
+        for_each_child(node, &mut |child| {
+            if let Child::Nodes(children) = child {
+                index_nodes(children, doc_path, index, spans, scopes);
             }
-            Node::Directive { directive: Directive::EntityUpdate(update), .. } => {
-                index_entity_update(update, doc_path, index, spans, scopes);
-            }
-            Node::Directive { directive: Directive::Glossary { entries, .. }, .. } => {
-                index_glossary(entries, doc_path, index, spans);
-            }
-            Node::Directive { directive: Directive::Index { entries, id }, .. } => {
-                index_genindex_entries(entries, id, doc_path, index);
-            }
-            Node::Directive { directive: Directive::DomainObject { object }, block } => {
-                index_domain_object(object, spans.block_lines(*block), doc_path, index, spans, scopes);
-            }
-            Node::Directive { directive:
-                directive @ (Directive::Admonition { .. }
-                | Directive::VersionChange { .. }
-                | Directive::EntitySection { .. }
-                | Directive::SeeAlso { .. }
-                // A grid carries no `:name:` of its own, so unlike a
-                // dropdown it reaches none of the name-bearing arms — but its
-                // body is still this document's content, and a target,
-                // section or entity written in a cell belongs to the
-                // document exactly as if it had been written outside one.
-                | Directive::Grid(_)
-                | Directive::GridItem(_)), .. } => index_body_only_directive(directive, doc_path, index, spans, scopes),
-            Node::BulletList { items, .. } | Node::EnumeratedList { items, .. } => {
-                for item in items {
-                    index_nodes(&item.nodes, doc_path, index, spans, scopes);
-                }
-            }
-            Node::DefinitionList { items } => {
-                for item in items {
-                    index_nodes(&item.definition, doc_path, index, spans, scopes);
-                }
-            }
-            Node::Table {
-                header_rows,
-                body_rows, ..
-            }
-            | Node::Directive { directive: Directive::Table {
-                header_rows,
-                body_rows,
-                ..
-            }, .. } => {
-                index_table_rows(header_rows.iter().chain(body_rows), doc_path, index, spans, scopes);
-            }
-            Node::Directive { directive: Directive::DataTable { rows, .. }, .. } => {
-                index_table_rows(rows, doc_path, index, spans, scopes);
-            }
-            // A figure's legend and a dropdown's body are ordinary content,
-            // whose definitions belong to this document exactly as if they
-            // had been written outside them. Their `:name:` is recorded with
-            // every other target, by `index_internal_targets`.
-            Node::Directive { directive: Directive::Figure(figure), .. } => {
-                index_nodes(&figure.legend, doc_path, index, spans, scopes);
-            }
-            Node::Directive { directive: Directive::Dropdown(dropdown), .. } => {
-                index_nodes(&dropdown.body, doc_path, index, spans, scopes);
-            }
-            Node::Directive { directive: Directive::Sectnum(options), .. } => index_sectnum(options, doc_path, index),
-            // The equation itself is numbered by its own document-order pass
-            // (`number_equations`); only where its label stands is recorded
-            // here, with every other definition's.
-            Node::Directive { directive: Directive::Math {
-                label: Some(label),
-                span,
-                ..
-            }, .. } => spans.record_named(DefinitionKey::Equation(label.value().clone()), *span, label),
-            _ => {}
+        });
+    }
+}
+
+/// Records what `node` itself defines, without descending into its children
+/// — [`index_nodes`] does that, for every container alike. A node defining
+/// nothing of its own, such as a list or an admonition, records nothing.
+fn index_node(
+    node: &Node,
+    doc_path: &str,
+    index: &mut ProjectIndex,
+    spans: &mut DefinitionSpans<'_>,
+    scopes: &DocumentScopes,
+) {
+    let Node::Directive { directive, block } = node else {
+        return;
+    };
+    match directive {
+        Directive::Entity(entity) => index_entity(entity, doc_path, index, spans),
+        // Recorded so `apply_entity_updates` can act on it once every
+        // document is merged; its body is this document's own content.
+        Directive::EntityUpdate(update) => index.entity_updates.push(EntityUpdateRecord {
+            doc_path: doc_path.to_string(),
+            update: (**update).clone(),
+        }),
+        Directive::Glossary { entries, .. } => index_glossary(entries, doc_path, index, spans),
+        Directive::Index { entries, id } => index_genindex_entries(entries, id, doc_path, index),
+        Directive::DomainObject { object } => {
+            let lines = spans.block_lines(*block);
+            index_domain_object(object, lines, doc_path, index, spans, scopes);
         }
+        Directive::Sectnum(options) => index_sectnum(options, doc_path, index),
+        // The equation itself is numbered by its own document-order pass
+        // (`number_equations`); only where its label stands is recorded
+        // here, with every other definition's.
+        Directive::Math {
+            label: Some(label),
+            span,
+            ..
+        } => spans.record_named(DefinitionKey::Equation(label.value().clone()), *span, label),
+        // A `:name:` (a figure's, a table's, a dropdown's, …) is recorded
+        // with every other target, by `index_internal_targets`, and a body by
+        // `index_nodes`; nothing else here defines anything of its own.
+        _ => {}
     }
 }
 
@@ -459,34 +414,6 @@ fn element_title(node: &Node) -> (Option<&TargetName>, Option<String>) {
     }
 }
 
-/// Recurses into the body of a directive that contributes nothing of its own
-/// to the index, but whose content is still ordinary content belonging to
-/// this document — a target, section or entity written inside one of these
-/// must still be reached.
-///
-/// Split out of [`index_nodes`] because these arms were the bulk of what made
-/// that match too long. Any other directive is a no-op here rather than a
-/// panic: the caller's match decides which ones arrive, and duplicating that
-/// list would be a second place to keep in step.
-fn index_body_only_directive(
-    directive: &Directive,
-    doc_path: &str,
-    index: &mut ProjectIndex,
-    spans: &mut DefinitionSpans<'_>,
-    scopes: &DocumentScopes,
-) {
-    let body = match directive {
-        Directive::Admonition { body, .. }
-        | Directive::VersionChange { body, .. }
-        | Directive::EntitySection { body, .. }
-        | Directive::SeeAlso { body } => body,
-        Directive::Grid(grid) => &grid.body,
-        Directive::GridItem(item) => &item.body,
-        _ => return,
-    };
-    index_nodes(body, doc_path, index, spans, scopes);
-}
-
 /// Records a document's `.. sectnum::` options.
 ///
 /// A `.. sectnum::` numbers its whole document regardless of where it's
@@ -499,29 +426,14 @@ fn index_sectnum(options: &rinx_ast::SectnumOptions, doc_path: &str, index: &mut
     index.sectnum.insert(doc_path.to_string(), options.clone());
 }
 
-/// Indexes every row's cells, recursing into their content. Shared by grid
-/// tables, `.. table::`, and the data-table directives, whose rows otherwise
-/// arrive in different shapes (a `Vec<TableRow>` split into header/body, or
-/// one flat `Vec<TableRow>` with a separate header-row count).
-fn index_table_rows<'a>(
-    rows: impl IntoIterator<Item = &'a TableRow>,
-    doc_path: &str,
-    index: &mut ProjectIndex,
-    spans: &mut DefinitionSpans<'_>,
-    scopes: &DocumentScopes,
-) {
-    for row in rows {
-        for cell in &row.cells {
-            index_nodes(&cell.content, doc_path, index, spans, scopes);
-        }
-    }
-}
-
 /// Tests, split by topic into sibling modules rather than kept inline:
 /// [`targets_and_titles_tests`] for the plain target/title/glossary walk,
+/// [`container_tests`] for what is written inside each kind of container,
 /// [`domain_object_tests`] for the scope-qualified domain-object keys,
 /// [`index_entry_tests`] for the `.. index::` directive, and
 /// [`definition_sites_tests`] for where each definition was written.
+#[cfg(test)]
+mod container_tests;
 #[cfg(test)]
 mod definition_sites_tests;
 #[cfg(test)]
