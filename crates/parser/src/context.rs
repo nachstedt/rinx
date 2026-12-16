@@ -857,10 +857,10 @@ impl<'a> ParseCtx<'a> {
                 file: self.file,
             });
         };
-        let written = map.written_at(line);
+        let written = map.written_at(line, column);
         Some(SourcePoint {
-            position: Position::new(written.line, column),
-            file: written.file,
+            position: Position::new(written.line.line, written.column),
+            file: written.line.file,
         })
     }
 

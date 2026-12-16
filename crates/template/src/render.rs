@@ -39,10 +39,7 @@ impl RenderedSource {
         Self {
             text: text.to_string(),
             lines: (1..=u32::try_from(text.lines().count()).unwrap_or(u32::MAX))
-                .map(|line| SourceLine {
-                    template: None,
-                    line,
-                })
+                .map(|line| SourceLine::unshifted(None, line))
                 .collect(),
             templates: Vec::new(),
         }
@@ -82,7 +79,7 @@ pub fn render_source(
     let mut templates = Vec::new();
     collect(&document, None, &mut Vec::new(), &mut templates, loader)?;
 
-    let marked = inject(text, 0, &document.line_starts_inside_tag);
+    let marked = inject(text, 0, &document);
     let rendered = render_marked(&marked, &templates, context)?;
     let (text, lines) = strip(&rendered);
     Ok(RenderedSource {
@@ -144,7 +141,7 @@ fn collect(
         templates.push(Template {
             name: include.name.clone(),
             id: template.id.clone(),
-            marked: inject(&template.text, index + 1, &nested.line_starts_inside_tag),
+            marked: inject(&template.text, index + 1, &nested),
         });
         chain.push(include.name.clone());
         collect(&nested, Some(&template.id), chain, templates, loader)?;
@@ -438,6 +435,41 @@ mod tests {
         // Line 3 is where `{% endfor %}` is written, and the text before it
         // is part of the body — so every iteration passes through it.
         assert_eq!(origins, vec![1, 2, 3, 2, 3]);
+    }
+
+    #[test]
+    fn test_a_column_right_of_a_substitution_maps_to_where_it_was_written() {
+        // Given
+        let text = "{{ name }} see |missing|\n";
+
+        // When
+        let rendered = render_source(
+            text,
+            &RejectTemplates,
+            &[("name".to_string(), "x".to_string())],
+        )
+        .expect("renders");
+
+        // Then `|missing|`, at column 6 of `x see |missing|`, was written at 15
+        assert_eq!(rendered.text, "x see |missing|\n");
+        assert_eq!(rendered.lines[0].columns.written_column(6), 15);
+    }
+
+    #[test]
+    fn test_a_set_capture_holds_exactly_the_text_it_captured() {
+        // Given a captured value compared against its literal text
+        let text = "{% set x %}{{ a }}b{% endset %}{% if x == \"ab\" %}same{% endif %}\n";
+
+        // When
+        let rendered = render_source(
+            text,
+            &RejectTemplates,
+            &[("a".to_string(), "a".to_string())],
+        )
+        .expect("renders");
+
+        // Then no marker found its way into the value
+        assert_eq!(rendered.text, "same\n");
     }
 
     #[test]

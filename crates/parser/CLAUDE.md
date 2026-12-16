@@ -6,7 +6,7 @@
 
 - **Any code that dedents or re-slices lines before calling `parse_blocks` must rebase with `ctx.nested(line_offset, column_offset)`**, or every position inside that block is wrong by the amount trimmed. That is why helpers that trim return how much they trimmed.
 - Content with no source line (generated rows, imported needs) parses under `ctx.synthetic()` and reports positionless.
-- A Jinja-rendered source (`jinja = True`) moves lines, so `ParseCtx::position` resolves every position through the `TemplateMap` last; it is not an offset and does not compose.
+- A Jinja-rendered source (`jinja = True`) moves lines and columns, so `ParseCtx::position` resolves every position through the `TemplateMap` last; it is not an offset and does not compose.
 
 ## Directives and roles
 

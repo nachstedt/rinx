@@ -87,9 +87,10 @@ process all run through those numbers. ADR 8's rule applies unchanged —
 confidently wrong is worse than positionless — but positionless would cost 24
 pages every line number they have.
 
-So `rinx_template` injects a `(template, line)` marker at the start of
-every line that does not begin inside a tag, renders, and reads the markers
-back off the output. Two rules decide the rest:
+So `rinx_template` injects a `(template, line, column)` marker at the start of
+every line that does not begin inside a tag, and wherever output text resumes
+after a tag mid-line, renders, and reads the markers back off the output. Two
+rules decide the rest:
 
 - **The last marker on a rendered line wins.** An `{% include %}` on its own
   line renders as that line's marker immediately followed by the included
@@ -155,5 +156,12 @@ failure, and `cmd_parse` refuses to write an `.ast` when it did.
   looks finished, is wrong, and leaves nothing to grep for.
 - **Templates resolve by the name written**, globally: two documents writing
   the same include name mean the same template.
-- **Columns are rendered-text columns.** Lines are exact; on a line whose width
-  a `{{ }}` substitution changed, the column is measured after substitution.
+- **Columns are exact on the line a rendered line is attributed to.** A
+  marker also names a column and is injected wherever output text resumes
+  after a tag mid-line, so a `{{ }}` whose value is shorter or longer than
+  itself does not shift what follows it. Text *produced* by a tag is measured
+  from where the tag starts. Inside a `{% set name %}…{% endset %}` capture no
+  such marker is injected — it would become part of the captured value — so
+  there columns are rendered-text columns, as are those of a rendered line
+  mixing text from two written lines, which only the winning line's markers
+  measure.

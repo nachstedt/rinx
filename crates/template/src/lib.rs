@@ -64,5 +64,5 @@ mod scan;
 
 pub use error::{TemplateError, TemplateErrorKind};
 pub use loader::{LoadedTemplate, RejectTemplates, TemplateLoader};
-pub use marker::SourceLine;
+pub use marker::{ColumnMap, SourceLine};
 pub use render::{RenderedSource, render_source};
