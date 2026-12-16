@@ -8,9 +8,6 @@
 //! can be any role this build knows, including a schema's or one a
 //! `.. role::` defined, without a list of its own to drift from that table.
 
-use std::sync::LazyLock;
-
-use regex::Regex;
 use rinx_ast::{Domain, InlineNode, RoleRefusal};
 
 use super::dispatch::handle_inline_match;
@@ -21,22 +18,36 @@ use super::regexes::scan_patterns;
 use super::roles::custom::handle_custom_role_match;
 use super::roles::entity::handle_entity_role_match;
 use super::roles::title_reference::title_reference_node;
+use super::simple_name::{group_ends, group_starts_before};
 use super::unknown_role::refused_unknown_role;
 use crate::context::ParseCtx;
 
-/// docutils' `simplename`, the shape of a role name *it* reads: wider than
-/// the names this build's roles have, so a role written as ``:a.b:`x` `` is
-/// still recognized as a role — and left alone — rather than its text being
-/// taken for bare interpreted text.
-const SIMPLENAME: &str = r"[^\W_]+(?:[-._+:][^\W_]+)*";
+/// A role written right after a closing backquote, at the start of `after`:
+/// its name and the bytes `:name:` takes, or `None` when none is.
+///
+/// A role name is docutils' simple name, which is wider than the names this
+/// build's roles have, so a role written as ``:a.b:`x` `` is still recognized
+/// as a role — and left alone — rather than its text being taken for bare
+/// interpreted text. Read as docutils' pattern reads it: the longest name a
+/// colon closes.
+fn read_suffix_role(after: &str) -> Option<(&str, usize)> {
+    let name = after.strip_prefix(':')?;
+    let length = group_ends(name)
+        .filter(|&end| name[end..].starts_with(':'))
+        .last()?;
+    Some((&name[..length], length + 2))
+}
 
-/// A role written right after a closing backquote.
-static SUFFIX_ROLE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(&format!(r"^:(?P<role>{SIMPLENAME}):")).unwrap());
-
-/// A role written right before a backquote, as ``:name:`text` `` writes one.
-static PREFIX_ROLE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(&format!(r":{SIMPLENAME}:$")).unwrap());
+/// Where the role ending `before` starts, at its leading colon, when `before`
+/// ends with a ``:name:`` role, as a backquote written after it would make
+/// ``:name:`text` `` — the leftmost colon that opens one.
+fn prefix_role_start(before: &str) -> Option<usize> {
+    let name = before.strip_suffix(':')?;
+    group_starts_before(name)
+        .filter(|&start| name[..start].ends_with(':'))
+        .last()
+        .map(|start| start - 1)
+}
 
 /// What follows a closing backquote — see [`read_trailer`].
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -60,12 +71,11 @@ pub(super) enum Trailer {
 /// backquote may still close bare text, since a colon may follow one.
 pub(super) fn read_trailer(after: &str) -> Option<(Trailer, usize)> {
     let mut readings = Vec::with_capacity(5);
-    if let Some(caps) = SUFFIX_ROLE.captures(after) {
-        let role_end = caps.get(0).map_or(0, |m| m.end());
+    if let Some((role, role_end)) = read_suffix_role(after) {
         for underscores in (1..=leading_underscores(&after[role_end..])).rev() {
             readings.push((Trailer::RoleAndReference, role_end + underscores));
         }
-        readings.push((Trailer::Role(caps["role"].to_string()), role_end));
+        readings.push((Trailer::Role(role.to_string()), role_end));
     }
     for underscores in (1..=leading_underscores(after)).rev() {
         readings.push((Trailer::Reference, underscores));
@@ -157,14 +167,12 @@ pub(super) fn try_match_interpreted(
 /// Whether the backquote at `position` is the one after a ``:name:`` role,
 /// itself written where markup may start.
 fn follows_prefix_role(full_text: &str, position: usize) -> bool {
-    PREFIX_ROLE
-        .find(&full_text[..position])
-        .is_some_and(|role| {
-            full_text[..role.start()]
-                .chars()
-                .next_back()
-                .is_none_or(can_precede_start_string)
-        })
+    prefix_role_start(&full_text[..position]).is_some_and(|start| {
+        full_text[..start]
+            .chars()
+            .next_back()
+            .is_none_or(can_precede_start_string)
+    })
 }
 
 /// A role whose trailer the scan refused, as the source text it is shown as.
@@ -494,6 +502,42 @@ mod tests {
 
         // When / Then
         assert_eq!(try_match_interpreted(text, 5, &closes), None);
+    }
+
+    #[test]
+    fn test_read_suffix_role_reads_the_longest_name_a_colon_closes() {
+        // Given / When / Then
+        assert_eq!(read_suffix_role(":sub: x"), Some(("sub", 5)));
+        assert_eq!(read_suffix_role(":py:func:"), Some(("py:func", 9)));
+        assert_eq!(read_suffix_role(":a:b"), Some(("a", 3)));
+        assert_eq!(
+            read_suffix_role(":größe:"),
+            Some(("größe", 2 + "größe".len()))
+        );
+    }
+
+    #[test]
+    fn test_read_suffix_role_refuses_what_is_no_simple_name() {
+        // Given / When / Then
+        for after in ["", "sub:", "::", ":a-:", ":e\u{301}:", ":sub"] {
+            assert_eq!(read_suffix_role(after), None, "{after:?}");
+        }
+    }
+
+    #[test]
+    fn test_prefix_role_start_finds_the_leftmost_role_ending_the_text() {
+        // Given / When / Then
+        assert_eq!(prefix_role_start("see :py:func:"), Some(4));
+        assert_eq!(prefix_role_start("x:a:b:"), Some(1));
+        assert_eq!(prefix_role_start(":größe:"), Some(0));
+    }
+
+    #[test]
+    fn test_prefix_role_start_refuses_what_is_no_role() {
+        // Given / When / Then
+        for before in ["", ":", "a:", "::", ":a-:", ":e\u{301}:", ":ab"] {
+            assert_eq!(prefix_role_start(before), None, "{before:?}");
+        }
     }
 
     #[test]

@@ -110,6 +110,10 @@ Inline markup
      - 🔶
      - - docutils' rule 5 (a marker inside a matching quote pair, e.g.
          ``"*"``) is not implemented.
+       - A start-string with no end-string (``*foo``) stays text, unreported.
+         docutils warns, and reads markup right after it as if the text started
+         there, so in ``|*x*`` and ``*foo_`` it finds emphasis and a reference
+         that rinx does not.
    * - Backslash escapes
      - ✅
      -

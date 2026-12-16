@@ -52,6 +52,12 @@ incompatible ways.
 - A `::` followed by no literal block no longer renders an empty one.
 - A literal block after two or more blank lines no longer starts with a blank
   line.
+- Simple references (`name_`, `name__`) read names as docutils does: in any
+  script, with single `+` and `:` joining parts too (`größe_`, `py:mod_`), and
+  never a name that starts or ends with a hyphen, period or underscore. They
+  are recognized only where docutils allows inline markup, so `x=foo_` stays
+  text. Roles written after interpreted text and the language server's
+  rename apply the same rule to names.
 
 ## [0.2.1] - 2026-12-14
 

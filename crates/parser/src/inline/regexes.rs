@@ -119,8 +119,6 @@ pub(super) static TYPE_ROLE_REGEX: LazyLock<Regex> =
     LazyLock::new(|| role_regex(&type_::SPEC, "name"));
 pub(super) static PHRASED_LINK_REGEX: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"`(?P<text>[^`]+)`_").unwrap());
-pub(super) static SIMPLE_LINK_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\b(?P<name>[a-zA-Z0-9_.-]+)_\b").unwrap());
 /// The embedded destination ending a phrase: `` `text <destination>`_ ``, or
 /// a phrase that is nothing but one, `` `<destination>`_ ``. The text may wrap
 /// over lines, and must be separated from the `<` by whitespace, as docutils
@@ -129,8 +127,6 @@ pub(super) static EMBEDDED_URI_REGEX: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?s)^(?:(?P<text>.*?)\s+)?<(?P<uri>[^<>]+)>$").unwrap());
 pub(super) static ANONYMOUS_PHRASED_REGEX: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"`(?P<text>[^`]+)`__").unwrap());
-pub(super) static ANONYMOUS_SIMPLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\b(?P<name>[a-zA-Z0-9_.-]+)__\b").unwrap());
 
 /// One role of the table: its spec, the pattern built from it, and the
 /// `kind` tag [`handle_inline_match`] dispatches it on.
@@ -208,13 +204,13 @@ const fn role(
     }
 }
 
-/// The hyperlink references, which the scan tries after the roles. They are
-/// no roles, so they have no spec.
+/// The phrased hyperlink references, which the scan tries after the roles.
+/// They are no roles, so they have no spec. The simple ones, `name_`, are no
+/// pattern at all: whether one starts depends on the text before the scan's
+/// position, which [`super::simple_reference`] reads.
 static LINKS: &[(&LazyLock<Regex>, &str)] = &[
     (&ANONYMOUS_PHRASED_REGEX, "anon_phrased"),
     (&PHRASED_LINK_REGEX, "phrased"),
-    (&ANONYMOUS_SIMPLE_REGEX, "anon_simple"),
-    (&SIMPLE_LINK_REGEX, "simple"),
 ];
 
 /// Every pattern tried by [`parse_inline_text`], paired with the `kind` tag

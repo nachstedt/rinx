@@ -177,6 +177,7 @@ details of a single construct belong in its ADR.
 - Give every commit a conventional-commit subject and a body summarizing what it does and the notable decisions behind it.
 - File a GitHub issue for every problem discovered but not resolved in the current change.
 - Resolve a bug at its cause, in every phase that shows it, rather than patching the one symptom reported.
+- Give every new GitHub issue an issue type (Bug, Feature or Task, e.g. `gh issue create --type Bug`) rather than a type label such as `bug` or `enhancement`.
 - Ship a construct together with any sibling syntax whose absence would make existing input render worse, and leave a sibling case out only for a concrete technical reason.
 - When a feature touches behaviour that should hold for every construct of its kind, leave it out and introduce it as one general concept in a follow-up.
 - Defer a known gap only to a roadmap step whose scope covers it; otherwise add a step of its own.

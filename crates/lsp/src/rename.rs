@@ -132,7 +132,7 @@ impl NamePlace {
     /// What replaces the name here when the definition is renamed to `new`.
     #[must_use]
     pub fn replacement(&self, new: &str) -> String {
-        if self.bare_reference && !is_simple_reference_name(new) {
+        if self.bare_reference && !rinx_parser::is_simple_reference_name(new) {
             format!("`{new}`")
         } else {
             new.to_string()
@@ -294,24 +294,6 @@ fn relation_id(text: &str, line: u32, id: &EntityId) -> Option<NamePlace> {
         written: id.as_str().to_string(),
         bare_reference: false,
     })
-}
-
-/// Whether `name` is what docutils calls a simple reference name — word
-/// characters, joined by single hyphens, underscores, periods, colons or
-/// plus signs — and so may be written `name_` without backquotes.
-#[must_use]
-pub fn is_simple_reference_name(name: &str) -> bool {
-    let mut previous_joined = true;
-    for c in name.chars() {
-        if c.is_alphanumeric() {
-            previous_joined = false;
-        } else if matches!(c, '-' | '_' | '.' | ':' | '+') && !previous_joined {
-            previous_joined = true;
-        } else {
-            return false;
-        }
-    }
-    !name.is_empty() && !previous_joined
 }
 
 /// Why a rename is refused, said to the author as the request's error.
