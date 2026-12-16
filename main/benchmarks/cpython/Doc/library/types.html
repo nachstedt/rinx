@@ -933,11 +933,11 @@ instead.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:types.DynamicClassAttribute"><code class="sig-name">DynamicClassAttribute(fget=None, fset=None, fdel=None, doc=None)</code></dt>
-  <dd><p>Route attribute access on a class to <a href="#" class="broken-link">__getattr</a>.</p>
+  <dd><p>Route attribute access on a class to __getattr__.</p>
 <p>This is a descriptor, used to define attributes that act differently when
 accessed through an instance and through a class.  Instance access remains
 normal, but access to an attribute through a class will be routed to the
-class's <a href="#" class="broken-link">__getattr</a> method; this is done by raising AttributeError.</p>
+class's __getattr__ method; this is done by raising AttributeError.</p>
 <p>This allows one to have properties active on an instance, and have virtual
 attributes on the class with the same name (see <a class="reference internal" href="enum.html#py:class:enum.Enum"><code class="xref py class docutils literal">enum.Enum</code></a> for an example).</p>
 <div class="versionadded">

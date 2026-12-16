@@ -116,13 +116,13 @@ Language Server Warnings Summary:
 ---------------------------------
 directive.unknown: 1858
 link.type-mismatch: 220
-link.broken-anonymous: 180
 c-decl.unparsed: 108
 option.malformed-spec: 63
 interpreted.unknown-role: 34
-link.broken-hyperlink: 34
 substitution.undefined: 23
 directive.unsupported-option: 17
+link.broken-hyperlink: 8
+link.broken-anonymous: 8
 link.broken-term: 8
 code-block.unknown-language: 7
 list.enumerated-start-not-one: 4

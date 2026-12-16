@@ -6093,7 +6093,7 @@ related to the runtime context. The value returned by this method is bound to
 the identifier in the :keyword:`!as` clause of :keyword:`with` statements using
 this context manager.</p>
 <p>An example of a context manager that returns itself is a <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>.
-File objects return themselves from <a href="#" class="broken-link">__enter</a>() to allow <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> to be
+File objects return themselves from __enter__() to allow <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> to be
 used as the context expression in a :keyword:`with` statement.</p>
 <p>An example of a context manager that returns a related object is the one
 returned by <a class="reference internal" href="decimal.html#py:function:decimal.localcontext"><code class="xref py function docutils literal">decimal.localcontext</code></a>. These managers set the active

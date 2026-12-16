@@ -376,11 +376,14 @@ A target can point at another target in the same way:</p>
 <p>so <a href="https://www.rust-lang.org">Rust</a> leads to the Rust site as well.</p>
 <h2 id="phrased-and-simple-links">Phrased and Simple Links</h2>
 <p>Phrased links use backticks and an underscore: <a href="https://www.python.org">Python Website</a>.
-Simple links are just a word followed by an underscore: <a href="https://www.sphinx-doc.org">Sphinx</a>.</p>
+Simple links are just a word followed by an underscore: <a href="https://www.sphinx-doc.org">Sphinx</a>. The word
+may be in any script, and may join its parts with single hyphens, periods,
+underscores, plus signs or colons: <a href="https://de.wikipedia.org/wiki/Gr%C3%B6%C3%9Fe">Größe</a> or <a href="https://en.cppreference.com/w/c">C+1</a>.</p>
 <p>Ordinary identifiers that merely contain underscores, such as
 <code>my_variable_name</code> or <code>foo_bar_baz</code>, are left as plain text and are not
-treated as references, since they don't end in a trailing underscore at a
-word boundary.</p>
+treated as references, since they don't end in a trailing underscore. Nor is
+a word set inside other text, as in x=foo_=y: a reference starts and ends
+only where inline markup may.</p>
 <a id="hyperlinks-own-targets"></a>
 <h2 id="targets-belong-to-their-page">Targets Belong to Their Page</h2>
 <p>An external target is local to the page that writes it, as in docutils:

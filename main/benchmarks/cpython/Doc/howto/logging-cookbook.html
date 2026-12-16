@@ -1359,7 +1359,7 @@ an 'extra' key in the keyword argument whose value is the dict-like object
 passed to the constructor. Of course, if you had passed an 'extra' keyword
 argument in the call to the adapter, it will be silently overwritten.</p>
 <p>The advantage of using 'extra' is that the values in the dict-like object are
-merged into the <a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> instance's <a href="#" class="broken-link">__dict</a>, allowing you to use
+merged into the <a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> instance's __dict__, allowing you to use
 customized strings with your <a class="reference internal" href="../library/logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a> instances which know about
 the keys of the dict-like object. If you need a different method, e.g. if you
 want to prepend or append the contextual information to the message string,
@@ -2152,7 +2152,7 @@ following two classes:</p>
 $-formatting to be used to build the actual "message" part which appears in the
 formatted log output in place of "%(message)s" or "{message}" or "$message".
 It's a little unwieldy to use the class names whenever you want to log
-something, but it's quite palatable if you use an alias such as <a href="#" class="broken-link">_</a> (double
+something, but it's quite palatable if you use an alias such as __ (double
 underscore — not to be confused with _, the single underscore used as a
 synonym/alias for <a class="reference internal" href="../library/gettext.html#py:function:gettext.gettext"><code class="xref py function docutils literal">gettext.gettext</code></a> or its brethren).</p>
 <p>The above classes are not included in Python, though they're easy enough to
@@ -2184,7 +2184,7 @@ approach: the actual formatting happens not when you make the logging call, but
 when (and if) the logged message is actually about to be output to a log by a
 handler. So the only slightly unusual thing which might trip you up is that the
 parentheses go around the format string and the arguments, not just the format
-string. That's because the <a href="#" class="broken-link">_</a> notation is just syntax sugar for a constructor
+string. That's because the __ notation is just syntax sugar for a constructor
 call to one of the :samp:`{XXX}Message` classes.</p>
 <p>If you prefer, you can use a <a class="reference internal" href="../library/logging.html#py:class:logging.LoggerAdapter"><code class="xref py class docutils literal">LoggerAdapter</code></a> to achieve a similar effect
 to the above, as in the following example:</p>
@@ -3221,7 +3221,7 @@ approach: the actual formatting happens not when you make the logging call, but
 when (and if) the logged message is actually about to be output to a log by a
 handler. So the only slightly unusual thing which might trip you up is that the
 parentheses go around the format string and the arguments, not just the format
-string. That’s because the <a href="#" class="broken-link">_</a> notation is just syntax sugar for a constructor
+string. That’s because the __ notation is just syntax sugar for a constructor
 call to one of the :samp:`{XXX}Message` classes shown above.</p>
 <a id="filters-dictconfig"></a>
 <h2 id="configuring-filters-with-dictconfig">Configuring filters with <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a></h2>

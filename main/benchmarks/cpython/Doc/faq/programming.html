@@ -1641,7 +1641,7 @@ to use private variable names at all.</p>
 <p>The <a href="../reference/expressions.html#private-name-mangling">private name mangling specifications</a>
 for details and special cases.</p>
 </div>
-<h3 id="my-class-defines-del-but-it-is-not-called-when-i-delete-the-object">My class defines <a href="#" class="broken-link">__del</a> but it is not called when I delete the object.</h3>
+<h3 id="my-class-defines-del-but-it-is-not-called-when-i-delete-the-object">My class defines __del__ but it is not called when I delete the object.</h3>
 <p>There are several possible reasons for this.</p>
 <p>The :keyword:`del` statement does not necessarily call <a class="reference internal" href="../reference/datamodel.html#py:method:object.__del__"><code class="xref py method docutils literal">__del__</code></a> – it simply
 decrements the object's reference count, and if this reaches zero
@@ -1994,7 +1994,7 @@ strange place, but it does work.</p>
 <p>Matthias Urlichs recommends restructuring your code so that the recursive import
 is not necessary in the first place.</p>
 <p>These solutions are not mutually exclusive.</p>
-<h3 id="import-x-y-z-returns-module-x-how-do-i-get-z"><a href="#" class="broken-link">__import</a>('x.y.z') returns &lt;module 'x'&gt;; how do I get z?</h3>
+<h3 id="import-x-y-z-returns-module-x-how-do-i-get-z">__import__('x.y.z') returns &lt;module 'x'&gt;; how do I get z?</h3>
 <p>Consider using the convenience function <a class="reference internal" href="../library/importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">import_module</code></a> from
 <a class="reference internal" href="../library/importlib.html#py:module:importlib" title="importlib: The implementation of the import machinery."><code class="xref py module docutils literal">importlib</code></a> instead:</p>
 <div class="highlight hl-code"><pre>

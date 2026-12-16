@@ -373,6 +373,11 @@ first definition writes its anchor <code>id</code>.</p>
 <li><p>docutils' rule 5 (a marker inside a matching quote pair, e.g.
 <code>"*"</code>) is not implemented.</p>
 </li>
+<li><p>A start-string with no end-string (<code>*foo</code>) stays text, unreported.
+docutils warns, and reads markup right after it as if the text started
+there, so in <code>|*x*</code> and <code>*foo_</code> it finds emphasis and a reference
+that rinx does not.</p>
+</li>
 </ul>
 </td>
 </tr>

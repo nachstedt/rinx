@@ -1117,12 +1117,12 @@ support is provided by the underlying ncurses library.
 they are provided by the underlying curses library.
 (Contributed by Zackery Spytz in 39273.)</p>
 <h3 id="dataclasses">dataclasses</h3>
-<h4 id="slots"><a href="#" class="broken-link">__slots</a></h4>
+<h4 id="slots">__slots__</h4>
 <p>Added <code>slots</code> parameter in <a class="reference internal" href="../library/dataclasses.html#py:function:dataclasses.dataclass"><code class="xref py function docutils literal">dataclasses.dataclass</code></a> decorator.
 (Contributed by Yurii Karabas in 42269)</p>
 <h4 id="keyword-only-fields">Keyword-only fields</h4>
 <p>dataclasses now supports fields that are keyword-only in the
-generated <a href="#" class="broken-link">__init</a> method.  There are a number of ways of specifying
+generated __init__ method.  There are a number of ways of specifying
 keyword-only fields.</p>
 <p>You can say that every field is keyword-only:</p>
 <div class="highlight-python notranslate">
@@ -1135,7 +1135,7 @@ keyword-only fields.</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">birthday</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">datetime</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">date</span></span></span></pre></div>
 </div>
 <p>Both <code>name</code> and <code>birthday</code> are keyword-only parameters to the
-generated <a href="#" class="broken-link">__init</a> method.</p>
+generated __init__ method.</p>
 <p>You can specify keyword-only on a per-field basis:</p>
 <div class="highlight-python notranslate">
 <div class="highlight hl-code"><pre>

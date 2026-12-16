@@ -104,7 +104,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="import.html#special-considerations-for-main"><span class="section-number">5.8. </span>Special considerations for __main</a>
+            <a href="import.html#special-considerations-for-main"><span class="section-number">5.8. </span>Special considerations for __main__</a>
             
           </li>
         
@@ -664,7 +664,7 @@ the module spec.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
 <a id="package-path-rules"></a>
-<h3 id="path-attributes-on-modules"><span class="section-number">5.4.4. </span><a href="#" class="broken-link">__path</a> attributes on modules</h3>
+<h3 id="path-attributes-on-modules"><span class="section-number">5.4.4. </span>__path__ attributes on modules</h3>
 <p>The <a class="reference internal" href="datamodel.html#py:attribute:module.__path__"><code class="xref py attribute docutils literal">__path__</code></a> attribute should be a (possibly empty)
 <a class="reference internal" href="../glossary.html#term-sequence"><span class="xref std std-term">sequence</span></a> of strings enumerating the locations where the package's
 submodules will be found. By definition, if a module has a <code class="xref py attribute docutils literal">__path__</code>
@@ -945,7 +945,7 @@ for this is that:</p>
 <p>should expose <code>XXX.YYY.ZZZ</code> as a usable expression, but .moduleY is
 not a valid expression.</p>
 <a id="import-dunder-main"></a>
-<h2 id="special-considerations-for-main"><span class="section-number">5.8. </span>Special considerations for <a href="#" class="broken-link">__main</a></h2>
+<h2 id="special-considerations-for-main"><span class="section-number">5.8. </span>Special considerations for __main__</h2>
 <p>The <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> module is a special case relative to Python's import
 system.  As noted <a href="toplevel_components.html#programs">elsewhere</a>, the <code>__main__</code> module
 is directly initialized at interpreter startup, much like <a class="reference internal" href="../library/sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a> and
@@ -954,7 +954,7 @@ qualify as a built-in module.  This is because the manner in which
 <code>__main__</code> is initialized depends on the flags and other options with
 which the interpreter is invoked.</p>
 <a id="main_spec"></a>
-<h3 id="main-spec"><span class="section-number">5.8.1. </span><a href="#" class="broken-link">__main__.__spec</a></h3>
+<h3 id="main-spec"><span class="section-number">5.8.1. </span>__main__.__spec__</h3>
 <p>Depending on how <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> is initialized, <code>__main__.__spec__</code>
 gets set appropriately or to <code>None</code>.</p>
 <p>When Python is started with the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-m"><code class="xref std cmdoption docutils literal">-m</code></a> option, <code>__spec__</code> is set

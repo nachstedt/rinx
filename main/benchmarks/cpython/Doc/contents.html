@@ -729,7 +729,7 @@
   <li><a href="whatsnew/3.10.html#curses">curses</a></li>
   <li><a href="whatsnew/3.10.html#dataclasses">dataclasses</a>
 <ul>
-  <li><a href="whatsnew/3.10.html#slots">__slots</a></li>
+  <li><a href="whatsnew/3.10.html#slots">__slots__</a></li>
   <li><a href="whatsnew/3.10.html#keyword-only-fields">Keyword-only fields</a></li>
 </ul>
   </li>
@@ -1977,7 +1977,7 @@
   </li>
   <li><a href="whatsnew/2.5.html#pep-352-exceptions-as-new-style-classes">PEP 352: Exceptions as New-Style Classes</a></li>
   <li><a href="whatsnew/2.5.html#pep-353-using-ssize-t-as-the-index-type">PEP 353: Using ssize_t as the index type</a></li>
-  <li><a href="whatsnew/2.5.html#pep-357-the-index-method">PEP 357: The '__index' method</a></li>
+  <li><a href="whatsnew/2.5.html#pep-357-the-index-method">PEP 357: The '__index__' method</a></li>
   <li><a href="whatsnew/2.5.html#other-language-changes">Other Language Changes</a>
 <ul>
   <li><a href="whatsnew/2.5.html#interactive-interpreter-changes">Interactive Interpreter Changes</a></li>
@@ -2108,7 +2108,7 @@
 <ul>
   <li><a href="whatsnew/2.1.html#introduction">Introduction</a></li>
   <li><a href="whatsnew/2.1.html#pep-227-nested-scopes">PEP 227: Nested Scopes</a></li>
-  <li><a href="whatsnew/2.1.html#pep-236-future-directives">PEP 236: __future Directives</a></li>
+  <li><a href="whatsnew/2.1.html#pep-236-future-directives">PEP 236: __future__ Directives</a></li>
   <li><a href="whatsnew/2.1.html#pep-207-rich-comparisons">PEP 207: Rich Comparisons</a></li>
   <li><a href="whatsnew/2.1.html#pep-230-warning-framework">PEP 230: Warning Framework</a></li>
   <li><a href="whatsnew/2.1.html#pep-229-new-build-system">PEP 229: New Build System</a></li>
@@ -2788,7 +2788,7 @@
   <li><a href="reference/datamodel.html#customizing-module-attribute-access"><span class="section-number">3.3.2.1. </span>Customizing module attribute access</a></li>
   <li><a href="reference/datamodel.html#implementing-descriptors"><span class="section-number">3.3.2.2. </span>Implementing Descriptors</a></li>
   <li><a href="reference/datamodel.html#invoking-descriptors"><span class="section-number">3.3.2.3. </span>Invoking Descriptors</a></li>
-  <li><a href="reference/datamodel.html#slots"><span class="section-number">3.3.2.4. </span>__slots</a></li>
+  <li><a href="reference/datamodel.html#slots"><span class="section-number">3.3.2.4. </span>__slots__</a></li>
 </ul>
   </li>
   <li><a href="reference/datamodel.html#customizing-class-creation"><span class="section-number">3.3.3. </span>Customizing class creation</a>
@@ -2873,7 +2873,7 @@
   <li><a href="reference/import.html#loaders"><span class="section-number">5.4.1. </span>Loaders</a></li>
   <li><a href="reference/import.html#submodules"><span class="section-number">5.4.2. </span>Submodules</a></li>
   <li><a href="reference/import.html#module-specs"><span class="section-number">5.4.3. </span>Module specs</a></li>
-  <li><a href="reference/import.html#path-attributes-on-modules"><span class="section-number">5.4.4. </span>__path attributes on modules</a></li>
+  <li><a href="reference/import.html#path-attributes-on-modules"><span class="section-number">5.4.4. </span>__path__ attributes on modules</a></li>
   <li><a href="reference/import.html#module-reprs"><span class="section-number">5.4.5. </span>Module reprs</a></li>
   <li><a href="reference/import.html#cached-bytecode-invalidation"><span class="section-number">5.4.6. </span>Cached bytecode invalidation</a></li>
 </ul>
@@ -2886,9 +2886,9 @@
   </li>
   <li><a href="reference/import.html#replacing-the-standard-import-system"><span class="section-number">5.6. </span>Replacing the standard import system</a></li>
   <li><a href="reference/import.html#package-relative-imports"><span class="section-number">5.7. </span>Package Relative Imports</a></li>
-  <li><a href="reference/import.html#special-considerations-for-main"><span class="section-number">5.8. </span>Special considerations for __main</a>
+  <li><a href="reference/import.html#special-considerations-for-main"><span class="section-number">5.8. </span>Special considerations for __main__</a>
 <ul>
-  <li><a href="reference/import.html#main-spec"><span class="section-number">5.8.1. </span>__main__.__spec</a></li>
+  <li><a href="reference/import.html#main-spec"><span class="section-number">5.8.1. </span>__main__.__spec__</a></li>
 </ul>
   </li>
   <li><a href="reference/import.html#references"><span class="section-number">5.9. </span>References</a></li>
@@ -4851,8 +4851,8 @@
   </li>
   <li><a href="library/mmap.html">mmap — Memory-mapped file support</a>
 <ul>
-  <li><a href="library/mmap.html#madv-constants">MADV* Constants</a></li>
-  <li><a href="library/mmap.html#map-constants">MAP* Constants</a></li>
+  <li><a href="library/mmap.html#madv-constants">MADV_* Constants</a></li>
+  <li><a href="library/mmap.html#map-constants">MAP_* Constants</a></li>
 </ul>
   </li>
 </ul>
@@ -6328,7 +6328,7 @@
   <li><a href="library/winreg.html#functions">Functions</a></li>
   <li><a href="library/winreg.html#constants">Constants</a>
 <ul>
-  <li><a href="library/winreg.html#hkey-constants">HKEY* Constants</a></li>
+  <li><a href="library/winreg.html#hkey-constants">HKEY_* Constants</a></li>
   <li><a href="library/winreg.html#access-rights">Access Rights</a>
 <ul>
   <li><a href="library/winreg.html#bit-specific">64-bit Specific</a></li>
@@ -7189,7 +7189,7 @@
   <li><a href="faq/programming.html#how-do-i-create-static-class-data-and-static-class-methods">How do I create static class data and static class methods?</a></li>
   <li><a href="faq/programming.html#how-can-i-overload-constructors-or-methods-in-python">How can I overload constructors (or methods) in Python?</a></li>
   <li><a href="faq/programming.html#i-try-to-use-spam-and-i-get-an-error-about-someclassname-spam">I try to use __spam and I get an error about _SomeClassName__spam.</a></li>
-  <li><a href="faq/programming.html#my-class-defines-del-but-it-is-not-called-when-i-delete-the-object">My class defines __del but it is not called when I delete the object.</a></li>
+  <li><a href="faq/programming.html#my-class-defines-del-but-it-is-not-called-when-i-delete-the-object">My class defines __del__ but it is not called when I delete the object.</a></li>
   <li><a href="faq/programming.html#how-do-i-get-a-list-of-all-instances-of-a-given-class">How do I get a list of all instances of a given class?</a></li>
   <li><a href="faq/programming.html#why-does-the-result-of-id-appear-to-be-not-unique">Why does the result of id() appear to be not unique?</a></li>
   <li><a href="faq/programming.html#when-can-i-rely-on-identity-tests-with-the-is-operator">When can I rely on identity tests with the is operator?</a></li>
@@ -7202,7 +7202,7 @@
   <li><a href="faq/programming.html#how-do-i-create-a-pyc-file">How do I create a .pyc file?</a></li>
   <li><a href="faq/programming.html#how-do-i-find-the-current-module-name">How do I find the current module name?</a></li>
   <li><a href="faq/programming.html#how-can-i-have-modules-that-mutually-import-each-other">How can I have modules that mutually import each other?</a></li>
-  <li><a href="faq/programming.html#import-x-y-z-returns-module-x-how-do-i-get-z">__import('x.y.z') returns &lt;module 'x'&gt;; how do I get z?</a></li>
+  <li><a href="faq/programming.html#import-x-y-z-returns-module-x-how-do-i-get-z">__import__('x.y.z') returns &lt;module 'x'&gt;; how do I get z?</a></li>
   <li><a href="faq/programming.html#when-i-edit-an-imported-module-and-reimport-it-the-changes-don-t-show-up-why-does-this-happen">When I edit an imported module and reimport it, the changes don't show up.  Why does this happen?</a></li>
 </ul>
   </li>

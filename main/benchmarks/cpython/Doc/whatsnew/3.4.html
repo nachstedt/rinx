@@ -597,7 +597,7 @@ import machinery will use to load it (that is, a module specification).  This
 helps simplify both the import implementation and several import-related APIs.
 The change is also a stepping stone for <a href="#" class="broken-link">several future import-related
 improvements</a>.</p>
-<p><a href="#" class="broken-link">_</a> https://mail.python.org/pipermail/python-dev/2013-November/130111.html</p>
+<p>__ https://mail.python.org/pipermail/python-dev/2013-November/130111.html</p>
 <p>The public-facing changes from the PEP are entirely backward-compatible.
 Furthermore, they should be transparent to everyone but importer authors.  Key
 finder and loader methods have been deprecated, but they will continue working.
@@ -1981,9 +1981,9 @@ to have a valid name.</p>
 raises a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> instead.  Using a non-empty string has been
 deprecated since Python 3.2.  This change has been made to prevent a
 situation where previously working (but incorrect) code would start failing
-if an object gained a <a href="#" class="broken-link">__format</a> method, which means that your code may now
+if an object gained a __format__ method, which means that your code may now
 raise a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if you are using an <code>'s'</code> format code with objects
-that do not have a <a href="#" class="broken-link">__format</a> method that handles it.  See 7994 for
+that do not have a __format__ method that handles it.  See 7994 for
 background.</p>
 </li>
 <li><p><code class="xref py method docutils literal">difflib.SequenceMatcher.isbjunk</code> and
