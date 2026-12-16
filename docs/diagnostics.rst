@@ -988,9 +988,11 @@ target
 target.duplicate-name
 ~~~~~~~~~~~~~~~~~~~~~
 
-A label, ``:name:`` or other ``:ref:`` target another document defines too.
-Neither is a target until one is renamed: whichever won would depend on the
-order the documents were read in.
+A label, ``:name:`` or other ``:ref:`` target another document defines too, or
+an explicit target name — a label, ``:name:``, external target or embedded
+```text <url>`_`` — its own document gives two meanings. Neither is a target
+until one is renamed: whichever won would depend on the order the definitions
+were read in. Repeating one URL under one name is fine.
 
 glossary
 --------

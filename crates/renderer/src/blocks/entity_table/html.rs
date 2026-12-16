@@ -33,7 +33,10 @@ pub(in crate::blocks) fn render_entity_table(
             .push(EmptyListingError::table(table.source.as_str(), table.span));
     }
 
-    render_table_name_anchor(html, table.name.as_ref().map(Named::value));
+    render_table_name_anchor(
+        html,
+        ctx.claim_target_id(table.name.as_ref().map(Named::value)),
+    );
 
     let mut classes = vec![TABLE_CLASS.to_string()];
     classes.extend(table.classes.iter().cloned());

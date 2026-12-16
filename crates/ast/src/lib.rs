@@ -65,6 +65,7 @@ mod entity_table;
 mod entity_update;
 mod enumerable;
 mod enumerator;
+mod explicit_target;
 mod glossary_entry;
 mod grid;
 mod hashed_content;
@@ -145,6 +146,9 @@ pub use entity_update::{
 };
 pub use enumerable::{EnumerableElement, EnumerableKind, enumerable_elements, preceding_labels};
 pub use enumerator::{Enumerator, EnumeratorError, EnumeratorFormat, EnumeratorSequence};
+pub use explicit_target::{
+    ExplicitTarget, ExplicitTargetKind, TargetSite, duplicate_explicit_targets, explicit_targets,
+};
 pub use glossary_entry::{GlossaryEntry, GlossaryTerm, term_id};
 pub use grid::{
     ChildAlign, ChildDirection, ColumnPrefix, ColumnSpec, Grid, GridItem, Gutter, InvalidMediaSpec,

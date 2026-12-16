@@ -20,6 +20,9 @@ incompatible ways.
   by no literal block.
 - A domain-object or `:option:` reference that misses only by case suggests
   the defined spelling: "did you mean 'PyObject_Malloc'?".
+- `target.duplicate-name` also warns when one document defines an explicit
+  target name twice — two labels, a label and a `:name:`, or one name given
+  two URLs — at the later definition, as docutils does.
 
 ### Changed
 
@@ -32,6 +35,9 @@ incompatible ways.
 
 ### Fixed
 
+- A label one document defines twice no longer links to its last definition:
+  a `:ref:` or `name_` to it reports `link.ambiguous-target`, and the page
+  writes its anchor `id` once.
 - Domain objects and options whose names differ only in case, such as
   `PyObject_MALLOC` and `PyObject_Malloc` or `-X` and `-x`, are distinct objects
   with their own anchors and `objects.inv` entries. Before, one could be

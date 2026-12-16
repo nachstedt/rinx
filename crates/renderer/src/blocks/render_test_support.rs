@@ -116,6 +116,7 @@ fn with_ctx_over<R>(
         at_top_level: true,
         contents_backlinks: &mut std::collections::HashMap::new(),
         contents_id_allocator: &mut rinx_ast::SectionIdAllocator::new(),
+        target_ids: &mut std::collections::BTreeSet::new(),
         scopes: &rinx_scope::DocumentScopes::of(nodes),
     };
 

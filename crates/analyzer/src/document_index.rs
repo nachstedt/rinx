@@ -1,6 +1,9 @@
+use std::collections::BTreeSet;
+
 use rinx_ast::{
-    Directive, Document, IndexEntry, InlineNode, Named, Node, SourceMap, Span, TableRow,
-    TargetName, allocate_section_ids, for_each_inline_list,
+    Directive, Document, ExplicitTargetKind, IndexEntry, InlineNode, Named, Node, SourceMap,
+    TableRow, TargetName, allocate_section_ids, duplicate_explicit_targets, explicit_targets,
+    for_each_inline_list,
 };
 use rinx_index::{
     DefinitionKey, DefinitionSites, EntityUpdateRecord, EquationLocation, GenIndexEntry,
@@ -79,6 +82,7 @@ pub(crate) fn analyze_with_sites(
         index.toctrees.insert(doc.path.clone(), toctrees);
     }
 
+    index_internal_targets(&doc.nodes, &doc.path, &mut index, &mut spans, source_map);
     index_nodes(
         &doc.nodes,
         &doc.path,
@@ -101,6 +105,54 @@ pub(crate) fn analyze_with_sites(
     }
     let sites = spans.into_sites(doc);
     (index, sites)
+}
+
+/// Records the labels, `:name:`s and entity ids `nodes` define as `:ref:`
+/// targets of `doc_path`, wherever they are nested, and where each was
+/// written.
+///
+/// A name the document defines twice defines nothing: it is recorded as
+/// contested, with this document its one claimant, so a `:ref:` to it is
+/// ambiguous rather than linked to whichever definition came last — and the
+/// fold treats it exactly as a name two documents define
+/// (`docs/decisions/039-duplicate-definitions.md`). It still leads an editor
+/// to its first definition. An external target (`.. _name: https://…`) is
+/// local to its document in docutils, so it stays out of the project index:
+/// the renderer reads it from the document it is written in.
+fn index_internal_targets(
+    nodes: &[Node],
+    doc_path: &str,
+    index: &mut ProjectIndex,
+    spans: &mut DefinitionSpans<'_>,
+    source_map: Option<&SourceMap>,
+) {
+    let targets = explicit_targets(nodes);
+    let duplicates = duplicate_explicit_targets(&targets);
+    let mut placed: BTreeSet<&TargetName> = BTreeSet::new();
+    for target in &targets {
+        if matches!(target.kind, ExplicitTargetKind::Destination(_)) {
+            continue;
+        }
+        if duplicates.contains_key(&target.name) {
+            index
+                .ambiguous_definitions
+                .targets
+                .entry(target.name.clone())
+                .or_default()
+                .insert(doc_path.to_string());
+        } else {
+            index
+                .targets
+                .insert(target.name.clone(), doc_path.to_string());
+        }
+        if placed.insert(&target.name) {
+            spans.record_at(
+                DefinitionKey::Label(target.name.clone()),
+                target.definition_span(source_map),
+                target.name_span(source_map),
+            );
+        }
+    }
 }
 
 /// Records where each section's title stands, by the id its anchor is —
@@ -221,11 +273,9 @@ fn index_entity_and_its_sections(
     );
     // An entity is also an ordinary link target, so `:ref:` reaches one without
     // any role being declared — which is what makes a schema's roles optional
-    // sugar rather than an obligation.
+    // sugar rather than an obligation. `index_internal_targets` records it as
+    // one; its anchor is not its name, so a `:ref:` must be told where it is.
     let name = TargetName::new(entity.id.value().as_str());
-    index.targets.insert(name.clone(), doc_path.to_string());
-    spans.record_named(DefinitionKey::Label(name.clone()), entity.span, &entity.id);
-    // Its anchor is not its name, so a `:ref:` must be told where it is.
     index
         .target_anchors
         .insert(name, rinx_index::entity_anchor(entity.id.value().as_str()));
@@ -258,34 +308,6 @@ pub(super) fn index_nodes(
     record_target_titles(nodes, index);
     for node in nodes {
         match node {
-            // An external target (`.. _name: https://…`) is local to its
-            // document in docutils, so it stays out of the project index:
-            // the renderer reads it from the document it is written in.
-            Node::Target {
-                name,
-                destination: None,
-                block,
-            } => {
-                index
-                    .targets
-                    .insert(name.value().clone(), doc_path.to_string());
-                let key = DefinitionKey::Label(name.value().clone());
-                spans.record_named(key, spans.block_lines(*block), name);
-            }
-            Node::Directive { directive: Directive::Toctree(toctree), .. } => {
-                // `:name:` makes the toctree itself a `:ref:` target. Recorded
-                // here with every other per-document target so it merges the
-                // same way — and registered even for a `:hidden:` toctree,
-                // which still renders its anchor precisely so the reference
-                // does not dangle.
-                register_directive_name(
-                    toctree.options.name.as_ref(),
-                    None,
-                    doc_path,
-                    index,
-                    spans,
-                );
-            }
             Node::Directive { directive: Directive::Entity(entity), .. } => {
                 index_entity_and_its_sections(entity, doc_path, index, spans, scopes);
             }
@@ -326,36 +348,27 @@ pub(super) fn index_nodes(
             Node::Table {
                 header_rows,
                 body_rows, ..
-            } => {
-                index_table_rows(header_rows.iter().chain(body_rows), doc_path, index, spans, scopes);
             }
-            Node::Directive { directive: Directive::DataTable {
-                rows, name, ..
-            }, block } => {
-                register_directive_name(name.as_ref(), spans.block_lines(*block), doc_path, index, spans);
-                index_table_rows(rows, doc_path, index, spans, scopes);
-            }
-            Node::Directive { directive: Directive::Table {
+            | Node::Directive { directive: Directive::Table {
                 header_rows,
                 body_rows,
-                name,
                 ..
-            }, block } => {
-                register_directive_name(name.as_ref(), spans.block_lines(*block), doc_path, index, spans);
+            }, .. } => {
                 index_table_rows(header_rows.iter().chain(body_rows), doc_path, index, spans, scopes);
             }
-            Node::Directive { directive:
-                directive @ (Directive::CodeBlock(_)
-                | Directive::Image(_)
-                | Directive::Figure(_)
-                | Directive::Contents(_)
-                | Directive::Dropdown(_)
-                | Directive::EntityTable(_)
-                | Directive::EntityFlow(_)
-                | Directive::EntitySequence(_)
-                | Directive::EntityPie(_)
-                | Directive::EntityBar(_)
-                | Directive::Uml(_)), .. } => index_name_bearing_directive(directive, doc_path, index, spans, scopes),
+            Node::Directive { directive: Directive::DataTable { rows, .. }, .. } => {
+                index_table_rows(rows, doc_path, index, spans, scopes);
+            }
+            // A figure's legend and a dropdown's body are ordinary content,
+            // whose definitions belong to this document exactly as if they
+            // had been written outside them. Their `:name:` is recorded with
+            // every other target, by `index_internal_targets`.
+            Node::Directive { directive: Directive::Figure(figure), .. } => {
+                index_nodes(&figure.legend, doc_path, index, spans, scopes);
+            }
+            Node::Directive { directive: Directive::Dropdown(dropdown), .. } => {
+                index_nodes(&dropdown.body, doc_path, index, spans, scopes);
+            }
             Node::Directive { directive: Directive::Sectnum(options), .. } => index_sectnum(options, doc_path, index),
             // The equation itself is numbered by its own document-order pass
             // (`number_equations`); only where its label stands is recorded
@@ -474,117 +487,6 @@ fn index_body_only_directive(
     index_nodes(body, doc_path, index, spans, scopes);
 }
 
-/// Registers a directive's optional `:name:` as an internal cross-reference
-/// target.
-///
-/// Shared by every directive with a `:name:` option — the two data-table
-/// directives, `.. table::`, and the two code-block directives — since none of
-/// them needs anything table- or code-specific to do it.
-/// Indexes the directives whose whole contribution is the `:name:` a `:ref:`
-/// can reach them by.
-///
-/// Split out of [`index_nodes`] for the same reason
-/// [`rinx_ast::walk_nodes`] splits its directive arm out: three
-/// near-identical arms make the node match harder to read than the one thing
-/// they have in common. A figure and a dropdown additionally carry a body — a
-/// legend and a dropdown's content are ordinary content, so anything
-/// referenceable written there has to be indexed like any other body's. Any other directive is a no-op rather than a panic:
-/// the caller's match decides which ones arrive, and duplicating that list
-/// would be a second place to keep in step.
-fn index_name_bearing_directive(
-    directive: &Directive,
-    doc_path: &str,
-    index: &mut ProjectIndex,
-    spans: &mut DefinitionSpans<'_>,
-    scopes: &DocumentScopes,
-) {
-    match directive {
-        Directive::CodeBlock(block) => {
-            register_directive_name(block.name.as_ref(), block.span, doc_path, index, spans);
-        }
-        Directive::Image(options) => {
-            register_directive_name(options.name.as_ref(), options.span, doc_path, index, spans);
-        }
-        Directive::Figure(figure) => {
-            register_directive_name(
-                figure.image.name.as_ref(),
-                figure.image.span,
-                doc_path,
-                index,
-                spans,
-            );
-            index_nodes(&figure.legend, doc_path, index, spans, scopes);
-        }
-        Directive::Contents(contents) => {
-            register_directive_name(contents.options.name.as_ref(), None, doc_path, index, spans);
-        }
-        // A listing directive's `:name:` is all it contributes: its rows are
-        // resolved from this very index while rendering, so there is nothing
-        // here to index them from.
-        Directive::EntityTable(table) => {
-            register_directive_name(table.name.as_ref(), table.span, doc_path, index, spans);
-        }
-        // A diagram's `:name:` is all it contributes, for the same reason a
-        // listing directive's is: its picture is compiled by a build action
-        // and its content, when templated, is resolved from this very index.
-        Directive::Uml(uml) => {
-            register_directive_name(uml.name.as_ref(), uml.span, doc_path, index, spans);
-        }
-        // A flowchart contributes its `:name:` and nothing else, being both of
-        // the above at once: a question answered from this index, drawn as a
-        // picture a build action compiles.
-        Directive::EntityFlow(flow) => {
-            register_directive_name(flow.name.as_ref(), flow.span, doc_path, index, spans);
-        }
-        // A sequence diagram contributes its `:name:` and nothing else, for the
-        // flowchart's reason: its participants and messages are walked from
-        // this very index while rendering.
-        Directive::EntitySequence(sequence) => {
-            register_directive_name(
-                sequence.name.as_ref(),
-                sequence.span,
-                doc_path,
-                index,
-                spans,
-            );
-        }
-        // A pie chart contributes its `:name:` and nothing else, for the
-        // listing directive's reason: its wedges are counted from this very
-        // index while rendering. Unlike a flowchart, no build action is
-        // involved at all — the chart is drawn in the render itself.
-        Directive::EntityPie(pie) => {
-            register_directive_name(pie.name.as_ref(), pie.span, doc_path, index, spans);
-        }
-        // A bar chart likewise: its cells are counted from this index while
-        // rendering, and nothing is compiled.
-        Directive::EntityBar(bar) => {
-            register_directive_name(bar.name.as_ref(), bar.span, doc_path, index, spans);
-        }
-        // A dropdown carries both: a `:name:` of its own, and a body whose
-        // targets, sections and entities belong to this document exactly as
-        // if they had been written outside it.
-        Directive::Dropdown(dropdown) => {
-            register_directive_name(
-                dropdown.name.as_ref(),
-                dropdown.span,
-                doc_path,
-                index,
-                spans,
-            );
-            index_nodes(&dropdown.body, doc_path, index, spans, scopes);
-        }
-        _ => {}
-    }
-}
-
-/// Records a document's `.. sectnum::` options.
-///
-/// A `.. sectnum::` numbers its whole document regardless of where it's
-/// written, so this is called from anywhere `index_nodes` finds one, not just
-/// the document's top level — matching docutils, which treats it as a
-/// document-wide switch, not a positional marker. When a document writes more
-/// than one, the last visited (document order) wins, simply from
-/// `BTreeMap::insert` overwriting the earlier one.
 /// Records a document's `.. sectnum::` options.
 ///
 /// A `.. sectnum::` numbers its whole document regardless of where it's
@@ -595,26 +497,6 @@ fn index_name_bearing_directive(
 /// `BTreeMap::insert` overwriting the earlier one.
 fn index_sectnum(options: &rinx_ast::SectnumOptions, doc_path: &str, index: &mut ProjectIndex) {
     index.sectnum.insert(doc_path.to_string(), options.clone());
-}
-
-/// Registers a directive's `:name:`, defined where the directive is written
-/// — or, for a directive the parser gave no span of its own (`.. contents::`,
-/// `.. toctree::`), where the name is.
-fn register_directive_name(
-    name: Option<&Named<TargetName>>,
-    span: Option<Span>,
-    doc_path: &str,
-    index: &mut ProjectIndex,
-    spans: &mut DefinitionSpans<'_>,
-) {
-    if let Some(name) = name {
-        let target_name = name.value();
-        index
-            .targets
-            .insert(target_name.clone(), doc_path.to_string());
-        let span = span.or_else(|| spans.name_span(name));
-        spans.record_named(DefinitionKey::Label(target_name.clone()), span, name);
-    }
 }
 
 /// Indexes every row's cells, recursing into their content. Shared by grid

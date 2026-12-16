@@ -69,8 +69,18 @@ signatures split into junk names, external targets indexed project-wide
   where Sphinx linked silently to one definition. That is deliberate: the
   author is told which documents to settle between.
 - The serialized index gains a field only when something is contested.
-- Within one document, a name defined twice is still last-wins in the
-  analyzer; reporting it is #260, which also needs targets to carry spans.
+- Within one document, an explicit target name defined twice defines
+  nothing either (#260). `rinx_ast::duplicate_explicit_targets` decides which
+  names that is for every phase — a label, a `:name:`, an entity id, an
+  external target and an embedded `` `text <url>`_ `` share docutils' one
+  namespace, and one URL repeated under one name is no clash. The parse
+  reports `target.duplicate-name` at each later definition, where the
+  editor shows it; the analysis records the name as contested with its
+  document the one claimant, so `:ref:` reports `link.ambiguous-target` as for
+  a cross-document clash, and the index phase does not warn a second time.
+  The renderer writes the name's anchor `id` once. Glossary terms, equation
+  labels, domain objects and entity ids defined twice in one document are
+  still last-wins (#479).
 
 ## Alternatives considered
 

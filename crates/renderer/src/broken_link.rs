@@ -237,9 +237,11 @@ impl BrokenLinkKind {
             Self::AmbiguousAnyReference { candidates } => {
                 format!(" (could be {})", candidates.join(" or "))
             }
-            Self::AmbiguousTarget { documents } => {
-                format!(" (defined in {})", documents.join(" and "))
-            }
+            // One claimant is a document defining the name twice itself.
+            Self::AmbiguousTarget { documents } => match documents.as_slice() {
+                [document] => format!(" (defined more than once in {document})"),
+                _ => format!(" (defined in {})", documents.join(" and ")),
+            },
             Self::UnknownInventory(name) => {
                 format!(" (no inventory is declared as '{name}')")
             }
@@ -489,6 +491,20 @@ mod tests {
         assert_eq!(
             link(target, "setup").message(),
             "broken ambiguous target 'setup' (defined in a.rst and b.rst)"
+        );
+    }
+
+    #[test]
+    fn test_message_of_a_name_one_document_defines_twice_says_so() {
+        // Given
+        let target = BrokenLinkKind::AmbiguousTarget {
+            documents: vec!["a.rst".to_string()],
+        };
+
+        // When / Then
+        assert_eq!(
+            link(target, "setup").message(),
+            "broken ambiguous target 'setup' (defined more than once in a.rst)"
         );
     }
 

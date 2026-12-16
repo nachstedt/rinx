@@ -75,7 +75,7 @@ pub(super) fn render_entity_sequence(
             align: sequence.align,
             width: sequence.rendered_width(),
             caption: sequence.caption.as_deref(),
-            name: sequence.name.as_ref().map(Named::value),
+            name: ctx.claim_target_id(sequence.name.as_ref().map(Named::value)),
             debug: sequence.debug,
         },
         ctx,

@@ -99,7 +99,7 @@ pub(super) fn render_uml_directive(html: &mut String, uml: &Uml, ctx: &mut Rende
             align: uml.align,
             width: uml.rendered_width(),
             caption: uml.caption.as_deref(),
-            name: uml.name.as_ref().map(Named::value),
+            name: ctx.claim_target_id(uml.name.as_ref().map(Named::value)),
             debug: uml.debug,
         },
         ctx,

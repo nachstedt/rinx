@@ -11,9 +11,9 @@ use std::fmt::Write as _;
 
 use rinx_ast::{AssetUri, ImageAlign, ImageLoading, ImageOptions, ImageTarget};
 
+use crate::BrokenLink;
 use crate::RenderCtx;
 use crate::image_error::ImageError;
-use crate::{BrokenLink, BrokenLinkKind};
 
 use crate::asset_href::{AssetDir, relative_asset_href};
 
@@ -150,7 +150,7 @@ fn target_href(
             .map(str::to_string)
             .ok_or_else(|| {
                 ctx.broken_links.push(BrokenLink {
-                    kind: BrokenLinkKind::Hyperlink,
+                    kind: ctx.hyperlink_targets.missed(name),
                     target: name.as_str().to_string(),
                     span: options.span,
                 });
@@ -206,8 +206,8 @@ pub(super) fn render_image_directive(
         .into_iter()
         .collect();
 
-    if let Some(name) = &options.name {
-        let id_attr = html_escape::encode_double_quoted_attribute(name.value().as_str());
+    if let Some(name) = ctx.claim_target_id(options.name.as_ref().map(rinx_ast::Named::value)) {
+        let id_attr = html_escape::encode_double_quoted_attribute(name.as_str());
         let _ = write!(html, "<span id=\"{id_attr}\"></span>");
     }
     render_linked_image(html, options, &align_class, ctx);

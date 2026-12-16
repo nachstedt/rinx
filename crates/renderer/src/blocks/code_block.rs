@@ -33,11 +33,11 @@ pub(super) fn render_code_block_directive(
     }
 
     let _ = write!(html, "<div class=\"{}\"", classes.join(" "));
-    if let Some(name) = &block.name {
+    if let Some(name) = ctx.claim_target_id(block.name.as_ref().map(rinx_ast::Named::value)) {
         let _ = write!(
             html,
             " id=\"{}\"",
-            html_escape::encode_double_quoted_attribute(name.value().as_str())
+            html_escape::encode_double_quoted_attribute(name.as_str())
         );
     }
     let _ = writeln!(html, ">");

@@ -90,14 +90,19 @@ Inline markup
      - ✅
      -
    * - Named and anonymous hyperlink references
-     - 🔶
+     - ✅ ℹ️
      - - A named reference resolves within its own document, as in docutils:
          against its external targets, labels and section titles.
        - Embedded URIs may be relative (``<#anchor>``, ``<page.html>``) or
          aliases (``<name_>``), targets may be indirect (``.. _a: b_``), and
          the text of `` `text <uri>`_ `` names a target, all as in docutils.
-       - A name given two different targets in one document links nowhere, but
-         is not yet reported as docutils' "Duplicate explicit target name".
+       - A name one document gives two meanings — two labels, a label and a
+         ``:name:``, or two different URLs — is reported as
+         ``target.duplicate-name`` at the later definition, as docutils'
+         "Duplicate explicit target name". Neither definition is a target:
+         ``name_`` and ``:ref:`` report ``link.ambiguous-target`` rather than
+         link the last one, as Sphinx does for a duplicate label. Only the
+         first definition writes its anchor ``id``.
    * - Smart typography (``---``, ``--``, ``...``)
      - ✅
      -

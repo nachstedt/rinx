@@ -281,8 +281,10 @@ pub(crate) fn render_nodes_with_paragraph_class(
             Node::Target {
                 name, destination, ..
             } => {
-                if destination.is_none() {
-                    let escaped_name = html_escape::encode_text(name.value().as_str());
+                if destination.is_none()
+                    && let Some(name) = ctx.claim_target_id(Some(name.value()))
+                {
+                    let escaped_name = html_escape::encode_text(name.as_str());
                     let _ = writeln!(html, "<a id=\"{escaped_name}\"></a>");
                 }
             }
@@ -444,8 +446,8 @@ fn render_toctree_directive(html: &mut String, toctree: &Toctree, ctx: &mut Rend
     // `:name:` makes the toctree a `:ref:` target, so its anchor is emitted
     // even for a `:hidden:` toctree — which otherwise renders nothing, and
     // would leave every reference to it dangling.
-    if let Some(name) = &toctree.options.name {
-        let escaped = html_escape::encode_double_quoted_attribute(name.value().as_str());
+    if let Some(name) = ctx.claim_target_id(toctree.options.name.as_ref().map(Named::value)) {
+        let escaped = html_escape::encode_double_quoted_attribute(name.as_str());
         let _ = writeln!(html, "<a id=\"{escaped}\"></a>");
     }
 
