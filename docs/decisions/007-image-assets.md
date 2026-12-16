@@ -75,7 +75,10 @@ Embedding an external URL is refused (`image.embed-external`, reported at parse
 time) and falls back to a link: fetching it would make the build depend on the
 network. A missing sidecar entry is reported at render time
 (`image.embed-unavailable`) and also falls back to a link, rather than emitting
-an image with no source.
+an image with no source. The embed action itself skips a file absent from its
+sandbox rather than failing: an undeclared image is `validate_assets`' to
+report, as `image.undeclared` at the directive, so the build names it with the
+code, position and wording the language server shows.
 
 ## Decision 4 — the options that need the file's own dimensions
 

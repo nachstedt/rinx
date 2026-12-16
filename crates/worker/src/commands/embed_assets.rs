@@ -27,6 +27,7 @@ use base64::engine::general_purpose::STANDARD as BASE64;
 use rinx_ast as ast;
 use rinx_renderer::EmbeddedAssets;
 use std::fs;
+use std::io::ErrorKind;
 use std::path::Path;
 
 use super::cli_args::flag_value;
@@ -58,14 +59,20 @@ fn media_type(path: &Path) -> Option<&'static str> {
         .map(|(_, media_type)| *media_type)
 }
 
-/// Reads `path` and returns it as a `data:` URI.
+/// Reads `path` and returns it as a `data:` URI, or `None` when there is no
+/// file at `path`.
+///
+/// A missing file is not this step's error to report: in a Bazel build it
+/// means the image was left out of the library's `images` attribute, which
+/// `validate_assets` reports as `image.undeclared` at the directive — the
+/// code, position and wording the language server shows too. Failing here
+/// first would hide that behind an untyped, positionless message.
 ///
 /// # Errors
 ///
-/// Returns an error when the extension names no known media type, or when the
-/// file cannot be read — in a Bazel build, the second means the file was left
-/// out of the library's `images` attribute and so never entered the sandbox.
-pub(crate) fn embed_image(path: &Path) -> Result<String> {
+/// Returns an error when the extension names no known media type, whether or
+/// not the file exists, or when the file exists but cannot be read.
+pub(crate) fn embed_image(path: &Path) -> Result<Option<String>> {
     let media_type = media_type(path).with_context(|| {
         format!(
             "cannot embed '{}': its extension names no image type this build knows \
@@ -78,33 +85,40 @@ pub(crate) fn embed_image(path: &Path) -> Result<String> {
                 .join(", ")
         )
     })?;
-    let bytes = fs::read(path).with_context(|| {
-        format!(
-            "cannot read '{}' to embed it — if this is a Bazel build, add the file to \
-             the library's images attribute so it reaches the build action",
-            path.display()
-        )
-    })?;
-    Ok(format!("data:{media_type};base64,{}", BASE64.encode(bytes)))
+    let bytes = match fs::read(path) {
+        Ok(bytes) => bytes,
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
+        Err(error) => {
+            return Err(error)
+                .with_context(|| format!("cannot read '{}' to embed it", path.display()));
+        }
+    };
+    Ok(Some(format!(
+        "data:{media_type};base64,{}",
+        BASE64.encode(bytes)
+    )))
 }
 
 /// Builds the embedded-asset table for one document.
 ///
 /// `base_dir` is the directory project paths resolve against — the build
-/// action's working directory, which under Bazel is the sandbox root.
+/// action's working directory, which under Bazel is the sandbox root. An
+/// image whose file is not there is left out of the table: the render then
+/// reports it as `image.embed-unavailable` and links it, and the site's
+/// `validate_assets` fails the build with `image.undeclared`.
 ///
 /// # Errors
 ///
-/// Returns an error when an image asked to be embedded and could not be, so a
-/// missing declaration fails the build rather than silently producing a page
-/// with a broken picture.
+/// Returns an error when an image asked to be embedded cannot be for a reason
+/// of its own: an unknown media type, or a file that exists but is unreadable.
 pub(super) fn process_embed_assets(ast_json: &str, base_dir: &Path) -> Result<EmbeddedAssets> {
     let doc: ast::Document = serde_json::from_str(ast_json).context("Failed to deserialize AST")?;
 
     let mut assets = EmbeddedAssets::new();
     for path in rinx_analyzer::embedded_image_paths(&doc) {
-        let data_uri = embed_image(&base_dir.join(&path))?;
-        assets.insert(&path, data_uri);
+        if let Some(data_uri) = embed_image(&base_dir.join(&path))? {
+            assets.insert(&path, data_uri);
+        }
     }
     Ok(assets)
 }
@@ -199,6 +213,7 @@ mod tests {
 
         // When
         let data_uri = embed_image(&dir.join("data-uri.svg")).expect("should embed");
+        let data_uri = data_uri.expect("the file exists");
 
         // Then — `<svg/>` is `PHN2Zy8+` in base64
         assert_eq!(data_uri, "data:image/svg+xml;base64,PHN2Zy8+");
@@ -218,16 +233,41 @@ mod tests {
     }
 
     #[test]
-    fn test_embed_image_reports_a_missing_file_with_the_bazel_hint() {
-        // Given
+    fn test_embed_image_leaves_a_missing_file_unembedded() {
+        // Given — what an undeclared image looks like inside a Bazel sandbox
         let path = PathBuf::from("definitely/missing/logo.png");
+
+        // When
+        let data_uri = embed_image(&path).expect("should not fail");
+
+        // Then — left to `validate_assets`, which reports `image.undeclared`
+        assert_eq!(data_uri, None);
+    }
+
+    #[test]
+    fn test_embed_image_reports_a_file_it_cannot_read() {
+        // Given — a directory where the image should be: there, but unreadable
+        let dir = temp_dir_with("unreadable.png/inner", b"");
+
+        // When
+        let result = embed_image(&dir.join("unreadable.png"));
+
+        // Then
+        let message = result.expect_err("should fail").to_string();
+        assert!(message.contains("cannot read"), "got: {message}");
+    }
+
+    #[test]
+    fn test_embed_image_reports_an_unknown_type_even_when_the_file_is_missing() {
+        // Given
+        let path = PathBuf::from("definitely/missing/logo.tiff");
 
         // When
         let result = embed_image(&path);
 
         // Then
-        let message = result.expect_err("should fail").to_string();
-        assert!(message.contains("images attribute"), "got: {message}");
+        let message = result.expect_err("should refuse").to_string();
+        assert!(message.contains("names no image type"), "got: {message}");
     }
 
     #[test]
@@ -261,15 +301,26 @@ mod tests {
     }
 
     #[test]
-    fn test_process_embed_assets_fails_on_a_missing_file() {
-        // Given — what an undeclared image looks like inside a Bazel sandbox
-        let doc = document_with("index.rst", embedding("missing.svg"));
+    fn test_process_embed_assets_skips_a_missing_file() {
+        // Given — one image in the sandbox, one never declared
+        let dir = temp_dir_with("present.svg", b"<svg/>");
+        let doc = ast::Document::new(
+            "index.rst".to_string(),
+            vec![
+                Node::directive(Directive::Image(Box::new(embedding("present.svg")))),
+                Node::directive(Directive::Image(Box::new(embedding("missing.svg")))),
+            ],
+        );
         let json = serde_json::to_string(&doc).expect("should serialize");
 
         // When
-        let result = process_embed_assets(&json, Path::new("/nonexistent-embed-root"));
+        let assets = process_embed_assets(&json, &dir).expect("should succeed");
 
-        // Then
-        assert!(result.is_err());
+        // Then — only the present one is embedded; the render reports the
+        // other as `image.embed-unavailable` and `validate_assets` fails the
+        // build with `image.undeclared` at the directive
+        assert_eq!(assets.len(), 1);
+        assert!(assets.get(Path::new("present.svg")).is_some());
+        assert_eq!(assets.get(Path::new("missing.svg")), None);
     }
 }
