@@ -102,4 +102,5 @@ pub use entity_spec::EntitySpec;
 pub use spec::{
     Arguments, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue, directive_spec,
     directive_specs, domain_directive_specs, is_builtin_directive_name,
+    substitution_directive_spec,
 };

@@ -1,10 +1,11 @@
 //! The nine options `.. image::` and `.. figure::` share.
 //!
-//! Both directives open with a run of `:name: value` lines that
-//! [`super::super::options::scan_option_lines`] splits off without judging,
-//! and [`parse_common_image_options`] consumes the nine both spell the same
-//! way — handing back whatever it did not recognize so `.. figure::` can layer
-//! its own `:figwidth:`/`:figclass:` on top and diagnose the remainder.
+//! [`ImageOption`] declares the eight both spell the same way wherever they
+//! stand; `:align:` is a group of its own, [`BlockImageAlign`] or
+//! [`SubstitutionImageAlign`], since which values it takes depends on whether
+//! the picture stands alone or inside a substitution definition — so each
+//! directive's spec offers an editor only the values its parser accepts.
+//! `.. figure::` layers its own `:figwidth:`/`:figclass:` on top.
 //!
 //! This is `directives::table_options`' shape, and exists for the same reason:
 //! one shared vocabulary across sibling directives, extras per directive, and
@@ -89,7 +90,8 @@ impl CommonImageOptions {
 }
 
 directive_options! {
-    /// The options every image directive takes: docutils' nine.
+    /// The options every image directive takes: docutils' nine but
+    /// `:align:`, whose values depend on where the picture stands.
     pub(in crate::directives) enum ImageOption {
         /// `:alt:`.
         Alt(String) => (["alt"], "Text describing the picture, for readers who cannot see it."),
@@ -99,8 +101,6 @@ directive_options! {
         Width(LengthOrPercentage) => (["width"], ImageInvalidLength, "The picture's width, or a percentage of the line."),
         /// `:scale:`.
         Scale(Percentage) => (["scale"], ImageInvalidScale, "The picture's size, as a percentage."),
-        /// `:align:`.
-        Align => (["align"], Choice(|| choice_names(ImageAlign::ALL, ImageAlign::as_str)), "Where the picture sits."),
         /// `:target:`.
         Target(NonEmptyText) => (["target"], "Where clicking the picture leads."),
         /// `:class:`.
@@ -109,6 +109,43 @@ directive_options! {
         Name(Named<TargetName>) => (["name"], "A label to reference the picture by."),
         /// `:loading:`.
         Loading(ImageLoading) => (["loading"], ImageInvalidLoading, "How the page loads the picture."),
+    }
+}
+
+directive_options! {
+    /// A block-level picture's `:align:`, which takes the horizontal three.
+    pub(in crate::directives) enum BlockImageAlign {
+        /// `:align:`.
+        Align => (["align"], Choice(|| choice_names(ImageAlign::HORIZONTAL, ImageAlign::as_str)), "Where the picture sits."),
+    }
+}
+
+directive_options! {
+    /// The `:align:` of a picture inside a substitution definition, which
+    /// also takes the vertical three: only there is there a text baseline to
+    /// align to.
+    pub(in crate::directives) enum SubstitutionImageAlign {
+        /// `:align:`.
+        Align => (["align"], Choice(|| choice_names(ImageAlign::ALL, ImageAlign::as_str)), "Where the picture sits, or how it aligns with the line's text."),
+    }
+}
+
+directive_options! {
+    /// The options a block-level `.. image::` takes: docutils' nine.
+    pub(in crate::directives) enum BlockImageOption {
+        ;
+        Image(ImageOption),
+        Align(BlockImageAlign),
+    }
+}
+
+directive_options! {
+    /// The options an image inside a substitution definition takes:
+    /// docutils' nine, `:align:` with the vertical values too.
+    pub(in crate::directives) enum SubstitutionImageOption {
+        ;
+        Image(ImageOption),
+        Align(SubstitutionImageAlign),
     }
 }
 
@@ -133,18 +170,6 @@ pub(in crate::directives) fn read_image_option(
         ImageOption::Height(height) => options.height = Some(height),
         ImageOption::Width(width) => options.width = Some(width),
         ImageOption::Scale(scale) => options.scale = Some(scale.0),
-        // Which values are valid depends on where the picture stands, so the
-        // value is read here.
-        ImageOption::Align => {
-            let parsed = match context {
-                ImageContext::Standalone => ImageAlign::parse(&line.value),
-                ImageContext::Substitution => ImageAlign::parse_any(&line.value),
-            };
-            match parsed {
-                Some(align) => options.align = Some(align),
-                None => report_invalid_align(line, directive, context, diagnostics, ctx),
-            }
-        }
         ImageOption::Target(target) => options.target = Some(ImageTarget::new(&target.0)),
         ImageOption::Class(classes) => options.classes = classes.0,
         ImageOption::Name(_) if context == ImageContext::Substitution => {
@@ -152,6 +177,29 @@ pub(in crate::directives) fn read_image_option(
         }
         ImageOption::Name(name) => options.name = Some(name),
         ImageOption::Loading(loading) => options.loading = loading,
+    }
+}
+
+/// Records an image's `:align:`, reporting a value not valid where the
+/// picture stands.
+///
+/// Read here rather than into a typed value, so a vertical value written
+/// outside a substitution definition gets its own explanation.
+pub(in crate::directives) fn read_image_align(
+    line: &OptionLine,
+    options: &mut CommonImageOptions,
+    image: ImageSite<'_>,
+    diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
+) {
+    let ImageSite { directive, context } = image;
+    let parsed = match context {
+        ImageContext::Standalone => ImageAlign::parse(&line.value),
+        ImageContext::Substitution => ImageAlign::parse_any(&line.value),
+    };
+    match parsed {
+        Some(align) => options.align = Some(align),
+        None => report_invalid_align(line, directive, context, diagnostics, ctx),
     }
 }
 
@@ -164,23 +212,28 @@ pub(in crate::directives) struct ImageSite<'a> {
     pub(in crate::directives) context: ImageContext,
 }
 
-/// Consumes the nine shared options out of `option_lines`, returning them
-/// together with the lines it did not recognize, in source order — for a
-/// substitution definition's image, which reads its own block.
-pub(in crate::directives) fn parse_common_image_options<'a>(
+/// Consumes the options of an image inside a substitution definition out of
+/// `option_lines`, returning them together with the lines it did not
+/// recognize, in source order, for the caller to report.
+pub(in crate::directives) fn parse_substitution_image_options<'a>(
     option_lines: &[&'a OptionLine],
     directive: &str,
-    context: ImageContext,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> (CommonImageOptions, Vec<&'a OptionLine>) {
     let mut options = CommonImageOptions::empty();
     let mut unrecognized = Vec::new();
-    let image = ImageSite { directive, context };
+    let image = ImageSite {
+        directive,
+        context: ImageContext::Substitution,
+    };
     for line in option_lines {
-        match ImageOption::read(line, directive, diagnostics, ctx) {
-            OptionRead::Read(option) => {
+        match SubstitutionImageOption::read(line, directive, diagnostics, ctx) {
+            OptionRead::Read(SubstitutionImageOption::Image(option)) => {
                 read_image_option(option, line, &mut options, image, diagnostics, ctx);
+            }
+            OptionRead::Read(SubstitutionImageOption::Align(SubstitutionImageAlign::Align)) => {
+                read_image_align(line, &mut options, image, diagnostics, ctx);
             }
             OptionRead::Refused => {}
             OptionRead::NotTaken => unrecognized.push(*line),
@@ -254,30 +307,49 @@ fn report_name_not_allowed(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::directives::options::scan_option_lines;
+    use crate::directives::options::{classify_options, scan_option_lines};
+    use crate::directives::spec::OptionValue;
     use rinx_ast::Domain;
 
     const DIRECTIVE: &str = "image";
 
-    /// Scans `body` into option lines and runs the shared parser over them.
-    fn parse(body: &[&str]) -> (CommonImageOptions, Vec<String>, Diagnostics) {
+    /// Scans `body` into option lines and reads them as a block-level
+    /// `.. image::` does.
+    fn parse(body: &[&str]) -> (CommonImageOptions, Diagnostics) {
         let lines: Vec<String> = body.iter().map(|line| (*line).to_string()).collect();
         let (option_lines, _) = scan_option_lines(&lines);
-        let refs: Vec<&OptionLine> = option_lines.iter().collect();
         let mut diagnostics = Diagnostics::default();
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let (options, unrecognized) = parse_common_image_options(
-            &refs,
-            DIRECTIVE,
-            ImageContext::Standalone,
-            &mut diagnostics,
-            &ctx,
-        );
-        let leftovers = unrecognized
+        let mut options = CommonImageOptions::empty();
+        let image = ImageSite {
+            directive: DIRECTIVE,
+            context: ImageContext::Standalone,
+        };
+        for (option, line) in
+            classify_options::<BlockImageOption>(&option_lines, DIRECTIVE, &mut diagnostics, &ctx)
+        {
+            match option {
+                BlockImageOption::Image(option) => {
+                    read_image_option(option, line, &mut options, image, &mut diagnostics, &ctx);
+                }
+                BlockImageOption::Align(_) => {
+                    read_image_align(line, &mut options, image, &mut diagnostics, &ctx);
+                }
+            }
+        }
+        (options, diagnostics)
+    }
+
+    /// The words the `:align:` row of `O` offers an editor.
+    fn align_choices<O: DirectiveOptions>() -> Vec<&'static str> {
+        let align = O::OPTIONS
             .iter()
-            .map(|line| line.name.clone())
-            .collect::<Vec<_>>();
-        (options, leftovers, diagnostics)
+            .find(|option| option.name == "align")
+            .expect("an :align: row");
+        let OptionValue::Choice(choices) = align.value else {
+            panic!("a choice");
+        };
+        choices()
     }
 
     fn codes(diagnostics: &Diagnostics) -> Vec<DiagnosticCode> {
@@ -294,7 +366,7 @@ mod tests {
         let body = [":alt: A red circle"];
 
         // When
-        let (options, _, diagnostics) = parse(&body);
+        let (options, diagnostics) = parse(&body);
 
         // Then
         assert_eq!(options.alt.as_deref(), Some("A red circle"));
@@ -307,7 +379,7 @@ mod tests {
         let body = [":alt:"];
 
         // When
-        let (options, _, diagnostics) = parse(&body);
+        let (options, diagnostics) = parse(&body);
 
         // Then
         assert_eq!(options.alt.as_deref(), Some(""));
@@ -320,7 +392,7 @@ mod tests {
         let body = [":height: 3cm", ":width: 50%"];
 
         // When
-        let (options, _, diagnostics) = parse(&body);
+        let (options, diagnostics) = parse(&body);
 
         // Then
         assert_eq!(
@@ -340,7 +412,7 @@ mod tests {
         let body = [":height: 3rem"];
 
         // When
-        let (options, _, diagnostics) = parse(&body);
+        let (options, diagnostics) = parse(&body);
 
         // Then
         assert_eq!(options.height, None);
@@ -356,7 +428,7 @@ mod tests {
         let body = [":height: 50%"];
 
         // When
-        let (options, _, diagnostics) = parse(&body);
+        let (options, diagnostics) = parse(&body);
 
         // Then
         assert_eq!(options.height, None);
@@ -370,7 +442,7 @@ mod tests {
     fn test_parses_a_scale_with_and_without_a_percent_sign() {
         for raw in [":scale: 50", ":scale: 50%"] {
             // Given / When
-            let (options, _, diagnostics) = parse(&[raw]);
+            let (options, diagnostics) = parse(&[raw]);
 
             // Then
             assert_eq!(options.scale, Some(50));
@@ -384,7 +456,7 @@ mod tests {
         let body = [":scale: -50"];
 
         // When
-        let (options, _, diagnostics) = parse(&body);
+        let (options, diagnostics) = parse(&body);
 
         // Then
         assert_eq!(options.scale, None);
@@ -397,7 +469,7 @@ mod tests {
         let body = [":scale: half"];
 
         // When
-        let (_, _, diagnostics) = parse(&body);
+        let (_, diagnostics) = parse(&body);
 
         // Then
         assert_eq!(codes(&diagnostics), vec![DiagnosticCode::ImageInvalidScale]);
@@ -410,7 +482,7 @@ mod tests {
             let body = format!(":align: {}", align.as_str());
 
             // When
-            let (options, _, diagnostics) = parse(&[&body]);
+            let (options, diagnostics) = parse(&[&body]);
 
             // Then
             assert_eq!(options.align, Some(*align));
@@ -424,7 +496,7 @@ mod tests {
         let body = [":align: middle"];
 
         // When
-        let (options, _, diagnostics) = parse(&body);
+        let (options, diagnostics) = parse(&body);
 
         // Then
         assert_eq!(options.align, None);
@@ -444,7 +516,7 @@ mod tests {
         let body = [":align: sideways"];
 
         // When
-        let (_, _, diagnostics) = parse(&body);
+        let (_, diagnostics) = parse(&body);
 
         // Then
         assert_eq!(codes(&diagnostics), vec![DiagnosticCode::ImageInvalidAlign]);
@@ -461,7 +533,7 @@ mod tests {
         let body = [":target: https://example.com/"];
 
         // When
-        let (options, _, diagnostics) = parse(&body);
+        let (options, diagnostics) = parse(&body);
 
         // Then
         assert_eq!(
@@ -477,7 +549,7 @@ mod tests {
         let body = [":target: some label_"];
 
         // When
-        let (options, _, _) = parse(&body);
+        let (options, _) = parse(&body);
 
         // Then
         assert_eq!(
@@ -492,7 +564,7 @@ mod tests {
         let body = [":target:"];
 
         // When
-        let (options, _, diagnostics) = parse(&body);
+        let (options, diagnostics) = parse(&body);
 
         // Then
         assert_eq!(options.target, None);
@@ -508,7 +580,7 @@ mod tests {
         let body = [":class: one two"];
 
         // When
-        let (options, _, _) = parse(&body);
+        let (options, _) = parse(&body);
 
         // Then
         assert_eq!(options.classes, vec!["one".to_string(), "two".to_string()]);
@@ -520,7 +592,7 @@ mod tests {
         let body = [":name: My  Logo"];
 
         // When
-        let (options, _, _) = parse(&body);
+        let (options, _) = parse(&body);
 
         // Then
         assert_eq!(options.name, Some(TargetName::new("my logo").into()));
@@ -532,7 +604,7 @@ mod tests {
         let body = [":name:"];
 
         // When
-        let (options, _, diagnostics) = parse(&body);
+        let (options, diagnostics) = parse(&body);
 
         // Then
         assert_eq!(options.name, None);
@@ -549,7 +621,7 @@ mod tests {
             let body = format!(":loading: {}", loading.as_str());
 
             // When
-            let (options, _, diagnostics) = parse(&[&body]);
+            let (options, diagnostics) = parse(&[&body]);
 
             // Then
             assert_eq!(options.loading, *loading);
@@ -563,7 +635,7 @@ mod tests {
         let body = [":loading: eager"];
 
         // When
-        let (options, _, diagnostics) = parse(&body);
+        let (options, diagnostics) = parse(&body);
 
         // Then
         assert_eq!(options.loading, ImageLoading::Link);
@@ -574,12 +646,12 @@ mod tests {
     }
 
     #[test]
-    fn test_hands_back_options_it_does_not_know() {
+    fn test_substitution_context_hands_back_options_it_does_not_know() {
         // Given — `.. figure::`'s own two
         let body = [":figwidth: image", ":figclass: framed", ":alt: x"];
 
         // When
-        let (options, leftovers, diagnostics) = parse(&body);
+        let (options, leftovers, diagnostics) = parse_in_substitution(&body);
 
         // Then
         assert_eq!(
@@ -591,12 +663,30 @@ mod tests {
     }
 
     #[test]
+    fn test_a_block_picture_offers_the_horizontal_alignments_only() {
+        // When / Then — the values `read_image_align` takes there
+        assert_eq!(
+            align_choices::<BlockImageOption>(),
+            ["left", "center", "right"]
+        );
+    }
+
+    #[test]
+    fn test_a_substitution_picture_offers_every_alignment() {
+        // When / Then
+        assert_eq!(
+            align_choices::<SubstitutionImageOption>(),
+            ["left", "center", "right", "top", "middle", "bottom"]
+        );
+    }
+
+    #[test]
     fn test_a_later_option_line_wins() {
         // Given
         let body = [":width: 10px", ":width: 20px"];
 
         // When
-        let (options, _, _) = parse(&body);
+        let (options, _) = parse(&body);
 
         // Then
         assert_eq!(
@@ -613,13 +703,8 @@ mod tests {
         let refs: Vec<&OptionLine> = option_lines.iter().collect();
         let mut diagnostics = Diagnostics::default();
         let ctx = ParseCtx::with_domain(Domain::Py);
-        let (options, unrecognized) = parse_common_image_options(
-            &refs,
-            DIRECTIVE,
-            ImageContext::Substitution,
-            &mut diagnostics,
-            &ctx,
-        );
+        let (options, unrecognized) =
+            parse_substitution_image_options(&refs, DIRECTIVE, &mut diagnostics, &ctx);
         let leftovers = unrecognized
             .iter()
             .map(|line| line.name.clone())
@@ -691,7 +776,7 @@ mod tests {
     #[test]
     fn test_with_uri_attaches_the_argument() {
         // Given
-        let (options, _, _) = parse(&[":alt: A logo"]);
+        let (options, _) = parse(&[":alt: A logo"]);
         let uri = AssetUri::new("logo.png");
 
         // When

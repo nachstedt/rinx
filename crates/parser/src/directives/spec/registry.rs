@@ -18,7 +18,7 @@ use crate::directives::{
     admonitions, button_link, code_block, contents, data_table, default_role, doctest, dropdown,
     entity_bar, entity_flow, entity_pie, entity_sequence, entity_table, entity_update, glossary,
     grid, if_builder, image, include, index_directive, math, needimport, needservice, role,
-    sectnum, table, toctree, uml,
+    sectnum, substitution, table, toctree, uml,
 };
 use rinx_ast::{Domain, Node};
 
@@ -196,6 +196,16 @@ pub fn directive_spec(
     registered_directive(name).map(|directive| directive.spec)
 }
 
+/// The spec of the directive written as `name` inside a substitution
+/// definition (`.. |sub| name::`): `image`'s, whose `:align:` takes the
+/// vertical values a block-level image refuses. `None` for any other name:
+/// `replace` takes no options, `unicode`'s trim flags are read without a
+/// spec, and no other directive is modelled inside a substitution.
+#[must_use]
+pub fn substitution_directive_spec(name: &str) -> Option<&'static DirectiveSpec<'static>> {
+    (name == "image").then_some(&substitution::SUBSTITUTION_IMAGE_SPEC)
+}
+
 /// Reports whether `name` is a directive this build already understands.
 ///
 /// Used by the entity schema loader to refuse a section that would shadow one.
@@ -215,7 +225,7 @@ pub fn is_builtin_directive_name(name: &str) -> bool {
 mod tests {
     use std::str::FromStr;
 
-    use super::super::vocabulary::OptionSpec;
+    use super::super::vocabulary::{OptionSpec, OptionValue};
     use super::*;
     use rinx_ast::{
         AdmonitionKind, CodeBlockSource, EntityBarSource, EntityFlowSource, EntityPieSource,
@@ -597,5 +607,29 @@ mod tests {
         // Given / When / Then — a section named `needservice` would otherwise
         // turn a refused construct into a silently accepted one
         assert!(is_builtin_directive_name("needservice"));
+    }
+
+    #[test]
+    fn test_substitution_directive_spec_answers_an_image_with_vertical_alignments() {
+        // When
+        let spec = substitution_directive_spec("image").expect("an image spec");
+
+        // Then — not the block-level image's, whose `:align:` is horizontal
+        assert_eq!(spec.names, ["image"]);
+        let align = spec
+            .option_specs()
+            .find(|option| option.name == "align")
+            .expect("an :align: option");
+        let OptionValue::Choice(choices) = align.value else {
+            panic!("a choice");
+        };
+        assert!(choices().contains(&"top"));
+    }
+
+    #[test]
+    fn test_substitution_directive_spec_answers_nothing_for_another_name() {
+        // When / Then
+        assert!(substitution_directive_spec("replace").is_none());
+        assert!(substitution_directive_spec("figure").is_none());
     }
 }

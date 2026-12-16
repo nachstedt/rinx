@@ -13,7 +13,10 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::error_node::malformed_node;
 use crate::directives::options::{DirectiveOptions, OptionLine, classify_options, uri_argument};
 
-use super::options::{CommonImageOptions, ImageContext, ImageOption, ImageSite, read_image_option};
+use super::options::{
+    BlockImageOption, CommonImageOptions, ImageContext, ImageSite, read_image_align,
+    read_image_option,
+};
 
 pub(in crate::directives) const DIRECTIVE: &str = "image";
 
@@ -24,7 +27,7 @@ pub(in crate::directives) const IMAGE_SPEC: DirectiveSpec = DirectiveSpec {
     arguments: Arguments::ONE_TEXT,
     takes_content: false,
     content_hint: Some("use figure for a caption or legend"),
-    options: <ImageOption as DirectiveOptions>::OPTIONS,
+    options: <BlockImageOption as DirectiveOptions>::OPTIONS,
     accepts_further: false,
 };
 
@@ -53,9 +56,17 @@ pub(in crate::directives) fn parse_image_directive(
         context: ImageContext::Standalone,
     };
     let mut common = CommonImageOptions::empty();
-    for (option, line) in classify_options::<ImageOption>(option_lines, DIRECTIVE, diagnostics, ctx)
+    for (option, line) in
+        classify_options::<BlockImageOption>(option_lines, DIRECTIVE, diagnostics, ctx)
     {
-        read_image_option(option, line, &mut common, image, diagnostics, ctx);
+        match option {
+            BlockImageOption::Image(option) => {
+                read_image_option(option, line, &mut common, image, diagnostics, ctx);
+            }
+            BlockImageOption::Align(_) => {
+                read_image_align(line, &mut common, image, diagnostics, ctx);
+            }
+        }
     }
 
     let Some(uri) = image_uri(invocation) else {

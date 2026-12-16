@@ -163,6 +163,7 @@ mod tests {
             directive: WrittenDirective {
                 name: "req".to_string(),
                 argument: String::new(),
+                in_substitution: false,
             },
             option: "links".to_string(),
             value: value.to_string(),

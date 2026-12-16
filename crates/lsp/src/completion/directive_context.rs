@@ -82,6 +82,9 @@ pub struct WrittenDirective {
     pub name: String,
     /// What follows the `::` on the marker line, trimmed.
     pub argument: String,
+    /// Whether it is a substitution definition's inner directive, whose
+    /// options may differ from the directive's own (an image's `:align:`).
+    pub in_substitution: bool,
 }
 
 /// What the cursor at character index `cursor` on line `line` of `lines`
@@ -407,7 +410,8 @@ fn option_name(line: &str, indent: usize) -> Option<String> {
 /// substitution definition's `.. |name| name:: argument`.
 fn marker(line: &str) -> Option<WrittenDirective> {
     let rest = line.trim_start().strip_prefix(".. ")?;
-    let rest = match rest.strip_prefix('|') {
+    let substitution = rest.strip_prefix('|');
+    let rest = match substitution {
         Some(substitution) => substitution.split_once('|')?.1.trim_start(),
         None => rest,
     };
@@ -415,6 +419,7 @@ fn marker(line: &str) -> Option<WrittenDirective> {
     (!name.is_empty() && name.chars().all(is_name_char)).then(|| WrittenDirective {
         name: name.to_string(),
         argument: argument.trim().to_string(),
+        in_substitution: substitution.is_some(),
     })
 }
 
@@ -451,6 +456,7 @@ mod tests {
         WrittenDirective {
             name: name.to_string(),
             argument: argument.to_string(),
+            in_substitution: false,
         }
     }
 
@@ -564,7 +570,13 @@ mod tests {
         let Some(DirectiveContext::Option(option)) = context else {
             panic!("an option context, not {context:?}");
         };
-        assert_eq!(option.directive, written("image", "logo.png"));
+        assert_eq!(
+            option.directive,
+            WrittenDirective {
+                in_substitution: true,
+                ..written("image", "logo.png")
+            }
+        );
     }
 
     #[test]
@@ -642,7 +654,13 @@ mod tests {
             marker("  .. py:function:: f(x)"),
             Some(written("py:function", "f(x)"))
         );
-        assert_eq!(marker(".. |a| replace:: b"), Some(written("replace", "b")));
+        assert_eq!(
+            marker(".. |a| replace:: b"),
+            Some(WrittenDirective {
+                in_substitution: true,
+                ..written("replace", "b")
+            })
+        );
         assert_eq!(marker(".. _label:"), None);
         assert_eq!(marker("Text"), None);
     }
@@ -732,6 +750,7 @@ mod tests {
             directive: WrittenDirective {
                 name: "req".to_string(),
                 argument: String::new(),
+                in_substitution: false,
             },
             option: "tags".to_string(),
             value: "ui,  co , docs".to_string(),
@@ -759,6 +778,7 @@ mod tests {
                 directive: WrittenDirective {
                     name: "req".to_string(),
                     argument: String::new(),
+                    in_substitution: false,
                 },
                 option: "tags".to_string(),
                 value: value.clone(),

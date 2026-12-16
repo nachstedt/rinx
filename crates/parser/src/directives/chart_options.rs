@@ -64,7 +64,7 @@ directive_options! {
         /// `:caption:`.
         Caption => (["caption"], Text, "A caption shown below the chart."),
         /// `:align:`.
-        Align => (["align"], Choice(|| choice_names(ImageAlign::ALL, ImageAlign::as_str)), "Where the chart sits."),
+        Align => (["align"], Choice(|| choice_names(ImageAlign::HORIZONTAL, ImageAlign::as_str)), "Where the chart sits."),
         /// `:scale:`.
         Scale => (["scale"], Integer, "The chart's size, as a percentage of its `:width:`."),
         /// `:width:`.

@@ -22,7 +22,10 @@ use crate::directives::options::{
 use crate::headings::Adornment;
 
 use super::image_directive::{image_uri, report_option_conflicts};
-use super::options::{CommonImageOptions, ImageContext, ImageOption, ImageSite, read_image_option};
+use super::options::{
+    BlockImageAlign, CommonImageOptions, ImageContext, ImageOption, ImageSite, read_image_align,
+    read_image_option,
+};
 
 const DIRECTIVE: &str = "figure";
 
@@ -41,6 +44,7 @@ directive_options! {
         /// `:figclass:`.
         Figclass(Classes) => (["figclass"], "Classes for the figure.");
         Image(ImageOption),
+        Align(BlockImageAlign),
     }
 }
 
@@ -68,6 +72,7 @@ fn parse_figure_options(
             FigureOption::Image(option) => {
                 read_image_option(option, line, &mut common, image, diagnostics, ctx);
             }
+            FigureOption::Align(_) => read_image_align(line, &mut common, image, diagnostics, ctx),
         }
     }
     (common, options)
