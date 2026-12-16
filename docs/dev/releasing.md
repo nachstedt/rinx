@@ -3,7 +3,10 @@
 Pushing a tag `vX.Y.Z` releases rinx. `.github/workflows/release.yaml` does the
 rest:
 
-1. **ci** runs the full CI (`ci.yml`) again on the tagged commit.
+1. **ci** runs the full CI (`ci.yml`) again on the tagged commit, macOS
+   included, which pull requests and main do not test. When jobs fail only
+   because no macOS runner took them, `nightly-triage.yml` re-runs them, up to
+   the fifth attempt; any other failure opens an issue.
 2. **release** runs `.github/workflows/release_prep.sh`, which refuses a tag
    that disagrees with `MODULE.bazel`, `Cargo.toml` or `CHANGELOG.md`. It then
    writes `rinx-vX.Y.Z.tar.gz` (the archive `.bcr/source.template.json` points
@@ -49,15 +52,18 @@ rest:
 
 You can check a release's preparation locally before tagging: with a
 throwaway local tag, `.github/workflows/release_prep.sh vX.Y.Z` prints the
-release notes or the reason it would refuse.
+release notes or the reason it would refuse. To learn of a macOS failure before
+the tag does, check that the last **Nightly** run on `main` passed, or dispatch
+one: `gh workflow run nightly.yml`.
 
 ## The registry's presubmit
 
-CI replays `.bcr/presubmit.yml` on every pull request: the **Bazel / BCR
-presubmit** jobs run each of its tasks on each of its platforms and Bazel
-versions. Linux runs in the registry's own images (`gcr.io/bazel-public/*`),
-which lack things GitHub's runners have, such as system fonts. A green `main`
-therefore passes the registry's presubmit too.
+CI replays `.bcr/presubmit.yml`: the **Bazel / BCR presubmit** jobs run each
+of its tasks on each of its platforms and Bazel versions, the Linux ones on
+every pull request, the macOS ones only in the nightly run and a release.
+Linux runs in the registry's own images (`gcr.io/bazel-public/*`), which lack
+things GitHub's runners have, such as system fonts. A green nightly run on
+`main` therefore passes the registry's presubmit too.
 `.github/workflows/bcr_presubmit_matrix.sh` expands the file into the matrix.
 It fails on a platform it has no GitHub runner for, so add the platform there
 when adding it to the presubmit. It also fails when the presubmit doesn't test

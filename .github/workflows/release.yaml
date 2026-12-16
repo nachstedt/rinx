@@ -15,8 +15,12 @@ on:
 permissions: {}
 
 jobs:
+  # With macOS, which pull requests and main do not test. nightly-triage.yml
+  # re-runs the jobs no runner took, the release job's dependants with them.
   ci:
     uses: ./.github/workflows/ci.yml
+    with:
+      macos: true
     permissions:
       contents: read
 

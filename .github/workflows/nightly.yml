@@ -1,0 +1,23 @@
+# The full CI, macOS included, on main every night. Pull requests and pushes
+# test Linux only, since GitHub's macOS arm64 runners are too scarce to gate
+# every one of them (see ci.yml's `macos` input). nightly-triage.yml re-runs
+# the jobs no runner took, and opens an issue for any other failure.
+#
+# Dispatch it on a branch to test macOS before it reaches main, and on main
+# before tagging a release (docs/dev/releasing.md).
+name: Nightly
+
+on:
+  schedule:
+    - cron: "47 2 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    with:
+      macos: true
+    permissions:
+      contents: read

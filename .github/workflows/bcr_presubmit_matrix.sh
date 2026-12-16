@@ -16,6 +16,9 @@
 # Fails, rather than skipping, on a platform it has no runner for, and on a
 # presubmit that does not test the oldest Bazel `bazel_compatibility` admits.
 #
+# The macOS platforms are left out unless RINX_CI_MACOS is `true`: ci.yml sets
+# it from its `macos` input, which only the nightly run and a release turn on.
+#
 # Called by ci.yml's `bcr-presubmit-matrix` job. Needs yq (mikefarah, v4) and
 # jq, both preinstalled on GitHub's Ubuntu runners. Runnable locally from the
 # repository root: `.github/workflows/bcr_presubmit_matrix.sh | jq`.
@@ -33,7 +36,8 @@ fail() {
 min_bazel=$(sed -n 's/^ *bazel_compatibility = \[">=\([0-9.]*\)"\],$/\1/p' MODULE.bazel)
 [[ -n "$min_bazel" ]] || fail "found no bazel_compatibility = [\">=X.Y.Z\"] in MODULE.bazel"
 
-yq -o=json .bcr/presubmit.yml | jq --compact-output --arg min_bazel "$min_bazel" '
+yq -o=json .bcr/presubmit.yml | jq --compact-output --arg min_bazel "$min_bazel" \
+  --argjson macos "$([[ "${RINX_CI_MACOS:-}" == true ]] && echo true || echo false)" '
   # The GitHub runner, and the container image if any, standing in for a
   # registry platform (the platform names of bazelbuild/continuous-integration
   # buildkite/bazelci.py). `macos` is the Intel queue.
@@ -80,6 +84,7 @@ yq -o=json .bcr/presubmit.yml | jq --compact-output --arg min_bazel "$min_bazel"
   | group_by([.platform, .bazel])
   | map({platform: .[0].platform, bazel: .[0].bazel, script: (map(.script) | join(" && "))}
         + runner(.[0].platform))
+  | map(select($macos or (.runner | startswith("macos") | not)))
   | group_by(.runner)
   | map((.[0].save_cache = true) | map(.save_cache //= false))
   | flatten
