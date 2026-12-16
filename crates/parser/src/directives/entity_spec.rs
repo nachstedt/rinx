@@ -14,7 +14,9 @@
 use rinx_entity::{AttributeType, EntityType, ID_OPTION};
 
 use super::entity_update::PROTECTED_FIELDS;
-use super::spec::{Arguments, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue};
+use super::spec::{
+    Arguments, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue, RelationTargets,
+};
 
 /// The spec of one entity type the schema declares.
 #[derive(Debug)]
@@ -52,7 +54,10 @@ impl<'s> EntitySpec<'s> {
         let relations = entity_type.relations.iter().map(|relation| OptionSpec {
             name: &relation.name,
             aliases: &[],
-            value: OptionValue::EntityIds(relation.to.as_deref()),
+            value: OptionValue::EntityIds(RelationTargets {
+                to: relation.to.as_deref(),
+                multiple: relation.multiple,
+            }),
             doc: relation.display_label(),
             support: OptionSupport::Supported,
         });
@@ -187,7 +192,7 @@ mod tests {
     }
 
     #[test]
-    fn test_an_entity_spec_offers_the_declared_values_of_a_choice_and_a_relation_s_types() {
+    fn test_an_entity_spec_offers_the_declared_values_of_a_choice_and_a_relation_s_targets() {
         // Given
         let entity_type = requirement();
 
@@ -202,7 +207,30 @@ mod tests {
         // Then
         assert!(matches!(options[1], OptionValue::Declared(values) if values == ["open", "done"]));
         assert!(matches!(options[2], OptionValue::DeclaredList(values) if values == ["ui"]));
-        assert!(matches!(options[3], OptionValue::EntityIds(Some(types)) if types == ["spec"]));
+        assert!(matches!(
+            options[3],
+            OptionValue::EntityIds(RelationTargets { to: Some(types), multiple: true })
+                if types == ["spec"]
+        ));
+    }
+
+    #[test]
+    fn test_an_entity_spec_says_a_relation_takes_one_target() {
+        // Given
+        let mut entity_type = requirement();
+        entity_type.relations[0].multiple = false;
+
+        // When
+        let entity_spec = EntitySpec::new(&entity_type);
+
+        // Then
+        assert!(matches!(
+            entity_spec.options[3].value,
+            OptionValue::EntityIds(RelationTargets {
+                multiple: false,
+                ..
+            })
+        ));
     }
 
     #[test]

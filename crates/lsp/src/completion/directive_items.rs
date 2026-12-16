@@ -24,12 +24,13 @@ use rinx_ast::{Domain, EntityId, EntityUpdateSource, UpdateTarget};
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
 use rinx_parser::{
-    DirectiveSpec, EntitySpec, OptionSpec, OptionSupport, OptionValue, directive_spec,
-    directive_specs, domain_directive_specs, substitution_directive_spec,
+    DirectiveSpec, EntitySpec, OptionSpec, OptionSupport, OptionValue, RelationTargets,
+    directive_spec, directive_specs, domain_directive_specs, substitution_directive_spec,
 };
 
 use super::directive_context::{
     DirectiveContext, NameContext, OptionContext, ValueContext, WrittenDirective, list_item_at,
+    value_item_at,
 };
 use super::entity_id_items::{TargetTypes, entity_id_items};
 
@@ -169,7 +170,7 @@ fn with_value_option<R>(
         .find(|option| option.is_spelled(&context.option))
     {
         let accepted = match option.value {
-            OptionValue::EntityIds(types) => vec![types],
+            OptionValue::EntityIds(targets) => vec![targets],
             _ => Vec::new(),
         };
         return Some(answer(option, &accepted));
@@ -283,12 +284,12 @@ fn name_insertion(
 }
 
 /// A field an `.. entity-update::` may change, how many of the matched
-/// types declare it, and — for a relation — the types its targets may have
-/// under each of them.
+/// types declare it, and — for a relation — the targets it takes under each
+/// of them.
 struct UpdateField<'s> {
     option: &'s OptionSpec<'s>,
     declared_by: usize,
-    target_types: Vec<Option<&'s [String]>>,
+    target_types: Vec<RelationTargets<'s>>,
 }
 
 /// The fields `directive` takes beyond its listed options when it is an
@@ -336,7 +337,7 @@ fn update_fields<'s>(
     for entity_spec in &types {
         for option in entity_spec.updatable_fields() {
             let target_types = match option.value {
-                OptionValue::EntityIds(types) => Some(types),
+                OptionValue::EntityIds(targets) => Some(targets),
                 _ => None,
             };
             match fields
@@ -374,7 +375,7 @@ fn option_items(
     let most = fields.first().map_or(0, |field| field.declared_by);
     let further = fields
         .iter()
-        .filter(|field| context.mode.is_none() || field.option.value.is_list())
+        .filter(|field| context.mode.is_none() || takes_mode_sign(field.option.value))
         .map(|field| (field.option, field.declared_by < most));
     listed
         .map(|option| (option, false))
@@ -396,6 +397,13 @@ fn option_items(
             item
         })
         .collect()
+}
+
+/// Whether an `.. entity-update::` field of `value` takes a mode sign: a
+/// list, or a relation — whose targets the build adds to and removes from
+/// whatever number it takes.
+fn takes_mode_sign(value: OptionValue<'_>) -> bool {
+    value.is_list() || matches!(value, OptionValue::EntityIds(_))
 }
 
 /// Whether an option's `value` completes: a choice of words, or a relation's
@@ -468,12 +476,7 @@ fn value_items(
         }
         _ => return Vec::new(),
     };
-    let (replace, listed) = if value.is_list() {
-        list_item_at(context)
-    } else {
-        let end = context.value_start + context.value.chars().count();
-        (context.value_start..end, Vec::new())
-    };
+    let (replace, listed) = value_item_at(context, value.is_list());
     words
         .into_iter()
         .filter(|word| !listed.contains(word))
@@ -490,519 +493,10 @@ fn value_items(
 }
 
 #[cfg(test)]
-mod tests {
-    use std::collections::BTreeMap;
-
-    use super::*;
-    use rinx_entity::{NoReservedNames, load_schema};
-    use rinx_index::EntityRecord;
-
-    /// A schema of two types: `req`, with a `status` choice, a `tags` choice
-    /// list and a `links` relation, and `spec`, with only `status`.
-    fn schema() -> EntitySchema {
-        load_schema(
-            r#"
-            [[entity_type]]
-            name = "req"
-            label = "Requirement"
-
-              [[entity_type.attribute]]
-              name = "status"
-              type = "enum"
-              values = ["open", "closed"]
-
-              [[entity_type.attribute]]
-              name = "tags"
-              type = "list<enum>"
-              values = ["ui", "core", "docs"]
-
-              [[entity_type.relation]]
-              name = "links"
-
-            [[entity_type]]
-            name = "spec"
-
-              [[entity_type.attribute]]
-              name = "status"
-              type = "enum"
-              values = ["draft"]
-            "#,
-            &NoReservedNames,
-        )
-        .expect("the test schema should load")
-    }
-
-    /// An index holding `REQ_1`, a `req`.
-    fn index() -> ProjectIndex {
-        let mut index = ProjectIndex::default();
-        index.entities.insert(
-            EntityId::new("REQ_1").unwrap(),
-            EntityRecord {
-                relation_spans: BTreeMap::new(),
-                type_name: "req".to_string(),
-                doc_path: "a.rst".to_string(),
-                title: None,
-                attributes: BTreeMap::new(),
-                outgoing: BTreeMap::new(),
-                uml: BTreeMap::new(),
-            },
-        );
-        index
-    }
-
-    /// The labels of the items completing `context`, under the `py` default
-    /// domain.
-    fn labels(context: &DirectiveContext) -> Vec<String> {
-        items(context, TextFormat::Plain)
-            .into_iter()
-            .map(|item| item.label)
-            .collect()
-    }
-
-    fn items(context: &DirectiveContext, format: TextFormat) -> Vec<CompletionItem> {
-        items_styled(
-            context,
-            ItemStyle {
-                format,
-                reopens: false,
-            },
-        )
-    }
-
-    fn items_styled(context: &DirectiveContext, style: ItemStyle) -> Vec<CompletionItem> {
-        let schema = schema();
-        let index = index();
-        let vocabulary = DirectiveVocabulary {
-            domain: Domain::Py,
-            schema: &schema,
-            index: &index,
-        };
-        directive_items(
-            context,
-            &vocabulary,
-            &|character| lsp_types::Position::new(0, u32::try_from(character).unwrap()),
-            style,
-        )
-        .0
-    }
-
-    fn name_context(closed: bool, needs_space: bool) -> DirectiveContext {
-        DirectiveContext::Name(NameContext {
-            typed: String::new(),
-            replace: 3..3,
-            needs_space,
-            closed,
-        })
-    }
-
-    fn option_context(directive: &str, argument: &str, mode: Option<char>) -> DirectiveContext {
-        DirectiveContext::Option(OptionContext {
-            directive: WrittenDirective {
-                name: directive.to_string(),
-                argument: argument.to_string(),
-                in_substitution: false,
-            },
-            mode,
-            typed: String::new(),
-            replace: 4..4,
-            closed: false,
-            written: Vec::new(),
-        })
-    }
-
-    fn value_context(
-        directive: &str,
-        option: &str,
-        value: &str,
-        cursor: usize,
-    ) -> DirectiveContext {
-        DirectiveContext::Value(ValueContext {
-            directive: WrittenDirective {
-                name: directive.to_string(),
-                argument: "REQ_1".to_string(),
-                in_substitution: false,
-            },
-            option: option.to_string(),
-            value: value.to_string(),
-            value_start: 10,
-            cursor,
-            id: None,
-        })
-    }
-
-    fn new_text(item: &CompletionItem) -> &str {
-        match &item.text_edit {
-            Some(CompletionTextEdit::Edit(edit)) => &edit.new_text,
-            other => panic!("no plain edit: {other:?}"),
-        }
-    }
-
-    fn named<'i>(items: &'i [CompletionItem], label: &str) -> &'i CompletionItem {
-        items
-            .iter()
-            .find(|item| item.label == label)
-            .unwrap_or_else(|| panic!("no item `{label}`"))
-    }
-
-    #[test]
-    fn test_name_items_offer_every_directive_by_each_spelling() {
-        // When
-        let labels = labels(&name_context(false, false));
-
-        // Then — the table, the default domain's bare names and every
-        // qualified one, and the schema's types
-        for expected in [
-            "note",
-            "needtable",
-            "function",
-            "py:function",
-            "c:function",
-            "option",
-            "currentmodule",
-            "c:namespace",
-            "req",
-            "spec",
-        ] {
-            assert!(
-                labels.iter().any(|label| label == expected),
-                "no `{expected}`"
-            );
-        }
-        assert_eq!(
-            labels.iter().filter(|label| *label == "function").count(),
-            1
-        );
-        assert!(!labels.iter().any(|label| label == "namespace"));
-        assert!(!labels.iter().any(|label| label == "std:option"));
-    }
-
-    #[test]
-    fn test_name_items_describe_a_directive_by_its_spec() {
-        // When
-        let items = items(&name_context(false, false), TextFormat::Plain);
-
-        // Then
-        assert_eq!(
-            named(&items, "toctree").detail.as_deref(),
-            Some("A table of contents linking other documents into the navigation.")
-        );
-        assert_eq!(named(&items, "req").detail.as_deref(), Some("Requirement"));
-    }
-
-    #[test]
-    fn test_name_insertion_writes_the_colons_and_an_argument_s_space() {
-        // When
-        let items = items(&name_context(false, false), TextFormat::Plain);
-
-        // Then
-        assert_eq!(new_text(named(&items, "image")), "image:: ");
-        assert_eq!(new_text(named(&items, "toctree")), "toctree::");
-        assert_eq!(
-            named(&items, "image").insert_text_format,
-            Some(InsertTextFormat::PLAIN_TEXT)
-        );
-    }
-
-    #[test]
-    fn test_name_insertion_writes_only_the_name_when_the_colons_follow() {
-        // When
-        let items = items(&name_context(true, false), TextFormat::Snippet);
-
-        // Then
-        assert_eq!(new_text(named(&items, "image")), "image");
-    }
-
-    #[test]
-    fn test_name_insertion_writes_the_space_after_the_dots() {
-        // When
-        let items = items(&name_context(false, true), TextFormat::Plain);
-
-        // Then
-        assert_eq!(new_text(named(&items, "note")), " note::");
-    }
-
-    #[test]
-    fn test_name_insertion_as_a_snippet_stops_at_the_argument_and_the_content() {
-        // When
-        let items = items(&name_context(false, false), TextFormat::Snippet);
-
-        // Then
-        assert_eq!(new_text(named(&items, "figure")), "figure:: $1\n\n   $0");
-        assert_eq!(new_text(named(&items, "image")), "image:: $1$0");
-        assert_eq!(new_text(named(&items, "note")), "note::\n\n   $0");
-        assert_eq!(
-            named(&items, "note").insert_text_format,
-            Some(InsertTextFormat::SNIPPET)
-        );
-    }
-
-    #[test]
-    fn test_option_items_list_a_directive_s_options_and_its_groups() {
-        // When
-        let labels = labels(&option_context("figure", "a.png", None));
-
-        // Then — its own `:figwidth:` and the picture group's `:alt:`
-        assert!(labels.iter().any(|label| label == "figwidth"));
-        assert!(labels.iter().any(|label| label == "alt"));
-    }
-
-    #[test]
-    fn test_option_items_leave_out_an_option_already_written_by_any_spelling() {
-        // Given
-        let mut context = option_context("py:function", "f()", None);
-        if let DirectiveContext::Option(option) = &mut context {
-            option.written = vec!["noindex".to_string()];
-        }
-
-        // When
-        let labels = labels(&context);
-
-        // Then
-        assert!(!labels.iter().any(|label| label == "no-index"));
-        assert!(labels.iter().any(|label| label == "async"));
-    }
-
-    #[test]
-    fn test_option_items_resolve_a_bare_object_name_against_the_default_domain() {
-        // When — `function` is `py:function` under the `py` default domain
-        let labels = labels(&option_context("function", "f()", None));
-
-        // Then
-        assert!(labels.iter().any(|label| label == "async"));
-    }
-
-    #[test]
-    fn test_option_item_writes_the_colon_and_a_value_s_space() {
-        // When
-        let items = items(&option_context("toctree", "", None), TextFormat::Plain);
-
-        // Then
-        assert_eq!(new_text(named(&items, "maxdepth")), "maxdepth: ");
-        assert_eq!(new_text(named(&items, "hidden")), "hidden:");
-    }
-
-    #[test]
-    fn test_option_items_reopen_completion_where_a_value_completes() {
-        // Given
-        let style = ItemStyle {
-            format: TextFormat::Plain,
-            reopens: true,
-        };
-
-        // When
-        let items = items_styled(&option_context("req", "", None), style);
-
-        // Then — a choice and a relation reopen; free text has nothing to offer
-        let command_of = |label: &str| {
-            named(&items, label)
-                .command
-                .as_ref()
-                .map(|command| command.command.as_str())
-        };
-        assert_eq!(command_of("status"), Some(REOPEN_COMPLETION));
-        assert_eq!(command_of("links"), Some(REOPEN_COMPLETION));
-        assert_eq!(command_of("id"), None);
-    }
-
-    #[test]
-    fn test_option_items_reopen_nothing_once_the_closing_colon_is_written() {
-        // Given
-        let style = ItemStyle {
-            format: TextFormat::Plain,
-            reopens: true,
-        };
-        let DirectiveContext::Option(mut option) = option_context("req", "", None) else {
-            unreachable!("an option context");
-        };
-        option.closed = true;
-
-        // When
-        let items = items_styled(&DirectiveContext::Option(option), style);
-
-        // Then — the cursor ends before the colon, where no value completes
-        assert!(items.iter().all(|item| item.command.is_none()));
-    }
-
-    #[test]
-    fn test_completes_values_holds_for_choices_and_relations() {
-        // When / Then
-        assert!(completes_values(OptionValue::Declared(&[])));
-        assert!(completes_values(OptionValue::EntityIds(None)));
-        assert!(!completes_values(OptionValue::Text));
-        assert!(!completes_values(OptionValue::Flag));
-    }
-
-    #[test]
-    fn test_option_item_marks_an_unsupported_option_and_ranks_it_last() {
-        // When
-        let items = items(
-            &option_context("py:function", "f()", None),
-            TextFormat::Plain,
-        );
-
-        // Then
-        let canonical = named(&items, "canonical");
-        assert_eq!(canonical.tags, Some(vec![CompletionItemTag::DEPRECATED]));
-        assert!(canonical.sort_text.as_deref().unwrap().starts_with('2'));
-        let supported = named(&items, "async");
-        assert_eq!(supported.tags, None);
-        assert!(supported.sort_text.as_deref().unwrap().starts_with('0'));
-    }
-
-    #[test]
-    fn test_option_item_filters_by_every_spelling() {
-        // When
-        let items = items(
-            &option_context("py:function", "f()", None),
-            TextFormat::Plain,
-        );
-
-        // Then
-        assert_eq!(
-            named(&items, "no-index").filter_text.as_deref(),
-            Some("no-index noindex")
-        );
-        assert_eq!(named(&items, "async").filter_text, None);
-    }
-
-    #[test]
-    fn test_option_items_of_an_entity_type_are_its_id_attributes_and_relations() {
-        // When
-        let labels = labels(&option_context("req", "A title", None));
-
-        // Then
-        assert_eq!(labels, ["id", "status", "tags", "links"]);
-    }
-
-    #[test]
-    fn test_option_items_of_an_update_are_the_matched_type_s_fields() {
-        // When
-        let labels = labels(&option_context("entity-update", "REQ_1", None));
-
-        // Then — `:strict:`, then `req`'s fields, never its id
-        assert_eq!(labels, ["strict", "status", "tags", "links"]);
-    }
-
-    #[test]
-    fn test_option_items_of_an_unresolved_update_are_every_type_s_fields() {
-        // When
-        let items = items(
-            &option_context("needextend", "NOPE", None),
-            TextFormat::Plain,
-        );
-
-        // Then — `status`, which both types declare, ranks above the rest
-        let labels: Vec<&str> = items.iter().map(|item| item.label.as_str()).collect();
-        assert_eq!(labels, ["strict", "status", "tags", "links"]);
-        assert!(
-            named(&items, "status")
-                .sort_text
-                .as_deref()
-                .unwrap()
-                .starts_with('0')
-        );
-        assert!(
-            named(&items, "tags")
-                .sort_text
-                .as_deref()
-                .unwrap()
-                .starts_with('1')
-        );
-    }
-
-    #[test]
-    fn test_option_items_after_a_mode_sign_are_an_update_s_list_fields() {
-        // When / Then
-        assert_eq!(
-            labels(&option_context("entity-update", "REQ_1", Some('+'))),
-            ["tags", "links"]
-        );
-        assert!(labels(&option_context("toctree", "", Some('+'))).is_empty());
-    }
-
-    #[test]
-    fn test_option_items_of_an_unknown_directive_are_none() {
-        // When / Then
-        assert!(labels(&option_context("frobnicate", "", None)).is_empty());
-    }
-
-    #[test]
-    fn test_value_items_offer_a_choice_s_words_over_the_whole_value() {
-        // When
-        let items = items(
-            &value_context("figure", "align", "ce", 2),
-            TextFormat::Plain,
-        );
-
-        // Then
-        let center = named(&items, "center");
-        let Some(CompletionTextEdit::Edit(edit)) = &center.text_edit else {
-            panic!("no edit");
-        };
-        assert_eq!(edit.range.start.character, 10);
-        assert_eq!(edit.range.end.character, 12);
-    }
-
-    #[test]
-    fn test_value_items_of_a_block_picture_s_align_are_the_horizontal_three() {
-        for directive in ["image", "figure"] {
-            // When
-            let labels = labels(&value_context(directive, "align", "", 0));
-
-            // Then — docutils refuses the vertical three outside a substitution
-            assert_eq!(labels, ["left", "center", "right"], "{directive}");
-        }
-    }
-
-    #[test]
-    fn test_value_items_of_a_substitution_image_s_align_are_all_six() {
-        // Given
-        let DirectiveContext::Value(mut context) = value_context("image", "align", "", 0) else {
-            panic!("a value context");
-        };
-        context.directive.in_substitution = true;
-
-        // When
-        let labels = labels(&DirectiveContext::Value(context));
-
-        // Then
-        assert_eq!(
-            labels,
-            ["left", "center", "right", "top", "middle", "bottom"]
-        );
-    }
-
-    #[test]
-    fn test_value_items_offer_a_declared_choice_of_an_update_s_field() {
-        // When
-        let labels = labels(&value_context("entity-update", "status", "", 0));
-
-        // Then — `req`'s values, which `REQ_1` is
-        assert_eq!(labels, ["open", "closed"]);
-    }
-
-    #[test]
-    fn test_value_items_of_a_list_leave_out_the_items_written() {
-        // When
-        let items = items(
-            &value_context("req", "tags", "ui, co", 6),
-            TextFormat::Plain,
-        );
-
-        // Then
-        let labels: Vec<&str> = items.iter().map(|item| item.label.as_str()).collect();
-        assert_eq!(labels, ["core", "docs"]);
-        let Some(CompletionTextEdit::Edit(edit)) = &items[0].text_edit else {
-            panic!("no edit");
-        };
-        assert_eq!(edit.range.start.character, 14);
-        assert_eq!(edit.range.end.character, 16);
-    }
-
-    #[test]
-    fn test_value_items_of_free_text_are_none() {
-        // When / Then
-        assert!(labels(&value_context("figure", "alt", "", 0)).is_empty());
-        assert!(labels(&value_context("figure", "nope", "", 0)).is_empty());
-    }
-}
+mod name_tests;
+#[cfg(test)]
+mod option_tests;
+#[cfg(test)]
+mod test_support;
+#[cfg(test)]
+mod value_tests;

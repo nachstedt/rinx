@@ -16,8 +16,9 @@ use lsp_types::{
 };
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
+use rinx_parser::RelationTargets;
 
-use super::directive_context::{ValueContext, list_item_at};
+use super::directive_context::{ValueContext, value_item_at};
 use crate::entity_hover::indexed_entity_markdown;
 use crate::hover::escape_markdown;
 
@@ -26,24 +27,27 @@ use crate::hover::escape_markdown;
 /// thousands.
 const MOST_IDS: usize = 200;
 
-/// The types a relation's targets may have, by each declaration of it in
-/// force — `None` for a declaration accepting every type. An entity's own
-/// relation has one; a relation an `.. entity-update::` changes has one per
-/// matched type declaring it, since the build checks each updated entity by
-/// its own type's.
-pub type TargetTypes<'s> = [Option<&'s [String]>];
+/// The targets a relation takes, by each declaration of it in force. An
+/// entity's own relation has one; a relation an `.. entity-update::` changes
+/// has one per matched type declaring it, since the build checks each
+/// updated entity by its own type's.
+pub type TargetTypes<'s> = [RelationTargets<'s>];
 
 /// Whether an entity of `type_name` may be a target under every declaration
 /// in `accepted`.
 fn accepts(accepted: &TargetTypes<'_>, type_name: &str) -> bool {
-    accepted
-        .iter()
-        .all(|types| types.is_none_or(|types| types.iter().any(|name| name == type_name)))
+    accepted.iter().all(|targets| {
+        targets
+            .to
+            .is_none_or(|types| types.iter().any(|name| name == type_name))
+    })
 }
 
 /// The items completing the id the cursor is on in `context`'s value, a
 /// relation accepting `accepted` — leaving out the ids the list already
-/// holds and the block's own — and whether the list was cut.
+/// holds and the block's own — and whether the list was cut. Where a
+/// declaration in force takes one target, the value is that one id: an
+/// item replaces it whole, and nothing is offered after a comma.
 pub fn entity_id_items(
     context: &ValueContext,
     accepted: &TargetTypes<'_>,
@@ -51,7 +55,8 @@ pub fn entity_id_items(
     schema: &EntitySchema,
     range: &dyn Fn(&Range<usize>) -> lsp_types::Range,
 ) -> (Vec<CompletionItem>, bool) {
-    let (replace, listed) = list_item_at(context);
+    let list = accepted.iter().all(|targets| targets.multiple);
+    let (replace, listed) = value_item_at(context, list);
     let typed: String = context
         .value
         .chars()
@@ -187,6 +192,11 @@ mod tests {
         entity_id_items(context, accepted, index, &schema(), &at)
     }
 
+    /// A relation taking any number of targets of `to`.
+    fn many(to: Option<&[String]>) -> RelationTargets<'_> {
+        RelationTargets { to, multiple: true }
+    }
+
     fn labels(items: &[CompletionItem]) -> Vec<&str> {
         items.iter().map(|item| item.label.as_str()).collect()
     }
@@ -198,7 +208,7 @@ mod tests {
         let specs = ["spec".to_string()];
 
         // When
-        let (items, cut) = items_for(&context("", 0, None), &[Some(&specs)], &index);
+        let (items, cut) = items_for(&context("", 0, None), &[many(Some(&specs))], &index);
 
         // Then
         assert_eq!(labels(&items), ["S_1", "S_2"]);
@@ -213,9 +223,16 @@ mod tests {
         let reqs = ["req".to_string()];
 
         // When
-        let (any_and_specs, _) = items_for(&context("", 0, None), &[None, Some(&specs)], &index);
-        let (specs_and_reqs, _) =
-            items_for(&context("", 0, None), &[Some(&specs), Some(&reqs)], &index);
+        let (any_and_specs, _) = items_for(
+            &context("", 0, None),
+            &[many(None), many(Some(&specs))],
+            &index,
+        );
+        let (specs_and_reqs, _) = items_for(
+            &context("", 0, None),
+            &[many(Some(&specs)), many(Some(&reqs))],
+            &index,
+        );
 
         // Then
         assert_eq!(labels(&any_and_specs), ["S_1"]);
@@ -228,7 +245,7 @@ mod tests {
         let index = index(&[("R_1", "req"), ("R_2", "req"), ("R_3", "req")]);
 
         // When — `R_1, |` in the block of `R_3`
-        let (items, _) = items_for(&context("R_1, ", 5, Some("R_3")), &[None], &index);
+        let (items, _) = items_for(&context("R_1, ", 5, Some("R_3")), &[many(None)], &index);
 
         // Then
         assert_eq!(labels(&items), ["R_2"]);
@@ -240,7 +257,7 @@ mod tests {
         let index = index(&[("AB_1", "req"), ("B_2", "req"), ("C_3", "req")]);
 
         // When — `R_9, b|` with the item starting at character 16
-        let (items, _) = items_for(&context("R_9, b", 6, None), &[None], &index);
+        let (items, _) = items_for(&context("R_9, b", 6, None), &[many(None)], &index);
 
         // Then
         assert_eq!(labels(&items), ["B_2", "AB_1"]);
@@ -252,13 +269,60 @@ mod tests {
         assert_eq!(edit.new_text, "B_2");
     }
 
+    /// A relation taking exactly one target, of any type.
+    const ONE: RelationTargets<'static> = RelationTargets {
+        to: None,
+        multiple: false,
+    };
+
+    #[test]
+    fn test_entity_id_items_of_a_relation_taking_one_target_replace_the_whole_value() {
+        // Given — `:links:` declared with `multiple = false`
+        let index = index(&[("R_1", "req"), ("R_2", "req")]);
+
+        // When — `R|, X`, the value starting at character 11
+        let (items, _) = items_for(&context("R, X", 1, None), &[ONE], &index);
+
+        // Then
+        assert_eq!(labels(&items), ["R_1", "R_2"]);
+        let Some(CompletionTextEdit::Edit(edit)) = &items[0].text_edit else {
+            panic!("a plain edit");
+        };
+        assert_eq!(edit.range.start.character, 11);
+        assert_eq!(edit.range.end.character, 15);
+    }
+
+    #[test]
+    fn test_entity_id_items_of_a_relation_taking_one_target_offer_nothing_after_a_comma() {
+        // Given
+        let index = index(&[("R_1", "req"), ("R_2", "req")]);
+
+        // When — `R_1, |`
+        let (items, _) = items_for(&context("R_1, ", 5, None), &[ONE], &index);
+
+        // Then
+        assert!(items.is_empty());
+    }
+
+    #[test]
+    fn test_entity_id_items_take_one_target_when_any_declaration_in_force_does() {
+        // Given — one matched type takes many targets, another one
+        let index = index(&[("R_1", "req"), ("R_2", "req")]);
+
+        // When — `R_1, |`
+        let (items, _) = items_for(&context("R_1, ", 5, None), &[many(None), ONE], &index);
+
+        // Then
+        assert!(items.is_empty());
+    }
+
     #[test]
     fn test_entity_id_items_describe_each_entity() {
         // Given
         let index = index(&[("R_1", "req")]);
 
         // When
-        let (items, _) = items_for(&context("", 0, None), &[None], &index);
+        let (items, _) = items_for(&context("", 0, None), &[many(None)], &index);
 
         // Then
         let item = &items[0];
@@ -289,7 +353,7 @@ mod tests {
         let index = index(&entities);
 
         // When
-        let (items, cut) = items_for(&context("", 0, None), &[None], &index);
+        let (items, cut) = items_for(&context("", 0, None), &[many(None)], &index);
 
         // Then
         assert_eq!(items.len(), MOST_IDS);
