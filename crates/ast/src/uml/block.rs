@@ -96,13 +96,18 @@ pub struct Uml {
     /// none, which is why a broken diagram could not be located at all.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub span: Option<Span>,
-    /// Where the template's first line was written, so a template error the
-    /// engine places on a line of the template can be reported on that line
-    /// of the document rather than on the directive. A span rather than a
-    /// line number because it carries the file of an `.. include::`d
-    /// fragment.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub template_span: Option<Span>,
+    /// Where each line of the template was written, one span per line, so a
+    /// template error the engine places on a line of the template can be
+    /// reported on that line of the document rather than on the directive.
+    ///
+    /// One span per line rather than the first line's and an offset: in a
+    /// `jinja = True` document an `{% include %}` can render lines into the
+    /// body, so consecutive template lines may come from distant lines or
+    /// another file. Spans rather than line numbers because they carry the
+    /// file of an `.. include::`d fragment. Empty when the template is, or
+    /// when it has no position.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub template_line_spans: Vec<Span>,
 }
 
 impl Uml {
@@ -125,7 +130,7 @@ impl Uml {
             name: None,
             entity: None,
             span: None,
-            template_span: None,
+            template_line_spans: Vec::new(),
         }
     }
 
@@ -177,7 +182,7 @@ mod tests {
         assert_eq!(uml.name, None);
         assert_eq!(uml.entity, None);
         assert_eq!(uml.span, None);
-        assert_eq!(uml.template_span, None);
+        assert!(uml.template_line_spans.is_empty());
     }
 
     #[test]
@@ -241,7 +246,10 @@ mod tests {
             name: Some(TargetName::new("my-diagram").into()),
             entity: Some(EntityId::new("REQ_001").expect("a valid id")),
             span: None,
-            template_span: Some(Span::new(Position::new(4, 4), Position::new(4, 23))),
+            template_line_spans: vec![
+                Span::new(Position::new(4, 4), Position::new(4, 23)),
+                Span::new(Position::new(7, 4), Position::new(7, 9)),
+            ],
         };
 
         // When

@@ -14,7 +14,7 @@
 //! nothing compiled.
 
 use rinx_ast::Named;
-use rinx_ast::{HashedContent, Position, Span, Uml};
+use rinx_ast::{HashedContent, Span, Uml};
 use rinx_uml::{UmlContext, UmlError, expand};
 
 use crate::RenderCtx;
@@ -48,13 +48,16 @@ fn expanded_content(uml: &Uml, ctx: &mut RenderCtx) -> Result<HashedContent, Str
 }
 
 /// The line of the document a template error was found on, when the engine
-/// named a line of the template and the parser recorded where the template
-/// starts — else `None`, and the error is reported on the directive.
+/// named a line of the template and the parser recorded where each template
+/// line was written — else `None`, and the error is reported on the
+/// directive.
 ///
-/// The span covers that template line as written, in the file the template
-/// was written in, so an error inside an `.. include::`d fragment is shown
-/// there. A line past the template's end — `MiniJinja` counts the end of
-/// input as a line of its own — is clamped to its last line.
+/// The span is the one recorded for that template line: it covers the line as
+/// written, in the file it was written in, so an error inside an
+/// `.. include::`d fragment — or a line a `jinja = True` document's
+/// `{% include %}` rendered into the body — is shown there. A line past the
+/// template's end — `MiniJinja` counts the end of input as a line of its own —
+/// is clamped to its last line.
 fn template_error_span(uml: &Uml, error: &UmlError) -> Option<Span> {
     let UmlError::Template {
         line: Some(line), ..
@@ -62,19 +65,9 @@ fn template_error_span(uml: &Uml, error: &UmlError) -> Option<Span> {
     else {
         return None;
     };
-    let start = uml.template_span?;
-    let lines: Vec<&str> = uml.template.split('\n').collect();
-    let index = line.checked_sub(1)?.min(lines.len().checked_sub(1)?);
-    let offset = u32::try_from(index).ok()?;
-    let width = u32::try_from(lines[index].chars().count()).ok()?;
-    let line = start.start.line + offset;
-    Some(
-        Span::new(
-            Position::new(line, start.start.column),
-            Position::new(line, start.start.column + width),
-        )
-        .with_file(start.file),
-    )
+    let last = uml.template_line_spans.len().checked_sub(1)?;
+    let index = line.checked_sub(1)?.min(last);
+    Some(uml.template_line_spans[index])
 }
 
 /// Renders a diagram directive.
@@ -109,7 +102,9 @@ pub(super) fn render_uml_directive(html: &mut String, uml: &Uml, ctx: &mut Rende
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{ImageAlign, LengthOrPercentage, ResolvedLanguage, TargetName, UmlSource};
+    use rinx_ast::{
+        ImageAlign, LengthOrPercentage, Position, ResolvedLanguage, TargetName, UmlSource,
+    };
     use rinx_index::ProjectIndex;
 
     use crate::EmbeddedAssets;
@@ -174,10 +169,18 @@ mod tests {
         Uml::new(UmlSource::PlantUml, "A -> B".to_string())
     }
 
-    /// A templated diagram whose template starts at line 5, column 4.
+    /// A templated diagram whose template was written from line 5, column 4,
+    /// one line below the other.
     fn templated(template: &str) -> Uml {
+        let template_line_spans = (5..)
+            .zip(template.split('\n'))
+            .map(|(line, text)| {
+                let width = u32::try_from(text.chars().count()).expect("a short line");
+                Span::new(Position::new(line, 4), Position::new(line, 4 + width))
+            })
+            .collect();
         Uml {
-            template_span: Some(Span::new(Position::new(5, 4), Position::new(5, 10))),
+            template_line_spans,
             ..Uml::new(UmlSource::NeedUml, template.to_string())
         }
     }
@@ -205,11 +208,43 @@ mod tests {
     }
 
     #[test]
+    fn test_template_error_span_is_where_that_line_was_written_not_an_offset() {
+        // Given — a template whose second line a `jinja = True` document's
+        // `{% include %}` rendered in from line 1 of another file, so its
+        // third line was written two lines below its first
+        let fragment = Some(rinx_ast::FileId::new(1));
+        let mut uml = templated("A -> B\nX -> Y\n{{ broken");
+        uml.template_line_spans = vec![
+            Span::new(Position::new(5, 4), Position::new(5, 10)),
+            Span::new(Position::new(1, 4), Position::new(1, 10)).with_file(fragment),
+            Span::new(Position::new(7, 4), Position::new(7, 13)),
+        ];
+
+        // When
+        let second = template_error_span(&uml, &template_error(Some(2)));
+        let third = template_error_span(&uml, &template_error(Some(3)));
+
+        // Then
+        assert_eq!(
+            second,
+            Some(Span::new(Position::new(1, 4), Position::new(1, 10)).with_file(fragment))
+        );
+        assert_eq!(
+            third,
+            Some(Span::new(Position::new(7, 4), Position::new(7, 13)))
+        );
+    }
+
+    #[test]
     fn test_template_error_span_keeps_the_file_the_template_was_written_in() {
         // Given
         let file = Some(rinx_ast::FileId::new(1));
         let mut uml = templated("{{ broken");
-        uml.template_span = uml.template_span.map(|span| span.with_file(file));
+        uml.template_line_spans = uml
+            .template_line_spans
+            .iter()
+            .map(|span| span.with_file(file))
+            .collect();
 
         // When
         let span = template_error_span(&uml, &template_error(Some(1)));
@@ -240,7 +275,7 @@ mod tests {
     }
 
     #[test]
-    fn test_template_error_span_is_none_without_a_template_span() {
+    fn test_template_error_span_is_none_without_template_line_spans() {
         // Given
         let uml = Uml::new(UmlSource::NeedUml, "{{ broken".to_string());
 
