@@ -304,7 +304,7 @@ pub(crate) fn parse_blocks(
 
         let (consumed, mut new_nodes) =
             try_parse_construct(lines, i, &nodes, adornment_order, diagnostics, ctx)
-                .unwrap_or_else(|| parse_paragraph(lines, i, ctx));
+                .unwrap_or_else(|| parse_paragraph(lines, i, diagnostics, ctx));
         resolve_block_suppressions(&mut pending_noqa, diagnostics, ctx, i, consumed);
         record_block_syntax(&new_nodes, lines, i, consumed, ctx);
         record_block_lines(&mut new_nodes, lines, i, consumed, ctx);
@@ -427,7 +427,12 @@ fn resolve_block_suppressions(
     }
 }
 
-fn parse_paragraph(lines: &[&str], i: usize, ctx: &ParseCtx<'_>) -> (usize, Vec<Node>) {
+fn parse_paragraph(
+    lines: &[&str],
+    i: usize,
+    diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
+) -> (usize, Vec<Node>) {
     let mut paragraph_text = String::new();
     // Built alongside the joined text, because this loop is the only place
     // both forms exist at once: once the lines are trimmed and joined, which
@@ -468,19 +473,29 @@ fn parse_paragraph(lines: &[&str], i: usize, ctx: &ParseCtx<'_>) -> (usize, Vec<
         // Determine whether the whole paragraph is just "::" (standalone introducer)
         let only_colon = trimmed.trim() == "::";
         let lit_start = current_pos_line;
-        let (lit_consumed, content) = collect_literal_block_body(lines, lit_start);
+        let (lit_consumed, content) =
+            collect_literal_block_body(lines, lit_start, diagnostics, ctx);
         let total_consumed = current_pos_line - i + lit_consumed;
-        // Folded from the `::` line, as a directive is from its marker.
-        let literal_lines = written_extent(lines, lit_start - 1, lit_consumed + 1, ctx);
-        ctx.record_block(BlockKind::LiteralBlock, literal_lines);
-        let literal_node = Node::LiteralBlock {
-            language: CodeLanguage::Inherit,
-            content,
-            block: ctx.record_block_lines(literal_lines),
+        let literal_node = if let Some(content) = content {
+            // Folded from the `::` line, as a directive is from its marker.
+            let literal_lines = written_extent(lines, lit_start - 1, lit_consumed + 1, ctx);
+            ctx.record_block(BlockKind::LiteralBlock, literal_lines);
+            Some(Node::LiteralBlock {
+                language: CodeLanguage::Inherit,
+                content,
+                block: ctx.record_block_lines(literal_lines),
+            })
+        } else {
+            diagnostics.push(Diagnostic::at(
+                DiagnosticCode::LiteralBlockExpected,
+                "Literal block expected; none found.",
+                double_colon_span(lines[lit_start - 1], lit_start - 1, ctx),
+            ));
+            None
         };
         if only_colon {
             // The "::" line itself is suppressed; emit only the literal block
-            return (total_consumed, vec![literal_node]);
+            return (total_consumed, literal_node.into_iter().collect());
         }
         // Strip trailing "::" → ":" and emit paragraph + literal block
         let stripped = trimmed[..trimmed.len() - 1].trim_end().to_string();
@@ -489,11 +504,22 @@ fn parse_paragraph(lines: &[&str], i: usize, ctx: &ParseCtx<'_>) -> (usize, Vec<
             content: inlines,
             block: ctx.record_block_lines(written_extent(lines, i, current_pos_line - i, ctx)),
         };
-        return (total_consumed, vec![paragraph, literal_node]);
+        let mut nodes = vec![paragraph];
+        nodes.extend(literal_node);
+        return (total_consumed, nodes);
     }
 
     let inlines = parse_inline_text_mapped(&paragraph_text, ctx.default_domain, &map, ctx);
     (current_pos_line - i, vec![Node::paragraph(inlines)])
+}
+
+/// The span of the `::` ending `line`, the `local_line`-th of the slice being
+/// parsed: where a missing literal block is reported, since that is what the
+/// author would change, and inside the paragraph a `.. noqa:` before it covers.
+fn double_colon_span(line: &str, local_line: usize, ctx: &ParseCtx<'_>) -> Option<Span> {
+    let end = line.trim_end().chars().count();
+    let start = ctx.position(local_line, end.saturating_sub(2))?;
+    Some(start.to(ctx.position(local_line, end)?))
 }
 
 /// The span of the `consumed` lines from `first`, up to the last one that is
@@ -552,6 +578,19 @@ mod tests {
 
     use super::*;
     use rinx_ast::InlineNode;
+
+    #[test]
+    fn test_double_colon_span_covers_the_two_trailing_colons() {
+        // Given — the second line of a slice, with trailing whitespace
+        let ctx = ParseCtx::default();
+
+        // When
+        let span = double_colon_span("  text::  ", 1, &ctx).expect("a span");
+
+        // Then — 1-based columns 7 and 8, ending after the second colon
+        assert_eq!(span.start, rinx_ast::Position::new(2, 7));
+        assert_eq!(span.end, rinx_ast::Position::new(2, 9));
+    }
 
     /// The lines `nodes` were placed at by [`record_block_lines`], reading
     /// `lines` from the source, one row per placed node.

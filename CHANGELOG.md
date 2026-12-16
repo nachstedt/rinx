@@ -13,6 +13,11 @@ incompatible ways.
 
 - `list.bullet-no-blank-line` warns when a bullet list ends without a blank
   line, as docutils does.
+- Quoted literal blocks: unindented lines after a `::` that all start with
+  the same punctuation character, such as `>`, are a literal block, as in
+  docutils.
+- `literal-block.expected` warns when a paragraph ending in `::` is followed
+  by no literal block.
 
 ### Fixed
 
@@ -22,6 +27,9 @@ incompatible ways.
   block, such as `- Title`, is no longer a section title when an underline
   follows it. As in docutils, the block ends there and the underline becomes a
   transition.
+- A `::` followed by no literal block no longer renders an empty one.
+- A literal block after two or more blank lines no longer starts with a blank
+  line.
 
 ## [0.2.1] - 2026-12-14
 
