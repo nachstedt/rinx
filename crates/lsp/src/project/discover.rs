@@ -336,7 +336,7 @@ impl Walk<'_> {
             project.sources.push((doc_path, file));
         }
         for subdirectory in directories {
-            if is_excluded(&projects[current].model, &subdirectory) {
+            if !projects[current].model.enters(&subdirectory) {
                 continue;
             }
             match sphinx_project_at(&subdirectory, self.evaluations) {
@@ -349,21 +349,6 @@ impl Walk<'_> {
             }
         }
     }
-}
-
-/// Whether `model` leaves out the directory at `path`, below its root.
-fn is_excluded(model: &ProjectModel, path: &Path) -> bool {
-    let Ok(relative) = path.strip_prefix(&model.source_root) else {
-        return false;
-    };
-    let relative: Vec<String> = relative
-        .components()
-        .map(|component| component.as_os_str().to_string_lossy().into_owned())
-        .collect();
-    model
-        .settings
-        .exclusion
-        .excludes_directory(&relative.join("/"))
 }
 
 /// The finding that `second` is the same document as `first`, which wins.
@@ -573,6 +558,26 @@ mod tests {
 
         // Then
         assert_eq!(projects.len(), 1);
+        assert_eq!(names(&projects[0]), ["index.rst"]);
+    }
+
+    #[test]
+    fn test_discover_projects_does_not_enter_a_decomposed_directory_a_composed_pattern_excludes() {
+        // Given — a directory saved as `café` in NFD, as macOS often does, and
+        // the pattern written in NFC
+        let root = temp_tree(
+            "excluded_nfd",
+            &[
+                ("conf.py", "exclude_patterns = ['caf\u{e9}']\n"),
+                ("index.rst", "x"),
+                ("cafe\u{301}/menu.rst", "x"),
+            ],
+        );
+
+        // When
+        let projects = discover_projects(&root);
+
+        // Then
         assert_eq!(names(&projects[0]), ["index.rst"]);
     }
 

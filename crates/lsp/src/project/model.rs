@@ -21,6 +21,7 @@ use rinx_entity::EntitySchema;
 use rinx_index::DomainIndex;
 use rinx_parser::{DefaultRole, ParserConfig};
 use rinx_renderer::config::SiteConfig;
+use unicode_normalization::UnicodeNormalization;
 
 use super::conf_facts::ConfFacts;
 use super::declarations::BuildDeclarations;
@@ -335,11 +336,7 @@ impl ProjectModel {
         if let Membership::Listed(listing) = &self.settings.membership {
             return listing.name_of(path).map(str::to_string);
         }
-        let relative = path.strip_prefix(&self.source_root).ok()?;
-        let components: Vec<String> = relative
-            .components()
-            .map(|component| component.as_os_str().to_string_lossy().into_owned())
-            .collect();
+        let components = relative_names(&self.source_root, path)?;
         let (file, directories) = components.split_last()?;
         let mut directory = String::new();
         for component in directories {
@@ -374,12 +371,11 @@ impl ProjectModel {
         if matches!(self.settings.membership, Membership::Listed(_)) {
             return false;
         }
-        let Ok(relative) = directory.strip_prefix(&self.source_root) else {
+        let Some(names) = relative_names(&self.source_root, directory) else {
             return false;
         };
         let mut walked = String::new();
-        for component in relative.components() {
-            let name = component.as_os_str().to_string_lossy();
+        for name in names {
             if name.starts_with('.') {
                 return false;
             }
@@ -477,6 +473,21 @@ impl ProjectModel {
     }
 }
 
+/// The components of `path` below `root`, each normalised to NFC as Sphinx's
+/// `get_matching_files` and `path_stabilize` normalise a path before matching
+/// it against a pattern and naming a document by it — so a name macOS saved
+/// decomposed meets a pattern or toctree entry written composed. `None` when
+/// `path` is not under `root`.
+fn relative_names(root: &Path, path: &Path) -> Option<Vec<String>> {
+    let relative = path.strip_prefix(root).ok()?;
+    Some(
+        relative
+            .components()
+            .map(|component| component.as_os_str().to_string_lossy().nfc().collect())
+            .collect(),
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -568,6 +579,68 @@ mod tests {
         assert!(!model.enters(Path::new("/work/docs/_build/html")));
         assert!(!model.enters(Path::new("/work/docs/.venv")));
         assert!(!model.enters(Path::new("/elsewhere")));
+    }
+
+    /// `café` spelt decomposed, as macOS often saves a file name: `e`
+    /// followed by a combining acute accent.
+    const CAFE_NFD: &str = "cafe\u{301}";
+
+    #[test]
+    fn test_relative_names_normalises_every_component_to_nfc() {
+        // Given
+        let root = Path::new("/work/docs");
+        let path = PathBuf::from(format!("/work/docs/{CAFE_NFD}/the\u{301}.rst"));
+
+        // When
+        let names = relative_names(root, &path);
+
+        // Then
+        assert_eq!(
+            names,
+            Some(vec!["caf\u{e9}".to_string(), "th\u{e9}.rst".to_string()])
+        );
+        assert_eq!(relative_names(root, Path::new("/elsewhere/a.rst")), None);
+    }
+
+    #[test]
+    fn test_doc_path_of_names_a_decomposed_file_in_nfc() {
+        // Given
+        let model = ProjectModel::folder(PathBuf::from("/work/docs"));
+        let path = PathBuf::from(format!("/work/docs/{CAFE_NFD}/the\u{301}.rst"));
+
+        // When
+        let doc_path = model.doc_path_of(&path);
+
+        // Then — the name Sphinx's `path_stabilize` gives it
+        assert_eq!(doc_path, Some("caf\u{e9}/th\u{e9}.rst".to_string()));
+    }
+
+    #[test]
+    fn test_doc_path_of_excludes_a_decomposed_file_by_a_composed_pattern() {
+        // Given — `exclude_patterns = ['café.rst', 'café/*']` written in NFC
+        let model = sphinx(&[".rst"], &["caf\u{e9}.rst", "caf\u{e9}"]);
+
+        // When / Then
+        assert_eq!(
+            model.doc_path_of(&PathBuf::from(format!("/work/docs/{CAFE_NFD}.rst"))),
+            None
+        );
+        assert_eq!(
+            model.doc_path_of(&PathBuf::from(format!("/work/docs/{CAFE_NFD}/a.rst"))),
+            None
+        );
+    }
+
+    #[test]
+    fn test_enters_refuses_a_decomposed_directory_a_composed_pattern_excludes() {
+        // Given
+        let model = sphinx(&[".rst"], &["caf\u{e9}"]);
+
+        // When
+        let enters = model.enters(&PathBuf::from(format!("/work/docs/{CAFE_NFD}")));
+
+        // Then
+        assert!(!enters);
     }
 
     #[test]
