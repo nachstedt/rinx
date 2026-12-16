@@ -35,6 +35,11 @@ incompatible ways.
 
 ### Fixed
 
+- The language server matches `exclude_patterns` and `include_patterns`
+  against file names normalised to NFC, and names documents so, as Sphinx
+  does: a file macOS saved decomposed (NFD) is excluded by a pattern, and
+  found by a toctree entry, written composed.
+
 - A domain object, entity, `.. index::` entry or captioned figure written in a
   block quote, an option list's description or a glossary definition is
   indexed, so a reference to it resolves. Before, it was rendered but a link to
