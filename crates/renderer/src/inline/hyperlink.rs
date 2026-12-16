@@ -35,13 +35,17 @@ pub(super) fn render_inline_hyperlink(
         html,
         "<a href=\"#\" class=\"broken-link\">{text_escaped}</a>"
     );
-    let missing = match target {
+    let (kind, missing) = match target {
         HyperlinkTarget::Reference(name)
-        | HyperlinkTarget::Embedded(LinkDestination::Name(name)) => name.as_str().to_string(),
-        HyperlinkTarget::Embedded(LinkDestination::Uri(uri)) => uri.clone(),
+        | HyperlinkTarget::Embedded(LinkDestination::Name(name)) => {
+            (document_targets.missed(name), name.as_str().to_string())
+        }
+        HyperlinkTarget::Embedded(LinkDestination::Uri(uri)) => {
+            (BrokenLinkKind::Hyperlink, uri.clone())
+        }
     };
     broken_links.push(BrokenLink {
-        kind: BrokenLinkKind::Hyperlink,
+        kind,
         target: missing,
         span,
     });
@@ -143,6 +147,34 @@ mod tests {
 
         // Then
         assert_eq!(html, "<a href=\"mailto:hello@example.com\">Email us</a>");
+    }
+
+    #[test]
+    fn test_render_inline_hyperlink_reports_a_name_given_two_urls_as_ambiguous() {
+        // Given
+        let external = |uri: &str| Node::Target {
+            name: TargetName::new("ext").into(),
+            destination: Some(rinx_ast::LinkDestination::Uri(uri.to_string())),
+            block: None,
+        };
+        let nodes = vec![external("https://a.example"), external("https://b.example")];
+
+        // When
+        let (html, broken) = render(
+            "ext",
+            &HyperlinkTarget::Reference(TargetName::new("ext")),
+            nodes,
+            &ProjectIndex::default(),
+        );
+
+        // Then
+        assert_eq!(html, "<a href=\"#\" class=\"broken-link\">ext</a>");
+        assert_eq!(
+            broken[0].kind,
+            BrokenLinkKind::AmbiguousTarget {
+                documents: vec!["page.rst".to_string()]
+            }
+        );
     }
 
     #[test]

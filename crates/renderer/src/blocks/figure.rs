@@ -54,8 +54,9 @@ pub(super) fn render_figure_directive(
     classes.extend(figure.figclasses.iter().cloned());
 
     let _ = write!(html, "<figure");
-    if let Some(name) = &figure.image.name {
-        let id_attr = html_escape::encode_double_quoted_attribute(name.value().as_str());
+    if let Some(name) = ctx.claim_target_id(figure.image.name.as_ref().map(rinx_ast::Named::value))
+    {
+        let id_attr = html_escape::encode_double_quoted_attribute(name.as_str());
         let _ = write!(html, " id=\"{id_attr}\"");
     }
     if !classes.is_empty() {

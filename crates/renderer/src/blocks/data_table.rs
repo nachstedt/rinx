@@ -54,7 +54,7 @@ pub(super) fn render_data_table(
         rows,
     } = params;
 
-    render_table_name_anchor(html, name);
+    render_table_name_anchor(html, ctx.claim_target_id(name));
 
     // The directive's own name is the table's first class, so a stylesheet
     // can target `.list-table` and `.csv-table` separately even though the two

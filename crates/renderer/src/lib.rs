@@ -64,7 +64,7 @@ use blocks::{EntityUpdateVisibility, collect_anonymous_targets, render_nodes};
 use highlight::Highlighter;
 use math::MathRenderer;
 use resolution::{DomainObjectResolver, OptionResolver};
-use rinx_ast::{Document, ResolvedLanguage};
+use rinx_ast::{Document, ResolvedLanguage, TargetName};
 use rinx_index::ProjectIndex;
 use rinx_scope::DocumentScopes;
 
@@ -224,6 +224,9 @@ pub(crate) struct RenderCtx<'a> {
     /// defaulting to the title "Contents") are disambiguated against each
     /// other too, exactly as docutils' single shared id registry would.
     pub contents_id_allocator: &'a mut rinx_ast::SectionIdAllocator,
+    /// The explicit target names whose anchor `id` the page already holds —
+    /// see [`RenderCtx::claim_target_id`].
+    pub target_ids: &'a mut std::collections::BTreeSet<TargetName>,
     /// `numfig`'s settings and this page's caption numbers.
     pub numbering: &'a numbering::Numbering<'a>,
     /// The names every domain object on the page is qualified to, and the
@@ -231,6 +234,20 @@ pub(crate) struct RenderCtx<'a> {
     /// computed once for the document, the same answer the analyzer indexed
     /// it with, so a domain object's anchor `id` always matches its index key.
     pub scopes: &'a DocumentScopes<'a>,
+}
+
+impl RenderCtx<'_> {
+    /// `name`, when no anchor of the page carries it as its `id` yet — and
+    /// from now on one does. `None` for a name an earlier label or `:name:`
+    /// already anchored: a name the document defines twice is reported
+    /// where it is parsed, and an `id` written twice would leave the page
+    /// invalid and a fragment link landing on whichever the browser picks.
+    pub(crate) fn claim_target_id<'n>(
+        &mut self,
+        name: Option<&'n TargetName>,
+    ) -> Option<&'n TargetName> {
+        name.filter(|name| self.target_ids.insert((*name).clone()))
+    }
 }
 
 /// Renders a Document into HTML, reporting any cross-references that failed to resolve.
@@ -376,6 +393,7 @@ pub fn render_with_page_assets(
         at_top_level: true,
         contents_backlinks: &mut contents_backlinks,
         contents_id_allocator: &mut contents_id_allocator,
+        target_ids: &mut std::collections::BTreeSet::new(),
         scopes: &scopes,
     };
 
@@ -721,6 +739,65 @@ mod tests {
 
         // Then
         assert_eq!(result, "<a id=\"section-1\"></a>\n");
+    }
+    #[test]
+    fn test_render_writes_each_target_id_once_when_a_name_is_defined_twice() {
+        // Given — one name on every construct that anchors a `:name:`.
+        let source = "\
+.. _dup:
+
+Para.
+
+.. _dup:
+
+.. code-block:: text
+   :name: dup
+
+   x
+
+.. image:: a.png
+   :name: dup
+
+.. figure:: b.png
+   :name: dup
+
+.. table:: T
+   :name: dup
+
+   ===
+   a
+   ===
+
+.. list-table::
+   :name: dup
+
+   * - a
+
+.. dropdown:: D
+   :name: dup
+
+   Body.
+
+.. toctree::
+   :name: dup
+
+.. contents::
+   :name: dup
+
+.. uml::
+   :name: dup
+
+   a -> b
+";
+        let parsed = rinx_parser::parse("page.rst", source, &rinx_parser::ParseCtx::default());
+        let doc = parsed.document;
+
+        // When
+        let html = render(&doc, &ProjectIndex::default(), &doc.path).html;
+
+        // Then
+        assert_eq!(html.matches("id=\"dup\"").count(), 1, "{html}");
+        assert!(html.starts_with("<a id=\"dup\"></a>"), "{html}");
     }
     #[test]
     fn test_render_formats_transition_node_as_horizontal_rule() {

@@ -70,7 +70,7 @@ pub(super) fn render_entity_flow(html: &mut String, flow: &EntityFlow, ctx: &mut
             align: flow.align,
             width: flow.rendered_width(),
             caption: flow.caption.as_deref(),
-            name: flow.name.as_ref().map(Named::value),
+            name: ctx.claim_target_id(flow.name.as_ref().map(Named::value)),
             debug: flow.debug,
         },
         ctx,

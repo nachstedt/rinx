@@ -61,8 +61,15 @@ impl<'m> DefinitionSpans<'m> {
         span: Option<Span>,
         name: &Named<T>,
     ) {
+        let name = self.name_span(name);
+        self.record_at(key, span, name);
+    }
+
+    /// Records where `key` was defined, as [`Self::record`] does, and where
+    /// its name was written within that (`name`), for a definition whose
+    /// spans were already looked up.
+    pub(crate) fn record_at(&mut self, key: DefinitionKey, span: Option<Span>, name: Option<Span>) {
         if let Some(span) = span {
-            let name = self.name_span(name);
             self.spans.insert(key, (span, name));
         }
     }
@@ -125,6 +132,30 @@ mod tests {
         // Then
         let doc = Document::new("guide.rst".to_string(), vec![]);
         assert!(spans.into_sites(&doc).is_empty());
+    }
+
+    #[test]
+    fn test_record_at_keeps_the_definition_and_its_name() {
+        // Given
+        let mut spans = DefinitionSpans::new(None);
+
+        // When
+        spans.record_at(label("install"), Some(span(2)), Some(span(3)));
+        spans.record_at(label("missing"), None, Some(span(5)));
+
+        // Then
+        let doc = Document::new("guide.rst".to_string(), vec![]);
+        let sites = spans.into_sites(&doc);
+        assert!(sites.get(&label("missing")).is_none());
+        let site = sites.get(&label("install")).expect("recorded");
+        assert_eq!(site.start, Position::new(2, 1));
+        assert_eq!(
+            site.name,
+            Some(NameRange {
+                start: Position::new(3, 1),
+                end: Position::new(3, 8),
+            })
+        );
     }
 
     #[test]

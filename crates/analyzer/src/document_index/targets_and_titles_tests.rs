@@ -1154,3 +1154,68 @@ fn test_analyze_records_an_entity_anchor_for_its_target() {
     assert!(index.targets.contains_key(&name));
     assert_eq!(index.target_anchor(&name), "entity-REQ_001");
 }
+
+#[test]
+fn test_analyze_contests_a_label_its_document_defines_twice() {
+    // Given
+    let doc = Document::new(
+        "page.rst".to_string(),
+        vec![
+            label("intro"),
+            heading("Intro"),
+            label("intro"),
+            label("other"),
+        ],
+    );
+
+    // When
+    let index = analyze(&doc);
+
+    // Then
+    assert!(!index.targets.contains_key(&TargetName::new("intro")));
+    assert_eq!(
+        index.ambiguous_definitions.targets[&TargetName::new("intro")],
+        std::collections::BTreeSet::from(["page.rst".to_string()])
+    );
+    assert!(index.targets.contains_key(&TargetName::new("other")));
+}
+
+#[test]
+fn test_analyze_contests_a_label_and_a_name_alike() {
+    // Given
+    let doc = Document::new(
+        "page.rst".to_string(),
+        vec![label("results"), code_block_named(Some("results"))],
+    );
+
+    // When
+    let index = analyze(&doc);
+
+    // Then
+    assert!(index.targets.is_empty());
+    assert!(
+        index
+            .ambiguous_definitions
+            .targets
+            .contains_key(&TargetName::new("results"))
+    );
+}
+
+#[test]
+fn test_analyze_registers_a_label_inside_a_block_quote() {
+    // Given
+    let doc = Document::new(
+        "page.rst".to_string(),
+        vec![Node::BlockQuote {
+            content: vec![label("quoted")],
+            attribution: None,
+            block: None,
+        }],
+    );
+
+    // When
+    let index = analyze(&doc);
+
+    // Then
+    assert_eq!(index.targets[&TargetName::new("quoted")], "page.rst");
+}

@@ -52,7 +52,7 @@ pub(in crate::blocks) fn render_entity_bar(
             caption: bar.caption.as_deref(),
             align: bar.align,
             classes: &bar.classes,
-            name: bar.name.as_ref().map(Named::value),
+            name: ctx.claim_target_id(bar.name.as_ref().map(Named::value)),
             width: bar.rendered_width(),
         },
         &svg,

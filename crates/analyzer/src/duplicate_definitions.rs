@@ -39,8 +39,10 @@ pub(super) fn collect_duplicate_definition_diagnostics(
         .keys()
         .map(|id| TargetName::new(id.as_str()))
         .collect();
+    // A label only its own document claims is one that document defines
+    // twice: its parse reported each definition where it stands.
     for (name, claimants) in &contested.targets {
-        if entity_targets.contains(name) {
+        if entity_targets.contains(name) || claimants.len() < 2 {
             continue;
         }
         report(claimants, DiagnosticCode::TargetDuplicateName, &|others| {
@@ -168,6 +170,23 @@ mod tests {
                 ),
             ]
         );
+    }
+
+    #[test]
+    fn test_collect_leaves_a_label_only_its_own_document_claims_to_the_parse() {
+        // Given — a label one document defines twice, which its parse
+        // reported where each definition stands.
+        let mut index = ProjectIndex::default();
+        index
+            .ambiguous_definitions
+            .targets
+            .insert(TargetName::new("setup"), claimants(&["a.rst"]));
+
+        // When
+        let reported = collect_duplicate_definition_diagnostics(&index);
+
+        // Then
+        assert!(reported.is_empty());
     }
 
     #[test]

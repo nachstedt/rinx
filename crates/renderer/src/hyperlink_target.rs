@@ -17,7 +17,9 @@
 //!
 //! A name standing for two different things within one of these kinds stands
 //! for neither: picking one would depend on which was written first, and
-//! docutils refuses such a reference too.
+//! docutils refuses such a reference too. So does an explicit target name the
+//! document defines twice — even two labels, which anchor alike — as
+//! `rinx_ast::duplicate_explicit_targets` decides for every phase.
 //!
 //! An explicit target may also be an *alias* of another: `.. _a: b_`, or the
 //! text of an embedded `` `a <b_>`_ ``. Aliases are followed within the same
@@ -28,10 +30,12 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use rinx_ast::{
-    Document, HyperlinkTarget, InlineNode, LinkDestination, Node, NonEmptyVector, SectionId,
-    TargetName, for_each_inline_list, inline_plain_text, walk_nodes,
+    Document, ExplicitTargetKind, LinkDestination, Node, NonEmptyVector, SectionId, TargetName,
+    duplicate_explicit_targets, explicit_targets, inline_plain_text,
 };
 use rinx_index::ProjectIndex;
+
+use crate::BrokenLinkKind;
 
 /// The targets a named reference written in one document may reach, each
 /// mapped to where it leads.
@@ -43,6 +47,12 @@ pub(crate) struct DocumentHyperlinkTargets {
     explicit: BTreeMap<TargetName, BTreeSet<LinkDestination>>,
     /// The sections, as `#anchor` URIs, by title.
     implicit: BTreeMap<TargetName, BTreeSet<LinkDestination>>,
+    /// The explicit target names the document defines more than once, each
+    /// of which stands for nothing.
+    duplicated: BTreeSet<TargetName>,
+    /// The document's path, which a reference to a duplicated name is told
+    /// to look in.
+    doc_path: String,
 }
 
 impl DocumentHyperlinkTargets {
@@ -86,7 +96,38 @@ impl DocumentHyperlinkTargets {
                     .insert(LinkDestination::Uri(format!("#{}", id.as_str())));
             }
         }
-        Self { explicit, implicit }
+        let duplicated = duplicate_explicit_targets(&explicit_targets(&doc.nodes))
+            .into_keys()
+            .cloned()
+            .collect();
+        Self {
+            explicit,
+            implicit,
+            duplicated,
+            doc_path: doc.path.clone(),
+        }
+    }
+
+    /// Why a reference to `name` in this document links nothing: an
+    /// [`BrokenLinkKind::AmbiguousTarget`] when it, or a name it is an alias
+    /// of, is defined twice here — so the author is told the name is
+    /// defined twice, not that it is missing — else a plain broken
+    /// [`BrokenLinkKind::Hyperlink`].
+    pub(crate) fn missed(&self, name: &TargetName) -> BrokenLinkKind {
+        let mut visited = BTreeSet::new();
+        let mut current = name;
+        while visited.insert(current) {
+            if self.duplicated.contains(current) {
+                return BrokenLinkKind::AmbiguousTarget {
+                    documents: vec![self.doc_path.clone()],
+                };
+            }
+            match self.explicit.get(current).and_then(only) {
+                Some(LinkDestination::Name(next)) => current = next,
+                _ => break,
+            }
+        }
+        BrokenLinkKind::Hyperlink
     }
 
     /// The href a reference to `name` in this document links, following
@@ -121,6 +162,9 @@ impl DocumentHyperlinkTargets {
     /// The one destination this document gives `name`: an explicit target's,
     /// else a section's.
     fn destination_of(&self, name: &TargetName) -> Option<&LinkDestination> {
+        if self.duplicated.contains(name) {
+            return None;
+        }
         match self.explicit.get(name) {
             Some(destinations) => only(destinations),
             None => self.implicit.get(name).and_then(only),
@@ -135,34 +179,14 @@ pub(crate) fn written_link_targets(
     doc: &Document,
 ) -> BTreeMap<TargetName, BTreeSet<LinkDestination>> {
     let mut written: BTreeMap<TargetName, BTreeSet<LinkDestination>> = BTreeMap::new();
-    walk_nodes(&doc.nodes, &mut |node| {
-        if let Node::Target {
-            name,
-            destination: Some(destination),
-            ..
-        } = node
-        {
+    for target in explicit_targets(&doc.nodes) {
+        if let ExplicitTargetKind::Destination(destination) = target.kind {
             written
-                .entry(name.value().clone())
+                .entry(target.name)
                 .or_default()
                 .insert(destination.clone());
         }
-    });
-    for_each_inline_list(&doc.nodes, &mut |list| {
-        for node in list {
-            if let InlineNode::Hyperlink {
-                text,
-                target: HyperlinkTarget::Embedded(destination),
-                ..
-            } = node
-            {
-                written
-                    .entry(TargetName::new(text))
-                    .or_default()
-                    .insert(destination.clone());
-            }
-        }
-    });
+    }
     written
 }
 
@@ -214,7 +238,7 @@ fn only(destinations: &BTreeSet<LinkDestination>) -> Option<&LinkDestination> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{Directive, ListItem, allocate_section_ids};
+    use rinx_ast::{Directive, HyperlinkTarget, InlineNode, ListItem, allocate_section_ids};
 
     fn external(name: &str, uri: &str) -> Node {
         Node::Target {
@@ -328,6 +352,82 @@ mod tests {
 
     fn href(targets: &DocumentHyperlinkTargets, name: &str) -> Option<String> {
         targets.href(&TargetName::new(name)).map(str::to_string)
+    }
+
+    fn label(name: &str) -> Node {
+        Node::Target {
+            name: TargetName::new(name).into(),
+            destination: None,
+            block: None,
+        }
+    }
+
+    #[test]
+    fn test_href_is_none_for_a_label_its_document_writes_twice() {
+        // Given — the analysis contests it, with this document its one
+        // claimant, and a section of the same title stands below.
+        let mut index = ProjectIndex::default();
+        index.ambiguous_definitions.targets.insert(
+            TargetName::new("intro"),
+            BTreeSet::from(["page.rst".to_string()]),
+        );
+
+        // When
+        let targets = collect(
+            vec![label("intro"), heading("Intro"), label("intro")],
+            &index,
+        );
+
+        // Then
+        assert_eq!(href(&targets, "intro"), None);
+        assert_eq!(
+            targets.missed(&TargetName::new("intro")),
+            BrokenLinkKind::AmbiguousTarget {
+                documents: vec!["page.rst".to_string()]
+            }
+        );
+    }
+
+    #[test]
+    fn test_missed_names_the_duplicate_an_alias_leads_to() {
+        // Given
+        let nodes = vec![
+            external("ext", "https://a.example"),
+            external("ext", "https://b.example"),
+            alias("docs", "ext"),
+        ];
+
+        // When
+        let targets = collect(nodes, &ProjectIndex::default());
+
+        // Then
+        assert_eq!(href(&targets, "docs"), None);
+        assert!(matches!(
+            targets.missed(&TargetName::new("docs")),
+            BrokenLinkKind::AmbiguousTarget { .. }
+        ));
+        assert_eq!(
+            targets.missed(&TargetName::new("nowhere")),
+            BrokenLinkKind::Hyperlink
+        );
+    }
+
+    #[test]
+    fn test_href_follows_one_destination_written_twice() {
+        // Given
+        let nodes = vec![
+            external("python", "https://python.org"),
+            external("python", "https://python.org"),
+        ];
+
+        // When
+        let targets = collect(nodes, &ProjectIndex::default());
+
+        // Then
+        assert_eq!(
+            href(&targets, "python").as_deref(),
+            Some("https://python.org")
+        );
     }
 
     #[test]

@@ -77,8 +77,8 @@ fn find_section<'a>(sections: &'a [OutlineSection], id: &SectionId) -> Option<&'
 /// never collide with a heading id or with another un-named `.. contents::`
 /// in the same document.
 fn resolve_anchor_id(contents: &Contents, title: &str, ctx: &mut RenderCtx<'_>) -> String {
-    match &contents.options.name {
-        Some(name) => name.value().as_str().to_string(),
+    match ctx.claim_target_id(contents.options.name.as_ref().map(rinx_ast::Named::value)) {
+        Some(name) => name.as_str().to_string(),
         None => ctx
             .contents_id_allocator
             .allocate(title)

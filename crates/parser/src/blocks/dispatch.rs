@@ -245,6 +245,15 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     doc.source_files = source_files;
     let mut source_map = syntax.into_source_map();
     source_map.include_sites = include_sites;
+    // Last, on the finished document: it reads where each target was written,
+    // which only the source map knows, and a target spliced in from an
+    // `.. include::` clashes with the document's own.
+    doc.diagnostics
+        .extend(super::duplicate_targets::report_duplicate_targets(
+            &doc.nodes,
+            &source_map,
+            &doc.source_files,
+        ));
     DocumentParse {
         parsed: Parsed {
             document: doc,

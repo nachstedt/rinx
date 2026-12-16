@@ -58,7 +58,8 @@ pub(super) fn render_inline_anonymous_hyperlink(
 }
 
 /// Links `text` to `destination`, following an alias within the document —
-/// reported as a broken hyperlink when the name it aliases is not there.
+/// reported as a broken hyperlink when the name it aliases is not there, or
+/// as an ambiguous one when the document defines that name twice.
 fn render_destination(
     html: &mut String,
     text: &str,
@@ -74,15 +75,11 @@ fn render_destination(
         return;
     }
     write_broken_link(html, text);
-    let target = match destination {
-        LinkDestination::Uri(uri) => uri.clone(),
-        LinkDestination::Name(name) => name.as_str().to_string(),
+    let (kind, target) = match destination {
+        LinkDestination::Uri(uri) => (BrokenLinkKind::Hyperlink, uri.clone()),
+        LinkDestination::Name(name) => (document_targets.missed(name), name.as_str().to_string()),
     };
-    broken_links.push(BrokenLink {
-        kind: BrokenLinkKind::Hyperlink,
-        target,
-        span,
-    });
+    broken_links.push(BrokenLink { kind, target, span });
 }
 
 fn write_broken_link(html: &mut String, text: &str) {
@@ -96,6 +93,39 @@ fn write_broken_link(html: &mut String, text: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_render_inline_anonymous_hyperlink_reports_an_alias_of_a_duplicate_as_ambiguous() {
+        // Given — `docs` is defined twice in its document.
+        let label = || rinx_ast::Node::Target {
+            name: rinx_ast::TargetName::new("docs").into(),
+            destination: None,
+            block: None,
+        };
+        let doc = rinx_ast::Document::new("page.rst".to_string(), vec![label(), label()]);
+        let targets = DocumentHyperlinkTargets::collect(
+            &doc,
+            &rinx_index::ProjectIndex::default(),
+            &std::collections::BTreeMap::new(),
+        );
+        let mut html = String::new();
+        let mut broken_links = Vec::new();
+
+        // When
+        render_inline_anonymous_hyperlink(
+            &mut html,
+            "the docs",
+            &LinkDestination::Name(rinx_ast::TargetName::new("docs")),
+            &targets,
+            &mut broken_links,
+        );
+
+        // Then
+        assert!(matches!(
+            broken_links[0].kind,
+            BrokenLinkKind::AmbiguousTarget { .. }
+        ));
+    }
 
     #[test]
     fn test_render_inline_anonymous_reference_resolved() {

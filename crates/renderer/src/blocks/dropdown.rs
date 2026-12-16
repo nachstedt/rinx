@@ -34,10 +34,11 @@ use super::dispatch::render_nodes_with_paragraph_class;
 /// Renders a `.. dropdown::` directive.
 pub(super) fn render_dropdown(html: &mut String, dropdown: &Dropdown, ctx: &mut RenderCtx<'_>) {
     let open_attr = if dropdown.open { " open=\"open\"" } else { "" };
-    let id_attr = dropdown.name.as_ref().map_or_else(String::new, |name| {
+    let name = ctx.claim_target_id(dropdown.name.as_ref().map(rinx_ast::Named::value));
+    let id_attr = name.map_or_else(String::new, |name| {
         format!(
             " id=\"{}\"",
-            html_escape::encode_double_quoted_attribute(name.value().as_str())
+            html_escape::encode_double_quoted_attribute(name.as_str())
         )
     });
 

@@ -12,6 +12,7 @@ mod definition_list;
 mod dispatch;
 mod docinfo;
 mod doctest_block;
+mod duplicate_targets;
 mod enumerated_list;
 mod index_ids;
 mod line_block;
