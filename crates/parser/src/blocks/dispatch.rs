@@ -175,6 +175,8 @@ enum Epilog {
 /// The parse both entry points share.
 fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) -> DocumentParse {
     let mut diagnostics = Diagnostics::default();
+    let input = crate::universal_newlines(input);
+    let input = input.as_ref();
     // The Jinja pass runs before anything reads a line, because it decides
     // what the lines *are*. Its map is what every position below it is
     // resolved through, so the context carrying it has to be the one the whole

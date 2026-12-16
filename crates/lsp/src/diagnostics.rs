@@ -73,8 +73,9 @@ pub struct ParsedSource {
 /// in a workspace folder; otherwise the document is named by its location.
 /// Files are resolved from the document's real location either way.
 ///
-/// The text is parsed with its line endings as the protocol counts them (see
-/// [`protocol_line_endings`]), so every reported line is one the editor shows.
+/// The text is parsed with its line endings as the protocol and docutils
+/// count them (see [`rinx_parser::universal_newlines`]), so every reported
+/// line is one the editor shows.
 ///
 /// The parse uses `settings`, the document's library's or project's — its
 /// default domain, default role, `rst_prolog` and `rst_epilog`, schema,
@@ -92,7 +93,7 @@ pub fn parse_source(
     settings: &ParseSettings,
     open: &DocumentStore,
 ) -> ParsedSource {
-    let text = protocol_line_endings(text).into_owned();
+    let text = rinx_parser::universal_newlines(text).into_owned();
     let (
         Parsed {
             document,
@@ -129,7 +130,7 @@ pub fn parse_prefix(
     settings: &ParseSettings,
     open: &DocumentStore,
 ) -> PrefixParse {
-    let text = protocol_line_endings(text).into_owned();
+    let text = rinx_parser::universal_newlines(text).into_owned();
     parse_configured(uri, doc_path, source_root, settings, open, |name, ctx| {
         rinx_parser::parse_prefix(name, &text, ctx)
     })
@@ -222,7 +223,7 @@ fn splice_text(splice: Option<&Splice>, unnamed: &str, open: &DocumentStore) -> 
     Some(SpliceText {
         name: file.to_string_lossy().into_owned(),
         file: Some(file.clone()),
-        text: protocol_line_endings(&text).into_owned(),
+        text: rinx_parser::universal_newlines(&text).into_owned(),
     })
 }
 
@@ -290,21 +291,6 @@ pub fn diagnose_source(
     DocumentDiagnosis {
         by_uri,
         reads: parsed.reads.paths.clone(),
-    }
-}
-
-/// `text` with every line ending written as `\n`.
-///
-/// The protocol ends a line at `\r\n`, `\n` or a lone `\r`, and so do VS Code
-/// and docutils, but the parser splits at `\n` alone: a lone `\r` left in
-/// place would shift every diagnostic below it onto the wrong line. Each
-/// ending stays one character wide or is dropped with its `\r\n` partner, so
-/// columns are unchanged.
-pub(crate) fn protocol_line_endings(text: &str) -> Cow<'_, str> {
-    if text.contains('\r') {
-        Cow::Owned(text.replace("\r\n", "\n").replace('\r', "\n"))
-    } else {
-        Cow::Borrowed(text)
     }
 }
 
@@ -491,7 +477,7 @@ pub fn conf_diagnostics(
     text: &str,
     encoding: PositionEncoding,
 ) -> Vec<lsp_types::Diagnostic> {
-    let text = protocol_line_endings(text);
+    let text = rinx_parser::universal_newlines(text);
     findings
         .iter()
         .map(|finding| {
@@ -764,24 +750,6 @@ mod tests {
             lines_and_codes(&by_uri[&document]),
             [(0, "directive.unknown".to_string())]
         );
-    }
-
-    #[test]
-    fn test_protocol_line_endings_leaves_newline_text_borrowed() {
-        // Given / When
-        let normalized = protocol_line_endings("one\ntwo\n");
-
-        // Then
-        assert!(matches!(normalized, Cow::Borrowed("one\ntwo\n")));
-    }
-
-    #[test]
-    fn test_protocol_line_endings_rewrites_crlf_and_lone_cr() {
-        // Given / When
-        let normalized = protocol_line_endings("a\r\nb\rc\n");
-
-        // Then
-        assert_eq!(normalized, "a\nb\nc\n");
     }
 
     /// `diagnostics` and `suppressions` on a document at `/docs/index.rst`

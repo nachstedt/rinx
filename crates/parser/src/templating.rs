@@ -182,8 +182,7 @@ impl TemplateLoader for ParseFileTemplates<'_, '_> {
             format!("/{path}")
         };
         self.0
-            .files
-            .load(&from_root, None)
+            .load_file(&from_root, None)
             .map(|file| LoadedTemplate {
                 id: file.id,
                 text: file.text,

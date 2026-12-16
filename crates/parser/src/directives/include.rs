@@ -133,7 +133,7 @@ pub(in crate::directives) fn parse_include(
         )];
     }
 
-    let file = match ctx.files.load(path, ctx.current_file()) {
+    let file = match ctx.load_file(path, ctx.current_file()) {
         Ok(file) => file,
         Err(message) => {
             return vec![malformed(

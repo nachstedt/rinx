@@ -262,7 +262,7 @@ fn read_content(
     ctx: &ParseCtx<'_>,
     span: Option<Span>,
 ) -> Option<ReadContent> {
-    let file = match ctx.files.load(path, ctx.current_file()) {
+    let file = match ctx.load_file(path, ctx.current_file()) {
         Ok(file) => file,
         Err(message) => {
             diagnostics.push(Diagnostic::at(
@@ -275,7 +275,7 @@ fn read_content(
     };
 
     if let Some(other_path) = &options.diff {
-        let other = match ctx.files.load(other_path, ctx.current_file()) {
+        let other = match ctx.load_file(other_path, ctx.current_file()) {
             Ok(other) => other,
             Err(message) => {
                 diagnostics.push(Diagnostic::at(

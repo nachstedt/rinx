@@ -11,6 +11,7 @@ pub(crate) mod explicit_title;
 pub(crate) mod headings;
 pub(crate) mod indent;
 pub(crate) mod inline;
+pub(crate) mod line_endings;
 pub(crate) mod parser_config;
 pub(crate) mod syntax_recorder;
 pub(crate) mod templating;
@@ -32,6 +33,7 @@ pub use inline::{
     ExternalPrefix, RoleSpec, can_precede_inline_markup, is_fixed_role_name,
     is_simple_reference_name, read_role, role_specs, unsupported_role_names,
 };
+pub use line_endings::universal_newlines;
 pub use parser_config::{
     IgnoredRoleFault, IgnoredRoles, InvalidIgnoredRole, ParserConfig, load_parser_config,
 };

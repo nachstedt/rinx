@@ -228,7 +228,7 @@ fn resolve_csv_data(
         (None, true) => Some(inline_data.to_string()),
         (Some(path), false) => {
             check_encoding(source.encoding.as_deref(), diagnostics, span)?;
-            match ctx.files.load(path, ctx.current_file()) {
+            match ctx.load_file(path, ctx.current_file()) {
                 Ok(loaded) => Some(loaded.text),
                 Err(message) => {
                     diagnostics.push(Diagnostic::at(

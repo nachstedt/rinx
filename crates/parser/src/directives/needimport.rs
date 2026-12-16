@@ -233,15 +233,12 @@ fn load_needs_file(
     path: &str,
     ctx: &ParseCtx<'_>,
 ) -> Result<NeedsSource, (DiagnosticCode, String)> {
-    let file = ctx
-        .files
-        .load(path, ctx.current_file())
-        .map_err(|message| {
-            (
-                DiagnosticCode::NeedImportFileUnreadable,
-                format!("{DIRECTIVE}: {message}"),
-            )
-        })?;
+    let file = ctx.load_file(path, ctx.current_file()).map_err(|message| {
+        (
+            DiagnosticCode::NeedImportFileUnreadable,
+            format!("{DIRECTIVE}: {message}"),
+        )
+    })?;
     let contents = read_needs_json(&file.text).map_err(|message| {
         (
             DiagnosticCode::NeedImportMalformedJson,
