@@ -270,6 +270,17 @@ consecutively, so the block is parsed as a paragraph instead.</p>
 <h3 id="list-enumerated-no-blank-line">list.enumerated-no-blank-line</h3>
 <p>An enumerated list ended by a less-indented line directly after it, with no
 blank line in between.</p>
+<h2 id="literal-block">literal-block</h2>
+<h3 id="literal-block-expected">literal-block.expected</h3>
+<p>A paragraph ending in <code>::</code> followed by neither an indented nor a quoted
+literal block. The paragraph keeps its single <code>:</code>, and no literal block is
+built.</p>
+<h3 id="literal-block-inconsistent-quoting">literal-block.inconsistent-quoting</h3>
+<p>A quoted literal block ended by a line not starting with its quote character,
+which is read as the next block instead.</p>
+<h3 id="literal-block-unexpected-indentation">literal-block.unexpected-indentation</h3>
+<p>A quoted literal block ended by an indented line, which is read as a block
+quote instead.</p>
 <h2 id="block-quote">block-quote</h2>
 <h3 id="block-quote-unindent-no-blank-line">block-quote.unindent-no-blank-line</h3>
 <p>A block quote ended because a less-indented line followed it directly, with no
