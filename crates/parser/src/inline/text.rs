@@ -9,6 +9,7 @@ use super::escapes::{EscapedText, unescape, unescape_keeping_backslashes};
 use super::interpreted::{handle_interpreted_text, prefix_role_trailer, refused};
 use super::markup::{InlineMarkup, find_inline_markup};
 use super::regexes::scan_patterns;
+use super::simple_reference::find_simple_reference;
 use super::source_map::SourceMap;
 use super::syntax::record_inline_syntax;
 use super::typography::apply_smart_typography;
@@ -52,6 +53,9 @@ pub(crate) fn parse_inline_text_mapped(
         }
         if let Some((start, end, markup)) = find_inline_markup(paragraph_text, last_match_end) {
             all_matches.push((start, end, Candidate::Markup(markup)));
+        }
+        if let Some((start, end, node)) = find_simple_reference(paragraph_text, last_match_end) {
+            all_matches.push((start, end, Candidate::Markup(InlineMarkup::Node(node))));
         }
 
         let earliest = all_matches
@@ -116,7 +120,7 @@ enum Candidate {
 /// that role cannot also have — see [`prefix_role_trailer`]. Only a role's
 /// match is asked: a link's backquotes are not interpreted text.
 fn role_trailer(kind: &str, after: &str) -> Option<(rinx_ast::RoleRefusal, usize)> {
-    if matches!(kind, "phrased" | "simple" | "anon_phrased" | "anon_simple") {
+    if matches!(kind, "phrased" | "anon_phrased") {
         return None;
     }
     prefix_role_trailer(after)
@@ -250,7 +254,7 @@ mod tests {
     #[test]
     fn test_role_trailer_ignores_what_follows_a_link() {
         // Given / When / Then
-        for kind in ["phrased", "simple", "anon_phrased", "anon_simple"] {
+        for kind in ["phrased", "anon_phrased"] {
             assert_eq!(role_trailer(kind, ":sup:"), None, "{kind}");
         }
     }

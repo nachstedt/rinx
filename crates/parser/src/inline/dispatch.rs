@@ -228,17 +228,6 @@ fn build_inline_node(
         "title-reference" => handle_title_reference_match(m_str),
         "eq" => handle_eq_match(m_str),
         "phrased" => handle_phrased_link_match(m_str),
-        // The two simple forms are read off the match rather than matched
-        // again: their pattern's `\b` depends on the text around the match,
-        // which the isolated `m_str` no longer has.
-        "simple" => {
-            let name = m_str.strip_suffix('_').unwrap_or(m_str);
-            InlineNode::Hyperlink {
-                text: name.to_string(),
-                target: HyperlinkTarget::Reference(TargetName::new(&unescape(name))),
-                span: None,
-            }
-        }
         "anon_phrased" => {
             let caps = ANONYMOUS_PHRASED_REGEX.captures(m_str).unwrap();
             let text_full = &caps["text"];
@@ -252,13 +241,6 @@ fn build_inline_node(
                     text: text_full.to_string(),
                     span: None,
                 }
-            }
-        }
-        "anon_simple" => {
-            let name = m_str.strip_suffix("__").unwrap_or(m_str);
-            InlineNode::AnonymousReference {
-                text: name.to_string(),
-                span: None,
             }
         }
         _ => unreachable!(),
@@ -470,24 +452,6 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_simple_variant() {
-        let result = handle_inline_match(
-            "simple",
-            "name_",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
-        assert_eq!(
-            result,
-            InlineNode::Hyperlink {
-                text: "name".to_string(),
-                target: rinx_ast::HyperlinkTarget::Reference(rinx_ast::TargetName::new("name")),
-                span: None
-            }
-        );
-    }
-    #[test]
     fn test_handle_inline_match_anon_phrased_with_embedded_uri() {
         let result = handle_inline_match(
             "anon_phrased",
@@ -517,69 +481,6 @@ mod tests {
             result,
             InlineNode::AnonymousReference {
                 text: "anon text".to_string(),
-                span: None,
-            }
-        );
-    }
-    #[test]
-    fn test_handle_inline_match_anon_simple_variant() {
-        let result = handle_inline_match(
-            "anon_simple",
-            "anon_name__",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
-        assert_eq!(
-            result,
-            InlineNode::AnonymousReference {
-                text: "anon_name".to_string(),
-                span: None,
-            }
-        );
-    }
-
-    #[test]
-    fn test_handle_inline_match_simple_variant_out_of_its_context() {
-        // Given — `-_` as the scan matched it after `𐬀`, a Unicode word
-        // character whose `\b` the isolated match no longer has
-
-        // When
-        let result = handle_inline_match(
-            "simple",
-            "-_",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
-
-        // Then
-        assert_eq!(
-            result,
-            InlineNode::Hyperlink {
-                text: "-".to_string(),
-                target: rinx_ast::HyperlinkTarget::Reference(rinx_ast::TargetName::new("-")),
-                span: None
-            }
-        );
-    }
-
-    #[test]
-    fn test_handle_inline_match_anon_simple_variant_out_of_its_context() {
-        // Given / When
-        let result = handle_inline_match(
-            "anon_simple",
-            "-__",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
-
-        // Then
-        assert_eq!(
-            result,
-            InlineNode::AnonymousReference {
-                text: "-".to_string(),
                 span: None,
             }
         );

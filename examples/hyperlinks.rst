@@ -53,15 +53,20 @@ Phrased and Simple Links
 ========================
 
 Phrased links use backticks and an underscore: `Python Website`_.
-Simple links are just a word followed by an underscore: Sphinx_.
+Simple links are just a word followed by an underscore: Sphinx_. The word
+may be in any script, and may join its parts with single hyphens, periods,
+underscores, plus signs or colons: Größe_ or C+1_.
 
 .. _Python Website: https://www.python.org
 .. _Sphinx: https://www.sphinx-doc.org
+.. _Größe: https://de.wikipedia.org/wiki/Gr%C3%B6%C3%9Fe
+.. _C+1: https://en.cppreference.com/w/c
 
 Ordinary identifiers that merely contain underscores, such as
 ``my_variable_name`` or ``foo_bar_baz``, are left as plain text and are not
-treated as references, since they don't end in a trailing underscore at a
-word boundary.
+treated as references, since they don't end in a trailing underscore. Nor is
+a word set inside other text, as in x=foo_=y: a reference starts and ends
+only where inline markup may.
 
 .. _hyperlinks-own-targets:
 

@@ -3,11 +3,14 @@
 //!
 //! [`text`] drives the scan and owns the entry point; it consults
 //! [`regexes`] for what to look for, [`markup`] for emphasis/strong/literal
-//! spans, and [`dispatch`] to build a node once something matches — which in
+//! spans, [`simple_reference`] for `name_` and `name__`, and [`dispatch`] to
+//! build a node once something matches — which in
 //! turn hands the domain roles to [`roles`]. [`interpreted`] is text in
 //! backquotes with no role before it: it reads the role written after, or
-//! the default role, and builds the node through that same dispatch. [`escapes`], [`punctuation`] and
-//! [`typography`] are the text-level primitives the rest is phrased in.
+//! the default role, and builds the node through that same dispatch.
+//! [`escapes`], [`punctuation`], [`simple_name`] and [`typography`] are the
+//! text-level primitives the rest is phrased in; [`simple_name`]'s predicate
+//! is re-exported for an editor deciding whether a name needs backquotes.
 //! [`link_destination`] reads what an embedded reference or a hyperlink
 //! target leads to, and is re-exported for the block-level target parser.
 //! [`source_map`] is what lets a matched role report where it was written:
@@ -25,6 +28,8 @@ mod markup;
 mod punctuation;
 mod regexes;
 mod roles;
+mod simple_name;
+mod simple_reference;
 mod source_map;
 mod syntax;
 mod text;
@@ -52,6 +57,7 @@ pub use regexes::is_fixed_role_name;
 pub(crate) use regexes::is_writable_role_name;
 pub use regexes::role_specs;
 pub use roles::spec::{ExternalPrefix, RoleSpec};
+pub use simple_name::is_simple_reference_name;
 pub(super) use source_map::SourceMap;
 pub(super) use text::parse_inline_text_mapped;
 pub use unknown_role::unsupported_role_names;

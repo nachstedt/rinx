@@ -145,6 +145,82 @@ fn test_parse_creates_simple_link_node_for_target_name_containing_underscore() {
     );
 }
 #[test]
+fn test_parse_creates_simple_link_node_for_a_unicode_name() {
+    // Given — docutils' simple names are Unicode words
+    let input = "See größe_ here.";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    assert_eq!(
+        doc.nodes[0],
+        Node::paragraph(vec![
+            InlineNode::Text("See ".to_string()),
+            InlineNode::Hyperlink {
+                text: "größe".to_string(),
+                target: rinx_ast::HyperlinkTarget::Reference(rinx_ast::TargetName::new("größe")),
+                span: Some(at(1, 5, 11))
+            },
+            InlineNode::Text(" here.".to_string()),
+        ])
+    );
+}
+#[test]
+fn test_parse_keeps_a_name_ending_in_a_joiner_as_text() {
+    // Given — `-` is no name, whatever word character precedes it
+    let input = "𐬀-_ and a-b-__";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    assert_eq!(
+        doc.nodes[0],
+        Node::paragraph(vec![InlineNode::Text("𐬀-_ and a-b-__".to_string())])
+    );
+}
+#[test]
+fn test_parse_reads_a_simple_reference_only_in_markup_context() {
+    // Given — `=` may neither precede nor follow inline markup
+    let input = "x=foo_ and bar_= stay text";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    assert_eq!(
+        doc.nodes[0],
+        Node::paragraph(vec![InlineNode::Text(
+            "x=foo_ and bar_= stay text".to_string()
+        )])
+    );
+}
+#[test]
+fn test_parse_reads_a_simple_reference_right_after_other_markup() {
+    // Given — the context before the name is the text before the scan's
+    // position, here the closing `*` of emphasis: no delimiter
+    let input = "*a*/foo_ and *b*foo_";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    assert_eq!(
+        doc.nodes[0],
+        Node::paragraph(vec![
+            InlineNode::Emphasis("a".to_string()),
+            InlineNode::Text("/".to_string()),
+            InlineNode::Hyperlink {
+                text: "foo".to_string(),
+                target: rinx_ast::HyperlinkTarget::Reference(rinx_ast::TargetName::new("foo")),
+                span: Some(at(1, 5, 9))
+            },
+            InlineNode::Text(" and *b*foo_".to_string()),
+        ])
+    );
+}
+#[test]
 fn test_parse_does_not_treat_word_with_underscores_as_anonymous_reference() {
     // Given: no trailing double underscore
     let input = "word_with_underscores stays text";

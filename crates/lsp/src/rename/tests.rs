@@ -135,6 +135,9 @@ fn test_a_bare_reference_gains_backquotes_for_a_name_that_needs_them() {
     // When / Then
     assert_eq!(bare.replacement("setup-guide"), "setup-guide");
     assert_eq!(bare.replacement("setup guide"), "`setup guide`");
+    assert_eq!(bare.replacement("größe"), "größe");
+    // A vowel sign is a combining mark, which ends a docutils name
+    assert_eq!(bare.replacement("\u{939}\u{93e}"), "`\u{939}\u{93e}`");
     assert_eq!(quoted.replacement("setup guide"), "setup guide");
 }
 
@@ -178,17 +181,6 @@ fn test_definition_name_place_is_the_range_the_parser_recorded() {
         place.map(|place| place.written),
         Some("install".to_string())
     );
-}
-
-#[test]
-fn test_is_simple_reference_name_follows_docutils() {
-    // When / Then
-    for simple in ["install", "setup-guide", "a.b", "py:mod", "c+1"] {
-        assert!(is_simple_reference_name(simple), "{simple}");
-    }
-    for quoted in ["", "two words", "-lead", "trail-", "a--b", "a_", "c++1"] {
-        assert!(!is_simple_reference_name(quoted), "{quoted}");
-    }
 }
 
 #[test]
