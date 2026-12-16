@@ -8,7 +8,7 @@ use rinx_ast::InlineNode;
 
 use super::escapes::is_escaped_at;
 use super::interpreted::{find_interpreted_closes, try_match_interpreted};
-use super::punctuation::{can_follow_end_string, can_precede_start_string};
+use super::punctuation::{can_follow_end_string, may_open_markup_at};
 use super::typography::apply_smart_typography;
 
 /// Returns every absolute byte position in `full_text` at or after
@@ -210,9 +210,7 @@ pub(super) fn opening_search_start(
     start_pos: usize,
     marker_len: usize,
 ) -> Option<usize> {
-    if let Some(prev_char) = full_text[..start_pos].chars().next_back()
-        && !can_precede_start_string(prev_char)
-    {
+    if !may_open_markup_at(full_text, start_pos) {
         return None;
     }
 

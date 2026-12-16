@@ -6,6 +6,7 @@
 //! idiom joins a script to the word around it, how the escape rewrite treats
 //! its text, and that a heading or a substitution carries one through.
 
+use super::test_support::{paragraph, text};
 use crate::parse_document;
 use rinx_ast::{DiagnosticCode, InlineNode, Node, Position, ScriptPosition, Span};
 
@@ -15,27 +16,6 @@ fn script(position: ScriptPosition, text: &str, classes: &[&str]) -> InlineNode 
         text: text.to_string(),
         classes: classes.iter().map(ToString::to_string).collect(),
     }
-}
-
-fn text(text: &str) -> InlineNode {
-    InlineNode::Text(text.to_string())
-}
-
-/// The inline content of the document's only paragraph.
-fn paragraph(input: &str) -> Vec<InlineNode> {
-    let doc = parse_document("test.rst", input);
-    let paragraphs: Vec<_> = doc
-        .nodes
-        .into_iter()
-        .filter_map(|node| match node {
-            Node::Paragraph {
-                content: inlines, ..
-            } => Some(inlines),
-            _ => None,
-        })
-        .collect();
-    assert_eq!(paragraphs.len(), 1, "{paragraphs:?}");
-    paragraphs.into_iter().next().unwrap()
 }
 
 #[test]

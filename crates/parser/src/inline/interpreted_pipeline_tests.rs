@@ -7,37 +7,9 @@
 //! competes with every other construct a backquote opens, and that the
 //! default role is state the parse carries from one paragraph to the next.
 
+use super::test_support::{paragraph, paragraphs, text, title};
 use crate::parse_document;
 use rinx_ast::{DiagnosticCode, InlineNode, Node, Position, ScriptPosition, Span};
-
-fn text(text: &str) -> InlineNode {
-    InlineNode::Text(text.to_string())
-}
-
-fn title(text: &str) -> InlineNode {
-    InlineNode::TitleReference(text.to_string())
-}
-
-/// The inline content of every paragraph in the document, in order.
-fn paragraphs(input: &str) -> Vec<Vec<InlineNode>> {
-    parse_document("test.rst", input)
-        .nodes
-        .into_iter()
-        .filter_map(|node| match node {
-            Node::Paragraph {
-                content: inlines, ..
-            } => Some(inlines),
-            _ => None,
-        })
-        .collect()
-}
-
-/// The inline content of the document's only paragraph, spans dropped.
-fn paragraph(input: &str) -> Vec<InlineNode> {
-    let paragraphs = paragraphs(input);
-    assert_eq!(paragraphs.len(), 1, "{paragraphs:?}");
-    paragraphs.into_iter().next().unwrap()
-}
 
 #[test]
 fn test_parse_reads_every_spelling_of_the_title_reference_role() {

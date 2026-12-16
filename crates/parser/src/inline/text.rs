@@ -2,12 +2,14 @@
 //! match among every role, link and markup candidate, and stripping escape
 //! markers off the nodes on the way out.
 
+use regex::{Match, Regex};
 use rinx_ast::{Domain, InlineNode};
 
 use super::dispatch::handle_inline_match;
 use super::escapes::{EscapedText, unescape, unescape_keeping_backslashes};
 use super::interpreted::{handle_interpreted_text, prefix_role_trailer, refused};
 use super::markup::{InlineMarkup, find_inline_markup};
+use super::punctuation::may_open_markup_at;
 use super::regexes::scan_patterns;
 use super::simple_reference::find_simple_reference;
 use super::source_map::SourceMap;
@@ -47,8 +49,12 @@ pub(crate) fn parse_inline_text_mapped(
 
         let mut all_matches = Vec::new();
         for (regex, kind) in scan_patterns() {
-            if let Some(m) = regex.find(remaining) {
-                all_matches.push((m.start(), m.end(), Candidate::Role(kind)));
+            if let Some(m) = find_where_markup_may_open(regex, paragraph_text, last_match_end) {
+                all_matches.push((
+                    m.start() - last_match_end,
+                    m.end() - last_match_end,
+                    Candidate::Role(kind),
+                ));
             }
         }
         if let Some((start, end, markup)) = find_inline_markup(paragraph_text, last_match_end) {
@@ -107,6 +113,27 @@ pub(crate) fn parse_inline_text_mapped(
         }
     }
     inlines
+}
+
+/// The earliest match of `pattern` in `text` at or after byte `from` that
+/// starts where docutils' start-string context allows markup to open.
+///
+/// The role and link patterns are matched against the text itself, so they
+/// cannot see what precedes them; asked here, ``word:func:`x` `` and
+/// ``word`x`_`` stay text, as `mid*word*` does.
+fn find_where_markup_may_open<'t>(
+    pattern: &Regex,
+    text: &'t str,
+    from: usize,
+) -> Option<Match<'t>> {
+    let mut search_from = from;
+    loop {
+        let found = pattern.find_at(text, search_from)?;
+        if may_open_markup_at(text, found.start()) {
+            return Some(found);
+        }
+        search_from = found.start() + text[found.start()..].chars().next()?.len_utf8();
+    }
 }
 
 /// One construct the scan could read next: a role or link from the role
@@ -241,6 +268,42 @@ mod tests {
     use rinx_ast::RoleRefusal;
 
     use super::*;
+
+    #[test]
+    fn test_find_where_markup_may_open_skips_a_match_glued_to_a_word() {
+        // Given
+        let pattern = Regex::new(":r:`[^`]+`").unwrap();
+        let text = "a:r:`x` b :r:`y`";
+
+        // When
+        let found = find_where_markup_may_open(&pattern, text, 0);
+
+        // Then
+        assert_eq!(found.map(|m| m.as_str()), Some(":r:`y`"));
+    }
+
+    #[test]
+    fn test_find_where_markup_may_open_finds_nothing_when_every_match_is_glued() {
+        // Given — a non-ASCII letter, so the retry steps a whole character
+        let pattern = Regex::new(":r:`[^`]+`").unwrap();
+        let text = "\u{e9}:r:`x` and b:r:`y`";
+
+        // When / Then
+        assert_eq!(find_where_markup_may_open(&pattern, text, 0), None);
+    }
+
+    #[test]
+    fn test_find_where_markup_may_open_reads_the_context_before_from() {
+        // Given — the scan resumes right after a word
+        let pattern = Regex::new(":r:`[^`]+`").unwrap();
+        let text = "word:r:`x` (:r:`y`)";
+
+        // When
+        let found = find_where_markup_may_open(&pattern, text, 4);
+
+        // Then
+        assert_eq!(found.map(|m| m.start()), Some(12));
+    }
 
     #[test]
     fn test_role_trailer_refuses_a_second_role_after_a_role() {

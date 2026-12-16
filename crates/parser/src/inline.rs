@@ -48,6 +48,10 @@ mod pipeline_tests;
 mod registry_pipeline_tests;
 #[cfg(test)]
 mod script_pipeline_tests;
+#[cfg(test)]
+mod start_string_pipeline_tests;
+#[cfg(test)]
+mod test_support;
 
 pub(crate) use interpreted::find_role_kind;
 pub use interpreted::read_role;

@@ -13,7 +13,7 @@ use rinx_ast::{Domain, InlineNode, RoleRefusal};
 use super::dispatch::handle_inline_match;
 use super::escapes::{is_escaped_at, unescape};
 use super::markup::{InlineMarkup, opening_search_start};
-use super::punctuation::{can_follow_end_string, can_precede_start_string};
+use super::punctuation::{can_follow_end_string, may_open_markup_at};
 use super::regexes::scan_patterns;
 use super::roles::custom::handle_custom_role_match;
 use super::roles::entity::handle_entity_role_match;
@@ -167,12 +167,8 @@ pub(super) fn try_match_interpreted(
 /// Whether the backquote at `position` is the one after a ``:name:`` role,
 /// itself written where markup may start.
 fn follows_prefix_role(full_text: &str, position: usize) -> bool {
-    prefix_role_start(&full_text[..position]).is_some_and(|start| {
-        full_text[..start]
-            .chars()
-            .next_back()
-            .is_none_or(can_precede_start_string)
-    })
+    prefix_role_start(&full_text[..position])
+        .is_some_and(|start| may_open_markup_at(full_text, start))
 }
 
 /// A role whose trailer the scan refused, as the source text it is shown as.

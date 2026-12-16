@@ -48,6 +48,16 @@ pub fn can_precede_start_string(c: char) -> bool {
     c.is_whitespace() || in_ranges(c, OPENERS) || in_ranges(c, DELIMITERS)
 }
 
+/// Whether a markup start-string may open at byte `position` of `text`: at
+/// the start of the text, or after a character [`can_precede_start_string`]
+/// accepts.
+pub(super) fn may_open_markup_at(text: &str, position: usize) -> bool {
+    text[..position]
+        .chars()
+        .next_back()
+        .is_none_or(can_precede_start_string)
+}
+
 /// Whether `c` may sit directly after a markup end-string.
 ///
 /// docutils' `end_string_suffix`, which includes the escape marker: `*emph*\ x`
@@ -441,6 +451,32 @@ mod tests {
     fn test_can_precede_start_string_rejects_a_backslash() {
         // Given / When / Then — why `a \\*x*` yields a literal `\*x*`
         assert!(!can_precede_start_string('\\'));
+    }
+
+    // --- may_open_markup_at ---
+
+    #[test]
+    fn test_may_open_markup_at_accepts_the_start_of_the_text() {
+        // Given / When / Then
+        assert!(may_open_markup_at(":func:`x`", 0));
+    }
+
+    #[test]
+    fn test_may_open_markup_at_accepts_whitespace_an_opener_or_a_delimiter_before() {
+        // Given / When / Then
+        for text in ["a :x", "(:x", "-:x", "a::x", "\u{ab}:x"] {
+            let position = text.rfind(':').unwrap();
+            assert!(may_open_markup_at(text, position), "{text}");
+        }
+    }
+
+    #[test]
+    fn test_may_open_markup_at_refuses_a_word_character_or_an_escape_before() {
+        // Given / When / Then
+        for text in ["a:x", "_:x", "1:x", "\u{e9}:x", "\u{0}:x"] {
+            let position = text.rfind(':').unwrap();
+            assert!(!may_open_markup_at(text, position), "{text:?}");
+        }
     }
 
     // --- can_follow_end_string ---

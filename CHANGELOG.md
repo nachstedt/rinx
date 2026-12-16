@@ -35,6 +35,10 @@ incompatible ways.
 
 ### Fixed
 
+- A role glued to the word before it (``word:func:`x` ``) or escaped
+  (``\:func:`x` ``) is no longer read as a role, and a phrase reference glued
+  to a word (``word`text`_``) no longer as a link: as in docutils, they stay
+  text, and the role's backquoted text is read in the default role.
 - The language server matches `exclude_patterns` and `include_patterns`
   against file names normalised to NFC, and names documents so, as Sphinx
   does: a file macOS saved decomposed (NFD) is excluded by a pattern, and
