@@ -188,11 +188,15 @@ def _rinx_library_impl(ctx):
     # these actions do (ADR-038 §2): the same settings, as data. Encoded here
     # rather than in the site, because only the library sees its attributes;
     # a string, because a depset's elements must be hashable.
+    generated_images = [f for f in ctx.files.images if not f.is_source]
     lsp_library = json.encode(struct(
         label = lsp_label(ctx.label),
         srcs = [lsp_file(src) for src in ctx.files.srcs],
         parse_data = [f.short_path for f in ctx.files.parse_data],
         images = [f.short_path for f in ctx.files.images],
+        # A generated image exists only under the execution root, which the
+        # server cannot find from its short path alone.
+        generated_images = {f.short_path: lsp_file(f) for f in generated_images},
         downloads = [f.short_path for f in ctx.files.downloads],
         deps = [lsp_label(dep.label) for dep in ctx.attr.deps],
         allowed_docs = sorted({name: True for name in allowed_doc_names_list}.keys()),
@@ -238,7 +242,8 @@ def _rinx_library_impl(ctx):
                 transitive = [dep[RinxInfo].lsp_libraries for dep in ctx.attr.deps],
             ),
             lsp_inputs = depset(
-                ctx.files.srcs + schema_inputs + splice_inputs + parse_config_inputs,
+                ctx.files.srcs + schema_inputs + splice_inputs + parse_config_inputs +
+                generated_images,
                 transitive = [dep[RinxInfo].lsp_inputs for dep in ctx.attr.deps],
             ),
         ),

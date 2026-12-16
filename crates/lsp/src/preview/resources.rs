@@ -1,0 +1,249 @@
+//! Where the preview's page finds the files it shows: under the address the
+//! client serves the file system at, within its workspace folders, and
+//! embedded as a `data:` address when the client serves no folder holding
+//! one — an image beyond the opened folder, or one a Bazel build generated
+//! under its execution root.
+
+use std::collections::BTreeMap;
+use std::io;
+use std::path::{Path, PathBuf};
+
+use rinx_renderer::{ImageLocator, image_data_uri, image_media_type};
+
+use crate::uri::file_uri;
+
+/// Where a client serves the file system: under the address
+/// [`PreviewParams::resource_root`](super::PreviewParams::resource_root) names, and only within its workspace
+/// folders — a VS Code webview's `localResourceRoots`.
+#[derive(Debug, Clone, Copy)]
+pub struct ResourceRoot<'a> {
+    address: &'a str,
+    folders: &'a [PathBuf],
+}
+
+impl<'a> ResourceRoot<'a> {
+    /// The files within `folders`, served under `address`.
+    #[must_use]
+    pub fn new(address: &'a str, folders: &'a [PathBuf]) -> Self {
+        Self { address, folders }
+    }
+
+    /// The address of the file at `path` — its path encoded as in a `file:`
+    /// URI — or `None` for a file under no folder, or one no URI spells.
+    pub(crate) fn href(&self, path: &Path) -> Option<String> {
+        if !self.folders.iter().any(|folder| path.starts_with(folder)) {
+            return None;
+        }
+        let uri = file_uri(path)?;
+        Some(format!(
+            "{}{}",
+            self.address.trim_end_matches('/'),
+            uri.path()
+        ))
+    }
+}
+
+/// Locates a page's images where they lie on the disk: linked as the client
+/// serves them, else embedded from their bytes.
+pub(crate) struct SourceImages<'a> {
+    pub(crate) resources: ResourceRoot<'a>,
+    pub(crate) source_root: &'a Path,
+    /// Where each image the build generates lies, by its path from the
+    /// source root.
+    pub(crate) locations: Option<&'a BTreeMap<PathBuf, PathBuf>>,
+    /// Reads the bytes of an image the client does not serve.
+    pub(crate) read_image: &'a dyn Fn(&Path) -> io::Result<Vec<u8>>,
+}
+
+impl SourceImages<'_> {
+    /// The file of the image at `resolved`, a path from the source root:
+    /// where the build generated it, else under the source root.
+    fn file_of(&self, resolved: &Path) -> PathBuf {
+        self.locations
+            .and_then(|locations| locations.get(resolved))
+            .cloned()
+            .unwrap_or_else(|| self.source_root.join(resolved))
+    }
+
+    /// The image `file` as a `data:` address, as the build embeds one —
+    /// `None` for a file it cannot read or of no type an image is embedded
+    /// as.
+    fn embedded(&self, file: &Path) -> Option<String> {
+        image_media_type(file)?;
+        let bytes = (self.read_image)(file).ok()?;
+        image_data_uri(file, &bytes)
+    }
+}
+
+impl ImageLocator for SourceImages<'_> {
+    fn image_href(&self, resolved: &Path) -> Option<String> {
+        let file = self.file_of(resolved);
+        self.resources.href(&file).or_else(|| self.embedded(&file))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_resource_root_serves_a_file_under_a_folder() {
+        // Given
+        let folders = [PathBuf::from("/work")];
+        let resources = ResourceRoot::new("https://webview/", &folders);
+
+        // When
+        let href = resources.href(Path::new("/work/a b.png"));
+
+        // Then
+        assert_eq!(href.as_deref(), Some("https://webview/work/a%20b.png"));
+    }
+
+    #[test]
+    fn test_resource_root_serves_no_file_outside_every_folder() {
+        // Given — a sibling whose name merely starts like the folder's
+        let folders = [PathBuf::from("/work")];
+        let resources = ResourceRoot::new("https://webview/", &folders);
+
+        // When
+        let href = resources.href(Path::new("/workshop/logo.png"));
+
+        // Then
+        assert_eq!(href, None);
+    }
+
+    /// A reader serving the one image `file` holding `bytes`.
+    fn one_image(
+        file: &'static str,
+        bytes: &'static [u8],
+    ) -> impl Fn(&Path) -> io::Result<Vec<u8>> {
+        move |path: &Path| {
+            if path == Path::new(file) {
+                Ok(bytes.to_vec())
+            } else {
+                Err(io::Error::new(io::ErrorKind::NotFound, "not found"))
+            }
+        }
+    }
+
+    /// The images of a source root `/work/docs`, served within `folders`,
+    /// generated where `locations` say, the file `/work/docs/logo.png`
+    /// holding `PNG` and every other unreadable.
+    fn images_of<'a>(
+        folders: &'a [PathBuf],
+        locations: Option<&'a BTreeMap<PathBuf, PathBuf>>,
+        read_image: &'a dyn Fn(&Path) -> io::Result<Vec<u8>>,
+    ) -> SourceImages<'a> {
+        SourceImages {
+            resources: ResourceRoot::new("https://webview", folders),
+            source_root: Path::new("/work/docs"),
+            locations,
+            read_image,
+        }
+    }
+
+    #[test]
+    fn test_source_images_find_an_image_under_the_source_root() {
+        // Given
+        let folders = [];
+        let read = one_image("/work/docs/logo.png", b"PNG");
+        let images = images_of(&folders, None, &read);
+
+        // When
+        let file = images.file_of(Path::new("img/logo.png"));
+
+        // Then
+        assert_eq!(file, PathBuf::from("/work/docs/img/logo.png"));
+    }
+
+    #[test]
+    fn test_source_images_find_a_generated_image_where_the_build_wrote_it() {
+        // Given
+        let folders = [];
+        let read = one_image("/work/docs/logo.png", b"PNG");
+        let locations = BTreeMap::from([(
+            PathBuf::from("img/chart.svg"),
+            PathBuf::from("/exec/bazel-out/k8/bin/img/chart.svg"),
+        )]);
+        let images = images_of(&folders, Some(&locations), &read);
+
+        // When
+        let file = images.file_of(Path::new("img/chart.svg"));
+
+        // Then
+        assert_eq!(file, PathBuf::from("/exec/bazel-out/k8/bin/img/chart.svg"));
+    }
+
+    #[test]
+    fn test_source_images_embed_a_file_they_can_read() {
+        // Given
+        let folders = [];
+        let read = one_image("/work/docs/logo.png", b"PNG");
+        let images = images_of(&folders, None, &read);
+
+        // When
+        let embedded = images.embedded(Path::new("/work/docs/logo.png"));
+
+        // Then — `PNG` is `UE5H` in base64
+        assert_eq!(embedded.as_deref(), Some("data:image/png;base64,UE5H"));
+    }
+
+    #[test]
+    fn test_source_images_embed_no_file_they_cannot_read() {
+        // Given
+        let folders = [];
+        let read = one_image("/work/docs/logo.png", b"PNG");
+        let images = images_of(&folders, None, &read);
+
+        // When
+        let embedded = images.embedded(Path::new("/work/docs/other.png"));
+
+        // Then
+        assert_eq!(embedded, None);
+    }
+
+    #[test]
+    fn test_source_images_embed_no_file_of_an_unknown_type() {
+        // Given — readable, but no browser is told what it is
+        let folders = [];
+        let read = one_image("/work/docs/logo.tiff", b"TIFF");
+        let images = images_of(&folders, None, &read);
+
+        // When
+        let embedded = images.embedded(Path::new("/work/docs/logo.tiff"));
+
+        // Then
+        assert_eq!(embedded, None);
+    }
+
+    #[test]
+    fn test_source_images_embed_an_image_outside_every_folder() {
+        // Given
+        let folders = [PathBuf::from("/work/docs/guide")];
+        let read = one_image("/work/docs/logo.png", b"PNG");
+        let images = images_of(&folders, None, &read);
+
+        // When
+        let href = images.image_href(Path::new("logo.png"));
+
+        // Then
+        assert_eq!(href.as_deref(), Some("data:image/png;base64,UE5H"));
+    }
+
+    #[test]
+    fn test_source_images_locate_an_image_under_the_source_root() {
+        // Given
+        let folders = [PathBuf::from("/work")];
+        let read = one_image("/work/docs/logo.png", b"PNG");
+        let images = images_of(&folders, None, &read);
+
+        // When
+        let href = images.image_href(Path::new("img/logo.png"));
+
+        // Then
+        assert_eq!(
+            href.as_deref(),
+            Some("https://webview/work/docs/img/logo.png")
+        );
+    }
+}

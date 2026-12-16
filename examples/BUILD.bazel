@@ -73,7 +73,13 @@ rinx_library(
     # Declaring it here is what copies it into the site's `_images/` directory
     # and what lets a `:loading: embed` image read its bytes — see
     # `rules/library.bzl`.
-    images = ["data/logo.svg"],
+    #
+    # `data/generated_logo.svg` is written by the genrule below: an image a
+    # rule generates is declared like any other.
+    images = [
+        "data/generated_logo.svg",
+        "data/logo.svg",
+    ],
     # `downloads.rst` links these with `:download:`. Declaring them here is
     # what copies them into the site's `_downloads/` directory; nothing else
     # reads them, so editing one re-renders no page. Two are declared in
@@ -144,4 +150,12 @@ rinx_site(
     # through `root_docs`'s toctree deps — `RinxInfo.ast_files` is a
     # depset that carries its deps' ASTs along.
     deps = [":root_docs"],
+)
+
+# The image `images.rst` shows as one a rule generated.
+genrule(
+    name = "generated_logo",
+    srcs = ["data/logo.svg"],
+    outs = ["data/generated_logo.svg"],
+    cmd = "cp $< $@",
 )

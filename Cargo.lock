@@ -1020,7 +1020,6 @@ name = "rinx"
 version = "0.2.1"
 dependencies = [
  "anyhow",
- "base64",
  "lsp-server",
  "rinx_analyzer",
  "rinx_ast",
@@ -1170,6 +1169,7 @@ name = "rinx_renderer"
 version = "0.2.1"
 dependencies = [
  "anyhow",
+ "base64",
  "html-escape",
  "math-core",
  "minijinja",

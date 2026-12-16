@@ -9,7 +9,7 @@
 //! [`rinx_analyzer::disabled_diagrams`] — so the editor finds exactly what
 //! fails it, and nothing for a project the build does not describe.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -37,6 +37,9 @@ pub struct BuildDeclarations {
 pub struct BundledFiles {
     pub images: BTreeSet<PathBuf>,
     pub downloads: BTreeSet<PathBuf>,
+    /// Where an image the build generates lies on the disk, by its path from
+    /// the source root: under the execution root, the only place it exists.
+    pub locations: BTreeMap<PathBuf, PathBuf>,
 }
 
 impl DeclaredFiles for BundledFiles {
@@ -75,7 +78,7 @@ mod tests {
             diagrams: enabled,
             bundled: Arc::new(BundledFiles {
                 images: images.iter().map(PathBuf::from).collect(),
-                downloads: BTreeSet::new(),
+                ..BundledFiles::default()
             }),
         }
     }
@@ -145,6 +148,7 @@ mod tests {
         let bundled = BundledFiles {
             images: BTreeSet::from([PathBuf::from("a.png")]),
             downloads: BTreeSet::from([PathBuf::from("b.zip")]),
+            ..BundledFiles::default()
         };
 
         // When / Then

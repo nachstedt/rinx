@@ -173,3 +173,13 @@ page name a shared asset without counting ``../`` segments.
 .. image:: /examples/data/logo.svg
    :alt: The logo, named from the source root
    :width: 60px
+
+A generated image
+-----------------
+
+An image a build rule writes is declared in ``images`` like an authored one and
+named by its path in the workspace, as if it lay beside its source.
+
+.. image:: data/generated_logo.svg
+   :alt: The logo, copied by a genrule
+   :width: 60px

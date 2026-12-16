@@ -50,6 +50,8 @@ check(libraries["//examples/entities:docs"]["entity_schema"] == {"source": "exam
 check(libraries["//examples/jinja:docs"]["jinja"], "the jinja library is not recorded as templated")
 check("examples/shared/parameters.rst" in libraries["//examples:root_docs"]["parse_data"],
       "root_docs' parse_data is not recorded")
+check(set(libraries["//examples:root_docs"]["generated_images"]) == {"examples/data/generated_logo.svg"},
+      "root_docs' generated image is not located")
 check(manifest["site"]["entity_schema"] == {"source": "examples/entities/entities.toml"},
       "the site's schema is not recorded")
 check([inv["name"] for inv in manifest["inventories"]] == ["python"], "the inventories are not recorded")
