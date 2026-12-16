@@ -7,7 +7,7 @@ mod scope_tests;
 
 use std::fmt::Write as _;
 
-use rinx_ast::{InventorySelector, ObjectType, TargetName};
+use rinx_ast::{InventorySelector, ObjectName, ObjectType};
 use rinx_index::DefinitionKey;
 
 use super::external_link::write_external_link;
@@ -135,7 +135,16 @@ pub(super) fn render_inline_domain_object_reference(
             render_unresolved(unresolved_kind(
                 inventory,
                 resolver.external_inventories(),
-                BrokenLinkKind::DomainObjectReference(object_type),
+                BrokenLinkKind::DomainObjectReference {
+                    object_type,
+                    case_variants: resolver.case_variants(
+                        scope,
+                        object_type,
+                        name,
+                        search_order,
+                        inventory,
+                    ),
+                },
             ));
         }
     }
@@ -194,15 +203,11 @@ pub(super) fn domain_object_reference_target(
     ReferenceTarget::in_document(
         qualified_name,
         target_doc,
-        Some(
-            rinx_ast::build_domain_object_key(object_type, qualified_name)
-                .as_str()
-                .to_string(),
-        ),
+        Some(rinx_ast::domain_object_anchor(object_type, qualified_name)),
     )
     .defined_as(DefinitionKey::Object(
         object_type,
-        TargetName::new(qualified_name),
+        ObjectName::new(qualified_name),
     ))
 }
 
@@ -218,7 +223,7 @@ pub(super) fn domain_object_href(
     format!(
         "{}#{}",
         rinx_index::relative_doc_href(target_doc, doc_path),
-        rinx_ast::build_domain_object_key(object_type, qualified_name).as_str()
+        rinx_ast::domain_object_anchor(object_type, qualified_name)
     )
 }
 
@@ -235,9 +240,9 @@ pub(super) fn module_title_attribute(
     if object_type != ObjectType::Py(rinx_ast::PyObjectType::Module) {
         return String::new();
     }
-    let key = rinx_ast::TargetName::new(qualified_name);
+    let key = rinx_ast::ObjectName::new(qualified_name);
     index.modules.get(&key).map_or_else(String::new, |entry| {
-        let title = module_link_title(index.domain_object_spelling(&key), entry);
+        let title = module_link_title(key.as_str(), entry);
         format!(
             " title=\"{}\"",
             html_escape::encode_double_quoted_attribute(&title)

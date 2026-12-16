@@ -94,7 +94,7 @@ fn test_e2e_any_resolves_every_kind_of_target_the_way_its_own_role_does() {
         html.contains("#py:function:pkg.run\"><code class=\"xref any py function"),
         "{html}"
     );
-    assert!(html.contains("#py:method:pkg.box.close\""), "{html}");
+    assert!(html.contains("#py:method:pkg.Box.close\""), "{html}");
     assert!(
         html.contains("<code class=\"xref any c macro docutils literal\">MY_MACRO</code>"),
         "{html}"
@@ -127,7 +127,7 @@ Call :any:`close`.
         link.kind,
         renderer::BrokenLinkKind::AmbiguousAnyReference {
             candidates: vec![
-                ":py:meth:`pkg.box.close`".to_string(),
+                ":py:meth:`pkg.Box.close`".to_string(),
                 ":py:func:`other.close`".to_string(),
             ],
         }

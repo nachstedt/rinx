@@ -118,7 +118,7 @@ fn test_the_primary_domain_is_the_one_conf_py_names() {
     let index = project(&mut state, 0).project_index();
 
     // Then
-    let types = &index.domain_objects[&rinx_ast::TargetName::new("f")];
+    let types = &index.domain_objects[&rinx_ast::ObjectName::new("f")];
     assert!(
         types
             .keys()
@@ -445,7 +445,7 @@ fn test_finding_the_projects_reparses_a_document_opened_before() {
 
     // Then
     let index = project(&mut state, 0).project_index();
-    let types = &index.domain_objects[&rinx_ast::TargetName::new("f")];
+    let types = &index.domain_objects[&rinx_ast::ObjectName::new("f")];
     assert!(
         types
             .keys()

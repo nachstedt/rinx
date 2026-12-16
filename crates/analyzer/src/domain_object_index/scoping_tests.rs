@@ -5,7 +5,7 @@
 
 use super::super::document_index::analyze;
 use super::*;
-use rinx_ast::{Directive, Document, Domain, Node, NonEmptyVector, ObjectType, TargetName};
+use rinx_ast::{Directive, Document, Domain, Node, NonEmptyVector, ObjectName, ObjectType};
 
 /// Looks up a domain object by the pre-refactor flat `"domain:objtype:name"`
 /// key shape (e.g. `"py:function:greet"`), so test expectations can stay
@@ -19,7 +19,7 @@ fn lookup_domain_object<'a>(index: &'a ProjectIndex, flat_key: &str) -> Option<&
     let object_type = ObjectType::from_directive_name(domain, objtype_str)?;
     index
         .domain_objects
-        .get(&TargetName::new(name))?
+        .get(&ObjectName::new(name))?
         .get(&object_type)
 }
 

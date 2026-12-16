@@ -18,9 +18,25 @@ incompatible ways.
   docutils.
 - `literal-block.expected` warns when a paragraph ending in `::` is followed
   by no literal block.
+- A domain-object or `:option:` reference that misses only by case suggests
+  the defined spelling: "did you mean 'PyObject_Malloc'?".
+
+### Changed
+
+- Domain-object and `:option:` references match the name's case exactly, as in
+  Sphinx, so `` :c:func:`pyobject_malloc` `` no longer links to
+  `PyObject_Malloc`.
+- Domain-object anchors keep the name's case (`#py:class:pkg.Greeter`, was
+  `#py:class:pkg.greeter`), so hand-written links to the old lowercase fragments
+  no longer reach their object.
 
 ### Fixed
 
+- Domain objects and options whose names differ only in case, such as
+  `PyObject_MALLOC` and `PyObject_Malloc` or `-X` and `-x`, are distinct objects
+  with their own anchors and `objects.inv` entries. Before, one could be
+  published under the other's name, or both reported as a duplicate
+  description.
 - A line of only `+` characters, such as a section overline, is no longer
   read as the top border of a grid table.
 - A line opening a bullet list, an option list, a line block or a doctest

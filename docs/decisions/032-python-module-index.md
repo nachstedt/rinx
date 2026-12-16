@@ -47,8 +47,8 @@ module, and a project can switch it off with `html_domain_indices`.
    platform, deprecated) in `ProjectIndex::modules`, keyed like
    `domain_objects` so a resolved `:mod:` finds its entry, and merged per
    document like every other index field, so the live preview sees it too.
-   The display spelling comes from `domain_object_spelling` rather than a
-   second copy.
+   The key is the module's name as written (ADR 051), so it is also the
+   display spelling.
 
    On the AST, `PyModule` carries a `ModuleOptions` — the two values plus a
    `ModuleFlag` set, as `ToctreeOptions` does — and now honours

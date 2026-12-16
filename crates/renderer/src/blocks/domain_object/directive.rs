@@ -58,8 +58,8 @@ pub(crate) fn render_domain_object(
         if obj.no_index() {
             let _ = write!(html, "  <dt>");
         } else {
-            let key = rinx_ast::build_domain_object_key(object_type, qualified_name);
-            let id_attr = html_escape::encode_double_quoted_attribute(key.as_str());
+            let anchor = rinx_ast::domain_object_anchor(object_type, qualified_name);
+            let id_attr = html_escape::encode_double_quoted_attribute(&anchor);
             let _ = write!(html, "  <dt id=\"{id_attr}\">");
         }
         for label in domain_object_prefix_labels(obj) {

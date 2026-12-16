@@ -1,4 +1,4 @@
-use rinx_ast::{DomainObjectBody, Span, TargetName};
+use rinx_ast::{DomainObjectBody, ObjectName, Span};
 use rinx_index::{DefinitionKey, GenIndexEntry, ModuleEntry, ProjectIndex};
 use rinx_scope::{DefinitionNames, DocumentScopes};
 
@@ -51,19 +51,19 @@ fn index_name(
 ) {
     index.insert_domain_object(obj.object_type(), qualified_name, doc_path);
     spans.record(
-        DefinitionKey::Object(obj.object_type(), TargetName::new(qualified_name)),
+        DefinitionKey::Object(obj.object_type(), ObjectName::new(qualified_name)),
         span,
     );
     if obj.no_index_entry() {
         return;
     }
-    let anchor = rinx_ast::build_domain_object_key(obj.object_type(), qualified_name);
+    let anchor = rinx_ast::domain_object_anchor(obj.object_type(), qualified_name);
     index.genindex_entries.push(GenIndexEntry {
         primary: format!("{qualified_name} ({})", obj.object_type().as_str()),
         subentry: None,
         main: false,
         doc_path: doc_path.to_string(),
-        anchor: anchor.as_str().to_string(),
+        anchor,
     });
 }
 
@@ -74,7 +74,7 @@ fn index_name(
 fn record_module(obj: &DomainObjectBody, name: &str, doc_path: &str, index: &mut ProjectIndex) {
     if let DomainObjectBody::PyModule { options, .. } = obj {
         index.modules.insert(
-            rinx_ast::TargetName::new(name),
+            rinx_ast::ObjectName::new(name),
             ModuleEntry {
                 doc_path: doc_path.to_string(),
                 synopsis: options.synopsis.clone(),

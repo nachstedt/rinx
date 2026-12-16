@@ -25,7 +25,7 @@ if ! grep -q 'class="reference external" href="[./]*site_site_out/examples/index
     echo "ERROR: the sibling site does not link into //examples:site through its inventory."
     exit 1
 fi
-if ! grep -q 'class="reference external" href="[./]*site_site_out/examples/domains.html#py:class:greeter"[^>]*><code class="xref any' "$SIBLING_PAGE"; then
+if ! grep -q 'class="reference external" href="[./]*site_site_out/examples/domains.html#py:class:Greeter"[^>]*><code class="xref any' "$SIBLING_PAGE"; then
     echo "ERROR: the sibling site's :any: does not resolve through the inventory."
     exit 1
 fi

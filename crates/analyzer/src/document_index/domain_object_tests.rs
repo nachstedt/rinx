@@ -3,7 +3,7 @@
 //! keys each one is registered under.
 
 use super::*;
-use rinx_ast::{Domain, NonEmptyVector, ObjectType};
+use rinx_ast::{Domain, NonEmptyVector, ObjectName, ObjectType};
 
 /// Looks up a domain object by the pre-refactor flat `"domain:objtype:name"`
 /// key shape (e.g. `"py:function:greet"`), so test expectations can stay
@@ -17,7 +17,7 @@ fn lookup_domain_object<'a>(index: &'a ProjectIndex, flat_key: &str) -> Option<&
     let object_type = ObjectType::from_directive_name(domain, objtype_str)?;
     index
         .domain_objects
-        .get(&TargetName::new(name))?
+        .get(&ObjectName::new(name))?
         .get(&object_type)
 }
 
@@ -78,8 +78,39 @@ fn test_analyze_gives_every_declared_name_its_own_genindex_entry() {
 
     // Then — one entry per alias, each anchored to its own name.
     assert_eq!(index.genindex_entries.len(), 2);
-    assert_eq!(index.genindex_entries[0].anchor, "py:data:a");
-    assert_eq!(index.genindex_entries[1].anchor, "py:data:ascii");
+    assert_eq!(index.genindex_entries[0].anchor, "py:data:A");
+    assert_eq!(index.genindex_entries[1].anchor, "py:data:ASCII");
+}
+
+#[test]
+fn test_analyze_keeps_names_differing_only_in_case_apart() {
+    // Given — two names Python tells apart
+    let doc = Document::new(
+        "api.rst".to_string(),
+        vec![Node::directive(Directive::DomainObject {
+            object: rinx_ast::DomainObjectBody::PyData {
+                flags: rinx_ast::DescriptionFlags::default(),
+                module: None,
+                signatures: NonEmptyVector::new("MAX".to_string(), vec!["max".to_string()]),
+                type_: None,
+                value: None,
+                body: vec![],
+            },
+        })],
+    );
+
+    // When
+    let index = analyze(&doc);
+
+    // Then — two objects, each with an anchor of its own
+    assert!(index.domain_objects.contains_key(&ObjectName::new("MAX")));
+    assert!(index.domain_objects.contains_key(&ObjectName::new("max")));
+    let anchors: Vec<&str> = index
+        .genindex_entries
+        .iter()
+        .map(|entry| entry.anchor.as_str())
+        .collect();
+    assert_eq!(anchors, vec!["py:data:MAX", "py:data:max"]);
 }
 
 #[test]

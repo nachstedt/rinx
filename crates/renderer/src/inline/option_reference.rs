@@ -69,7 +69,9 @@ pub(super) fn render_inline_option_reference(
                 kind: unresolved_kind(
                     inventory,
                     resolver.external_inventories(),
-                    BrokenLinkKind::OptionReference,
+                    BrokenLinkKind::OptionReference {
+                        case_variants: resolver.case_variants(ambient_program, target, inventory),
+                    },
                 ),
                 target: target.to_string(),
                 span,

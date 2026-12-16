@@ -1,4 +1,4 @@
-use rinx_ast::{EntityId, ObjectType, TargetName};
+use rinx_ast::{EntityId, ObjectName, ObjectType, TargetName};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -24,7 +24,7 @@ pub struct AmbiguousDefinitions {
     /// Domain objects, by qualified name and then object type: a function and
     /// a class of one name are two definitions, not a contest.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    pub domain_objects: BTreeMap<TargetName, BTreeMap<ObjectType, BTreeSet<String>>>,
+    pub domain_objects: BTreeMap<ObjectName, BTreeMap<ObjectType, BTreeSet<String>>>,
     /// `.. math::` labels.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub equations: BTreeMap<TargetName, BTreeSet<String>>,
@@ -49,7 +49,7 @@ impl AmbiguousDefinitions {
     #[must_use]
     pub fn domain_object(
         &self,
-        name: &TargetName,
+        name: &ObjectName,
         object_type: ObjectType,
     ) -> Option<&BTreeSet<String>> {
         self.domain_objects.get(name)?.get(&object_type)

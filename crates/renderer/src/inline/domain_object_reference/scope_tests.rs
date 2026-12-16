@@ -50,7 +50,7 @@ fn test_render_inline_domain_object_reference_bare_name_resolves_via_current_mod
     // Then
     assert!(broken_links.is_empty());
     assert!(html.contains("class=\"reference internal\""));
-    assert!(html.contains("href=\"zipimport.html#py:exception:zipimport.zipimporterror\""));
+    assert!(html.contains("href=\"zipimport.html#py:exception:zipimport.ZipImportError\""));
 }
 
 #[test]
@@ -145,7 +145,7 @@ fn test_render_inline_domain_object_reference_falls_back_from_class_to_module_sc
 
     // Then
     assert!(broken_links.is_empty());
-    assert!(html.contains("href=\"zipimport.html#py:exception:zipimport.zipimporterror\""));
+    assert!(html.contains("href=\"zipimport.html#py:exception:zipimport.ZipImportError\""));
 }
 
 #[test]
@@ -333,8 +333,8 @@ fn test_render_inline_domain_object_reference_ambiguous_suffix_reports_its_candi
             kind: BrokenLinkKind::AmbiguousDomainObjectReference {
                 object_type: ObjectType::Py(rinx_ast::PyObjectType::Method),
                 candidates: vec![
-                    "tarfile.tarfile.close".to_string(),
-                    "zipfile.zipfile.close".to_string(),
+                    "tarfile.TarFile.close".to_string(),
+                    "zipfile.ZipFile.close".to_string(),
                 ],
             },
             target: "close".to_string(),

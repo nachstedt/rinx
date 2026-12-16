@@ -202,7 +202,7 @@ impl DomainObjectBody {
     }
 
     /// The referenceable names used to build the cross-reference keys
-    /// ([`build_domain_object_key`]) — one per declared signature, extracted
+    /// and anchors ([`crate::domain_object_anchor`]) — one per declared signature, extracted
     /// from the signature for function-like objects, or taken directly for
     /// modules/data/attributes, whose signatures are already bare names.
     ///

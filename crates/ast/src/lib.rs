@@ -83,6 +83,7 @@ mod named;
 mod node;
 mod non_empty_vector;
 mod number_format;
+mod object_name;
 mod object_naming;
 mod object_type;
 mod option_list_item;
@@ -168,9 +169,9 @@ pub use named::{NameId, Named};
 pub use node::Node;
 pub use non_empty_vector::NonEmptyVector;
 pub use number_format::{InvalidNumberFormat, NumberFormat};
+pub use object_name::ObjectName;
 pub use object_naming::{
-    build_domain_object_key, extract_option_name, extract_python_object_name,
-    split_option_line_specs,
+    domain_object_anchor, extract_option_name, extract_python_object_name, split_option_line_specs,
 };
 pub use object_type::{CObjectType, ObjectType, PyObjectType, StdObjectType};
 pub use option_list_item::{OptionArgument, OptionArgumentDelimiter, OptionListItem, OptionSpec};

@@ -92,7 +92,10 @@ pub fn build_domain_warning_report(
 
     for link in broken_links {
         match &link.kind {
-            BrokenLinkKind::DomainObjectReference(requested_type) => warnings.push(DomainWarning {
+            BrokenLinkKind::DomainObjectReference {
+                object_type: requested_type,
+                ..
+            } => warnings.push(DomainWarning {
                 kind: DomainWarningKind::DomainObjectReference,
                 target: link.target.clone(),
                 // The role's requested object type ("missed type") — nothing
@@ -168,7 +171,10 @@ mod tests {
                 span: None,
             },
             BrokenLink {
-                kind: BrokenLinkKind::DomainObjectReference(py(PyObjectType::Class)),
+                kind: BrokenLinkKind::DomainObjectReference {
+                    object_type: py(PyObjectType::Class),
+                    case_variants: Vec::new(),
+                },
                 target: "os.PathLike".to_string(),
                 span: None,
             },
@@ -312,7 +318,10 @@ mod tests {
     fn test_reference_serializes_requested_type_but_omits_resolved() {
         // Given a report containing one broken domain-object reference
         let broken_links = vec![BrokenLink {
-            kind: BrokenLinkKind::DomainObjectReference(py(PyObjectType::Function)),
+            kind: BrokenLinkKind::DomainObjectReference {
+                object_type: py(PyObjectType::Function),
+                case_variants: Vec::new(),
+            },
             target: "os.PathLike".to_string(),
             span: None,
         }];
@@ -333,7 +342,10 @@ mod tests {
     fn test_report_round_trips_through_json() {
         // Given a report with both kinds of warning
         let broken_links = vec![BrokenLink {
-            kind: BrokenLinkKind::DomainObjectReference(py(PyObjectType::Function)),
+            kind: BrokenLinkKind::DomainObjectReference {
+                object_type: py(PyObjectType::Function),
+                case_variants: Vec::new(),
+            },
             target: "os.PathLike".to_string(),
             span: None,
         }];
@@ -374,7 +386,10 @@ mod tests {
             rinx_ast::Position::new(42, 35),
         );
         let links = [BrokenLink {
-            kind: BrokenLinkKind::DomainObjectReference(py(PyObjectType::Function)),
+            kind: BrokenLinkKind::DomainObjectReference {
+                object_type: py(PyObjectType::Function),
+                case_variants: Vec::new(),
+            },
             target: "missing".to_string(),
             span: Some(span),
         }];
@@ -391,7 +406,10 @@ mod tests {
     fn test_a_warning_without_a_position_omits_the_span_entirely() {
         // Given a reference from generated content
         let links = [BrokenLink {
-            kind: BrokenLinkKind::DomainObjectReference(py(PyObjectType::Function)),
+            kind: BrokenLinkKind::DomainObjectReference {
+                object_type: py(PyObjectType::Function),
+                case_variants: Vec::new(),
+            },
             target: "missing".to_string(),
             span: None,
         }];

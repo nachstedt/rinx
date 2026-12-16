@@ -4,7 +4,7 @@
 //! The inventory is a projection of the [`ProjectIndex`] and nothing more:
 //! every entry's URI is built by the very function the renderer uses for a
 //! link to the same target (`relative_doc_href`, `term_id`,
-//! `build_domain_object_key`), so an entry cannot point somewhere a page's
+//! `domain_object_anchor`), so an entry cannot point somewhere a page's
 //! own link would not.
 
 use std::fs;
@@ -136,13 +136,14 @@ fn term_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
 }
 
 /// One entry per domain object and `.. option::`, named as its definition
-/// spelled it — Sphinx resolves a Python name case-sensitively.
+/// spelled it — Sphinx resolves these names case-sensitively, so
+/// `PyObject_Malloc` and `PyObject_MALLOC` are two entries.
 fn domain_object_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
     index
         .domain_objects
         .iter()
-        .flat_map(|(key, object_types)| {
-            let name = index.domain_object_spelling(key);
+        .flat_map(|(name, object_types)| {
+            let name = name.as_str();
             object_types
                 .iter()
                 .map(move |(object_type, doc_path)| InventoryEntry {
@@ -152,7 +153,7 @@ fn domain_object_entries(index: &ProjectIndex) -> Vec<InventoryEntry> {
                     uri: format!(
                         "{}#{}",
                         page_uri(doc_path),
-                        rinx_ast::build_domain_object_key(*object_type, name).as_str()
+                        rinx_ast::domain_object_anchor(*object_type, name)
                     ),
                     display_name: None,
                 })
@@ -353,8 +354,37 @@ mod tests {
 
         // Then
         let entry = find(&inventory, "py:class", "pkg.Greeter");
-        assert_eq!(entry.uri, "api.html#py:class:pkg.greeter");
+        assert_eq!(entry.uri, "api.html#py:class:pkg.Greeter");
         assert_eq!(entry.priority, 1);
+    }
+
+    #[test]
+    fn test_build_inventory_lists_names_differing_only_in_case_apart() {
+        // Given — CPython's `PyObject_MALLOC` macro and `PyObject_Malloc` function
+        let mut index = ProjectIndex::default();
+        index.insert_domain_object(
+            ObjectType::C(CObjectType::Macro),
+            "PyObject_MALLOC",
+            "c-api/allocation.rst",
+        );
+        index.insert_domain_object(
+            ObjectType::C(CObjectType::Function),
+            "PyObject_Malloc",
+            "c-api/memory.rst",
+        );
+
+        // When
+        let inventory = build_inventory(&index, "Demo", "1.0");
+
+        // Then — each under its own spelling and anchor
+        assert_eq!(
+            find(&inventory, "c:macro", "PyObject_MALLOC").uri,
+            "c-api/allocation.html#c:macro:PyObject_MALLOC"
+        );
+        assert_eq!(
+            find(&inventory, "c:function", "PyObject_Malloc").uri,
+            "c-api/memory.html#c:function:PyObject_Malloc"
+        );
     }
 
     #[test]

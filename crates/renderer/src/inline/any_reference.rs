@@ -298,7 +298,7 @@ fn write_hit(
 mod tests {
     use super::*;
     use crate::resolution::{DomainObjectResolver, OptionResolver};
-    use rinx_ast::{CObjectType, ObjectType, PyObjectType, TargetName};
+    use rinx_ast::{CObjectType, ObjectName, ObjectType, PyObjectType, TargetName};
     use rinx_index::EquationLocation;
 
     /// Renders `` :any:`written` `` from `index.rst`, returning the HTML and
@@ -384,7 +384,7 @@ mod tests {
         let mut index = ProjectIndex::default();
         index.insert_domain_object(ObjectType::Py(PyObjectType::Module), "abc", "abc.rst");
         index.modules.insert(
-            TargetName::new("abc"),
+            ObjectName::new("abc"),
             rinx_index::ModuleEntry {
                 synopsis: Some("Abstract base classes.".to_string()),
                 ..rinx_index::ModuleEntry::new("abc.rst")

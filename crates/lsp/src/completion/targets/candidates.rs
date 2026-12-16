@@ -170,12 +170,8 @@ fn domain_objects(
         let Some(&object_type) = types.keys().find(|&&defined| accepts(defined)) else {
             continue;
         };
-        let spelled = index
-            .domain_object_spellings
-            .get(name)
-            .map_or(name.as_str(), String::as_str);
         found.push(Candidate {
-            forms: object_forms(object_type, spelled),
+            forms: object_forms(object_type, name.as_str()),
             kind: object_kind(object_type),
             external: false,
         });

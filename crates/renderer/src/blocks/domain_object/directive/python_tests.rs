@@ -360,7 +360,7 @@ fn test_render_formats_py_data_domain_object() {
 
     // Then
     assert!(result.contains("<dl class=\"py data\">"));
-    assert!(result.contains("<dt id=\"py:data:default_timeout\">"));
+    assert!(result.contains("<dt id=\"py:data:DEFAULT_TIMEOUT\">"));
     assert!(result.contains("<code class=\"sig-name\">DEFAULT_TIMEOUT</code>"));
 }
 #[test]
@@ -412,7 +412,7 @@ fn test_render_formats_py_attribute_domain_object() {
 
     // Then
     assert!(result.contains("<dl class=\"py attribute\">"));
-    assert!(result.contains("<dt id=\"py:attribute:greeter.name\">"));
+    assert!(result.contains("<dt id=\"py:attribute:Greeter.name\">"));
     assert!(result.contains("<code class=\"sig-name\">Greeter.name</code>"));
 }
 #[test]

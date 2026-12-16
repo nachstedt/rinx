@@ -411,7 +411,7 @@ mod tests {
             {"Directive":{"directive":{"DomainObject":{"object":{"PyClass":{"signatures":["Fault"],"is_final":false,"body":[]}}}}}},
             {"Paragraph":{"content":[{"DomainObjectReference":{"object_type":"py:exception","name":"Fault","display":"Fault","link":true}}]}}
         ]}"#;
-        let index = r#"{"targets":{},"document_titles":{},"nav_tree":[],"glossary_terms":{},"domain_objects":{"fault":{"py:class":"test.rst"}},"genindex_entries":[]}"#;
+        let index = r#"{"targets":{},"document_titles":{},"nav_tree":[],"glossary_terms":{},"domain_objects":{"Fault":{"py:class":"test.rst"}},"genindex_entries":[]}"#;
         let config = config::SiteConfig::default();
         let template = "{{ body }}";
 

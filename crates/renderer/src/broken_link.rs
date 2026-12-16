@@ -15,15 +15,22 @@ pub enum BrokenLinkKind {
     AnonymousReference,
     /// A `:term:` role (`InlineNode::TermReference`).
     TermReference,
-    /// A `:option:` role (`InlineNode::OptionReference`).
-    OptionReference,
+    /// A `:option:` role (`InlineNode::OptionReference`). Carries the
+    /// options defined with the target's spelling but for case, which the
+    /// author is asked whether they meant — options match case exactly.
+    OptionReference { case_variants: Vec<String> },
     /// An `:eq:` role (`InlineNode::EquationReference`).
     EquationReference,
     /// A domain-object role (`:func:`, `:py:func:`, etc.). Carries the object
     /// type the role asked for (e.g. `py:function`) — the "missed type", known
     /// at the point resolution failed and worth surfacing in diagnostics even
-    /// though nothing resolved.
-    DomainObjectReference(ObjectType),
+    /// though nothing resolved — and the objects of an accepted type spelled
+    /// like the target but for case, which the author is asked whether they
+    /// meant, since a domain object's name matches case exactly.
+    DomainObjectReference {
+        object_type: ObjectType,
+        case_variants: Vec<String>,
+    },
     /// An entity role (`:req:`, `:need:`, `:entity:`) naming no entity.
     /// Carries the role as written, since a schema names its own roles and the
     /// diagnostic should quote what the author typed.
@@ -104,11 +111,11 @@ impl BrokenLinkKind {
             Self::Hyperlink => DiagnosticCode::LinkBrokenHyperlink,
             Self::AnonymousReference => DiagnosticCode::LinkBrokenAnonymous,
             Self::TermReference => DiagnosticCode::LinkBrokenTerm,
-            Self::OptionReference => DiagnosticCode::LinkBrokenOption,
+            Self::OptionReference { .. } => DiagnosticCode::LinkBrokenOption,
             Self::EquationReference => DiagnosticCode::LinkBrokenEquation,
             Self::EntityReference(_) => DiagnosticCode::EntityUnknownTarget,
             Self::EntityTypeMismatch { .. } => DiagnosticCode::EntityRoleTypeMismatch,
-            Self::DomainObjectReference(_) => DiagnosticCode::LinkBrokenObject,
+            Self::DomainObjectReference { .. } => DiagnosticCode::LinkBrokenObject,
             Self::AmbiguousDomainObjectReference { .. } => DiagnosticCode::LinkAmbiguousObject,
             Self::DocReference => DiagnosticCode::LinkBrokenDoc,
             Self::AnyReference => DiagnosticCode::LinkBrokenAny,
@@ -130,10 +137,10 @@ impl BrokenLinkKind {
     #[must_use]
     pub fn subject(&self) -> Option<DiagnosticSubject> {
         match self {
-            Self::DomainObjectReference(object_type) => {
+            Self::DomainObjectReference { object_type, .. } => {
                 Some(DiagnosticSubject::DomainReference(object_type.domain()))
             }
-            Self::OptionReference => Some(DiagnosticSubject::DomainReference(Domain::Std)),
+            Self::OptionReference { .. } => Some(DiagnosticSubject::DomainReference(Domain::Std)),
             Self::AnyReference => Some(DiagnosticSubject::AnyReference),
             Self::UnknownInventory(name) => Some(DiagnosticSubject::Inventory(name.clone())),
             _ => None,
@@ -148,11 +155,11 @@ impl BrokenLinkKind {
             Self::Hyperlink => "hyperlink",
             Self::AnonymousReference => "anonymous reference",
             Self::TermReference => "term",
-            Self::OptionReference => "option",
+            Self::OptionReference { .. } => "option",
             Self::EquationReference => "equation",
             Self::EntityReference(_) => "entity",
             Self::EntityTypeMismatch { .. } => "entity type mismatch",
-            Self::DomainObjectReference(_) => "domain object",
+            Self::DomainObjectReference { .. } => "domain object",
             Self::AmbiguousDomainObjectReference { .. } => "ambiguous domain object",
             Self::DocReference => "doc reference",
             Self::AnyReference => "any reference",
@@ -208,8 +215,16 @@ impl BrokenLinkKind {
     /// space — or nothing, for a kind whose code and target say it all.
     fn explanation(&self) -> String {
         match self {
-            Self::DomainObjectReference(object_type) => {
-                format!(" (referenced as {})", object_type.domain_qualified_str())
+            Self::DomainObjectReference {
+                object_type,
+                case_variants,
+            } => format!(
+                " (referenced as {}{})",
+                object_type.domain_qualified_str(),
+                did_you_mean(case_variants, "; ")
+            ),
+            Self::OptionReference { case_variants } if !case_variants.is_empty() => {
+                format!(" ({})", did_you_mean(case_variants, ""))
             }
             Self::AmbiguousDomainObjectReference {
                 object_type,
@@ -246,6 +261,20 @@ impl BrokenLinkKind {
             _ => String::new(),
         }
     }
+}
+
+/// The question a reference that missed only by case ends its explanation
+/// with — `did you mean 'PyObject_Malloc'?` — after `separator`, or nothing
+/// when no spelling differs only in case.
+fn did_you_mean(case_variants: &[String], separator: &str) -> String {
+    if case_variants.is_empty() {
+        return String::new();
+    }
+    let quoted: Vec<String> = case_variants
+        .iter()
+        .map(|spelling| format!("'{spelling}'"))
+        .collect();
+    format!("{separator}did you mean {}?", quoted.join(" or "))
 }
 
 /// A domain-object reference that *did* resolve, but only via
@@ -299,7 +328,10 @@ mod tests {
     #[test]
     fn test_subject_names_the_domain_a_domain_object_reference_missed() {
         // Given
-        let kind = BrokenLinkKind::DomainObjectReference(ObjectType::Py(PyObjectType::Function));
+        let kind = BrokenLinkKind::DomainObjectReference {
+            object_type: ObjectType::Py(PyObjectType::Function),
+            case_variants: Vec::new(),
+        };
 
         // When / Then
         assert_eq!(
@@ -312,7 +344,10 @@ mod tests {
     fn test_subject_puts_an_option_reference_in_the_std_domain() {
         // Given / When / Then
         assert_eq!(
-            BrokenLinkKind::OptionReference.subject(),
+            BrokenLinkKind::OptionReference {
+                case_variants: Vec::new()
+            }
+            .subject(),
             Some(DiagnosticSubject::DomainReference(Domain::Std))
         );
     }
@@ -360,7 +395,12 @@ mod tests {
     #[test]
     fn test_a_broken_links_diagnostic_carries_its_subject() {
         // Given
-        let broken = link(BrokenLinkKind::OptionReference, "--verbose");
+        let broken = link(
+            BrokenLinkKind::OptionReference {
+                case_variants: Vec::new(),
+            },
+            "--verbose",
+        );
 
         // When
         let diagnostic = rinx_ast::Reported::to_diagnostic(&broken);
@@ -388,12 +428,45 @@ mod tests {
     #[test]
     fn test_message_names_the_requested_object_type() {
         // Given
-        let kind = BrokenLinkKind::DomainObjectReference(ObjectType::Py(PyObjectType::Function));
+        let kind = BrokenLinkKind::DomainObjectReference {
+            object_type: ObjectType::Py(PyObjectType::Function),
+            case_variants: Vec::new(),
+        };
 
         // When / Then
         assert_eq!(
             link(kind, "f").message(),
             "broken domain object 'f' (referenced as py:function)"
+        );
+    }
+
+    #[test]
+    fn test_message_suggests_the_spellings_a_case_only_miss_meant() {
+        // Given
+        let kind = BrokenLinkKind::DomainObjectReference {
+            object_type: ObjectType::C(rinx_ast::CObjectType::Function),
+            case_variants: vec!["PyObject_MALLOC".to_string(), "PyObject_Malloc".to_string()],
+        };
+
+        // When / Then
+        assert_eq!(
+            link(kind, "pyobject_malloc").message(),
+            "broken domain object 'pyobject_malloc' (referenced as c:function; did you mean \
+             'PyObject_MALLOC' or 'PyObject_Malloc'?)"
+        );
+    }
+
+    #[test]
+    fn test_message_of_an_option_missed_by_case_suggests_its_spelling() {
+        // Given
+        let kind = BrokenLinkKind::OptionReference {
+            case_variants: vec!["-X".to_string()],
+        };
+
+        // When / Then
+        assert_eq!(
+            link(kind, "-x").message(),
+            "broken option '-x' (did you mean '-X'?)"
         );
     }
 
@@ -444,7 +517,12 @@ mod tests {
             (BrokenLinkKind::Hyperlink, "hyperlink"),
             (BrokenLinkKind::AnonymousReference, "anonymous reference"),
             (BrokenLinkKind::TermReference, "term"),
-            (BrokenLinkKind::OptionReference, "option"),
+            (
+                BrokenLinkKind::OptionReference {
+                    case_variants: Vec::new(),
+                },
+                "option",
+            ),
             (BrokenLinkKind::AnyReference, "any reference"),
             (BrokenLinkKind::DocReference, "doc reference"),
         ];
@@ -458,7 +536,10 @@ mod tests {
     #[test]
     fn test_as_str_labels_domain_object_kind() {
         // Given
-        let kind = BrokenLinkKind::DomainObjectReference(ObjectType::Py(PyObjectType::Function));
+        let kind = BrokenLinkKind::DomainObjectReference {
+            object_type: ObjectType::Py(PyObjectType::Function),
+            case_variants: Vec::new(),
+        };
 
         // When
         let label = kind.as_str();

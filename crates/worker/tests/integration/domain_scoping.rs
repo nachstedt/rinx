@@ -79,12 +79,12 @@ Raising a :exc:`ZipImportError` signals an import failure.
     assert!(
         output
             .html
-            .contains("<dt id=\"py:exception:zipimport.zipimporterror\">")
+            .contains("<dt id=\"py:exception:zipimport.ZipImportError\">")
     );
     assert!(
         output
             .html
-            .contains("#py:exception:zipimport.zipimporterror\"")
+            .contains("#py:exception:zipimport.ZipImportError\"")
     );
 }
 
@@ -168,12 +168,12 @@ fn test_e2e_bare_reference_inside_class_falls_back_to_module_scope() {
     assert!(
         output
             .html
-            .contains("<dt id=\"py:exception:zipimport.zipimporterror\">")
+            .contains("<dt id=\"py:exception:zipimport.ZipImportError\">")
     );
     assert!(
         output
             .html
-            .contains("#py:exception:zipimport.zipimporterror\"")
+            .contains("#py:exception:zipimport.ZipImportError\"")
     );
 }
 
@@ -212,9 +212,9 @@ fn test_e2e_dotted_method_scopes_bare_reference_in_its_own_body() {
     assert!(
         output
             .html
-            .contains("<dt id=\"py:method:zipfile.zipfile.read\">")
+            .contains("<dt id=\"py:method:zipfile.ZipFile.read\">")
     );
-    assert!(output.html.contains("#py:method:zipfile.zipfile.read\""));
+    assert!(output.html.contains("#py:method:zipfile.ZipFile.read\""));
 }
 
 #[test]
@@ -253,8 +253,8 @@ fn test_e2e_method_repeating_bare_class_name_is_not_double_qualified() {
     assert!(
         output
             .html
-            .contains("<dt id=\"py:method:random.random.seed\">")
+            .contains("<dt id=\"py:method:random.Random.seed\">")
     );
     assert!(!output.html.contains("random.random.random.seed"));
-    assert!(output.html.contains("#py:method:random.random.seed\""));
+    assert!(output.html.contains("#py:method:random.Random.seed\""));
 }

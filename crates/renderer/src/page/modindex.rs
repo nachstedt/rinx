@@ -10,7 +10,7 @@
 
 use crate::config::SiteConfig;
 use anyhow::Result;
-use rinx_ast::{ObjectType, PyObjectType, TargetName};
+use rinx_ast::{ObjectName, ObjectType, PyObjectType};
 use rinx_index::{DomainIndex, ModuleEntry, ProjectIndex};
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
@@ -40,7 +40,7 @@ struct ModuleRow<'a> {
     kind: RowKind,
     /// The module this row links, or `None` for the placeholder row Sphinx
     /// adds for a submodule whose package is not documented.
-    module: Option<(&'a TargetName, &'a ModuleEntry)>,
+    module: Option<(&'a ObjectName, &'a ModuleEntry)>,
 }
 
 /// Groups the index's modules into rows by the lower-cased first letter of
@@ -63,10 +63,8 @@ fn group_modules<'a>(
 
     let mut content: BTreeMap<String, Vec<ModuleRow<'a>>> = BTreeMap::new();
     let mut previous = String::new();
-    // `modules` is keyed by the lower-cased name, so its order is Sphinx's
-    // `sorted(..., key=lambda t: t[0].lower())`.
-    for (key, entry) in &index.modules {
-        let full_name = index.domain_object_spelling(key);
+    for (key, entry) in modules_in_sphinx_order(index) {
+        let full_name = key.as_str();
         let (stripped, name) = prefixes
             .iter()
             .find_map(|prefix| {
@@ -107,6 +105,16 @@ fn group_modules<'a>(
         previous = name.to_string();
     }
     content
+}
+
+/// Every module of `index` in Sphinx's order,
+/// `sorted(..., key=lambda t: t[0].lower())`: by the name with case folded,
+/// and — where only case tells two names apart — by the name itself, so the
+/// order never depends on anything but the names.
+fn modules_in_sphinx_order(index: &ProjectIndex) -> Vec<(&ObjectName, &ModuleEntry)> {
+    let mut modules: Vec<_> = index.modules.iter().collect();
+    modules.sort_by_cached_key(|(name, _)| name.as_str().to_lowercase());
+    modules
 }
 
 /// Writes the jump box linking each letter's section.
@@ -176,10 +184,8 @@ fn render_row(html: &mut String, row: &ModuleRow<'_>, collapsed: bool) {
     }
     match row.module {
         Some((key, entry)) => {
-            let anchor = rinx_ast::build_domain_object_key(
-                ObjectType::Py(PyObjectType::Module),
-                key.as_str(),
-            );
+            let anchor =
+                rinx_ast::domain_object_anchor(ObjectType::Py(PyObjectType::Module), key.as_str());
             let href = format!(
                 "{}#{}",
                 rinx_index::relative_doc_href(&entry.doc_path, MODINDEX_PATH),
@@ -295,7 +301,7 @@ mod tests {
         let mut index = ProjectIndex::default();
         for (name, entry) in modules {
             index.insert_domain_object(ObjectType::Py(PyObjectType::Module), name, &entry.doc_path);
-            index.modules.insert(TargetName::new(name), entry.clone());
+            index.modules.insert(ObjectName::new(name), entry.clone());
         }
         index
     }
@@ -320,6 +326,29 @@ mod tests {
 
     fn module(doc_path: &str) -> ModuleEntry {
         ModuleEntry::new(doc_path)
+    }
+
+    #[test]
+    fn test_modules_in_sphinx_order_sorts_by_the_case_folded_name() {
+        // Given — names whose exact order would put every capital first
+        let index = index_with(&[
+            ("tkinter", module("tkinter.rst")),
+            ("ConfigParser", module("ConfigParser.rst")),
+            ("abc", module("abc.rst")),
+            ("configparser", module("configparser.rst")),
+        ]);
+
+        // When
+        let order: Vec<&str> = modules_in_sphinx_order(&index)
+            .into_iter()
+            .map(|(name, _)| name.as_str())
+            .collect();
+
+        // Then — two names differing only in case keep their exact order
+        assert_eq!(
+            order,
+            vec!["abc", "ConfigParser", "configparser", "tkinter"]
+        );
     }
 
     #[test]

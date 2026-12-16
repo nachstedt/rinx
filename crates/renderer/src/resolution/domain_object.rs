@@ -28,10 +28,11 @@
 //! checked that hazard is gone — so `` :mod:`minidom` `` written under
 //! `.. module:: xml.dom` is allowed to find `xml.dom.minidom`.
 
-use rinx_ast::{InventorySelector, ObjectType, TargetName, TargetSearchOrder};
+use rinx_ast::{InventorySelector, ObjectName, ObjectType, TargetSearchOrder};
 use rinx_index::{ExternalInventory, ProjectIndex};
 use rinx_scope::Scope;
 
+use super::case_folded::CaseFoldedNames;
 use super::{ExternalHit, external_entry_types, resolve_external};
 use std::cell::OnceCell;
 use std::collections::BTreeMap;
@@ -75,7 +76,9 @@ pub(crate) struct DomainObjectResolver<'a> {
     index: &'a ProjectIndex,
     /// Lazily derived: only a dot-prefixed reference that misses every exact
     /// tier ever needs it, and most pages have none.
-    suffix_index: OnceCell<BTreeMap<String, &'a TargetName>>,
+    suffix_index: OnceCell<BTreeMap<String, &'a ObjectName>>,
+    /// Lazily derived too: only a reference that missed asks it.
+    case_folded: CaseFoldedNames<'a>,
 }
 
 impl<'a> DomainObjectResolver<'a> {
@@ -83,6 +86,7 @@ impl<'a> DomainObjectResolver<'a> {
         Self {
             index,
             suffix_index: OnceCell::new(),
+            case_folded: CaseFoldedNames::new(index),
         }
     }
 
@@ -128,6 +132,66 @@ impl<'a> DomainObjectResolver<'a> {
             ),
             resolved_or_ambiguous => resolved_or_ambiguous,
         }
+    }
+
+    /// The names of this site a reference to `name` would have resolved to
+    /// had it matched case — what to suggest to the author of a reference
+    /// [`Self::resolve`] found nothing for.
+    ///
+    /// Searches the exact tiers in [`Self::resolve`]'s order and answers with
+    /// the first tier that has any, each spelling of an object type the role
+    /// accepts. Never the suffix search: a dot-prefixed target that misses
+    /// by case is rare, and a hint from a fuzzy match would mislead. Empty
+    /// for an `:external:` reference, which never searches this site, and
+    /// when a candidate exists as spelled under a type the role does not
+    /// accept: that reference missed by its type, not by case.
+    pub(crate) fn case_variants(
+        &self,
+        scope: &Scope,
+        object_type: ObjectType,
+        name: &str,
+        order: TargetSearchOrder,
+        selector: &InventorySelector,
+    ) -> Vec<String> {
+        if !selector.allows_local() {
+            return Vec::new();
+        }
+        let candidates = scope.reference_candidates(object_type.domain(), name, order);
+        if candidates
+            .iter()
+            .any(|candidate| self.is_indexed_as_spelled(candidate))
+        {
+            return Vec::new();
+        }
+        candidates
+            .iter()
+            .map(|candidate| {
+                self.case_folded
+                    .other_spellings(candidate)
+                    .into_iter()
+                    .filter(|spelling| {
+                        self.lookup(object_type, spelling.as_str()).is_some()
+                            || self
+                                .lookup_contested(object_type, spelling.as_str())
+                                .is_some()
+                    })
+                    .map(|spelling| spelling.as_str().to_string())
+                    .collect::<Vec<_>>()
+            })
+            .find(|spellings| !spellings.is_empty())
+            .unwrap_or_default()
+    }
+
+    /// Whether `qualified_name`, spelled exactly so, names any object of this
+    /// site — of any type, defined or contested.
+    fn is_indexed_as_spelled(&self, qualified_name: &str) -> bool {
+        let name = ObjectName::new(qualified_name);
+        self.index.domain_objects.contains_key(&name)
+            || self
+                .index
+                .ambiguous_definitions
+                .domain_objects
+                .contains_key(&name)
     }
 
     /// The search against this site's own objects: every exact tier, then
@@ -177,7 +241,7 @@ impl<'a> DomainObjectResolver<'a> {
         let entries = self
             .index
             .domain_objects
-            .get(&TargetName::new(qualified_name))?;
+            .get(&ObjectName::new(qualified_name))?;
         let matched_type = object_type
             .role_alias_candidates()
             .iter()
@@ -193,7 +257,7 @@ impl<'a> DomainObjectResolver<'a> {
         object_type: ObjectType,
         qualified_name: &str,
     ) -> Option<&'a std::collections::BTreeSet<String>> {
-        let name = TargetName::new(qualified_name);
+        let name = ObjectName::new(qualified_name);
         object_type
             .role_alias_candidates()
             .iter()
@@ -209,7 +273,7 @@ impl<'a> DomainObjectResolver<'a> {
     /// finds `tarfile.TarFile.close` from a document that never mentions
     /// `tarfile`.
     fn resolve_by_suffix(&self, object_type: ObjectType, name: &str) -> DomainObjectResolution<'a> {
-        let mut matches: Vec<(ObjectType, &'a TargetName, &'a str)> = self
+        let mut matches: Vec<(ObjectType, &'a ObjectName, &'a str)> = self
             .names_ending_in(name)
             .into_iter()
             .filter_map(|indexed_name| {
@@ -241,14 +305,11 @@ impl<'a> DomainObjectResolver<'a> {
     /// whatever object type — the candidates of Sphinx's "fuzzy" search, before
     /// any type is checked. `:any:` checks no type at all, so it takes these
     /// as they are.
-    pub(crate) fn names_ending_in(&self, name: &str) -> Vec<&'a TargetName> {
+    pub(crate) fn names_ending_in(&self, name: &str) -> Vec<&'a ObjectName> {
         // A suffix must start at a segment boundary: `.close` may not match
         // `preclose`. Searching the reversed-segment form turns that into a
         // prefix query whose trailing separator enforces the boundary.
-        let prefix = format!(
-            "{}.",
-            reverse_dotted_segments(TargetName::new(name).as_str())
-        );
+        let prefix = format!("{}.", reverse_dotted_segments(name));
         self.suffix_index()
             .range(prefix.clone()..)
             .take_while(|(reversed, _)| reversed.starts_with(&prefix))
@@ -263,7 +324,7 @@ impl<'a> DomainObjectResolver<'a> {
     /// Derived here rather than stored on [`ProjectIndex`]: the index is a
     /// serialized, build-cached artifact, and only the render phase searches
     /// it this way.
-    fn suffix_index(&self) -> &BTreeMap<String, &'a TargetName> {
+    fn suffix_index(&self) -> &BTreeMap<String, &'a ObjectName> {
         self.suffix_index.get_or_init(|| {
             self.index
                 .domain_objects
@@ -355,6 +416,10 @@ mod tests {
         ObjectType::Py(object_type)
     }
 
+    fn c(object_type: CObjectType) -> ObjectType {
+        ObjectType::C(object_type)
+    }
+
     /// An index holding the shape of `CPython`'s `datetime` docs: a module
     /// whose main class has the same name, plus a method and an attribute on
     /// that class.
@@ -391,6 +456,132 @@ mod tests {
     }
 
     #[test]
+    fn test_resolve_matches_case_exactly() {
+        // Given
+        let mut index = ProjectIndex::default();
+        index.insert_domain_object(py(PyObjectType::Class), "pkg.Greeter", "api.rst");
+        let resolver = DomainObjectResolver::new(&index);
+
+        // When
+        let resolution = resolver.resolve(
+            &Scope::default(),
+            py(PyObjectType::Class),
+            "pkg.greeter",
+            TargetSearchOrder::default(),
+            &InventorySelector::Any,
+        );
+
+        // Then
+        assert_eq!(resolution, DomainObjectResolution::NotFound);
+    }
+
+    #[test]
+    fn test_case_variants_names_every_accepted_spelling() {
+        // Given — CPython's macro and function, both of which `:c:func:` accepts
+        let mut index = ProjectIndex::default();
+        index.insert_domain_object(c(CObjectType::Macro), "PyObject_MALLOC", "allocation.rst");
+        index.insert_domain_object(c(CObjectType::Function), "PyObject_Malloc", "memory.rst");
+        let resolver = DomainObjectResolver::new(&index);
+
+        // When
+        let variants = resolver.case_variants(
+            &Scope::default(),
+            c(CObjectType::Function),
+            "pyobject_malloc",
+            TargetSearchOrder::default(),
+            &InventorySelector::Any,
+        );
+
+        // Then
+        assert_eq!(variants, vec!["PyObject_MALLOC", "PyObject_Malloc"]);
+    }
+
+    #[test]
+    fn test_case_variants_leaves_out_a_spelling_of_another_object_type() {
+        // Given — `:class:` does not accept a function
+        let mut index = ProjectIndex::default();
+        index.insert_domain_object(py(PyObjectType::Function), "pkg.Greeter", "api.rst");
+        let resolver = DomainObjectResolver::new(&index);
+
+        // When
+        let variants = resolver.case_variants(
+            &Scope::default(),
+            py(PyObjectType::Class),
+            "pkg.greeter",
+            TargetSearchOrder::default(),
+            &InventorySelector::Any,
+        );
+
+        // Then
+        assert!(variants.is_empty());
+    }
+
+    #[test]
+    fn test_case_variants_is_empty_when_the_name_exists_under_another_type() {
+        // Given — CPython's `random.rst`: `:meth:`random.seed`` written inside
+        // `.. class:: Random` names the module's *function*, and only the
+        // class-scope tier `random.random.seed` folds onto the method
+        let mut index = ProjectIndex::default();
+        index.insert_domain_object(py(PyObjectType::Function), "random.seed", "random.rst");
+        index.insert_domain_object(py(PyObjectType::Method), "random.Random.seed", "random.rst");
+        let mut scope = module_scope("random");
+        scope.python.push_classes(&["Random".to_string()]);
+        let resolver = DomainObjectResolver::new(&index);
+
+        // When
+        let variants = resolver.case_variants(
+            &scope,
+            py(PyObjectType::Method),
+            "random.seed",
+            TargetSearchOrder::default(),
+            &InventorySelector::Any,
+        );
+
+        // Then — the miss is the role's type, not the name's case
+        assert!(variants.is_empty());
+    }
+
+    #[test]
+    fn test_case_variants_searches_the_scope_tiers_resolution_searches() {
+        // Given — a bare reference written under `.. module:: pkg`
+        let mut index = ProjectIndex::default();
+        index.insert_domain_object(py(PyObjectType::Class), "pkg.Greeter", "api.rst");
+        let resolver = DomainObjectResolver::new(&index);
+
+        // When
+        let variants = resolver.case_variants(
+            &module_scope("pkg"),
+            py(PyObjectType::Class),
+            "greeter",
+            TargetSearchOrder::default(),
+            &InventorySelector::Any,
+        );
+
+        // Then
+        assert_eq!(variants, vec!["pkg.Greeter"]);
+    }
+
+    #[test]
+    fn test_case_variants_ignores_this_site_for_an_external_only_reference() {
+        // Given
+        let mut index = ProjectIndex::default();
+        index.insert_domain_object(py(PyObjectType::Class), "pkg.Greeter", "api.rst");
+        let resolver = DomainObjectResolver::new(&index);
+
+        // When
+        let variants = resolver.case_variants(
+            &Scope::default(),
+            py(PyObjectType::Class),
+            "pkg.greeter",
+            TargetSearchOrder::default(),
+            &InventorySelector::ExternalOnly,
+        );
+
+        // Then
+        assert!(variants.is_empty());
+    }
+
+    #[test]
     fn test_names_ending_in_matches_only_at_a_segment_boundary() {
         // Given
         let mut index = ProjectIndex::default();
@@ -402,7 +593,7 @@ mod tests {
         let names = resolver.names_ending_in("close");
 
         // Then
-        assert_eq!(names, vec![&TargetName::new("pkg.Box.close")]);
+        assert_eq!(names, vec![&ObjectName::new("pkg.Box.close")]);
     }
 
     #[test]
@@ -680,7 +871,7 @@ mod tests {
             resolution,
             DomainObjectResolution::Resolved {
                 object_type: py(PyObjectType::Method),
-                qualified_name: "tarfile.tarfile.close".to_string(),
+                qualified_name: "tarfile.TarFile.close".to_string(),
                 doc_path: "library/tarfile.rst",
             }
         );
@@ -709,13 +900,12 @@ mod tests {
             &rinx_ast::InventorySelector::Any,
         );
 
-        // Then — `TargetName` normalizes to lowercase, like every other
-        // indexed name.
+        // Then — the object as its definition spelled it
         assert_eq!(
             resolution,
             DomainObjectResolution::Resolved {
                 object_type: ObjectType::C(CObjectType::Member),
-                qualified_name: "data.count".to_string(),
+                qualified_name: "Data.count".to_string(),
                 doc_path: "api.rst",
             }
         );
@@ -824,8 +1014,8 @@ mod tests {
             resolution,
             DomainObjectResolution::Ambiguous {
                 candidates: vec![
-                    "tarfile.tarfile.close".to_string(),
-                    "zipfile.zipfile.close".to_string(),
+                    "tarfile.TarFile.close".to_string(),
+                    "zipfile.ZipFile.close".to_string(),
                 ],
             }
         );
@@ -861,7 +1051,7 @@ mod tests {
             resolution,
             DomainObjectResolution::Resolved {
                 object_type: py(PyObjectType::Method),
-                qualified_name: "tarfile.tarfile.close".to_string(),
+                qualified_name: "tarfile.TarFile.close".to_string(),
                 doc_path: "library/tarfile.rst",
             }
         );

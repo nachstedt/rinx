@@ -124,7 +124,7 @@ fn test_render_inline_domain_object_reference_keeps_call_parens_in_the_text_only
 
     // Then — the anchor is built from the resolved, paren-free name,
     // while the reader still sees the parens.
-    assert!(html.contains("href=\"object.html#c:function:py_type\""));
+    assert!(html.contains("href=\"object.html#c:function:Py_TYPE\""));
     assert!(html.contains(">Py_TYPE()</code>"));
     assert!(broken_links.is_empty());
 }
@@ -164,7 +164,7 @@ fn test_render_inline_domain_object_reference_resolved_c_macro() {
     );
 
     // Then
-    assert!(html.contains("href=\"api.html#c:macro:max\""));
+    assert!(html.contains("href=\"api.html#c:macro:MAX\""));
     assert!(html.contains("class=\"xref c macro docutils literal\""));
 }
 
@@ -207,7 +207,7 @@ fn test_render_inline_domain_object_reference_resolves_exc_role_to_class_definit
     // object type (`class`), not the role that referenced it (`exc`).
     assert!(broken_links.is_empty());
     assert!(html.contains("class=\"reference internal\""));
-    assert!(html.contains("href=\"xmlrpc.client.html#py:class:fault\""));
+    assert!(html.contains("href=\"xmlrpc.client.html#py:class:Fault\""));
 }
 
 #[test]
@@ -248,7 +248,7 @@ fn test_render_inline_domain_object_reference_resolves_c_func_role_to_macro_defi
     // Then — resolved, anchored on the definition's own object type, and
     // the role/definition disagreement recorded as a soft mismatch.
     assert!(broken_links.is_empty());
-    assert!(html.contains("href=\"gcsupport.html#c:macro:py_visit\""));
+    assert!(html.contains("href=\"gcsupport.html#c:macro:Py_VISIT\""));
     assert_eq!(object_type_mismatches.len(), 1);
     assert_eq!(
         object_type_mismatches[0].requested_type,
@@ -298,7 +298,7 @@ fn test_render_inline_domain_object_reference_resolves_c_macro_role_to_function_
 
     // Then
     assert!(broken_links.is_empty());
-    assert!(html.contains("href=\"refcounting.html#c:function:py_refcnt\""));
+    assert!(html.contains("href=\"refcounting.html#c:function:Py_REFCNT\""));
     assert_eq!(object_type_mismatches.len(), 1);
 }
 
@@ -377,9 +377,10 @@ fn test_render_inline_domain_object_reference_broken_link_for_c_macro() {
     assert_eq!(
         broken_links,
         vec![BrokenLink {
-            kind: BrokenLinkKind::DomainObjectReference(ObjectType::C(
-                rinx_ast::CObjectType::Macro
-            )),
+            kind: BrokenLinkKind::DomainObjectReference {
+                object_type: ObjectType::C(rinx_ast::CObjectType::Macro),
+                case_variants: Vec::new(),
+            },
             target: "MISSING".to_string(),
             span: None,
         }]
@@ -486,7 +487,7 @@ fn test_render_inline_domain_object_reference_resolved_py_data_via_data_and_cons
     // Then
     assert_eq!(data_html, const_html);
     assert!(data_html.contains("class=\"reference internal\""));
-    assert!(data_html.contains("href=\"api.html#py:data:default_timeout\""));
+    assert!(data_html.contains("href=\"api.html#py:data:DEFAULT_TIMEOUT\""));
     assert!(data_html.contains("class=\"xref py data docutils literal\""));
 }
 
@@ -525,10 +526,60 @@ fn test_render_inline_domain_object_reference_broken_link_when_missing() {
     assert_eq!(
         broken_links,
         vec![BrokenLink {
-            kind: BrokenLinkKind::DomainObjectReference(ObjectType::Py(
-                rinx_ast::PyObjectType::Function
-            )),
+            kind: BrokenLinkKind::DomainObjectReference {
+                object_type: ObjectType::Py(rinx_ast::PyObjectType::Function),
+                case_variants: Vec::new(),
+            },
             target: "missing".to_string(),
+            span: None,
+        }]
+    );
+}
+
+#[test]
+fn test_render_inline_domain_object_reference_missed_by_case_names_the_spelling() {
+    // Given — `PyObject_Malloc` referenced as `pyobject_malloc`
+    let mut index = ProjectIndex::default();
+    index.insert_domain_object(
+        ObjectType::C(rinx_ast::CObjectType::Function),
+        "PyObject_Malloc",
+        "c-api/memory.rst",
+    );
+    let mut html = String::new();
+    let mut broken_links = Vec::new();
+    let mut object_type_mismatches = Vec::new();
+
+    // When
+    render_inline_domain_object_reference(
+        &mut html,
+        DomainObjectRef {
+            object_type: ObjectType::C(rinx_ast::CObjectType::Function),
+            name: "pyobject_malloc",
+            display: "pyobject_malloc",
+            link: true,
+            search_order: TargetSearchOrder::LeastQualifiedFirst,
+            span: None,
+            inventory: &rinx_ast::InventorySelector::Any,
+        },
+        &DomainObjectResolver::new(&index),
+        "doc.rst",
+        &mut DomainObjectDiagnostics {
+            broken_links: &mut broken_links,
+            object_type_mismatches: &mut object_type_mismatches,
+        },
+        &rinx_scope::Scope::default(),
+    );
+
+    // Then
+    assert!(html.contains("class=\"broken-link\""));
+    assert_eq!(
+        broken_links,
+        vec![BrokenLink {
+            kind: BrokenLinkKind::DomainObjectReference {
+                object_type: ObjectType::C(rinx_ast::CObjectType::Function),
+                case_variants: vec!["PyObject_Malloc".to_string()],
+            },
+            target: "pyobject_malloc".to_string(),
             span: None,
         }]
     );
@@ -568,7 +619,7 @@ fn index_with_module(name: &str, entry: rinx_index::ModuleEntry) -> ProjectIndex
         name,
         &entry.doc_path,
     );
-    index.modules.insert(rinx_ast::TargetName::new(name), entry);
+    index.modules.insert(rinx_ast::ObjectName::new(name), entry);
     index
 }
 
@@ -633,14 +684,14 @@ fn test_a_resolved_module_link_carries_the_synopsis_as_its_title() {
 
 #[test]
 fn test_a_module_link_titles_the_name_as_the_definition_spelled_it() {
-    // Given — defined as `ConfigParser`, referenced in lower case
+    // Given
     let index = index_with_module(
         "ConfigParser",
         rinx_index::ModuleEntry::new("library/configparser.rst"),
     );
 
     // When
-    let html = render_module_reference(&index, "configparser");
+    let html = render_module_reference(&index, "ConfigParser");
 
     // Then
     assert!(html.contains("title=\"ConfigParser\""));

@@ -225,7 +225,7 @@ mod tests {
             "index",
             &rinx_entity::EntitySchema::empty(),
         );
-        let types = &index.domain_objects[&rinx_ast::TargetName::new("f")];
+        let types = &index.domain_objects[&rinx_ast::ObjectName::new("f")];
         assert!(
             types
                 .keys()
