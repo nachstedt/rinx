@@ -39,6 +39,9 @@ incompatible ways.
   docutils and the editor, in documents, included and other read files, and
   `rst_prolog`/`rst_epilog`. Before, `rinx parse` read such a file as one long
   line.
+- A warning inside a file included with `:tab-width:` names the column in the
+  file rather than in its tab-expanded text, so the editor underlines the
+  right characters.
 - A label one document defines twice no longer links to its last definition:
   a `:ref:` or `name_` to it reports `link.ambiguous-target`, and the page
   writes its anchor `id` once.

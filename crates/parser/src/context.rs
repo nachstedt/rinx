@@ -27,6 +27,7 @@ use crate::default_role::DefaultRole;
 use crate::document_roles::DocumentRoles;
 use crate::parser_config::ParserConfig;
 use crate::syntax_recorder::SyntaxRecorder;
+use crate::tab_expansion::TabColumns;
 use crate::templating::TemplateMap;
 
 /// A file read at parse time, and the identity the parser knows it by.
@@ -282,6 +283,14 @@ pub struct ParseCtx<'a> {
     /// and cannot compose; it is consulted once, at the end of
     /// [`Self::position`], after every nested offset has been added.
     template_map: Option<&'a TemplateMap>,
+    /// Where the tabs stood in the file being parsed, when an
+    /// `.. include::`'s `:tab-width:` expanded them — see
+    /// [`crate::tab_expansion`].
+    ///
+    /// Like [`Self::template_map`] it is not an offset: it is keyed by the
+    /// file's own lines and consulted once, at the end of [`Self::position`],
+    /// so a column of the expanded text is reported in the file's characters.
+    tab_columns: Option<&'a TabColumns>,
     /// Whether a section title may stand here — see [`SectionTitles`].
     ///
     /// Not changed by [`Self::nested`], which only re-bases positions: the
@@ -345,6 +354,7 @@ impl<'a> ParseCtx<'a> {
             current_file: None,
             include_stack: &[],
             template_map: None,
+            tab_columns: None,
             section_titles: SectionTitles::Allowed,
             writable_suppressions: true,
         }
@@ -546,6 +556,16 @@ impl<'a> ParseCtx<'a> {
         }
     }
 
+    /// The same context, reporting each column of a tab-expanded line at the
+    /// character of the file it was expanded from.
+    #[must_use]
+    pub(crate) fn with_tab_columns(self, columns: &'a TabColumns) -> Self {
+        Self {
+            tab_columns: Some(columns),
+            ..self
+        }
+    }
+
     /// The context for parsing the body of an entity of `entity_type`.
     #[must_use]
     pub(crate) fn inside_entity(&self, entity_type: &'a EntityType) -> Self {
@@ -731,6 +751,7 @@ impl<'a> ParseCtx<'a> {
             origin: Some(Origin::START),
             file: Some(file),
             template_map: None,
+            tab_columns: None,
             ..*self
         }
     }
@@ -775,6 +796,10 @@ impl<'a> ParseCtx<'a> {
             // `source-read` fires for documents, not for transcluded text. Its
             // positions therefore restart at line 1 of its own file.
             template_map: None,
+            // Its own `:tab-width:`, if any, is set by
+            // [`with_tab_columns`](Self::with_tab_columns): the including
+            // file's tabs stood elsewhere.
+            tab_columns: None,
             // A fragment's titles are allowed exactly where the `.. include::`
             // stands allows them: the splice is transparent.
             section_titles: self.section_titles,
@@ -823,6 +848,9 @@ impl<'a> ParseCtx<'a> {
             .filter(|_| local_line == 0)
             .unwrap_or(origin.column);
         let column = first_column + u32::try_from(local_column).unwrap_or(0);
+        let column = self
+            .tab_columns
+            .map_or(column, |columns| columns.file_column(line, column));
         let Some(map) = self.template_map else {
             return Some(SourcePoint {
                 position: Position::new(line, column),
@@ -925,6 +953,51 @@ mod tests {
         // Then
         assert_eq!(first.position, Position::new(3, 14));
         assert_eq!(second.position, Position::new(4, 4));
+    }
+
+    #[test]
+    fn test_with_tab_columns_reports_a_column_in_the_files_characters() {
+        // Given a context over "\tx" expanded to eight spaces, nested past
+        // the expanded indent as a block quote's body would be
+        let expansion = crate::tab_expansion::expand_tabs("\tx", 8);
+        let ctx = ParseCtx::with_domain(Domain::Py)
+            .with_tab_columns(&expansion.columns)
+            .nested(0, 8);
+
+        // When
+        let point = ctx.position(0, 0).expect("positioned");
+
+        // Then — "x" is the file's second character
+        assert_eq!(point.position, Position::new(1, 2));
+    }
+
+    #[test]
+    fn test_included_does_not_keep_the_including_files_tab_columns() {
+        // Given a context whose file had a tab expanded on line 1
+        let expansion = crate::tab_expansion::expand_tabs("\tx", 8);
+        let ctx = ParseCtx::with_domain(Domain::Py).with_tab_columns(&expansion.columns);
+        let stack = vec!["inner.rst".to_string()];
+
+        // When
+        let included = ctx.included(FileId::new(0), "inner.rst", &stack);
+
+        // Then — the included file's columns are its own
+        let point = included.position(0, 8).expect("positioned");
+        assert_eq!(point.position, Position::new(1, 9));
+    }
+
+    #[test]
+    fn test_spliced_does_not_keep_the_tab_columns() {
+        // Given
+        let expansion = crate::tab_expansion::expand_tabs("\tx", 8);
+        let ctx = ParseCtx::with_domain(Domain::Py).with_tab_columns(&expansion.columns);
+
+        // When
+        let spliced = ctx.spliced(FileId::new(0));
+
+        // Then
+        let point = spliced.position(0, 8).expect("positioned");
+        assert_eq!(point.position, Position::new(1, 9));
     }
 
     #[test]
