@@ -27,7 +27,7 @@ use base64::engine::general_purpose::STANDARD as BASE64;
 use rinx_ast as ast;
 use rinx_renderer::EmbeddedAssets;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use super::cli_args::flag_value;
 
@@ -88,48 +88,6 @@ pub(crate) fn embed_image(path: &Path) -> Result<String> {
     Ok(format!("data:{media_type};base64,{}", BASE64.encode(bytes)))
 }
 
-/// Every image in `doc` that asked to be embedded, as resolved project paths.
-///
-/// An external URL is skipped: embedding one would mean fetching it during the
-/// build, which the parser already reports.
-fn collect_embed_paths(doc: &ast::Document) -> Vec<PathBuf> {
-    let mut paths = Vec::new();
-    let mut record = |options: &ast::ImageOptions| {
-        if options.loading != ast::ImageLoading::Embed {
-            return;
-        }
-        if let Some(resolved) = options.uri.resolve(&doc.path)
-            && !paths.contains(&resolved)
-        {
-            paths.push(resolved);
-        }
-    };
-    ast::walk_nodes(&doc.nodes, &mut |node| match node {
-        ast::Node::Directive {
-            directive: ast::Directive::Image(options),
-            ..
-        } => record(options),
-        ast::Node::Directive {
-            directive: ast::Directive::Figure(figure),
-            ..
-        } => record(&figure.image),
-        // A `.. |name| image::` substitution definition is a real image too —
-        // every reference to it is spliced with these same `options` by the
-        // parser's `resolve_substitutions` pass, so it needs the same asset
-        // handling a standalone `.. image::` gets.
-        ast::Node::Directive {
-            directive: ast::Directive::SubstitutionDefinition(definition),
-            ..
-        } => {
-            if let ast::SubstitutionKind::Image(options) = &definition.kind {
-                record(options);
-            }
-        }
-        _ => {}
-    });
-    paths
-}
-
 /// Builds the embedded-asset table for one document.
 ///
 /// `base_dir` is the directory project paths resolve against — the build
@@ -144,7 +102,7 @@ pub(super) fn process_embed_assets(ast_json: &str, base_dir: &Path) -> Result<Em
     let doc: ast::Document = serde_json::from_str(ast_json).context("Failed to deserialize AST")?;
 
     let mut assets = EmbeddedAssets::new();
-    for path in collect_embed_paths(&doc) {
+    for path in rinx_analyzer::embedded_image_paths(&doc) {
         let data_uri = embed_image(&base_dir.join(&path))?;
         assets.insert(&path, data_uri);
     }
@@ -167,7 +125,8 @@ pub(crate) fn cmd_embed_assets(args: &[String]) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{AssetUri, Directive, Figure, ImageLoading, ImageOptions, Node};
+    use rinx_ast::{AssetUri, Directive, ImageLoading, ImageOptions, Node};
+    use std::path::PathBuf;
 
     /// A document at `doc_path` holding one image directive.
     fn document_with(doc_path: &str, options: ImageOptions) -> ast::Document {
@@ -269,120 +228,6 @@ mod tests {
         // Then
         let message = result.expect_err("should fail").to_string();
         assert!(message.contains("images attribute"), "got: {message}");
-    }
-
-    #[test]
-    fn test_collect_embed_paths_finds_an_embedding_image() {
-        // Given
-        let doc = document_with("guide/intro.rst", embedding("logo.svg"));
-
-        // When
-        let paths = collect_embed_paths(&doc);
-
-        // Then — resolved against the document's own directory
-        assert_eq!(paths, vec![PathBuf::from("guide/logo.svg")]);
-    }
-
-    #[test]
-    fn test_collect_embed_paths_ignores_a_linked_image() {
-        // Given
-        let doc = document_with("index.rst", ImageOptions::new(AssetUri::new("logo.svg")));
-
-        // When
-        let paths = collect_embed_paths(&doc);
-
-        // Then
-        assert!(paths.is_empty());
-    }
-
-    #[test]
-    fn test_collect_embed_paths_ignores_an_external_url() {
-        // Given — fetching it would make the build depend on the network
-        let doc = document_with("index.rst", embedding("https://example.com/logo.png"));
-
-        // When
-        let paths = collect_embed_paths(&doc);
-
-        // Then
-        assert!(paths.is_empty());
-    }
-
-    #[test]
-    fn test_collect_embed_paths_finds_a_figures_image() {
-        // Given
-        let figure = Figure::new(embedding("logo.svg"));
-        let doc = ast::Document::new(
-            "index.rst".to_string(),
-            vec![Node::directive(Directive::Figure(Box::new(figure)))],
-        );
-
-        // When
-        let paths = collect_embed_paths(&doc);
-
-        // Then
-        assert_eq!(paths, vec![PathBuf::from("logo.svg")]);
-    }
-
-    #[test]
-    fn test_collect_embed_paths_finds_a_substitution_image() {
-        // Given — a `.. |name| image::` definition is a real image too,
-        // subject to the same asset handling a standalone `.. image::` gets.
-        let doc = ast::Document::new(
-            "index.rst".to_string(),
-            vec![Node::directive(Directive::SubstitutionDefinition(
-                rinx_ast::SubstitutionDefinition {
-                    name: "logo".to_string(),
-                    kind: rinx_ast::SubstitutionKind::Image(Box::new(embedding("logo.svg"))),
-                    span: None,
-                },
-            ))],
-        );
-
-        // When
-        let paths = collect_embed_paths(&doc);
-
-        // Then
-        assert_eq!(paths, vec![PathBuf::from("logo.svg")]);
-    }
-
-    #[test]
-    fn test_collect_embed_paths_finds_a_nested_image() {
-        // Given — inside an admonition body, which only a full walk reaches
-        let doc = ast::Document::new(
-            "index.rst".to_string(),
-            vec![Node::directive(Directive::Admonition {
-                kind: rinx_ast::AdmonitionKind::Note,
-                title: None,
-                collapsible: None,
-                body: vec![Node::directive(Directive::Image(Box::new(embedding(
-                    "logo.svg",
-                ))))],
-            })],
-        );
-
-        // When
-        let paths = collect_embed_paths(&doc);
-
-        // Then
-        assert_eq!(paths, vec![PathBuf::from("logo.svg")]);
-    }
-
-    #[test]
-    fn test_collect_embed_paths_lists_one_image_once() {
-        // Given — the same picture embedded twice on a page
-        let doc = ast::Document::new(
-            "index.rst".to_string(),
-            vec![
-                Node::directive(Directive::Image(Box::new(embedding("logo.svg")))),
-                Node::directive(Directive::Image(Box::new(embedding("./logo.svg")))),
-            ],
-        );
-
-        // When
-        let paths = collect_embed_paths(&doc);
-
-        // Then — one entry, because both resolve to the same project path
-        assert_eq!(paths, vec![PathBuf::from("logo.svg")]);
     }
 
     #[test]

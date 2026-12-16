@@ -21,7 +21,10 @@
 //! `conf.py`, its entity schema the one its sphinx-needs configuration
 //! converts into; a `rinx_site`'s `rinx.toml`, whether it sets
 //! `strict_links`, and the images it bundles, which a `:loading: embed`
-//! finds.
+//! finds. Every other project embeds the images lying in its source tree.
+
+use std::collections::BTreeSet;
+use std::path::Path;
 
 use rinx_ast::{Diagnostic, Document, Reported};
 use rinx_entity::EntitySchema;
@@ -50,8 +53,9 @@ pub struct RenderSettings<'a> {
     pub schema: &'a EntitySchema,
     /// Whether a broken reference fails the build — `strict_links`.
     pub strict_links: bool,
-    /// The images the site bundles, when the build declares them; one of
-    /// them embedded with `:loading: embed` is available to the page.
+    /// The images a `:loading: embed` finds available to the page: those the
+    /// site bundles when the build declares them, else those lying in the
+    /// source tree (`images_on_disk`).
     pub bundled: Option<&'a BundledFiles>,
 }
 
@@ -100,6 +104,20 @@ pub(crate) fn embeddable_images(bundled: Option<&BundledFiles>) -> EmbeddedAsset
     assets
 }
 
+/// The images `document` embeds whose files `exists` finds, standing in for
+/// a site's bundle in a project no Bazel build describes: a build reading
+/// the source tree, as docutils does, embeds what lies there, and reports
+/// only an image it cannot read.
+pub(crate) fn images_on_disk(document: &Document, exists: &dyn Fn(&Path) -> bool) -> BundledFiles {
+    BundledFiles {
+        images: rinx_analyzer::embedded_image_paths(document)
+            .into_iter()
+            .filter(|path| exists(path))
+            .collect(),
+        downloads: BTreeSet::new(),
+    }
+}
+
 /// What an embedded image's bytes are taken to be.
 const EMPTY_DATA_URI: &str = "data:,";
 
@@ -108,7 +126,8 @@ mod tests {
     use super::*;
     use rinx_analyzer::{DocumentAnalysis, IndexSettings, build_project_index_from_analyses};
     use rinx_ast::DiagnosticCode;
-    use std::collections::BTreeMap;
+    use std::collections::{BTreeMap, BTreeSet};
+    use std::path::{Path, PathBuf};
 
     /// The index the documents `(path, text)` fold into.
     fn index_of(documents: &[(&str, &str)]) -> ProjectIndex {
@@ -256,6 +275,48 @@ mod tests {
         };
         let settings = RenderSettings {
             bundled: Some(&bundled),
+            ..defaults()
+        };
+
+        // When
+        let found = render_diagnostics(&document, &index, &settings);
+
+        // Then
+        assert_eq!(found, RenderFindings::default());
+    }
+
+    #[test]
+    fn test_images_on_disk_holds_each_embedded_image_whose_file_exists() {
+        // Given — one embedded image on disk, one missing, one only linked
+        let text = ".. image:: logo.png\n   :loading: embed\n\n\
+                    .. image:: gone.png\n   :loading: embed\n\n\
+                    .. image:: linked.png\n";
+        let document =
+            rinx_parser::parse("guide/intro.rst", text, &rinx_parser::ParseCtx::default()).document;
+        let on_disk = [Path::new("guide/logo.png"), Path::new("guide/linked.png")];
+
+        // When
+        let found = images_on_disk(&document, &|path| on_disk.contains(&path));
+
+        // Then
+        assert_eq!(
+            found,
+            BundledFiles {
+                images: BTreeSet::from([PathBuf::from("guide/logo.png")]),
+                downloads: BTreeSet::new(),
+            }
+        );
+    }
+
+    #[test]
+    fn test_render_diagnostics_embeds_an_image_lying_on_disk() {
+        // Given — a project no build describes, the image's file present
+        let document =
+            rinx_parser::parse("index.rst", EMBEDDING, &rinx_parser::ParseCtx::default()).document;
+        let index = index_of(&[("index.rst", EMBEDDING)]);
+        let on_disk = images_on_disk(&document, &|path| path == Path::new("logo.png"));
+        let settings = RenderSettings {
+            bundled: Some(&on_disk),
             ..defaults()
         };
 

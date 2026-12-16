@@ -97,7 +97,7 @@ use crate::project::{
 };
 use crate::reference_at::{reference_at, toc_entry_at};
 use crate::references::{ordered_locations, use_location};
-use crate::render::{RenderFindings, RenderSettings, render_diagnostics};
+use crate::render::{RenderFindings, RenderSettings, images_on_disk, render_diagnostics};
 use crate::semantic_tokens::semantic_tokens;
 use crate::uri::{file_path, file_uri};
 use crate::workspace_symbol::{best_matches, workspace_symbol};
@@ -1774,17 +1774,24 @@ impl ServerState {
         };
         let document = &tracked.parsed.document;
         // The site's bundle is shared by its libraries, so any document's
-        // library names it.
+        // library names it. A project no build describes embeds what lies in
+        // its source tree.
         let bundled = model
             .parse_settings(Some(&document.path))
             .declarations
             .as_ref()
-            .map(|declared| Arc::clone(&declared.bundled));
+            .map_or_else(
+                || {
+                    let root = project.root();
+                    Arc::new(images_on_disk(document, &|path| root.join(path).is_file()))
+                },
+                |declared| Arc::clone(&declared.bundled),
+            );
         let settings = RenderSettings {
             config: &config,
             schema: &schema,
             strict_links,
-            bundled: bundled.as_deref(),
+            bundled: Some(&bundled),
         };
         let mut findings = render_diagnostics(document, project.project_index(), &settings);
         // What only the whole project reveals about the document is found by

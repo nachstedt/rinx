@@ -35,6 +35,9 @@ incompatible ways.
 
 ### Fixed
 
+- The language server no longer reports `image.embed-unavailable` for a
+  `:loading: embed` image whose file exists in a project without a Bazel
+  manifest, such as a Sphinx project; a missing file is still reported.
 - `.. literalinclude::`'s `:lines:` accepts open-ended ranges (`3-`, `-5`),
   as Sphinx does.
 - A role glued to the word before it (``word:func:`x` ``) or escaped
