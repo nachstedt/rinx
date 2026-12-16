@@ -384,12 +384,21 @@ a heading, styled by the overline. The build reports
 <p>An overline with no underline below its title stays text. It is reported as
 <code>heading.missing-underline</code>, because a rule written directly above prose is
 as likely a transition missing its blank line:</p>
-<p>##################
+<p>++++++++++++++++++
 Never closed</p>
 <p>Two adornments with no title between them stay text too, reported as
 <code>heading.adornment-without-title</code>:</p>
 <p>##################
 ——————</p>
+<p>A line that opens a bullet list, an option list, a line block or a doctest
+block is never a section title, as in docutils. The block ends at the
+underline, which becomes a transition. A bullet list that ends without a blank
+line is reported as <code>list.bullet-no-blank-line</code>:</p>
+<ul>
+<li><p>Not a title</p>
+</li>
+</ul>
+<hr />
 <p>A section title may only stand at the top level of a document, not inside a
 block quote, a list, a table or a directive's content. One written there is
 reported as <code>heading.unexpected</code>. It still renders, but takes no level from
