@@ -930,6 +930,50 @@ fn test_parse_reads_a_named_external_prefix_on_a_ref() {
 }
 
 #[test]
+fn test_parse_reads_the_std_spelling_of_ref_term_and_option() {
+    // Given / When — Sphinx's `std` domain names all three
+    let reference = only_inline(":std:ref:`install`");
+    let term = only_inline(":std:term:`bytecode`");
+    let option = only_inline(":external:std:option:`-O`");
+
+    // Then
+    assert!(matches!(reference, InlineNode::Reference { target, .. } if target == "install"));
+    assert!(matches!(term, InlineNode::TermReference { term, .. } if term == "bytecode"));
+    assert!(matches!(
+        option,
+        InlineNode::OptionReference {
+            target,
+            inventory: rinx_ast::InventorySelector::ExternalOnly,
+            ..
+        } if target == "-O"
+    ));
+}
+
+#[test]
+fn test_parse_leaves_no_stray_domain_before_a_std_ref() {
+    // Given / When
+    let doc = parse_document("test.rst", "See :std:ref:`install`.");
+
+    // Then
+    let Node::Paragraph { content, .. } = &doc.nodes[0] else {
+        panic!("expected a paragraph, got {:?}", doc.nodes[0]);
+    };
+    assert_eq!(
+        content,
+        &[
+            InlineNode::Text("See ".to_string()),
+            InlineNode::Reference {
+                display: None,
+                target: "install".to_string(),
+                span: Some(at(1, 5, 23)),
+                inventory: rinx_ast::InventorySelector::Any,
+            },
+            InlineNode::Text(".".to_string()),
+        ]
+    );
+}
+
+#[test]
 fn test_parse_reads_an_external_prefix_on_term_and_option_roles() {
     // Given / When
     let term = only_inline(":external:term:`bytecode`");

@@ -35,6 +35,9 @@ incompatible ways.
 
 ### Fixed
 
+- `:std:ref:`, `:std:term:` and `:std:option:`, the `std`-domain spellings
+  Sphinx accepts, are read as the roles they name, and the language server
+  completes their targets. Before, they were left as text.
 - A lone carriage return (classic Mac line endings) ends a line, as in
   docutils and the editor, in documents, included and other read files, and
   `rst_prolog`/`rst_epilog`. Before, `rinx parse` read such a file as one long
