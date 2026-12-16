@@ -100,8 +100,11 @@ pub struct CodeBlock {
     /// `:force:` — the author's assertion that a highlighting failure is
     /// acceptable, which suppresses the render-time diagnostic.
     pub force: bool,
-    /// Where the directive was written, so the renderer can report an unknown
-    /// language or a grammar failure against real source. The second
+    /// The first line of the code written inline (the marker's, for a block
+    /// without any or a `.. literalinclude::`),
+    /// so the renderer can report an unknown language or a grammar failure
+    /// against real source. The `:name:` label is sited at the directive's
+    /// marker instead, through its node's block. The second
     /// `Directive` to carry one, for the same reason `Directive::Math` does:
     /// content that parses can still fail to render.
     #[serde(default, skip_serializing_if = "Option::is_none")]
