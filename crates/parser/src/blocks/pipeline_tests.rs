@@ -135,6 +135,30 @@ fn test_parse_handles_carriage_returns_gracefully() {
 }
 
 #[test]
+fn test_parse_ends_a_line_at_a_lone_carriage_return() {
+    // Given classic Mac line endings, which docutils splits like `\n`
+    let input = "Heading\r=======\r\rPara\rline 2\r\r.. unknown-thing::";
+    // When
+    let (doc, map) = crate::parse_placed("test.rst", input);
+    // Then
+    assert_eq!(doc.nodes.len(), 3);
+    assert_eq!(
+        crate::placed_heading(&doc.nodes[0], &map).2,
+        Some(Span::new(Position::new(1, 1), Position::new(1, 8)))
+    );
+    assert_eq!(
+        crate::unplaced_node(&doc.nodes[1]),
+        Node::paragraph(vec![InlineNode::Text("Para\nline 2".to_string())])
+    );
+    let unknown = doc
+        .diagnostics
+        .iter()
+        .find(|diagnostic| diagnostic.code == DiagnosticCode::DirectiveUnknown)
+        .expect("the unknown directive is reported");
+    assert_eq!(unknown.span.map(|span| span.start.line), Some(7));
+}
+
+#[test]
 fn test_parse_creates_target_node_for_explicit_target() {
     // Given
     let input = ".. _my-target:\n\nSome text.";

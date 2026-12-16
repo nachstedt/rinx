@@ -29,7 +29,8 @@ pub(super) fn parse_spliced(
         return Vec::new();
     };
     let file = diagnostics.intern_source_file(splice.name);
-    let lines: Vec<&str> = splice.text.lines().collect();
+    let text = crate::universal_newlines(splice.text);
+    let lines: Vec<&str> = text.lines().collect();
     parse_blocks(&lines, adornment_order, diagnostics, &ctx.spliced(file))
 }
 
@@ -269,6 +270,35 @@ mod tests {
         assert_eq!(
             located(&document, DiagnosticCode::DirectiveUnknown),
             (Some("epilog.rst"), Position::new(1, 1))
+        );
+    }
+
+    #[test]
+    fn test_a_lone_carriage_return_ends_a_line_of_the_prolog() {
+        // When
+        let document = parse_decorated("\r\r.. nonsense::\r", "Title\n=====\n", "", NO_FILES);
+
+        // Then
+        assert_eq!(
+            located(&document, DiagnosticCode::DirectiveUnknown),
+            (Some("prolog.rst"), Position::new(3, 1))
+        );
+    }
+
+    #[test]
+    fn test_a_lone_carriage_return_ends_a_line_of_an_included_fragment() {
+        // When
+        let document = parse_decorated(
+            "",
+            ".. include:: part.rst\n",
+            "",
+            &[("part.rst", "Fragment.\r\r.. nonsense::\r")],
+        );
+
+        // Then
+        assert_eq!(
+            located(&document, DiagnosticCode::DirectiveUnknown),
+            (Some("part.rst"), Position::new(3, 1))
         );
     }
 

@@ -237,6 +237,6 @@ mod tests {
 
         // Then
         assert_eq!(ctx.default_domain, Domain::C);
-        assert!(ctx.files.load("nowhere.csv", None).is_err());
+        assert!(ctx.load_file("nowhere.csv", None).is_err());
     }
 }

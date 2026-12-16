@@ -167,8 +167,9 @@ pub(crate) enum SectionTitles {
 pub struct ParseCtx<'a> {
     /// The domain a bare (unprefixed) directive or role resolves to.
     pub default_domain: Domain,
-    /// How to read a file named by a directive.
-    pub files: &'a dyn ParseFileLoader,
+    /// How to read a file named by a directive — only ever through
+    /// [`ParseCtx::load_file`], which reads its line endings as the document's.
+    files: &'a dyn ParseFileLoader,
     /// The project's entity meta-model, which is what tells this parse that
     /// `.. req::` is a directive at all.
     ///
@@ -788,6 +789,23 @@ impl<'a> ParseCtx<'a> {
         self.current_file
     }
 
+    /// The file `path` names, read through this parse's loader with its line
+    /// endings written as `\n` ([`crate::universal_newlines`]), so a file
+    /// splits into lines as the document does. `relative_to` is passed to the
+    /// loader as is.
+    ///
+    /// # Errors
+    ///
+    /// The loader's explanation when the file cannot be read.
+    pub fn load_file(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String> {
+        let LoadedFile { id, text } = self.files.load(path, relative_to)?;
+        let text = match crate::universal_newlines(&text) {
+            std::borrow::Cow::Borrowed(_) => text,
+            std::borrow::Cow::Owned(normalized) => normalized,
+        };
+        Ok(LoadedFile { id, text })
+    }
+
     /// The chain of files currently being included, outermost first.
     #[must_use]
     pub(crate) const fn include_stack(&self) -> &'a [String] {
@@ -970,10 +988,32 @@ mod tests {
         let ctx = ParseCtx::with_domain(Domain::Py);
 
         // When
-        let result = ctx.files.load("anything.csv", None);
+        let result = ctx.load_file("anything.csv", None);
 
         // Then
         assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_load_file_writes_the_files_line_endings_as_newlines() {
+        // Given a loader whose every file has classic Mac line endings
+        struct MacFiles;
+        impl ParseFileLoader for MacFiles {
+            fn load(&self, path: &str, _relative_to: Option<&str>) -> Result<LoadedFile, String> {
+                Ok(LoadedFile {
+                    id: path.to_string(),
+                    text: "one\rtwo\r\nthree\r".to_string(),
+                })
+            }
+        }
+        let ctx = ParseCtx::new(Domain::Py, &MacFiles);
+
+        // When
+        let file = ctx.load_file("part.rst", None).expect("read");
+
+        // Then
+        assert_eq!(file.id, "part.rst");
+        assert_eq!(file.text, "one\ntwo\nthree\n");
     }
 
     #[test]

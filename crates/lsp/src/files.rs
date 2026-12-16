@@ -28,7 +28,6 @@ use std::path::{Path, PathBuf};
 
 use rinx_parser::{LoadedFile, ParseFileLoader};
 
-use crate::diagnostics::protocol_line_endings;
 use crate::documents::DocumentStore;
 
 /// What one parse asked its loader for.
@@ -140,7 +139,7 @@ impl ParseFileLoader for WorkspaceFiles<'_> {
         let text = read.map_err(|error| format!("cannot read '{id}': {error}"))?;
         // Lines are counted as the editor counts them, so a position inside
         // the file lands on the line the editor shows.
-        let text = protocol_line_endings(&text).into_owned();
+        let text = rinx_parser::universal_newlines(&text).into_owned();
         reads.texts.insert(resolved, text.clone());
         Ok(LoadedFile { id, text })
     }
