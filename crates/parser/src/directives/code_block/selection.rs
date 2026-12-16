@@ -46,7 +46,7 @@ pub(in crate::directives) struct SelectedText {
 #[derive(Default)]
 pub(in crate::directives) struct Selection {
     /// `:lines:` — a comma-separated list of numbers and `3-5` ranges,
-    /// 1-based, as written.
+    /// either end of which may be left open (`3-`, `-5`), 1-based, as written.
     pub lines: Option<String>,
     /// `:start-line:` — a **0-based** index; the line at it is included.
     pub start_line: Option<usize>,
@@ -134,7 +134,7 @@ impl Selection {
     ) -> Option<(Vec<&'a str>, usize, bool)> {
         let total = all.len();
         if let Some(written) = &self.lines {
-            let numbers = parse_line_list(written, directive, diagnostics, span)?;
+            let numbers = parse_line_list(written, total, directive, diagnostics, span)?;
             let mut kept = Vec::new();
             for number in &numbers {
                 let Some(line) = all.get(number - 1) else {
@@ -242,8 +242,14 @@ fn find_line(
 /// `:lines: 5,1` is a request to show line 5 then line 1 — unlike
 /// `:emphasize-lines:`, which decorates lines the block already has and so
 /// normalizes.
+///
+/// A range may leave either end open, as Sphinx's `parselinenos` allows: `-5`
+/// starts at line 1 and `3-` runs to the file's `total` lines. An open end
+/// never falls below its start, so `9-` on a 5-line file names line 9, which
+/// the caller then reports as past the end, as Sphinx does.
 fn parse_line_list(
     written: &str,
+    total: usize,
     directive: &str,
     diagnostics: &mut Diagnostics,
     span: Option<Span>,
@@ -256,8 +262,25 @@ fn parse_line_list(
         }
         let expanded = match part.split_once('-') {
             Some((first, last)) => {
-                let first = parse_line_number(first, part, directive, diagnostics, span)?;
-                let last = parse_line_number(last, part, directive, diagnostics, span)?;
+                let (first, last) = (first.trim(), last.trim());
+                if first.is_empty() && last.is_empty() {
+                    diagnostics.push(Diagnostic::at(
+                        DiagnosticCode::IncludeInvalidLineRange,
+                        format!("{directive}: :lines: range '{part}' names neither end"),
+                        span,
+                    ));
+                    return None;
+                }
+                let first = if first.is_empty() {
+                    1
+                } else {
+                    parse_line_number(first, part, directive, diagnostics, span)?
+                };
+                let last = if last.is_empty() {
+                    first.max(total)
+                } else {
+                    parse_line_number(last, part, directive, diagnostics, span)?
+                };
                 if last < first {
                     diagnostics.push(Diagnostic::at(
                         DiagnosticCode::IncludeInvalidLineRange,
@@ -331,496 +354,10 @@ pub(in crate::directives) fn check_encoding(
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use rinx_ast::{Position, Span};
-
-    const FILE: &str = "one\ntwo\nthree\nfour\nfive";
-
-    fn a_span() -> Span {
-        Span::new(Position::new(1, 1), Position::new(1, 20))
-    }
-
-    /// Applies `selection` to [`FILE`], returning the text and the collector.
-    fn select(selection: &Selection) -> (Option<SelectedText>, Diagnostics) {
-        let mut diagnostics = Diagnostics::default();
-        let selected = selection.apply(FILE, "literalinclude", &mut diagnostics, Some(a_span()));
-        (selected, diagnostics)
-    }
-
-    fn codes(diagnostics: &Diagnostics) -> Vec<DiagnosticCode> {
-        diagnostics.iter().map(|d| d.code).collect()
-    }
-
-    #[test]
-    fn test_an_empty_selection_is_recognized_as_such() {
-        // Given / When
-        let selection = Selection::default();
-
-        // Then
-        assert!(selection.is_empty());
-    }
-
-    #[test]
-    fn test_a_selection_with_any_option_is_not_empty() {
-        // Given / When
-        let selection = Selection {
-            lines: Some("1".to_string()),
-            ..Selection::default()
-        };
-
-        // Then
-        assert!(!selection.is_empty());
-    }
-
-    #[test]
-    fn test_no_options_selects_the_whole_file() {
-        // Given / When
-        let (selected, diagnostics) = select(&Selection::default());
-
-        // Then
-        let selected = selected.expect("the whole file is a valid selection");
-        assert_eq!(selected.text, FILE);
-        assert_eq!(selected.first_line, NonZeroU32::new(1));
-        assert!(diagnostics.is_empty());
-    }
-
-    #[test]
-    fn test_lines_selects_the_named_lines() {
-        // Given
-        let selection = Selection {
-            lines: Some("2-3".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, _) = select(&selection);
-
-        // Then
-        let selected = selected.expect("a valid range");
-        assert_eq!(selected.text, "two\nthree");
-        assert_eq!(selected.first_line, NonZeroU32::new(2));
-    }
-
-    #[test]
-    fn test_lines_accepts_a_mixed_list() {
-        // Given
-        let selection = Selection {
-            lines: Some("1,3-4".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, _) = select(&selection);
-
-        // Then
-        assert_eq!(selected.expect("a valid list").text, "one\nthree\nfour");
-    }
-
-    #[test]
-    fn test_a_discontinuous_lines_selection_has_no_first_line() {
-        // Given a list with a gap
-        let selection = Selection {
-            lines: Some("1,3".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, _) = select(&selection);
-
-        // Then — `:lineno-match:` cannot number this, and says so rather than
-        // picking one of the two runs.
-        assert_eq!(selected.expect("a valid list").first_line, None);
-    }
-
-    #[test]
-    fn test_lines_past_the_end_of_the_file_is_reported() {
-        // Given
-        let selection = Selection {
-            lines: Some("9".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, diagnostics) = select(&selection);
-
-        // Then
-        assert!(selected.is_none());
-        assert_eq!(
-            codes(&diagnostics),
-            vec![DiagnosticCode::IncludeInvalidLineRange]
-        );
-        assert!(
-            diagnostics[0].message.contains("the file has 5"),
-            "{}",
-            diagnostics[0].message
-        );
-    }
-
-    #[test]
-    fn test_a_backwards_lines_range_is_reported() {
-        // Given
-        let selection = Selection {
-            lines: Some("4-2".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, diagnostics) = select(&selection);
-
-        // Then
-        assert!(selected.is_none());
-        assert_eq!(
-            codes(&diagnostics),
-            vec![DiagnosticCode::IncludeInvalidLineRange]
-        );
-    }
-
-    #[test]
-    fn test_a_non_numeric_lines_entry_is_reported() {
-        // Given
-        let selection = Selection {
-            lines: Some("two".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, diagnostics) = select(&selection);
-
-        // Then
-        assert!(selected.is_none());
-        assert_eq!(
-            codes(&diagnostics),
-            vec![DiagnosticCode::IncludeInvalidLineRange]
-        );
-    }
-
-    #[test]
-    fn test_line_zero_is_reported_rather_than_accepted() {
-        // Given — an author counting from zero, which reST never does
-        let selection = Selection {
-            lines: Some("0".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, diagnostics) = select(&selection);
-
-        // Then
-        assert!(selected.is_none());
-        assert_eq!(
-            codes(&diagnostics),
-            vec![DiagnosticCode::IncludeInvalidLineRange]
-        );
-    }
-
-    #[test]
-    fn test_start_line_and_end_line_are_zero_based_and_end_exclusive() {
-        // Given docutils' pair, which indexes from zero unlike everything else
-        let selection = Selection {
-            start_line: Some(1),
-            end_line: Some(3),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, _) = select(&selection);
-
-        // Then — indices 1 and 2, which an author reads as lines 2 and 3
-        let selected = selected.expect("a valid range");
-        assert_eq!(selected.text, "two\nthree");
-        assert_eq!(selected.first_line, NonZeroU32::new(2));
-    }
-
-    #[test]
-    fn test_an_end_line_past_the_file_is_clamped_rather_than_reported() {
-        // Given — docutils treats this as "to the end", not as a mistake
-        let selection = Selection {
-            start_line: Some(3),
-            end_line: Some(99),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, diagnostics) = select(&selection);
-
-        // Then
-        assert_eq!(selected.expect("a valid range").text, "four\nfive");
-        assert!(diagnostics.is_empty());
-    }
-
-    #[test]
-    fn test_a_start_line_past_the_file_is_reported() {
-        // Given
-        let selection = Selection {
-            start_line: Some(99),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, diagnostics) = select(&selection);
-
-        // Then
-        assert!(selected.is_none());
-        assert_eq!(
-            codes(&diagnostics),
-            vec![DiagnosticCode::IncludeInvalidLineRange]
-        );
-    }
-
-    #[test]
-    fn test_an_end_line_before_the_start_line_is_reported() {
-        // Given
-        let selection = Selection {
-            start_line: Some(3),
-            end_line: Some(1),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, diagnostics) = select(&selection);
-
-        // Then
-        assert!(selected.is_none());
-        assert_eq!(
-            codes(&diagnostics),
-            vec![DiagnosticCode::IncludeInvalidLineRange]
-        );
-    }
-
-    #[test]
-    fn test_start_after_begins_below_the_matching_line() {
-        // Given
-        let selection = Selection {
-            start_after: Some("two".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, _) = select(&selection);
-
-        // Then — the marker line itself stays out
-        let selected = selected.expect("a valid selection");
-        assert_eq!(selected.text, "three\nfour\nfive");
-        assert_eq!(selected.first_line, NonZeroU32::new(3));
-    }
-
-    #[test]
-    fn test_start_at_begins_on_the_matching_line() {
-        // Given
-        let selection = Selection {
-            start_at: Some("two".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, _) = select(&selection);
-
-        // Then — unlike `:start-after:`, the marker is kept
-        assert_eq!(
-            selected.expect("a valid selection").text,
-            "two\nthree\nfour\nfive"
-        );
-    }
-
-    #[test]
-    fn test_end_before_stops_above_the_matching_line() {
-        // Given
-        let selection = Selection {
-            end_before: Some("four".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, _) = select(&selection);
-
-        // Then
-        assert_eq!(selected.expect("a valid selection").text, "one\ntwo\nthree");
-    }
-
-    #[test]
-    fn test_end_at_stops_below_the_matching_line() {
-        // Given
-        let selection = Selection {
-            end_at: Some("four".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, _) = select(&selection);
-
-        // Then
-        assert_eq!(
-            selected.expect("a valid selection").text,
-            "one\ntwo\nthree\nfour"
-        );
-    }
-
-    #[test]
-    fn test_start_after_and_end_before_bracket_a_region() {
-        // Given the shape a marked-up example file is written for
-        let selection = Selection {
-            start_after: Some("one".to_string()),
-            end_before: Some("five".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, _) = select(&selection);
-
-        // Then
-        assert_eq!(selected.expect("a valid region").text, "two\nthree\nfour");
-    }
-
-    #[test]
-    fn test_unmatched_start_after_text_is_reported() {
-        // Given a marker that is not in the file — usually a typo
-        let selection = Selection {
-            start_after: Some("nowhere".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, diagnostics) = select(&selection);
-
-        // Then — reported, not silently answered with nothing
-        assert!(selected.is_none());
-        assert_eq!(
-            codes(&diagnostics),
-            vec![DiagnosticCode::IncludeTextNotFound]
-        );
-        assert!(
-            diagnostics[0].message.contains("nowhere"),
-            "{}",
-            diagnostics[0].message
-        );
-        assert!(
-            diagnostics[0].message.contains(":start-after:"),
-            "{}",
-            diagnostics[0].message
-        );
-    }
-
-    #[test]
-    fn test_unmatched_end_before_text_is_reported() {
-        // Given
-        let selection = Selection {
-            end_before: Some("nowhere".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, diagnostics) = select(&selection);
-
-        // Then
-        assert!(selected.is_none());
-        assert_eq!(
-            codes(&diagnostics),
-            vec![DiagnosticCode::IncludeTextNotFound]
-        );
-    }
-
-    #[test]
-    fn test_text_bounds_search_only_what_the_line_options_kept() {
-        // Given a marker that exists in the file but not in the kept range
-        let selection = Selection {
-            lines: Some("1-2".to_string()),
-            start_after: Some("four".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, diagnostics) = select(&selection);
-
-        // Then — the narrowing happens first, so this is honestly not found
-        assert!(selected.is_none());
-        assert_eq!(
-            codes(&diagnostics),
-            vec![DiagnosticCode::IncludeTextNotFound]
-        );
-    }
-
-    #[test]
-    fn test_bounds_that_cross_select_nothing_and_are_reported() {
-        // Given an end above the start
-        let selection = Selection {
-            start_after: Some("four".to_string()),
-            end_before: Some("two".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, diagnostics) = select(&selection);
-
-        // Then
-        assert!(selected.is_none());
-        assert_eq!(
-            codes(&diagnostics),
-            vec![DiagnosticCode::IncludeEmptySelection]
-        );
-    }
-
-    #[test]
-    fn test_start_after_on_the_last_line_selects_nothing_and_is_reported() {
-        // Given a marker with no lines below it
-        let selection = Selection {
-            start_after: Some("five".to_string()),
-            ..Selection::default()
-        };
-
-        // When
-        let (selected, diagnostics) = select(&selection);
-
-        // Then
-        assert!(selected.is_none());
-        assert_eq!(
-            codes(&diagnostics),
-            vec![DiagnosticCode::IncludeEmptySelection]
-        );
-        assert!(
-            diagnostics[0].message.contains("which has 5"),
-            "{}",
-            diagnostics[0].message
-        );
-    }
-
-    #[test]
-    fn test_check_encoding_accepts_utf8_and_its_subsets() {
-        // Given / When / Then
-        for encoding in ["utf-8", "UTF-8", "utf8", "ascii", "us-ascii"] {
-            let mut diagnostics = Diagnostics::default();
-            assert!(
-                check_encoding(Some(encoding), "include", &mut diagnostics, Some(a_span())),
-                "{encoding} should be accepted"
-            );
-            assert!(diagnostics.is_empty());
-        }
-    }
-
-    #[test]
-    fn test_check_encoding_accepts_an_absent_option() {
-        // Given / When
-        let mut diagnostics = Diagnostics::default();
-        let accepted = check_encoding(None, "include", &mut diagnostics, Some(a_span()));
-
-        // Then
-        assert!(accepted);
-        assert!(diagnostics.is_empty());
-    }
-
-    #[test]
-    fn test_check_encoding_reports_anything_else() {
-        // Given
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        let accepted = check_encoding(Some("latin-1"), "include", &mut diagnostics, Some(a_span()));
-
-        // Then
-        assert!(!accepted);
-        assert_eq!(
-            codes(&diagnostics),
-            vec![DiagnosticCode::IncludeEncodingUnsupported]
-        );
-    }
-}
+mod encoding_tests;
+#[cfg(test)]
+mod line_tests;
+#[cfg(test)]
+mod test_support;
+#[cfg(test)]
+mod text_bounds_tests;

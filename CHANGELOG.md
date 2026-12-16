@@ -35,6 +35,8 @@ incompatible ways.
 
 ### Fixed
 
+- `.. literalinclude::`'s `:lines:` accepts open-ended ranges (`3-`, `-5`),
+  as Sphinx does.
 - A role glued to the word before it (``word:func:`x` ``) or escaped
   (``\:func:`x` ``) is no longer read as a role, and a phrase reference glued
   to a word (``word`text`_``) no longer as a link: as in docutils, they stay
