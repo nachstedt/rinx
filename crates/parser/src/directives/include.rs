@@ -35,7 +35,8 @@ use crate::directives::options::{
 };
 use crate::headings::Adornment;
 
-use super::code_block::{Selection, check_encoding, expand_tabs};
+use super::code_block::{Selection, check_encoding};
+use crate::tab_expansion::expand_tabs;
 
 /// The directive name, used throughout this module's diagnostics.
 const DIRECTIVE: &str = "include";
@@ -158,10 +159,16 @@ pub(in crate::directives) fn parse_include(
         )];
     }
 
-    let text = options
+    // The fragment is parsed with its tabs expanded, but the tabs' places are
+    // kept, so a position inside it is still told in the file's own
+    // characters.
+    let expansion = options
         .tab_width
-        .map_or_else(|| file.text.clone(), |width| expand_tabs(&file.text, width));
-    let Some((text, first_line)) = select(&options, &text, diagnostics, span) else {
+        .map(|width| expand_tabs(&file.text, width));
+    let text = expansion
+        .as_ref()
+        .map_or(file.text.as_str(), |expansion| expansion.text.as_str());
+    let Some((text, first_line)) = select(&options, text, diagnostics, span) else {
         return vec![contributed_nothing(argument, body_lines)];
     };
 
@@ -183,9 +190,12 @@ pub(in crate::directives) fn parse_include(
     });
     let mut stack: Vec<String> = ctx.include_stack().to_vec();
     stack.push(file.id.clone());
-    let included_ctx = ctx
+    let mut included_ctx = ctx
         .included(file_id, &file.id, &stack)
         .nested(first_line - 1, 0);
+    if let Some(expansion) = &expansion {
+        included_ctx = included_ctx.with_tab_columns(&expansion.columns);
+    }
     let lines: Vec<&str> = text.lines().collect();
     parse_blocks(&lines, adornment_order, diagnostics, &included_ctx)
 }
@@ -998,6 +1008,44 @@ mod tests {
 
         // Then
         assert_eq!(paragraphs(&document.nodes), vec!["Text.".to_string()]);
+    }
+
+    #[test]
+    fn test_a_diagnostic_after_an_expanded_tab_reports_its_column_in_the_file() {
+        // Given a fragment whose undefined substitution follows a tab, which
+        // `:tab-width: 8` widens to eight spaces before parsing
+        let document = parse_document(
+            &[("tab.rst", "\t|nosub|\n")],
+            ".. include:: tab.rst\n   :tab-width: 8\n",
+        );
+
+        // When
+        let span = document.diagnostics[0]
+            .span
+            .expect("a positioned diagnostic");
+
+        // Then — characters 2 to 8 of the file, not of the expanded text
+        assert_eq!(
+            (span.start.line, span.start.column, span.end.column),
+            (1, 2, 9)
+        );
+    }
+
+    #[test]
+    fn test_a_diagnostic_after_an_expanded_tab_in_a_selection_reports_its_file_column() {
+        // Given a selection starting below a line that has a tab of its own
+        let document = parse_document(
+            &[("tab.rst", "skip\tthis\n\n\t|nosub|\n")],
+            ".. include:: tab.rst\n   :tab-width: 4\n   :start-line: 2\n",
+        );
+
+        // When
+        let span = document.diagnostics[0]
+            .span
+            .expect("a positioned diagnostic");
+
+        // Then — the map is keyed by the file's own lines
+        assert_eq!((span.start.line, span.start.column), (3, 2));
     }
 
     #[test]

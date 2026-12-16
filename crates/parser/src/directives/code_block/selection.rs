@@ -330,43 +330,6 @@ pub(in crate::directives) fn check_encoding(
     false
 }
 
-/// Replaces each tab with enough spaces to reach the next multiple of `width`.
-///
-/// docutils' `:tab-width:`. A negative width means "leave tabs alone", which is
-/// how docutils spells the opt-out, so it is a signed value rather than a
-/// `usize` that would have to invent a sentinel.
-pub(in crate::directives) fn expand_tabs(text: &str, width: i32) -> String {
-    // A non-positive width is docutils' "leave tabs alone", so the conversion
-    // below cannot fail — but it is written fallibly rather than cast, since a
-    // silent wrap here would pad every line to four billion columns.
-    let Ok(width) = usize::try_from(width) else {
-        return text.to_string();
-    };
-    if width == 0 {
-        return text.to_string();
-    }
-    let mut out = String::with_capacity(text.len());
-    for line in text.lines() {
-        let mut column = 0;
-        for character in line.chars() {
-            if character == '\t' {
-                let spaces = width - (column % width);
-                out.extend(std::iter::repeat_n(' ', spaces));
-                column += spaces;
-            } else {
-                out.push(character);
-                column += 1;
-            }
-        }
-        out.push('\n');
-    }
-    // `lines()` dropped the final newline; restore only what was there.
-    if !text.ends_with('\n') {
-        out.pop();
-    }
-    out
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -859,50 +822,5 @@ mod tests {
             codes(&diagnostics),
             vec![DiagnosticCode::IncludeEncodingUnsupported]
         );
-    }
-
-    #[test]
-    fn test_expand_tabs_pads_to_the_next_tab_stop() {
-        // Given / When — not a fixed number of spaces, but to the next stop
-        let expanded = expand_tabs("a\tb", 4);
-
-        // Then
-        assert_eq!(expanded, "a   b");
-    }
-
-    #[test]
-    fn test_expand_tabs_restarts_the_column_count_each_line() {
-        // Given / When
-        let expanded = expand_tabs("ab\tc\nabc\td", 4);
-
-        // Then
-        assert_eq!(expanded, "ab  c\nabc d");
-    }
-
-    #[test]
-    fn test_expand_tabs_of_a_negative_width_leaves_tabs_alone() {
-        // Given — docutils' opt-out spelling
-        let expanded = expand_tabs("a\tb", -1);
-
-        // Then
-        assert_eq!(expanded, "a\tb");
-    }
-
-    #[test]
-    fn test_expand_tabs_keeps_a_trailing_newline() {
-        // Given / When
-        let expanded = expand_tabs("a\tb\n", 4);
-
-        // Then
-        assert_eq!(expanded, "a   b\n");
-    }
-
-    #[test]
-    fn test_expand_tabs_does_not_add_a_trailing_newline() {
-        // Given / When
-        let expanded = expand_tabs("a\tb", 4);
-
-        // Then
-        assert!(!expanded.ends_with('\n'));
     }
 }

@@ -33,7 +33,8 @@ use super::emphasize::resolve_emphasize_lines;
 use super::options::{
     CodeBlockOptions, CommonCodeOption, SphinxCodeOption, read_common_option, read_sphinx_option,
 };
-use super::selection::{Selection, check_encoding, expand_tabs};
+use super::selection::{Selection, check_encoding};
+use crate::tab_expansion::expand_tabs;
 
 /// The directive name, used throughout this module's diagnostics.
 const DIRECTIVE: &str = "literalinclude";
@@ -294,9 +295,10 @@ fn read_content(
         });
     }
 
-    let text = options
-        .tab_width
-        .map_or_else(|| file.text.clone(), |width| expand_tabs(&file.text, width));
+    let text = options.tab_width.map_or_else(
+        || file.text.clone(),
+        |width| expand_tabs(&file.text, width).text,
+    );
     if options.selection.is_empty() {
         return Some(ReadContent {
             text: text.trim_end_matches('\n').to_string(),
