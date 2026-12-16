@@ -557,9 +557,11 @@ its <code>deps</code>. Fails a Bazel build as an undeclared entry does, since th
 pattern is expanded against the declared documents.</p>
 <h2 id="target">target</h2>
 <h3 id="target-duplicate-name">target.duplicate-name</h3>
-<p>A label, <code>:name:</code> or other <code>:ref:</code> target another document defines too.
-Neither is a target until one is renamed: whichever won would depend on the
-order the documents were read in.</p>
+<p>A label, <code>:name:</code> or other <code>:ref:</code> target another document defines too, or
+an explicit target name — a label, <code>:name:</code>, external target or embedded
+<code>`text &lt;url&gt;`_</code> — its own document gives two meanings. Neither is a target
+until one is renamed: whichever won would depend on the order the definitions
+were read in. Repeating one URL under one name is fine.</p>
 <h2 id="glossary">glossary</h2>
 <h3 id="glossary-duplicate-term">glossary.duplicate-term</h3>
 <p>A glossary term another document defines too. Neither definition is reached by

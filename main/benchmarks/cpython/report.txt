@@ -108,6 +108,7 @@ substitution.undefined: 23
 directive.unsupported-option: 17
 block-quote.unindent-no-blank-line: 4
 list.enumerated-start-not-one: 4
+target.duplicate-name: 2
 default-role.unknown-role: 1
 table.grid.inconsistent-column-boundary: 1
 
@@ -118,16 +119,18 @@ link.type-mismatch: 220
 link.broken-anonymous: 180
 c-decl.unparsed: 108
 option.malformed-spec: 63
-link.broken-hyperlink: 36
 interpreted.unknown-role: 34
-link.broken-ref: 33
+link.broken-hyperlink: 34
 substitution.undefined: 23
 directive.unsupported-option: 17
 link.broken-term: 8
 code-block.unknown-language: 7
 list.enumerated-start-not-one: 4
+link.broken-ref: 4
 block-quote.unindent-no-blank-line: 4
 conf.modified-setting: 2
+target.duplicate-name: 2
+link.ambiguous-target: 2
 conf.unread-setting: 1
 toctree.duplicate-entry: 1
 table.grid.inconsistent-column-boundary: 1

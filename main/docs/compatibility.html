@@ -336,7 +336,7 @@ the label; Sphinx warns.</p>
 <tr>
 <td><p>Named and anonymous hyperlink references</p>
 </td>
-<td><p>🔶</p>
+<td><p>✅ ℹ️</p>
 </td>
 <td><ul>
 <li><p>A named reference resolves within its own document, as in docutils:
@@ -346,8 +346,13 @@ against its external targets, labels and section titles.</p>
 aliases (<code>&lt;name_&gt;</code>), targets may be indirect (<code>.. _a: b_</code>), and
 the text of `` <a href="uri">text</a> `` names a target, all as in docutils.</p>
 </li>
-<li><p>A name given two different targets in one document links nowhere, but
-is not yet reported as docutils' "Duplicate explicit target name".</p>
+<li><p>A name one document gives two meanings — two labels, a label and a
+<code>:name:</code>, or two different URLs — is reported as
+<code>target.duplicate-name</code> at the later definition, as docutils'
+"Duplicate explicit target name". Neither definition is a target:
+<code>name_</code> and <code>:ref:</code> report <code>link.ambiguous-target</code> rather than
+link the last one, as Sphinx does for a duplicate label. Only the
+first definition writes its anchor <code>id</code>.</p>
 </li>
 </ul>
 </td>

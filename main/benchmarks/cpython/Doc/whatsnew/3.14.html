@@ -1264,11 +1264,11 @@ introduced by <a href="3.14.html#whatsnew314-multiple-interpreters">PEP 734</a>.
 </ul>
 <a id="whatsnew314-concurrent-futures-start-method"></a>
 <ul>
-<li><p>On Unix platforms other than macOS, <a href="#multiprocessing-start-method-forkserver" class="broken-link">'forkserver'</a> is now the default <a href="../library/multiprocessing.html#multiprocessing-start-methods">start
+<li><p>On Unix platforms other than macOS, <a href="../library/multiprocessing.html#multiprocessing-start-method-forkserver">'forkserver'</a> is now the default <a href="../library/multiprocessing.html#multiprocessing-start-methods">start
 method</a> for
 <a class="reference internal" href="../library/concurrent.futures.html#py:class:concurrent.futures.ProcessPoolExecutor"><code class="xref py class docutils literal">ProcessPoolExecutor</code></a>
-(replacing <a href="#multiprocessing-start-method-fork" class="broken-link">'fork'</a>).
-This change does not affect Windows or macOS, where <a href="#multiprocessing-start-method-spawn" class="broken-link">'spawn'</a> remains the default start method.</p>
+(replacing <a href="../library/multiprocessing.html#multiprocessing-start-method-fork">'fork'</a>).
+This change does not affect Windows or macOS, where <a href="../library/multiprocessing.html#multiprocessing-start-method-spawn">'spawn'</a> remains the default start method.</p>
 <p>If the threading incompatible <em>fork</em> method is required, you must explicitly
 request it by supplying a multiprocessing context <em>mp_context</em> to
 <a class="reference internal" href="../library/concurrent.futures.html#py:class:concurrent.futures.ProcessPoolExecutor"><code class="xref py class docutils literal">ProcessPoolExecutor</code></a>.</p>
@@ -1733,10 +1733,10 @@ and by Hugo van Kemenade in 89416, 85957, and 129965.)</p>
 <h3 id="multiprocessing">multiprocessing</h3>
 <a id="whatsnew314-multiprocessing-start-method"></a>
 <ul>
-<li><p>On Unix platforms other than macOS, <a href="#multiprocessing-start-method-forkserver" class="broken-link">'forkserver'</a> is now the default <a href="../library/multiprocessing.html#multiprocessing-start-methods">start
+<li><p>On Unix platforms other than macOS, <a href="../library/multiprocessing.html#multiprocessing-start-method-forkserver">'forkserver'</a> is now the default <a href="../library/multiprocessing.html#multiprocessing-start-methods">start
 method</a>
-(replacing <a href="#multiprocessing-start-method-fork" class="broken-link">'fork'</a>).
-This change does not affect Windows or macOS, where <a href="#multiprocessing-start-method-spawn" class="broken-link">'spawn'</a> remains the default start method.</p>
+(replacing <a href="../library/multiprocessing.html#multiprocessing-start-method-fork">'fork'</a>).
+This change does not affect Windows or macOS, where <a href="../library/multiprocessing.html#multiprocessing-start-method-spawn">'spawn'</a> remains the default start method.</p>
 <p>If the threading incompatible <em>fork</em> method is required, you must explicitly
 request it via a context from <a class="reference internal" href="../library/multiprocessing.html#py:function:multiprocessing.get_context"><code class="xref py function docutils literal">get_context</code></a> (preferred)
 or change the default via <a class="reference internal" href="../library/multiprocessing.html#py:function:multiprocessing.set_start_method"><code class="xref py function docutils literal">set_start_method</code></a>.</p>
@@ -4167,7 +4167,7 @@ and <a class="reference internal" href="../library/concurrent.futures.html#py:cl
 <p>If you encounter <a class="reference internal" href="../library/exceptions.html#py:exception:NameError"><code class="xref py exception docutils literal">NameError</code></a>s or pickling errors coming out of
 <a class="reference internal" href="../library/multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> or <a class="reference internal" href="../library/concurrent.futures.html#py:module:concurrent.futures" title="concurrent.futures: Execute computations concurrently using threads or processes."><code class="xref py module docutils literal">concurrent.futures</code></a>, see the
 <a href="../library/multiprocessing.html#multiprocessing-programming-forkserver">forkserver restrictions</a>.</p>
-<p>This change does not affect Windows or macOS, where <a href="#multiprocessing-start-method-spawn" class="broken-link">'spawn'</a> remains the default start method.</p>
+<p>This change does not affect Windows or macOS, where <a href="../library/multiprocessing.html#multiprocessing-start-method-spawn">'spawn'</a> remains the default start method.</p>
 </li>
 <li><p><a href="#" class="broken-link"><code class="xref py class docutils literal">functools.partial</code></a> is now a method descriptor.
 Wrap it in <a class="reference internal" href="../library/functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod</code></a> if you want to preserve the old behavior.
