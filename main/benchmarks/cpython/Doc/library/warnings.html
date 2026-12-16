@@ -454,7 +454,7 @@ the user of some condition in a program, where that condition (normally) doesn't
 warrant raising an exception and terminating the program.  For example, one
 might want to issue a warning when a program uses an obsolete module.</p>
 <p>Python programmers issue warnings by calling the <a class="reference internal" href="warnings.html#py:function:warnings.warn"><code class="xref py function docutils literal">warn</code></a> function defined
-in this module.  (C programmers use <a class="reference internal" href="../c-api/exceptions.html#c:function:pyerr_warnex"><code class="xref c function docutils literal">PyErr_WarnEx</code></a>; see
+in this module.  (C programmers use <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_WarnEx"><code class="xref c function docutils literal">PyErr_WarnEx</code></a>; see
 <a href="../c-api/exceptions.html#exceptionhandling">Exception Handling</a> for details).</p>
 <p>Warning messages are normally written to <a class="reference internal" href="sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a>, but their disposition
 can be changed flexibly, from ignoring all warnings to turning them into
@@ -474,7 +474,7 @@ message by calling <a class="reference internal" href="warnings.html#py:function
 custom implementations.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="logging.html#py:function:logging.capturewarnings"><code class="xref py function docutils literal">logging.captureWarnings</code></a> allows you to handle all warnings with
+<p><a class="reference internal" href="logging.html#py:function:logging.captureWarnings"><code class="xref py function docutils literal">logging.captureWarnings</code></a> allows you to handle all warnings with
 the standard logging infrastructure.</p>
 </div>
 <a id="warning-categories"></a>
@@ -486,7 +486,7 @@ This categorization is useful to be able to filter out groups of warnings.</p>
 documented here, because conceptually they belong to the warnings mechanism.</p>
 <p>User code can define additional warning categories by subclassing one of the
 standard warning categories.  A warning category must always be a subclass of
-the <a class="reference internal" href="exceptions.html#py:exception:warning"><code class="xref py exception docutils literal">Warning</code></a> class.</p>
+the <a class="reference internal" href="exceptions.html#py:exception:Warning"><code class="xref py exception docutils literal">Warning</code></a> class.</p>
 <p>The following warnings category classes are currently defined:</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'tabularcolumns'</p>
@@ -503,21 +503,21 @@ the <a class="reference internal" href="exceptions.html#py:exception:warning"><c
 </thead>
 <tbody>
 <tr>
-<td><p><a class="reference internal" href="exceptions.html#py:exception:warning"><code class="xref py exception docutils literal">Warning</code></a></p>
+<td><p><a class="reference internal" href="exceptions.html#py:exception:Warning"><code class="xref py exception docutils literal">Warning</code></a></p>
 </td>
 <td><p>This is the base class of all warning
 category classes.  It is a subclass of
-<a class="reference internal" href="exceptions.html#py:exception:exception"><code class="xref py exception docutils literal">Exception</code></a>.</p>
+<a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="exceptions.html#py:exception:userwarning"><code class="xref py exception docutils literal">UserWarning</code></a></p>
+<td><p><a class="reference internal" href="exceptions.html#py:exception:UserWarning"><code class="xref py exception docutils literal">UserWarning</code></a></p>
 </td>
 <td><p>The default category for <a class="reference internal" href="warnings.html#py:function:warnings.warn"><code class="xref py function docutils literal">warn</code></a>.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a></p>
+<td><p><a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a></p>
 </td>
 <td><p>Base category for warnings about deprecated
 features when those warnings are intended for
@@ -526,7 +526,7 @@ unless triggered by code in <code>__main__</code>).</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="exceptions.html#py:exception:syntaxwarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a></p>
+<td><p><a class="reference internal" href="exceptions.html#py:exception:SyntaxWarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a></p>
 </td>
 <td><p>Base category for warnings about dubious
 syntactic features (typically emitted when
@@ -535,14 +535,14 @@ may not be suppressed by runtime filters)</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="exceptions.html#py:exception:runtimewarning"><code class="xref py exception docutils literal">RuntimeWarning</code></a></p>
+<td><p><a class="reference internal" href="exceptions.html#py:exception:RuntimeWarning"><code class="xref py exception docutils literal">RuntimeWarning</code></a></p>
 </td>
 <td><p>Base category for warnings about dubious
 runtime features.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="exceptions.html#py:exception:futurewarning"><code class="xref py exception docutils literal">FutureWarning</code></a></p>
+<td><p><a class="reference internal" href="exceptions.html#py:exception:FutureWarning"><code class="xref py exception docutils literal">FutureWarning</code></a></p>
 </td>
 <td><p>Base category for warnings about deprecated
 features when those warnings are intended for
@@ -551,7 +551,7 @@ Python.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="exceptions.html#py:exception:pendingdeprecationwarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a></p>
+<td><p><a class="reference internal" href="exceptions.html#py:exception:PendingDeprecationWarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a></p>
 </td>
 <td><p>Base category for warnings about features
 that will be deprecated in the future
@@ -559,7 +559,7 @@ that will be deprecated in the future
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="exceptions.html#py:exception:importwarning"><code class="xref py exception docutils literal">ImportWarning</code></a></p>
+<td><p><a class="reference internal" href="exceptions.html#py:exception:ImportWarning"><code class="xref py exception docutils literal">ImportWarning</code></a></p>
 </td>
 <td><p>Base category for warnings triggered during
 the process of importing a module (ignored by
@@ -567,21 +567,21 @@ default).</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="exceptions.html#py:exception:unicodewarning"><code class="xref py exception docutils literal">UnicodeWarning</code></a></p>
+<td><p><a class="reference internal" href="exceptions.html#py:exception:UnicodeWarning"><code class="xref py exception docutils literal">UnicodeWarning</code></a></p>
 </td>
 <td><p>Base category for warnings related to
 Unicode.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="exceptions.html#py:exception:byteswarning"><code class="xref py exception docutils literal">BytesWarning</code></a></p>
+<td><p><a class="reference internal" href="exceptions.html#py:exception:BytesWarning"><code class="xref py exception docutils literal">BytesWarning</code></a></p>
 </td>
 <td><p>Base category for warnings related to
 <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> and <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="exceptions.html#py:exception:resourcewarning"><code class="xref py exception docutils literal">ResourceWarning</code></a></p>
+<td><p><a class="reference internal" href="exceptions.html#py:exception:ResourceWarning"><code class="xref py exception docutils literal">ResourceWarning</code></a></p>
 </td>
 <td><p>Base category for warnings related to
 resource usage (ignored by default).</p>
@@ -591,7 +591,7 @@ resource usage (ignored by default).</p>
 </table>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>Previously <a class="reference internal" href="exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> and <a class="reference internal" href="exceptions.html#py:exception:futurewarning"><code class="xref py exception docutils literal">FutureWarning</code></a> were
+<p>Previously <a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> and <a class="reference internal" href="exceptions.html#py:exception:FutureWarning"><code class="xref py exception docutils literal">FutureWarning</code></a> were
 distinguished based on whether a feature was being removed entirely or
 changing its behaviour. They are now distinguished based on their
 intended audience and the way they're handled by the default warnings
@@ -669,16 +669,16 @@ warnings, regardless of location</p>
 </table>
 </li>
 <li><p><em>message</em> is a string containing a regular expression that the start of
-the warning message must match, case-insensitively.  In <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-w"><code class="xref std cmdoption docutils literal">-W</code></a> and
+the warning message must match, case-insensitively.  In <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W</code></a> and
 :envvar:`PYTHONWARNINGS`, <em>message</em> is a literal string that the start of the
 warning message must contain (case-insensitively), ignoring any whitespace at
 the start or end of <em>message</em>.</p>
 </li>
-<li><p><em>category</em> is a class (a subclass of <a class="reference internal" href="exceptions.html#py:exception:warning"><code class="xref py exception docutils literal">Warning</code></a>) of which the warning
+<li><p><em>category</em> is a class (a subclass of <a class="reference internal" href="exceptions.html#py:exception:Warning"><code class="xref py exception docutils literal">Warning</code></a>) of which the warning
 category must be a subclass in order to match.</p>
 </li>
 <li><p><em>module</em> is a string containing a regular expression that the start of the
-fully qualified module name must match, case-sensitively.  In <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-w"><code class="xref std cmdoption docutils literal">-W</code></a> and
+fully qualified module name must match, case-sensitively.  In <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W</code></a> and
 :envvar:`PYTHONWARNINGS`, <em>module</em> is a literal string that the
 fully qualified module name must be equal to (case-sensitively), ignoring any
 whitespace at the start or end of <em>module</em>.</p>
@@ -687,7 +687,7 @@ whitespace at the start or end of <em>module</em>.</p>
 match, or <code>0</code> to match all line numbers.</p>
 </li>
 </ul>
-<p>Since the <a class="reference internal" href="exceptions.html#py:exception:warning"><code class="xref py exception docutils literal">Warning</code></a> class is derived from the built-in <a class="reference internal" href="exceptions.html#py:exception:exception"><code class="xref py exception docutils literal">Exception</code></a>
+<p>Since the <a class="reference internal" href="exceptions.html#py:exception:Warning"><code class="xref py exception docutils literal">Warning</code></a> class is derived from the built-in <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>
 class, to turn a warning into an error we simply raise <code>category(message)</code>.</p>
 <p>If a warning is reported and doesn't match any registered filter then the
 "default" action is applied (hence its name).</p>
@@ -704,7 +704,7 @@ class, to turn a warning into an error we simply raise <code>category(message)</
 </ul>
 <a id="describing-warning-filters"></a>
 <h3 id="describing-warning-filters">Describing Warning Filters</h3>
-<p>The warnings filter is initialized by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-w"><code class="xref std cmdoption docutils literal">-W</code></a> options passed to the Python
+<p>The warnings filter is initialized by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W</code></a> options passed to the Python
 interpreter command line and the :envvar:`PYTHONWARNINGS` environment variable.
 The interpreter saves the arguments for all supplied entries without
 interpretation in <a class="reference internal" href="sys.html#py:data:sys.warnoptions"><code class="xref py data docutils literal">sys.warnoptions</code></a>; the <a class="reference internal" href="warnings.html#py:module:warnings" title="warnings: Issue warning messages and control their disposition."><code class="xref py module docutils literal">warnings</code></a> module parses these
@@ -740,7 +740,7 @@ Some examples:</p>
 <a id="default-warning-filter"></a>
 <h3 id="default-warning-filter">Default Warning Filter</h3>
 <p>By default, Python installs several warning filters, which can be overridden by
-the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-w"><code class="xref std cmdoption docutils literal">-W</code></a> command-line option, the :envvar:`PYTHONWARNINGS` environment
+the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W</code></a> command-line option, the :envvar:`PYTHONWARNINGS` environment
 variable and calls to <a class="reference internal" href="warnings.html#py:function:warnings.filterwarnings"><code class="xref py function docutils literal">filterwarnings</code></a>.</p>
 <p>In regular release builds, the default warning filter has the following entries
 (in order of precedence):</p>
@@ -753,17 +753,17 @@ variable and calls to <a class="reference internal" href="warnings.html#py:funct
 <p>In a <a href="../using/configure.html#debug-build">debug build</a>, the list of default warning filters is empty.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
-<p><a class="reference internal" href="exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> is now ignored by default in addition to
-<a class="reference internal" href="exceptions.html#py:exception:pendingdeprecationwarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a>.</p>
+<p><a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> is now ignored by default in addition to
+<a class="reference internal" href="exceptions.html#py:exception:PendingDeprecationWarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p><a class="reference internal" href="exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> is once again shown by default when triggered
+<p><a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> is once again shown by default when triggered
 directly by code in <code>__main__</code>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p><a class="reference internal" href="exceptions.html#py:exception:byteswarning"><code class="xref py exception docutils literal">BytesWarning</code></a> no longer appears in the default filter list and is
+<p><a class="reference internal" href="exceptions.html#py:exception:BytesWarning"><code class="xref py exception docutils literal">BytesWarning</code></a> no longer appears in the default filter list and is
 instead configured via <a class="reference internal" href="sys.html#py:data:sys.warnoptions"><code class="xref py data docutils literal">sys.warnoptions</code></a> when <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-b"><code class="xref std cmdoption docutils literal">-b</code></a> is specified
 twice.</p>
 </div>
@@ -792,7 +792,7 @@ like:</p>
 </span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">environ</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">PYTHONWARNINGS<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">default<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Also affect subprocesses</span></span></pre></div>
 <p>Finally, developers of interactive shells that run user code in a namespace
-other than <code>__main__</code> are advised to ensure that <a class="reference internal" href="exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>
+other than <code>__main__</code> are advised to ensure that <a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>
 messages are made visible by default, using code like the following (where
 <code>user_ns</code> is the module used to execute code entered interactively):</p>
 <div class="highlight hl-code"><pre>
@@ -877,7 +877,7 @@ entries from the warnings list before each new operation).</p>
 <h2 id="updating-code-for-new-versions-of-dependencies">Updating Code For New Versions of Dependencies</h2>
 <p>Warning categories that are primarily of interest to Python developers (rather
 than end users of applications written in Python) are ignored by default.</p>
-<p>Notably, this "ignored by default" list includes <a class="reference internal" href="exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>
+<p>Notably, this "ignored by default" list includes <a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>
 (for every module except <code>__main__</code>), which means developers should make sure
 to test their code with typically ignored warnings made visible in order to
 receive timely notifications of future breaking API changes (whether in the
@@ -886,12 +886,12 @@ standard library or third party packages).</p>
 will take care of implicitly enabling all warnings when running tests
 (the test runner provided by the <a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a> module does this).</p>
 <p>In less ideal cases, applications can be checked for use of deprecated
-interfaces by passing <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-w"><code class="xref std cmdoption docutils literal">-Wd</code></a> to the Python interpreter (this is
+interfaces by passing <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-Wd</code></a> to the Python interpreter (this is
 shorthand for <a href="#" class="broken-link"><code class="xref std cmdoption docutils literal">!-W default</code></a>) or setting <code>PYTHONWARNINGS=default</code> in
 the environment. This enables default handling for all warnings, including those
 that are ignored by default. To change what action is taken for encountered
-warnings you can change what argument is passed to <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-w"><code class="xref std cmdoption docutils literal">-W</code></a> (e.g.
-<a href="#" class="broken-link"><code class="xref std cmdoption docutils literal">!-W error</code></a>). See the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-w"><code class="xref std cmdoption docutils literal">-W</code></a> flag for more details on what is
+warnings you can change what argument is passed to <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W</code></a> (e.g.
+<a href="#" class="broken-link"><code class="xref std cmdoption docutils literal">!-W error</code></a>). See the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W</code></a> flag for more details on what is
 possible.</p>
 <a id="warning-functions"></a>
 <h2 id="available-functions">Available Functions</h2>
@@ -899,7 +899,7 @@ possible.</p>
   <dt id="py:function:warnings.warn"><code class="sig-name">warn(message, category=None, stacklevel=1, source=None, *, skip_file_prefixes=())</code></dt>
   <dd><p>Issue a warning, or maybe ignore it or raise an exception.  The <em>category</em>
 argument, if given, must be a <a href="warnings.html#warning-categories">warning category class</a>; it
-defaults to <a class="reference internal" href="exceptions.html#py:exception:userwarning"><code class="xref py exception docutils literal">UserWarning</code></a>.  Alternatively, <em>message</em> can be a <a class="reference internal" href="exceptions.html#py:exception:warning"><code class="xref py exception docutils literal">Warning</code></a> instance,
+defaults to <a class="reference internal" href="exceptions.html#py:exception:UserWarning"><code class="xref py exception docutils literal">UserWarning</code></a>.  Alternatively, <em>message</em> can be a <a class="reference internal" href="exceptions.html#py:exception:Warning"><code class="xref py exception docutils literal">Warning</code></a> instance,
 in which case <em>category</em> will be ignored and <code>message.__class__</code> will be used.
 In this case, the message text will be <code>str(message)</code>. This function raises an
 exception if the particular warning issued is changed into an error by the
@@ -939,7 +939,7 @@ outside of the current package you might write:</p>
 <code>example.higher.another_way()</code> call sites only from calling code living
 outside of <code>example</code> package.</p>
 <p><em>source</em>, if supplied, is the destroyed object which emitted a
-<a class="reference internal" href="exceptions.html#py:exception:resourcewarning"><code class="xref py exception docutils literal">ResourceWarning</code></a>.</p>
+<a class="reference internal" href="exceptions.html#py:exception:ResourceWarning"><code class="xref py exception docutils literal">ResourceWarning</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p>Added <em>source</em> parameter.</p>
@@ -955,8 +955,8 @@ outside of <code>example</code> package.</p>
   <dd><p>This is a low-level interface to the functionality of <a class="reference internal" href="warnings.html#py:function:warnings.warn"><code class="xref py function docutils literal">warn</code></a>, passing in
 explicitly the message, category, filename and line number, and optionally
 other arguments.
-<em>message</em> must be a string and <em>category</em> a subclass of <a class="reference internal" href="exceptions.html#py:exception:warning"><code class="xref py exception docutils literal">Warning</code></a> or
-<em>message</em> may be a <a class="reference internal" href="exceptions.html#py:exception:warning"><code class="xref py exception docutils literal">Warning</code></a> instance, in which case <em>category</em> will be
+<em>message</em> must be a string and <em>category</em> a subclass of <a class="reference internal" href="exceptions.html#py:exception:Warning"><code class="xref py exception docutils literal">Warning</code></a> or
+<em>message</em> may be a <a class="reference internal" href="exceptions.html#py:exception:Warning"><code class="xref py exception docutils literal">Warning</code></a> instance, in which case <em>category</em> will be
 ignored.</p>
 <p><em>module</em>, if supplied, should be the module name.
 If no module is passed, the filename with <code>.py</code> stripped is used.</p>
@@ -970,7 +970,7 @@ for which the warning is issued.  (This argument is used to support displaying
 source for modules found in zipfiles or other non-filesystem import
 sources).</p>
 <p><em>source</em>, if supplied, is the destroyed object which emitted a
-<a class="reference internal" href="exceptions.html#py:exception:resourcewarning"><code class="xref py exception docutils literal">ResourceWarning</code></a>.</p>
+<a class="reference internal" href="exceptions.html#py:exception:ResourceWarning"><code class="xref py exception docutils literal">ResourceWarning</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p>Add the <em>source</em> parameter.</p>
@@ -1019,7 +1019,7 @@ line number match.</p>
 <dl class="py function">
   <dt id="py:function:warnings.resetwarnings"><code class="sig-name">resetwarnings()</code></dt>
   <dd><p>Reset the warnings filter.  This discards the effect of all previous calls to
-<a class="reference internal" href="warnings.html#py:function:warnings.filterwarnings"><code class="xref py function docutils literal">filterwarnings</code></a>, including that of the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-w"><code class="xref std cmdoption docutils literal">-W</code></a> command line options
+<a class="reference internal" href="warnings.html#py:function:warnings.filterwarnings"><code class="xref py function docutils literal">filterwarnings</code></a>, including that of the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W</code></a> command line options
 and calls to <a class="reference internal" href="warnings.html#py:function:warnings.simplefilter"><code class="xref py function docutils literal">simplefilter</code></a>.</p>
 </dd>
 </dl>
@@ -1075,8 +1075,8 @@ for the attribute to exist on the overload as returned by
   <dt id="py:class:warnings.catch_warnings"><em class="property">class</em> <code class="sig-name">catch_warnings(*, record=False, module=None, action=None, category=Warning, lineno=0, append=False)</code></dt>
   <dd><p>A context manager that copies and, upon exit, restores the warnings filter
 and the <a class="reference internal" href="warnings.html#py:function:warnings.showwarning"><code class="xref py function docutils literal">showwarning</code></a> function.
-If the <em>record</em> argument is <a class="reference internal" href="constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a> (the default) the context manager
-returns <a href="#" class="broken-link"><code class="xref py class docutils literal">None</code></a> on entry. If <em>record</em> is <a class="reference internal" href="constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a>, a list is
+If the <em>record</em> argument is <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> (the default) the context manager
+returns <a href="#" class="broken-link"><code class="xref py class docutils literal">None</code></a> on entry. If <em>record</em> is <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>, a list is
 returned that is progressively populated with objects as seen by a custom
 <a class="reference internal" href="warnings.html#py:function:warnings.showwarning"><code class="xref py function docutils literal">showwarning</code></a> function (which also suppresses output to <code>sys.stdout</code>).
 Each object in the list has attributes with the same names as the arguments to
@@ -1118,7 +1118,7 @@ to true for free-threaded builds and false otherwise.</p>
 or more threads use the <a class="reference internal" href="warnings.html#py:class:warnings.catch_warnings"><code class="xref py class docutils literal">catch_warnings</code></a> class at the same time, the
 behavior is undefined.</p>
 <p>If the flag is true, <a class="reference internal" href="warnings.html#py:class:warnings.catch_warnings"><code class="xref py class docutils literal">catch_warnings</code></a> will not modify global
-attributes and will instead use a <a class="reference internal" href="contextvars.html#py:class:contextvars.contextvar"><code class="xref py class docutils literal">ContextVar</code></a> to
+attributes and will instead use a <a class="reference internal" href="contextvars.html#py:class:contextvars.ContextVar"><code class="xref py class docutils literal">ContextVar</code></a> to
 store the newly established warning filtering state.  A context variable
 provides thread-local storage and it makes the use of <a class="reference internal" href="warnings.html#py:class:warnings.catch_warnings"><code class="xref py class docutils literal">catch_warnings</code></a>
 thread-safe.</p>
@@ -1130,7 +1130,7 @@ module's <a class="reference internal" href="warnings.html#py:function:warnings.
 is not replaced.  Instead, the recording status is indicated by an internal
 property in the context variable.  In this case, the <a class="reference internal" href="warnings.html#py:function:warnings.showwarning"><code class="xref py function docutils literal">showwarning</code></a>
 function will not be restored when exiting the context handler.</p>
-<p>The <a href="#" class="broken-link"><code class="xref py data docutils literal">context_aware_warnings</code></a> flag can be set the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-x"><code class="xref std cmdoption docutils literal">-X
+<p>The <a href="#" class="broken-link"><code class="xref py data docutils literal">context_aware_warnings</code></a> flag can be set the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X
 context_aware_warnings</code></a> command-line option or by the
 :envvar:`PYTHON_CONTEXT_AWARE_WARNINGS` environment variable.</p>
 <blockquote>
@@ -1139,7 +1139,7 @@ context_aware_warnings</code></a> command-line option or by the
 <p>It is likely that most programs that desire thread-safe
 behaviour of the warnings module will also want to set the
 <a href="#" class="broken-link"><code class="xref py data docutils literal">thread_inherit_context</code></a> flag to true.  That flag
-causes threads created by <a class="reference internal" href="threading.html#py:class:threading.thread"><code class="xref py class docutils literal">threading.Thread</code></a> to start
+causes threads created by <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">threading.Thread</code></a> to start
 with a copy of the context variables from the thread starting
 it.  When true, the context established by <a class="reference internal" href="warnings.html#py:class:warnings.catch_warnings"><code class="xref py class docutils literal">catch_warnings</code></a>
 in one thread will also apply to new threads started by it.  If false,

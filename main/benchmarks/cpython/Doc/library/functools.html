@@ -666,7 +666,7 @@ unrecognised types is now supported.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:functools.placeholder"><code class="sig-name">Placeholder</code></dt>
+  <dt id="py:data:functools.Placeholder"><code class="sig-name">Placeholder</code></dt>
   <dd><p>A singleton object used as a sentinel to reserve a place
 for positional arguments when calling <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">partial</code></a>
 and <a href="#" class="broken-link"><code class="xref py function docutils literal">partialmethod</code></a>.</p>
@@ -701,7 +701,7 @@ defaults to <code>2</code>:</p>
 &gt;&gt;&gt; basetwo.__doc__ = 'Convert base 2 string to an int.'
 &gt;&gt;&gt; basetwo('10010')
 18</pre></div>
-<p>If <a class="reference internal" href="functools.html#py:data:functools.placeholder"><code class="xref py data docutils literal">Placeholder</code></a> sentinels are present in <em>args</em>, they will be filled first
+<p>If <a class="reference internal" href="functools.html#py:data:functools.Placeholder"><code class="xref py data docutils literal">Placeholder</code></a> sentinels are present in <em>args</em>, they will be filled first
 when <code class="xref py function docutils literal">partial</code> is called. This makes it possible to pre-fill any positional
 argument with a call to <code class="xref py function docutils literal">partial</code>; without <code class="xref py data docutils literal">Placeholder</code>,
 only the chosen number of leading positional arguments can be pre-filled.</p>
@@ -710,7 +710,7 @@ only the chosen number of leading positional arguments can be pre-filled.</p>
 &gt;&gt;&gt; say_to_world = partial(print, Placeholder, Placeholder, "world!")
 &gt;&gt;&gt; say_to_world('Hello', 'dear')
 Hello dear world!</pre></div>
-<p>Calling <code>say_to_world('Hello')</code> raises a <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>, because
+<p>Calling <code>say_to_world('Hello')</code> raises a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>, because
 only one positional argument is provided, but there are two placeholders
 that must be filled in.</p>
 <p>If <code class="xref py function docutils literal">partial</code> is applied to an existing <code class="xref py function docutils literal">partial</code> object,
@@ -733,7 +733,7 @@ A placeholder can be retained by inserting a new
 <p><code class="xref py data docutils literal">Placeholder</code> cannot be passed to <code class="xref py function docutils literal">partial</code> as a keyword argument.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>Added support for <a class="reference internal" href="functools.html#py:data:functools.placeholder"><code class="xref py data docutils literal">Placeholder</code></a> in positional arguments.</p>
+<p>Added support for <a class="reference internal" href="functools.html#py:data:functools.Placeholder"><code class="xref py data docutils literal">Placeholder</code></a> in positional arguments.</p>
 </div>
 </dd>
 </dl>
@@ -843,7 +843,7 @@ first argument automatically:</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>         <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Enumerate this:<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">i</span><span class="hl-punctuation hl-separator hl-target-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">elem</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">enumerate</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>         <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">elem</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p><a class="reference internal" href="typing.html#py:class:typing.union"><code class="xref py class docutils literal">typing.Union</code></a> can also be used:</p>
+<p><a class="reference internal" href="typing.html#py:class:typing.Union"><code class="xref py class docutils literal">typing.Union</code></a> can also be used:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-keyword hl-operator hl-matrix hl-python">@</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fun</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">register</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">def</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-variable hl-language hl-python">_</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span>: <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">int</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">|</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">float</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">verbose</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">False</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -974,7 +974,7 @@ attribute:</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
 <p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">register</code></a> attribute now supports
-<a class="reference internal" href="typing.html#py:class:typing.union"><code class="xref py class docutils literal">typing.Union</code></a> as a type annotation.</p>
+<a class="reference internal" href="typing.html#py:class:typing.Union"><code class="xref py class docutils literal">typing.Union</code></a> as a type annotation.</p>
 </div>
 </dd>
 </dl>
@@ -1051,13 +1051,13 @@ than helpful.</p>
 <p><a class="reference internal" href="functools.html#py:function:functools.update_wrapper"><code class="xref py function docutils literal">update_wrapper</code></a> may be used with callables other than functions. Any
 attributes named in <em>assigned</em> or <em>updated</em> that are missing from the object
 being wrapped are ignored (i.e. this function will not attempt to set them
-on the wrapper function). <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a> is still raised if the
+on the wrapper function). <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> is still raised if the
 wrapper function itself is missing any attributes named in <em>updated</em>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
 <p>The <code>__wrapped__</code> attribute is now automatically added.
 The <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__annotations__"><code class="xref py attribute docutils literal">__annotations__</code></a> attribute is now copied by default.
-Missing attributes no longer trigger an <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
+Missing attributes no longer trigger an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>

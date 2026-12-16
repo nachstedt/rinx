@@ -466,7 +466,7 @@ Once an environment has been created, you may wish to activate it, e.g. by
 sourcing an activate script in its bin directory.</pre></div>
 <a id="venv-cli"></a>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:venv.env_dir"><code class="sig-name">ENV_DIR</code></dt>
+  <dt id="std:cmdoption:venv.ENV_DIR"><code class="sig-name">ENV_DIR</code></dt>
   <dd><p>A required argument specifying the directory to create the environment in.</p>
 </dd>
 </dl>
@@ -689,10 +689,10 @@ detail (typically, a script or shell function will be used).</p>
 <h2 id="api">API</h2>
 <p>The high-level method described above makes use of a simple API which provides
 mechanisms for third-party virtual environment creators to customize environment
-creation according to their needs, the <a class="reference internal" href="venv.html#py:class:venv.envbuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> class.</p>
+creation according to their needs, the <a class="reference internal" href="venv.html#py:class:venv.EnvBuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> class.</p>
 <dl class="py class">
-  <dt id="py:class:venv.envbuilder"><em class="property">class</em> <code class="sig-name">EnvBuilder(system_site_packages=False, clear=False, symlinks=False, upgrade=False, with_pip=False, prompt=None, upgrade_deps=False, *, scm_ignore_files=frozenset())</code></dt>
-  <dd><p>The <a class="reference internal" href="venv.html#py:class:venv.envbuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> class accepts the following keyword arguments on
+  <dt id="py:class:venv.EnvBuilder"><em class="property">class</em> <code class="sig-name">EnvBuilder(system_site_packages=False, clear=False, symlinks=False, upgrade=False, with_pip=False, prompt=None, upgrade_deps=False, *, scm_ignore_files=frozenset())</code></dt>
+  <dd><p>The <a class="reference internal" href="venv.html#py:class:venv.EnvBuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> class accepts the following keyword arguments on
 instantiation:</p>
 <ul>
 <li><p><em>system_site_packages</em> – a boolean value indicating that the system Python
@@ -722,7 +722,7 @@ current directory is used as the prompt.</p>
 <li><p><em>scm_ignore_files</em> – Create ignore files based for the specified source
 control managers (SCM) in the iterable. Support is defined by having a
 method named <code>create_{scm}_ignore_file</code>. The only value supported by
-default is <code>"git"</code> via <a class="reference internal" href="venv.html#py:method:venv.envbuilder.create_git_ignore_file"><code class="xref py method docutils literal">create_git_ignore_file</code></a>.</p>
+default is <code>"git"</code> via <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.create_git_ignore_file"><code class="xref py method docutils literal">create_git_ignore_file</code></a>.</p>
 </li>
 </ul>
 <div class="versionchanged">
@@ -741,15 +741,15 @@ default is <code>"git"</code> via <a class="reference internal" href="venv.html#
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
 <p>Added the <code>scm_ignore_files</code> parameter</p>
 </div>
-<p><a class="reference internal" href="venv.html#py:class:venv.envbuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> may be used as a base class.</p>
+<p><a class="reference internal" href="venv.html#py:class:venv.EnvBuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> may be used as a base class.</p>
 <dl class="py method">
-  <dt id="py:method:venv.envbuilder.create"><code class="sig-name">create(env_dir)</code></dt>
+  <dt id="py:method:venv.EnvBuilder.create"><code class="sig-name">create(env_dir)</code></dt>
   <dd><p>Create a virtual environment by specifying the target directory
 (absolute or relative to the current directory) which is to contain the
 virtual environment.  The <code>create</code> method will either create the
 environment in the specified directory, or raise an appropriate
 exception.</p>
-<p>The <code>create</code> method of the <a class="reference internal" href="venv.html#py:class:venv.envbuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> class illustrates the
+<p>The <code>create</code> method of the <a class="reference internal" href="venv.html#py:class:venv.EnvBuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> class illustrates the
 hooks available for subclass customization:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">create</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">env_dir</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -763,30 +763,30 @@ hooks available for subclass customization:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setup_python</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">context</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setup_scripts</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">context</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">post_setup</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">context</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Each of the methods <a class="reference internal" href="venv.html#py:method:venv.envbuilder.ensure_directories"><code class="xref py method docutils literal">ensure_directories</code></a>,
-<a class="reference internal" href="venv.html#py:method:venv.envbuilder.create_configuration"><code class="xref py method docutils literal">create_configuration</code></a>, <a class="reference internal" href="venv.html#py:method:venv.envbuilder.setup_python"><code class="xref py method docutils literal">setup_python</code></a>,
-<a class="reference internal" href="venv.html#py:method:venv.envbuilder.setup_scripts"><code class="xref py method docutils literal">setup_scripts</code></a> and <a class="reference internal" href="venv.html#py:method:venv.envbuilder.post_setup"><code class="xref py method docutils literal">post_setup</code></a> can be overridden.</p>
+<p>Each of the methods <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.ensure_directories"><code class="xref py method docutils literal">ensure_directories</code></a>,
+<a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.create_configuration"><code class="xref py method docutils literal">create_configuration</code></a>, <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.setup_python"><code class="xref py method docutils literal">setup_python</code></a>,
+<a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.setup_scripts"><code class="xref py method docutils literal">setup_scripts</code></a> and <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.post_setup"><code class="xref py method docutils literal">post_setup</code></a> can be overridden.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:venv.envbuilder.ensure_directories"><code class="sig-name">ensure_directories(env_dir)</code></dt>
+  <dt id="py:method:venv.EnvBuilder.ensure_directories"><code class="sig-name">ensure_directories(env_dir)</code></dt>
   <dd><p>Creates the environment directory and all necessary subdirectories that
 don't already exist, and returns a context object.  This context object
 is just a holder for attributes (such as paths) for use by the other
-methods.  If the <a class="reference internal" href="venv.html#py:class:venv.envbuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> is created with the arg
+methods.  If the <a class="reference internal" href="venv.html#py:class:venv.EnvBuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> is created with the arg
 <code>clear=True</code>, contents of the environment directory will be cleared
 and then all necessary subdirectories will be recreated.</p>
-<p>The returned context object is a <a class="reference internal" href="types.html#py:class:types.simplenamespace"><code class="xref py class docutils literal">types.SimpleNamespace</code></a> with the
+<p>The returned context object is a <a class="reference internal" href="types.html#py:class:types.SimpleNamespace"><code class="xref py class docutils literal">types.SimpleNamespace</code></a> with the
 following attributes:</p>
 <ul>
 <li><p><code>env_dir</code> - The location of the virtual environment. Used for
-<code>__VENV_DIR__</code> in activation scripts (see <a class="reference internal" href="venv.html#py:method:venv.envbuilder.install_scripts"><code class="xref py method docutils literal">install_scripts</code></a>).</p>
+<code>__VENV_DIR__</code> in activation scripts (see <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.install_scripts"><code class="xref py method docutils literal">install_scripts</code></a>).</p>
 </li>
 <li><p><code>env_name</code> - The name of the virtual environment. Used for
-<code>__VENV_NAME__</code> in activation scripts (see <a class="reference internal" href="venv.html#py:method:venv.envbuilder.install_scripts"><code class="xref py method docutils literal">install_scripts</code></a>).</p>
+<code>__VENV_NAME__</code> in activation scripts (see <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.install_scripts"><code class="xref py method docutils literal">install_scripts</code></a>).</p>
 </li>
 <li><p><code>prompt</code> - The prompt to be used by the activation scripts. Used for
-<code>__VENV_PROMPT__</code> in activation scripts (see <a class="reference internal" href="venv.html#py:method:venv.envbuilder.install_scripts"><code class="xref py method docutils literal">install_scripts</code></a>).</p>
+<code>__VENV_PROMPT__</code> in activation scripts (see <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.install_scripts"><code class="xref py method docutils literal">install_scripts</code></a>).</p>
 </li>
 <li><p><code>executable</code> - The underlying Python executable used by the virtual
 environment. This takes into account the case where a virtual environment
@@ -800,11 +800,11 @@ is created from another virtual environment.</p>
 </li>
 <li><p><code>bin_name</code> - The name of the script path relative to the virtual
 environment location. Used for <code>__VENV_BIN_NAME__</code> in activation
-scripts (see <a class="reference internal" href="venv.html#py:method:venv.envbuilder.install_scripts"><code class="xref py method docutils literal">install_scripts</code></a>).</p>
+scripts (see <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.install_scripts"><code class="xref py method docutils literal">install_scripts</code></a>).</p>
 </li>
 <li><p><code>env_exe</code> - The name of the Python interpreter in the virtual
 environment. Used for <code>__VENV_PYTHON__</code> in activation scripts
-(see <a class="reference internal" href="venv.html#py:method:venv.envbuilder.install_scripts"><code class="xref py method docutils literal">install_scripts</code></a>).</p>
+(see <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.install_scripts"><code class="xref py method docutils literal">install_scripts</code></a>).</p>
 </li>
 <li><p><code>env_exec_cmd</code> - The name of the Python interpreter, taking into
 account filesystem redirections. This can be used to run Python in
@@ -825,12 +825,12 @@ object was documented.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:venv.envbuilder.create_configuration"><code class="sig-name">create_configuration(context)</code></dt>
+  <dt id="py:method:venv.EnvBuilder.create_configuration"><code class="sig-name">create_configuration(context)</code></dt>
   <dd><p>Creates the <code>pyvenv.cfg</code> configuration file in the environment.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:venv.envbuilder.setup_python"><code class="sig-name">setup_python(context)</code></dt>
+  <dt id="py:method:venv.EnvBuilder.setup_python"><code class="sig-name">setup_python(context)</code></dt>
   <dd><p>Creates a copy or symlink to the Python executable in the environment.
 On POSIX systems, if a specific executable <code>python3.x</code> was used,
 symlinks to <code>python</code> and <code>python3</code> will be created pointing to that
@@ -838,13 +838,13 @@ executable, unless files with those names already exist.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:venv.envbuilder.setup_scripts"><code class="sig-name">setup_scripts(context)</code></dt>
+  <dt id="py:method:venv.EnvBuilder.setup_scripts"><code class="sig-name">setup_scripts(context)</code></dt>
   <dd><p>Installs activation scripts appropriate to the platform into the virtual
 environment.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:venv.envbuilder.upgrade_dependencies"><code class="sig-name">upgrade_dependencies(context)</code></dt>
+  <dt id="py:method:venv.EnvBuilder.upgrade_dependencies"><code class="sig-name">upgrade_dependencies(context)</code></dt>
   <dd><p>Upgrades the core venv dependency packages (currently :pypi:`pip`)
 in the environment. This is done by shelling out to the
 <code>pip</code> executable in the environment.</p>
@@ -858,16 +858,16 @@ in the environment. This is done by shelling out to the
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:venv.envbuilder.post_setup"><code class="sig-name">post_setup(context)</code></dt>
+  <dt id="py:method:venv.EnvBuilder.post_setup"><code class="sig-name">post_setup(context)</code></dt>
   <dd><p>A placeholder method which can be overridden in third party
 implementations to pre-install packages in the virtual environment or
 perform other post-creation steps.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:venv.envbuilder.install_scripts"><code class="sig-name">install_scripts(context, path)</code></dt>
+  <dt id="py:method:venv.EnvBuilder.install_scripts"><code class="sig-name">install_scripts(context, path)</code></dt>
   <dd><p>This method can be
-called from <a class="reference internal" href="venv.html#py:method:venv.envbuilder.setup_scripts"><code class="xref py method docutils literal">setup_scripts</code></a> or <a class="reference internal" href="venv.html#py:method:venv.envbuilder.post_setup"><code class="xref py method docutils literal">post_setup</code></a> in subclasses to
+called from <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.setup_scripts"><code class="xref py method docutils literal">setup_scripts</code></a> or <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.post_setup"><code class="xref py method docutils literal">post_setup</code></a> in subclasses to
 assist in installing custom scripts into the virtual environment.</p>
 <p><em>path</em> is the path to a directory that should contain subdirectories
 <code>common</code>, <code>posix</code>, <code>nt</code>; each containing scripts destined for the
@@ -896,7 +896,7 @@ is being upgraded).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:venv.envbuilder.create_git_ignore_file"><code class="sig-name">create_git_ignore_file(context)</code></dt>
+  <dt id="py:method:venv.EnvBuilder.create_git_ignore_file"><code class="sig-name">create_git_ignore_file(context)</code></dt>
   <dd><p>Creates a <code>.gitignore</code> file within the virtual environment that causes
 the entire directory to be ignored by the Git source control manager.</p>
 <div class="versionadded">
@@ -907,13 +907,13 @@ the entire directory to be ignored by the Git source control manager.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7.2:</span></p>
 <p>Windows now uses redirector scripts for <code>python[w].exe</code> instead of
-copying the actual binaries. In 3.7.2 only <a class="reference internal" href="venv.html#py:method:venv.envbuilder.setup_python"><code class="xref py method docutils literal">setup_python</code></a> does
+copying the actual binaries. In 3.7.2 only <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.setup_python"><code class="xref py method docutils literal">setup_python</code></a> does
 nothing unless running from a build in the source tree.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7.3:</span></p>
-<p>Windows copies the redirector scripts as part of <a class="reference internal" href="venv.html#py:method:venv.envbuilder.setup_python"><code class="xref py method docutils literal">setup_python</code></a>
-instead of <a class="reference internal" href="venv.html#py:method:venv.envbuilder.setup_scripts"><code class="xref py method docutils literal">setup_scripts</code></a>. This was not the case in 3.7.2.
+<p>Windows copies the redirector scripts as part of <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.setup_python"><code class="xref py method docutils literal">setup_python</code></a>
+instead of <a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.setup_scripts"><code class="xref py method docutils literal">setup_scripts</code></a>. This was not the case in 3.7.2.
 When using symlinks, the original executables will be linked.</p>
 </div>
 </dd>
@@ -921,8 +921,8 @@ When using symlinks, the original executables will be linked.</p>
 <p>There is also a module-level convenience function:</p>
 <dl class="py function">
   <dt id="py:function:venv.create"><code class="sig-name">create(env_dir, system_site_packages=False, clear=False, symlinks=False, with_pip=False, prompt=None, upgrade_deps=False, *, scm_ignore_files=frozenset())</code></dt>
-  <dd><p>Create an <a class="reference internal" href="venv.html#py:class:venv.envbuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> with the given keyword arguments, and call its
-<a class="reference internal" href="venv.html#py:method:venv.envbuilder.create"><code class="xref py method docutils literal">create</code></a> method with the <em>env_dir</em> argument.</p>
+  <dd><p>Create an <a class="reference internal" href="venv.html#py:class:venv.EnvBuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> with the given keyword arguments, and call its
+<a class="reference internal" href="venv.html#py:method:venv.EnvBuilder.create"><code class="xref py method docutils literal">create</code></a> method with the <em>env_dir</em> argument.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -945,7 +945,7 @@ When using symlinks, the original executables will be linked.</p>
 </dd>
 </dl>
 <h2 id="an-example-of-extending-envbuilder">An example of extending <code>EnvBuilder</code></h2>
-<p>The following script shows how to extend <a class="reference internal" href="venv.html#py:class:venv.envbuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> by implementing a
+<p>The following script shows how to extend <a class="reference internal" href="venv.html#py:class:venv.EnvBuilder"><code class="xref py class docutils literal">EnvBuilder</code></a> by implementing a
 subclass which installs setuptools and pip into a created virtual environment:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span></span></span>

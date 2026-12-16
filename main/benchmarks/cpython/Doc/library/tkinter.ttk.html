@@ -485,10 +485,10 @@ encountered when moving applications to use the new widgets.</p>
 <p>Ttk comes with 18 widgets, twelve of which already existed in tkinter:
 <a href="#" class="broken-link"><code class="xref py class docutils literal">Button</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">Checkbutton</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">Entry</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">Frame</code></a>,
 <a href="#" class="broken-link"><code class="xref py class docutils literal">Label</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">LabelFrame</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">Menubutton</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">PanedWindow</code></a>,
-<a href="#" class="broken-link"><code class="xref py class docutils literal">Radiobutton</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">Scale</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">Scrollbar</code></a>, and <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.spinbox"><code class="xref py class docutils literal">Spinbox</code></a>.
-The other six are new: <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.combobox"><code class="xref py class docutils literal">Combobox</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.notebook"><code class="xref py class docutils literal">Notebook</code></a>,
-<a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.progressbar"><code class="xref py class docutils literal">Progressbar</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">Separator</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">Sizegrip</code></a> and
-<a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.treeview"><code class="xref py class docutils literal">Treeview</code></a>. And all them are subclasses of <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.widget"><code class="xref py class docutils literal">Widget</code></a>.</p>
+<a href="#" class="broken-link"><code class="xref py class docutils literal">Radiobutton</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">Scale</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">Scrollbar</code></a>, and <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Spinbox"><code class="xref py class docutils literal">Spinbox</code></a>.
+The other six are new: <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Combobox"><code class="xref py class docutils literal">Combobox</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Notebook"><code class="xref py class docutils literal">Notebook</code></a>,
+<a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Progressbar"><code class="xref py class docutils literal">Progressbar</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">Separator</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">Sizegrip</code></a> and
+<a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Treeview"><code class="xref py class docutils literal">Treeview</code></a>. And all them are subclasses of <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Widget"><code class="xref py class docutils literal">Widget</code></a>.</p>
 <p>Using the Ttk widgets gives the application an improved look and feel.
 As discussed above, there are differences in how the styling is coded.</p>
 <p>Tk code:</p>
@@ -502,7 +502,7 @@ As discussed above, there are differences in how the styling is coded.</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">l1</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ttk</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Label</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">text</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Test<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">style</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">BW.TLabel<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">l2</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ttk</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Label</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">text</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Test<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">style</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">BW.TLabel<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>For more information about <a href="#ttkstyling">TtkStyling</a>, see the <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.style"><code class="xref py class docutils literal">Style</code></a> class
+<p>For more information about <a href="#ttkstyling">TtkStyling</a>, see the <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Style"><code class="xref py class docutils literal">Style</code></a> class
 documentation.</p>
 <h2 id="widget">Widget</h2>
 <p><a href="#" class="broken-link"><code class="xref py class docutils literal">ttk.Widget</code></a> defines standard options and methods supported by Tk
@@ -645,7 +645,7 @@ used for mnemonic activation.</p>
 <td><p>Specifies an image to display. This is a list of 1 or more
 elements. The first element is the default image name. The
 rest of the list if a sequence of statespec/value pairs as
-defined by <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.style.map"><code class="xref py method docutils literal">Style.map</code></a>, specifying different images
+defined by <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.map"><code class="xref py method docutils literal">Style.map</code></a>, specifying different images
 to use when the widget is in a particular state or a
 combination of states. All images in the list should have
 the same size.</p>
@@ -702,7 +702,7 @@ unspecified, the natural width of the text label is used.</p>
 </td>
 <td><p>May be set to "normal" or "disabled" to control the "disabled"
 state bit. This is a write-only option: setting it changes the
-widget state, but the <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.widget.state"><code class="xref py method docutils literal">Widget.state</code></a> method does not
+widget state, but the <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.state"><code class="xref py method docutils literal">Widget.state</code></a> method does not
 affect this option.</p>
 </td>
 </tr>
@@ -791,16 +791,16 @@ an exclamation point indicating that the bit is off.</p>
 <p>Besides the methods described below, the <a href="#" class="broken-link"><code class="xref py class docutils literal">ttk.Widget</code></a> supports the
 methods <a href="#" class="broken-link"><code class="xref py method docutils literal">tkinter.Widget.cget</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">tkinter.Widget.configure</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:tkinter.ttk.widget"><em class="property">class</em> <code class="sig-name">Widget</code></dt>
+  <dt id="py:class:tkinter.ttk.Widget"><em class="property">class</em> <code class="sig-name">Widget</code></dt>
   <dd><dl class="py method">
-  <dt id="py:method:tkinter.ttk.widget.identify"><code class="sig-name">identify(x, y)</code></dt>
+  <dt id="py:method:tkinter.ttk.Widget.identify"><code class="sig-name">identify(x, y)</code></dt>
   <dd><p>Returns the name of the element at position <em>x</em> <em>y</em>, or the empty string
 if the point does not lie within any element.</p>
 <p><em>x</em> and <em>y</em> are pixel coordinates relative to the widget.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.widget.instate"><code class="sig-name">instate(statespec, callback=None, *args, **kw)</code></dt>
+  <dt id="py:method:tkinter.ttk.Widget.instate"><code class="sig-name">instate(statespec, callback=None, *args, **kw)</code></dt>
   <dd><p>Test the widget's state. If a callback is not specified, returns <code>True</code>
 if the widget state matches <em>statespec</em> and <code>False</code> otherwise. If callback
 is specified then it is called with args if widget state matches
@@ -808,7 +808,7 @@ is specified then it is called with args if widget state matches
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.widget.state"><code class="sig-name">state(statespec=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Widget.state"><code class="sig-name">state(statespec=None)</code></dt>
   <dd><p>Modify or inquire widget state. If <em>statespec</em> is specified, sets the
 widget state according to it and return a new <em>statespec</em> indicating
 which flags were changed. If <em>statespec</em> is not specified, returns
@@ -821,9 +821,9 @@ the currently enabled state flags.</p>
 <h2 id="combobox">Combobox</h2>
 <p>The <a href="#" class="broken-link"><code class="xref py class docutils literal">ttk.Combobox</code></a> widget combines a text field with a pop-down list of
 values. This widget is a subclass of <a href="#" class="broken-link"><code class="xref py class docutils literal">Entry</code></a>.</p>
-<p>Besides the methods inherited from <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.widget"><code class="xref py class docutils literal">Widget</code></a>: <a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.cget</code></a>,
-<a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.configure</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.widget.identify"><code class="xref py method docutils literal">Widget.identify</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.widget.instate"><code class="xref py method docutils literal">Widget.instate</code></a>
-and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.widget.state"><code class="xref py method docutils literal">Widget.state</code></a>, and the following inherited from <a href="#" class="broken-link"><code class="xref py class docutils literal">Entry</code></a>:
+<p>Besides the methods inherited from <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Widget"><code class="xref py class docutils literal">Widget</code></a>: <a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.cget</code></a>,
+<a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.configure</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.identify"><code class="xref py method docutils literal">Widget.identify</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.instate"><code class="xref py method docutils literal">Widget.instate</code></a>
+and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.state"><code class="xref py method docutils literal">Widget.state</code></a>, and the following inherited from <a href="#" class="broken-link"><code class="xref py class docutils literal">Entry</code></a>:
 <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.bbox</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.delete</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.icursor</code></a>,
 <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.index</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.insert</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.selection</code></a>,
 <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.xview</code></a>, it has some other methods, described at
@@ -915,21 +915,21 @@ widget's font.</p>
 when the user selects an element from the list of values.</p>
 <h3 id="ttk-combobox">ttk.Combobox</h3>
 <dl class="py class">
-  <dt id="py:class:tkinter.ttk.combobox"><em class="property">class</em> <code class="sig-name">Combobox</code></dt>
+  <dt id="py:class:tkinter.ttk.Combobox"><em class="property">class</em> <code class="sig-name">Combobox</code></dt>
   <dd><dl class="py method">
-  <dt id="py:method:tkinter.ttk.combobox.current"><code class="sig-name">current(newindex=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Combobox.current"><code class="sig-name">current(newindex=None)</code></dt>
   <dd><p>If <em>newindex</em> is specified, sets the combobox value to the element
 position <em>newindex</em>. Otherwise, returns the index of the current value or
 -1 if the current value is not in the values list.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.combobox.get"><code class="sig-name">get()</code></dt>
+  <dt id="py:method:tkinter.ttk.Combobox.get"><code class="sig-name">get()</code></dt>
   <dd><p>Returns the current value of the combobox.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.combobox.set"><code class="sig-name">set(value)</code></dt>
+  <dt id="py:method:tkinter.ttk.Combobox.set"><code class="sig-name">set(value)</code></dt>
   <dd><p>Sets the value of the combobox to <em>value</em>.</p>
 </dd>
 </dl>
@@ -939,9 +939,9 @@ position <em>newindex</em>. Otherwise, returns the index of the current value or
 <p>The <a href="#" class="broken-link"><code class="xref py class docutils literal">ttk.Spinbox</code></a> widget is a <a href="#" class="broken-link"><code class="xref py class docutils literal">ttk.Entry</code></a> enhanced with increment
 and decrement arrows.  It can be used for numbers or lists of string values.
 This widget is a subclass of <a href="#" class="broken-link"><code class="xref py class docutils literal">Entry</code></a>.</p>
-<p>Besides the methods inherited from <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.widget"><code class="xref py class docutils literal">Widget</code></a>: <a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.cget</code></a>,
-<a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.configure</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.widget.identify"><code class="xref py method docutils literal">Widget.identify</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.widget.instate"><code class="xref py method docutils literal">Widget.instate</code></a>
-and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.widget.state"><code class="xref py method docutils literal">Widget.state</code></a>, and the following inherited from <a href="#" class="broken-link"><code class="xref py class docutils literal">Entry</code></a>:
+<p>Besides the methods inherited from <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Widget"><code class="xref py class docutils literal">Widget</code></a>: <a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.cget</code></a>,
+<a href="#" class="broken-link"><code class="xref py method docutils literal">Widget.configure</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.identify"><code class="xref py method docutils literal">Widget.identify</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.instate"><code class="xref py method docutils literal">Widget.instate</code></a>
+and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.state"><code class="xref py method docutils literal">Widget.state</code></a>, and the following inherited from <a href="#" class="broken-link"><code class="xref py class docutils literal">Entry</code></a>:
 <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.bbox</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.delete</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.icursor</code></a>,
 <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.index</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.insert</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">Entry.xview</code></a>,
 it has some other methods, described at <a href="#" class="broken-link"><code class="xref py class docutils literal">ttk.Spinbox</code></a>.</p>
@@ -1029,14 +1029,14 @@ user presses &lt;Up&gt;, and a <strong>&lt;&lt;Decrement&gt;&gt;</strong> virtua
 presses &lt;Down&gt;.</p>
 <h3 id="ttk-spinbox">ttk.Spinbox</h3>
 <dl class="py class">
-  <dt id="py:class:tkinter.ttk.spinbox"><em class="property">class</em> <code class="sig-name">Spinbox</code></dt>
+  <dt id="py:class:tkinter.ttk.Spinbox"><em class="property">class</em> <code class="sig-name">Spinbox</code></dt>
   <dd><dl class="py method">
-  <dt id="py:method:tkinter.ttk.spinbox.get"><code class="sig-name">get()</code></dt>
+  <dt id="py:method:tkinter.ttk.Spinbox.get"><code class="sig-name">get()</code></dt>
   <dd><p>Returns the current value of the spinbox.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.spinbox.set"><code class="sig-name">set(value)</code></dt>
+  <dt id="py:method:tkinter.ttk.Spinbox.set"><code class="sig-name">set(value)</code></dt>
   <dd><p>Sets the value of the spinbox to <em>value</em>.</p>
 </dd>
 </dl>
@@ -1142,7 +1142,7 @@ padding used by this widget.</p>
 <td><p>image</p>
 </td>
 <td><p>Specifies an image to display in the tab. See the option
-image described in <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.widget"><code class="xref py class docutils literal">Widget</code></a>.</p>
+image described in <a class="reference internal" href="tkinter.ttk.html#py:class:tkinter.ttk.Widget"><code class="xref py class docutils literal">Widget</code></a>.</p>
 </td>
 </tr>
 <tr>
@@ -1158,7 +1158,7 @@ the case both options text and image are present. See
 </td>
 <td><p>Specifies the index (0-based) of a character to underline in
 the text string. The underlined character is used for
-mnemonic activation if <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.notebook.enable_traversal"><code class="xref py method docutils literal">Notebook.enable_traversal</code></a> is
+mnemonic activation if <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Notebook.enable_traversal"><code class="xref py method docutils literal">Notebook.enable_traversal</code></a> is
 called.</p>
 </td>
 </tr>
@@ -1177,7 +1177,7 @@ of the following forms:</p>
 <li><p>The literal string "current", which identifies the currently selected tab</p>
 </li>
 <li><p>The literal string "end", which returns the number of tabs (only valid for
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.notebook.index"><code class="xref py method docutils literal">Notebook.index</code></a>)</p>
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Notebook.index"><code class="xref py method docutils literal">Notebook.index</code></a>)</p>
 </li>
 </ul>
 <h3 id="virtual-events-2">Virtual Events</h3>
@@ -1185,9 +1185,9 @@ of the following forms:</p>
 tab is selected.</p>
 <h3 id="ttk-notebook">ttk.Notebook</h3>
 <dl class="py class">
-  <dt id="py:class:tkinter.ttk.notebook"><em class="property">class</em> <code class="sig-name">Notebook</code></dt>
+  <dt id="py:class:tkinter.ttk.Notebook"><em class="property">class</em> <code class="sig-name">Notebook</code></dt>
   <dd><dl class="py method">
-  <dt id="py:method:tkinter.ttk.notebook.add"><code class="sig-name">add(child, **kw)</code></dt>
+  <dt id="py:method:tkinter.ttk.Notebook.add"><code class="sig-name">add(child, **kw)</code></dt>
   <dd><p>Adds a new tab to the notebook.</p>
 <p>If window is currently managed by the notebook but hidden, it is
 restored to its previous position.</p>
@@ -1195,33 +1195,33 @@ restored to its previous position.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.notebook.forget"><code class="sig-name">forget(tab_id)</code></dt>
+  <dt id="py:method:tkinter.ttk.Notebook.forget"><code class="sig-name">forget(tab_id)</code></dt>
   <dd><p>Removes the tab specified by <em>tab_id</em>, unmaps and unmanages the
 associated window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.notebook.hide"><code class="sig-name">hide(tab_id)</code></dt>
+  <dt id="py:method:tkinter.ttk.Notebook.hide"><code class="sig-name">hide(tab_id)</code></dt>
   <dd><p>Hides the tab specified by <em>tab_id</em>.</p>
 <p>The tab will not be displayed, but the associated window remains
 managed by the notebook and its configuration remembered. Hidden tabs
-may be restored with the <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.notebook.add"><code class="xref py method docutils literal">add</code></a> command.</p>
+may be restored with the <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Notebook.add"><code class="xref py method docutils literal">add</code></a> command.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.notebook.identify"><code class="sig-name">identify(x, y)</code></dt>
+  <dt id="py:method:tkinter.ttk.Notebook.identify"><code class="sig-name">identify(x, y)</code></dt>
   <dd><p>Returns the name of the tab element at position <em>x</em>, <em>y</em>, or the empty
 string if none.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.notebook.index"><code class="sig-name">index(tab_id)</code></dt>
+  <dt id="py:method:tkinter.ttk.Notebook.index"><code class="sig-name">index(tab_id)</code></dt>
   <dd><p>Returns the numeric index of the tab specified by <em>tab_id</em>, or the total
 number of tabs if <em>tab_id</em> is the string "end".</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.notebook.insert"><code class="sig-name">insert(pos, child, **kw)</code></dt>
+  <dt id="py:method:tkinter.ttk.Notebook.insert"><code class="sig-name">insert(pos, child, **kw)</code></dt>
   <dd><p>Inserts a pane at the specified position.</p>
 <p><em>pos</em> is either the string "end", an integer index, or the name of a
 managed child. If <em>child</em> is already managed by the notebook, moves it to
@@ -1230,7 +1230,7 @@ the specified position.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.notebook.select"><code class="sig-name">select(tab_id=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Notebook.select"><code class="sig-name">select(tab_id=None)</code></dt>
   <dd><p>Selects the specified <em>tab_id</em>.</p>
 <p>The associated child window will be displayed, and the
 previously selected window (if different) is unmapped. If <em>tab_id</em> is
@@ -1238,7 +1238,7 @@ omitted, returns the widget name of the currently selected pane.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.notebook.tab"><code class="sig-name">tab(tab_id, option=None, **kw)</code></dt>
+  <dt id="py:method:tkinter.ttk.Notebook.tab"><code class="sig-name">tab(tab_id, option=None, **kw)</code></dt>
   <dd><p>Query or modify the options of the specific <em>tab_id</em>.</p>
 <p>If <em>kw</em> is not given, returns a dictionary of the tab option values. If
 <em>option</em> is specified, returns the value of that <em>option</em>. Otherwise,
@@ -1246,12 +1246,12 @@ sets the options to the corresponding values.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.notebook.tabs"><code class="sig-name">tabs()</code></dt>
+  <dt id="py:method:tkinter.ttk.Notebook.tabs"><code class="sig-name">tabs()</code></dt>
   <dd><p>Returns a list of windows managed by the notebook.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.notebook.enable_traversal"><code class="sig-name">enable_traversal()</code></dt>
+  <dt id="py:method:tkinter.ttk.Notebook.enable_traversal"><code class="sig-name">enable_traversal()</code></dt>
   <dd><p>Enable keyboard traversal for a toplevel window containing this notebook.</p>
 <p>This will extend the bindings for the toplevel window containing the
 notebook as follows:</p>
@@ -1350,24 +1350,24 @@ by the current theme to provide additional animation effects.</p>
 </table>
 <h3 id="ttk-progressbar">ttk.Progressbar</h3>
 <dl class="py class">
-  <dt id="py:class:tkinter.ttk.progressbar"><em class="property">class</em> <code class="sig-name">Progressbar</code></dt>
+  <dt id="py:class:tkinter.ttk.Progressbar"><em class="property">class</em> <code class="sig-name">Progressbar</code></dt>
   <dd><dl class="py method">
-  <dt id="py:method:tkinter.ttk.progressbar.start"><code class="sig-name">start(interval=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Progressbar.start"><code class="sig-name">start(interval=None)</code></dt>
   <dd><p>Begin autoincrement mode: schedules a recurring timer event that calls
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.progressbar.step"><code class="xref py method docutils literal">Progressbar.step</code></a> every <em>interval</em> milliseconds. If omitted,
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Progressbar.step"><code class="xref py method docutils literal">Progressbar.step</code></a> every <em>interval</em> milliseconds. If omitted,
 <em>interval</em> defaults to 50 milliseconds.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.progressbar.step"><code class="sig-name">step(amount=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Progressbar.step"><code class="sig-name">step(amount=None)</code></dt>
   <dd><p>Increments the progress bar's value by <em>amount</em>.</p>
 <p><em>amount</em> defaults to 1.0 if omitted.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.progressbar.stop"><code class="sig-name">stop()</code></dt>
+  <dt id="py:method:tkinter.ttk.Progressbar.stop"><code class="sig-name">stop()</code></dt>
   <dd><p>Stop autoincrement mode: cancels any recurring timer event initiated by
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.progressbar.start"><code class="xref py method docutils literal">Progressbar.start</code></a> for this progress bar.</p>
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Progressbar.start"><code class="xref py method docutils literal">Progressbar.start</code></a> for this progress bar.</p>
 </dd>
 </dl>
 </dd>
@@ -1439,7 +1439,7 @@ top level of the hierarchy.</p>
 with individual items and control the appearance of the item.</p>
 <p>The Treeview widget supports horizontal and vertical scrolling, according to
 the options described in <a href="#scrollable-widget-options">Scrollable Widget Options</a> and the methods
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.treeview.xview"><code class="xref py method docutils literal">Treeview.xview</code></a> and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.treeview.yview"><code class="xref py method docutils literal">Treeview.yview</code></a>.</p>
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.xview"><code class="xref py method docutils literal">Treeview.xview</code></a> and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.yview"><code class="xref py method docutils literal">Treeview.yview</code></a>.</p>
 <h3 id="options-5">Options</h3>
 <p>This widget accepts the following specific options:</p>
 <div class="directive-error">
@@ -1680,13 +1680,13 @@ open=False.</p>
 </tr>
 </tbody>
 </table>
-<p>The <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.treeview.focus"><code class="xref py method docutils literal">Treeview.focus</code></a> and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.treeview.selection"><code class="xref py method docutils literal">Treeview.selection</code></a> methods can be used
+<p>The <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.focus"><code class="xref py method docutils literal">Treeview.focus</code></a> and <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.selection"><code class="xref py method docutils literal">Treeview.selection</code></a> methods can be used
 to determine the affected item or items.</p>
 <h3 id="ttk-treeview">ttk.Treeview</h3>
 <dl class="py class">
-  <dt id="py:class:tkinter.ttk.treeview"><em class="property">class</em> <code class="sig-name">Treeview</code></dt>
+  <dt id="py:class:tkinter.ttk.Treeview"><em class="property">class</em> <code class="sig-name">Treeview</code></dt>
   <dd><dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.bbox"><code class="sig-name">bbox(item, column=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.bbox"><code class="sig-name">bbox(item, column=None)</code></dt>
   <dd><p>Returns the bounding box (relative to the treeview widget's window) of
 the specified <em>item</em> in the form (x, y, width, height).</p>
 <p>If <em>column</em> is specified, returns the bounding box of that cell. If the
@@ -1695,13 +1695,13 @@ scrolled offscreen), returns an empty string.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.get_children"><code class="sig-name">get_children(item=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.get_children"><code class="sig-name">get_children(item=None)</code></dt>
   <dd><p>Returns the list of children belonging to <em>item</em>.</p>
 <p>If <em>item</em> is not specified, returns root children.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.set_children"><code class="sig-name">set_children(item, *newchildren)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.set_children"><code class="sig-name">set_children(item, *newchildren)</code></dt>
   <dd><p>Replaces <em>item</em>'s child with <em>newchildren</em>.</p>
 <p>Children present in <em>item</em> that are not present in <em>newchildren</em> are
 detached from the tree. No items in <em>newchildren</em> may be an ancestor of
@@ -1710,7 +1710,7 @@ detached from the tree. No items in <em>newchildren</em> may be an ancestor of
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.column"><code class="sig-name">column(column, option=None, **kw)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.column"><code class="sig-name">column(column, option=None, **kw)</code></dt>
   <dd><p>Query or modify the options for the specified <em>column</em>.</p>
 <p>If <em>kw</em> is not given, returns a dict of the column option values. If
 <em>option</em> is specified then the value for that <em>option</em> is returned.
@@ -1741,13 +1741,13 @@ the widget is resized.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.delete"><code class="sig-name">delete(*items)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.delete"><code class="sig-name">delete(*items)</code></dt>
   <dd><p>Delete all specified <em>items</em> and all their descendants.</p>
 <p>The root item may not be deleted.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.detach"><code class="sig-name">detach(*items)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.detach"><code class="sig-name">detach(*items)</code></dt>
   <dd><p>Unlinks all of the specified <em>items</em> from the tree.</p>
 <p>The items and all of their descendants are still present, and may be
 reinserted at another point in the tree, but will not be displayed.</p>
@@ -1755,18 +1755,18 @@ reinserted at another point in the tree, but will not be displayed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.exists"><code class="sig-name">exists(item)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.exists"><code class="sig-name">exists(item)</code></dt>
   <dd><p>Returns <code>True</code> if the specified <em>item</em> is present in the tree.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.focus"><code class="sig-name">focus(item=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.focus"><code class="sig-name">focus(item=None)</code></dt>
   <dd><p>If <em>item</em> is specified, sets the focus item to <em>item</em>. Otherwise, returns
 the current focus item, or '' if there is none.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.heading"><code class="sig-name">heading(column, option=None, **kw)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.heading"><code class="sig-name">heading(column, option=None, **kw)</code></dt>
   <dd><p>Query or modify the heading options for the specified <em>column</em>.</p>
 <p>If <em>kw</em> is not given, returns a dict of the heading option values. If
 <em>option</em> is specified then the value for that <em>option</em> is returned.
@@ -1791,25 +1791,25 @@ Tk anchor values.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.identify"><code class="sig-name">identify(component, x, y)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.identify"><code class="sig-name">identify(component, x, y)</code></dt>
   <dd><p>Returns a description of the specified <em>component</em> under the point given
 by <em>x</em> and <em>y</em>, or the empty string if no such <em>component</em> is present at
 that position.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.identify_row"><code class="sig-name">identify_row(y)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.identify_row"><code class="sig-name">identify_row(y)</code></dt>
   <dd><p>Returns the item ID of the item at position <em>y</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.identify_column"><code class="sig-name">identify_column(x)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.identify_column"><code class="sig-name">identify_column(x)</code></dt>
   <dd><p>Returns the data column identifier of the cell at position <em>x</em>.</p>
 <p>The tree column has ID #0.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.identify_region"><code class="sig-name">identify_region(x, y)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.identify_region"><code class="sig-name">identify_region(x, y)</code></dt>
   <dd><p>Returns one of:</p>
 <table>
 <thead>
@@ -1851,18 +1851,18 @@ that position.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.identify_element"><code class="sig-name">identify_element(x, y)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.identify_element"><code class="sig-name">identify_element(x, y)</code></dt>
   <dd><p>Returns the element at position <em>x</em>, <em>y</em>.</p>
 <p>Availability: Tk 8.6.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.index"><code class="sig-name">index(item)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.index"><code class="sig-name">index(item)</code></dt>
   <dd><p>Returns the integer index of <em>item</em> within its parent's list of children.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.insert"><code class="sig-name">insert(parent, index, iid=None, **kw)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.insert"><code class="sig-name">insert(parent, index, iid=None, **kw)</code></dt>
   <dd><p>Creates a new item and returns the item identifier of the newly created
 item.</p>
 <p><em>parent</em> is the item ID of the parent item, or the empty string to create
@@ -1877,7 +1877,7 @@ Otherwise, a new unique identifier is generated.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.item"><code class="sig-name">item(item, option=None, **kw)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.item"><code class="sig-name">item(item, option=None, **kw)</code></dt>
   <dd><p>Query or modify the options for the specified <em>item</em>.</p>
 <p>If no options are given, a dict with options/values for the item is
 returned.
@@ -1886,7 +1886,7 @@ Otherwise, sets the options to the corresponding values as given by <em>kw</em>.
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.move"><code class="sig-name">move(item, parent, index)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.move"><code class="sig-name">move(item, parent, index)</code></dt>
   <dd><p>Moves <em>item</em> to position <em>index</em> in <em>parent</em>'s list of children.</p>
 <p>It is illegal to move an item under one of its descendants. If <em>index</em> is
 less than or equal to zero, <em>item</em> is moved to the beginning; if greater
@@ -1895,30 +1895,30 @@ was detached it is reattached.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.next"><code class="sig-name">next(item)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.next"><code class="sig-name">next(item)</code></dt>
   <dd><p>Returns the identifier of <em>item</em>'s next sibling, or '' if <em>item</em> is the
 last child of its parent.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.parent"><code class="sig-name">parent(item)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.parent"><code class="sig-name">parent(item)</code></dt>
   <dd><p>Returns the ID of the parent of <em>item</em>, or '' if <em>item</em> is at the top
 level of the hierarchy.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.prev"><code class="sig-name">prev(item)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.prev"><code class="sig-name">prev(item)</code></dt>
   <dd><p>Returns the identifier of <em>item</em>'s previous sibling, or '' if <em>item</em> is
 the first child of its parent.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.reattach"><code class="sig-name">reattach(item, parent, index)</code></dt>
-  <dd><p>An alias for <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.treeview.move"><code class="xref py method docutils literal">Treeview.move</code></a>.</p>
+  <dt id="py:method:tkinter.ttk.Treeview.reattach"><code class="sig-name">reattach(item, parent, index)</code></dt>
+  <dd><p>An alias for <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Treeview.move"><code class="xref py method docutils literal">Treeview.move</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.see"><code class="sig-name">see(item)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.see"><code class="sig-name">see(item)</code></dt>
   <dd><p>Ensure that <em>item</em> is visible.</p>
 <p>Sets all of <em>item</em>'s ancestors open option to <code>True</code>, and scrolls the
 widget if necessary so that <em>item</em> is within the visible portion of
@@ -1926,7 +1926,7 @@ the tree.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.selection"><code class="sig-name">selection()</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.selection"><code class="sig-name">selection()</code></dt>
   <dd><p>Returns a tuple of selected items.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
@@ -1936,7 +1936,7 @@ state use the following selection methods.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.selection_set"><code class="sig-name">selection_set(*items)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.selection_set"><code class="sig-name">selection_set(*items)</code></dt>
   <dd><p><em>items</em> becomes the new selection.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -1945,7 +1945,7 @@ state use the following selection methods.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.selection_add"><code class="sig-name">selection_add(*items)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.selection_add"><code class="sig-name">selection_add(*items)</code></dt>
   <dd><p>Add <em>items</em> to the selection.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -1954,7 +1954,7 @@ state use the following selection methods.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.selection_remove"><code class="sig-name">selection_remove(*items)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.selection_remove"><code class="sig-name">selection_remove(*items)</code></dt>
   <dd><p>Remove <em>items</em> from the selection.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -1963,7 +1963,7 @@ state use the following selection methods.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.selection_toggle"><code class="sig-name">selection_toggle(*items)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.selection_toggle"><code class="sig-name">selection_toggle(*items)</code></dt>
   <dd><p>Toggle the selection state of each item in <em>items</em>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -1972,7 +1972,7 @@ state use the following selection methods.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.set"><code class="sig-name">set(item, column=None, value=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.set"><code class="sig-name">set(item, column=None, value=None)</code></dt>
   <dd><p>With one argument, returns a dictionary of column/value pairs for the
 specified <em>item</em>. With two arguments, returns the current value of the
 specified <em>column</em>. With three arguments, sets the value of given
@@ -1980,14 +1980,14 @@ specified <em>column</em>. With three arguments, sets the value of given
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.tag_bind"><code class="sig-name">tag_bind(tagname, sequence=None, callback=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.tag_bind"><code class="sig-name">tag_bind(tagname, sequence=None, callback=None)</code></dt>
   <dd><p>Bind a callback for the given event <em>sequence</em> to the tag <em>tagname</em>.
 When an event is delivered to an item, the callbacks for each of the
 item's tags option are called.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.tag_configure"><code class="sig-name">tag_configure(tagname, option=None, **kw)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.tag_configure"><code class="sig-name">tag_configure(tagname, option=None, **kw)</code></dt>
   <dd><p>Query or modify the options for the specified <em>tagname</em>.</p>
 <p>If <em>kw</em> is not given, returns a dict of the option settings for
 <em>tagname</em>. If <em>option</em> is specified, returns the value for that <em>option</em>
@@ -1996,7 +1996,7 @@ corresponding values for the given <em>tagname</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.tag_has"><code class="sig-name">tag_has(tagname, item=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.tag_has"><code class="sig-name">tag_has(tagname, item=None)</code></dt>
   <dd><p>If <em>item</em> is specified, returns 1 or 0 depending on whether the specified
 <em>item</em> has the given <em>tagname</em>. Otherwise, returns a list of all items
 that have the specified tag.</p>
@@ -2004,12 +2004,12 @@ that have the specified tag.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.xview"><code class="sig-name">xview(*args)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.xview"><code class="sig-name">xview(*args)</code></dt>
   <dd><p>Query or modify horizontal position of the treeview.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.treeview.yview"><code class="sig-name">yview(*args)</code></dt>
+  <dt id="py:method:tkinter.ttk.Treeview.yview"><code class="sig-name">yview(*args)</code></dt>
   <dd><p>Query or modify vertical position of the treeview.</p>
 </dd>
 </dl>
@@ -2032,10 +2032,10 @@ option. If you don't know the class name of a widget, use the method
 </dl>
 </div>
 <dl class="py class">
-  <dt id="py:class:tkinter.ttk.style"><em class="property">class</em> <code class="sig-name">Style</code></dt>
+  <dt id="py:class:tkinter.ttk.Style"><em class="property">class</em> <code class="sig-name">Style</code></dt>
   <dd><p>This class is used to manipulate the style database.</p>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.style.configure"><code class="sig-name">configure(style, query_opt=None, **kw)</code></dt>
+  <dt id="py:method:tkinter.ttk.Style.configure"><code class="sig-name">configure(style, query_opt=None, **kw)</code></dt>
   <dd><p>Query or set the default value of the specified option(s) in <em>style</em>.</p>
 <p>Each key in <em>kw</em> is an option and each value is a string identifying
 the value for that option.</p>
@@ -2057,7 +2057,7 @@ some padding and a different background color:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.style.map"><code class="sig-name">map(style, query_opt=None, **kw)</code></dt>
+  <dt id="py:method:tkinter.ttk.Style.map"><code class="sig-name">map(style, query_opt=None, **kw)</code></dt>
   <dd><p>Query or sets dynamic values of the specified option(s) in <em>style</em>.</p>
 <p>Each key in <em>kw</em> is an option and each value should be a list or a
 tuple (usually) containing statespecs grouped in tuples, lists, or
@@ -2086,7 +2086,7 @@ blue foreground when the widget were in active or pressed states.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.style.lookup"><code class="sig-name">lookup(style, option, state=None, default=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Style.lookup"><code class="sig-name">lookup(style, option, state=None, default=None)</code></dt>
   <dd><p>Returns the value specified for <em>option</em> in <em>style</em>.</p>
 <p>If <em>state</em> is specified, it is expected to be a sequence of one or more
 states. If the <em>default</em> argument is set, it is used as a fallback value
@@ -2099,7 +2099,7 @@ in case no specification for option is found.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.style.layout"><code class="sig-name">layout(style, layoutspec=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Style.layout"><code class="sig-name">layout(style, layoutspec=None)</code></dt>
   <dd><p>Define the widget layout for given <em>style</em>. If <em>layoutspec</em> is omitted,
 return the layout specification for given style.</p>
 <p><em>layoutspec</em>, if specified, is expected to be a list or some other
@@ -2132,7 +2132,7 @@ intended to do anything useful):</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.style.element_create"><code class="sig-name">element_create(elementname, etype, *args, **kw)</code></dt>
+  <dt id="py:method:tkinter.ttk.Style.element_create"><code class="sig-name">element_create(elementname, etype, *args, **kw)</code></dt>
   <dd><p>Create a new element in the current theme, of the given <em>etype</em> which is
 expected to be either "image", "from" or "vsapi".
 The latter is only available in Tk 8.6 on Windows.</p>
@@ -2171,7 +2171,7 @@ base image's width is used as a default.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">img1</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">pressed<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">img2</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">active<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">img3</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                     <span class="hl-variable hl-parameter hl-python">border</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">sticky</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">we<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>If "from" is used as the value of <em>etype</em>,
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.style.element_create"><code class="xref py method docutils literal">element_create</code></a> will clone an existing
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.element_create"><code class="xref py method docutils literal">element_create</code></a> will clone an existing
 element. <em>args</em> is expected to contain a themename, from which
 the element will be cloned, and optionally an element to clone from.
 If this element to clone from is not specified, an empty element will
@@ -2180,7 +2180,7 @@ be used. <em>kw</em> is discarded.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">style</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ttk</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Style</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">root</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">style</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">element_create</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">plain.background<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">from<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">default<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>If "vsapi" is used as the value of <em>etype</em>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.style.element_create"><code class="xref py method docutils literal">element_create</code></a>
+<p>If "vsapi" is used as the value of <em>etype</em>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.element_create"><code class="xref py method docutils literal">element_create</code></a>
 will create a new element in the current theme whose visual appearance
 is drawn using the Microsoft Visual Styles API which is responsible
 for the themed styles on Windows XP and Vista.
@@ -2242,33 +2242,33 @@ See the comments for <em>width</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.style.element_names"><code class="sig-name">element_names()</code></dt>
+  <dt id="py:method:tkinter.ttk.Style.element_names"><code class="sig-name">element_names()</code></dt>
   <dd><p>Returns the list of elements defined in the current theme.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.style.element_options"><code class="sig-name">element_options(elementname)</code></dt>
+  <dt id="py:method:tkinter.ttk.Style.element_options"><code class="sig-name">element_options(elementname)</code></dt>
   <dd><p>Returns the list of <em>elementname</em>'s options.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.style.theme_create"><code class="sig-name">theme_create(themename, parent=None, settings=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Style.theme_create"><code class="sig-name">theme_create(themename, parent=None, settings=None)</code></dt>
   <dd><p>Create a new theme.</p>
 <p>It is an error if <em>themename</em> already exists. If <em>parent</em> is specified,
 the new theme will inherit styles, elements and layouts from the parent
 theme. If <em>settings</em> are present they are expected to have the same
-syntax used for <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.style.theme_settings"><code class="xref py method docutils literal">theme_settings</code></a>.</p>
+syntax used for <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.theme_settings"><code class="xref py method docutils literal">theme_settings</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.style.theme_settings"><code class="sig-name">theme_settings(themename, settings)</code></dt>
+  <dt id="py:method:tkinter.ttk.Style.theme_settings"><code class="sig-name">theme_settings(themename, settings)</code></dt>
   <dd><p>Temporarily sets the current theme to <em>themename</em>, apply specified
 <em>settings</em> and then restore the previous theme.</p>
 <p>Each key in <em>settings</em> is a style and each value may contain the keys
 'configure', 'map', 'layout' and 'element create' and they are expected
 to have the same format as specified by the methods
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.style.configure"><code class="xref py method docutils literal">Style.configure</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.style.map"><code class="xref py method docutils literal">Style.map</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.style.layout"><code class="xref py method docutils literal">Style.layout</code></a> and
-<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.style.element_create"><code class="xref py method docutils literal">Style.element_create</code></a> respectively.</p>
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.configure"><code class="xref py method docutils literal">Style.configure</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.map"><code class="xref py method docutils literal">Style.map</code></a>, <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.layout"><code class="xref py method docutils literal">Style.layout</code></a> and
+<a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Style.element_create"><code class="xref py method docutils literal">Style.element_create</code></a> respectively.</p>
 <p>As an example, let's change the Combobox for the default theme a bit:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">tkinter</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">ttk</span></span></span>
@@ -2296,12 +2296,12 @@ to have the same format as specified by the methods
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.style.theme_names"><code class="sig-name">theme_names()</code></dt>
+  <dt id="py:method:tkinter.ttk.Style.theme_names"><code class="sig-name">theme_names()</code></dt>
   <dd><p>Returns a list of all known themes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.ttk.style.theme_use"><code class="sig-name">theme_use(themename=None)</code></dt>
+  <dt id="py:method:tkinter.ttk.Style.theme_use"><code class="sig-name">theme_use(themename=None)</code></dt>
   <dd><p>If <em>themename</em> is not given, returns the theme in use.  Otherwise, sets
 the current theme to <em>themename</em>, refreshes all widgets and emits a
 &lt;&lt;ThemeChanged&gt;&gt; event.</p>
@@ -2326,7 +2326,7 @@ entire cavity.</p>
 </dd>
 <dt><em>unit</em>: 0 or 1</dt>
 <dd><p>If set to 1, causes the element and all of its descendants to be treated as
-a single element for the purposes of <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.widget.identify"><code class="xref py method docutils literal">Widget.identify</code></a> et al. It's
+a single element for the purposes of <a class="reference internal" href="tkinter.ttk.html#py:method:tkinter.ttk.Widget.identify"><code class="xref py method docutils literal">Widget.identify</code></a> et al. It's
 used for things like scrollbar thumbs with grips.</p>
 </dd>
 <dt><em>children</em>: [sublayout… ]</dt>

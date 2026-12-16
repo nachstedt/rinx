@@ -452,7 +452,7 @@ This is a combination of <a class="reference internal" href="string.html#py:data
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>By design, <a class="reference internal" href="stdtypes.html#py:method:str.isprintable"><code class="xref py method docutils literal">string.printable.isprintable()</code></a>
-returns <a class="reference internal" href="constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a>. In particular, <code>string.printable</code> is not
+returns <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>. In particular, <code>string.printable</code> is not
 printable in the POSIX sense (see :manpage:`LC_CTYPE &lt;locale(5)&gt;`).</p>
 </div>
 </dd>
@@ -468,17 +468,17 @@ vertical tab.</p>
 <h2 id="custom-string-formatting">Custom String Formatting</h2>
 <p>The built-in string class provides the ability to do complex variable
 substitutions and value formatting via the <a class="reference internal" href="stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">format</code></a> method described in
-<span class="target" id="index-7"></span><a class="pep reference external" href="https://peps.python.org/pep-3101/"><strong>PEP 3101</strong></a>.  The <a class="reference internal" href="string.html#py:class:string.formatter"><code class="xref py class docutils literal">Formatter</code></a> class in the <a class="reference internal" href="string.html#py:module:string" title="string: Common string operations."><code class="xref py module docutils literal">string</code></a> module allows
+<span class="target" id="index-7"></span><a class="pep reference external" href="https://peps.python.org/pep-3101/"><strong>PEP 3101</strong></a>.  The <a class="reference internal" href="string.html#py:class:string.Formatter"><code class="xref py class docutils literal">Formatter</code></a> class in the <a class="reference internal" href="string.html#py:module:string" title="string: Common string operations."><code class="xref py module docutils literal">string</code></a> module allows
 you to create and customize your own string formatting behaviors using the same
 implementation as the built-in <a class="reference internal" href="stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">format</code></a> method.</p>
 <dl class="py class">
-  <dt id="py:class:string.formatter"><em class="property">class</em> <code class="sig-name">Formatter</code></dt>
-  <dd><p>The <a class="reference internal" href="string.html#py:class:string.formatter"><code class="xref py class docutils literal">Formatter</code></a> class has the following public methods:</p>
+  <dt id="py:class:string.Formatter"><em class="property">class</em> <code class="sig-name">Formatter</code></dt>
+  <dd><p>The <a class="reference internal" href="string.html#py:class:string.Formatter"><code class="xref py class docutils literal">Formatter</code></a> class has the following public methods:</p>
 <dl class="py method">
-  <dt id="py:method:string.formatter.format"><code class="sig-name">format(format_string, /, *args, **kwargs)</code></dt>
+  <dt id="py:method:string.Formatter.format"><code class="sig-name">format(format_string, /, *args, **kwargs)</code></dt>
   <dd><p>The primary API method.  It takes a format string and
 an arbitrary set of positional and keyword arguments.
-It is just a wrapper that calls <a class="reference internal" href="string.html#py:method:string.formatter.vformat"><code class="xref py method docutils literal">vformat</code></a>.</p>
+It is just a wrapper that calls <a class="reference internal" href="string.html#py:method:string.Formatter.vformat"><code class="xref py method docutils literal">vformat</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
 <p>A format string argument is now <a href="#positional-only_parameter" class="broken-link">positional-only</a>.</p>
@@ -486,23 +486,23 @@ It is just a wrapper that calls <a class="reference internal" href="string.html#
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:string.formatter.vformat"><code class="sig-name">vformat(format_string, args, kwargs)</code></dt>
+  <dt id="py:method:string.Formatter.vformat"><code class="sig-name">vformat(format_string, args, kwargs)</code></dt>
   <dd><p>This function does the actual work of formatting.  It is exposed as a
 separate function for cases where you want to pass in a predefined
 dictionary of arguments, rather than unpacking and repacking the
 dictionary as individual arguments using the <code>*args</code> and <code>**kwargs</code>
-syntax.  <a class="reference internal" href="string.html#py:method:string.formatter.vformat"><code class="xref py method docutils literal">vformat</code></a> does the work of breaking up the format string
+syntax.  <a class="reference internal" href="string.html#py:method:string.Formatter.vformat"><code class="xref py method docutils literal">vformat</code></a> does the work of breaking up the format string
 into character data and replacement fields.  It calls the various
 methods described below.</p>
 </dd>
 </dl>
-<p>In addition, the <a class="reference internal" href="string.html#py:class:string.formatter"><code class="xref py class docutils literal">Formatter</code></a> defines a number of methods that are
+<p>In addition, the <a class="reference internal" href="string.html#py:class:string.Formatter"><code class="xref py class docutils literal">Formatter</code></a> defines a number of methods that are
 intended to be replaced by subclasses:</p>
 <dl class="py method">
-  <dt id="py:method:string.formatter.parse"><code class="sig-name">parse(format_string)</code></dt>
+  <dt id="py:method:string.Formatter.parse"><code class="sig-name">parse(format_string)</code></dt>
   <dd><p>Loop over the format_string and return an iterable of tuples
 (<em>literal_text</em>, <em>field_name</em>, <em>format_spec</em>, <em>conversion</em>).  This is used
-by <a class="reference internal" href="string.html#py:method:string.formatter.vformat"><code class="xref py method docutils literal">vformat</code></a> to break the string into either literal text, or
+by <a class="reference internal" href="string.html#py:method:string.Formatter.vformat"><code class="xref py method docutils literal">vformat</code></a> to break the string into either literal text, or
 replacement fields.</p>
 <p>The values in the tuple conceptually represent a span of literal text
 followed by a single replacement field.  If there is no literal text
@@ -510,61 +510,61 @@ followed by a single replacement field.  If there is no literal text
 <em>literal_text</em> will be a zero-length string.  If there is no replacement
 field, then the values of <em>field_name</em>, <em>format_spec</em> and <em>conversion</em>
 will be <code>None</code>. The value of <em>field_name</em> is unmodified and
-auto-numbering of non-numbered positional fields is done by <a class="reference internal" href="string.html#py:method:string.formatter.vformat"><code class="xref py method docutils literal">vformat</code></a>.</p>
+auto-numbering of non-numbered positional fields is done by <a class="reference internal" href="string.html#py:method:string.Formatter.vformat"><code class="xref py method docutils literal">vformat</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:string.formatter.get_field"><code class="sig-name">get_field(field_name, args, kwargs)</code></dt>
+  <dt id="py:method:string.Formatter.get_field"><code class="sig-name">get_field(field_name, args, kwargs)</code></dt>
   <dd><p>Given <em>field_name</em>, convert it to an object to be formatted.
-Auto-numbering of <em>field_name</em> returned from <a class="reference internal" href="string.html#py:method:string.formatter.parse"><code class="xref py method docutils literal">parse</code></a> is done by
-<a class="reference internal" href="string.html#py:method:string.formatter.vformat"><code class="xref py method docutils literal">vformat</code></a> before calling this method.  Returns a tuple (obj, used_key).
+Auto-numbering of <em>field_name</em> returned from <a class="reference internal" href="string.html#py:method:string.Formatter.parse"><code class="xref py method docutils literal">parse</code></a> is done by
+<a class="reference internal" href="string.html#py:method:string.Formatter.vformat"><code class="xref py method docutils literal">vformat</code></a> before calling this method.  Returns a tuple (obj, used_key).
 The default version takes strings of the form defined in <span class="target" id="index-8"></span><a class="pep reference external" href="https://peps.python.org/pep-3101/"><strong>PEP 3101</strong></a>,
 such as "0[name]" or "label.title". <em>args</em> and <em>kwargs</em> are as passed in to
-<a class="reference internal" href="string.html#py:method:string.formatter.vformat"><code class="xref py method docutils literal">vformat</code></a>. The return value <em>used_key</em> has the same meaning
-as the <em>key</em> parameter to <a class="reference internal" href="string.html#py:method:string.formatter.get_value"><code class="xref py method docutils literal">get_value</code></a>.</p>
+<a class="reference internal" href="string.html#py:method:string.Formatter.vformat"><code class="xref py method docutils literal">vformat</code></a>. The return value <em>used_key</em> has the same meaning
+as the <em>key</em> parameter to <a class="reference internal" href="string.html#py:method:string.Formatter.get_value"><code class="xref py method docutils literal">get_value</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:string.formatter.get_value"><code class="sig-name">get_value(key, args, kwargs)</code></dt>
+  <dt id="py:method:string.Formatter.get_value"><code class="sig-name">get_value(key, args, kwargs)</code></dt>
   <dd><p>Retrieve a given field value.  The <em>key</em> argument will be either an
 integer or a string.  If it is an integer, it represents the index of the
 positional argument in <em>args</em>; if it is a string, then it represents a
 named argument in <em>kwargs</em>.</p>
 <p>The <em>args</em> parameter is set to the list of positional arguments to
-<a class="reference internal" href="string.html#py:method:string.formatter.vformat"><code class="xref py method docutils literal">vformat</code></a>, and the <em>kwargs</em> parameter is set to the dictionary of
+<a class="reference internal" href="string.html#py:method:string.Formatter.vformat"><code class="xref py method docutils literal">vformat</code></a>, and the <em>kwargs</em> parameter is set to the dictionary of
 keyword arguments.</p>
 <p>For compound field names, these functions are only called for the first
 component of the field name; subsequent components are handled through
 normal attribute and indexing operations.</p>
 <p>So for example, the field expression '0.name' would cause
-<a class="reference internal" href="string.html#py:method:string.formatter.get_value"><code class="xref py method docutils literal">get_value</code></a> to be called with a <em>key</em> argument of 0.  The <code>name</code>
-attribute will be looked up after <a class="reference internal" href="string.html#py:method:string.formatter.get_value"><code class="xref py method docutils literal">get_value</code></a> returns by calling the
+<a class="reference internal" href="string.html#py:method:string.Formatter.get_value"><code class="xref py method docutils literal">get_value</code></a> to be called with a <em>key</em> argument of 0.  The <code>name</code>
+attribute will be looked up after <a class="reference internal" href="string.html#py:method:string.Formatter.get_value"><code class="xref py method docutils literal">get_value</code></a> returns by calling the
 built-in <a class="reference internal" href="functions.html#py:function:getattr"><code class="xref py function docutils literal">getattr</code></a> function.</p>
 <p>If the index or keyword refers to an item that does not exist, then an
-<a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a> should be raised.</p>
+<a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> should be raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:string.formatter.check_unused_args"><code class="sig-name">check_unused_args(used_args, args, kwargs)</code></dt>
+  <dt id="py:method:string.Formatter.check_unused_args"><code class="sig-name">check_unused_args(used_args, args, kwargs)</code></dt>
   <dd><p>Implement checking for unused arguments if desired.  The arguments to this
 function is the set of all argument keys that were actually referred to in
 the format string (integers for positional arguments, and strings for
 named arguments), and a reference to the <em>args</em> and <em>kwargs</em> that was
 passed to vformat.  The set of unused args can be calculated from these
-parameters.  <a class="reference internal" href="string.html#py:method:string.formatter.check_unused_args"><code class="xref py method docutils literal">check_unused_args</code></a> is assumed to raise an exception if
+parameters.  <a class="reference internal" href="string.html#py:method:string.Formatter.check_unused_args"><code class="xref py method docutils literal">check_unused_args</code></a> is assumed to raise an exception if
 the check fails.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:string.formatter.format_field"><code class="sig-name">format_field(value, format_spec)</code></dt>
-  <dd><p><a class="reference internal" href="string.html#py:method:string.formatter.format_field"><code class="xref py method docutils literal">format_field</code></a> simply calls the global <a class="reference internal" href="functions.html#py:function:format"><code class="xref py function docutils literal">format</code></a> built-in.  The
+  <dt id="py:method:string.Formatter.format_field"><code class="sig-name">format_field(value, format_spec)</code></dt>
+  <dd><p><a class="reference internal" href="string.html#py:method:string.Formatter.format_field"><code class="xref py method docutils literal">format_field</code></a> simply calls the global <a class="reference internal" href="functions.html#py:function:format"><code class="xref py function docutils literal">format</code></a> built-in.  The
 method is provided so that subclasses can override it.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:string.formatter.convert_field"><code class="sig-name">convert_field(value, conversion)</code></dt>
-  <dd><p>Converts the value (returned by <a class="reference internal" href="string.html#py:method:string.formatter.get_field"><code class="xref py method docutils literal">get_field</code></a>) given a conversion type
-(as in the tuple returned by the <a class="reference internal" href="string.html#py:method:string.formatter.parse"><code class="xref py method docutils literal">parse</code></a> method).  The default
+  <dt id="py:method:string.Formatter.convert_field"><code class="sig-name">convert_field(value, conversion)</code></dt>
+  <dd><p>Converts the value (returned by <a class="reference internal" href="string.html#py:method:string.Formatter.get_field"><code class="xref py method docutils literal">get_field</code></a>) given a conversion type
+(as in the tuple returned by the <a class="reference internal" href="string.html#py:method:string.Formatter.parse"><code class="xref py method docutils literal">parse</code></a> method).  The default
 version understands 's' (str), 'r' (repr) and 'a' (ascii) conversion
 types.</p>
 </dd>
@@ -573,8 +573,8 @@ types.</p>
 </dl>
 <a id="formatstrings"></a>
 <h2 id="format-string-syntax">Format String Syntax</h2>
-<p>The <a class="reference internal" href="stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format</code></a> method and the <a class="reference internal" href="string.html#py:class:string.formatter"><code class="xref py class docutils literal">Formatter</code></a> class share the same
-syntax for format strings (although in the case of <a class="reference internal" href="string.html#py:class:string.formatter"><code class="xref py class docutils literal">Formatter</code></a>,
+<p>The <a class="reference internal" href="stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format</code></a> method and the <a class="reference internal" href="string.html#py:class:string.Formatter"><code class="xref py class docutils literal">Formatter</code></a> class share the same
+syntax for format strings (although in the case of <a class="reference internal" href="string.html#py:class:string.Formatter"><code class="xref py class docutils literal">Formatter</code></a>,
 subclasses can define their own format string syntax).  The syntax is
 related to that of <a href="../reference/lexical_analysis.html#f-strings">formatted string literals</a> and
 <a href="../reference/lexical_analysis.html#t-strings">template string literals</a>, but it is less sophisticated
@@ -624,7 +624,7 @@ so <code>'{} {}'.format(a, b)</code> is equivalent to <code>'{0} {1}'.format(a, 
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<p>The positional argument specifiers can be omitted for <a class="reference internal" href="string.html#py:class:string.formatter"><code class="xref py class docutils literal">Formatter</code></a>.</p>
+<p>The positional argument specifiers can be omitted for <a class="reference internal" href="string.html#py:class:string.Formatter"><code class="xref py class docutils literal">Formatter</code></a>.</p>
 </div>
 <p>Some simple format string examples:</p>
 <div class="highlight hl-code"><pre>
@@ -987,7 +987,7 @@ with the floating-point presentation types listed below (except
 <code>'n'</code> and <code>None</code>). When doing so, <a href="#" class="broken-link"><code class="xref py function docutils literal">float</code></a> is used to convert the
 integer to a floating-point number before formatting.</p>
 <p>The available presentation types for <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> and
-<a class="reference internal" href="decimal.html#py:class:decimal.decimal"><code class="xref py class docutils literal">Decimal</code></a> values are:</p>
+<a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a> values are:</p>
 <blockquote>
 <table>
 <thead>
@@ -1010,7 +1010,7 @@ after the decimal point, for a total of <code>p + 1</code>
 significant digits. With no precision given, uses a
 precision of <code>6</code> digits after the decimal point for
 <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>, and shows all coefficient digits
-for <a class="reference internal" href="decimal.html#py:class:decimal.decimal"><code class="xref py class docutils literal">Decimal</code></a>.  If <code>p=0</code>, the decimal
+for <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a>.  If <code>p=0</code>, the decimal
 point is omitted unless the <code>#</code> option is used.</p>
 </td>
 </tr>
@@ -1030,7 +1030,7 @@ formats the number as a decimal number with exactly
 precision given, uses a precision of <code>6</code> digits after
 the decimal point for <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>, and uses a
 precision large enough to show all coefficient digits
-for <a class="reference internal" href="decimal.html#py:class:decimal.decimal"><code class="xref py class docutils literal">Decimal</code></a>.  If <code>p=0</code>, the decimal
+for <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a>.  If <code>p=0</code>, the decimal
 point is omitted unless the <code>#</code> option is used.</p>
 </td>
 </tr>
@@ -1054,7 +1054,7 @@ precision of <code>1</code>.</p>
 result formatted with presentation type <code>'e'</code> and
 precision <code>p-1</code> would have exponent <code>exp</code>.  Then,
 if <code>m &lt;= exp &lt; p</code>, where <code>m</code> is -4 for floats and -6
-for <a class="reference internal" href="decimal.html#py:class:decimal.decimal"><code class="xref py class docutils literal">Decimals</code></a>, the number is
+for <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimals</code></a>, the number is
 formatted with presentation type <code>'f'</code> and precision
 <code>p-1-exp</code>.  Otherwise, the number is formatted
 with presentation type <code>'e'</code> and precision <code>p-1</code>.
@@ -1064,7 +1064,7 @@ removed if there are no remaining digits following it,
 unless the <code>'#'</code> option is used.</p>
 <p>With no precision given, uses a precision of <code>6</code>
 significant digits for <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>. For
-<a class="reference internal" href="decimal.html#py:class:decimal.decimal"><code class="xref py class docutils literal">Decimal</code></a>, the coefficient of the result
+<a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a>, the coefficient of the result
 is formed from the coefficient digits of the value;
 scientific notation is used for values smaller than
 <code>1e-6</code> in absolute value and values where the place
@@ -1110,7 +1110,7 @@ decimal point, and switches to the scientific notation
 when <code>exp &gt;= p - 1</code>.  When the precision is not
 specified, the latter will be as large as needed to
 represent the given value faithfully.</p>
-<p>For <a class="reference internal" href="decimal.html#py:class:decimal.decimal"><code class="xref py class docutils literal">Decimal</code></a>, this is the same as
+<p>For <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a>, this is the same as
 either <code>'g'</code> or <code>'G'</code> depending on the value of
 <code>context.capitals</code> for the current decimal context.</p>
 <p>The overall effect is to match the output of <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a>
@@ -1122,7 +1122,7 @@ as altered by the other format modifiers.</p>
 </blockquote>
 <p>The result should be correctly rounded to a given precision <code>p</code> of digits
 after the decimal point.  The rounding mode for <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> matches that
-of the <a class="reference internal" href="functions.html#py:function:round"><code class="xref py function docutils literal">round</code></a> builtin.  For <a class="reference internal" href="decimal.html#py:class:decimal.decimal"><code class="xref py class docutils literal">Decimal</code></a>, the rounding
+of the <a class="reference internal" href="functions.html#py:function:round"><code class="xref py function docutils literal">round</code></a> builtin.  For <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">Decimal</code></a>, the rounding
 mode of the current <a href="decimal.html#decimal-context">context</a> will be used.</p>
 <p>The available presentation types for <a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a> are the same as those for
 <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> (<code>'%'</code> is not allowed).  Both the real and imaginary components
@@ -1285,7 +1285,7 @@ It predates <a class="reference internal" href="stdtypes.html#py:method:str.form
 and <a href="string.templatelib.html#template-strings">template string literals</a>.</p>
 <p>It is unrelated to template string literals (t-strings),
 which were introduced in Python 3.14.
-These evaluate to  <a class="reference internal" href="string.templatelib.html#py:class:string.templatelib.template"><code class="xref py class docutils literal">string.templatelib.Template</code></a> objects,
+These evaluate to  <a class="reference internal" href="string.templatelib.html#py:class:string.templatelib.Template"><code class="xref py class docutils literal">string.templatelib.Template</code></a> objects,
 found in the <a class="reference internal" href="string.templatelib.html#py:module:string.templatelib" title="string.templatelib: Support for template string literals."><code class="xref py module docutils literal">string.templatelib</code></a> module.</p>
 </div>
 <p>Template strings provide simpler string substitutions as described in
@@ -1312,15 +1312,15 @@ valid identifier characters follow the placeholder but are not part of the
 placeholder, such as <code>"${noun}ification"</code>.</p>
 </li>
 </ul>
-<p>Any other appearance of <code>$</code> in the string will result in a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>
+<p>Any other appearance of <code>$</code> in the string will result in a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>
 being raised.</p>
-<p>The <a class="reference internal" href="string.html#py:module:string" title="string: Common string operations."><code class="xref py module docutils literal">string</code></a> module provides a <a class="reference internal" href="string.html#py:class:string.template"><code class="xref py class docutils literal">Template</code></a> class that implements
-these rules.  The methods of <a class="reference internal" href="string.html#py:class:string.template"><code class="xref py class docutils literal">Template</code></a> are:</p>
+<p>The <a class="reference internal" href="string.html#py:module:string" title="string: Common string operations."><code class="xref py module docutils literal">string</code></a> module provides a <a class="reference internal" href="string.html#py:class:string.Template"><code class="xref py class docutils literal">Template</code></a> class that implements
+these rules.  The methods of <a class="reference internal" href="string.html#py:class:string.Template"><code class="xref py class docutils literal">Template</code></a> are:</p>
 <dl class="py class">
-  <dt id="py:class:string.template"><em class="property">class</em> <code class="sig-name">Template(template)</code></dt>
+  <dt id="py:class:string.Template"><em class="property">class</em> <code class="sig-name">Template(template)</code></dt>
   <dd><p>The constructor takes a single argument which is the template string.</p>
 <dl class="py method">
-  <dt id="py:method:string.template.substitute"><code class="sig-name">substitute(mapping={}, /, **kwds)</code></dt>
+  <dt id="py:method:string.Template.substitute"><code class="sig-name">substitute(mapping={}, /, **kwds)</code></dt>
   <dd><p>Performs the template substitution, returning a new string.  <em>mapping</em> is
 any dictionary-like object with keys that match the placeholders in the
 template.  Alternatively, you can provide keyword arguments, where the
@@ -1329,31 +1329,31 @@ and there are duplicates, the placeholders from <em>kwds</em> take precedence.</
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:string.template.safe_substitute"><code class="sig-name">safe_substitute(mapping={}, /, **kwds)</code></dt>
-  <dd><p>Like <a class="reference internal" href="string.html#py:method:string.template.substitute"><code class="xref py method docutils literal">substitute</code></a>, except that if placeholders are missing from
-<em>mapping</em> and <em>kwds</em>, instead of raising a <a class="reference internal" href="exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a> exception, the
+  <dt id="py:method:string.Template.safe_substitute"><code class="sig-name">safe_substitute(mapping={}, /, **kwds)</code></dt>
+  <dd><p>Like <a class="reference internal" href="string.html#py:method:string.Template.substitute"><code class="xref py method docutils literal">substitute</code></a>, except that if placeholders are missing from
+<em>mapping</em> and <em>kwds</em>, instead of raising a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception, the
 original placeholder will appear in the resulting string intact.  Also,
-unlike with <a class="reference internal" href="string.html#py:method:string.template.substitute"><code class="xref py method docutils literal">substitute</code></a>, any other appearances of the <code>$</code> will
-simply return <code>$</code> instead of raising <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
+unlike with <a class="reference internal" href="string.html#py:method:string.Template.substitute"><code class="xref py method docutils literal">substitute</code></a>, any other appearances of the <code>$</code> will
+simply return <code>$</code> instead of raising <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 <p>While other exceptions may still occur, this method is called "safe"
 because it always tries to return a usable string instead of
-raising an exception.  In another sense, <a class="reference internal" href="string.html#py:method:string.template.safe_substitute"><code class="xref py method docutils literal">safe_substitute</code></a> may be
+raising an exception.  In another sense, <a class="reference internal" href="string.html#py:method:string.Template.safe_substitute"><code class="xref py method docutils literal">safe_substitute</code></a> may be
 anything other than safe, since it will silently ignore malformed
 templates containing dangling delimiters, unmatched braces, or
 placeholders that are not valid Python identifiers.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:string.template.is_valid"><code class="sig-name">is_valid()</code></dt>
+  <dt id="py:method:string.Template.is_valid"><code class="sig-name">is_valid()</code></dt>
   <dd><p>Returns <code>False</code> if the template has invalid placeholders that will cause
-<a class="reference internal" href="string.html#py:method:string.template.substitute"><code class="xref py method docutils literal">substitute</code></a> to raise <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
+<a class="reference internal" href="string.html#py:method:string.Template.substitute"><code class="xref py method docutils literal">substitute</code></a> to raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:string.template.get_identifiers"><code class="sig-name">get_identifiers()</code></dt>
+  <dt id="py:method:string.Template.get_identifiers"><code class="sig-name">get_identifiers()</code></dt>
   <dd><p>Returns a list of the valid identifiers in the template, in the order
 they first appear, ignoring any invalid identifiers.</p>
 <div class="versionadded">
@@ -1361,9 +1361,9 @@ they first appear, ignoring any invalid identifiers.</p>
 </div>
 </dd>
 </dl>
-<p><a class="reference internal" href="string.html#py:class:string.template"><code class="xref py class docutils literal">Template</code></a> instances also provide one public data attribute:</p>
+<p><a class="reference internal" href="string.html#py:class:string.Template"><code class="xref py class docutils literal">Template</code></a> instances also provide one public data attribute:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:string.template.template"><code class="sig-name">template</code></dt>
+  <dt id="py:attribute:string.Template.template"><code class="sig-name">template</code></dt>
   <dd><p>This is the object passed to the constructor's <em>template</em> argument.  In
 general, you shouldn't change it, but read-only access is not enforced.</p>
 </dd>
@@ -1387,7 +1387,7 @@ general, you shouldn't change it, but read-only access is not enforced.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">KeyError</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">what<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Template</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">$who likes $what<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">safe_substitute</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">d</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">tim likes $what<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
-<p>Advanced usage: you can derive subclasses of <a class="reference internal" href="string.html#py:class:string.template"><code class="xref py class docutils literal">Template</code></a> to customize
+<p>Advanced usage: you can derive subclasses of <a class="reference internal" href="string.html#py:class:string.Template"><code class="xref py class docutils literal">Template</code></a> to customize
 the placeholder syntax, delimiter character, or the entire regular expression
 used to parse template strings.  To do this, you can override these class
 attributes:</p>
@@ -1453,7 +1453,7 @@ not include either the delimiter or braces in the capturing group.</p>
 delimiter), and it should appear last in the regular expression.</p>
 </li>
 </ul>
-<p>The methods on this class will raise <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if the pattern matches
+<p>The methods on this class will raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if the pattern matches
 the template without one of these named groups matching.</p>
 <h2 id="helper-functions">Helper functions</h2>
 <dl class="py function">

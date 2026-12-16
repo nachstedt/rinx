@@ -405,14 +405,14 @@ dictionary before the module code is executed. (Note that this is a
 minimal set of variables - other variables may be set implicitly as an
 interpreter implementation detail.)</p>
 <p><code>__name__</code> is set to <em>run_name</em> if this optional argument is not
-<a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a>, to <code>mod_name + '.__main__'</code> if the named module is a
+<a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, to <code>mod_name + '.__main__'</code> if the named module is a
 package and to the <em>mod_name</em> argument otherwise.</p>
 <p><code>__spec__</code> will be set appropriately for the <em>actually</em> imported
 module (that is, <code>__spec__.name</code> will always be <em>mod_name</em> or
 <code>mod_name + '.__main__'</code>, never <em>run_name</em>).</p>
 <p><code>__file__</code>, <code>__cached__</code>, <code>__loader__</code> and <code>__package__</code> are
 <a href="../reference/datamodel.html#import-mod-attrs">set as normal</a> based on the module spec.</p>
-<p>If the argument <em>alter_sys</em> is supplied and evaluates to <a class="reference internal" href="constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a>,
+<p>If the argument <em>alter_sys</em> is supplied and evaluates to <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>,
 then <code>sys.argv[0]</code> is updated with the value of <code>__file__</code> and
 <code>sys.modules[__name__]</code> is updated with a temporary module object for the
 module being executed. Both <code>sys.argv[0]</code> and <code>sys.modules[__name__]</code>
@@ -445,7 +445,7 @@ accessible as <code>__spec__.name</code>.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p>The setting of <code>__cached__</code>, <code>__loader__</code>, and
 <code>__package__</code> are deprecated. See
-<a class="reference internal" href="importlib.html#py:class:importlib.machinery.modulespec"><code class="xref py class docutils literal">ModuleSpec</code></a> for alternatives.</p>
+<a class="reference internal" href="importlib.html#py:class:importlib.machinery.ModuleSpec"><code class="xref py class docutils literal">ModuleSpec</code></a> for alternatives.</p>
 </div>
 </dd>
 </dl>
@@ -476,11 +476,11 @@ dictionary before the module code is executed. (Note that this is a
 minimal set of variables - other variables may be set implicitly as an
 interpreter implementation detail.)</p>
 <p><code>__name__</code> is set to <em>run_name</em> if this optional argument is not
-<a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a> and to <code>'&lt;run_path&gt;'</code> otherwise.</p>
+<a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> and to <code>'&lt;run_path&gt;'</code> otherwise.</p>
 <p>If <em>file_path</em> directly references a script file (whether as source
 or as precompiled byte code), then <code>__file__</code> will be set to
 <em>file_path</em>, and <code>__spec__</code>, <code>__cached__</code>, <code>__loader__</code> and
-<code>__package__</code> will all be set to <a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a>.</p>
+<code>__package__</code> will all be set to <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.</p>
 <p>If <em>file_path</em> is a reference to a valid <a class="reference internal" href="sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> entry, then
 <code>__spec__</code> will be set appropriately for the imported <a class="reference internal" href="__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a>
 module (that is, <code>__spec__.name</code> will always be <code>__main__</code>).

@@ -283,33 +283,33 @@
 <span id="index-0"></span>
 <p>All integers are implemented as "long" integer objects of arbitrary size.</p>
 <p>On error, most <code>PyLong_As*</code> APIs return <code>(return type)-1</code> which cannot be
-distinguished from a number.  Use <a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+distinguished from a number.  Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 <dl class="c type">
-  <dt id="c:type:pylongobject"><code class="sig-name">PyLongObject</code></dt>
-  <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:pyobject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python integer object.</p>
+  <dt id="c:type:PyLongObject"><code class="sig-name">PyLongObject</code></dt>
+  <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python integer object.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pylong_type"><code class="sig-name">PyTypeObject PyLong_Type</code></dt>
-  <dd><p>This instance of <a class="reference internal" href="type.html#c:type:pytypeobject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python integer type.
+  <dt id="c:member:PyLong_Type"><code class="sig-name">PyTypeObject PyLong_Type</code></dt>
+  <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python integer type.
 This is the same object as <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_check"><code class="sig-name">int PyLong_Check(PyObject *p)</code></dt>
-  <dd><p>Return true if its argument is a <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> or a subtype of
-<a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.  This function always succeeds.</p>
+  <dt id="c:function:PyLong_Check"><code class="sig-name">int PyLong_Check(PyObject *p)</code></dt>
+  <dd><p>Return true if its argument is a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> or a subtype of
+<a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_checkexact"><code class="sig-name">int PyLong_CheckExact(PyObject *p)</code></dt>
-  <dd><p>Return true if its argument is a <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>, but not a subtype of
-<a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.  This function always succeeds.</p>
+  <dt id="c:function:PyLong_CheckExact"><code class="sig-name">int PyLong_CheckExact(PyObject *p)</code></dt>
+  <dd><p>Return true if its argument is a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, but not a subtype of
+<a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromlong"><code class="sig-name">PyObject* PyLong_FromLong(long v)</code></dt>
-  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> object from <em>v</em>, or <code>NULL</code> on failure.</p>
+  <dt id="c:function:PyLong_FromLong"><code class="sig-name">PyObject* PyLong_FromLong(long v)</code></dt>
+  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from <em>v</em>, or <code>NULL</code> on failure.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'impl-detail'</p>
 <pre class="directive-error-source">.. impl-detail::
@@ -321,33 +321,33 @@ This is the same object as <a class="reference internal" href="../library/functi
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromunsignedlong"><code class="sig-name">PyObject* PyLong_FromUnsignedLong(unsigned long v)</code></dt>
-  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C :c:expr:`unsigned long`, or
+  <dt id="c:function:PyLong_FromUnsignedLong"><code class="sig-name">PyObject* PyLong_FromUnsignedLong(unsigned long v)</code></dt>
+  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C :c:expr:`unsigned long`, or
 <code>NULL</code> on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromssize_t"><code class="sig-name">PyObject* PyLong_FromSsize_t(Py_ssize_t v)</code></dt>
-  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>, or
+  <dt id="c:function:PyLong_FromSsize_t"><code class="sig-name">PyObject* PyLong_FromSsize_t(Py_ssize_t v)</code></dt>
+  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>, or
 <code>NULL</code> on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromsize_t"><code class="sig-name">PyObject* PyLong_FromSize_t(size_t v)</code></dt>
-  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C <a href="#" class="broken-link"><code class="xref c type docutils literal">size_t</code></a>, or
+  <dt id="c:function:PyLong_FromSize_t"><code class="sig-name">PyObject* PyLong_FromSize_t(size_t v)</code></dt>
+  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C <a href="#" class="broken-link"><code class="xref c type docutils literal">size_t</code></a>, or
 <code>NULL</code> on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromlonglong"><code class="sig-name">PyObject* PyLong_FromLongLong(long long v)</code></dt>
-  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C :c:expr:`long long`, or <code>NULL</code>
+  <dt id="c:function:PyLong_FromLongLong"><code class="sig-name">PyObject* PyLong_FromLongLong(long long v)</code></dt>
+  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C :c:expr:`long long`, or <code>NULL</code>
 on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromint32"><code class="sig-name">PyObject* PyLong_FromInt32(int32_t value)</code></dt>
-  <dt id="c:function:pylong_fromint64"><code class="sig-name">PyObject* PyLong_FromInt64(int64_t value)</code></dt>
-  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a signed C
+  <dt id="c:function:PyLong_FromInt32"><code class="sig-name">PyObject* PyLong_FromInt32(int32_t value)</code></dt>
+  <dt id="c:function:PyLong_FromInt64"><code class="sig-name">PyObject* PyLong_FromInt64(int64_t value)</code></dt>
+  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a signed C
 :c:expr:`int32_t` or :c:expr:`int64_t`, or <code>NULL</code>
 with an exception set on failure.</p>
 <div class="versionadded">
@@ -356,15 +356,15 @@ with an exception set on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromunsignedlonglong"><code class="sig-name">PyObject* PyLong_FromUnsignedLongLong(unsigned long long v)</code></dt>
-  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C :c:expr:`unsigned long long`,
+  <dt id="c:function:PyLong_FromUnsignedLongLong"><code class="sig-name">PyObject* PyLong_FromUnsignedLongLong(unsigned long long v)</code></dt>
+  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from a C :c:expr:`unsigned long long`,
 or <code>NULL</code> on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromuint32"><code class="sig-name">PyObject* PyLong_FromUInt32(uint32_t value)</code></dt>
-  <dt id="c:function:pylong_fromuint64"><code class="sig-name">PyObject* PyLong_FromUInt64(uint64_t value)</code></dt>
-  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> object from an unsigned C
+  <dt id="c:function:PyLong_FromUInt32"><code class="sig-name">PyObject* PyLong_FromUInt32(uint32_t value)</code></dt>
+  <dt id="c:function:PyLong_FromUInt64"><code class="sig-name">PyObject* PyLong_FromUInt64(uint64_t value)</code></dt>
+  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from an unsigned C
 :c:expr:`uint32_t` or :c:expr:`uint64_t`, or <code>NULL</code>
 with an exception set on failure.</p>
 <div class="versionadded">
@@ -373,33 +373,33 @@ with an exception set on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromdouble"><code class="sig-name">PyObject* PyLong_FromDouble(double v)</code></dt>
-  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> object from the integer part of <em>v</em>, or
+  <dt id="c:function:PyLong_FromDouble"><code class="sig-name">PyObject* PyLong_FromDouble(double v)</code></dt>
+  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> object from the integer part of <em>v</em>, or
 <code>NULL</code> on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromstring"><code class="sig-name">PyObject* PyLong_FromString(const char *str, char **pend, int base)</code></dt>
-  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> based on the string value in <em>str</em>, which
+  <dt id="c:function:PyLong_FromString"><code class="sig-name">PyObject* PyLong_FromString(const char *str, char **pend, int base)</code></dt>
+  <dd><p>Return a new <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> based on the string value in <em>str</em>, which
 is interpreted according to the radix in <em>base</em>, or <code>NULL</code> on failure.  If
 <em>pend</em> is non-<code>NULL</code>, <em>*pend</em> will point to the end of <em>str</em> on success or
 to the first character that could not be processed on error.  If <em>base</em> is <code>0</code>,
 <em>str</em> is interpreted using the <a href="../reference/lexical_analysis.html#integers">Integer literals</a> definition; in this case, leading
-zeros in a non-zero decimal number raises a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>.  If <em>base</em> is not
+zeros in a non-zero decimal number raises a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.  If <em>base</em> is not
 <code>0</code>, it must be between <code>2</code> and <code>36</code>, inclusive.  Leading and trailing
 whitespace and single underscores after a base specifier and between digits are
 ignored.  If there are no digits or <em>str</em> is not NULL-terminated following the
-digits and trailing whitespace, <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> will be raised.</p>
+digits and trailing whitespace, <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> will be raised.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="long.html#c:function:pylong_asnativebytes"><code class="xref c function docutils literal">PyLong_AsNativeBytes()</code></a> and
-<a class="reference internal" href="long.html#c:function:pylong_fromnativebytes"><code class="xref c function docutils literal">PyLong_FromNativeBytes()</code></a> functions can be used to convert
-a <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> to/from an array of bytes in base <code>256</code>.</p>
+<p><a class="reference internal" href="long.html#c:function:PyLong_AsNativeBytes"><code class="xref c function docutils literal">PyLong_AsNativeBytes()</code></a> and
+<a class="reference internal" href="long.html#c:function:PyLong_FromNativeBytes"><code class="xref c function docutils literal">PyLong_FromNativeBytes()</code></a> functions can be used to convert
+a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> to/from an array of bytes in base <code>256</code>.</p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromunicodeobject"><code class="sig-name">PyObject* PyLong_FromUnicodeObject(PyObject *u, int base)</code></dt>
+  <dt id="c:function:PyLong_FromUnicodeObject"><code class="sig-name">PyObject* PyLong_FromUnicodeObject(PyObject *u, int base)</code></dt>
   <dd><p>Convert a sequence of Unicode digits in the string <em>u</em> to a Python integer
 value.</p>
 <div class="versionadded">
@@ -408,30 +408,30 @@ value.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromvoidptr"><code class="sig-name">PyObject* PyLong_FromVoidPtr(void *p)</code></dt>
+  <dt id="c:function:PyLong_FromVoidPtr"><code class="sig-name">PyObject* PyLong_FromVoidPtr(void *p)</code></dt>
   <dd><p>Create a Python integer from the pointer <em>p</em>. The pointer value can be
-retrieved from the resulting value using <a class="reference internal" href="long.html#c:function:pylong_asvoidptr"><code class="xref c function docutils literal">PyLong_AsVoidPtr</code></a>.</p>
+retrieved from the resulting value using <a class="reference internal" href="long.html#c:function:PyLong_AsVoidPtr"><code class="xref c function docutils literal">PyLong_AsVoidPtr</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromnativebytes"><code class="sig-name">PyObject* PyLong_FromNativeBytes(const void* buffer, size_t n_bytes, int flags)</code></dt>
+  <dt id="c:function:PyLong_FromNativeBytes"><code class="sig-name">PyObject* PyLong_FromNativeBytes(const void* buffer, size_t n_bytes, int flags)</code></dt>
   <dd><p>Create a Python integer from the value contained in the first <em>n_bytes</em> of
 <em>buffer</em>, interpreted as a two's-complement signed number.</p>
-<p><em>flags</em> are as for <a class="reference internal" href="long.html#c:function:pylong_asnativebytes"><code class="xref c function docutils literal">PyLong_AsNativeBytes</code></a>. Passing <code>-1</code> will select
+<p><em>flags</em> are as for <a class="reference internal" href="long.html#c:function:PyLong_AsNativeBytes"><code class="xref c function docutils literal">PyLong_AsNativeBytes</code></a>. Passing <code>-1</code> will select
 the native endian that CPython was compiled with and assume that the
 most-significant bit is a sign bit. Passing
 <code>Py_ASNATIVEBYTES_UNSIGNED_BUFFER</code> will produce the same result as calling
-<a class="reference internal" href="long.html#c:function:pylong_fromunsignednativebytes"><code class="xref c function docutils literal">PyLong_FromUnsignedNativeBytes</code></a>. Other flags are ignored.</p>
+<a class="reference internal" href="long.html#c:function:PyLong_FromUnsignedNativeBytes"><code class="xref c function docutils literal">PyLong_FromUnsignedNativeBytes</code></a>. Other flags are ignored.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_fromunsignednativebytes"><code class="sig-name">PyObject* PyLong_FromUnsignedNativeBytes(const void* buffer, size_t n_bytes, int flags)</code></dt>
+  <dt id="c:function:PyLong_FromUnsignedNativeBytes"><code class="sig-name">PyObject* PyLong_FromUnsignedNativeBytes(const void* buffer, size_t n_bytes, int flags)</code></dt>
   <dd><p>Create a Python integer from the value contained in the first <em>n_bytes</em> of
 <em>buffer</em>, interpreted as an unsigned number.</p>
-<p><em>flags</em> are as for <a class="reference internal" href="long.html#c:function:pylong_asnativebytes"><code class="xref c function docutils literal">PyLong_AsNativeBytes</code></a>. Passing <code>-1</code> will select
+<p><em>flags</em> are as for <a class="reference internal" href="long.html#c:function:PyLong_AsNativeBytes"><code class="xref c function docutils literal">PyLong_AsNativeBytes</code></a>. Passing <code>-1</code> will select
 the native endian that CPython was compiled with and assume that the
 most-significant bit is not a sign bit. Flags other than endian are ignored.</p>
 <div class="versionadded">
@@ -440,10 +440,10 @@ most-significant bit is not a sign bit. Flags other than endian are ignored.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:pylong_frompid"><code class="sig-name">PyLong_FromPid(pid)</code></dt>
+  <dt id="c:macro:PyLong_FromPid"><code class="sig-name">PyLong_FromPid(pid)</code></dt>
   <dd><p>Macro for creating a Python integer from a process identifier.</p>
-<p>This can be defined as an alias to <a class="reference internal" href="long.html#c:function:pylong_fromlong"><code class="xref c function docutils literal">PyLong_FromLong</code></a> or
-<a class="reference internal" href="long.html#c:function:pylong_fromlonglong"><code class="xref c function docutils literal">PyLong_FromLongLong</code></a>, depending on the size of the system's
+<p>This can be defined as an alias to <a class="reference internal" href="long.html#c:function:PyLong_FromLong"><code class="xref c function docutils literal">PyLong_FromLong</code></a> or
+<a class="reference internal" href="long.html#c:function:PyLong_FromLongLong"><code class="xref c function docutils literal">PyLong_FromLongLong</code></a>, depending on the size of the system's
 PID type.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -451,14 +451,14 @@ PID type.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_aslong"><code class="sig-name">long PyLong_AsLong(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_AsLong"><code class="sig-name">long PyLong_AsLong(PyObject *obj)</code></dt>
   <dd><span id="index-1"></span>
 <p>Return a C :c:expr:`long` representation of <em>obj</em>.  If <em>obj</em> is not an
-instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method
-(if present) to convert it to a <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
-<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>obj</em> is out of range for a
+instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method
+(if present) to convert it to a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
+<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>obj</em> is out of range for a
 :c:expr:`long`.</p>
-<p>Returns <code>-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+<p>Returns <code>-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
 <p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> if available.</p>
@@ -468,10 +468,10 @@ instance of <a class="reference internal" href="long.html#c:type:pylongobject"><
 <p>This function will no longer use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__int__"><code class="xref py method docutils literal">__int__</code></a>.</p>
 </div>
 <dl class="c function">
-  <dt id="c:function:pylong_as_long"><code class="sig-name">long PyLong_AS_LONG(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_AS_LONG"><code class="sig-name">long PyLong_AS_LONG(PyObject *obj)</code></dt>
   <dd><p>A <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a> alias.
 Exactly equivalent to the preferred <code>PyLong_AsLong</code>. In particular,
-it can fail with <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> or another exception.</p>
+it can fail with <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> or another exception.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.14:</span></p>
 <p>The function is soft deprecated.</p>
@@ -481,8 +481,8 @@ it can fail with <a class="reference internal" href="../library/exceptions.html#
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_asint"><code class="sig-name">int PyLong_AsInt(PyObject *obj)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="long.html#c:function:pylong_aslong"><code class="xref c function docutils literal">PyLong_AsLong</code></a>, but store the result in a C
+  <dt id="c:function:PyLong_AsInt"><code class="sig-name">int PyLong_AsInt(PyObject *obj)</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="long.html#c:function:PyLong_AsLong"><code class="xref c function docutils literal">PyLong_AsLong</code></a>, but store the result in a C
 :c:expr:`int` instead of a C :c:expr:`long`.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -490,15 +490,15 @@ it can fail with <a class="reference internal" href="../library/exceptions.html#
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_aslongandoverflow"><code class="sig-name">long PyLong_AsLongAndOverflow(PyObject *obj, int *overflow)</code></dt>
+  <dt id="c:function:PyLong_AsLongAndOverflow"><code class="sig-name">long PyLong_AsLongAndOverflow(PyObject *obj, int *overflow)</code></dt>
   <dd><p>Return a C :c:expr:`long` representation of <em>obj</em>.  If <em>obj</em> is not an
-instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a>
-method (if present) to convert it to a <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
+instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a>
+method (if present) to convert it to a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
 <p>If the value of <em>obj</em> is greater than <a href="#" class="broken-link"><code class="xref c macro docutils literal">LONG_MAX</code></a> or less than
 <a href="#" class="broken-link"><code class="xref c macro docutils literal">LONG_MIN</code></a>, set <em>*overflow</em> to <code>1</code> or <code>-1</code>, respectively, and
 return <code>-1</code>; otherwise, set <em>*overflow</em> to <code>0</code>.  If any other exception
 occurs set <em>*overflow</em> to <code>0</code> and return <code>-1</code> as usual.</p>
-<p>Returns <code>-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+<p>Returns <code>-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
 <p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> if available.</p>
@@ -510,14 +510,14 @@ occurs set <em>*overflow</em> to <code>0</code> and return <code>-1</code> as us
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_aslonglong"><code class="sig-name">long long PyLong_AsLongLong(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_AsLongLong"><code class="sig-name">long long PyLong_AsLongLong(PyObject *obj)</code></dt>
   <dd><span id="index-2"></span>
 <p>Return a C :c:expr:`long long` representation of <em>obj</em>.  If <em>obj</em> is not an
-instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method
-(if present) to convert it to a <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
-<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>obj</em> is out of range for a
+instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method
+(if present) to convert it to a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
+<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>obj</em> is out of range for a
 :c:expr:`long long`.</p>
-<p>Returns <code>-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+<p>Returns <code>-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
 <p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> if available.</p>
@@ -529,15 +529,15 @@ instance of <a class="reference internal" href="long.html#c:type:pylongobject"><
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_aslonglongandoverflow"><code class="sig-name">long long PyLong_AsLongLongAndOverflow(PyObject *obj, int *overflow)</code></dt>
+  <dt id="c:function:PyLong_AsLongLongAndOverflow"><code class="sig-name">long long PyLong_AsLongLongAndOverflow(PyObject *obj, int *overflow)</code></dt>
   <dd><p>Return a C :c:expr:`long long` representation of <em>obj</em>.  If <em>obj</em> is not an
-instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method
-(if present) to convert it to a <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
+instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method
+(if present) to convert it to a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
 <p>If the value of <em>obj</em> is greater than <a href="#" class="broken-link"><code class="xref c macro docutils literal">LLONG_MAX</code></a> or less than
 <a href="#" class="broken-link"><code class="xref c macro docutils literal">LLONG_MIN</code></a>, set <em>*overflow</em> to <code>1</code> or <code>-1</code>, respectively,
 and return <code>-1</code>; otherwise, set <em>*overflow</em> to <code>0</code>.  If any other
 exception occurs set <em>*overflow</em> to <code>0</code> and return <code>-1</code> as usual.</p>
-<p>Returns <code>-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+<p>Returns <code>-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
 </div>
@@ -552,60 +552,60 @@ exception occurs set <em>*overflow</em> to <code>0</code> and return <code>-1</c
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_asssize_t"><code class="sig-name">Py_ssize_t PyLong_AsSsize_t(PyObject *pylong)</code></dt>
+  <dt id="c:function:PyLong_AsSsize_t"><code class="sig-name">Py_ssize_t PyLong_AsSsize_t(PyObject *pylong)</code></dt>
   <dd><span id="index-3"></span>
-<p>Return a C <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> representation of <em>pylong</em>.  <em>pylong</em> must
-be an instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
-<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>pylong</em> is out of range for a
-<a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>.</p>
-<p>Returns <code>-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+<p>Return a C <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> representation of <em>pylong</em>.  <em>pylong</em> must
+be an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
+<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>pylong</em> is out of range for a
+<a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>.</p>
+<p>Returns <code>-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_asunsignedlong"><code class="sig-name">unsigned long PyLong_AsUnsignedLong(PyObject *pylong)</code></dt>
+  <dt id="c:function:PyLong_AsUnsignedLong"><code class="sig-name">unsigned long PyLong_AsUnsignedLong(PyObject *pylong)</code></dt>
   <dd><span id="index-4"></span>
 <p>Return a C :c:expr:`unsigned long` representation of <em>pylong</em>.  <em>pylong</em>
-must be an instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
-<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>pylong</em> is out of range for a
+must be an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
+<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>pylong</em> is out of range for a
 :c:expr:`unsigned long`.</p>
 <p>Returns <code>(unsigned long)-1</code> on error.
-Use <a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_assize_t"><code class="sig-name">size_t PyLong_AsSize_t(PyObject *pylong)</code></dt>
+  <dt id="c:function:PyLong_AsSize_t"><code class="sig-name">size_t PyLong_AsSize_t(PyObject *pylong)</code></dt>
   <dd><span id="index-5"></span>
 <p>Return a C <a href="#" class="broken-link"><code class="xref c type docutils literal">size_t</code></a> representation of <em>pylong</em>.  <em>pylong</em> must be
-an instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
-<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>pylong</em> is out of range for a
+an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
+<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>pylong</em> is out of range for a
 <a href="#" class="broken-link"><code class="xref c type docutils literal">size_t</code></a>.</p>
 <p>Returns <code>(size_t)-1</code> on error.
-Use <a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_asunsignedlonglong"><code class="sig-name">unsigned long long PyLong_AsUnsignedLongLong(PyObject *pylong)</code></dt>
+  <dt id="c:function:PyLong_AsUnsignedLongLong"><code class="sig-name">unsigned long long PyLong_AsUnsignedLongLong(PyObject *pylong)</code></dt>
   <dd><span id="index-6"></span>
 <p>Return a C :c:expr:`unsigned long long` representation of <em>pylong</em>.  <em>pylong</em>
-must be an instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
-<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>pylong</em> is out of range for an
+must be an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
+<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>pylong</em> is out of range for an
 :c:expr:`unsigned long long`.</p>
 <p>Returns <code>(unsigned long long)-1</code> on error.
-Use <a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.1:</span></p>
-<p>A negative <em>pylong</em> now raises <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a>, not <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
+<p>A negative <em>pylong</em> now raises <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>, not <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_asunsignedlongmask"><code class="sig-name">unsigned long PyLong_AsUnsignedLongMask(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_AsUnsignedLongMask"><code class="sig-name">unsigned long PyLong_AsUnsignedLongMask(PyObject *obj)</code></dt>
   <dd><p>Return a C :c:expr:`unsigned long` representation of <em>obj</em>.  If <em>obj</em> is not
-an instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a>
-method (if present) to convert it to a <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
+an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a>
+method (if present) to convert it to a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
 <p>If the value of <em>obj</em> is out of range for an :c:expr:`unsigned long`,
 return the reduction of that value modulo <code>ULONG_MAX + 1</code>.</p>
-<p>Returns <code>(unsigned long)-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to
+<p>Returns <code>(unsigned long)-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to
 disambiguate.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
@@ -618,14 +618,14 @@ disambiguate.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_asunsignedlonglongmask"><code class="sig-name">unsigned long long PyLong_AsUnsignedLongLongMask(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_AsUnsignedLongLongMask"><code class="sig-name">unsigned long long PyLong_AsUnsignedLongLongMask(PyObject *obj)</code></dt>
   <dd><p>Return a C :c:expr:`unsigned long long` representation of <em>obj</em>.  If <em>obj</em>
-is not an instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its
+is not an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method (if present) to convert it to a
-<a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
+<a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
 <p>If the value of <em>obj</em> is out of range for an :c:expr:`unsigned long long`,
 return the reduction of that value modulo <code>ULLONG_MAX + 1</code>.</p>
-<p>Returns <code>(unsigned long long)-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a>
+<p>Returns <code>(unsigned long long)-1</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a>
 to disambiguate.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
@@ -638,14 +638,14 @@ to disambiguate.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_asint32"><code class="sig-name">int PyLong_AsInt32(PyObject *obj, int32_t *value)</code></dt>
-  <dt id="c:function:pylong_asint64"><code class="sig-name">int PyLong_AsInt64(PyObject *obj, int64_t *value)</code></dt>
+  <dt id="c:function:PyLong_AsInt32"><code class="sig-name">int PyLong_AsInt32(PyObject *obj, int32_t *value)</code></dt>
+  <dt id="c:function:PyLong_AsInt64"><code class="sig-name">int PyLong_AsInt64(PyObject *obj, int64_t *value)</code></dt>
   <dd><p>Set <em>*value</em> to a signed C :c:expr:`int32_t` or :c:expr:`int64_t`
 representation of <em>obj</em>.</p>
-<p>If <em>obj</em> is not an instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its
+<p>If <em>obj</em> is not an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method (if present) to convert it to a
-<a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
-<p>If the <em>obj</em> value is out of range, raise an <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a>.</p>
+<a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
+<p>If the <em>obj</em> value is out of range, raise an <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>.</p>
 <p>Set <em>*value</em> and return <code>0</code> on success.
 Set an exception and return <code>-1</code> on error.</p>
 <p><em>value</em> must not be <code>NULL</code>.</p>
@@ -655,17 +655,17 @@ Set an exception and return <code>-1</code> on error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_asuint32"><code class="sig-name">int PyLong_AsUInt32(PyObject *obj, uint32_t *value)</code></dt>
-  <dt id="c:function:pylong_asuint64"><code class="sig-name">int PyLong_AsUInt64(PyObject *obj, uint64_t *value)</code></dt>
+  <dt id="c:function:PyLong_AsUInt32"><code class="sig-name">int PyLong_AsUInt32(PyObject *obj, uint32_t *value)</code></dt>
+  <dt id="c:function:PyLong_AsUInt64"><code class="sig-name">int PyLong_AsUInt64(PyObject *obj, uint64_t *value)</code></dt>
   <dd><p>Set <em>*value</em> to an unsigned C :c:expr:`uint32_t` or :c:expr:`uint64_t`
 representation of <em>obj</em>.</p>
-<p>If <em>obj</em> is not an instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its
+<p>If <em>obj</em> is not an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>, first call its
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> method (if present) to convert it to a
-<a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
+<a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
 <ul>
-<li><p>If <em>obj</em> is negative, raise a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
+<li><p>If <em>obj</em> is negative, raise a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 </li>
-<li><p>If the <em>obj</em> value is out of range, raise an <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a>.</p>
+<li><p>If the <em>obj</em> value is out of range, raise an <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>.</p>
 </li>
 </ul>
 <p>Set <em>*value</em> and return <code>0</code> on success.
@@ -677,25 +677,25 @@ Set an exception and return <code>-1</code> on error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_asdouble"><code class="sig-name">double PyLong_AsDouble(PyObject *pylong)</code></dt>
+  <dt id="c:function:PyLong_AsDouble"><code class="sig-name">double PyLong_AsDouble(PyObject *pylong)</code></dt>
   <dd><p>Return a C :c:expr:`double` representation of <em>pylong</em>.  <em>pylong</em> must be
-an instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
-<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>pylong</em> is out of range for a
+an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a>.</p>
+<p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> if the value of <em>pylong</em> is out of range for a
 :c:expr:`double`.</p>
-<p>Returns <code>-1.0</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+<p>Returns <code>-1.0</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_asvoidptr"><code class="sig-name">void* PyLong_AsVoidPtr(PyObject *pylong)</code></dt>
+  <dt id="c:function:PyLong_AsVoidPtr"><code class="sig-name">void* PyLong_AsVoidPtr(PyObject *pylong)</code></dt>
   <dd><p>Convert a Python integer <em>pylong</em> to a C :c:expr:`void` pointer.
-If <em>pylong</em> cannot be converted, an <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> will be raised.  This
+If <em>pylong</em> cannot be converted, an <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> will be raised.  This
 is only assured to produce a usable :c:expr:`void` pointer for values created
-with <a class="reference internal" href="long.html#c:function:pylong_fromvoidptr"><code class="xref c function docutils literal">PyLong_FromVoidPtr</code></a>.</p>
-<p>Returns <code>NULL</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+with <a class="reference internal" href="long.html#c:function:PyLong_FromVoidPtr"><code class="xref c function docutils literal">PyLong_FromVoidPtr</code></a>.</p>
+<p>Returns <code>NULL</code> on error.  Use <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_asnativebytes"><code class="sig-name">Py_ssize_t PyLong_AsNativeBytes(PyObject *pylong, void* buffer, Py_ssize_t n_bytes, int flags)</code></dt>
+  <dt id="c:function:PyLong_AsNativeBytes"><code class="sig-name">Py_ssize_t PyLong_AsNativeBytes(PyObject *pylong, void* buffer, Py_ssize_t n_bytes, int flags)</code></dt>
   <dd><p>Copy the Python integer value <em>pylong</em> to a native <em>buffer</em> of size
 <em>n_bytes</em>. The <em>flags</em> can be set to <code>-1</code> to behave similarly to a C cast,
 or to values documented below to control the behavior.</p>
@@ -801,7 +801,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 <tbody>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:py_asnativebytes_defaults"><code class="sig-name">Py_ASNATIVEBYTES_DEFAULTS</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_DEFAULTS"><code class="sig-name">Py_ASNATIVEBYTES_DEFAULTS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -810,7 +810,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:py_asnativebytes_big_endian"><code class="sig-name">Py_ASNATIVEBYTES_BIG_ENDIAN</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_BIG_ENDIAN"><code class="sig-name">Py_ASNATIVEBYTES_BIG_ENDIAN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -819,7 +819,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:py_asnativebytes_little_endian"><code class="sig-name">Py_ASNATIVEBYTES_LITTLE_ENDIAN</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_LITTLE_ENDIAN"><code class="sig-name">Py_ASNATIVEBYTES_LITTLE_ENDIAN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -828,7 +828,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:py_asnativebytes_native_endian"><code class="sig-name">Py_ASNATIVEBYTES_NATIVE_ENDIAN</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_NATIVE_ENDIAN"><code class="sig-name">Py_ASNATIVEBYTES_NATIVE_ENDIAN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -837,7 +837,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:py_asnativebytes_unsigned_buffer"><code class="sig-name">Py_ASNATIVEBYTES_UNSIGNED_BUFFER</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_UNSIGNED_BUFFER"><code class="sig-name">Py_ASNATIVEBYTES_UNSIGNED_BUFFER</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -846,7 +846,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:py_asnativebytes_reject_negative"><code class="sig-name">Py_ASNATIVEBYTES_REJECT_NEGATIVE</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_REJECT_NEGATIVE"><code class="sig-name">Py_ASNATIVEBYTES_REJECT_NEGATIVE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -855,7 +855,7 @@ Note that <code>-1</code> cannot be combined with other flags.</p>
 </tr>
 <tr>
 <td><dl class="c macro">
-  <dt id="c:macro:py_asnativebytes_allow_index"><code class="sig-name">Py_ASNATIVEBYTES_ALLOW_INDEX</code></dt>
+  <dt id="c:macro:Py_ASNATIVEBYTES_ALLOW_INDEX"><code class="sig-name">Py_ASNATIVEBYTES_ALLOW_INDEX</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -884,7 +884,7 @@ passed, its <a class="reference internal" href="../reference/datamodel.html#py:m
 result in Python code executing and other threads being allowed to run, which
 could cause changes to other objects or values in use. When <em>flags</em> is
 <code>-1</code>, this option is not set, and non-integer values will raise
-<a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>With the default <em>flags</em> (<code>-1</code>, or <em>UNSIGNED_BUFFER</em>  without
@@ -899,10 +899,10 @@ This matches typical C cast behavior.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:pylong_aspid"><code class="sig-name">PyLong_AsPid(pid)</code></dt>
+  <dt id="c:macro:PyLong_AsPid"><code class="sig-name">PyLong_AsPid(pid)</code></dt>
   <dd><p>Macro for converting a Python integer into a process identifier.</p>
-<p>This can be defined as an alias to <a class="reference internal" href="long.html#c:function:pylong_aslong"><code class="xref c function docutils literal">PyLong_AsLong</code></a>,
-<a class="reference internal" href="long.html#c:function:pylong_fromlonglong"><code class="xref c function docutils literal">PyLong_FromLongLong</code></a>, or <a class="reference internal" href="long.html#c:function:pylong_asint"><code class="xref c function docutils literal">PyLong_AsInt</code></a>, depending on the
+<p>This can be defined as an alias to <a class="reference internal" href="long.html#c:function:PyLong_AsLong"><code class="xref c function docutils literal">PyLong_AsLong</code></a>,
+<a class="reference internal" href="long.html#c:function:PyLong_FromLongLong"><code class="xref c function docutils literal">PyLong_FromLongLong</code></a>, or <a class="reference internal" href="long.html#c:function:PyLong_AsInt"><code class="xref c function docutils literal">PyLong_AsInt</code></a>, depending on the
 size of the system's PID type.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -910,21 +910,21 @@ size of the system's PID type.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_getsign"><code class="sig-name">int PyLong_GetSign(PyObject *obj, int *sign)</code></dt>
+  <dt id="c:function:PyLong_GetSign"><code class="sig-name">int PyLong_GetSign(PyObject *obj, int *sign)</code></dt>
   <dd><p>Get the sign of the integer object <em>obj</em>.</p>
 <p>On success, set <em>*sign</em> to the integer sign  (0, -1 or +1 for zero, negative or
 positive integer, respectively) and return 0.</p>
 <p>On failure, return -1 with an exception set.  This function always succeeds
-if <em>obj</em> is a <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype.</p>
+if <em>obj</em> is a <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_ispositive"><code class="sig-name">int PyLong_IsPositive(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_IsPositive"><code class="sig-name">int PyLong_IsPositive(PyObject *obj)</code></dt>
   <dd><p>Check if the integer object <em>obj</em> is positive (<code>obj &gt; 0</code>).</p>
-<p>If <em>obj</em> is an instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype,
+<p>If <em>obj</em> is an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype,
 return <code>1</code> when it's positive and <code>0</code> otherwise.  Else set an
 exception and return <code>-1</code>.</p>
 <div class="versionadded">
@@ -933,9 +933,9 @@ exception and return <code>-1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_isnegative"><code class="sig-name">int PyLong_IsNegative(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_IsNegative"><code class="sig-name">int PyLong_IsNegative(PyObject *obj)</code></dt>
   <dd><p>Check if the integer object <em>obj</em> is negative (<code>obj &lt; 0</code>).</p>
-<p>If <em>obj</em> is an instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype,
+<p>If <em>obj</em> is an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype,
 return <code>1</code> when it's negative and <code>0</code> otherwise.  Else set an
 exception and return <code>-1</code>.</p>
 <div class="versionadded">
@@ -944,9 +944,9 @@ exception and return <code>-1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_iszero"><code class="sig-name">int PyLong_IsZero(PyObject *obj)</code></dt>
+  <dt id="c:function:PyLong_IsZero"><code class="sig-name">int PyLong_IsZero(PyObject *obj)</code></dt>
   <dd><p>Check if the integer object <em>obj</em> is zero.</p>
-<p>If <em>obj</em> is an instance of <a class="reference internal" href="long.html#c:type:pylongobject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype,
+<p>If <em>obj</em> is an instance of <a class="reference internal" href="long.html#c:type:PyLongObject"><code class="xref c type docutils literal">PyLongObject</code></a> or its subtype,
 return <code>1</code> when it's zero and <code>0</code> otherwise.  Else set an
 exception and return <code>-1</code>.</p>
 <div class="versionadded">
@@ -955,7 +955,7 @@ exception and return <code>-1</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_getinfo"><code class="sig-name">PyObject* PyLong_GetInfo(void)</code></dt>
+  <dt id="c:function:PyLong_GetInfo"><code class="sig-name">PyObject* PyLong_GetInfo(void)</code></dt>
   <dd><p>On success, return a read only <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a>, that holds
 information about Python's internal representation of integers.
 See <a class="reference internal" href="../library/sys.html#py:data:sys.int_info"><code class="xref py data docutils literal">sys.int_info</code></a> for description of individual fields.</p>
@@ -966,13 +966,13 @@ See <a class="reference internal" href="../library/sys.html#py:data:sys.int_info
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyunstable_long_iscompact"><code class="sig-name">int PyUnstable_Long_IsCompact(const PyLongObject* op)</code></dt>
+  <dt id="c:function:PyUnstable_Long_IsCompact"><code class="sig-name">int PyUnstable_Long_IsCompact(const PyLongObject* op)</code></dt>
   <dd><p>Return 1 if <em>op</em> is compact, 0 otherwise.</p>
 <p>This function makes it possible for performance-critical code to implement
 a “fast path” for small integers. For compact values use
-<a class="reference internal" href="long.html#c:function:pyunstable_long_compactvalue"><code class="xref c function docutils literal">PyUnstable_Long_CompactValue</code></a>; for others fall back to a
-<a class="reference internal" href="long.html#c:function:pylong_assize_t"><code class="xref c function docutils literal">PyLong_As*</code></a> function or
-<a class="reference internal" href="long.html#c:function:pylong_asnativebytes"><code class="xref c function docutils literal">PyLong_AsNativeBytes</code></a>.</p>
+<a class="reference internal" href="long.html#c:function:PyUnstable_Long_CompactValue"><code class="xref c function docutils literal">PyUnstable_Long_CompactValue</code></a>; for others fall back to a
+<a class="reference internal" href="long.html#c:function:PyLong_AsSize_t"><code class="xref c function docutils literal">PyLong_As*</code></a> function or
+<a class="reference internal" href="long.html#c:function:PyLong_AsNativeBytes"><code class="xref c function docutils literal">PyLong_AsNativeBytes</code></a>.</p>
 <p>The speedup is expected to be negligible for most users.</p>
 <p>Exactly what values are considered compact is an implementation detail
 and is subject to change.</p>
@@ -982,8 +982,8 @@ and is subject to change.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyunstable_long_compactvalue"><code class="sig-name">Py_ssize_t PyUnstable_Long_CompactValue(const PyLongObject* op)</code></dt>
-  <dd><p>If <em>op</em> is compact, as determined by <a class="reference internal" href="long.html#c:function:pyunstable_long_iscompact"><code class="xref c function docutils literal">PyUnstable_Long_IsCompact</code></a>,
+  <dt id="c:function:PyUnstable_Long_CompactValue"><code class="sig-name">Py_ssize_t PyUnstable_Long_CompactValue(const PyLongObject* op)</code></dt>
+  <dd><p>If <em>op</em> is compact, as determined by <a class="reference internal" href="long.html#c:function:PyUnstable_Long_IsCompact"><code class="xref c function docutils literal">PyUnstable_Long_IsCompact</code></a>,
 return its value.</p>
 <p>Otherwise, the return value is undefined.</p>
 <div class="versionadded">
@@ -996,27 +996,27 @@ return its value.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 <dl class="c struct">
-  <dt id="c:struct:pylonglayout"><code class="sig-name">PyLongLayout</code></dt>
+  <dt id="c:struct:PyLongLayout"><code class="sig-name">PyLongLayout</code></dt>
   <dd><p>Layout of an array of "digits" ("limbs" in the GMP terminology), used to
 represent absolute value for arbitrary precision integers.</p>
-<p>Use <a class="reference internal" href="long.html#c:function:pylong_getnativelayout"><code class="xref c function docutils literal">PyLong_GetNativeLayout</code></a> to get the native layout of Python
+<p>Use <a class="reference internal" href="long.html#c:function:PyLong_GetNativeLayout"><code class="xref c function docutils literal">PyLong_GetNativeLayout</code></a> to get the native layout of Python
 <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> objects, used internally for integers with "big enough"
 absolute value.</p>
 <p>See also <a class="reference internal" href="../library/sys.html#py:data:sys.int_info"><code class="xref py data docutils literal">sys.int_info</code></a> which exposes similar information in Python.</p>
 <dl class="c member">
-  <dt id="c:member:pylonglayout.bits_per_digit"><code class="sig-name">uint8_t bits_per_digit</code></dt>
+  <dt id="c:member:PyLongLayout.bits_per_digit"><code class="sig-name">uint8_t bits_per_digit</code></dt>
   <dd><p>Bits per digit. For example, a 15 bit digit means that bits 0-14 contain
 meaningful information.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pylonglayout.digit_size"><code class="sig-name">uint8_t digit_size</code></dt>
+  <dt id="c:member:PyLongLayout.digit_size"><code class="sig-name">uint8_t digit_size</code></dt>
   <dd><p>Digit size in bytes. For example, a 15 bit digit will require at least 2
 bytes.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pylonglayout.digits_order"><code class="sig-name">int8_t digits_order</code></dt>
+  <dt id="c:member:PyLongLayout.digits_order"><code class="sig-name">int8_t digits_order</code></dt>
   <dd><p>Digits order:</p>
 <ul>
 <li><p><code>1</code> for most significant digit first</p>
@@ -1027,7 +1027,7 @@ bytes.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pylonglayout.digit_endianness"><code class="sig-name">int8_t digit_endianness</code></dt>
+  <dt id="c:member:PyLongLayout.digit_endianness"><code class="sig-name">int8_t digit_endianness</code></dt>
   <dd><p>Digit endianness:</p>
 <ul>
 <li><p><code>1</code> for most significant byte first (big endian)</p>
@@ -1040,9 +1040,9 @@ bytes.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_getnativelayout"><code class="sig-name">const PyLongLayout* PyLong_GetNativeLayout(void)</code></dt>
+  <dt id="c:function:PyLong_GetNativeLayout"><code class="sig-name">const PyLongLayout* PyLong_GetNativeLayout(void)</code></dt>
   <dd><p>Get the native layout of Python <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> objects.</p>
-<p>See the <a class="reference internal" href="long.html#c:struct:pylonglayout"><code class="xref c struct docutils literal">PyLongLayout</code></a> structure.</p>
+<p>See the <a class="reference internal" href="long.html#c:struct:PyLongLayout"><code class="xref c struct docutils literal">PyLongLayout</code></a> structure.</p>
 <p>The function must not be called before Python initialization nor after
 Python finalization. The returned layout is valid until Python is
 finalized. The layout is the same for all Python sub-interpreters
@@ -1050,49 +1050,49 @@ in a process, and so it can be cached.</p>
 </dd>
 </dl>
 <dl class="c struct">
-  <dt id="c:struct:pylongexport"><code class="sig-name">PyLongExport</code></dt>
+  <dt id="c:struct:PyLongExport"><code class="sig-name">PyLongExport</code></dt>
   <dd><p>Export of a Python <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object.</p>
 <p>There are two cases:</p>
 <ul>
-<li><p>If <a class="reference internal" href="long.html#c:member:pylongexport.digits"><code class="xref c member docutils literal">digits</code></a> is <code>NULL</code>, only use the <a class="reference internal" href="long.html#c:member:pylongexport.value"><code class="xref c member docutils literal">value</code></a> member.</p>
+<li><p>If <a class="reference internal" href="long.html#c:member:PyLongExport.digits"><code class="xref c member docutils literal">digits</code></a> is <code>NULL</code>, only use the <a class="reference internal" href="long.html#c:member:PyLongExport.value"><code class="xref c member docutils literal">value</code></a> member.</p>
 </li>
-<li><p>If <a class="reference internal" href="long.html#c:member:pylongexport.digits"><code class="xref c member docutils literal">digits</code></a> is not <code>NULL</code>, use <a class="reference internal" href="long.html#c:member:pylongexport.negative"><code class="xref c member docutils literal">negative</code></a>,
-<a class="reference internal" href="long.html#c:member:pylongexport.ndigits"><code class="xref c member docutils literal">ndigits</code></a> and <a class="reference internal" href="long.html#c:member:pylongexport.digits"><code class="xref c member docutils literal">digits</code></a> members.</p>
+<li><p>If <a class="reference internal" href="long.html#c:member:PyLongExport.digits"><code class="xref c member docutils literal">digits</code></a> is not <code>NULL</code>, use <a class="reference internal" href="long.html#c:member:PyLongExport.negative"><code class="xref c member docutils literal">negative</code></a>,
+<a class="reference internal" href="long.html#c:member:PyLongExport.ndigits"><code class="xref c member docutils literal">ndigits</code></a> and <a class="reference internal" href="long.html#c:member:PyLongExport.digits"><code class="xref c member docutils literal">digits</code></a> members.</p>
 </li>
 </ul>
 <dl class="c member">
-  <dt id="c:member:pylongexport.value"><code class="sig-name">int64_t value</code></dt>
+  <dt id="c:member:PyLongExport.value"><code class="sig-name">int64_t value</code></dt>
   <dd><p>The native integer value of the exported <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object.
-Only valid if <a class="reference internal" href="long.html#c:member:pylongexport.digits"><code class="xref c member docutils literal">digits</code></a> is <code>NULL</code>.</p>
+Only valid if <a class="reference internal" href="long.html#c:member:PyLongExport.digits"><code class="xref c member docutils literal">digits</code></a> is <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pylongexport.negative"><code class="sig-name">uint8_t negative</code></dt>
+  <dt id="c:member:PyLongExport.negative"><code class="sig-name">uint8_t negative</code></dt>
   <dd><p><code>1</code> if the number is negative, <code>0</code> otherwise.
-Only valid if <a class="reference internal" href="long.html#c:member:pylongexport.digits"><code class="xref c member docutils literal">digits</code></a> is not <code>NULL</code>.</p>
+Only valid if <a class="reference internal" href="long.html#c:member:PyLongExport.digits"><code class="xref c member docutils literal">digits</code></a> is not <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pylongexport.ndigits"><code class="sig-name">Py_ssize_t ndigits</code></dt>
-  <dd><p>Number of digits in <a class="reference internal" href="long.html#c:member:pylongexport.digits"><code class="xref c member docutils literal">digits</code></a> array.
-Only valid if <a class="reference internal" href="long.html#c:member:pylongexport.digits"><code class="xref c member docutils literal">digits</code></a> is not <code>NULL</code>.</p>
+  <dt id="c:member:PyLongExport.ndigits"><code class="sig-name">Py_ssize_t ndigits</code></dt>
+  <dd><p>Number of digits in <a class="reference internal" href="long.html#c:member:PyLongExport.digits"><code class="xref c member docutils literal">digits</code></a> array.
+Only valid if <a class="reference internal" href="long.html#c:member:PyLongExport.digits"><code class="xref c member docutils literal">digits</code></a> is not <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pylongexport.digits"><code class="sig-name">const void *digits</code></dt>
+  <dt id="c:member:PyLongExport.digits"><code class="sig-name">const void *digits</code></dt>
   <dd><p>Read-only array of unsigned digits. Can be <code>NULL</code>.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_export"><code class="sig-name">int PyLong_Export(PyObject *obj, PyLongExport *export_long)</code></dt>
+  <dt id="c:function:PyLong_Export"><code class="sig-name">int PyLong_Export(PyObject *obj, PyLongExport *export_long)</code></dt>
   <dd><p>Export a Python <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object.</p>
-<p><em>export_long</em> must point to a <a class="reference internal" href="long.html#c:struct:pylongexport"><code class="xref c struct docutils literal">PyLongExport</code></a> structure allocated
+<p><em>export_long</em> must point to a <a class="reference internal" href="long.html#c:struct:PyLongExport"><code class="xref c struct docutils literal">PyLongExport</code></a> structure allocated
 by the caller. It must not be <code>NULL</code>.</p>
 <p>On success, fill in <em>*export_long</em> and return <code>0</code>.
 On error, set an exception and return <code>-1</code>.</p>
-<p><a class="reference internal" href="long.html#c:function:pylong_freeexport"><code class="xref c function docutils literal">PyLong_FreeExport</code></a> must be called when the export is no longer
+<p><a class="reference internal" href="long.html#c:function:PyLong_FreeExport"><code class="xref c function docutils literal">PyLong_FreeExport</code></a> must be called when the export is no longer
 needed.</p>
 <blockquote>
 <div class="directive-error">
@@ -1105,8 +1105,8 @@ needed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylong_freeexport"><code class="sig-name">void PyLong_FreeExport(PyLongExport *export_long)</code></dt>
-  <dd><p>Release the export <em>export_long</em> created by <a class="reference internal" href="long.html#c:function:pylong_export"><code class="xref c function docutils literal">PyLong_Export</code></a>.</p>
+  <dt id="c:function:PyLong_FreeExport"><code class="sig-name">void PyLong_FreeExport(PyLongExport *export_long)</code></dt>
+  <dd><p>Release the export <em>export_long</em> created by <a class="reference internal" href="long.html#c:function:PyLong_Export"><code class="xref c function docutils literal">PyLong_Export</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'impl-detail'</p>
 <pre class="directive-error-source">.. impl-detail::
@@ -1121,14 +1121,14 @@ needed.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 <dl class="c struct">
-  <dt id="c:struct:pylongwriter"><code class="sig-name">PyLongWriter</code></dt>
+  <dt id="c:struct:PyLongWriter"><code class="sig-name">PyLongWriter</code></dt>
   <dd><p>A Python <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> writer instance.</p>
-<p>The instance must be destroyed by <a class="reference internal" href="long.html#c:function:pylongwriter_finish"><code class="xref c function docutils literal">PyLongWriter_Finish</code></a> or
-<a class="reference internal" href="long.html#c:function:pylongwriter_discard"><code class="xref c function docutils literal">PyLongWriter_Discard</code></a>.</p>
+<p>The instance must be destroyed by <a class="reference internal" href="long.html#c:function:PyLongWriter_Finish"><code class="xref c function docutils literal">PyLongWriter_Finish</code></a> or
+<a class="reference internal" href="long.html#c:function:PyLongWriter_Discard"><code class="xref c function docutils literal">PyLongWriter_Discard</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylongwriter_create"><code class="sig-name">PyLongWriter* PyLongWriter_Create(int negative, Py_ssize_t ndigits, void **digits)</code></dt>
+  <dt id="c:function:PyLongWriter_Create"><code class="sig-name">PyLongWriter* PyLongWriter_Create(int negative, Py_ssize_t ndigits, void **digits)</code></dt>
   <dd><p>Create a <a href="#" class="broken-link"><code class="xref c type docutils literal">PyLongWriter</code></a>.</p>
 <p>On success, allocate <em>*digits</em> and return a writer.
 On error, set an exception and return <code>NULL</code>.</p>
@@ -1137,20 +1137,20 @@ On error, set an exception and return <code>NULL</code>.</p>
 greater than 0.</p>
 <p><em>digits</em> must not be NULL.</p>
 <p>After a successful call to this function, the caller should fill in the
-array of digits <em>digits</em> and then call <a class="reference internal" href="long.html#c:function:pylongwriter_finish"><code class="xref c function docutils literal">PyLongWriter_Finish</code></a> to get
+array of digits <em>digits</em> and then call <a class="reference internal" href="long.html#c:function:PyLongWriter_Finish"><code class="xref c function docutils literal">PyLongWriter_Finish</code></a> to get
 a Python <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.
-The layout of <em>digits</em> is described by <a class="reference internal" href="long.html#c:function:pylong_getnativelayout"><code class="xref c function docutils literal">PyLong_GetNativeLayout</code></a>.</p>
+The layout of <em>digits</em> is described by <a class="reference internal" href="long.html#c:function:PyLong_GetNativeLayout"><code class="xref c function docutils literal">PyLong_GetNativeLayout</code></a>.</p>
 <p>Digits must be in the range [<code>0</code>; <code>(1 &lt;&lt; bits_per_digit) - 1</code>]
 (where the <a href="#" class="broken-link"><code class="xref c struct docutils literal">bits_per_digit</code></a> is the number of bits
 per digit).
 Any unused most significant digits must be set to <code>0</code>.</p>
-<p>Alternately, call <a class="reference internal" href="long.html#c:function:pylongwriter_discard"><code class="xref c function docutils literal">PyLongWriter_Discard</code></a> to destroy the writer
+<p>Alternately, call <a class="reference internal" href="long.html#c:function:PyLongWriter_Discard"><code class="xref c function docutils literal">PyLongWriter_Discard</code></a> to destroy the writer
 instance without creating an <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylongwriter_finish"><code class="sig-name">PyObject* PyLongWriter_Finish(PyLongWriter *writer)</code></dt>
-  <dd><p>Finish a <a href="#" class="broken-link"><code class="xref c type docutils literal">PyLongWriter</code></a> created by <a class="reference internal" href="long.html#c:function:pylongwriter_create"><code class="xref c function docutils literal">PyLongWriter_Create</code></a>.</p>
+  <dt id="c:function:PyLongWriter_Finish"><code class="sig-name">PyObject* PyLongWriter_Finish(PyLongWriter *writer)</code></dt>
+  <dd><p>Finish a <a href="#" class="broken-link"><code class="xref c type docutils literal">PyLongWriter</code></a> created by <a class="reference internal" href="long.html#c:function:PyLongWriter_Create"><code class="xref c function docutils literal">PyLongWriter_Create</code></a>.</p>
 <p>On success, return a Python <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> object.
 On error, set an exception and return <code>NULL</code>.</p>
 <p>The function takes care of normalizing the digits and converts the object
@@ -1159,8 +1159,8 @@ to a compact integer if needed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylongwriter_discard"><code class="sig-name">void PyLongWriter_Discard(PyLongWriter *writer)</code></dt>
-  <dd><p>Discard a <a href="#" class="broken-link"><code class="xref c type docutils literal">PyLongWriter</code></a> created by <a class="reference internal" href="long.html#c:function:pylongwriter_create"><code class="xref c function docutils literal">PyLongWriter_Create</code></a>.</p>
+  <dt id="c:function:PyLongWriter_Discard"><code class="sig-name">void PyLongWriter_Discard(PyLongWriter *writer)</code></dt>
+  <dd><p>Discard a <a href="#" class="broken-link"><code class="xref c type docutils literal">PyLongWriter</code></a> created by <a class="reference internal" href="long.html#c:function:PyLongWriter_Create"><code class="xref c function docutils literal">PyLongWriter_Create</code></a>.</p>
 <p>If <em>writer</em> is <code>NULL</code>, no operation is performed.</p>
 <p>The writer instance and the <em>digits</em> array are invalid after the call.</p>
 </dd>

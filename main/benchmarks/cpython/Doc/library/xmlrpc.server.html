@@ -473,8 +473,8 @@
 <hr />
 <p>The <a class="reference internal" href="xmlrpc.server.html#py:module:xmlrpc.server" title="xmlrpc.server: Basic XML-RPC server implementations."><code class="xref py module docutils literal">xmlrpc.server</code></a> module provides a basic server framework for XML-RPC
 servers written in Python.  Servers can either be free standing, using
-<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.simplexmlrpcserver"><code class="xref py class docutils literal">SimpleXMLRPCServer</code></a>, or embedded in a CGI environment, using
-<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.cgixmlrpcrequesthandler"><code class="xref py class docutils literal">CGIXMLRPCRequestHandler</code></a>.</p>
+<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.SimpleXMLRPCServer"><code class="xref py class docutils literal">SimpleXMLRPCServer</code></a>, or embedded in a CGI environment, using
+<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.CGIXMLRPCRequestHandler"><code class="xref py class docutils literal">CGIXMLRPCRequestHandler</code></a>.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>The <a class="reference internal" href="xmlrpc.server.html#py:module:xmlrpc.server" title="xmlrpc.server: Basic XML-RPC server implementations."><code class="xref py module docutils literal">xmlrpc.server</code></a> module is not secure against maliciously
@@ -489,12 +489,12 @@ see <a href="xml.html#xml-security">XML security</a>.</p>
    :ref:`wasm-availability` for more information.</pre>
 </div>
 <dl class="py class">
-  <dt id="py:class:xmlrpc.server.simplexmlrpcserver"><em class="property">class</em> <code class="sig-name">SimpleXMLRPCServer(addr, requestHandler=SimpleXMLRPCRequestHandler, logRequests=True, allow_none=False, encoding=None, bind_and_activate=True, use_builtin_types=False)</code></dt>
+  <dt id="py:class:xmlrpc.server.SimpleXMLRPCServer"><em class="property">class</em> <code class="sig-name">SimpleXMLRPCServer(addr, requestHandler=SimpleXMLRPCRequestHandler, logRequests=True, allow_none=False, encoding=None, bind_and_activate=True, use_builtin_types=False)</code></dt>
   <dd><p>Create a new server instance.  This class provides methods for registration of
 functions that can be called by the XML-RPC protocol.  The <em>requestHandler</em>
 parameter should be a factory for request handler instances; it defaults to
-<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.simplexmlrpcrequesthandler"><code class="xref py class docutils literal">SimpleXMLRPCRequestHandler</code></a>.  The <em>addr</em> and <em>requestHandler</em> parameters
-are passed to the <a class="reference internal" href="socketserver.html#py:class:socketserver.tcpserver"><code class="xref py class docutils literal">socketserver.TCPServer</code></a> constructor.  If <em>logRequests</em>
+<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.SimpleXMLRPCRequestHandler"><code class="xref py class docutils literal">SimpleXMLRPCRequestHandler</code></a>.  The <em>addr</em> and <em>requestHandler</em> parameters
+are passed to the <a class="reference internal" href="socketserver.html#py:class:socketserver.TCPServer"><code class="xref py class docutils literal">socketserver.TCPServer</code></a> constructor.  If <em>logRequests</em>
 is true (the default), requests will be logged; setting this parameter to false
 will turn off logging.   The <em>allow_none</em> and <em>encoding</em> parameters are passed
 on to <a class="reference internal" href="xmlrpc.client.html#py:module:xmlrpc.client" title="xmlrpc.client: XML-RPC client access."><code class="xref py module docutils literal">xmlrpc.client</code></a> and control the XML-RPC responses that will be returned
@@ -512,7 +512,7 @@ when date/times values or binary data are received; it defaults to false.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:xmlrpc.server.cgixmlrpcrequesthandler"><em class="property">class</em> <code class="sig-name">CGIXMLRPCRequestHandler(allow_none=False, encoding=None, use_builtin_types=False)</code></dt>
+  <dt id="py:class:xmlrpc.server.CGIXMLRPCRequestHandler"><em class="property">class</em> <code class="sig-name">CGIXMLRPCRequestHandler(allow_none=False, encoding=None, use_builtin_types=False)</code></dt>
   <dd><p>Create a new instance to handle XML-RPC requests in a CGI environment.  The
 <em>allow_none</em> and <em>encoding</em> parameters are passed on to <a class="reference internal" href="xmlrpc.client.html#py:module:xmlrpc.client" title="xmlrpc.client: XML-RPC client access."><code class="xref py module docutils literal">xmlrpc.client</code></a>
 and control the XML-RPC responses that will be returned from the server.
@@ -526,19 +526,19 @@ when date/times values or binary data are received; it defaults to false.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:xmlrpc.server.simplexmlrpcrequesthandler"><em class="property">class</em> <code class="sig-name">SimpleXMLRPCRequestHandler()</code></dt>
+  <dt id="py:class:xmlrpc.server.SimpleXMLRPCRequestHandler"><em class="property">class</em> <code class="sig-name">SimpleXMLRPCRequestHandler()</code></dt>
   <dd><p>Create a new request handler instance.  This request handler supports <code>POST</code>
 requests and modifies logging so that the <em>logRequests</em> parameter to the
-<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.simplexmlrpcserver"><code class="xref py class docutils literal">SimpleXMLRPCServer</code></a> constructor parameter is honored.</p>
+<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.SimpleXMLRPCServer"><code class="xref py class docutils literal">SimpleXMLRPCServer</code></a> constructor parameter is honored.</p>
 </dd>
 </dl>
 <a id="simple-xmlrpc-servers"></a>
 <h2 id="simplexmlrpcserver-objects">SimpleXMLRPCServer Objects</h2>
-<p>The <a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.simplexmlrpcserver"><code class="xref py class docutils literal">SimpleXMLRPCServer</code></a> class is based on
-<a class="reference internal" href="socketserver.html#py:class:socketserver.tcpserver"><code class="xref py class docutils literal">socketserver.TCPServer</code></a> and provides a means of creating simple, stand
+<p>The <a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.SimpleXMLRPCServer"><code class="xref py class docutils literal">SimpleXMLRPCServer</code></a> class is based on
+<a class="reference internal" href="socketserver.html#py:class:socketserver.TCPServer"><code class="xref py class docutils literal">socketserver.TCPServer</code></a> and provides a means of creating simple, stand
 alone XML-RPC servers.</p>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.simplexmlrpcserver.register_function"><code class="sig-name">SimpleXMLRPCServer.register_function(function=None, name=None)</code></dt>
+  <dt id="py:method:xmlrpc.server.SimpleXMLRPCServer.register_function"><code class="sig-name">SimpleXMLRPCServer.register_function(function=None, name=None)</code></dt>
   <dd><p>Register a function that can respond to XML-RPC requests.  If <em>name</em> is given,
 it will be the method name associated with <em>function</em>, otherwise
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__name__"><code class="xref py attribute docutils literal">function.__name__</code></a> will be used.  <em>name</em> is a string, and may contain
@@ -548,14 +548,14 @@ characters not legal in Python identifiers, including the period character.</p>
 <em>name</em>.  If no <em>name</em> is given, <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__name__"><code class="xref py attribute docutils literal">function.__name__</code></a> will be used.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p><a class="reference internal" href="xmlrpc.server.html#py:method:xmlrpc.server.simplexmlrpcserver.register_function"><code class="xref py method docutils literal">register_function</code></a> can be used as a decorator.</p>
+<p><a class="reference internal" href="xmlrpc.server.html#py:method:xmlrpc.server.SimpleXMLRPCServer.register_function"><code class="xref py method docutils literal">register_function</code></a> can be used as a decorator.</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.simplexmlrpcserver.register_instance"><code class="sig-name">SimpleXMLRPCServer.register_instance(instance, allow_dotted_names=False)</code></dt>
+  <dt id="py:method:xmlrpc.server.SimpleXMLRPCServer.register_instance"><code class="sig-name">SimpleXMLRPCServer.register_instance(instance, allow_dotted_names=False)</code></dt>
   <dd><p>Register an object which is used to expose method names which have not been
-registered using <a class="reference internal" href="xmlrpc.server.html#py:method:xmlrpc.server.simplexmlrpcserver.register_function"><code class="xref py method docutils literal">register_function</code></a>.  If <em>instance</em> contains a
+registered using <a class="reference internal" href="xmlrpc.server.html#py:method:xmlrpc.server.SimpleXMLRPCServer.register_function"><code class="xref py method docutils literal">register_function</code></a>.  If <em>instance</em> contains a
 <a href="#" class="broken-link"><code class="xref py method docutils literal">_dispatch</code></a> method, it is called with the requested method name and the
 parameters from the request.  Its API is <code>def _dispatch(self, method, params)</code>
 (note that <em>params</em> does not represent a variable argument list).  If it calls
@@ -579,18 +579,18 @@ your machine.  Only use this option on a secure, closed network.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.simplexmlrpcserver.register_introspection_functions"><code class="sig-name">SimpleXMLRPCServer.register_introspection_functions()</code></dt>
+  <dt id="py:method:xmlrpc.server.SimpleXMLRPCServer.register_introspection_functions"><code class="sig-name">SimpleXMLRPCServer.register_introspection_functions()</code></dt>
   <dd><p>Registers the XML-RPC introspection functions <code>system.listMethods</code>,
 <code>system.methodHelp</code> and <code>system.methodSignature</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.simplexmlrpcserver.register_multicall_functions"><code class="sig-name">SimpleXMLRPCServer.register_multicall_functions()</code></dt>
+  <dt id="py:method:xmlrpc.server.SimpleXMLRPCServer.register_multicall_functions"><code class="sig-name">SimpleXMLRPCServer.register_multicall_functions()</code></dt>
   <dd><p>Registers the XML-RPC multicall function system.multicall.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xmlrpc.server.simplexmlrpcrequesthandler.rpc_paths"><code class="sig-name">SimpleXMLRPCRequestHandler.rpc_paths</code></dt>
+  <dt id="py:attribute:xmlrpc.server.SimpleXMLRPCRequestHandler.rpc_paths"><code class="sig-name">SimpleXMLRPCRequestHandler.rpc_paths</code></dt>
   <dd><p>An attribute value that must be a tuple listing valid path portions of the URL
 for receiving XML-RPC requests.  Requests posted to other paths will result in a
 404 "no such page" HTTP error.  If this tuple is empty, all paths will be
@@ -749,10 +749,10 @@ your machine.  Only use this example only within a secure, closed network.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">python</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">xmlrpc</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">client</span></span></span></pre></div>
 <h2 id="cgixmlrpcrequesthandler">CGIXMLRPCRequestHandler</h2>
-<p>The <a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.cgixmlrpcrequesthandler"><code class="xref py class docutils literal">CGIXMLRPCRequestHandler</code></a> class can be used to handle XML-RPC
+<p>The <a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.CGIXMLRPCRequestHandler"><code class="xref py class docutils literal">CGIXMLRPCRequestHandler</code></a> class can be used to handle XML-RPC
 requests sent to Python CGI scripts.</p>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.cgixmlrpcrequesthandler.register_function"><code class="sig-name">CGIXMLRPCRequestHandler.register_function(function=None, name=None)</code></dt>
+  <dt id="py:method:xmlrpc.server.CGIXMLRPCRequestHandler.register_function"><code class="sig-name">CGIXMLRPCRequestHandler.register_function(function=None, name=None)</code></dt>
   <dd><p>Register a function that can respond to XML-RPC requests.  If <em>name</em> is given,
 it will be the method name associated with <em>function</em>, otherwise
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__name__"><code class="xref py attribute docutils literal">function.__name__</code></a> will be used.  <em>name</em> is a string, and may contain
@@ -762,14 +762,14 @@ characters not legal in Python identifiers, including the period character.</p>
 <em>name</em>.  If no <em>name</em> is given, <a class="reference internal" href="../reference/datamodel.html#py:attribute:function.__name__"><code class="xref py attribute docutils literal">function.__name__</code></a> will be used.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p><a class="reference internal" href="xmlrpc.server.html#py:method:xmlrpc.server.cgixmlrpcrequesthandler.register_function"><code class="xref py method docutils literal">register_function</code></a> can be used as a decorator.</p>
+<p><a class="reference internal" href="xmlrpc.server.html#py:method:xmlrpc.server.CGIXMLRPCRequestHandler.register_function"><code class="xref py method docutils literal">register_function</code></a> can be used as a decorator.</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.cgixmlrpcrequesthandler.register_instance"><code class="sig-name">CGIXMLRPCRequestHandler.register_instance(instance)</code></dt>
+  <dt id="py:method:xmlrpc.server.CGIXMLRPCRequestHandler.register_instance"><code class="sig-name">CGIXMLRPCRequestHandler.register_instance(instance)</code></dt>
   <dd><p>Register an object which is used to expose method names  which have not been
-registered using <a class="reference internal" href="xmlrpc.server.html#py:method:xmlrpc.server.cgixmlrpcrequesthandler.register_function"><code class="xref py method docutils literal">register_function</code></a>. If  instance contains a
+registered using <a class="reference internal" href="xmlrpc.server.html#py:method:xmlrpc.server.CGIXMLRPCRequestHandler.register_function"><code class="xref py method docutils literal">register_function</code></a>. If  instance contains a
 <a href="#" class="broken-link"><code class="xref py method docutils literal">_dispatch</code></a> method, it is called with the  requested method name and the
 parameters from the  request; the return value is returned to the client as the
 result. If instance does not have a <a href="#" class="broken-link"><code class="xref py method docutils literal">_dispatch</code></a> method, it is searched
@@ -781,18 +781,18 @@ request, and the return value is passed  back to the client.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.cgixmlrpcrequesthandler.register_introspection_functions"><code class="sig-name">CGIXMLRPCRequestHandler.register_introspection_functions()</code></dt>
+  <dt id="py:method:xmlrpc.server.CGIXMLRPCRequestHandler.register_introspection_functions"><code class="sig-name">CGIXMLRPCRequestHandler.register_introspection_functions()</code></dt>
   <dd><p>Register the XML-RPC introspection functions  <code>system.listMethods</code>,
 <code>system.methodHelp</code> and  <code>system.methodSignature</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.cgixmlrpcrequesthandler.register_multicall_functions"><code class="sig-name">CGIXMLRPCRequestHandler.register_multicall_functions()</code></dt>
+  <dt id="py:method:xmlrpc.server.CGIXMLRPCRequestHandler.register_multicall_functions"><code class="sig-name">CGIXMLRPCRequestHandler.register_multicall_functions()</code></dt>
   <dd><p>Register the XML-RPC multicall function <code>system.multicall</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.cgixmlrpcrequesthandler.handle_request"><code class="sig-name">CGIXMLRPCRequestHandler.handle_request(request_text=None)</code></dt>
+  <dt id="py:method:xmlrpc.server.CGIXMLRPCRequestHandler.handle_request"><code class="sig-name">CGIXMLRPCRequestHandler.handle_request(request_text=None)</code></dt>
   <dd><p>Handle an XML-RPC request. If <em>request_text</em> is given, it should be the POST
 data provided by the HTTP server,  otherwise the contents of stdin will be used.</p>
 </dd>
@@ -813,13 +813,13 @@ data provided by the HTTP server,  otherwise the contents of stdin will be used.
 <h2 id="documenting-xmlrpc-server">Documenting XMLRPC server</h2>
 <p>These classes extend the above classes to serve HTML documentation in response
 to HTTP GET requests.  Servers can either be free standing, using
-<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.docxmlrpcserver"><code class="xref py class docutils literal">DocXMLRPCServer</code></a>, or embedded in a CGI environment, using
-<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.doccgixmlrpcrequesthandler"><code class="xref py class docutils literal">DocCGIXMLRPCRequestHandler</code></a>.</p>
+<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.DocXMLRPCServer"><code class="xref py class docutils literal">DocXMLRPCServer</code></a>, or embedded in a CGI environment, using
+<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.DocCGIXMLRPCRequestHandler"><code class="xref py class docutils literal">DocCGIXMLRPCRequestHandler</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:xmlrpc.server.docxmlrpcserver"><em class="property">class</em> <code class="sig-name">DocXMLRPCServer(addr, requestHandler=DocXMLRPCRequestHandler, logRequests=True, allow_none=False, encoding=None, bind_and_activate=True, use_builtin_types=True)</code></dt>
+  <dt id="py:class:xmlrpc.server.DocXMLRPCServer"><em class="property">class</em> <code class="sig-name">DocXMLRPCServer(addr, requestHandler=DocXMLRPCRequestHandler, logRequests=True, allow_none=False, encoding=None, bind_and_activate=True, use_builtin_types=True)</code></dt>
   <dd><p>Create a new server instance. All parameters have the same meaning as for
-<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.simplexmlrpcserver"><code class="xref py class docutils literal">SimpleXMLRPCServer</code></a>; <em>requestHandler</em> defaults to
-<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.docxmlrpcrequesthandler"><code class="xref py class docutils literal">DocXMLRPCRequestHandler</code></a>.</p>
+<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.SimpleXMLRPCServer"><code class="xref py class docutils literal">SimpleXMLRPCServer</code></a>; <em>requestHandler</em> defaults to
+<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.DocXMLRPCRequestHandler"><code class="xref py class docutils literal">DocXMLRPCRequestHandler</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>The <em>use_builtin_types</em> flag was added.</p>
@@ -827,63 +827,63 @@ to HTTP GET requests.  Servers can either be free standing, using
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:xmlrpc.server.doccgixmlrpcrequesthandler"><em class="property">class</em> <code class="sig-name">DocCGIXMLRPCRequestHandler()</code></dt>
+  <dt id="py:class:xmlrpc.server.DocCGIXMLRPCRequestHandler"><em class="property">class</em> <code class="sig-name">DocCGIXMLRPCRequestHandler()</code></dt>
   <dd><p>Create a new instance to handle XML-RPC requests in a CGI environment.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:xmlrpc.server.docxmlrpcrequesthandler"><em class="property">class</em> <code class="sig-name">DocXMLRPCRequestHandler()</code></dt>
+  <dt id="py:class:xmlrpc.server.DocXMLRPCRequestHandler"><em class="property">class</em> <code class="sig-name">DocXMLRPCRequestHandler()</code></dt>
   <dd><p>Create a new request handler instance. This request handler supports XML-RPC
 POST requests, documentation GET requests, and modifies logging so that the
-<em>logRequests</em> parameter to the <a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.docxmlrpcserver"><code class="xref py class docutils literal">DocXMLRPCServer</code></a> constructor parameter is
+<em>logRequests</em> parameter to the <a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.DocXMLRPCServer"><code class="xref py class docutils literal">DocXMLRPCServer</code></a> constructor parameter is
 honored.</p>
 </dd>
 </dl>
 <a id="doc-xmlrpc-servers"></a>
 <h2 id="docxmlrpcserver-objects">DocXMLRPCServer Objects</h2>
-<p>The <a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.docxmlrpcserver"><code class="xref py class docutils literal">DocXMLRPCServer</code></a> class is derived from <a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.simplexmlrpcserver"><code class="xref py class docutils literal">SimpleXMLRPCServer</code></a>
+<p>The <a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.DocXMLRPCServer"><code class="xref py class docutils literal">DocXMLRPCServer</code></a> class is derived from <a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.SimpleXMLRPCServer"><code class="xref py class docutils literal">SimpleXMLRPCServer</code></a>
 and provides a means of creating self-documenting, stand alone XML-RPC
 servers. HTTP POST requests are handled as XML-RPC method calls. HTTP GET
 requests are handled by generating pydoc-style HTML documentation. This allows a
 server to provide its own web-based documentation.</p>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.docxmlrpcserver.set_server_title"><code class="sig-name">DocXMLRPCServer.set_server_title(server_title)</code></dt>
+  <dt id="py:method:xmlrpc.server.DocXMLRPCServer.set_server_title"><code class="sig-name">DocXMLRPCServer.set_server_title(server_title)</code></dt>
   <dd><p>Set the title used in the generated HTML documentation. This title will be used
 inside the HTML "title" element.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.docxmlrpcserver.set_server_name"><code class="sig-name">DocXMLRPCServer.set_server_name(server_name)</code></dt>
+  <dt id="py:method:xmlrpc.server.DocXMLRPCServer.set_server_name"><code class="sig-name">DocXMLRPCServer.set_server_name(server_name)</code></dt>
   <dd><p>Set the name used in the generated HTML documentation. This name will appear at
 the top of the generated documentation inside a "h1" element.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.docxmlrpcserver.set_server_documentation"><code class="sig-name">DocXMLRPCServer.set_server_documentation(server_documentation)</code></dt>
+  <dt id="py:method:xmlrpc.server.DocXMLRPCServer.set_server_documentation"><code class="sig-name">DocXMLRPCServer.set_server_documentation(server_documentation)</code></dt>
   <dd><p>Set the description used in the generated HTML documentation. This description
 will appear as a paragraph, below the server name, in the documentation.</p>
 </dd>
 </dl>
 <h2 id="doccgixmlrpcrequesthandler">DocCGIXMLRPCRequestHandler</h2>
-<p>The <a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.doccgixmlrpcrequesthandler"><code class="xref py class docutils literal">DocCGIXMLRPCRequestHandler</code></a> class is derived from
-<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.cgixmlrpcrequesthandler"><code class="xref py class docutils literal">CGIXMLRPCRequestHandler</code></a> and provides a means of creating
+<p>The <a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.DocCGIXMLRPCRequestHandler"><code class="xref py class docutils literal">DocCGIXMLRPCRequestHandler</code></a> class is derived from
+<a class="reference internal" href="xmlrpc.server.html#py:class:xmlrpc.server.CGIXMLRPCRequestHandler"><code class="xref py class docutils literal">CGIXMLRPCRequestHandler</code></a> and provides a means of creating
 self-documenting, XML-RPC CGI scripts. HTTP POST requests are handled as XML-RPC
 method calls. HTTP GET requests are handled by generating pydoc-style HTML
 documentation. This allows a server to provide its own web-based documentation.</p>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.doccgixmlrpcrequesthandler.set_server_title"><code class="sig-name">DocCGIXMLRPCRequestHandler.set_server_title(server_title)</code></dt>
+  <dt id="py:method:xmlrpc.server.DocCGIXMLRPCRequestHandler.set_server_title"><code class="sig-name">DocCGIXMLRPCRequestHandler.set_server_title(server_title)</code></dt>
   <dd><p>Set the title used in the generated HTML documentation. This title will be used
 inside the HTML "title" element.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.doccgixmlrpcrequesthandler.set_server_name"><code class="sig-name">DocCGIXMLRPCRequestHandler.set_server_name(server_name)</code></dt>
+  <dt id="py:method:xmlrpc.server.DocCGIXMLRPCRequestHandler.set_server_name"><code class="sig-name">DocCGIXMLRPCRequestHandler.set_server_name(server_name)</code></dt>
   <dd><p>Set the name used in the generated HTML documentation. This name will appear at
 the top of the generated documentation inside a "h1" element.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xmlrpc.server.doccgixmlrpcrequesthandler.set_server_documentation"><code class="sig-name">DocCGIXMLRPCRequestHandler.set_server_documentation(server_documentation)</code></dt>
+  <dt id="py:method:xmlrpc.server.DocCGIXMLRPCRequestHandler.set_server_documentation"><code class="sig-name">DocCGIXMLRPCRequestHandler.set_server_documentation(server_documentation)</code></dt>
   <dd><p>Set the description used in the generated HTML documentation. This description
 will appear as a paragraph, below the server name, in the documentation.</p>
 </dd>

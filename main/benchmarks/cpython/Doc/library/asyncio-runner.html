@@ -494,7 +494,7 @@ otherwise <a class="reference internal" href="asyncio-eventloop.html#py:function
 This function should be used as a main entry point for asyncio programs,
 and should ideally only be called once. It is recommended to use
 <em>loop_factory</em> to configure the event loop instead of policies.
-Passing <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.eventloop"><code class="xref py class docutils literal">asyncio.EventLoop</code></a> allows running asyncio without the
+Passing <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.EventLoop"><code class="xref py class docutils literal">asyncio.EventLoop</code></a> allows running asyncio without the
 policy system.</p>
 <p>The executor is given a timeout duration of 5 minutes to shutdown.
 If the executor hasn't finished within that duration, a warning is
@@ -535,11 +535,11 @@ to configure the event loop.</p>
 </dl>
 <h2 id="runner-context-manager"><a class="toc-backref" href="#toc-entry-2">Runner context manager</a></h2>
 <dl class="py class">
-  <dt id="py:class:asyncio.runner"><em class="property">class</em> <code class="sig-name">Runner(*, debug=None, loop_factory=None)</code></dt>
+  <dt id="py:class:asyncio.Runner"><em class="property">class</em> <code class="sig-name">Runner(*, debug=None, loop_factory=None)</code></dt>
   <dd><p>A context manager that simplifies <em>multiple</em> async function calls in the same
 context.</p>
 <p>Sometimes several top-level async functions should be called in the same <a href="asyncio-eventloop.html#asyncio-event-loop">event
-loop</a> and <a class="reference internal" href="contextvars.html#py:class:contextvars.context"><code class="xref py class docutils literal">contextvars.Context</code></a>.</p>
+loop</a> and <a class="reference internal" href="contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">contextvars.Context</code></a>.</p>
 <p>If <em>debug</em> is <code>True</code>, the event loop will be run in debug mode. <code>False</code> disables
 debug mode explicitly. <code>None</code> is used to respect the global
 <a href="asyncio-dev.html#asyncio-debug-mode">Debug Mode</a> settings.</p>
@@ -559,12 +559,12 @@ current event loop with <a class="reference internal" href="asyncio-eventloop.ht
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
 <dl class="py method">
-  <dt id="py:method:asyncio.runner.run"><code class="sig-name">run(coro, *, context=None)</code></dt>
+  <dt id="py:method:asyncio.Runner.run"><code class="sig-name">run(coro, *, context=None)</code></dt>
   <dd><p>Execute <em>coro</em> in the embedded event loop.</p>
 <p>The argument can be any awaitable object.</p>
 <p>If the argument is a coroutine, it is wrapped in a Task.</p>
 <p>An optional keyword-only <em>context</em> argument allows specifying a
-custom <a class="reference internal" href="contextvars.html#py:class:contextvars.context"><code class="xref py class docutils literal">contextvars.Context</code></a> for the code to run in.
+custom <a class="reference internal" href="contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">contextvars.Context</code></a> for the code to run in.
 The runner's default context is used if context is <code>None</code>.</p>
 <p>Returns the awaitable's result or raises an exception.</p>
 <p>This function cannot be called when another asyncio event loop is
@@ -576,23 +576,23 @@ running in the same thread.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.runner.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:asyncio.Runner.close"><code class="sig-name">close()</code></dt>
   <dd><p>Close the runner.</p>
 <p>Finalize asynchronous generators, shutdown default executor, close the event loop
-and release embedded <a class="reference internal" href="contextvars.html#py:class:contextvars.context"><code class="xref py class docutils literal">contextvars.Context</code></a>.</p>
+and release embedded <a class="reference internal" href="contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">contextvars.Context</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.runner.get_loop"><code class="sig-name">get_loop()</code></dt>
+  <dt id="py:method:asyncio.Runner.get_loop"><code class="sig-name">get_loop()</code></dt>
   <dd><p>Return the event loop associated with the runner instance.</p>
 </dd>
 </dl>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p><a class="reference internal" href="asyncio-runner.html#py:class:asyncio.runner"><code class="xref py class docutils literal">Runner</code></a> uses the lazy initialization strategy, its constructor doesn't
+<p><a class="reference internal" href="asyncio-runner.html#py:class:asyncio.Runner"><code class="xref py class docutils literal">Runner</code></a> uses the lazy initialization strategy, its constructor doesn't
 initialize underlying low-level structures.</p>
 <p>Embedded <em>loop</em> and <em>context</em> are created at the :keyword:`with` body entering
-or the first call of <a class="reference internal" href="asyncio-runner.html#py:method:asyncio.runner.run"><code class="xref py method docutils literal">run</code></a> or <a class="reference internal" href="asyncio-runner.html#py:method:asyncio.runner.get_loop"><code class="xref py method docutils literal">get_loop</code></a>.</p>
+or the first call of <a class="reference internal" href="asyncio-runner.html#py:method:asyncio.Runner.run"><code class="xref py method docutils literal">run</code></a> or <a class="reference internal" href="asyncio-runner.html#py:method:asyncio.Runner.get_loop"><code class="xref py method docutils literal">get_loop</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -600,28 +600,28 @@ or the first call of <a class="reference internal" href="asyncio-runner.html#py:
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
-<p>When <a class="reference internal" href="signal.html#py:data:signal.sigint"><code class="xref py data docutils literal">signal.SIGINT</code></a> is raised by :kbd:`Ctrl-C`, <a class="reference internal" href="exceptions.html#py:exception:keyboardinterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>
+<p>When <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">signal.SIGINT</code></a> is raised by :kbd:`Ctrl-C`, <a class="reference internal" href="exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>
 exception is raised in the main thread by default. However this doesn't work with
 <a class="reference internal" href="asyncio.html#py:module:asyncio" title="asyncio: Asynchronous I/O."><code class="xref py module docutils literal">asyncio</code></a> because it can interrupt asyncio internals and can hang the program from
 exiting.</p>
-<p>To mitigate this issue, <a class="reference internal" href="asyncio.html#py:module:asyncio" title="asyncio: Asynchronous I/O."><code class="xref py module docutils literal">asyncio</code></a> handles <a class="reference internal" href="signal.html#py:data:signal.sigint"><code class="xref py data docutils literal">signal.SIGINT</code></a> as follows:</p>
+<p>To mitigate this issue, <a class="reference internal" href="asyncio.html#py:module:asyncio" title="asyncio: Asynchronous I/O."><code class="xref py module docutils literal">asyncio</code></a> handles <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">signal.SIGINT</code></a> as follows:</p>
 <ol class="arabic period">
-<li><p><a class="reference internal" href="asyncio-runner.html#py:method:asyncio.runner.run"><code class="xref py method docutils literal">asyncio.Runner.run</code></a> installs a custom <a class="reference internal" href="signal.html#py:data:signal.sigint"><code class="xref py data docutils literal">signal.SIGINT</code></a> handler before
+<li><p><a class="reference internal" href="asyncio-runner.html#py:method:asyncio.Runner.run"><code class="xref py method docutils literal">asyncio.Runner.run</code></a> installs a custom <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">signal.SIGINT</code></a> handler before
 any user code is executed and removes it when exiting from the function.</p>
 </li>
-<li><p>The <a class="reference internal" href="asyncio-runner.html#py:class:asyncio.runner"><code class="xref py class docutils literal">Runner</code></a> creates the main task for the passed coroutine for its
+<li><p>The <a class="reference internal" href="asyncio-runner.html#py:class:asyncio.Runner"><code class="xref py class docutils literal">Runner</code></a> creates the main task for the passed coroutine for its
 execution.</p>
 </li>
-<li><p>When <a class="reference internal" href="signal.html#py:data:signal.sigint"><code class="xref py data docutils literal">signal.SIGINT</code></a> is raised by :kbd:`Ctrl-C`, the custom signal handler
-cancels the main task by calling <a class="reference internal" href="asyncio-task.html#py:method:asyncio.task.cancel"><code class="xref py method docutils literal">asyncio.Task.cancel</code></a> which raises
-<a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.cancellederror"><code class="xref py exception docutils literal">asyncio.CancelledError</code></a> inside the main task.  This causes the Python stack
+<li><p>When <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">signal.SIGINT</code></a> is raised by :kbd:`Ctrl-C`, the custom signal handler
+cancels the main task by calling <a class="reference internal" href="asyncio-task.html#py:method:asyncio.Task.cancel"><code class="xref py method docutils literal">asyncio.Task.cancel</code></a> which raises
+<a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.CancelledError"><code class="xref py exception docutils literal">asyncio.CancelledError</code></a> inside the main task.  This causes the Python stack
 to unwind, <code>try/except</code> and <code>try/finally</code> blocks can be used for resource
-cleanup.  After the main task is cancelled, <a class="reference internal" href="asyncio-runner.html#py:method:asyncio.runner.run"><code class="xref py method docutils literal">asyncio.Runner.run</code></a> raises
-<a class="reference internal" href="exceptions.html#py:exception:keyboardinterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>.</p>
+cleanup.  After the main task is cancelled, <a class="reference internal" href="asyncio-runner.html#py:method:asyncio.Runner.run"><code class="xref py method docutils literal">asyncio.Runner.run</code></a> raises
+<a class="reference internal" href="exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>.</p>
 </li>
 <li><p>A user could write a tight loop which cannot be interrupted by
-<a class="reference internal" href="asyncio-task.html#py:method:asyncio.task.cancel"><code class="xref py method docutils literal">asyncio.Task.cancel</code></a>, in which case the second following :kbd:`Ctrl-C`
-immediately raises the <a class="reference internal" href="exceptions.html#py:exception:keyboardinterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a> without cancelling the main task.</p>
+<a class="reference internal" href="asyncio-task.html#py:method:asyncio.Task.cancel"><code class="xref py method docutils literal">asyncio.Task.cancel</code></a>, in which case the second following :kbd:`Ctrl-C`
+immediately raises the <a class="reference internal" href="exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a> without cancelling the main task.</p>
 </li>
 </ol>
 

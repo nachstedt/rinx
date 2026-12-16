@@ -237,7 +237,7 @@
       <a id="number"></a>
 <h1 id="number-protocol">Number Protocol</h1>
 <dl class="c function">
-  <dt id="c:function:pynumber_check"><code class="sig-name">int PyNumber_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Check"><code class="sig-name">int PyNumber_Check(PyObject *o)</code></dt>
   <dd><p>Returns <code>1</code> if the object <em>o</em> provides numeric protocols, and false otherwise.
 This function always succeeds.</p>
 <div class="versionchanged">
@@ -247,25 +247,25 @@ This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_add"><code class="sig-name">PyObject* PyNumber_Add(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Add"><code class="sig-name">PyObject* PyNumber_Add(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of adding <em>o1</em> and <em>o2</em>, or <code>NULL</code> on failure.  This is the
 equivalent of the Python expression <code>o1 + o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_subtract"><code class="sig-name">PyObject* PyNumber_Subtract(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Subtract"><code class="sig-name">PyObject* PyNumber_Subtract(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of subtracting <em>o2</em> from <em>o1</em>, or <code>NULL</code> on failure.  This is
 the equivalent of the Python expression <code>o1 - o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_multiply"><code class="sig-name">PyObject* PyNumber_Multiply(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Multiply"><code class="sig-name">PyObject* PyNumber_Multiply(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of multiplying <em>o1</em> and <em>o2</em>, or <code>NULL</code> on failure.  This is
 the equivalent of the Python expression <code>o1 * o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_matrixmultiply"><code class="sig-name">PyObject* PyNumber_MatrixMultiply(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_MatrixMultiply"><code class="sig-name">PyObject* PyNumber_MatrixMultiply(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of matrix multiplication on <em>o1</em> and <em>o2</em>, or <code>NULL</code> on
 failure.  This is the equivalent of the Python expression <code>o1 @ o2</code>.</p>
 <div class="versionadded">
@@ -274,13 +274,13 @@ failure.  This is the equivalent of the Python expression <code>o1 @ o2</code>.<
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_floordivide"><code class="sig-name">PyObject* PyNumber_FloorDivide(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_FloorDivide"><code class="sig-name">PyObject* PyNumber_FloorDivide(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Return the floor of <em>o1</em> divided by <em>o2</em>, or <code>NULL</code> on failure.  This is
 the equivalent of the Python expression <code>o1 // o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_truedivide"><code class="sig-name">PyObject* PyNumber_TrueDivide(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_TrueDivide"><code class="sig-name">PyObject* PyNumber_TrueDivide(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Return a reasonable approximation for the mathematical value of <em>o1</em> divided by
 <em>o2</em>, or <code>NULL</code> on failure.  The return value is "approximate" because binary
 floating-point numbers are approximate; it is not possible to represent all real
@@ -289,105 +289,105 @@ passed two integers.  This is the equivalent of the Python expression <code>o1 /
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_remainder"><code class="sig-name">PyObject* PyNumber_Remainder(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Remainder"><code class="sig-name">PyObject* PyNumber_Remainder(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the remainder of dividing <em>o1</em> by <em>o2</em>, or <code>NULL</code> on failure.  This is
 the equivalent of the Python expression <code>o1 % o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_divmod"><code class="sig-name">PyObject* PyNumber_Divmod(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Divmod"><code class="sig-name">PyObject* PyNumber_Divmod(PyObject *o1, PyObject *o2)</code></dt>
   <dd><span id="index-0"></span>
 <p>See the built-in function <a class="reference internal" href="../library/functions.html#py:function:divmod"><code class="xref py function docutils literal">divmod</code></a>. Returns <code>NULL</code> on failure.  This is
 the equivalent of the Python expression <code>divmod(o1, o2)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_power"><code class="sig-name">PyObject* PyNumber_Power(PyObject *o1, PyObject *o2, PyObject *o3)</code></dt>
+  <dt id="c:function:PyNumber_Power"><code class="sig-name">PyObject* PyNumber_Power(PyObject *o1, PyObject *o2, PyObject *o3)</code></dt>
   <dd><span id="index-1"></span>
 <p>See the built-in function <a class="reference internal" href="../library/functions.html#py:function:pow"><code class="xref py function docutils literal">pow</code></a>. Returns <code>NULL</code> on failure.  This is the
 equivalent of the Python expression <code>pow(o1, o2, o3)</code>, where <em>o3</em> is optional.
-If <em>o3</em> is to be ignored, pass <a class="reference internal" href="none.html#c:member:py_none"><code class="xref c member docutils literal">Py_None</code></a> in its place (passing <code>NULL</code> for
+If <em>o3</em> is to be ignored, pass <a class="reference internal" href="none.html#c:member:Py_None"><code class="xref c member docutils literal">Py_None</code></a> in its place (passing <code>NULL</code> for
 <em>o3</em> would cause an illegal memory access).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_negative"><code class="sig-name">PyObject* PyNumber_Negative(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Negative"><code class="sig-name">PyObject* PyNumber_Negative(PyObject *o)</code></dt>
   <dd><p>Returns the negation of <em>o</em> on success, or <code>NULL</code> on failure. This is the
 equivalent of the Python expression <code>-o</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_positive"><code class="sig-name">PyObject* PyNumber_Positive(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Positive"><code class="sig-name">PyObject* PyNumber_Positive(PyObject *o)</code></dt>
   <dd><p>Returns <em>o</em> on success, or <code>NULL</code> on failure.  This is the equivalent of the
 Python expression <code>+o</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_absolute"><code class="sig-name">PyObject* PyNumber_Absolute(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Absolute"><code class="sig-name">PyObject* PyNumber_Absolute(PyObject *o)</code></dt>
   <dd><span id="index-2"></span>
 <p>Returns the absolute value of <em>o</em>, or <code>NULL</code> on failure.  This is the equivalent
 of the Python expression <code>abs(o)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_invert"><code class="sig-name">PyObject* PyNumber_Invert(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Invert"><code class="sig-name">PyObject* PyNumber_Invert(PyObject *o)</code></dt>
   <dd><p>Returns the bitwise negation of <em>o</em> on success, or <code>NULL</code> on failure.  This is
 the equivalent of the Python expression <code>~o</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_lshift"><code class="sig-name">PyObject* PyNumber_Lshift(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Lshift"><code class="sig-name">PyObject* PyNumber_Lshift(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of left shifting <em>o1</em> by <em>o2</em> on success, or <code>NULL</code> on
 failure.  This is the equivalent of the Python expression <code>o1 &lt;&lt; o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_rshift"><code class="sig-name">PyObject* PyNumber_Rshift(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Rshift"><code class="sig-name">PyObject* PyNumber_Rshift(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of right shifting <em>o1</em> by <em>o2</em> on success, or <code>NULL</code> on
 failure.  This is the equivalent of the Python expression <code>o1 &gt;&gt; o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_and"><code class="sig-name">PyObject* PyNumber_And(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_And"><code class="sig-name">PyObject* PyNumber_And(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the "bitwise and" of <em>o1</em> and <em>o2</em> on success and <code>NULL</code> on failure.
 This is the equivalent of the Python expression <code>o1 &amp; o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_xor"><code class="sig-name">PyObject* PyNumber_Xor(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Xor"><code class="sig-name">PyObject* PyNumber_Xor(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the "bitwise exclusive or" of <em>o1</em> by <em>o2</em> on success, or <code>NULL</code> on
 failure.  This is the equivalent of the Python expression <code>o1 ^ o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_or"><code class="sig-name">PyObject* PyNumber_Or(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_Or"><code class="sig-name">PyObject* PyNumber_Or(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the "bitwise or" of <em>o1</em> and <em>o2</em> on success, or <code>NULL</code> on failure.
 This is the equivalent of the Python expression <code>o1 | o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_inplaceadd"><code class="sig-name">PyObject* PyNumber_InPlaceAdd(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceAdd"><code class="sig-name">PyObject* PyNumber_InPlaceAdd(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of adding <em>o1</em> and <em>o2</em>, or <code>NULL</code> on failure.  The operation
 is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of the Python
 statement <code>o1 += o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_inplacesubtract"><code class="sig-name">PyObject* PyNumber_InPlaceSubtract(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceSubtract"><code class="sig-name">PyObject* PyNumber_InPlaceSubtract(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of subtracting <em>o2</em> from <em>o1</em>, or <code>NULL</code> on failure.  The
 operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of
 the Python statement <code>o1 -= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_inplacemultiply"><code class="sig-name">PyObject* PyNumber_InPlaceMultiply(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceMultiply"><code class="sig-name">PyObject* PyNumber_InPlaceMultiply(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of multiplying <em>o1</em> and <em>o2</em>, or <code>NULL</code> on failure.  The
 operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of
 the Python statement <code>o1 *= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_inplacematrixmultiply"><code class="sig-name">PyObject* PyNumber_InPlaceMatrixMultiply(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceMatrixMultiply"><code class="sig-name">PyObject* PyNumber_InPlaceMatrixMultiply(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of matrix multiplication on <em>o1</em> and <em>o2</em>, or <code>NULL</code> on
 failure.  The operation is done <em>in-place</em> when <em>o1</em> supports it.  This is
 the equivalent of the Python statement <code>o1 @= o2</code>.</p>
@@ -397,14 +397,14 @@ the equivalent of the Python statement <code>o1 @= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_inplacefloordivide"><code class="sig-name">PyObject* PyNumber_InPlaceFloorDivide(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceFloorDivide"><code class="sig-name">PyObject* PyNumber_InPlaceFloorDivide(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the mathematical floor of dividing <em>o1</em> by <em>o2</em>, or <code>NULL</code> on failure.
 The operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent
 of the Python statement <code>o1 //= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_inplacetruedivide"><code class="sig-name">PyObject* PyNumber_InPlaceTrueDivide(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceTrueDivide"><code class="sig-name">PyObject* PyNumber_InPlaceTrueDivide(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Return a reasonable approximation for the mathematical value of <em>o1</em> divided by
 <em>o2</em>, or <code>NULL</code> on failure.  The return value is "approximate" because binary
 floating-point numbers are approximate; it is not possible to represent all real
@@ -414,75 +414,75 @@ This is the equivalent of the Python statement <code>o1 /= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_inplaceremainder"><code class="sig-name">PyObject* PyNumber_InPlaceRemainder(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceRemainder"><code class="sig-name">PyObject* PyNumber_InPlaceRemainder(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the remainder of dividing <em>o1</em> by <em>o2</em>, or <code>NULL</code> on failure.  The
 operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of
 the Python statement <code>o1 %= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_inplacepower"><code class="sig-name">PyObject* PyNumber_InPlacePower(PyObject *o1, PyObject *o2, PyObject *o3)</code></dt>
+  <dt id="c:function:PyNumber_InPlacePower"><code class="sig-name">PyObject* PyNumber_InPlacePower(PyObject *o1, PyObject *o2, PyObject *o3)</code></dt>
   <dd><span id="index-3"></span>
 <p>See the built-in function <a class="reference internal" href="../library/functions.html#py:function:pow"><code class="xref py function docutils literal">pow</code></a>. Returns <code>NULL</code> on failure.  The operation
 is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of the Python
-statement <code>o1 **= o2</code> when o3 is <a class="reference internal" href="none.html#c:member:py_none"><code class="xref c member docutils literal">Py_None</code></a>, or an in-place variant of
-<code>pow(o1, o2, o3)</code> otherwise. If <em>o3</em> is to be ignored, pass <a class="reference internal" href="none.html#c:member:py_none"><code class="xref c member docutils literal">Py_None</code></a>
+statement <code>o1 **= o2</code> when o3 is <a class="reference internal" href="none.html#c:member:Py_None"><code class="xref c member docutils literal">Py_None</code></a>, or an in-place variant of
+<code>pow(o1, o2, o3)</code> otherwise. If <em>o3</em> is to be ignored, pass <a class="reference internal" href="none.html#c:member:Py_None"><code class="xref c member docutils literal">Py_None</code></a>
 in its place (passing <code>NULL</code> for <em>o3</em> would cause an illegal memory access).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_inplacelshift"><code class="sig-name">PyObject* PyNumber_InPlaceLshift(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceLshift"><code class="sig-name">PyObject* PyNumber_InPlaceLshift(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of left shifting <em>o1</em> by <em>o2</em> on success, or <code>NULL</code> on
 failure.  The operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the
 equivalent of the Python statement <code>o1 &lt;&lt;= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_inplacershift"><code class="sig-name">PyObject* PyNumber_InPlaceRshift(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceRshift"><code class="sig-name">PyObject* PyNumber_InPlaceRshift(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the result of right shifting <em>o1</em> by <em>o2</em> on success, or <code>NULL</code> on
 failure.  The operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the
 equivalent of the Python statement <code>o1 &gt;&gt;= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_inplaceand"><code class="sig-name">PyObject* PyNumber_InPlaceAnd(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceAnd"><code class="sig-name">PyObject* PyNumber_InPlaceAnd(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the "bitwise and" of <em>o1</em> and <em>o2</em> on success and <code>NULL</code> on failure. The
 operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of
 the Python statement <code>o1 &amp;= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_inplacexor"><code class="sig-name">PyObject* PyNumber_InPlaceXor(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceXor"><code class="sig-name">PyObject* PyNumber_InPlaceXor(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the "bitwise exclusive or" of <em>o1</em> by <em>o2</em> on success, or <code>NULL</code> on
 failure.  The operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the
 equivalent of the Python statement <code>o1 ^= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_inplaceor"><code class="sig-name">PyObject* PyNumber_InPlaceOr(PyObject *o1, PyObject *o2)</code></dt>
+  <dt id="c:function:PyNumber_InPlaceOr"><code class="sig-name">PyObject* PyNumber_InPlaceOr(PyObject *o1, PyObject *o2)</code></dt>
   <dd><p>Returns the "bitwise or" of <em>o1</em> and <em>o2</em> on success, or <code>NULL</code> on failure.  The
 operation is done <em>in-place</em> when <em>o1</em> supports it.  This is the equivalent of
 the Python statement <code>o1 |= o2</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_long"><code class="sig-name">PyObject* PyNumber_Long(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Long"><code class="sig-name">PyObject* PyNumber_Long(PyObject *o)</code></dt>
   <dd><span id="index-4"></span>
 <p>Returns the <em>o</em> converted to an integer object on success, or <code>NULL</code> on
 failure.  This is the equivalent of the Python expression <code>int(o)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_float"><code class="sig-name">PyObject* PyNumber_Float(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Float"><code class="sig-name">PyObject* PyNumber_Float(PyObject *o)</code></dt>
   <dd><span id="index-5"></span>
 <p>Returns the <em>o</em> converted to a float object on success, or <code>NULL</code> on failure.
 This is the equivalent of the Python expression <code>float(o)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_index"><code class="sig-name">PyObject* PyNumber_Index(PyObject *o)</code></dt>
+  <dt id="c:function:PyNumber_Index"><code class="sig-name">PyObject* PyNumber_Index(PyObject *o)</code></dt>
   <dd><p>Returns the <em>o</em> converted to a Python int on success or <code>NULL</code> with a
-<a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception raised on failure.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception raised on failure.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
 <p>The result always has exact type <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.  Previously, the result
@@ -491,28 +491,28 @@ could have been an instance of a subclass of <code>int</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_tobase"><code class="sig-name">PyObject* PyNumber_ToBase(PyObject *n, int base)</code></dt>
+  <dt id="c:function:PyNumber_ToBase"><code class="sig-name">PyObject* PyNumber_ToBase(PyObject *n, int base)</code></dt>
   <dd><p>Returns the integer <em>n</em> converted to base <em>base</em> as a string.  The <em>base</em>
 argument must be one of 2, 8, 10, or 16.  For base 2, 8, or 16, the
 returned string is prefixed with a base marker of <code>'0b'</code>, <code>'0o'</code>, or
 <code>'0x'</code>, respectively.  If <em>n</em> is not a Python int, it is converted with
-<a class="reference internal" href="number.html#c:function:pynumber_index"><code class="xref c function docutils literal">PyNumber_Index</code></a> first.</p>
+<a class="reference internal" href="number.html#c:function:PyNumber_Index"><code class="xref c function docutils literal">PyNumber_Index</code></a> first.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pynumber_asssize_t"><code class="sig-name">Py_ssize_t PyNumber_AsSsize_t(PyObject *o, PyObject *exc)</code></dt>
-  <dd><p>Returns <em>o</em> converted to a <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> value if <em>o</em> can be interpreted as an
+  <dt id="c:function:PyNumber_AsSsize_t"><code class="sig-name">Py_ssize_t PyNumber_AsSsize_t(PyObject *o, PyObject *exc)</code></dt>
+  <dd><p>Returns <em>o</em> converted to a <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> value if <em>o</em> can be interpreted as an
 integer.  If the call fails, an exception is raised and <code>-1</code> is returned.</p>
 <p>If <em>o</em> can be converted to a Python int but the attempt to
-convert to a <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> value would raise an <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a>, then the
+convert to a <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> value would raise an <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>, then the
 <em>exc</em> argument is the type of exception that will be raised (usually
-<a class="reference internal" href="../library/exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a> or <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a>).  If <em>exc</em> is <code>NULL</code>, then the
+<a class="reference internal" href="../library/exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> or <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>).  If <em>exc</em> is <code>NULL</code>, then the
 exception is cleared and the value is clipped to <code>PY_SSIZE_T_MIN</code> for a negative
 integer or <code>PY_SSIZE_T_MAX</code> for a positive integer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyindex_check"><code class="sig-name">int PyIndex_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyIndex_Check"><code class="sig-name">int PyIndex_Check(PyObject *o)</code></dt>
   <dd><p>Returns <code>1</code> if <em>o</em> is an index integer (has the <code>nb_index</code> slot of the
 <code>tp_as_number</code> structure filled in), and <code>0</code> otherwise.
 This function always succeeds.</p>

@@ -631,7 +631,7 @@ path element</p>
 <td></td>
 <td><p>User name</p>
 </td>
-<td><p><a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a></p>
+<td><p><a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a></p>
 </td>
 </tr>
 <tr>
@@ -640,7 +640,7 @@ path element</p>
 <td></td>
 <td><p>Password</p>
 </td>
-<td><p><a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a></p>
+<td><p><a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a></p>
 </td>
 </tr>
 <tr>
@@ -649,7 +649,7 @@ path element</p>
 <td></td>
 <td><p>Host name (lower case)</p>
 </td>
-<td><p><a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a></p>
+<td><p><a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a></p>
 </td>
 </tr>
 <tr>
@@ -659,19 +659,19 @@ path element</p>
 <td><p>Port number as integer,
 if present</p>
 </td>
-<td><p><a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a></p>
+<td><p><a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a></p>
 </td>
 </tr>
 </tbody>
 </table>
-<p>Reading the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">port</code></a> attribute will raise a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if
+<p>Reading the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">port</code></a> attribute will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if
 an invalid port is specified in the URL.  See section
 <a href="urllib.parse.html#urlparse-result-object">Structured Parse Results</a> for more information on the result object.</p>
 <p>Unmatched square brackets in the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">netloc</code></a> attribute will raise a
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 <p>Characters in the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">netloc</code></a> attribute that decompose under NFKC
 normalization (as used by the IDNA encoding) into any of <code>/</code>, <code>?</code>,
-<code>#</code>, <code>@</code>, or <code>:</code> will raise a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>. If the URL is
+<code>#</code>, <code>@</code>, or <code>:</code> will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>. If the URL is
 decomposed before parsing, no error will be raised.</p>
 <p>As is the case with all named tuples, the subclass has a few additional methods
 and attributes that are particularly useful. One such method is <a href="#" class="broken-link"><code class="xref py method docutils literal">_replace</code></a>.
@@ -703,13 +703,13 @@ schemes that support fragments existed.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Out-of-range port numbers now raise <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>, instead of
-returning <a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a>.</p>
+<p>Out-of-range port numbers now raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>, instead of
+returning <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
 <p>Characters that affect netloc parsing under NFKC normalization will
-now raise <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
+now raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -726,12 +726,12 @@ value indicates that blank values are to be ignored and treated as if they were
 not included.</p>
 <p>The optional argument <em>strict_parsing</em> is a flag indicating what to do with
 parsing errors.  If false (the default), errors are silently ignored.  If true,
-errors raise a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> exception.</p>
+errors raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> exception.</p>
 <p>The optional <em>encoding</em> and <em>errors</em> parameters specify how to decode
 percent-encoded sequences into Unicode characters, as accepted by the
 <a class="reference internal" href="stdtypes.html#py:method:bytes.decode"><code class="xref py method docutils literal">bytes.decode</code></a> method.</p>
 <p>The optional argument <em>max_num_fields</em> is the maximum number of fields to
-read. If set, then throws a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if there are more than
+read. If set, then throws a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if there are more than
 <em>max_num_fields</em> fields read.</p>
 <p>The optional argument <em>separator</em> is the symbol to use for separating the
 query arguments. It defaults to <code>&amp;</code>.</p>
@@ -772,12 +772,12 @@ value indicates that blank values are to be ignored and treated as if they were
 not included.</p>
 <p>The optional argument <em>strict_parsing</em> is a flag indicating what to do with
 parsing errors.  If false (the default), errors are silently ignored.  If true,
-errors raise a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> exception.</p>
+errors raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> exception.</p>
 <p>The optional <em>encoding</em> and <em>errors</em> parameters specify how to decode
 percent-encoded sequences into Unicode characters, as accepted by the
 <a class="reference internal" href="stdtypes.html#py:method:bytes.decode"><code class="xref py method docutils literal">bytes.decode</code></a> method.</p>
 <p>The optional argument <em>max_num_fields</em> is the maximum number of fields to
-read. If set, then throws a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if there are more than
+read. If set, then throws a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if there are more than
 <em>max_num_fields</em> fields read.</p>
 <p>The optional argument <em>separator</em> is the symbol to use for separating the
 query arguments. It defaults to <code>&amp;</code>.</p>
@@ -891,7 +891,7 @@ or as named attributes:</p>
 <td></td>
 <td><p>User name</p>
 </td>
-<td><p><a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a></p>
+<td><p><a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a></p>
 </td>
 </tr>
 <tr>
@@ -900,7 +900,7 @@ or as named attributes:</p>
 <td></td>
 <td><p>Password</p>
 </td>
-<td><p><a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a></p>
+<td><p><a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a></p>
 </td>
 </tr>
 <tr>
@@ -909,7 +909,7 @@ or as named attributes:</p>
 <td></td>
 <td><p>Host name (lower case)</p>
 </td>
-<td><p><a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a></p>
+<td><p><a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a></p>
 </td>
 </tr>
 <tr>
@@ -919,19 +919,19 @@ or as named attributes:</p>
 <td><p>Port number as integer,
 if present</p>
 </td>
-<td><p><a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a></p>
+<td><p><a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a></p>
 </td>
 </tr>
 </tbody>
 </table>
-<p>Reading the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">port</code></a> attribute will raise a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if
+<p>Reading the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">port</code></a> attribute will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if
 an invalid port is specified in the URL.  See section
 <a href="urllib.parse.html#urlparse-result-object">Structured Parse Results</a> for more information on the result object.</p>
 <p>Unmatched square brackets in the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">netloc</code></a> attribute will raise a
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 <p>Characters in the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">netloc</code></a> attribute that decompose under NFKC
 normalization (as used by the IDNA encoding) into any of <code>/</code>, <code>?</code>,
-<code>#</code>, <code>@</code>, or <code>:</code> will raise a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>. If the URL is
+<code>#</code>, <code>@</code>, or <code>:</code> will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>. If the URL is
 decomposed before parsing, no error will be raised.</p>
 <p>Following some of the <a href="https://url.spec.whatwg.org/#concept-basic-url-parser">WHATWG spec</a> that updates RFC 3986, leading C0
 control and space characters are stripped from the URL. <code>\n</code>,
@@ -943,13 +943,13 @@ security</a> for details.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Out-of-range port numbers now raise <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>, instead of
-returning <a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a>.</p>
+<p>Out-of-range port numbers now raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>, instead of
+returning <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
 <p>Characters that affect netloc parsing under NFKC normalization will
-now raise <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
+now raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
@@ -1104,8 +1104,8 @@ URL parsing functions in this module all operate on <a class="reference internal
 passed in, the result will contain only <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> data.</p>
 <p>Attempting to mix <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> data with <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or
 <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> in a single function call will result in a
-<a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> being raised, while attempting to pass in non-ASCII
-byte values will trigger <a class="reference internal" href="exceptions.html#py:exception:unicodedecodeerror"><code class="xref py exception docutils literal">UnicodeDecodeError</code></a>.</p>
+<a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> being raised, while attempting to pass in non-ASCII
+byte values will trigger <a class="reference internal" href="exceptions.html#py:exception:UnicodeDecodeError"><code class="xref py exception docutils literal">UnicodeDecodeError</code></a>.</p>
 <p>To support easier conversion of result objects between <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> and
 <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, all return values from URL parsing functions provide
 either an <a href="#" class="broken-link"><code class="xref py method docutils literal">encode</code></a> method (when the result contains <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
@@ -1135,7 +1135,7 @@ These subclasses add the attributes listed in the documentation for
 those functions, the encoding and decoding support described in the
 previous section, as well as an additional method:</p>
 <dl class="py method">
-  <dt id="py:method:urllib.parse.urllib.parse.splitresult.geturl"><code class="sig-name">urllib.parse.SplitResult.geturl()</code></dt>
+  <dt id="py:method:urllib.parse.urllib.parse.SplitResult.geturl"><code class="sig-name">urllib.parse.SplitResult.geturl()</code></dt>
   <dd><p>Return the re-combined version of the original URL as a string. This may
 differ from the original URL in that the scheme may be normalized to lower
 case and empty components may be dropped. Specifically, empty parameters,
@@ -1161,9 +1161,9 @@ parsing function:</p>
 <p>The following classes provide the implementations of the structured parse
 results when operating on <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> objects:</p>
 <dl class="py class">
-  <dt id="py:class:urllib.parse.defragresult"><em class="property">class</em> <code class="sig-name">DefragResult(url, fragment)</code></dt>
+  <dt id="py:class:urllib.parse.DefragResult"><em class="property">class</em> <code class="sig-name">DefragResult(url, fragment)</code></dt>
   <dd><p>Concrete class for <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urldefrag"><code class="xref py function docutils literal">urldefrag</code></a> results containing <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
-data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">encode</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.defragresultbytes"><code class="xref py class docutils literal">DefragResultBytes</code></a>
+data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">encode</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.DefragResultBytes"><code class="xref py class docutils literal">DefragResultBytes</code></a>
 instance.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -1171,25 +1171,25 @@ instance.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.parse.parseresult"><em class="property">class</em> <code class="sig-name">ParseResult(scheme, netloc, path, params, query, fragment)</code></dt>
+  <dt id="py:class:urllib.parse.ParseResult"><em class="property">class</em> <code class="sig-name">ParseResult(scheme, netloc, path, params, query, fragment)</code></dt>
   <dd><p>Concrete class for <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlparse"><code class="xref py function docutils literal">urlparse</code></a> results containing <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
-data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">encode</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.parseresultbytes"><code class="xref py class docutils literal">ParseResultBytes</code></a>
+data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">encode</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.ParseResultBytes"><code class="xref py class docutils literal">ParseResultBytes</code></a>
 instance.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.parse.splitresult"><em class="property">class</em> <code class="sig-name">SplitResult(scheme, netloc, path, query, fragment)</code></dt>
+  <dt id="py:class:urllib.parse.SplitResult"><em class="property">class</em> <code class="sig-name">SplitResult(scheme, netloc, path, query, fragment)</code></dt>
   <dd><p>Concrete class for <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlsplit"><code class="xref py function docutils literal">urlsplit</code></a> results containing <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
-data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">encode</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.splitresultbytes"><code class="xref py class docutils literal">SplitResultBytes</code></a>
+data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">encode</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.SplitResultBytes"><code class="xref py class docutils literal">SplitResultBytes</code></a>
 instance.</p>
 </dd>
 </dl>
 <p>The following classes provide the implementations of the parse results when
 operating on <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> objects:</p>
 <dl class="py class">
-  <dt id="py:class:urllib.parse.defragresultbytes"><em class="property">class</em> <code class="sig-name">DefragResultBytes(url, fragment)</code></dt>
+  <dt id="py:class:urllib.parse.DefragResultBytes"><em class="property">class</em> <code class="sig-name">DefragResultBytes(url, fragment)</code></dt>
   <dd><p>Concrete class for <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urldefrag"><code class="xref py function docutils literal">urldefrag</code></a> results containing <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
-data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">decode</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.defragresult"><code class="xref py class docutils literal">DefragResult</code></a>
+data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">decode</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.DefragResult"><code class="xref py class docutils literal">DefragResult</code></a>
 instance.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -1197,9 +1197,9 @@ instance.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.parse.parseresultbytes"><em class="property">class</em> <code class="sig-name">ParseResultBytes(scheme, netloc, path, params, query, fragment)</code></dt>
+  <dt id="py:class:urllib.parse.ParseResultBytes"><em class="property">class</em> <code class="sig-name">ParseResultBytes(scheme, netloc, path, params, query, fragment)</code></dt>
   <dd><p>Concrete class for <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlparse"><code class="xref py function docutils literal">urlparse</code></a> results containing <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
-data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">decode</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.parseresult"><code class="xref py class docutils literal">ParseResult</code></a>
+data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">decode</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.ParseResult"><code class="xref py class docutils literal">ParseResult</code></a>
 instance.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -1207,9 +1207,9 @@ instance.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:urllib.parse.splitresultbytes"><em class="property">class</em> <code class="sig-name">SplitResultBytes(scheme, netloc, path, query, fragment)</code></dt>
+  <dt id="py:class:urllib.parse.SplitResultBytes"><em class="property">class</em> <code class="sig-name">SplitResultBytes(scheme, netloc, path, query, fragment)</code></dt>
   <dd><p>Concrete class for <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlsplit"><code class="xref py function docutils literal">urlsplit</code></a> results containing <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>
-data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">decode</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.splitresult"><code class="xref py class docutils literal">SplitResult</code></a>
+data. The <a href="#" class="broken-link"><code class="xref py method docutils literal">decode</code></a> method returns a <a class="reference internal" href="urllib.parse.html#py:class:urllib.parse.SplitResult"><code class="xref py class docutils literal">SplitResult</code></a>
 instance.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -1239,9 +1239,9 @@ included in the set of unreserved characters.</p>
 non-ASCII characters, as accepted by the <a class="reference internal" href="stdtypes.html#py:method:str.encode"><code class="xref py method docutils literal">str.encode</code></a> method.
 <em>encoding</em> defaults to <code>'utf-8'</code>.
 <em>errors</em> defaults to <code>'strict'</code>, meaning unsupported characters raise a
-<a class="reference internal" href="exceptions.html#py:exception:unicodeencodeerror"><code class="xref py class docutils literal">UnicodeEncodeError</code></a>.
+<a class="reference internal" href="exceptions.html#py:exception:UnicodeEncodeError"><code class="xref py class docutils literal">UnicodeEncodeError</code></a>.
 <em>encoding</em> and <em>errors</em> must not be supplied if <em>string</em> is a
-<a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, or a <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py class docutils literal">TypeError</code></a> is raised.</p>
+<a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, or a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py class docutils literal">TypeError</code></a> is raised.</p>
 <p>Note that <code>quote(string, safe, encoding, errors)</code> is equivalent to
 <code>quote_from_bytes(string.encode(encoding, errors), safe)</code>.</p>
 <p>Example: <code>quote('/El Niño/')</code> yields <code>'/El%20Ni%C3%B1o/'</code>.</p>
@@ -1306,7 +1306,7 @@ contain <a class="reference internal" href="stdtypes.html#py:class:str"><code cl
 text string.  If the resultant string is to be used as a <em>data</em> for POST
 operation with the <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a> function, then
 it should be encoded to bytes, otherwise it would result in a
-<a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
+<a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 <p>The resulting string is a series of <code>key=value</code> pairs separated by <code>'&amp;'</code>
 characters, where both <em>key</em> and <em>value</em> are quoted using the <em>quote_via</em>
 function.  By default, <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.quote_plus"><code class="xref py function docutils literal">quote_plus</code></a> is used to quote the values, which

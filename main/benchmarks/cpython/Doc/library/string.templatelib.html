@@ -406,7 +406,7 @@
 </div>
 <p>Template strings are a mechanism for custom string processing.
 They have the full flexibility of Python's <a href="../reference/lexical_analysis.html#f-strings">f-strings</a>,
-but return a <a class="reference internal" href="string.templatelib.html#py:class:string.templatelib.template"><code class="xref py class docutils literal">Template</code></a> instance that gives access
+but return a <a class="reference internal" href="string.templatelib.html#py:class:string.templatelib.Template"><code class="xref py class docutils literal">Template</code></a> instance that gives access
 to the static and interpolated (in curly brackets) parts of a string
 <em>before</em> they are combined.</p>
 <p>To write a t-string, use a <code>'t'</code> prefix instead of an <code>'f'</code>, like so:</p>
@@ -421,7 +421,7 @@ Template(
 </div>
 <h2 id="types">Types</h2>
 <dl class="py class">
-  <dt id="py:class:string.templatelib.template"><em class="property">class</em> <code class="sig-name">Template</code></dt>
+  <dt id="py:class:string.templatelib.Template"><em class="property">class</em> <code class="sig-name">Template</code></dt>
   <dd><p>The <code class="xref py class docutils literal">Template</code> class describes the contents of a template string.
 It is immutable, meaning that attributes of a template cannot be reassigned.</p>
 <p>The most common way to create a <code class="xref py class docutils literal">Template</code> instance is to use the
@@ -433,9 +433,9 @@ except that it uses a <code>t</code> prefix in place of an <code>f</code>:</p>
 &gt;&gt;&gt; template = t"We're fresh out of {cheese}, sir."
 &gt;&gt;&gt; type(template)
 &lt;class 'string.templatelib.Template'&gt;</pre></div>
-<p>Templates are stored as sequences of literal <a class="reference internal" href="string.templatelib.html#py:attribute:string.templatelib.template.strings"><code class="xref py attribute docutils literal">strings</code></a>
-and dynamic <a class="reference internal" href="string.templatelib.html#py:attribute:string.templatelib.template.interpolations"><code class="xref py attribute docutils literal">interpolations</code></a>.
-A <a class="reference internal" href="string.templatelib.html#py:attribute:string.templatelib.template.values"><code class="xref py attribute docutils literal">values</code></a> attribute holds the values of the interpolations:</p>
+<p>Templates are stored as sequences of literal <a class="reference internal" href="string.templatelib.html#py:attribute:string.templatelib.Template.strings"><code class="xref py attribute docutils literal">strings</code></a>
+and dynamic <a class="reference internal" href="string.templatelib.html#py:attribute:string.templatelib.Template.interpolations"><code class="xref py attribute docutils literal">interpolations</code></a>.
+A <a class="reference internal" href="string.templatelib.html#py:attribute:string.templatelib.Template.values"><code class="xref py attribute docutils literal">values</code></a> attribute holds the values of the interpolations:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; cheese = 'Camembert'
 &gt;&gt;&gt; template = t'Ah! We do have {cheese}.'
@@ -458,7 +458,7 @@ This may be easier to understand when tuples are aligned</p>
 <pre class="directive-error-source">.. rubric:: Attributes</pre>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:string.templatelib.template.strings"><code class="sig-name">strings</code></dt>
+  <dt id="py:attribute:string.templatelib.Template.strings"><code class="sig-name">strings</code></dt>
   <dd><p class="type">Type: tuple[str, ...]</p><p>A <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> of the static strings in the template.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; cheese = 'Camembert'
@@ -486,7 +486,7 @@ string than the <code>interpolations</code> and <code>values</code> tuples:</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:string.templatelib.template.interpolations"><code class="sig-name">interpolations</code></dt>
+  <dt id="py:attribute:string.templatelib.Template.interpolations"><code class="sig-name">interpolations</code></dt>
   <dd><p class="type">Type: tuple[Interpolation, ...]</p><p>A <a class="reference internal" href="stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> of the interpolations in the template.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; cheese = 'Camembert'
@@ -501,7 +501,7 @@ values than the <code>strings</code> tuple:</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:string.templatelib.template.values"><code class="sig-name">values</code></dt>
+  <dt id="py:attribute:string.templatelib.Template.values"><code class="sig-name">values</code></dt>
   <dd><p class="type">Type: tuple[object, ...]</p><p>A tuple of all interpolated values in the template.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; cheese = 'Camembert'
@@ -518,7 +518,7 @@ values than the <code>strings</code> tuple:</p>
 <pre class="directive-error-source">.. rubric:: Methods</pre>
 </div>
 <dl class="py method">
-  <dt id="py:method:string.templatelib.template.__new__"><code class="sig-name">__new__(*args: str | Interpolation)</code></dt>
+  <dt id="py:method:string.templatelib.Template.__new__"><code class="sig-name">__new__(*args: str | Interpolation)</code></dt>
   <dd><p>While literal syntax is the most common way to create a <code class="xref py class docutils literal">Template</code>,
 it is also possible to create them directly using the constructor:</p>
 <div class="highlight hl-code"><pre>
@@ -530,8 +530,8 @@ it is also possible to create them directly using the constructor:</p>
 &gt;&gt;&gt; list(template)
 ['Ah! We do have ', Interpolation('Camembert', 'cheese', None, ''), '.']</pre></div>
 <p>If multiple strings are passed consecutively, they will be concatenated
-into a single value in the <a class="reference internal" href="string.templatelib.html#py:attribute:string.templatelib.template.strings"><code class="xref py attribute docutils literal">strings</code></a> attribute. For example,
-the following code creates a <a class="reference internal" href="string.templatelib.html#py:class:string.templatelib.template"><code class="xref py class docutils literal">Template</code></a> with a single final string:</p>
+into a single value in the <a class="reference internal" href="string.templatelib.html#py:attribute:string.templatelib.Template.strings"><code class="xref py attribute docutils literal">strings</code></a> attribute. For example,
+the following code creates a <a class="reference internal" href="string.templatelib.html#py:class:string.templatelib.Template"><code class="xref py class docutils literal">Template</code></a> with a single final string:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from string.templatelib import Template
 &gt;&gt;&gt; template = Template('Ah! We do have ', 'Camembert', '.')
@@ -540,7 +540,7 @@ the following code creates a <a class="reference internal" href="string.template
 <p>If multiple interpolations are passed consecutively, they will be treated
 as separate interpolations and an empty string will be inserted between them.
 For example, the following code creates a template with empty placeholders
-in the <a class="reference internal" href="string.templatelib.html#py:attribute:string.templatelib.template.strings"><code class="xref py attribute docutils literal">strings</code></a> attribute:</p>
+in the <a class="reference internal" href="string.templatelib.html#py:attribute:string.templatelib.Template.strings"><code class="xref py attribute docutils literal">strings</code></a> attribute:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from string.templatelib import Interpolation, Template
 &gt;&gt;&gt; template = Template(
@@ -607,7 +607,7 @@ in the <a class="reference internal" href="string.templatelib.html#py:attribute:
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:string.templatelib.interpolation"><em class="property">class</em> <code class="sig-name">Interpolation</code></dt>
+  <dt id="py:class:string.templatelib.Interpolation"><em class="property">class</em> <code class="sig-name">Interpolation</code></dt>
   <dd><p>The <code class="xref py class docutils literal">Interpolation</code> type represents an expression inside a template string.
 It is immutable, meaning that attributes of an interpolation cannot be reassigned.</p>
 <p>Interpolations support pattern matching, allowing you to match against
@@ -627,7 +627,7 @@ Interpolation(3.0, '1. + 2.', None, '.2f')
 <pre class="directive-error-source">.. rubric:: Attributes</pre>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:string.templatelib.interpolation.value"><code class="sig-name">value</code></dt>
+  <dt id="py:attribute:string.templatelib.Interpolation.value"><code class="sig-name">value</code></dt>
   <dd><p class="type">Type: object</p><p>The evaluated value of the interpolation.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; t'{1 + 2}'.interpolations[0].value
@@ -635,7 +635,7 @@ Interpolation(3.0, '1. + 2.', None, '.2f')
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:string.templatelib.interpolation.expression"><code class="sig-name">expression</code></dt>
+  <dt id="py:attribute:string.templatelib.Interpolation.expression"><code class="sig-name">expression</code></dt>
   <dd><p class="type">Type: str</p><p>For interpolations created by t-string literals, <code class="xref py attribute docutils literal">expression</code>
 is the expression text found inside the curly brackets (<code>{</code> &amp; <code>}</code>),
 including any whitespace, excluding the curly brackets themselves,
@@ -651,7 +651,7 @@ instances, although this is not enforced at runtime.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:string.templatelib.interpolation.conversion"><code class="sig-name">conversion</code></dt>
+  <dt id="py:attribute:string.templatelib.Interpolation.conversion"><code class="sig-name">conversion</code></dt>
   <dd><p class="type">Type: typing.Literal['a', 'r', 's'] | None</p><p>The conversion to apply to the value, or <code>None</code>.</p>
 <p>The <code class="xref py attribute docutils literal">conversion</code> is the optional conversion to apply
 to the value:</p>
@@ -670,7 +670,7 @@ f-string conversion semantics.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:string.templatelib.interpolation.format_spec"><code class="sig-name">format_spec</code></dt>
+  <dt id="py:attribute:string.templatelib.Interpolation.format_spec"><code class="sig-name">format_spec</code></dt>
   <dd><p class="type">Type: str</p><p>The format specification to apply to the value.</p>
 <p>The <code class="xref py attribute docutils literal">format_spec</code> is an optional, arbitrary string
 used as the format specification to present the value:</p>
@@ -694,7 +694,7 @@ including those that do not conform to the <a class="reference internal" href="f
 <pre class="directive-error-source">.. rubric:: Methods</pre>
 </div>
 <dl class="py method">
-  <dt id="py:method:string.templatelib.interpolation.__new__"><code class="sig-name">__new__(value: object, expression: str, conversion: typing.Literal['a', 'r', 's'] | None = None, format_spec: str = '')</code></dt>
+  <dt id="py:method:string.templatelib.Interpolation.__new__"><code class="sig-name">__new__(value: object, expression: str, conversion: typing.Literal['a', 'r', 's'] | None = None, format_spec: str = '')</code></dt>
   <dd><p>Create a new <code class="xref py class docutils literal">Interpolation</code> object from component parts.</p>
 <p>:param value: The evaluated, in-scope result of the interpolation.
 :param expression: The text of a valid Python expression,

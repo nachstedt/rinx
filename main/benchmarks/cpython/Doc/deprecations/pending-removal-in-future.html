@@ -115,10 +115,10 @@ although there is currently no date scheduled for their removal.</p>
 groups are deprecated.</p>
 </li>
 <li><p>Passing the undocumented keyword argument <em>prefix_chars</em> to
-<a class="reference internal" href="../library/argparse.html#py:method:argparse.argumentparser.add_argument_group"><code class="xref py method docutils literal">add_argument_group</code></a> is now
+<a class="reference internal" href="../library/argparse.html#py:method:argparse.ArgumentParser.add_argument_group"><code class="xref py method docutils literal">add_argument_group</code></a> is now
 deprecated.</p>
 </li>
-<li><p>The <a class="reference internal" href="../library/argparse.html#py:class:argparse.filetype"><code class="xref py class docutils literal">argparse.FileType</code></a> type converter is deprecated.</p>
+<li><p>The <a class="reference internal" href="../library/argparse.html#py:class:argparse.FileType"><code class="xref py class docutils literal">argparse.FileType</code></a> type converter is deprecated.</p>
 </li>
 </ul>
 </li>
@@ -159,8 +159,8 @@ as a single positional argument.
 </ul>
 </li>
 <li><p><a class="reference internal" href="../library/calendar.html#py:module:calendar" title="calendar: Functions for working with calendars, including some emulation of the Unix cal program."><code class="xref py module docutils literal">calendar</code></a>: <code>calendar.January</code> and <code>calendar.February</code> constants are
-deprecated and replaced by <a class="reference internal" href="../library/calendar.html#py:data:calendar.january"><code class="xref py data docutils literal">calendar.JANUARY</code></a> and
-<a class="reference internal" href="../library/calendar.html#py:data:calendar.february"><code class="xref py data docutils literal">calendar.FEBRUARY</code></a>.
+deprecated and replaced by <a class="reference internal" href="../library/calendar.html#py:data:calendar.JANUARY"><code class="xref py data docutils literal">calendar.JANUARY</code></a> and
+<a class="reference internal" href="../library/calendar.html#py:data:calendar.FEBRUARY"><code class="xref py data docutils literal">calendar.FEBRUARY</code></a>.
 (Contributed by Prince Roshan in 103636.)</p>
 </li>
 <li><p><a class="reference internal" href="../library/codecs.html#py:module:codecs" title="codecs: Encode and decode data and streams."><code class="xref py module docutils literal">codecs</code></a>: use <a class="reference internal" href="../library/functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> instead of <a class="reference internal" href="../library/codecs.html#py:function:codecs.open"><code class="xref py function docutils literal">codecs.open</code></a>. (133038)</p>
@@ -220,9 +220,9 @@ Python 3.12; use the <em>onexc</em> parameter instead.</p>
 </li>
 <li><p><a class="reference internal" href="../library/ssl.html#py:module:ssl" title="ssl: TLS/SSL wrapper for socket objects"><code class="xref py module docutils literal">ssl</code></a> options and protocols:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/ssl.html#py:class:ssl.sslcontext"><code class="xref py class docutils literal">ssl.SSLContext</code></a> without protocol argument is deprecated.</p>
+<li><p><a class="reference internal" href="../library/ssl.html#py:class:ssl.SSLContext"><code class="xref py class docutils literal">ssl.SSLContext</code></a> without protocol argument is deprecated.</p>
 </li>
-<li><p><a class="reference internal" href="../library/ssl.html#py:class:ssl.sslcontext"><code class="xref py class docutils literal">ssl.SSLContext</code></a>: <a class="reference internal" href="../library/ssl.html#py:method:ssl.sslcontext.set_npn_protocols"><code class="xref py method docutils literal">set_npn_protocols</code></a> and
+<li><p><a class="reference internal" href="../library/ssl.html#py:class:ssl.SSLContext"><code class="xref py class docutils literal">ssl.SSLContext</code></a>: <a class="reference internal" href="../library/ssl.html#py:method:ssl.SSLContext.set_npn_protocols"><code class="xref py method docutils literal">set_npn_protocols</code></a> and
 <code class="xref py method docutils literal">selected_npn_protocol</code> are deprecated: use ALPN
 instead.</p>
 </li>
@@ -250,15 +250,15 @@ instead.</p>
 </li>
 <li><p><a class="reference internal" href="../library/threading.html#py:module:threading" title="threading: Thread-based parallelism."><code class="xref py module docutils literal">threading</code></a> methods:</p>
 <ul>
-<li><p><code class="xref py method docutils literal">threading.Condition.notifyAll</code>: use <a class="reference internal" href="../library/threading.html#py:method:threading.condition.notify_all"><code class="xref py method docutils literal">notify_all</code></a>.</p>
+<li><p><code class="xref py method docutils literal">threading.Condition.notifyAll</code>: use <a class="reference internal" href="../library/threading.html#py:method:threading.Condition.notify_all"><code class="xref py method docutils literal">notify_all</code></a>.</p>
 </li>
-<li><p><code class="xref py method docutils literal">threading.Event.isSet</code>: use <a class="reference internal" href="../library/threading.html#py:method:threading.event.is_set"><code class="xref py method docutils literal">is_set</code></a>.</p>
+<li><p><code class="xref py method docutils literal">threading.Event.isSet</code>: use <a class="reference internal" href="../library/threading.html#py:method:threading.Event.is_set"><code class="xref py method docutils literal">is_set</code></a>.</p>
 </li>
-<li><p><code class="xref py method docutils literal">threading.Thread.isDaemon</code>, <a class="reference internal" href="../library/threading.html#py:method:threading.thread.setdaemon"><code class="xref py method docutils literal">threading.Thread.setDaemon</code></a>:
-use <a class="reference internal" href="../library/threading.html#py:attribute:threading.thread.daemon"><code class="xref py attribute docutils literal">threading.Thread.daemon</code></a> attribute.</p>
+<li><p><code class="xref py method docutils literal">threading.Thread.isDaemon</code>, <a class="reference internal" href="../library/threading.html#py:method:threading.Thread.setDaemon"><code class="xref py method docutils literal">threading.Thread.setDaemon</code></a>:
+use <a class="reference internal" href="../library/threading.html#py:attribute:threading.Thread.daemon"><code class="xref py attribute docutils literal">threading.Thread.daemon</code></a> attribute.</p>
 </li>
-<li><p><code class="xref py method docutils literal">threading.Thread.getName</code>, <a class="reference internal" href="../library/threading.html#py:method:threading.thread.setname"><code class="xref py method docutils literal">threading.Thread.setName</code></a>:
-use <a class="reference internal" href="../library/threading.html#py:attribute:threading.thread.name"><code class="xref py attribute docutils literal">threading.Thread.name</code></a> attribute.</p>
+<li><p><code class="xref py method docutils literal">threading.Thread.getName</code>, <a class="reference internal" href="../library/threading.html#py:method:threading.Thread.setName"><code class="xref py method docutils literal">threading.Thread.setName</code></a>:
+use <a class="reference internal" href="../library/threading.html#py:attribute:threading.Thread.name"><code class="xref py attribute docutils literal">threading.Thread.name</code></a> attribute.</p>
 </li>
 <li><p><code class="xref py method docutils literal">threading.currentThread</code>: use <a href="#" class="broken-link"><code class="xref py method docutils literal">threading.current_thread</code></a>.</p>
 </li>
@@ -266,14 +266,14 @@ use <a class="reference internal" href="../library/threading.html#py:attribute:t
 </li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="../library/typing.html#py:class:typing.text"><code class="xref py class docutils literal">typing.Text</code></a> (92332).</p>
+<li><p><a class="reference internal" href="../library/typing.html#py:class:typing.Text"><code class="xref py class docutils literal">typing.Text</code></a> (92332).</p>
 </li>
 <li><p>The internal class <code>typing._UnionGenericAlias</code> is no longer used to implement
-<a class="reference internal" href="../library/typing.html#py:class:typing.union"><code class="xref py class docutils literal">typing.Union</code></a>. To preserve compatibility with users using this private
+<a class="reference internal" href="../library/typing.html#py:class:typing.Union"><code class="xref py class docutils literal">typing.Union</code></a>. To preserve compatibility with users using this private
 class, a compatibility shim will be provided until at least Python 3.17. (Contributed by
 Jelle Zijlstra in 105499.)</p>
 </li>
-<li><p><a class="reference internal" href="../library/unittest.html#py:class:unittest.isolatedasynciotestcase"><code class="xref py class docutils literal">unittest.IsolatedAsyncioTestCase</code></a>: it is deprecated to return a value
+<li><p><a class="reference internal" href="../library/unittest.html#py:class:unittest.IsolatedAsyncioTestCase"><code class="xref py class docutils literal">unittest.IsolatedAsyncioTestCase</code></a>: it is deprecated to return a value
 that is not <code>None</code> from a test case.</p>
 </li>
 <li><p><a class="reference internal" href="../library/urllib.parse.html#py:module:urllib.parse" title="urllib.parse: Parse URLs into or assemble them from components."><code class="xref py module docutils literal">urllib.parse</code></a> deprecated functions: <a class="reference internal" href="../library/urllib.parse.html#py:function:urllib.parse.urlparse"><code class="xref py function docutils literal">urlparse</code></a> instead</p>
@@ -305,8 +305,8 @@ that is not <code>None</code> from a test case.</p>
 <li><p><a class="reference internal" href="../library/wsgiref.html#py:module:wsgiref" title="wsgiref: WSGI Utilities and Reference Implementation."><code class="xref py module docutils literal">wsgiref</code></a>: <code>SimpleHandler.stdout.write()</code> should not do partial
 writes.</p>
 </li>
-<li><p><a class="reference internal" href="../library/xml.etree.elementtree.html#py:module:xml.etree.elementtree" title="xml.etree.ElementTree: Implementation of the ElementTree API."><code class="xref py module docutils literal">xml.etree.ElementTree</code></a>: Testing the truth value of an
-<a class="reference internal" href="../library/xml.etree.elementtree.html#py:class:xml.etree.elementtree.element"><code class="xref py class docutils literal">Element</code></a> is deprecated. In a future release it
+<li><p><a class="reference internal" href="../library/xml.etree.elementtree.html#py:module:xml.etree.ElementTree" title="xml.etree.ElementTree: Implementation of the ElementTree API."><code class="xref py module docutils literal">xml.etree.ElementTree</code></a>: Testing the truth value of an
+<a class="reference internal" href="../library/xml.etree.elementtree.html#py:class:xml.etree.ElementTree.Element"><code class="xref py class docutils literal">Element</code></a> is deprecated. In a future release it
 will always return <code>True</code>. Prefer explicit <code>len(elem)</code> or
 <code>elem is not None</code> tests instead.</p>
 </li>

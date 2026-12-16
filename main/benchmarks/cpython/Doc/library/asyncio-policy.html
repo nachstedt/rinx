@@ -469,7 +469,7 @@
   <p class="admonition-title">Warning</p>
 <p>Policies are deprecated and will be removed in Python 3.16.
 Users are encouraged to use the <a class="reference internal" href="asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">asyncio.run</code></a> function
-or the <a class="reference internal" href="asyncio-runner.html#py:class:asyncio.runner"><code class="xref py class docutils literal">asyncio.Runner</code></a> with <em>loop_factory</em> to use
+or the <a class="reference internal" href="asyncio-runner.html#py:class:asyncio.Runner"><code class="xref py class docutils literal">asyncio.Runner</code></a> with <em>loop_factory</em> to use
 the desired loop implementation.</p>
 </div>
 <p>An event loop policy is a global object
@@ -487,7 +487,7 @@ though custom policies could define <em>context</em> differently.</p>
 <p>Custom event loop policies can control the behavior of
 <a class="reference internal" href="asyncio-eventloop.html#py:function:asyncio.get_event_loop"><code class="xref py function docutils literal">get_event_loop</code></a>, <a class="reference internal" href="asyncio-eventloop.html#py:function:asyncio.set_event_loop"><code class="xref py function docutils literal">set_event_loop</code></a>, and <a class="reference internal" href="asyncio-eventloop.html#py:function:asyncio.new_event_loop"><code class="xref py function docutils literal">new_event_loop</code></a>.</p>
 <p>Policy objects should implement the APIs defined
-in the <a class="reference internal" href="asyncio-policy.html#py:class:asyncio.abstracteventlooppolicy"><code class="xref py class docutils literal">AbstractEventLoopPolicy</code></a> abstract base class.</p>
+in the <a class="reference internal" href="asyncio-policy.html#py:class:asyncio.AbstractEventLoopPolicy"><code class="xref py class docutils literal">AbstractEventLoopPolicy</code></a> abstract base class.</p>
 <a id="asyncio-policy-get-set"></a>
 <h2 id="getting-and-setting-the-policy">Getting and Setting the Policy</h2>
 <p>The following functions can be used to get and set the policy
@@ -517,13 +517,13 @@ will be removed in Python 3.16.</p>
 <h2 id="policy-objects">Policy Objects</h2>
 <p>The abstract event loop policy base class is defined as follows:</p>
 <dl class="py class">
-  <dt id="py:class:asyncio.abstracteventlooppolicy"><em class="property">class</em> <code class="sig-name">AbstractEventLoopPolicy</code></dt>
+  <dt id="py:class:asyncio.AbstractEventLoopPolicy"><em class="property">class</em> <code class="sig-name">AbstractEventLoopPolicy</code></dt>
   <dd><p>An abstract base class for asyncio policies.</p>
 <dl class="py method">
-  <dt id="py:method:asyncio.abstracteventlooppolicy.get_event_loop"><code class="sig-name">get_event_loop()</code></dt>
+  <dt id="py:method:asyncio.AbstractEventLoopPolicy.get_event_loop"><code class="sig-name">get_event_loop()</code></dt>
   <dd><p>Get the event loop for the current context.</p>
 <p>Return an event loop object implementing the
-<a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.abstracteventloop"><code class="xref py class docutils literal">AbstractEventLoop</code></a> interface.</p>
+<a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.AbstractEventLoop"><code class="xref py class docutils literal">AbstractEventLoop</code></a> interface.</p>
 <p>This method should never return <code>None</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -531,19 +531,19 @@ will be removed in Python 3.16.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.abstracteventlooppolicy.set_event_loop"><code class="sig-name">set_event_loop(loop)</code></dt>
+  <dt id="py:method:asyncio.AbstractEventLoopPolicy.set_event_loop"><code class="sig-name">set_event_loop(loop)</code></dt>
   <dd><p>Set the event loop for the current context to <em>loop</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.abstracteventlooppolicy.new_event_loop"><code class="sig-name">new_event_loop()</code></dt>
+  <dt id="py:method:asyncio.AbstractEventLoopPolicy.new_event_loop"><code class="sig-name">new_event_loop()</code></dt>
   <dd><p>Create and return a new event loop object.</p>
 <p>This method should never return <code>None</code>.</p>
 </dd>
 </dl>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.14:</span></p>
-<p>The <a class="reference internal" href="asyncio-policy.html#py:class:asyncio.abstracteventlooppolicy"><code class="xref py class docutils literal">AbstractEventLoopPolicy</code></a> class is deprecated and
+<p>The <a class="reference internal" href="asyncio-policy.html#py:class:asyncio.AbstractEventLoopPolicy"><code class="xref py class docutils literal">AbstractEventLoopPolicy</code></a> class is deprecated and
 will be removed in Python 3.16.</p>
 </div>
 </dd>
@@ -551,53 +551,53 @@ will be removed in Python 3.16.</p>
 <a id="asyncio-policy-builtin"></a>
 <p>asyncio ships with the following built-in policies:</p>
 <dl class="py class">
-  <dt id="py:class:asyncio.defaulteventlooppolicy"><em class="property">class</em> <code class="sig-name">DefaultEventLoopPolicy</code></dt>
-  <dd><p>The default asyncio policy.  Uses <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.selectoreventloop"><code class="xref py class docutils literal">SelectorEventLoop</code></a>
-on Unix and <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.proactoreventloop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> on Windows.</p>
+  <dt id="py:class:asyncio.DefaultEventLoopPolicy"><em class="property">class</em> <code class="sig-name">DefaultEventLoopPolicy</code></dt>
+  <dd><p>The default asyncio policy.  Uses <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.SelectorEventLoop"><code class="xref py class docutils literal">SelectorEventLoop</code></a>
+on Unix and <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.ProactorEventLoop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> on Windows.</p>
 <p>There is no need to install the default policy manually. asyncio
 is configured to use the default policy automatically.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>On Windows, <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.proactoreventloop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> is now used by default.</p>
+<p>On Windows, <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.ProactorEventLoop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> is now used by default.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
 <p>The <a href="#" class="broken-link"><code class="xref py method docutils literal">get_event_loop</code></a> method of the default asyncio policy now
-raises a <a class="reference internal" href="exceptions.html#py:exception:runtimeerror"><code class="xref py exception docutils literal">RuntimeError</code></a> if there is no set event loop.</p>
+raises a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> if there is no set event loop.</p>
 </div>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.14:</span></p>
-<p>The <a class="reference internal" href="asyncio-policy.html#py:class:asyncio.defaulteventlooppolicy"><code class="xref py class docutils literal">DefaultEventLoopPolicy</code></a> class is deprecated and
+<p>The <a class="reference internal" href="asyncio-policy.html#py:class:asyncio.DefaultEventLoopPolicy"><code class="xref py class docutils literal">DefaultEventLoopPolicy</code></a> class is deprecated and
 will be removed in Python 3.16.</p>
 </div>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:asyncio.windowsselectoreventlooppolicy"><em class="property">class</em> <code class="sig-name">WindowsSelectorEventLoopPolicy</code></dt>
+  <dt id="py:class:asyncio.WindowsSelectorEventLoopPolicy"><em class="property">class</em> <code class="sig-name">WindowsSelectorEventLoopPolicy</code></dt>
   <dd><p>An alternative event loop policy that uses the
-<a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.selectoreventloop"><code class="xref py class docutils literal">SelectorEventLoop</code></a> event loop implementation.</p>
+<a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.SelectorEventLoop"><code class="xref py class docutils literal">SelectorEventLoop</code></a> event loop implementation.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Windows.</pre>
 </div>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.14:</span></p>
-<p>The <a class="reference internal" href="asyncio-policy.html#py:class:asyncio.windowsselectoreventlooppolicy"><code class="xref py class docutils literal">WindowsSelectorEventLoopPolicy</code></a> class is deprecated and
+<p>The <a class="reference internal" href="asyncio-policy.html#py:class:asyncio.WindowsSelectorEventLoopPolicy"><code class="xref py class docutils literal">WindowsSelectorEventLoopPolicy</code></a> class is deprecated and
 will be removed in Python 3.16.</p>
 </div>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:asyncio.windowsproactoreventlooppolicy"><em class="property">class</em> <code class="sig-name">WindowsProactorEventLoopPolicy</code></dt>
+  <dt id="py:class:asyncio.WindowsProactorEventLoopPolicy"><em class="property">class</em> <code class="sig-name">WindowsProactorEventLoopPolicy</code></dt>
   <dd><p>An alternative event loop policy that uses the
-<a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.proactoreventloop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> event loop implementation.</p>
+<a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.ProactorEventLoop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> event loop implementation.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Windows.</pre>
 </div>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.14:</span></p>
-<p>The <a class="reference internal" href="asyncio-policy.html#py:class:asyncio.windowsproactoreventlooppolicy"><code class="xref py class docutils literal">WindowsProactorEventLoopPolicy</code></a> class is deprecated and
+<p>The <a class="reference internal" href="asyncio-policy.html#py:class:asyncio.WindowsProactorEventLoopPolicy"><code class="xref py class docutils literal">WindowsProactorEventLoopPolicy</code></a> class is deprecated and
 will be removed in Python 3.16.</p>
 </div>
 </dd>
@@ -605,7 +605,7 @@ will be removed in Python 3.16.</p>
 <a id="asyncio-custom-policies"></a>
 <h2 id="custom-policies">Custom Policies</h2>
 <p>To implement a new event loop policy, it is recommended to subclass
-<a class="reference internal" href="asyncio-policy.html#py:class:asyncio.defaulteventlooppolicy"><code class="xref py class docutils literal">DefaultEventLoopPolicy</code></a> and override the methods for which
+<a class="reference internal" href="asyncio-policy.html#py:class:asyncio.DefaultEventLoopPolicy"><code class="xref py class docutils literal">DefaultEventLoopPolicy</code></a> and override the methods for which
 custom behavior is wanted, e.g.:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">MyEventLoopPolicy</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">asyncio<span class="hl-punctuation hl-accessor hl-dot hl-python">.</span>DefaultEventLoopPolicy</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>

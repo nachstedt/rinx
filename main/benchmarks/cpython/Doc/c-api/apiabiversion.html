@@ -219,48 +219,48 @@
 <h2 id="build-time-version-constants">Build-time version constants</h2>
 <p>CPython exposes its version number in the following macros.
 Note that these correspond to the version code is <strong>built</strong> with.
-See <a class="reference internal" href="apiabiversion.html#c:member:py_version"><code class="xref c member docutils literal">Py_Version</code></a> for the version used at <strong>run time</strong>.</p>
+See <a class="reference internal" href="apiabiversion.html#c:member:Py_Version"><code class="xref c member docutils literal">Py_Version</code></a> for the version used at <strong>run time</strong>.</p>
 <p>See <a href="stable.html#stable">C API Stability</a> for a discussion of API and ABI stability across versions.</p>
 <dl class="c macro">
-  <dt id="c:macro:py_major_version"><code class="sig-name">PY_MAJOR_VERSION</code></dt>
+  <dt id="c:macro:PY_MAJOR_VERSION"><code class="sig-name">PY_MAJOR_VERSION</code></dt>
   <dd><p>The <code>3</code> in <code>3.4.1a2</code>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_minor_version"><code class="sig-name">PY_MINOR_VERSION</code></dt>
+  <dt id="c:macro:PY_MINOR_VERSION"><code class="sig-name">PY_MINOR_VERSION</code></dt>
   <dd><p>The <code>4</code> in <code>3.4.1a2</code>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_micro_version"><code class="sig-name">PY_MICRO_VERSION</code></dt>
+  <dt id="c:macro:PY_MICRO_VERSION"><code class="sig-name">PY_MICRO_VERSION</code></dt>
   <dd><p>The <code>1</code> in <code>3.4.1a2</code>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_release_level"><code class="sig-name">PY_RELEASE_LEVEL</code></dt>
+  <dt id="c:macro:PY_RELEASE_LEVEL"><code class="sig-name">PY_RELEASE_LEVEL</code></dt>
   <dd><p>The <code>a</code> in <code>3.4.1a2</code>.
 This can be <code>0xA</code> for alpha, <code>0xB</code> for beta, <code>0xC</code> for release
 candidate or <code>0xF</code> for final.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_release_serial"><code class="sig-name">PY_RELEASE_SERIAL</code></dt>
+  <dt id="c:macro:PY_RELEASE_SERIAL"><code class="sig-name">PY_RELEASE_SERIAL</code></dt>
   <dd><p>The <code>2</code> in <code>3.4.1a2</code>. Zero for final releases.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_version_hex"><code class="sig-name">PY_VERSION_HEX</code></dt>
+  <dt id="c:macro:PY_VERSION_HEX"><code class="sig-name">PY_VERSION_HEX</code></dt>
   <dd><p>The Python version number encoded in a single integer.
-See <a class="reference internal" href="apiabiversion.html#c:function:py_pack_full_version"><code class="xref c function docutils literal">Py_PACK_FULL_VERSION</code></a> for the encoding details.</p>
+See <a class="reference internal" href="apiabiversion.html#c:function:Py_PACK_FULL_VERSION"><code class="xref c function docutils literal">Py_PACK_FULL_VERSION</code></a> for the encoding details.</p>
 <p>Use this for numeric comparisons, for example,
 <code>#if PY_VERSION_HEX &gt;= ...</code>.</p>
 </dd>
 </dl>
 <h2 id="run-time-version">Run-time version</h2>
 <dl class="c member">
-  <dt id="c:member:py_version"><code class="sig-name">const unsigned long Py_Version</code></dt>
+  <dt id="c:member:Py_Version"><code class="sig-name">const unsigned long Py_Version</code></dt>
   <dd><p>The Python runtime version number encoded in a single constant integer.
-See <a class="reference internal" href="apiabiversion.html#c:function:py_pack_full_version"><code class="xref c function docutils literal">Py_PACK_FULL_VERSION</code></a> for the encoding details.
+See <a class="reference internal" href="apiabiversion.html#c:function:Py_PACK_FULL_VERSION"><code class="xref c function docutils literal">Py_PACK_FULL_VERSION</code></a> for the encoding details.
 This contains the Python version used at run time.</p>
 <p>Use this for numeric comparisons, for example, <code>if (Py_Version &gt;= ...)</code>.</p>
 <div class="versionadded">
@@ -270,7 +270,7 @@ This contains the Python version used at run time.</p>
 </dl>
 <h2 id="bit-packing-macros">Bit-packing macros</h2>
 <dl class="c function">
-  <dt id="c:function:py_pack_full_version"><code class="sig-name">uint32_t Py_PACK_FULL_VERSION(int major, int minor, int micro, int release_level, int release_serial)</code></dt>
+  <dt id="c:function:Py_PACK_FULL_VERSION"><code class="sig-name">uint32_t Py_PACK_FULL_VERSION(int major, int minor, int micro, int release_level, int release_serial)</code></dt>
   <dd><p>Return the given version, encoded as a single 32-bit integer with
 the following structure:</p>
 <table>
@@ -422,7 +422,7 @@ That is, the macro can be defined as:</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:py_pack_version"><code class="sig-name">uint32_t Py_PACK_VERSION(int major, int minor)</code></dt>
+  <dt id="c:function:Py_PACK_VERSION"><code class="sig-name">uint32_t Py_PACK_VERSION(int major, int minor)</code></dt>
   <dd><p>Equivalent to <code>Py_PACK_FULL_VERSION(major, minor, 0, 0, 0)</code>.
 The result does not correspond to any Python release, but is useful
 in numeric comparisons.</p>

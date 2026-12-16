@@ -273,14 +273,14 @@ the list, and <code>a.insert(len(a), x)</code> is equivalent to <code>a.append(x
 <dl class="py method">
   <dt><code class="sig-name">list.remove(x)</code></dt>
   <dd><p>Remove the first item from the list whose value is equal to <em>x</em>.  It raises a
-<a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if there is no such item.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if there is no such item.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt><code class="sig-name">list.pop([i])</code></dt>
   <dd><p>Remove the item at the given position in the list, and return it.  If no index
 is specified, <code>a.pop()</code> removes and returns the last item in the list.
-It raises an <a class="reference internal" href="../library/exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a> if the list is empty or the index is
+It raises an <a class="reference internal" href="../library/exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> if the list is empty or the index is
 outside the list range.</p>
 </dd>
 </dl>
@@ -292,7 +292,7 @@ outside the list range.</p>
 <dl class="py method">
   <dt><code class="sig-name">list.index(x[, start[, end]])</code></dt>
   <dd><p>Return zero-based index of the first occurrence of <em>x</em> in the list.
-Raises a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if there is no such item.</p>
+Raises a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if there is no such item.</p>
 <p>The optional arguments <em>start</em> and <em>end</em> are interpreted as in the slice
 notation and are used to limit the search to a particular subsequence of
 the list.  The returned index is computed relative to the beginning of the full
@@ -699,7 +699,7 @@ extracting the value given the key.  It is also possible to delete a key:value
 pair with <code>del</code>. If you store using a key that is already in use, the old
 value associated with that key is forgotten.</p>
 <p>Extracting a value for a non-existent key by subscripting (<code>d[key]</code>) raises a
-<a class="reference internal" href="../library/exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a>. To avoid getting this error when trying to access a possibly
+<a class="reference internal" href="../library/exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>. To avoid getting this error when trying to access a possibly
 non-existent key, use the <a class="reference internal" href="../library/stdtypes.html#py:method:dict.get"><code class="xref py method docutils literal">get</code></a> method instead, which returns
 <code>None</code> (or a specified default value) if the key is not in the dictionary.</p>
 <p>Performing <code>list(d)</code> on a dictionary returns a list of all the keys
@@ -886,7 +886,7 @@ Some examples of comparisons between sequences of the same type:</p>
 provided that the objects have appropriate comparison methods.  For example,
 mixed numeric types are compared according to their numeric value, so 0 equals
 0.0, etc.  Otherwise, rather than providing an arbitrary ordering, the
-interpreter will raise a <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception.</p>
+interpreter will raise a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'rubric'</p>
 <pre class="directive-error-source">.. rubric:: Footnotes</pre>

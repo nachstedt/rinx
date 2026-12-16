@@ -371,7 +371,7 @@
 <p>This module implements some useful functions on pathnames. To read or write
 files see <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>, and for accessing the filesystem see the <a class="reference internal" href="os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a>
 module. The path parameters can be passed as strings, or bytes, or any object
-implementing the <a class="reference internal" href="os.html#py:class:os.pathlike"><code class="xref py class docutils literal">os.PathLike</code></a> protocol.</p>
+implementing the <a class="reference internal" href="os.html#py:class:os.PathLike"><code class="xref py class docutils literal">os.PathLike</code></a> protocol.</p>
 <p>Unlike a Unix shell, Python does not do any <em>automatic</em> path expansions.
 Functions such as <a class="reference internal" href="os.path.html#py:function:os.path.expanduser"><code class="xref py function docutils literal">expanduser</code></a> and <a class="reference internal" href="os.path.html#py:function:os.path.expandvars"><code class="xref py function docutils literal">expandvars</code></a> can be invoked
 explicitly when an application desires shell-like path expansion.  (See also
@@ -437,7 +437,7 @@ empty string (<code>''</code>).</p>
 <dl class="py function">
   <dt id="py:function:os.path.commonpath"><code class="sig-name">commonpath(paths)</code></dt>
   <dd><p>Return the longest common sub-path of each pathname in the iterable
-<em>paths</em>.  Raise <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if <em>paths</em> contain both absolute
+<em>paths</em>.  Raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>paths</em> contain both absolute
 and relative pathnames, if <em>paths</em> are on different drives, or
 if <em>paths</em> is empty.  Unlike <a class="reference internal" href="os.path.html#py:function:os.path.commonprefix"><code class="xref py function docutils literal">commonprefix</code></a>, this returns a
 valid path.</p>
@@ -564,14 +564,14 @@ left unchanged.</p>
   <dt id="py:function:os.path.getatime"><code class="sig-name">getatime(path, /)</code></dt>
   <dd><p>Return the time of last access of <em>path</em>.  The return value is a floating-point number giving
 the number of seconds since the epoch (see the  <a class="reference internal" href="time.html#py:module:time" title="time: Time access and conversions."><code class="xref py module docutils literal">time</code></a> module).  Raise
-<a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> if the file does not exist or is inaccessible.</p>
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the file does not exist or is inaccessible.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:os.path.getmtime"><code class="sig-name">getmtime(path, /)</code></dt>
   <dd><p>Return the time of last modification of <em>path</em>.  The return value is a floating-point number
 giving the number of seconds since the epoch (see the  <a class="reference internal" href="time.html#py:module:time" title="time: Time access and conversions."><code class="xref py module docutils literal">time</code></a> module).
-Raise <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> if the file does not exist or is inaccessible.</p>
+Raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the file does not exist or is inaccessible.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p>Accepts a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
@@ -583,7 +583,7 @@ Raise <a class="reference internal" href="exceptions.html#py:exception:oserror">
   <dd><p>Return the system's ctime which, on some systems (like Unix) is the time of the
 last metadata change, and, on others (like Windows), is the creation time for <em>path</em>.
 The return value is a number giving the number of seconds since the epoch (see
-the  <a class="reference internal" href="time.html#py:module:time" title="time: Time access and conversions."><code class="xref py module docutils literal">time</code></a> module).  Raise <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> if the file does not exist or
+the  <a class="reference internal" href="time.html#py:module:time" title="time: Time access and conversions."><code class="xref py module docutils literal">time</code></a> module).  Raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the file does not exist or
 is inaccessible.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -593,7 +593,7 @@ is inaccessible.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:os.path.getsize"><code class="sig-name">getsize(path, /)</code></dt>
-  <dd><p>Return the size, in bytes, of <em>path</em>.  Raise <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> if the file does
+  <dd><p>Return the size, in bytes, of <em>path</em>.  Raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the file does
 not exist or is inaccessible.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -787,7 +787,7 @@ links encountered in the path (if they are supported by the operating
 system). On Windows, this function will also resolve MS-DOS (also called 8.3)
 style names such as <code>C:\\PROGRA~1</code> to <code>C:\\Program Files</code>.</p>
 <p>By default, the path is evaluated up to the first component that does not
-exist, is a symlink loop, or whose evaluation raises <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.
+exist, is a symlink loop, or whose evaluation raises <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.
 All such components are appended unchanged to the existing part of the path.</p>
 <p>Some errors that are handled this way include "access denied", "not a
 directory", or "bad argument to internal function". Thus, the
@@ -796,10 +796,10 @@ links or loops, and may traverse non-directories.</p>
 <p>This behavior can be modified by keyword arguments:</p>
 <p>If <em>strict</em> is <code>True</code>, the first error encountered when evaluating the path is
 re-raised.
-In particular, <a class="reference internal" href="exceptions.html#py:exception:filenotfounderror"><code class="xref py exception docutils literal">FileNotFoundError</code></a> is raised if <em>path</em> does not exist,
-or another <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> if it is otherwise inaccessible.</p>
-<p>If <em>strict</em> is <a class="reference internal" href="os.path.html#py:data:os.path.allow_missing"><code class="xref py data docutils literal">os.path.ALLOW_MISSING</code></a>, errors other than
-<a class="reference internal" href="exceptions.html#py:exception:filenotfounderror"><code class="xref py exception docutils literal">FileNotFoundError</code></a> are re-raised (as with <code>strict=True</code>).
+In particular, <a class="reference internal" href="exceptions.html#py:exception:FileNotFoundError"><code class="xref py exception docutils literal">FileNotFoundError</code></a> is raised if <em>path</em> does not exist,
+or another <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if it is otherwise inaccessible.</p>
+<p>If <em>strict</em> is <a class="reference internal" href="os.path.html#py:data:os.path.ALLOW_MISSING"><code class="xref py data docutils literal">os.path.ALLOW_MISSING</code></a>, errors other than
+<a class="reference internal" href="exceptions.html#py:exception:FileNotFoundError"><code class="xref py exception docutils literal">FileNotFoundError</code></a> are re-raised (as with <code>strict=True</code>).
 Thus, the returned path will not contain any symbolic links, but the named
 file and some of its parent directories may be missing.</p>
 <div class="admonition note">
@@ -824,13 +824,13 @@ normally necessary to call this function.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>The <a class="reference internal" href="os.path.html#py:data:os.path.allow_missing"><code class="xref py data docutils literal">ALLOW_MISSING</code></a> value for the <em>strict</em> parameter
+<p>The <a class="reference internal" href="os.path.html#py:data:os.path.ALLOW_MISSING"><code class="xref py data docutils literal">ALLOW_MISSING</code></a> value for the <em>strict</em> parameter
 was added.</p>
 </div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:os.path.allow_missing"><code class="sig-name">ALLOW_MISSING</code></dt>
+  <dt id="py:data:os.path.ALLOW_MISSING"><code class="sig-name">ALLOW_MISSING</code></dt>
   <dd><p>Special value used for the <em>strict</em> argument in <a class="reference internal" href="os.path.html#py:function:os.path.realpath"><code class="xref py function docutils literal">realpath</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -842,7 +842,7 @@ was added.</p>
   <dd><p>Return a relative filepath to <em>path</em> either from the current directory or
 from an optional <em>start</em> directory.  This is a path computation:  the
 filesystem is not accessed to confirm the existence or nature of <em>path</em> or
-<em>start</em>.  On Windows, <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised when <em>path</em> and <em>start</em>
+<em>start</em>.  On Windows, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised when <em>path</em> and <em>start</em>
 are on different drives.</p>
 <p><em>start</em> defaults to <a class="reference internal" href="os.html#py:data:os.curdir"><code class="xref py data docutils literal">os.curdir</code></a>.</p>
 <div class="versionchanged">

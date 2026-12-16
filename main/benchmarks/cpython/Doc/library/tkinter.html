@@ -521,7 +521,7 @@ multitasking, and Tkinter bridges this difference
 <dt>Tk</dt>
 <dd><p>Tk is a <a href="https://wiki.tcl-lang.org/37432">Tcl package</a> implemented in C
 that adds custom commands to create and manipulate GUI widgets. Each
-<a class="reference internal" href="tkinter.html#py:class:tkinter.tk"><code class="xref py class docutils literal">Tk</code></a> object embeds its own Tcl interpreter instance with Tk loaded into
+<a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a> object embeds its own Tcl interpreter instance with Tk loaded into
 it. Tk's widgets are very customizable, though at the cost of a dated appearance.
 Tk uses Tcl's event queue to generate and process GUI events.</p>
 </dd>
@@ -547,11 +547,11 @@ the modern themed widget set and API:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">tkinter</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-constant hl-language hl-import-all hl-python">*</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">tkinter</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">ttk</span></span></span></pre></div>
 <dl class="py class">
-  <dt id="py:class:tkinter.tk"><em class="property">class</em> <code class="sig-name">Tk(screenName=None, baseName=None, className='Tk', useTk=True, sync=False, use=None)</code></dt>
+  <dt id="py:class:tkinter.Tk"><em class="property">class</em> <code class="sig-name">Tk(screenName=None, baseName=None, className='Tk', useTk=True, sync=False, use=None)</code></dt>
   <dd><p>Construct a toplevel Tk widget, which is usually the main window of an
 application, and initialize a Tcl interpreter for this widget.  Each
 instance has its own associated Tcl interpreter.</p>
-<p>The <a class="reference internal" href="tkinter.html#py:class:tkinter.tk"><code class="xref py class docutils literal">Tk</code></a> class is typically instantiated using all default values.
+<p>The <a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a> class is typically instantiated using all default values.
 However, the following keyword arguments are currently recognized:</p>
 <dl>
 <dt><em>screenName</em></dt>
@@ -567,7 +567,7 @@ program name (<code>sys.argv[0]</code>).</p>
 with which Tcl is invoked (<em>argv0</em> in <em>interp</em>).</p>
 </dd>
 <dt><em>useTk</em></dt>
-<dd><p>If <code>True</code>, initialize the Tk subsystem.  The <a class="reference internal" href="tkinter.html#py:function:tkinter.tcl"><code class="xref py function docutils literal">tkinter.Tcl()</code></a>
+<dd><p>If <code>True</code>, initialize the Tk subsystem.  The <a class="reference internal" href="tkinter.html#py:function:tkinter.Tcl"><code class="xref py function docutils literal">tkinter.Tcl()</code></a>
 function sets this to <code>False</code>.</p>
 </dd>
 <dt><em>sync</em></dt>
@@ -584,33 +584,33 @@ toplevel widgets (that is, it has a form like that returned by
 to a Tk frame or toplevel that has its -container option enabled.</p>
 </dd>
 </dl>
-<p><a class="reference internal" href="tkinter.html#py:class:tkinter.tk"><code class="xref py class docutils literal">Tk</code></a> reads and interprets profile files, named
+<p><a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a> reads and interprets profile files, named
 :file:`.{className}.tcl` and :file:`.{baseName}.tcl`, into the Tcl
 interpreter and calls <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> on the contents of
 :file:`.{className}.py` and :file:`.{baseName}.py`.  The path for the
 profile files is the :envvar:`HOME` environment variable or, if that
 isn't defined, then <a class="reference internal" href="os.html#py:data:os.curdir"><code class="xref py data docutils literal">os.curdir</code></a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:tkinter.tk.tk"><code class="sig-name">tk</code></dt>
-  <dd><p>The Tk application object created by instantiating <a class="reference internal" href="tkinter.html#py:class:tkinter.tk"><code class="xref py class docutils literal">Tk</code></a>.  This
+  <dt id="py:attribute:tkinter.Tk.tk"><code class="sig-name">tk</code></dt>
+  <dd><p>The Tk application object created by instantiating <a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a>.  This
 provides access to the Tcl interpreter.  Each widget that is attached
-the same instance of <a class="reference internal" href="tkinter.html#py:class:tkinter.tk"><code class="xref py class docutils literal">Tk</code></a> has the same value for its <a class="reference internal" href="tkinter.html#py:attribute:tkinter.tk.tk"><code class="xref py attribute docutils literal">tk</code></a>
+the same instance of <a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a> has the same value for its <a class="reference internal" href="tkinter.html#py:attribute:tkinter.Tk.tk"><code class="xref py attribute docutils literal">tk</code></a>
 attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tkinter.tk.master"><code class="sig-name">master</code></dt>
-  <dd><p>The widget object that contains this widget.  For <a class="reference internal" href="tkinter.html#py:class:tkinter.tk"><code class="xref py class docutils literal">Tk</code></a>, the
-<em>master</em> is <a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a> because it is the main window.  The terms
+  <dt id="py:attribute:tkinter.Tk.master"><code class="sig-name">master</code></dt>
+  <dd><p>The widget object that contains this widget.  For <a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a>, the
+<em>master</em> is <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> because it is the main window.  The terms
 <em>master</em> and <em>parent</em> are similar and sometimes used interchangeably
 as argument names; however, calling <a href="#" class="broken-link"><code class="xref py method docutils literal">winfo_parent</code></a> returns a
-string of the widget name whereas <a class="reference internal" href="tkinter.html#py:attribute:tkinter.tk.master"><code class="xref py attribute docutils literal">master</code></a> returns the object.
+string of the widget name whereas <a class="reference internal" href="tkinter.html#py:attribute:tkinter.Tk.master"><code class="xref py attribute docutils literal">master</code></a> returns the object.
 <em>parent</em>/<em>child</em> reflects the tree-like relationship while
 <em>master</em>/<em>slave</em> reflects the container structure.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tkinter.tk.children"><code class="sig-name">children</code></dt>
+  <dt id="py:attribute:tkinter.Tk.children"><code class="sig-name">children</code></dt>
   <dd><p>The immediate descendants of this widget as a <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> with the
 child widget names as the keys and the child instance objects as the
 values.</p>
@@ -619,13 +619,13 @@ values.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tkinter.tcl"><code class="sig-name">Tcl(screenName=None, baseName=None, className='Tk', useTk=False)</code></dt>
-  <dd><p>The <a class="reference internal" href="tkinter.html#py:function:tkinter.tcl"><code class="xref py function docutils literal">Tcl</code></a> function is a factory function which creates an object much like
-that created by the <a class="reference internal" href="tkinter.html#py:class:tkinter.tk"><code class="xref py class docutils literal">Tk</code></a> class, except that it does not initialize the Tk
+  <dt id="py:function:tkinter.Tcl"><code class="sig-name">Tcl(screenName=None, baseName=None, className='Tk', useTk=False)</code></dt>
+  <dd><p>The <a class="reference internal" href="tkinter.html#py:function:tkinter.Tcl"><code class="xref py function docutils literal">Tcl</code></a> function is a factory function which creates an object much like
+that created by the <a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a> class, except that it does not initialize the Tk
 subsystem.  This is most often useful when driving the Tcl interpreter in an
 environment where one doesn't want to create extraneous toplevel windows, or
 where one cannot (such as Unix/Linux systems without an X server).  An object
-created by the <a class="reference internal" href="tkinter.html#py:function:tkinter.tcl"><code class="xref py function docutils literal">Tcl</code></a> object can have a Toplevel window created (and the Tk
+created by the <a class="reference internal" href="tkinter.html#py:function:tkinter.Tcl"><code class="xref py function docutils literal">Tcl</code></a> object can have a Toplevel window created (and the Tk
 subsystem initialized) by calling its <a href="#" class="broken-link"><code class="xref py method docutils literal">loadtk</code></a> method.</p>
 </dd>
 </dl>
@@ -1456,16 +1456,16 @@ Only one handler may be registered per file descriptor. Example code:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">widget</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">tk</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">deletefilehandler</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">file</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>This feature is not available on Windows.</p>
 <p>Since you don't know how many bytes are available for reading, you may not
-want to use the <a class="reference internal" href="io.html#py:class:io.bufferediobase"><code class="xref py class docutils literal">BufferedIOBase</code></a> or <a class="reference internal" href="io.html#py:class:io.textiobase"><code class="xref py class docutils literal">TextIOBase</code></a>
-<a class="reference internal" href="io.html#py:method:io.bufferediobase.read"><code class="xref py method docutils literal">read</code></a> or <a class="reference internal" href="io.html#py:method:io.iobase.readline"><code class="xref py method docutils literal">readline</code></a> methods,
+want to use the <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a> or <a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">TextIOBase</code></a>
+<a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read</code></a> or <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline</code></a> methods,
 since these will insist on reading a predefined number of bytes.
 For sockets, the <a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">recv</code></a> or
 <a class="reference internal" href="socket.html#py:method:socket.socket.recvfrom"><code class="xref py method docutils literal">recvfrom</code></a> methods will work fine; for other files,
 use raw reads or <code>os.read(file.fileno(), maxbytecount)</code>.</p>
 <dl class="py method">
-  <dt id="py:method:_tkinter.widget.tk.createfilehandler"><code class="sig-name">Widget.tk.createfilehandler(file, mask, func)</code></dt>
+  <dt id="py:method:_tkinter.Widget.tk.createfilehandler"><code class="sig-name">Widget.tk.createfilehandler(file, mask, func)</code></dt>
   <dd><p>Registers the file handler callback function <em>func</em>. The <em>file</em> argument
-may either be an object with a <a class="reference internal" href="io.html#py:method:io.iobase.fileno"><code class="xref py method docutils literal">fileno</code></a> method (such as
+may either be an object with a <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> method (such as
 a file or socket object), or an integer file descriptor. The <em>mask</em>
 argument is an ORed combination of any of the three constants below.
 The callback is called as follows:</p>
@@ -1474,14 +1474,14 @@ The callback is called as follows:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:_tkinter.widget.tk.deletefilehandler"><code class="sig-name">Widget.tk.deletefilehandler(file)</code></dt>
+  <dt id="py:method:_tkinter.Widget.tk.deletefilehandler"><code class="sig-name">Widget.tk.deletefilehandler(file)</code></dt>
   <dd><p>Unregisters a file handler.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:_tkinter.readable"><code class="sig-name">READABLE</code></dt>
-  <dt id="py:data:_tkinter.writable"><code class="sig-name">WRITABLE</code></dt>
-  <dt id="py:data:_tkinter.exception"><code class="sig-name">EXCEPTION</code></dt>
+  <dt id="py:data:_tkinter.READABLE"><code class="sig-name">READABLE</code></dt>
+  <dt id="py:data:_tkinter.WRITABLE"><code class="sig-name">WRITABLE</code></dt>
+  <dt id="py:data:_tkinter.EXCEPTION"><code class="sig-name">EXCEPTION</code></dt>
   <dd><p>Constants used in the <em>mask</em> arguments.</p>
 </dd>
 </dl>

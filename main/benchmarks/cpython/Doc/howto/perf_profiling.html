@@ -400,7 +400,7 @@ $ perf report --stdio -n -g
 <h2 id="how-to-enable-perf-profiling-support">How to enable <code>perf</code> profiling support</h2>
 <p><code>perf</code> profiling support can be enabled either from the start using
 the environment variable :envvar:`PYTHONPERFSUPPORT` or the
-<a class="reference internal" href="../using/cmdline.html#std:cmdoption:-x"><code class="xref std cmdoption docutils literal">-X perf</code></a> option,
+<a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X perf</code></a> option,
 or dynamically using <a class="reference internal" href="../library/sys.html#py:function:sys.activate_stack_trampoline"><code class="xref py function docutils literal">sys.activate_stack_trampoline</code></a> and
 <a class="reference internal" href="../library/sys.html#py:function:sys.deactivate_stack_trampoline"><code class="xref py function docutils literal">sys.deactivate_stack_trampoline</code></a>.</p>
 <p>The <code class="xref py module docutils literal">sys</code> functions take precedence over the <a href="#" class="broken-link"><code class="xref std cmdoption docutils literal">!-X</code></a> option,
@@ -449,7 +449,7 @@ Python function call on the fly. Additionally, <code>perf</code> will take more 
 process the data because it will need to use the DWARF debugging information to
 unwind the stack and this is a slow process.</p>
 <p>To enable this mode, you can use the environment variable
-:envvar:`PYTHON_PERF_JIT_SUPPORT` or the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-x"><code class="xref std cmdoption docutils literal">-X perf_jit</code></a> option,
+:envvar:`PYTHON_PERF_JIT_SUPPORT` or the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X perf_jit</code></a> option,
 which will enable the JIT mode for the <code>perf</code> profiler.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>

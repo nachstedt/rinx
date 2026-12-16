@@ -511,7 +511,7 @@ Here are some strategies that can help:</p>
 &gt;&gt;&gt; sorted(map(str, data))
 ['10', '11', 'twelve']</pre></div>
 <p>This is needed because most cross-type comparisons raise a
-<a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 <ul>
 <li><p>Remove special values prior to sorting:</p>
 </li>
@@ -539,7 +539,7 @@ shall compare unordered with everything, including itself."</p>
 &gt;&gt;&gt; sorted(data, key=lambda d: sorted(d.items()))
 [{'a': 1}, {'b': 2}]</pre></div>
 <p>This is needed because dict-to-dict comparisons raise a
-<a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 <ul>
 <li><p>Convert set types into sorted lists before sorting:</p>
 </li>

@@ -385,7 +385,7 @@
 expensive to be enabled by default. It should not be more verbose than the
 default if the code is correct; new warnings are only emitted when an issue is
 detected.</p>
-<p>It can be enabled using the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-x"><code class="xref std cmdoption docutils literal">-X dev</code></a> command line option or by
+<p>It can be enabled using the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X dev</code></a> command line option or by
 setting the :envvar:`PYTHONDEVMODE` environment variable to <code>1</code>.</p>
 <p>See also <a href="../using/configure.html#debug-build">Python debug build</a>.</p>
 <h2 id="effects-of-the-python-development-mode">Effects of the Python Development Mode</h2>
@@ -398,19 +398,19 @@ with additional effects described below:</p>
 <li><p>Add <code>default</code> <a href="warnings.html#describing-warning-filters">warning filter</a>. The
 following warnings are shown:</p>
 <ul>
-<li><p><a class="reference internal" href="exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a></p>
+<li><p><a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a></p>
 </li>
-<li><p><a class="reference internal" href="exceptions.html#py:exception:importwarning"><code class="xref py exception docutils literal">ImportWarning</code></a></p>
+<li><p><a class="reference internal" href="exceptions.html#py:exception:ImportWarning"><code class="xref py exception docutils literal">ImportWarning</code></a></p>
 </li>
-<li><p><a class="reference internal" href="exceptions.html#py:exception:pendingdeprecationwarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a></p>
+<li><p><a class="reference internal" href="exceptions.html#py:exception:PendingDeprecationWarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a></p>
 </li>
-<li><p><a class="reference internal" href="exceptions.html#py:exception:resourcewarning"><code class="xref py exception docutils literal">ResourceWarning</code></a></p>
+<li><p><a class="reference internal" href="exceptions.html#py:exception:ResourceWarning"><code class="xref py exception docutils literal">ResourceWarning</code></a></p>
 </li>
 </ul>
 <p>Normally, the above warnings are filtered by the default <a href="warnings.html#describing-warning-filters">warning
 filters</a>.</p>
-<p>It behaves as if the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-w"><code class="xref std cmdoption docutils literal">-W default</code></a> command line option is used.</p>
-<p>Use the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-w"><code class="xref std cmdoption docutils literal">-W error</code></a> command line option or set the
+<p>It behaves as if the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W default</code></a> command line option is used.</p>
+<p>Use the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W error</code></a> command line option or set the
 :envvar:`PYTHONWARNINGS` environment variable to <code>error</code> to treat warnings
 as errors.</p>
 </li>
@@ -425,7 +425,7 @@ as errors.</p>
 <li><p>Unsafe usage of the GIL</p>
 </li>
 </ul>
-<p>See the <a class="reference internal" href="../c-api/memory.html#c:function:pymem_setupdebughooks"><code class="xref c function docutils literal">PyMem_SetupDebugHooks</code></a> C function.</p>
+<p>See the <a class="reference internal" href="../c-api/memory.html#c:function:PyMem_SetupDebugHooks"><code class="xref c function docutils literal">PyMem_SetupDebugHooks</code></a> C function.</p>
 <p>It behaves as if the :envvar:`PYTHONMALLOC` environment variable is set to
 <code>debug</code>.</p>
 <p>To enable the Python Development Mode without installing debug hooks on
@@ -433,10 +433,10 @@ memory allocators, set the :envvar:`PYTHONMALLOC` environment variable to
 <code>default</code>.</p>
 </li>
 <li><p>Call <a class="reference internal" href="faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">faulthandler.enable</code></a> at Python startup to install handlers for
-the <a class="reference internal" href="signal.html#py:data:signal.sigsegv"><code class="xref py data docutils literal">SIGSEGV</code></a>, <a class="reference internal" href="signal.html#py:data:signal.sigfpe"><code class="xref py data docutils literal">SIGFPE</code></a>,
-<a class="reference internal" href="signal.html#py:data:signal.sigabrt"><code class="xref py data docutils literal">SIGABRT</code></a>, <a class="reference internal" href="signal.html#py:data:signal.sigbus"><code class="xref py data docutils literal">SIGBUS</code></a> and
-<a class="reference internal" href="signal.html#py:data:signal.sigill"><code class="xref py data docutils literal">SIGILL</code></a> signals to dump the Python traceback on a crash.</p>
-<p>It behaves as if the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-x"><code class="xref std cmdoption docutils literal">-X faulthandler</code></a> command line option is
+the <a class="reference internal" href="signal.html#py:data:signal.SIGSEGV"><code class="xref py data docutils literal">SIGSEGV</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIGFPE"><code class="xref py data docutils literal">SIGFPE</code></a>,
+<a class="reference internal" href="signal.html#py:data:signal.SIGABRT"><code class="xref py data docutils literal">SIGABRT</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIGBUS"><code class="xref py data docutils literal">SIGBUS</code></a> and
+<a class="reference internal" href="signal.html#py:data:signal.SIGILL"><code class="xref py data docutils literal">SIGILL</code></a> signals to dump the Python traceback on a crash.</p>
+<p>It behaves as if the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X faulthandler</code></a> command line option is
 used or if the :envvar:`PYTHONFAULTHANDLER` environment variable is set to
 <code>1</code>.</p>
 </li>
@@ -452,7 +452,7 @@ operations. Examples: <a class="reference internal" href="functions.html#py:func
 the first encoding/decoding error and the <em>encoding</em> argument is sometimes
 ignored for empty strings.</p>
 </li>
-<li><p>The <a class="reference internal" href="io.html#py:class:io.iobase"><code class="xref py class docutils literal">io.IOBase</code></a> destructor logs <code>close()</code> exceptions.</p>
+<li><p>The <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">io.IOBase</code></a> destructor logs <code>close()</code> exceptions.</p>
 </li>
 <li><p>Set the <a class="reference internal" href="sys.html#py:attribute:sys.flags.dev_mode"><code class="xref py attribute docutils literal">dev_mode</code></a> attribute of <a class="reference internal" href="sys.html#py:data:sys.flags"><code class="xref py data docutils literal">sys.flags</code></a> to
 <code>True</code>.</p>
@@ -461,17 +461,17 @@ ignored for empty strings.</p>
 <p>The Python Development Mode does not enable the <a class="reference internal" href="tracemalloc.html#py:module:tracemalloc" title="tracemalloc: Trace memory allocations."><code class="xref py module docutils literal">tracemalloc</code></a> module by
 default, because the overhead cost (to performance and memory) would be too
 large. Enabling the <a class="reference internal" href="tracemalloc.html#py:module:tracemalloc" title="tracemalloc: Trace memory allocations."><code class="xref py module docutils literal">tracemalloc</code></a> module provides additional information
-on the origin of some errors. For example, <a class="reference internal" href="exceptions.html#py:exception:resourcewarning"><code class="xref py exception docutils literal">ResourceWarning</code></a> logs the
+on the origin of some errors. For example, <a class="reference internal" href="exceptions.html#py:exception:ResourceWarning"><code class="xref py exception docutils literal">ResourceWarning</code></a> logs the
 traceback where the resource was allocated, and a buffer overflow error logs
 the traceback where the memory block was allocated.</p>
-<p>The Python Development Mode does not prevent the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-o"><code class="xref std cmdoption docutils literal">-O</code></a> command line
+<p>The Python Development Mode does not prevent the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-O"><code class="xref std cmdoption docutils literal">-O</code></a> command line
 option from removing :keyword:`assert` statements nor from setting
 <a class="reference internal" href="constants.html#py:data:__debug__"><code class="xref py data docutils literal">__debug__</code></a> to <code>False</code>.</p>
 <p>The Python Development Mode can only be enabled at the Python startup. Its
 value can be read from <a class="reference internal" href="sys.html#py:data:sys.flags"><code class="xref py data docutils literal">sys.flags.dev_mode</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>The <a class="reference internal" href="io.html#py:class:io.iobase"><code class="xref py class docutils literal">io.IOBase</code></a> destructor now logs <code>close()</code> exceptions.</p>
+<p>The <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">io.IOBase</code></a> destructor now logs <code>close()</code> exceptions.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
@@ -500,7 +500,7 @@ any warning. Example using README.txt, which has 269 lines:</p>
 $ python script.py README.txt
 269</pre></div>
 </div>
-<p>Enabling the Python Development Mode displays a <a class="reference internal" href="exceptions.html#py:exception:resourcewarning"><code class="xref py exception docutils literal">ResourceWarning</code></a> warning:</p>
+<p>Enabling the Python Development Mode displays a <a class="reference internal" href="exceptions.html#py:exception:ResourceWarning"><code class="xref py exception docutils literal">ResourceWarning</code></a> warning:</p>
 <div class="highlight-shell-session notranslate">
 <div class="highlight hl-code"><pre>
 $ python -X dev script.py README.txt
@@ -555,7 +555,7 @@ application more deterministic and more reliable.</p>
 $ python script.py
 import os</pre></div>
 </div>
-<p>The Python Development Mode shows a <a class="reference internal" href="exceptions.html#py:exception:resourcewarning"><code class="xref py exception docutils literal">ResourceWarning</code></a> and logs a "Bad file
+<p>The Python Development Mode shows a <a class="reference internal" href="exceptions.html#py:exception:ResourceWarning"><code class="xref py exception docutils literal">ResourceWarning</code></a> and logs a "Bad file
 descriptor" error when finalizing the file object:</p>
 <div class="highlight-shell-session notranslate">
 <div class="highlight hl-code"><pre>

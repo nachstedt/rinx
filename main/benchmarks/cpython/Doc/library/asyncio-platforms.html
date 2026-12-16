@@ -481,21 +481,21 @@ cannot be used to monitor file I/O.</p>
 <hr />
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>On Windows, <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.proactoreventloop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> is now the default event loop.</p>
+<p>On Windows, <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.ProactorEventLoop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> is now the default event loop.</p>
 </div>
 <p>All event loops on Windows do not support the following methods:</p>
 <ul>
 <li><p><a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_unix_connection"><code class="xref py method docutils literal">loop.create_unix_connection</code></a> and
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_unix_server"><code class="xref py method docutils literal">loop.create_unix_server</code></a> are not supported.
-The <a class="reference internal" href="socket.html#py:data:socket.af_unix"><code class="xref py data docutils literal">socket.AF_UNIX</code></a> socket family is specific to Unix.</p>
+The <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">socket.AF_UNIX</code></a> socket family is specific to Unix.</p>
 </li>
 <li><p><a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.add_signal_handler"><code class="xref py method docutils literal">loop.add_signal_handler</code></a> and
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.remove_signal_handler"><code class="xref py method docutils literal">loop.remove_signal_handler</code></a> are not supported.</p>
 </li>
 </ul>
-<p><a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.selectoreventloop"><code class="xref py class docutils literal">SelectorEventLoop</code></a> has the following limitations:</p>
+<p><a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.SelectorEventLoop"><code class="xref py class docutils literal">SelectorEventLoop</code></a> has the following limitations:</p>
 <ul>
-<li><p><a class="reference internal" href="selectors.html#py:class:selectors.selectselector"><code class="xref py class docutils literal">SelectSelector</code></a> is used to wait on socket events:
+<li><p><a class="reference internal" href="selectors.html#py:class:selectors.SelectSelector"><code class="xref py class docutils literal">SelectSelector</code></a> is used to wait on socket events:
 it supports sockets and is limited to 512 sockets.</p>
 </li>
 <li><p><a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.add_reader"><code class="xref py method docutils literal">loop.add_reader</code></a> and <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.add_writer"><code class="xref py method docutils literal">loop.add_writer</code></a> only accept
@@ -509,7 +509,7 @@ and <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio
 methods are not implemented.</p>
 </li>
 </ul>
-<p><a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.proactoreventloop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> has the following limitations:</p>
+<p><a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.ProactorEventLoop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> has the following limitations:</p>
 <ul>
 <li><p>The <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.add_reader"><code class="xref py method docutils literal">loop.add_reader</code></a> and <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.add_writer"><code class="xref py method docutils literal">loop.add_writer</code></a>
 methods are not supported.</p>
@@ -521,8 +521,8 @@ hardware (availability of <a href="https://en.wikipedia.org/wiki/High_Precision_
 Windows configuration.</p>
 <a id="asyncio-windows-subprocess"></a>
 <h3 id="subprocess-support-on-windows">Subprocess Support on Windows</h3>
-<p>On Windows, the default event loop <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.proactoreventloop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> supports
-subprocesses, whereas <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.selectoreventloop"><code class="xref py class docutils literal">SelectorEventLoop</code></a> does not.</p>
+<p>On Windows, the default event loop <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.ProactorEventLoop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> supports
+subprocesses, whereas <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.SelectorEventLoop"><code class="xref py class docutils literal">SelectorEventLoop</code></a> does not.</p>
 <h2 id="macos">macOS</h2>
 <p>Modern macOS versions are fully supported.</p>
 <div class="directive-error">
@@ -530,10 +530,10 @@ subprocesses, whereas <a class="reference internal" href="asyncio-eventloop.html
 <pre class="directive-error-source">.. rubric:: macOS &lt;= 10.8</pre>
 </div>
 <p>On macOS 10.6, 10.7 and 10.8, the default event loop
-uses <a class="reference internal" href="selectors.html#py:class:selectors.kqueueselector"><code class="xref py class docutils literal">selectors.KqueueSelector</code></a>, which does not support
-character devices on these versions.  The <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.selectoreventloop"><code class="xref py class docutils literal">SelectorEventLoop</code></a>
-can be manually configured to use <a class="reference internal" href="selectors.html#py:class:selectors.selectselector"><code class="xref py class docutils literal">SelectSelector</code></a>
-or <a class="reference internal" href="selectors.html#py:class:selectors.pollselector"><code class="xref py class docutils literal">PollSelector</code></a> to support character devices on
+uses <a class="reference internal" href="selectors.html#py:class:selectors.KqueueSelector"><code class="xref py class docutils literal">selectors.KqueueSelector</code></a>, which does not support
+character devices on these versions.  The <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.SelectorEventLoop"><code class="xref py class docutils literal">SelectorEventLoop</code></a>
+can be manually configured to use <a class="reference internal" href="selectors.html#py:class:selectors.SelectSelector"><code class="xref py class docutils literal">SelectSelector</code></a>
+or <a class="reference internal" href="selectors.html#py:class:selectors.PollSelector"><code class="xref py class docutils literal">PollSelector</code></a> to support character devices on
 these older versions of macOS.  Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span></span></span>

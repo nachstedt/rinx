@@ -437,7 +437,7 @@ breaks them onto multiple lines if they don't fit within the allowed width,
 adjustable by the <em>width</em> parameter defaulting to 80 characters.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
-<p>Added support for pretty-printing <a class="reference internal" href="types.html#py:class:types.simplenamespace"><code class="xref py class docutils literal">types.SimpleNamespace</code></a>.</p>
+<p>Added support for pretty-printing <a class="reference internal" href="types.html#py:class:types.SimpleNamespace"><code class="xref py class docutils literal">types.SimpleNamespace</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
@@ -526,7 +526,7 @@ you might want to use <a class="reference internal" href="pprint.html#py:functio
   <dt id="py:function:pprint.pformat"><code class="sig-name">pformat(object, indent=1, width=80, depth=None, *, compact=False, sort_dicts=True, underscore_numbers=False)</code></dt>
   <dd><p>Return the formatted representation of <em>object</em> as a string.  <em>indent</em>,
 <em>width</em>, <em>depth</em>, <em>compact</em>, <em>sort_dicts</em> and <em>underscore_numbers</em> are
-passed to the <a class="reference internal" href="pprint.html#py:class:pprint.prettyprinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> constructor as formatting parameters
+passed to the <a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> constructor as formatting parameters
 and their meanings are as described in the documentation above.</p>
 </dd>
 </dl>
@@ -547,7 +547,7 @@ False</pre></div>
   <dt id="py:function:pprint.isrecursive"><code class="sig-name">isrecursive(object)</code></dt>
   <dd><p>Determine if <em>object</em> requires a recursive representation.  This function is
 subject to the same limitations as noted in <a class="reference internal" href="pprint.html#py:function:pprint.saferepr"><code class="xref py function docutils literal">saferepr</code></a> below and may raise an
-<a class="reference internal" href="exceptions.html#py:exception:recursionerror"><code class="xref py exception docutils literal">RecursionError</code></a> if it fails to detect a recursive object.</p>
+<a class="reference internal" href="exceptions.html#py:exception:RecursionError"><code class="xref py exception docutils literal">RecursionError</code></a> if it fails to detect a recursive object.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -567,8 +567,8 @@ representation is not otherwise formatted.</p>
 <h2 id="prettyprinter-objects">PrettyPrinter Objects</h2>
 <span id="index-1"></span>
 <dl class="py class">
-  <dt id="py:class:pprint.prettyprinter"><em class="property">class</em> <code class="sig-name">PrettyPrinter(indent=1, width=80, depth=None, stream=None, *, compact=False, sort_dicts=True, underscore_numbers=False)</code></dt>
-  <dd><p>Construct a <a class="reference internal" href="pprint.html#py:class:pprint.prettyprinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> instance.</p>
+  <dt id="py:class:pprint.PrettyPrinter"><em class="property">class</em> <code class="sig-name">PrettyPrinter(indent=1, width=80, depth=None, stream=None, *, compact=False, sort_dicts=True, underscore_numbers=False)</code></dt>
+  <dd><p>Construct a <a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> instance.</p>
 <p>Arguments have the same meaning as for <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp</code></a>.
 Note that they are in a different order, and that <em>sort_dicts</em> defaults to <code>True</code>.</p>
 <div class="highlight hl-code"><pre>
@@ -612,35 +612,35 @@ Note that they are in a different order, and that <em>sort_dicts</em> defaults t
 </div>
 </dd>
 </dl>
-<p><a class="reference internal" href="pprint.html#py:class:pprint.prettyprinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> instances have the following methods:</p>
+<p><a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> instances have the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:pprint.prettyprinter.pformat"><code class="sig-name">PrettyPrinter.pformat(object)</code></dt>
+  <dt id="py:method:pprint.PrettyPrinter.pformat"><code class="sig-name">PrettyPrinter.pformat(object)</code></dt>
   <dd><p>Return the formatted representation of <em>object</em>.  This takes into account the
-options passed to the <a class="reference internal" href="pprint.html#py:class:pprint.prettyprinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> constructor.</p>
+options passed to the <a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> constructor.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:pprint.prettyprinter.pprint"><code class="sig-name">PrettyPrinter.pprint(object)</code></dt>
+  <dt id="py:method:pprint.PrettyPrinter.pprint"><code class="sig-name">PrettyPrinter.pprint(object)</code></dt>
   <dd><p>Print the formatted representation of <em>object</em> on the configured stream,
 followed by a newline.</p>
 </dd>
 </dl>
 <p>The following methods provide the implementations for the corresponding
 functions of the same names.  Using these methods on an instance is slightly
-more efficient since new <a class="reference internal" href="pprint.html#py:class:pprint.prettyprinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> objects don't need to be
+more efficient since new <a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> objects don't need to be
 created.</p>
 <dl class="py method">
-  <dt id="py:method:pprint.prettyprinter.isreadable"><code class="sig-name">PrettyPrinter.isreadable(object)</code></dt>
+  <dt id="py:method:pprint.PrettyPrinter.isreadable"><code class="sig-name">PrettyPrinter.isreadable(object)</code></dt>
   <dd><span id="index-2"></span>
 <p>Determine if the formatted representation of the object is "readable," or can be
 used to reconstruct the value using <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>.  Note that this returns
 <code>False</code> for recursive objects.  If the <em>depth</em> parameter of the
-<a class="reference internal" href="pprint.html#py:class:pprint.prettyprinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> is set and the object is deeper than allowed, this
+<a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> is set and the object is deeper than allowed, this
 returns <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:pprint.prettyprinter.isrecursive"><code class="sig-name">PrettyPrinter.isrecursive(object)</code></dt>
+  <dt id="py:method:pprint.PrettyPrinter.isrecursive"><code class="sig-name">PrettyPrinter.isrecursive(object)</code></dt>
   <dd><p>Determine if the object requires a recursive representation.</p>
 </dd>
 </dl>
@@ -648,7 +648,7 @@ returns <code>False</code>.</p>
 are converted to strings.  The default implementation uses the internals of the
 <a class="reference internal" href="pprint.html#py:function:pprint.saferepr"><code class="xref py function docutils literal">saferepr</code></a> implementation.</p>
 <dl class="py method">
-  <dt id="py:method:pprint.prettyprinter.format"><code class="sig-name">PrettyPrinter.format(object, context, maxlevels, level)</code></dt>
+  <dt id="py:method:pprint.PrettyPrinter.format"><code class="sig-name">PrettyPrinter.format(object, context, maxlevels, level)</code></dt>
   <dd><p>Returns three values: the formatted version of <em>object</em> as a string, a flag
 indicating whether the result is readable, and a flag indicating whether
 recursion was detected.  The first argument is the object to be presented.  The
@@ -656,7 +656,7 @@ second is a dictionary which contains the <a class="reference internal" href="fu
 the current presentation context (direct and indirect containers for <em>object</em>
 that are affecting the presentation) as the keys; if an object needs to be
 presented which is already represented in <em>context</em>, the third return value
-should be <code>True</code>.  Recursive calls to the <a class="reference internal" href="pprint.html#py:method:pprint.prettyprinter.format"><code class="xref py method docutils literal">format</code></a> method should add
+should be <code>True</code>.  Recursive calls to the <a class="reference internal" href="pprint.html#py:method:pprint.PrettyPrinter.format"><code class="xref py method docutils literal">format</code></a> method should add
 additional entries for containers to this dictionary.  The third argument,
 <em>maxlevels</em>, gives the requested limit to recursion; this will be <code>0</code> if there
 is no requested limit.  This argument should be passed unmodified to recursive

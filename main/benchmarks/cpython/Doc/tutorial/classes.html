@@ -891,8 +891,8 @@ is to use <a class="reference internal" href="../library/dataclasses.html#py:mod
 <p>A piece of Python code that expects a particular abstract data type can often be
 passed a class that emulates the methods of that data type instead.  For
 instance, if you have a function that formats some data from a file object, you
-can define a class with methods <a class="reference internal" href="../library/io.html#py:method:io.textiobase.read"><code class="xref py method docutils literal">read</code></a> and
-<a class="reference internal" href="../library/io.html#py:method:io.textiobase.readline"><code class="xref py method docutils literal">readline</code></a> that get the
+can define a class with methods <a class="reference internal" href="../library/io.html#py:method:io.TextIOBase.read"><code class="xref py method docutils literal">read</code></a> and
+<a class="reference internal" href="../library/io.html#py:method:io.TextIOBase.readline"><code class="xref py method docutils literal">readline</code></a> that get the
 data from a string buffer instead, and pass it as an argument.</p>
 <p><a href="../reference/datamodel.html#instance-methods">Instance method objects</a> have attributes, too:
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:method.__self__"><code class="xref py attribute docutils literal">m.__self__</code></a> is the instance
@@ -919,7 +919,7 @@ pervades and unifies Python.  Behind the scenes, the :keyword:`for` statement
 calls <a class="reference internal" href="../library/functions.html#py:function:iter"><code class="xref py function docutils literal">iter</code></a> on the container object.  The function returns an iterator
 object that defines the method <a class="reference internal" href="../library/stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a> which accesses
 elements in the container one at a time.  When there are no more elements,
-<a class="reference internal" href="../library/stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a> raises a <a class="reference internal" href="../library/exceptions.html#py:exception:stopiteration"><code class="xref py exception docutils literal">StopIteration</code></a> exception which tells the
+<a class="reference internal" href="../library/stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a> raises a <a class="reference internal" href="../library/exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a> exception which tells the
 :keyword:`!for` loop to terminate.  You can call the <a class="reference internal" href="../library/stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a> method
 using the <a class="reference internal" href="../library/functions.html#py:function:next"><code class="xref py function docutils literal">next</code></a> built-in function; this example shows how it all works:</p>
 <div class="highlight hl-code"><pre>
@@ -997,7 +997,7 @@ automatically saved between calls.  This made the function easier to write and
 much more clear than an approach using instance variables like <code>self.index</code>
 and <code>self.data</code>.</p>
 <p>In addition to automatic method creation and saving program state, when
-generators terminate, they automatically raise <a class="reference internal" href="../library/exceptions.html#py:exception:stopiteration"><code class="xref py exception docutils literal">StopIteration</code></a>. In
+generators terminate, they automatically raise <a class="reference internal" href="../library/exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a>. In
 combination, these features make it easy to create iterators with no more effort
 than writing a regular function.</p>
 <a id="tut-genexps"></a>

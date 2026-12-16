@@ -390,7 +390,7 @@
 <hr />
 <p>This module creates temporary files and directories.  It works on all
 supported platforms. <a href="#" class="broken-link"><code class="xref py class docutils literal">TemporaryFile</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">NamedTemporaryFile</code></a>,
-<a class="reference internal" href="tempfile.html#py:class:tempfile.temporarydirectory"><code class="xref py class docutils literal">TemporaryDirectory</code></a>, and <a class="reference internal" href="tempfile.html#py:class:tempfile.spooledtemporaryfile"><code class="xref py class docutils literal">SpooledTemporaryFile</code></a> are high-level
+<a class="reference internal" href="tempfile.html#py:class:tempfile.TemporaryDirectory"><code class="xref py class docutils literal">TemporaryDirectory</code></a>, and <a class="reference internal" href="tempfile.html#py:class:tempfile.SpooledTemporaryFile"><code class="xref py class docutils literal">SpooledTemporaryFile</code></a> are high-level
 interfaces which provide automatic cleanup and can be used as
 <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context managers</span></a>. <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a> and
 <a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp</code></a> are lower-level functions which require manual cleanup.</p>
@@ -403,7 +403,7 @@ To maintain backward compatibility, the argument order is somewhat odd; it
 is recommended to use keyword arguments for clarity.</p>
 <p>The module defines the following user-callable items:</p>
 <dl class="py function">
-  <dt id="py:function:tempfile.temporaryfile"><code class="sig-name">TemporaryFile(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, *, errors=None)</code></dt>
+  <dt id="py:function:tempfile.TemporaryFile"><code class="sig-name">TemporaryFile(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, *, errors=None)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../glossary.html#term-file-like-object"><span class="xref std std-term">file-like object</span></a> that can be used as a temporary storage area.
 The file is created securely, using the same rules as <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a>. It will be destroyed as soon
 as it is closed (including an implicit close when the object is garbage
@@ -425,7 +425,7 @@ defaults as with <a class="reference internal" href="tempfile.html#py:function:t
 <p>The returned object is a true file object on POSIX platforms.  On other
 platforms, it is a file-like object whose <code class="xref py attribute docutils literal">file</code> attribute is the
 underlying true file object.</p>
-<p>The <a class="reference internal" href="os.html#py:data:os.o_tmpfile"><code class="xref py data docutils literal">os.O_TMPFILE</code></a> flag is used if it is available and works
+<p>The <a class="reference internal" href="os.html#py:data:os.O_TMPFILE"><code class="xref py data docutils literal">os.O_TMPFILE</code></a> flag is used if it is available and works
 (Linux-specific, requires Linux kernel 3.11 or later).</p>
 <p>On platforms that are neither Posix nor Cygwin, TemporaryFile is an alias
 for NamedTemporaryFile.</p>
@@ -435,7 +435,7 @@ for NamedTemporaryFile.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p>The <a class="reference internal" href="os.html#py:data:os.o_tmpfile"><code class="xref py data docutils literal">os.O_TMPFILE</code></a> flag is now used if available.</p>
+<p>The <a class="reference internal" href="os.html#py:data:os.O_TMPFILE"><code class="xref py data docutils literal">os.O_TMPFILE</code></a> flag is now used if available.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
@@ -444,15 +444,15 @@ for NamedTemporaryFile.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:tempfile.namedtemporaryfile"><code class="sig-name">NamedTemporaryFile(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, delete=True, *, errors=None, delete_on_close=True)</code></dt>
-  <dd><p>This function operates exactly as <a class="reference internal" href="tempfile.html#py:function:tempfile.temporaryfile"><code class="xref py function docutils literal">TemporaryFile</code></a> does, except the
+  <dt id="py:function:tempfile.NamedTemporaryFile"><code class="sig-name">NamedTemporaryFile(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, delete=True, *, errors=None, delete_on_close=True)</code></dt>
+  <dd><p>This function operates exactly as <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a> does, except the
 following differences:</p>
 <ul>
 <li><p>This function returns a file that is guaranteed to have a visible name in
 the file system.</p>
 </li>
 <li><p>To manage the named file, it extends the parameters of
-<a class="reference internal" href="tempfile.html#py:function:tempfile.temporaryfile"><code class="xref py function docutils literal">TemporaryFile</code></a> with <em>delete</em> and <em>delete_on_close</em> parameters that
+<a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a> with <em>delete</em> and <em>delete_on_close</em> parameters that
 determine whether and how the named file should be automatically deleted.</p>
 </li>
 </ul>
@@ -461,7 +461,7 @@ attribute is the underlying true file object. This file-like object
 can be used in a :keyword:`with` statement, just like a normal file.  The
 name of the temporary file can be retrieved from the <code class="xref py attribute docutils literal">name</code> attribute
 of the returned file-like object. On Unix, unlike with the
-<a class="reference internal" href="tempfile.html#py:function:tempfile.temporaryfile"><code class="xref py function docutils literal">TemporaryFile</code></a>, the directory entry does not get unlinked immediately
+<a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a>, the directory entry does not get unlinked immediately
 after the file creation.</p>
 <p>If <em>delete</em> is true (the default) and <em>delete_on_close</em> is true (the
 default), the file is deleted as soon as it is closed. If <em>delete</em> is true
@@ -492,14 +492,14 @@ with the flag <code>O_TEMPORARY</code>)</p>
 case the additional opens that do not share delete access (e.g.
 created via builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>) must be closed before exiting the
 context manager, else the <a class="reference internal" href="os.html#py:function:os.unlink"><code class="xref py function docutils literal">os.unlink</code></a> call on context manager
-exit will fail with a <a class="reference internal" href="exceptions.html#py:exception:permissionerror"><code class="xref py exception docutils literal">PermissionError</code></a>.</p>
+exit will fail with a <a class="reference internal" href="exceptions.html#py:exception:PermissionError"><code class="xref py exception docutils literal">PermissionError</code></a>.</p>
 </li>
 </ul>
 </li>
 </ul>
 <p>On Windows, if <em>delete_on_close</em> is false, and the file is created in a
 directory for which the user lacks delete access, then the <a class="reference internal" href="os.html#py:function:os.unlink"><code class="xref py function docutils literal">os.unlink</code></a>
-call on exit of the context manager will fail with a <a class="reference internal" href="exceptions.html#py:exception:permissionerror"><code class="xref py exception docutils literal">PermissionError</code></a>.
+call on exit of the context manager will fail with a <a class="reference internal" href="exceptions.html#py:exception:PermissionError"><code class="xref py exception docutils literal">PermissionError</code></a>.
 This cannot happen when <em>delete_on_close</em> is true because delete access is
 requested by the open, which fails immediately if the requested access is not
 granted.</p>
@@ -520,22 +520,22 @@ cannot automatically delete any NamedTemporaryFiles it created.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:tempfile.spooledtemporaryfile"><em class="property">class</em> <code class="sig-name">SpooledTemporaryFile(max_size=0, mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, *, errors=None)</code></dt>
-  <dd><p>This class operates exactly as <a class="reference internal" href="tempfile.html#py:function:tempfile.temporaryfile"><code class="xref py function docutils literal">TemporaryFile</code></a> does, except that
+  <dt id="py:class:tempfile.SpooledTemporaryFile"><em class="property">class</em> <code class="sig-name">SpooledTemporaryFile(max_size=0, mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, *, errors=None)</code></dt>
+  <dd><p>This class operates exactly as <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a> does, except that
 data is spooled in memory until the file size exceeds <em>max_size</em>, or
 until the file's <a href="#" class="broken-link"><code class="xref py function docutils literal">fileno</code></a> method is called, at which point the
 contents are written to disk and operation proceeds as with
-<a class="reference internal" href="tempfile.html#py:function:tempfile.temporaryfile"><code class="xref py function docutils literal">TemporaryFile</code></a>.</p>
+<a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:tempfile.spooledtemporaryfile.rollover"><code class="sig-name">SpooledTemporaryFile.rollover</code></dt>
+  <dt id="py:method:tempfile.SpooledTemporaryFile.rollover"><code class="sig-name">SpooledTemporaryFile.rollover</code></dt>
   <dd><p>The resulting file has one additional method, <code class="xref py method docutils literal">rollover</code>, which
 causes the file to roll over to an on-disk file regardless of its size.</p>
 </dd>
 </dl>
 <p>The returned object is a file-like object whose <code class="xref py attribute docutils literal">_file</code> attribute
-is either an <a class="reference internal" href="io.html#py:class:io.bytesio"><code class="xref py class docutils literal">io.BytesIO</code></a> or <a class="reference internal" href="io.html#py:class:io.textiowrapper"><code class="xref py class docutils literal">io.TextIOWrapper</code></a> object
+is either an <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">io.BytesIO</code></a> or <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">io.TextIOWrapper</code></a> object
 (depending on whether binary or text <em>mode</em> was specified) or a true file
-object, depending on whether <a class="reference internal" href="tempfile.html#py:method:tempfile.spooledtemporaryfile.rollover"><code class="xref py method docutils literal">rollover</code></a> has been called.  This
+object, depending on whether <a class="reference internal" href="tempfile.html#py:method:tempfile.SpooledTemporaryFile.rollover"><code class="xref py method docutils literal">rollover</code></a> has been called.  This
 file-like object can be used in a :keyword:`with` statement, just like
 a normal file.</p>
 <div class="versionchanged">
@@ -548,21 +548,21 @@ a normal file.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
-<p>Fully implements the <a class="reference internal" href="io.html#py:class:io.bufferediobase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a> and
-<a class="reference internal" href="io.html#py:class:io.textiobase"><code class="xref py class docutils literal">io.TextIOBase</code></a> abstract base classes (depending on whether binary
+<p>Fully implements the <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a> and
+<a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">io.TextIOBase</code></a> abstract base classes (depending on whether binary
 or text <em>mode</em> was specified).</p>
 </div>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:tempfile.temporarydirectory"><em class="property">class</em> <code class="sig-name">TemporaryDirectory(suffix=None, prefix=None, dir=None, ignore_cleanup_errors=False, *, delete=True)</code></dt>
+  <dt id="py:class:tempfile.TemporaryDirectory"><em class="property">class</em> <code class="sig-name">TemporaryDirectory(suffix=None, prefix=None, dir=None, ignore_cleanup_errors=False, *, delete=True)</code></dt>
   <dd><p>This class securely creates a temporary directory using the same rules as <a class="reference internal" href="tempfile.html#py:function:tempfile.mkdtemp"><code class="xref py function docutils literal">mkdtemp</code></a>.
 The resulting object can be used as a <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a> (see
 <a href="tempfile.html#tempfile-examples">Examples</a>).  On completion of the context or destruction
 of the temporary directory object, the newly created temporary directory
 and all its contents are removed from the filesystem.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:tempfile.temporarydirectory.name"><code class="sig-name">TemporaryDirectory.name</code></dt>
+  <dt id="py:attribute:tempfile.TemporaryDirectory.name"><code class="sig-name">TemporaryDirectory.name</code></dt>
   <dd><p>The directory name can be retrieved from the <code class="xref py attribute docutils literal">name</code> attribute of the
 returned object.  When the returned object is used as a <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a>, the
 <code class="xref py attribute docutils literal">name</code> will be assigned to the target of the :keyword:`!as` clause in
@@ -570,11 +570,11 @@ the :keyword:`with` statement, if there is one.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tempfile.temporarydirectory.cleanup"><code class="sig-name">TemporaryDirectory.cleanup</code></dt>
+  <dt id="py:method:tempfile.TemporaryDirectory.cleanup"><code class="sig-name">TemporaryDirectory.cleanup</code></dt>
   <dd><p>The directory can be explicitly cleaned up by calling the
 <code class="xref py method docutils literal">cleanup</code> method. If <em>ignore_cleanup_errors</em> is true, any unhandled
 exceptions during explicit or implicit cleanup (such as a
-<a class="reference internal" href="exceptions.html#py:exception:permissionerror"><code class="xref py exception docutils literal">PermissionError</code></a> removing open files on Windows) will be ignored,
+<a class="reference internal" href="exceptions.html#py:exception:PermissionError"><code class="xref py exception docutils literal">PermissionError</code></a> removing open files on Windows) will be ignored,
 and the remaining removable items deleted on a "best-effort" basis.
 Otherwise, errors will be raised in whatever context cleanup occurs
 (the <code class="xref py method docutils literal">cleanup</code> call, exiting the context manager, when the object
@@ -607,12 +607,12 @@ other logic.</p>
   <dt id="py:function:tempfile.mkstemp"><code class="sig-name">mkstemp(suffix=None, prefix=None, dir=None, text=False)</code></dt>
   <dd><p>Creates a temporary file in the most secure manner possible.  There are
 no race conditions in the file's creation, assuming that the platform
-properly implements the <a class="reference internal" href="os.html#py:data:os.o_excl"><code class="xref py data docutils literal">os.O_EXCL</code></a> flag for <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open</code></a>.  The
+properly implements the <a class="reference internal" href="os.html#py:data:os.O_EXCL"><code class="xref py data docutils literal">os.O_EXCL</code></a> flag for <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open</code></a>.  The
 file is readable and writable only by the creating user ID.  If the
 platform uses permission bits to indicate whether a file is executable,
 the file is executable by no one.  The file descriptor is not inherited
 by child processes.</p>
-<p>Unlike <a class="reference internal" href="tempfile.html#py:function:tempfile.temporaryfile"><code class="xref py function docutils literal">TemporaryFile</code></a>, the user of <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a> is responsible
+<p>Unlike <a class="reference internal" href="tempfile.html#py:function:tempfile.TemporaryFile"><code class="xref py function docutils literal">TemporaryFile</code></a>, the user of <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a> is responsible
 for deleting the temporary file when done with it.</p>
 <p>If <em>suffix</em> is not <code>None</code>, the file name will end with that suffix,
 otherwise there will be no suffix.  <a class="reference internal" href="tempfile.html#py:function:tempfile.mkstemp"><code class="xref py function docutils literal">mkstemp</code></a> does not put a dot
@@ -850,7 +850,7 @@ and <code>prefix=None</code> are not supported.</p>
 <p>Use of this function may introduce a security hole in your program.  By
 the time you get around to doing anything with the file name it returns,
 someone else may have beaten you to the punch.  <a class="reference internal" href="tempfile.html#py:function:tempfile.mktemp"><code class="xref py function docutils literal">mktemp</code></a> usage can
-be replaced easily with <a class="reference internal" href="tempfile.html#py:function:tempfile.namedtemporaryfile"><code class="xref py function docutils literal">NamedTemporaryFile</code></a>, passing it the
+be replaced easily with <a class="reference internal" href="tempfile.html#py:function:tempfile.NamedTemporaryFile"><code class="xref py function docutils literal">NamedTemporaryFile</code></a>, passing it the
 <code>delete=False</code> parameter:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">NamedTemporaryFile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">delete</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">False</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>

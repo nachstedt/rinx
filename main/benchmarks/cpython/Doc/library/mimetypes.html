@@ -547,21 +547,21 @@ types.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">application/x-tar-gz<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <a id="mimetypes-objects"></a>
 <h2 id="mimetypes-objects">MimeTypes objects</h2>
-<p>The <a class="reference internal" href="mimetypes.html#py:class:mimetypes.mimetypes"><code class="xref py class docutils literal">MimeTypes</code></a> class may be useful for applications which may want more
+<p>The <a class="reference internal" href="mimetypes.html#py:class:mimetypes.MimeTypes"><code class="xref py class docutils literal">MimeTypes</code></a> class may be useful for applications which may want more
 than one MIME-type database; it provides an interface similar to the one of the
 <a class="reference internal" href="mimetypes.html#py:module:mimetypes" title="mimetypes: Mapping of filename extensions to MIME types."><code class="xref py module docutils literal">mimetypes</code></a> module.</p>
 <dl class="py class">
-  <dt id="py:class:mimetypes.mimetypes"><em class="property">class</em> <code class="sig-name">MimeTypes(filenames=(), strict=True)</code></dt>
+  <dt id="py:class:mimetypes.MimeTypes"><em class="property">class</em> <code class="sig-name">MimeTypes(filenames=(), strict=True)</code></dt>
   <dd><p>This class represents a MIME-types database.  By default, it provides access to
 the same database as the rest of this module. The initial database is a copy of
 that provided by the module, and may be extended by loading additional
-:file:`mime.types`-style files into the database using the <a class="reference internal" href="mimetypes.html#py:method:mimetypes.mimetypes.read"><code class="xref py method docutils literal">read</code></a> or
-<a class="reference internal" href="mimetypes.html#py:method:mimetypes.mimetypes.readfp"><code class="xref py method docutils literal">readfp</code></a> methods.  The mapping dictionaries may also be cleared before
+:file:`mime.types`-style files into the database using the <a class="reference internal" href="mimetypes.html#py:method:mimetypes.MimeTypes.read"><code class="xref py method docutils literal">read</code></a> or
+<a class="reference internal" href="mimetypes.html#py:method:mimetypes.MimeTypes.readfp"><code class="xref py method docutils literal">readfp</code></a> methods.  The mapping dictionaries may also be cleared before
 loading additional data if the default data is not desired.</p>
 <p>The optional <em>filenames</em> parameter can be used to cause additional files to be
 loaded "on top" of the default database.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:mimetypes.mimetypes.suffix_map"><code class="sig-name">MimeTypes.suffix_map</code></dt>
+  <dt id="py:attribute:mimetypes.MimeTypes.suffix_map"><code class="sig-name">MimeTypes.suffix_map</code></dt>
   <dd><p>Dictionary mapping suffixes to suffixes.  This is used to allow recognition of
 encoded files for which the encoding and the type are indicated by the same
 extension.  For example, the :file:`.tgz` extension is mapped to :file:`.tar.gz`
@@ -570,13 +570,13 @@ copy of the global <a class="reference internal" href="mimetypes.html#py:data:mi
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:mimetypes.mimetypes.encodings_map"><code class="sig-name">MimeTypes.encodings_map</code></dt>
+  <dt id="py:attribute:mimetypes.MimeTypes.encodings_map"><code class="sig-name">MimeTypes.encodings_map</code></dt>
   <dd><p>Dictionary mapping filename extensions to encoding types.  This is initially a
 copy of the global <a class="reference internal" href="mimetypes.html#py:data:mimetypes.encodings_map"><code class="xref py data docutils literal">encodings_map</code></a> defined in the module.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:mimetypes.mimetypes.types_map"><code class="sig-name">MimeTypes.types_map</code></dt>
+  <dt id="py:attribute:mimetypes.MimeTypes.types_map"><code class="sig-name">MimeTypes.types_map</code></dt>
   <dd><p>Tuple containing two dictionaries, mapping filename extensions to MIME types:
 the first dictionary is for the non-standards types and the second one is for
 the standard types. They are initialized by <a class="reference internal" href="mimetypes.html#py:data:mimetypes.common_types"><code class="xref py data docutils literal">common_types</code></a> and
@@ -584,7 +584,7 @@ the standard types. They are initialized by <a class="reference internal" href="
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:mimetypes.mimetypes.types_map_inv"><code class="sig-name">MimeTypes.types_map_inv</code></dt>
+  <dt id="py:attribute:mimetypes.MimeTypes.types_map_inv"><code class="sig-name">MimeTypes.types_map_inv</code></dt>
   <dd><p>Tuple containing two dictionaries, mapping MIME types to a list of filename
 extensions: the first dictionary is for the non-standards types and the
 second one is for the standard types. They are initialized by
@@ -592,19 +592,19 @@ second one is for the standard types. They are initialized by
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.mimetypes.guess_extension"><code class="sig-name">MimeTypes.guess_extension(type, strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.guess_extension"><code class="sig-name">MimeTypes.guess_extension(type, strict=True)</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_extension"><code class="xref py function docutils literal">guess_extension</code></a> function, using the tables stored as part
 of the object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.mimetypes.guess_type"><code class="sig-name">MimeTypes.guess_type(url, strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.guess_type"><code class="sig-name">MimeTypes.guess_type(url, strict=True)</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type</code></a> function, using the tables stored as part of
 the object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.mimetypes.guess_file_type"><code class="sig-name">MimeTypes.guess_file_type(path, *, strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.guess_file_type"><code class="sig-name">MimeTypes.guess_file_type(path, *, strict=True)</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_file_type"><code class="xref py function docutils literal">guess_file_type</code></a> function, using the tables stored
 as part of the object.</p>
 <div class="versionadded">
@@ -613,21 +613,21 @@ as part of the object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.mimetypes.guess_all_extensions"><code class="sig-name">MimeTypes.guess_all_extensions(type, strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.guess_all_extensions"><code class="sig-name">MimeTypes.guess_all_extensions(type, strict=True)</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_all_extensions"><code class="xref py function docutils literal">guess_all_extensions</code></a> function, using the tables stored
 as part of the object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.mimetypes.read"><code class="sig-name">MimeTypes.read(filename, strict=True)</code></dt>
-  <dd><p>Load MIME information from a file named <em>filename</em>.  This uses <a class="reference internal" href="mimetypes.html#py:method:mimetypes.mimetypes.readfp"><code class="xref py method docutils literal">readfp</code></a> to
+  <dt id="py:method:mimetypes.MimeTypes.read"><code class="sig-name">MimeTypes.read(filename, strict=True)</code></dt>
+  <dd><p>Load MIME information from a file named <em>filename</em>.  This uses <a class="reference internal" href="mimetypes.html#py:method:mimetypes.MimeTypes.readfp"><code class="xref py method docutils literal">readfp</code></a> to
 parse the file.</p>
 <p>If <em>strict</em> is <code>True</code>, information will be added to list of standard types,
 else to the list of non-standard types.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.mimetypes.readfp"><code class="sig-name">MimeTypes.readfp(fp, strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.readfp"><code class="sig-name">MimeTypes.readfp(fp, strict=True)</code></dt>
   <dd><p>Load MIME type information from an open file <em>fp</em>.  The file must have the format of
 the standard :file:`mime.types` files.</p>
 <p>If <em>strict</em> is <code>True</code>, information will be added to the list of standard
@@ -635,7 +635,7 @@ types, else to the list of non-standard types.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.mimetypes.read_windows_registry"><code class="sig-name">MimeTypes.read_windows_registry(strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.read_windows_registry"><code class="sig-name">MimeTypes.read_windows_registry(strict=True)</code></dt>
   <dd><p>Load MIME type information from the Windows registry.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -649,7 +649,7 @@ types, else to the list of non-standard types.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:mimetypes.mimetypes.add_type"><code class="sig-name">MimeTypes.add_type(type, ext, strict=True)</code></dt>
+  <dt id="py:method:mimetypes.MimeTypes.add_type"><code class="sig-name">MimeTypes.add_type(type, ext, strict=True)</code></dt>
   <dd><p>Add a mapping from the MIME type <em>type</em> to the extension <em>ext</em>.
 Valid extensions start with a '.' or are empty. When the
 extension is already known, the new type will replace the old one. When the type

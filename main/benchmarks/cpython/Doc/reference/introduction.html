@@ -297,7 +297,7 @@ of <code>text</code>:</p>
 <a href="lexical_analysis.html#soft-keywords">soft-keyword</a>.</p>
 </li>
 <li><p><code>'@'</code>: A non-letter symbol in single quotes denotes an
-<a class="reference internal" href="../library/token.html#py:data:token.op"><code class="xref py data docutils literal">OP</code></a> token, that is, a <a href="lexical_analysis.html#delimiters">delimiter</a> or
+<a class="reference internal" href="../library/token.html#py:data:token.OP"><code class="xref py data docutils literal">OP</code></a> token, that is, a <a href="lexical_analysis.html#delimiters">delimiter</a> or
 <a href="lexical_analysis.html#operators">operator</a>.</p>
 </li>
 </ul>
@@ -386,7 +386,7 @@ CPython implementation detail.</p>
 <p>The practical difference between the two is that in <em>lexical</em> definitions,
 all whitespace is significant.
 The lexical analyzer <a href="lexical_analysis.html#whitespace">discards</a> all whitespace that is not
-converted to tokens like <a class="reference internal" href="../library/token.html#py:data:token.indent"><code class="xref py data docutils literal">token.INDENT</code></a> or <a class="reference internal" href="../library/token.html#py:data:token.newline"><code class="xref py data docutils literal">NEWLINE</code></a>.
+converted to tokens like <a class="reference internal" href="../library/token.html#py:data:token.INDENT"><code class="xref py data docutils literal">token.INDENT</code></a> or <a class="reference internal" href="../library/token.html#py:data:token.NEWLINE"><code class="xref py data docutils literal">NEWLINE</code></a>.
 <em>Syntactic</em> definitions then use these tokens, rather than source characters.</p>
 <p>This documentation uses the same BNF grammar for both styles of definitions.
 All uses of BNF in the next chapter (<a href="lexical_analysis.html#lexical">Lexical analysis</a>) are lexical definitions;

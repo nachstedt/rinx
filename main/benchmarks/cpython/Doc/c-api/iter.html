@@ -238,14 +238,14 @@
 <h1 id="iterator-protocol">Iterator Protocol</h1>
 <p>There are two functions specifically for working with iterators.</p>
 <dl class="c function">
-  <dt id="c:function:pyiter_check"><code class="sig-name">int PyIter_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyIter_Check"><code class="sig-name">int PyIter_Check(PyObject *o)</code></dt>
   <dd><p>Return non-zero if the object <em>o</em> can be safely passed to
-<a class="reference internal" href="iter.html#c:function:pyiter_nextitem"><code class="xref c function docutils literal">PyIter_NextItem</code></a> and <code>0</code> otherwise.
+<a class="reference internal" href="iter.html#c:function:PyIter_NextItem"><code class="xref c function docutils literal">PyIter_NextItem</code></a> and <code>0</code> otherwise.
 This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyaiter_check"><code class="sig-name">int PyAIter_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyAIter_Check"><code class="sig-name">int PyAIter_Check(PyObject *o)</code></dt>
   <dd><p>Return non-zero if the object <em>o</em> provides the <a href="#" class="broken-link"><code class="xref py class docutils literal">AsyncIterator</code></a>
 protocol, and <code>0</code> otherwise.  This function always succeeds.</p>
 <div class="versionadded">
@@ -254,7 +254,7 @@ protocol, and <code>0</code> otherwise.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyiter_nextitem"><code class="sig-name">int PyIter_NextItem(PyObject *iter, PyObject **item)</code></dt>
+  <dt id="c:function:PyIter_NextItem"><code class="sig-name">int PyIter_NextItem(PyObject *iter, PyObject **item)</code></dt>
   <dd><p>Return <code>1</code> and set <em>item</em> to a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> of the
 next value of the iterator <em>iter</em> on success.
 Return <code>0</code> and set <em>item</em> to <code>NULL</code> if there are no remaining values.
@@ -265,27 +265,27 @@ Return <code>-1</code>, set <em>item</em> to <code>NULL</code> and set an except
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyiter_next"><code class="sig-name">PyObject* PyIter_Next(PyObject *o)</code></dt>
+  <dt id="c:function:PyIter_Next"><code class="sig-name">PyObject* PyIter_Next(PyObject *o)</code></dt>
   <dd><p>This is an older version of <code class="xref c function docutils literal">PyIter_NextItem</code>,
 which is retained for backwards compatibility.
-Prefer <a class="reference internal" href="iter.html#c:function:pyiter_nextitem"><code class="xref c function docutils literal">PyIter_NextItem</code></a>.</p>
+Prefer <a class="reference internal" href="iter.html#c:function:PyIter_NextItem"><code class="xref c function docutils literal">PyIter_NextItem</code></a>.</p>
 <p>Return the next value from the iterator <em>o</em>.  The object must be an iterator
-according to <a class="reference internal" href="iter.html#c:function:pyiter_check"><code class="xref c function docutils literal">PyIter_Check</code></a> (it is up to the caller to check this).
+according to <a class="reference internal" href="iter.html#c:function:PyIter_Check"><code class="xref c function docutils literal">PyIter_Check</code></a> (it is up to the caller to check this).
 If there are no remaining values, returns <code>NULL</code> with no exception set.
 If an error occurs while retrieving the item, returns <code>NULL</code> and passes
 along the exception.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:pysendresult"><code class="sig-name">PySendResult</code></dt>
-  <dd><p>The enum value used to represent different results of <a class="reference internal" href="iter.html#c:function:pyiter_send"><code class="xref c function docutils literal">PyIter_Send</code></a>.</p>
+  <dt id="c:type:PySendResult"><code class="sig-name">PySendResult</code></dt>
+  <dd><p>The enum value used to represent different results of <a class="reference internal" href="iter.html#c:function:PyIter_Send"><code class="xref c function docutils literal">PyIter_Send</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyiter_send"><code class="sig-name">PySendResult PyIter_Send(PyObject *iter, PyObject *arg, PyObject **presult)</code></dt>
+  <dt id="c:function:PyIter_Send"><code class="sig-name">PySendResult PyIter_Send(PyObject *iter, PyObject *arg, PyObject **presult)</code></dt>
   <dd><p>Sends the <em>arg</em> value into the iterator <em>iter</em>. Returns:</p>
 <ul>
 <li><p><code>PYGEN_RETURN</code> if iterator returns. Return value is returned via <em>presult</em>.</p>

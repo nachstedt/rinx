@@ -377,31 +377,31 @@
 <a class="reference internal" href="../glossary.html#term-abstract-base-class"><span class="xref std std-term">abstract base classes</span></a> which progressively define
 more operations.  None of the types defined in this module are intended to be instantiated.</p>
 <dl class="py class">
-  <dt id="py:class:numbers.number"><em class="property">class</em> <code class="sig-name">Number</code></dt>
+  <dt id="py:class:numbers.Number"><em class="property">class</em> <code class="sig-name">Number</code></dt>
   <dd><p>The root of the numeric hierarchy. If you just want to check if an argument
 <em>x</em> is a number, without caring what kind, use <code>isinstance(x, Number)</code>.</p>
 </dd>
 </dl>
 <h2 id="the-numeric-tower">The numeric tower</h2>
 <dl class="py class">
-  <dt id="py:class:numbers.complex"><em class="property">class</em> <code class="sig-name">Complex</code></dt>
+  <dt id="py:class:numbers.Complex"><em class="property">class</em> <code class="sig-name">Complex</code></dt>
   <dd><p>Subclasses of this type describe complex numbers and include the operations
 that work on the built-in <a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a> type. These are: conversions to
-<a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a> and <a class="reference internal" href="functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a>, <a class="reference internal" href="numbers.html#py:attribute:numbers.complex.real"><code class="xref py attribute docutils literal">real</code></a>, <a class="reference internal" href="numbers.html#py:attribute:numbers.complex.imag"><code class="xref py attribute docutils literal">imag</code></a>, <code>+</code>,
-<code>-</code>, <code>*</code>, <code>/</code>, <code>**</code>, <a class="reference internal" href="functions.html#py:function:abs"><code class="xref py function docutils literal">abs</code></a>, <a class="reference internal" href="numbers.html#py:method:numbers.complex.conjugate"><code class="xref py method docutils literal">conjugate</code></a>, <code>==</code>, and
+<a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a> and <a class="reference internal" href="functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a>, <a class="reference internal" href="numbers.html#py:attribute:numbers.Complex.real"><code class="xref py attribute docutils literal">real</code></a>, <a class="reference internal" href="numbers.html#py:attribute:numbers.Complex.imag"><code class="xref py attribute docutils literal">imag</code></a>, <code>+</code>,
+<code>-</code>, <code>*</code>, <code>/</code>, <code>**</code>, <a class="reference internal" href="functions.html#py:function:abs"><code class="xref py function docutils literal">abs</code></a>, <a class="reference internal" href="numbers.html#py:method:numbers.Complex.conjugate"><code class="xref py method docutils literal">conjugate</code></a>, <code>==</code>, and
 <code>!=</code>. All except <code>-</code> and <code>!=</code> are abstract.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:numbers.complex.real"><code class="sig-name">real</code></dt>
+  <dt id="py:attribute:numbers.Complex.real"><code class="sig-name">real</code></dt>
   <dd><p>Abstract. Retrieves the real component of this number.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:numbers.complex.imag"><code class="sig-name">imag</code></dt>
+  <dt id="py:attribute:numbers.Complex.imag"><code class="sig-name">imag</code></dt>
   <dd><p>Abstract. Retrieves the imaginary component of this number.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:numbers.complex.conjugate"><em class="property">abstractmethod</em> <code class="sig-name">conjugate()</code></dt>
+  <dt id="py:method:numbers.Complex.conjugate"><em class="property">abstractmethod</em> <code class="sig-name">conjugate()</code></dt>
   <dd><p>Abstract. Returns the complex conjugate. For example, <code>(1+3j).conjugate()
 == (1-3j)</code>.</p>
 </dd>
@@ -409,41 +409,41 @@ that work on the built-in <a class="reference internal" href="functions.html#py:
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:numbers.real"><em class="property">class</em> <code class="sig-name">Real</code></dt>
-  <dd><p>To <a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">Complex</code></a>, <code class="xref py class docutils literal">Real</code> adds the operations that work on real
+  <dt id="py:class:numbers.Real"><em class="property">class</em> <code class="sig-name">Real</code></dt>
+  <dd><p>To <a class="reference internal" href="numbers.html#py:class:numbers.Complex"><code class="xref py class docutils literal">Complex</code></a>, <code class="xref py class docutils literal">Real</code> adds the operations that work on real
 numbers.</p>
 <p>In short, those are: a conversion to <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>, <a class="reference internal" href="math.html#py:function:math.trunc"><code class="xref py function docutils literal">math.trunc</code></a>,
 <a class="reference internal" href="functions.html#py:function:round"><code class="xref py function docutils literal">round</code></a>, <a class="reference internal" href="math.html#py:function:math.floor"><code class="xref py function docutils literal">math.floor</code></a>, <a class="reference internal" href="math.html#py:function:math.ceil"><code class="xref py function docutils literal">math.ceil</code></a>, <a class="reference internal" href="functions.html#py:function:divmod"><code class="xref py function docutils literal">divmod</code></a>, <code>//</code>,
 <code>%</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, and <code>&gt;=</code>.</p>
-<p>Real also provides defaults for <a href="#" class="broken-link"><code class="xref py function docutils literal">complex</code></a>, <a class="reference internal" href="numbers.html#py:attribute:numbers.complex.real"><code class="xref py attribute docutils literal">real</code></a>,
-<a class="reference internal" href="numbers.html#py:attribute:numbers.complex.imag"><code class="xref py attribute docutils literal">imag</code></a>, and <a class="reference internal" href="numbers.html#py:method:numbers.complex.conjugate"><code class="xref py method docutils literal">conjugate</code></a>.</p>
+<p>Real also provides defaults for <a href="#" class="broken-link"><code class="xref py function docutils literal">complex</code></a>, <a class="reference internal" href="numbers.html#py:attribute:numbers.Complex.real"><code class="xref py attribute docutils literal">real</code></a>,
+<a class="reference internal" href="numbers.html#py:attribute:numbers.Complex.imag"><code class="xref py attribute docutils literal">imag</code></a>, and <a class="reference internal" href="numbers.html#py:method:numbers.Complex.conjugate"><code class="xref py method docutils literal">conjugate</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:numbers.rational"><em class="property">class</em> <code class="sig-name">Rational</code></dt>
-  <dd><p>Subtypes <a class="reference internal" href="numbers.html#py:class:numbers.real"><code class="xref py class docutils literal">Real</code></a> and adds <a class="reference internal" href="numbers.html#py:attribute:numbers.rational.numerator"><code class="xref py attribute docutils literal">numerator</code></a> and
-<a class="reference internal" href="numbers.html#py:attribute:numbers.rational.denominator"><code class="xref py attribute docutils literal">denominator</code></a> properties. It also provides a default for
+  <dt id="py:class:numbers.Rational"><em class="property">class</em> <code class="sig-name">Rational</code></dt>
+  <dd><p>Subtypes <a class="reference internal" href="numbers.html#py:class:numbers.Real"><code class="xref py class docutils literal">Real</code></a> and adds <a class="reference internal" href="numbers.html#py:attribute:numbers.Rational.numerator"><code class="xref py attribute docutils literal">numerator</code></a> and
+<a class="reference internal" href="numbers.html#py:attribute:numbers.Rational.denominator"><code class="xref py attribute docutils literal">denominator</code></a> properties. It also provides a default for
 <a href="#" class="broken-link"><code class="xref py function docutils literal">float</code></a>.</p>
-<p>The <a class="reference internal" href="numbers.html#py:attribute:numbers.rational.numerator"><code class="xref py attribute docutils literal">numerator</code></a> and <a class="reference internal" href="numbers.html#py:attribute:numbers.rational.denominator"><code class="xref py attribute docutils literal">denominator</code></a> values
-should be instances of <a class="reference internal" href="numbers.html#py:class:numbers.integral"><code class="xref py class docutils literal">Integral</code></a> and should be in lowest terms with
-<a class="reference internal" href="numbers.html#py:attribute:numbers.rational.denominator"><code class="xref py attribute docutils literal">denominator</code></a> positive.</p>
+<p>The <a class="reference internal" href="numbers.html#py:attribute:numbers.Rational.numerator"><code class="xref py attribute docutils literal">numerator</code></a> and <a class="reference internal" href="numbers.html#py:attribute:numbers.Rational.denominator"><code class="xref py attribute docutils literal">denominator</code></a> values
+should be instances of <a class="reference internal" href="numbers.html#py:class:numbers.Integral"><code class="xref py class docutils literal">Integral</code></a> and should be in lowest terms with
+<a class="reference internal" href="numbers.html#py:attribute:numbers.Rational.denominator"><code class="xref py attribute docutils literal">denominator</code></a> positive.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:numbers.rational.numerator"><code class="sig-name">numerator</code></dt>
+  <dt id="py:attribute:numbers.Rational.numerator"><code class="sig-name">numerator</code></dt>
   <dd><p>Abstract.  The numerator of this rational number.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:numbers.rational.denominator"><code class="sig-name">denominator</code></dt>
+  <dt id="py:attribute:numbers.Rational.denominator"><code class="sig-name">denominator</code></dt>
   <dd><p>Abstract.  The denominator of this rational number.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:numbers.integral"><em class="property">class</em> <code class="sig-name">Integral</code></dt>
-  <dd><p>Subtypes <a class="reference internal" href="numbers.html#py:class:numbers.rational"><code class="xref py class docutils literal">Rational</code></a> and adds a conversion to <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.  Provides
-defaults for <a href="#" class="broken-link"><code class="xref py function docutils literal">float</code></a>, <a class="reference internal" href="numbers.html#py:attribute:numbers.rational.numerator"><code class="xref py attribute docutils literal">numerator</code></a>, and
-<a class="reference internal" href="numbers.html#py:attribute:numbers.rational.denominator"><code class="xref py attribute docutils literal">denominator</code></a>.  Adds abstract methods for <a class="reference internal" href="functions.html#py:function:pow"><code class="xref py function docutils literal">pow</code></a> with
+  <dt id="py:class:numbers.Integral"><em class="property">class</em> <code class="sig-name">Integral</code></dt>
+  <dd><p>Subtypes <a class="reference internal" href="numbers.html#py:class:numbers.Rational"><code class="xref py class docutils literal">Rational</code></a> and adds a conversion to <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.  Provides
+defaults for <a href="#" class="broken-link"><code class="xref py function docutils literal">float</code></a>, <a class="reference internal" href="numbers.html#py:attribute:numbers.Rational.numerator"><code class="xref py attribute docutils literal">numerator</code></a>, and
+<a class="reference internal" href="numbers.html#py:attribute:numbers.Rational.denominator"><code class="xref py attribute docutils literal">denominator</code></a>.  Adds abstract methods for <a class="reference internal" href="functions.html#py:function:pow"><code class="xref py function docutils literal">pow</code></a> with
 modulus and bit-string operations: <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>&amp;</code>, <code>^</code>, <code>|</code>,
 <code>~</code>.</p>
 </dd>
@@ -451,7 +451,7 @@ modulus and bit-string operations: <code>&lt;&lt;</code>, <code>&gt;&gt;</code>,
 <h2 id="notes-for-type-implementers">Notes for type implementers</h2>
 <p>Implementers should be careful to make equal numbers equal and hash
 them to the same values. This may be subtle if there are two different
-extensions of the real numbers. For example, <a class="reference internal" href="fractions.html#py:class:fractions.fraction"><code class="xref py class docutils literal">fractions.Fraction</code></a>
+extensions of the real numbers. For example, <a class="reference internal" href="fractions.html#py:class:fractions.Fraction"><code class="xref py class docutils literal">fractions.Fraction</code></a>
 implements <a class="reference internal" href="functions.html#py:function:hash"><code class="xref py function docutils literal">hash</code></a> as follows:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__hash__</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -472,8 +472,8 @@ implements <a class="reference internal" href="functions.html#py:function:hash">
 <h3 id="adding-more-numeric-abcs">Adding More Numeric ABCs</h3>
 <p>There are, of course, more possible ABCs for numbers, and this would
 be a poor hierarchy if it precluded the possibility of adding
-those. You can add <code>MyFoo</code> between <a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">Complex</code></a> and
-<a class="reference internal" href="numbers.html#py:class:numbers.real"><code class="xref py class docutils literal">Real</code></a> with:</p>
+those. You can add <code>MyFoo</code> between <a class="reference internal" href="numbers.html#py:class:numbers.Complex"><code class="xref py class docutils literal">Complex</code></a> and
+<a class="reference internal" href="numbers.html#py:class:numbers.Real"><code class="xref py class docutils literal">Real</code></a> with:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">MyFoo</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">Complex</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span> <span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">MyFoo</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">register</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Real</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -482,7 +482,7 @@ those. You can add <code>MyFoo</code> between <a class="reference internal" href
 <p>We want to implement the arithmetic operations so that mixed-mode
 operations either call an implementation whose author knew about the
 types of both arguments, or convert both to the nearest built in type
-and do the operation there. For subtypes of <a class="reference internal" href="numbers.html#py:class:numbers.integral"><code class="xref py class docutils literal">Integral</code></a>, this
+and do the operation there. For subtypes of <a class="reference internal" href="numbers.html#py:class:numbers.Integral"><code class="xref py class docutils literal">Integral</code></a>, this
 means that <a class="reference internal" href="../reference/datamodel.html#py:method:object.__add__"><code class="xref py method docutils literal">__add__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__radd__"><code class="xref py method docutils literal">__radd__</code></a> should be
 defined as:</p>
 <div class="highlight hl-code"><pre>
@@ -510,10 +510,10 @@ defined as:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-conditional hl-else hl-python"><span class="hl-keyword hl-control hl-conditional hl-else hl-python">else</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-else hl-python">:</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-constant hl-language hl-python">NotImplemented</span></span></pre></div>
 <p>There are 5 different cases for a mixed-type operation on subclasses
-of <a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">Complex</code></a>. I'll refer to all of the above code that doesn't
+of <a class="reference internal" href="numbers.html#py:class:numbers.Complex"><code class="xref py class docutils literal">Complex</code></a>. I'll refer to all of the above code that doesn't
 refer to <code>MyIntegral</code> and <code>OtherTypeIKnowAbout</code> as
 "boilerplate". <code>a</code> will be an instance of <code>A</code>, which is a subtype
-of <a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">Complex</code></a> (<code>a : A &lt;: Complex</code>), and <code>b : B &lt;:
+of <a class="reference internal" href="numbers.html#py:class:numbers.Complex"><code class="xref py class docutils literal">Complex</code></a> (<code>a : A &lt;: Complex</code>), and <code>b : B &lt;:
 Complex</code>. I'll consider <code>a + b</code>:</p>
 <ol class="arabic period">
 <li><p>If <code>A</code> defines an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__add__"><code class="xref py method docutils literal">__add__</code></a> which accepts <code>b</code>, all is
@@ -522,7 +522,7 @@ well.</p>
 <li><p>If <code>A</code> falls back to the boilerplate code, and it were to
 return a value from <a class="reference internal" href="../reference/datamodel.html#py:method:object.__add__"><code class="xref py method docutils literal">__add__</code></a>, we'd miss the possibility
 that <code>B</code> defines a more intelligent <a class="reference internal" href="../reference/datamodel.html#py:method:object.__radd__"><code class="xref py method docutils literal">__radd__</code></a>, so the
-boilerplate should return <a class="reference internal" href="constants.html#py:data:notimplemented"><code class="xref py data docutils literal">NotImplemented</code></a> from
+boilerplate should return <a class="reference internal" href="constants.html#py:data:NotImplemented"><code class="xref py data docutils literal">NotImplemented</code></a> from
 <code class="xref py method docutils literal">__add__</code>. (Or <code>A</code> may not implement <code class="xref py method docutils literal">__add__</code> at
 all.)</p>
 </li>
@@ -536,7 +536,7 @@ should live.</p>
 <li><p>If <code>B &lt;: A</code>, Python tries <code>B.__radd__</code> before
 <code>A.__add__</code>. This is ok, because it was implemented with
 knowledge of <code>A</code>, so it can handle those instances before
-delegating to <a class="reference internal" href="functions.html#py:class:complex"><code class="xref py class docutils literal">Complex</code></a>.</p>
+delegating to <a class="reference internal" href="numbers.html#py:class:numbers.Complex"><code class="xref py class docutils literal">Complex</code></a>.</p>
 </li>
 </ol>
 <p>If <code>A &lt;: Complex</code> and <code>B &lt;: Real</code> without sharing any other knowledge,
@@ -546,7 +546,7 @@ in <a class="reference internal" href="functions.html#py:class:complex"><code cl
 <p>Because most of the operations on any given type will be very similar,
 it can be useful to define a helper function which generates the
 forward and reverse instances of any given operator. For example,
-<a class="reference internal" href="fractions.html#py:class:fractions.fraction"><code class="xref py class docutils literal">fractions.Fraction</code></a> uses:</p>
+<a class="reference internal" href="fractions.html#py:class:fractions.Fraction"><code class="xref py class docutils literal">fractions.Fraction</code></a> uses:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">_operator_fallbacks</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">monomorphic_operator</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">fallback_operator</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">forward</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">a</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">b</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>

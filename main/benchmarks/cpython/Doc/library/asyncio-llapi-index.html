@@ -671,27 +671,27 @@ a <a class="reference internal" href="concurrent.futures.html#py:module:concurre
 <tr>
 <td><p><a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_future"><code class="xref py method docutils literal">loop.create_future</code></a></p>
 </td>
-<td><p>Create a <a class="reference internal" href="asyncio-future.html#py:class:asyncio.future"><code class="xref py class docutils literal">Future</code></a> object.</p>
+<td><p>Create a <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a> object.</p>
 </td>
 </tr>
 <tr>
 <td><p><a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_task"><code class="xref py method docutils literal">loop.create_task</code></a></p>
 </td>
-<td><p>Schedule coroutine as a <a class="reference internal" href="asyncio-task.html#py:class:asyncio.task"><code class="xref py class docutils literal">Task</code></a>.</p>
+<td><p>Schedule coroutine as a <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a>.</p>
 </td>
 </tr>
 <tr>
 <td><p><a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.set_task_factory"><code class="xref py method docutils literal">loop.set_task_factory</code></a></p>
 </td>
 <td><p>Set a factory used by <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_task"><code class="xref py method docutils literal">loop.create_task</code></a> to
-create <a class="reference internal" href="asyncio-task.html#py:class:asyncio.task"><code class="xref py class docutils literal">Tasks</code></a>.</p>
+create <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Tasks</code></a>.</p>
 </td>
 </tr>
 <tr>
 <td><p><a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.get_task_factory"><code class="xref py method docutils literal">loop.get_task_factory</code></a></p>
 </td>
 <td><p>Get the factory <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_task"><code class="xref py method docutils literal">loop.create_task</code></a> uses
-to create <a class="reference internal" href="asyncio-task.html#py:class:asyncio.task"><code class="xref py class docutils literal">Tasks</code></a>.</p>
+to create <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Tasks</code></a>.</p>
 </td>
 </tr>
 </tbody>
@@ -998,31 +998,31 @@ pair.</p>
 </colgroup>
 <tbody>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.basetransport.close"><code class="xref py method docutils literal">transport.close()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseTransport.close"><code class="xref py method docutils literal">transport.close()</code></a></p>
 </td>
 <td><p>Close the transport.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.basetransport.is_closing"><code class="xref py method docutils literal">transport.is_closing()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseTransport.is_closing"><code class="xref py method docutils literal">transport.is_closing()</code></a></p>
 </td>
 <td><p>Return <code>True</code> if the transport is closing or is closed.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.basetransport.get_extra_info"><code class="xref py method docutils literal">transport.get_extra_info()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseTransport.get_extra_info"><code class="xref py method docutils literal">transport.get_extra_info()</code></a></p>
 </td>
 <td><p>Request for information about the transport.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.basetransport.set_protocol"><code class="xref py method docutils literal">transport.set_protocol()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseTransport.set_protocol"><code class="xref py method docutils literal">transport.set_protocol()</code></a></p>
 </td>
 <td><p>Set a new protocol.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.basetransport.get_protocol"><code class="xref py method docutils literal">transport.get_protocol()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseTransport.get_protocol"><code class="xref py method docutils literal">transport.get_protocol()</code></a></p>
 </td>
 <td><p>Return the current protocol.</p>
 </td>
@@ -1044,19 +1044,19 @@ pipes, etc).  Returned from methods like
 </colgroup>
 <tbody>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.readtransport.is_reading"><code class="xref py method docutils literal">transport.is_reading()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.ReadTransport.is_reading"><code class="xref py method docutils literal">transport.is_reading()</code></a></p>
 </td>
 <td><p>Return <code>True</code> if the transport is receiving.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.readtransport.pause_reading"><code class="xref py method docutils literal">transport.pause_reading()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.ReadTransport.pause_reading"><code class="xref py method docutils literal">transport.pause_reading()</code></a></p>
 </td>
 <td><p>Pause receiving.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.readtransport.resume_reading"><code class="xref py method docutils literal">transport.resume_reading()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.ReadTransport.resume_reading"><code class="xref py method docutils literal">transport.resume_reading()</code></a></p>
 </td>
 <td><p>Resume receiving.</p>
 </td>
@@ -1078,49 +1078,49 @@ pipes, etc).  Returned from methods like
 </colgroup>
 <tbody>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.writetransport.write"><code class="xref py method docutils literal">transport.write()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.write"><code class="xref py method docutils literal">transport.write()</code></a></p>
 </td>
 <td><p>Write data to the transport.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.writetransport.writelines"><code class="xref py method docutils literal">transport.writelines()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.writelines"><code class="xref py method docutils literal">transport.writelines()</code></a></p>
 </td>
 <td><p>Write buffers to the transport.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.writetransport.can_write_eof"><code class="xref py method docutils literal">transport.can_write_eof()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.can_write_eof"><code class="xref py method docutils literal">transport.can_write_eof()</code></a></p>
 </td>
-<td><p>Return <a class="reference internal" href="constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a> if the transport supports sending EOF.</p>
+<td><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the transport supports sending EOF.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.writetransport.write_eof"><code class="xref py method docutils literal">transport.write_eof()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.write_eof"><code class="xref py method docutils literal">transport.write_eof()</code></a></p>
 </td>
 <td><p>Close and send EOF after flushing buffered data.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.writetransport.abort"><code class="xref py method docutils literal">transport.abort()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.abort"><code class="xref py method docutils literal">transport.abort()</code></a></p>
 </td>
 <td><p>Close the transport immediately.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.writetransport.get_write_buffer_size"><code class="xref py method docutils literal">transport.get_write_buffer_size()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.get_write_buffer_size"><code class="xref py method docutils literal">transport.get_write_buffer_size()</code></a></p>
 </td>
 <td><p>Return the current size of the output buffer.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.writetransport.get_write_buffer_limits"><code class="xref py method docutils literal">transport.get_write_buffer_limits()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.get_write_buffer_limits"><code class="xref py method docutils literal">transport.get_write_buffer_limits()</code></a></p>
 </td>
 <td><p>Return high and low water marks for write flow control.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.writetransport.set_write_buffer_limits"><code class="xref py method docutils literal">transport.set_write_buffer_limits()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.set_write_buffer_limits"><code class="xref py method docutils literal">transport.set_write_buffer_limits()</code></a></p>
 </td>
 <td><p>Set new high and low water marks for write flow control.</p>
 </td>
@@ -1139,13 +1139,13 @@ pipes, etc).  Returned from methods like
 </colgroup>
 <tbody>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.datagramtransport.sendto"><code class="xref py method docutils literal">transport.sendto()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.DatagramTransport.sendto"><code class="xref py method docutils literal">transport.sendto()</code></a></p>
 </td>
 <td><p>Send data to the remote peer.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.datagramtransport.abort"><code class="xref py method docutils literal">transport.abort()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.DatagramTransport.abort"><code class="xref py method docutils literal">transport.abort()</code></a></p>
 </td>
 <td><p>Close the transport immediately.</p>
 </td>
@@ -1166,44 +1166,44 @@ Returned by <a class="reference internal" href="asyncio-eventloop.html#py:method
 </colgroup>
 <tbody>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.subprocesstransport.get_pid"><code class="xref py method docutils literal">transport.get_pid()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessTransport.get_pid"><code class="xref py method docutils literal">transport.get_pid()</code></a></p>
 </td>
 <td><p>Return the subprocess process id.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.subprocesstransport.get_pipe_transport"><code class="xref py method docutils literal">transport.get_pipe_transport()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessTransport.get_pipe_transport"><code class="xref py method docutils literal">transport.get_pipe_transport()</code></a></p>
 </td>
 <td><p>Return the transport for the requested communication pipe
 (<em>stdin</em>, <em>stdout</em>, or <em>stderr</em>).</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.subprocesstransport.get_returncode"><code class="xref py method docutils literal">transport.get_returncode()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessTransport.get_returncode"><code class="xref py method docutils literal">transport.get_returncode()</code></a></p>
 </td>
 <td><p>Return the subprocess return code.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.subprocesstransport.kill"><code class="xref py method docutils literal">transport.kill()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessTransport.kill"><code class="xref py method docutils literal">transport.kill()</code></a></p>
 </td>
 <td><p>Kill the subprocess.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.subprocesstransport.send_signal"><code class="xref py method docutils literal">transport.send_signal()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessTransport.send_signal"><code class="xref py method docutils literal">transport.send_signal()</code></a></p>
 </td>
 <td><p>Send a signal to the subprocess.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.subprocesstransport.terminate"><code class="xref py method docutils literal">transport.terminate()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessTransport.terminate"><code class="xref py method docutils literal">transport.terminate()</code></a></p>
 </td>
 <td><p>Stop the subprocess.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.subprocesstransport.close"><code class="xref py method docutils literal">transport.close()</code></a></p>
+<td><p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessTransport.close"><code class="xref py method docutils literal">transport.close()</code></a></p>
 </td>
 <td><p>Kill the subprocess and close all pipes.</p>
 </td>
@@ -1219,25 +1219,25 @@ Returned by <a class="reference internal" href="asyncio-eventloop.html#py:method
 </colgroup>
 <tbody>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.baseprotocol.connection_made"><code class="xref py method docutils literal">connection_made()</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.connection_made"><code class="xref py method docutils literal">connection_made()</code></a></p>
 </td>
 <td><p>Called when a connection is made.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.baseprotocol.connection_lost"><code class="xref py method docutils literal">connection_lost()</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.connection_lost"><code class="xref py method docutils literal">connection_lost()</code></a></p>
 </td>
 <td><p>Called when the connection is lost or closed.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.baseprotocol.pause_writing"><code class="xref py method docutils literal">pause_writing()</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.pause_writing"><code class="xref py method docutils literal">pause_writing()</code></a></p>
 </td>
 <td><p>Called when the transport's buffer goes over the high water mark.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.baseprotocol.resume_writing"><code class="xref py method docutils literal">resume_writing()</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.resume_writing"><code class="xref py method docutils literal">resume_writing()</code></a></p>
 </td>
 <td><p>Called when the transport's buffer drains below the low water mark.</p>
 </td>
@@ -1255,13 +1255,13 @@ Returned by <a class="reference internal" href="asyncio-eventloop.html#py:method
 </colgroup>
 <tbody>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.protocol.data_received"><code class="xref py method docutils literal">data_received()</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.Protocol.data_received"><code class="xref py method docutils literal">data_received()</code></a></p>
 </td>
 <td><p>Called when some data is received.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.protocol.eof_received"><code class="xref py method docutils literal">eof_received()</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.Protocol.eof_received"><code class="xref py method docutils literal">eof_received()</code></a></p>
 </td>
 <td><p>Called when an EOF is received.</p>
 </td>
@@ -1279,19 +1279,19 @@ Returned by <a class="reference internal" href="asyncio-eventloop.html#py:method
 </colgroup>
 <tbody>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.bufferedprotocol.get_buffer"><code class="xref py method docutils literal">get_buffer()</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BufferedProtocol.get_buffer"><code class="xref py method docutils literal">get_buffer()</code></a></p>
 </td>
 <td><p>Called to allocate a new receive buffer.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.bufferedprotocol.buffer_updated"><code class="xref py method docutils literal">buffer_updated()</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BufferedProtocol.buffer_updated"><code class="xref py method docutils literal">buffer_updated()</code></a></p>
 </td>
 <td><p>Called when the buffer was updated with the received data.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.bufferedprotocol.eof_received"><code class="xref py method docutils literal">eof_received()</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BufferedProtocol.eof_received"><code class="xref py method docutils literal">eof_received()</code></a></p>
 </td>
 <td><p>Called when an EOF is received.</p>
 </td>
@@ -1309,16 +1309,16 @@ Returned by <a class="reference internal" href="asyncio-eventloop.html#py:method
 </colgroup>
 <tbody>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.datagramprotocol.datagram_received"><code class="xref py method docutils literal">datagram_received()</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.DatagramProtocol.datagram_received"><code class="xref py method docutils literal">datagram_received()</code></a></p>
 </td>
 <td><p>Called when a datagram is received.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.datagramprotocol.error_received"><code class="xref py method docutils literal">error_received()</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.DatagramProtocol.error_received"><code class="xref py method docutils literal">error_received()</code></a></p>
 </td>
 <td><p>Called when a previous send or receive operation raises an
-<a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py class docutils literal">OSError</code></a>.</p>
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py class docutils literal">OSError</code></a>.</p>
 </td>
 </tr>
 </tbody>
@@ -1334,25 +1334,25 @@ Returned by <a class="reference internal" href="asyncio-eventloop.html#py:method
 </colgroup>
 <tbody>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.subprocessprotocol.pipe_data_received"><code class="xref py method docutils literal">pipe_data_received</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessProtocol.pipe_data_received"><code class="xref py method docutils literal">pipe_data_received</code></a></p>
 </td>
 <td><p>Called when the child process writes data into its
 <em>stdout</em> or <em>stderr</em> pipe.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.subprocessprotocol.pipe_connection_lost"><code class="xref py method docutils literal">pipe_connection_lost</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessProtocol.pipe_connection_lost"><code class="xref py method docutils literal">pipe_connection_lost</code></a></p>
 </td>
 <td><p>Called when one of the pipes communicating with
 the child process is closed.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.subprocessprotocol.process_exited"><code class="xref py method docutils literal">process_exited()</code></a></p>
+<td><p><code>callback</code> <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessProtocol.process_exited"><code class="xref py method docutils literal">process_exited()</code></a></p>
 </td>
 <td><p>Called when the child process has exited. It can be called before
-<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.subprocessprotocol.pipe_data_received"><code class="xref py method docutils literal">pipe_data_received</code></a> and
-<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.subprocessprotocol.pipe_connection_lost"><code class="xref py method docutils literal">pipe_connection_lost</code></a> methods.</p>
+<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessProtocol.pipe_data_received"><code class="xref py method docutils literal">pipe_data_received</code></a> and
+<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessProtocol.pipe_connection_lost"><code class="xref py method docutils literal">pipe_connection_lost</code></a> methods.</p>
 </td>
 </tr>
 </tbody>
@@ -1385,7 +1385,7 @@ details.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-policy.html#py:class:asyncio.abstracteventlooppolicy"><code class="xref py class docutils literal">AbstractEventLoopPolicy</code></a></p>
+<td><p><a class="reference internal" href="asyncio-policy.html#py:class:asyncio.AbstractEventLoopPolicy"><code class="xref py class docutils literal">AbstractEventLoopPolicy</code></a></p>
 </td>
 <td><p>Base class for policy objects.</p>
 </td>

@@ -268,48 +268,48 @@
       
       <a id="bytesobjects"></a>
 <h1 id="bytes-objects">Bytes Objects</h1>
-<p>These functions raise <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> when expecting a bytes parameter and
+<p>These functions raise <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> when expecting a bytes parameter and
 called with a non-bytes parameter.</p>
 <span id="index-0"></span>
 <dl class="c type">
-  <dt id="c:type:pybytesobject"><code class="sig-name">PyBytesObject</code></dt>
-  <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:pyobject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python bytes object.</p>
+  <dt id="c:type:PyBytesObject"><code class="sig-name">PyBytesObject</code></dt>
+  <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python bytes object.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pybytes_type"><code class="sig-name">PyTypeObject PyBytes_Type</code></dt>
-  <dd><p>This instance of <a class="reference internal" href="type.html#c:type:pytypeobject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python bytes type; it
+  <dt id="c:member:PyBytes_Type"><code class="sig-name">PyTypeObject PyBytes_Type</code></dt>
+  <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python bytes type; it
 is the same object as <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_check"><code class="sig-name">int PyBytes_Check(PyObject *o)</code></dt>
+  <dt id="c:function:PyBytes_Check"><code class="sig-name">int PyBytes_Check(PyObject *o)</code></dt>
   <dd><p>Return true if the object <em>o</em> is a bytes object or an instance of a subtype
 of the bytes type.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_checkexact"><code class="sig-name">int PyBytes_CheckExact(PyObject *o)</code></dt>
+  <dt id="c:function:PyBytes_CheckExact"><code class="sig-name">int PyBytes_CheckExact(PyObject *o)</code></dt>
   <dd><p>Return true if the object <em>o</em> is a bytes object, but not an instance of a
 subtype of the bytes type.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_fromstring"><code class="sig-name">PyObject* PyBytes_FromString(const char *v)</code></dt>
+  <dt id="c:function:PyBytes_FromString"><code class="sig-name">PyObject* PyBytes_FromString(const char *v)</code></dt>
   <dd><p>Return a new bytes object with a copy of the string <em>v</em> as value on success,
 and <code>NULL</code> on failure.  The parameter <em>v</em> must not be <code>NULL</code>; it will not be
 checked.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_fromstringandsize"><code class="sig-name">PyObject* PyBytes_FromStringAndSize(const char *v, Py_ssize_t len)</code></dt>
+  <dt id="c:function:PyBytes_FromStringAndSize"><code class="sig-name">PyObject* PyBytes_FromStringAndSize(const char *v, Py_ssize_t len)</code></dt>
   <dd><p>Return a new bytes object with a copy of the string <em>v</em> as value and length
 <em>len</em> on success, and <code>NULL</code> on failure.  If <em>v</em> is <code>NULL</code>, the contents of
 the bytes object are uninitialized.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_fromformat"><code class="sig-name">PyObject* PyBytes_FromFormat(const char *format, ...)</code></dt>
+  <dt id="c:function:PyBytes_FromFormat"><code class="sig-name">PyObject* PyBytes_FromFormat(const char *format, ...)</code></dt>
   <dd><p>Take a C <a href="#" class="broken-link"><code class="xref c function docutils literal">printf</code></a>-style <em>format</em> string and a variable number of
 arguments, calculate the size of the resulting Python bytes object and return
 a bytes object with the values formatted into it.  The variable arguments
@@ -387,7 +387,7 @@ represented as a C int.</p>
 <tr>
 <td><p><code>%zd</code></p>
 </td>
-<td><p><a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a></p>
+<td><p><a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a></p>
 </td>
 <td><p>Equivalent to
 <code>printf("%zd")</code>. [1]_</p>
@@ -450,67 +450,67 @@ copied as-is to the result object, and any extra arguments discarded.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_fromformatv"><code class="sig-name">PyObject* PyBytes_FromFormatV(const char *format, va_list vargs)</code></dt>
-  <dd><p>Identical to <a class="reference internal" href="bytes.html#c:function:pybytes_fromformat"><code class="xref c function docutils literal">PyBytes_FromFormat</code></a> except that it takes exactly two
+  <dt id="c:function:PyBytes_FromFormatV"><code class="sig-name">PyObject* PyBytes_FromFormatV(const char *format, va_list vargs)</code></dt>
+  <dd><p>Identical to <a class="reference internal" href="bytes.html#c:function:PyBytes_FromFormat"><code class="xref c function docutils literal">PyBytes_FromFormat</code></a> except that it takes exactly two
 arguments.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_fromobject"><code class="sig-name">PyObject* PyBytes_FromObject(PyObject *o)</code></dt>
+  <dt id="c:function:PyBytes_FromObject"><code class="sig-name">PyObject* PyBytes_FromObject(PyObject *o)</code></dt>
   <dd><p>Return the bytes representation of object <em>o</em> that implements the buffer
 protocol.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_size"><code class="sig-name">Py_ssize_t PyBytes_Size(PyObject *o)</code></dt>
+  <dt id="c:function:PyBytes_Size"><code class="sig-name">Py_ssize_t PyBytes_Size(PyObject *o)</code></dt>
   <dd><p>Return the length of the bytes in bytes object <em>o</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_get_size"><code class="sig-name">Py_ssize_t PyBytes_GET_SIZE(PyObject *o)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="bytes.html#c:function:pybytes_size"><code class="xref c function docutils literal">PyBytes_Size</code></a>, but without error checking.</p>
+  <dt id="c:function:PyBytes_GET_SIZE"><code class="sig-name">Py_ssize_t PyBytes_GET_SIZE(PyObject *o)</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="bytes.html#c:function:PyBytes_Size"><code class="xref c function docutils literal">PyBytes_Size</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_asstring"><code class="sig-name">char* PyBytes_AsString(PyObject *o)</code></dt>
+  <dt id="c:function:PyBytes_AsString"><code class="sig-name">char* PyBytes_AsString(PyObject *o)</code></dt>
   <dd><p>Return a pointer to the contents of <em>o</em>.  The pointer
 refers to the internal buffer of <em>o</em>, which consists of <code>len(o) + 1</code>
 bytes.  The last byte in the buffer is always null, regardless of
 whether there are any other null bytes.  The data must not be
 modified in any way, unless the object was just created using
 <code>PyBytes_FromStringAndSize(NULL, size)</code>. It must not be deallocated.  If
-<em>o</em> is not a bytes object at all, <a class="reference internal" href="bytes.html#c:function:pybytes_asstring"><code class="xref c function docutils literal">PyBytes_AsString</code></a> returns <code>NULL</code>
-and raises <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
+<em>o</em> is not a bytes object at all, <a class="reference internal" href="bytes.html#c:function:PyBytes_AsString"><code class="xref c function docutils literal">PyBytes_AsString</code></a> returns <code>NULL</code>
+and raises <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_as_string"><code class="sig-name">char* PyBytes_AS_STRING(PyObject *string)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="bytes.html#c:function:pybytes_asstring"><code class="xref c function docutils literal">PyBytes_AsString</code></a>, but without error checking.</p>
+  <dt id="c:function:PyBytes_AS_STRING"><code class="sig-name">char* PyBytes_AS_STRING(PyObject *string)</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="bytes.html#c:function:PyBytes_AsString"><code class="xref c function docutils literal">PyBytes_AsString</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_asstringandsize"><code class="sig-name">int PyBytes_AsStringAndSize(PyObject *obj, char **buffer, Py_ssize_t *length)</code></dt>
+  <dt id="c:function:PyBytes_AsStringAndSize"><code class="sig-name">int PyBytes_AsStringAndSize(PyObject *obj, char **buffer, Py_ssize_t *length)</code></dt>
   <dd><p>Return the null-terminated contents of the object <em>obj</em>
 through the output variables <em>buffer</em> and <em>length</em>.
 Returns <code>0</code> on success.</p>
 <p>If <em>length</em> is <code>NULL</code>, the bytes object
 may not contain embedded null bytes;
-if it does, the function returns <code>-1</code> and a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
+if it does, the function returns <code>-1</code> and a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
 <p>The buffer refers to an internal buffer of <em>obj</em>, which includes an
 additional null byte at the end (not counted in <em>length</em>).  The data
 must not be modified in any way, unless the object was just created using
 <code>PyBytes_FromStringAndSize(NULL, size)</code>.  It must not be deallocated.  If
-<em>obj</em> is not a bytes object at all, <a class="reference internal" href="bytes.html#c:function:pybytes_asstringandsize"><code class="xref c function docutils literal">PyBytes_AsStringAndSize</code></a>
-returns <code>-1</code> and raises <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
+<em>obj</em> is not a bytes object at all, <a class="reference internal" href="bytes.html#c:function:PyBytes_AsStringAndSize"><code class="xref c function docutils literal">PyBytes_AsStringAndSize</code></a>
+returns <code>-1</code> and raises <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p>Previously, <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> was raised when embedded null bytes were
+<p>Previously, <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> was raised when embedded null bytes were
 encountered in the bytes object.</p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_concat"><code class="sig-name">void PyBytes_Concat(PyObject **bytes, PyObject *newpart)</code></dt>
+  <dt id="c:function:PyBytes_Concat"><code class="sig-name">void PyBytes_Concat(PyObject **bytes, PyObject *newpart)</code></dt>
   <dd><p>Create a new bytes object in <em>*bytes</em> containing the contents of <em>newpart</em>
 appended to <em>bytes</em>; the caller will own the new reference.  The reference to
 the old value of <em>bytes</em> will be stolen.  If the new object cannot be
@@ -519,18 +519,18 @@ of <em>*bytes</em> will be set to <code>NULL</code>; the appropriate exception w
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_concatanddel"><code class="sig-name">void PyBytes_ConcatAndDel(PyObject **bytes, PyObject *newpart)</code></dt>
+  <dt id="c:function:PyBytes_ConcatAndDel"><code class="sig-name">void PyBytes_ConcatAndDel(PyObject **bytes, PyObject *newpart)</code></dt>
   <dd><p>Create a new bytes object in <em>*bytes</em> containing the contents of <em>newpart</em>
 appended to <em>bytes</em>.  This version releases the <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>
 to <em>newpart</em> (i.e. decrements its reference count).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_join"><code class="sig-name">PyObject* PyBytes_Join(PyObject *sep, PyObject *iterable)</code></dt>
+  <dt id="c:function:PyBytes_Join"><code class="sig-name">PyObject* PyBytes_Join(PyObject *sep, PyObject *iterable)</code></dt>
   <dd><p>Similar to <code>sep.join(iterable)</code> in Python.</p>
 <p><em>sep</em> must be Python <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.
-(Note that <a class="reference internal" href="unicode.html#c:function:pyunicode_join"><code class="xref c function docutils literal">PyUnicode_Join</code></a> accepts <code>NULL</code> separator and treats
-it as a space, whereas <a class="reference internal" href="bytes.html#c:function:pybytes_join"><code class="xref c function docutils literal">PyBytes_Join</code></a> doesn't accept <code>NULL</code>
+(Note that <a class="reference internal" href="unicode.html#c:function:PyUnicode_Join"><code class="xref c function docutils literal">PyUnicode_Join</code></a> accepts <code>NULL</code> separator and treats
+it as a space, whereas <a class="reference internal" href="bytes.html#c:function:PyBytes_Join"><code class="xref c function docutils literal">PyBytes_Join</code></a> doesn't accept <code>NULL</code>
 separator.)</p>
 <p><em>iterable</em> must be an iterable object yielding objects that implement the
 <a href="buffer.html#bufferobjects">buffer protocol</a>.</p>
@@ -542,7 +542,7 @@ On error, set an exception and return <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:_pybytes_resize"><code class="sig-name">int _PyBytes_Resize(PyObject **bytes, Py_ssize_t newsize)</code></dt>
+  <dt id="c:function:_PyBytes_Resize"><code class="sig-name">int _PyBytes_Resize(PyObject **bytes, Py_ssize_t newsize)</code></dt>
   <dd><p>Resize a bytes object. <em>newsize</em> will be the new length of the bytes object.
 You can think of it as creating a new bytes object and destroying the old
 one, only more efficiently.
@@ -551,12 +551,12 @@ existing bytes object as an lvalue (it may be written into), and the new size
 desired.  On success, <em>*bytes</em> holds the resized bytes object and <code>0</code> is
 returned; the address in <em>*bytes</em> may differ from its input value.  If the
 reallocation fails, the original bytes object at <em>*bytes</em> is deallocated,
-<em>*bytes</em> is set to <code>NULL</code>, <a class="reference internal" href="../library/exceptions.html#py:exception:memoryerror"><code class="xref py exception docutils literal">MemoryError</code></a> is set, and <code>-1</code> is
+<em>*bytes</em> is set to <code>NULL</code>, <a class="reference internal" href="../library/exceptions.html#py:exception:MemoryError"><code class="xref py exception docutils literal">MemoryError</code></a> is set, and <code>-1</code> is
 returned.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_repr"><code class="sig-name">PyObject *PyBytes_Repr(PyObject *bytes, int smartquotes)</code></dt>
+  <dt id="c:function:PyBytes_Repr"><code class="sig-name">PyObject *PyBytes_Repr(PyObject *bytes, int smartquotes)</code></dt>
   <dd><p>Get the string representation of <em>bytes</em>. This function is currently used to
 implement <code class="xref py method docutils literal">bytes.__repr__</code> in Python.</p>
 <p>This function does not do type checking; it is undefined behavior to pass
@@ -572,7 +572,7 @@ returns <code>NULL</code> with an exception set.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybytes_decodeescape"><code class="sig-name">PyObject *PyBytes_DecodeEscape(const char *s, Py_ssize_t len, const char *errors, Py_ssize_t unicode, const char *recode_encoding)</code></dt>
+  <dt id="c:function:PyBytes_DecodeEscape"><code class="sig-name">PyObject *PyBytes_DecodeEscape(const char *s, Py_ssize_t len, const char *errors, Py_ssize_t unicode, const char *recode_encoding)</code></dt>
   <dd><p>Unescape a backslash-escaped string <em>s</em>. <em>s</em> must not be <code>NULL</code>.
 <em>len</em> must be the size of <em>s</em>.</p>
 <p><em>errors</em> must be one of <code>"strict"</code>, <code>"replace"</code>, or <code>"ignore"</code>. If

@@ -109,10 +109,10 @@
 <ul>
 <li><p><a class="reference internal" href="../library/collections.abc.html#py:module:collections.abc" title="collections.abc: Abstract base classes for containers"><code class="xref py module docutils literal">collections.abc</code></a>:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.bytestring"><code class="xref py class docutils literal">collections.abc.ByteString</code></a> is scheduled for removal in Python 3.17.</p>
+<li><p><a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.ByteString"><code class="xref py class docutils literal">collections.abc.ByteString</code></a> is scheduled for removal in Python 3.17.</p>
 <p>Use <code>isinstance(obj, collections.abc.Buffer)</code> to test if <code>obj</code>
 implements the <a href="../c-api/buffer.html#bufferobjects">buffer protocol</a> at runtime. For use
-in type annotations, either use <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.buffer"><code class="xref py class docutils literal">Buffer</code></a> or a union
+in type annotations, either use <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.Buffer"><code class="xref py class docutils literal">Buffer</code></a> or a union
 that explicitly specifies the types your code supports (e.g.,
 <code>bytes | bytearray | memoryview</code>).</p>
 <p><code class="xref py class docutils literal">ByteString</code> was originally intended to be an abstract class that
@@ -135,11 +135,11 @@ but it has been retained for backward compatibility, with removal scheduled for 
 3.17. Users should use documented introspection helpers like <a class="reference internal" href="../library/typing.html#py:function:typing.get_origin"><code class="xref py function docutils literal">typing.get_origin</code></a>
 and <a class="reference internal" href="../library/typing.html#py:function:typing.get_args"><code class="xref py function docutils literal">typing.get_args</code></a> instead of relying on private implementation details.</p>
 </li>
-<li><p><a class="reference internal" href="../library/typing.html#py:class:typing.bytestring"><code class="xref py class docutils literal">typing.ByteString</code></a>, deprecated since Python 3.9, is scheduled for removal in
+<li><p><a class="reference internal" href="../library/typing.html#py:class:typing.ByteString"><code class="xref py class docutils literal">typing.ByteString</code></a>, deprecated since Python 3.9, is scheduled for removal in
 Python 3.17.</p>
 <p>Use <code>isinstance(obj, collections.abc.Buffer)</code> to test if <code>obj</code>
 implements the <a href="../c-api/buffer.html#bufferobjects">buffer protocol</a> at runtime. For use
-in type annotations, either use <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.buffer"><code class="xref py class docutils literal">Buffer</code></a> or a union
+in type annotations, either use <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.Buffer"><code class="xref py class docutils literal">Buffer</code></a> or a union
 that explicitly specifies the types your code supports (e.g.,
 <code>bytes | bytearray | memoryview</code>).</p>
 <p><code class="xref py class docutils literal">ByteString</code> was originally intended to be an abstract class that

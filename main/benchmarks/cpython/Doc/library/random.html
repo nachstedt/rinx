@@ -441,12 +441,12 @@ tested random number generators in existence.  However, being completely
 deterministic, it is not suitable for all purposes, and is completely unsuitable
 for cryptographic purposes.</p>
 <p>The functions supplied by this module are actually bound methods of a hidden
-instance of the <a class="reference internal" href="random.html#py:class:random.random"><code class="xref py class docutils literal">random.Random</code></a> class.  You can instantiate your own
-instances of <a class="reference internal" href="random.html#py:class:random.random"><code class="xref py class docutils literal">Random</code></a> to get generators that don't share state.</p>
-<p>Class <a class="reference internal" href="random.html#py:class:random.random"><code class="xref py class docutils literal">Random</code></a> can also be subclassed if you want to use a different
+instance of the <a class="reference internal" href="random.html#py:class:random.Random"><code class="xref py class docutils literal">random.Random</code></a> class.  You can instantiate your own
+instances of <a class="reference internal" href="random.html#py:class:random.Random"><code class="xref py class docutils literal">Random</code></a> to get generators that don't share state.</p>
+<p>Class <a class="reference internal" href="random.html#py:class:random.Random"><code class="xref py class docutils literal">Random</code></a> can also be subclassed if you want to use a different
 basic generator of your own devising: see the documentation on that class for
 more details.</p>
-<p>The <a class="reference internal" href="random.html#py:module:random" title="random: Generate pseudo-random numbers with various common distributions."><code class="xref py module docutils literal">random</code></a> module also provides the <a class="reference internal" href="random.html#py:class:random.systemrandom"><code class="xref py class docutils literal">SystemRandom</code></a> class which
+<p>The <a class="reference internal" href="random.html#py:module:random" title="random: Generate pseudo-random numbers with various common distributions."><code class="xref py module docutils literal">random</code></a> module also provides the <a class="reference internal" href="random.html#py:class:random.SystemRandom"><code class="xref py class docutils literal">SystemRandom</code></a> class which
 uses the system function <a class="reference internal" href="os.html#py:function:os.urandom"><code class="xref py function docutils literal">os.urandom</code></a> to generate random numbers
 from sources provided by the operating system.</p>
 <div class="admonition warning">
@@ -466,10 +466,10 @@ operations.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The global random number generator and instances of <a class="reference internal" href="random.html#py:class:random.random"><code class="xref py class docutils literal">Random</code></a> are thread-safe.
+<p>The global random number generator and instances of <a class="reference internal" href="random.html#py:class:random.Random"><code class="xref py class docutils literal">Random</code></a> are thread-safe.
 However, in the free-threaded build, concurrent calls to the global generator or
-to the same instance of <a class="reference internal" href="random.html#py:class:random.random"><code class="xref py class docutils literal">Random</code></a> may encounter contention and poor performance.
-Consider using separate instances of <a class="reference internal" href="random.html#py:class:random.random"><code class="xref py class docutils literal">Random</code></a> per thread instead.</p>
+to the same instance of <a class="reference internal" href="random.html#py:class:random.Random"><code class="xref py class docutils literal">Random</code></a> may encounter contention and poor performance.
+Consider using separate instances of <a class="reference internal" href="random.html#py:class:random.Random"><code class="xref py class docutils literal">Random</code></a> per thread instead.</p>
 </div>
 <h2 id="bookkeeping-functions">Bookkeeping functions</h2>
 <dl class="py function">
@@ -542,7 +542,7 @@ slightly uneven distributions.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p>Automatic conversion of non-integer types is no longer supported.
 Calls such as <code>randrange(10.0)</code> and <code>randrange(Fraction(10, 1))</code>
-now raise a <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
+now raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -569,13 +569,13 @@ ranges.</p>
 <dl class="py function">
   <dt id="py:function:random.choice"><code class="sig-name">choice(seq)</code></dt>
   <dd><p>Return a random element from the non-empty sequence <em>seq</em>. If <em>seq</em> is empty,
-raises <a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a>.</p>
+raises <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:random.choices"><code class="sig-name">choices(population, weights=None, *, cum_weights=None, k=1)</code></dt>
   <dd><p>Return a <em>k</em> sized list of elements chosen from the <em>population</em> with replacement.
-If the <em>population</em> is empty, raises <a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a>.</p>
+If the <em>population</em> is empty, raises <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a>.</p>
 <p>If a <em>weights</em> sequence is specified, selections are made according to the
 relative weights.  Alternatively, if a <em>cum_weights</em> sequence is given, the
 selections are made according to the cumulative weights (perhaps computed
@@ -586,12 +586,12 @@ cumulative weights before making selections, so supplying the cumulative
 weights saves work.</p>
 <p>If neither <em>weights</em> nor <em>cum_weights</em> are specified, selections are made
 with equal probability.  If a weights sequence is supplied, it must be
-the same length as the <em>population</em> sequence.  It is a <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>
+the same length as the <em>population</em> sequence.  It is a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>
 to specify both <em>weights</em> and <em>cum_weights</em>.</p>
 <p>The <em>weights</em> or <em>cum_weights</em> can use any numeric type that interoperates
 with the <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> values returned by <a class="reference internal" href="random.html#py:function:random.random"><code class="xref py function docutils literal">random</code></a> (that includes
 integers, floats, and fractions but excludes decimals).  Weights are assumed
-to be non-negative and finite.  A <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised if all
+to be non-negative and finite.  A <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised if all
 weights are zero.</p>
 <p>For a given seed, the <a class="reference internal" href="random.html#py:function:random.choices"><code class="xref py function docutils literal">choices</code></a> function with equal weighting
 typically produces a different sequence than repeated calls to
@@ -604,7 +604,7 @@ to avoid small biases from round-off error.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
-<p>Raises a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if all weights are zero.</p>
+<p>Raises a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if all weights are zero.</p>
 </div>
 </dd>
 </dl>
@@ -642,7 +642,7 @@ counts=[4, 2], k=5)</code> is equivalent to <code>sample(['red', 'red', 'red', '
 <p>To choose a sample from a range of integers, use a <a href="#" class="broken-link"><code class="xref py function docutils literal">range</code></a> object as an
 argument.  This is especially fast and space efficient for sampling from a large
 population:  <code>sample(range(10000000), k=60)</code>.</p>
-<p>If the sample size is larger than the population size, a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>
+<p>If the sample size is larger than the population size, a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>
 is raised.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
@@ -794,7 +794,7 @@ parameter.</p>
 </dl>
 <h2 id="alternative-generator">Alternative Generator</h2>
 <dl class="py class">
-  <dt id="py:class:random.random"><em class="property">class</em> <code class="sig-name">Random([seed])</code></dt>
+  <dt id="py:class:random.Random"><em class="property">class</em> <code class="sig-name">Random([seed])</code></dt>
   <dd><p>Class that implements the default pseudo-random number generator used by the
 <a class="reference internal" href="random.html#py:module:random" title="random: Generate pseudo-random numbers with various common distributions."><code class="xref py module docutils literal">random</code></a> module.</p>
 <div class="versionchanged">
@@ -806,52 +806,52 @@ parameter.</p>
 <p>Subclasses of <code class="xref py class docutils literal">Random</code> should override the following methods if they
 wish to make use of a different basic generator:</p>
 <dl class="py method">
-  <dt id="py:method:random.random.seed"><code class="sig-name">Random.seed(a=None, version=2)</code></dt>
-  <dd><p>Override this method in subclasses to customise the <a class="reference internal" href="random.html#py:method:random.random.seed"><code class="xref py method docutils literal">seed</code></a>
+  <dt id="py:method:random.Random.seed"><code class="sig-name">Random.seed(a=None, version=2)</code></dt>
+  <dd><p>Override this method in subclasses to customise the <a href="#" class="broken-link"><code class="xref py method docutils literal">seed</code></a>
 behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:random.random.getstate"><code class="sig-name">Random.getstate()</code></dt>
-  <dd><p>Override this method in subclasses to customise the <a class="reference internal" href="random.html#py:method:random.random.getstate"><code class="xref py method docutils literal">getstate</code></a>
+  <dt id="py:method:random.Random.getstate"><code class="sig-name">Random.getstate()</code></dt>
+  <dd><p>Override this method in subclasses to customise the <a href="#" class="broken-link"><code class="xref py method docutils literal">getstate</code></a>
 behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:random.random.setstate"><code class="sig-name">Random.setstate(state)</code></dt>
-  <dd><p>Override this method in subclasses to customise the <a class="reference internal" href="random.html#py:method:random.random.setstate"><code class="xref py method docutils literal">setstate</code></a>
+  <dt id="py:method:random.Random.setstate"><code class="sig-name">Random.setstate(state)</code></dt>
+  <dd><p>Override this method in subclasses to customise the <a href="#" class="broken-link"><code class="xref py method docutils literal">setstate</code></a>
 behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:random.random.random"><code class="sig-name">Random.random()</code></dt>
-  <dd><p>Override this method in subclasses to customise the <a class="reference internal" href="random.html#py:method:random.random.random"><code class="xref py method docutils literal">random</code></a>
+  <dt id="py:method:random.Random.random"><code class="sig-name">Random.random()</code></dt>
+  <dd><p>Override this method in subclasses to customise the <a href="#" class="broken-link"><code class="xref py method docutils literal">random</code></a>
 behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
 </dd>
 </dl>
 <p>Optionally, a custom generator subclass can also supply the following method:</p>
 <dl class="py method">
-  <dt id="py:method:random.random.getrandbits"><code class="sig-name">Random.getrandbits(k)</code></dt>
+  <dt id="py:method:random.Random.getrandbits"><code class="sig-name">Random.getrandbits(k)</code></dt>
   <dd><p>Override this method in subclasses to customise the
-<a class="reference internal" href="random.html#py:method:random.random.getrandbits"><code class="xref py method docutils literal">getrandbits</code></a> behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">getrandbits</code></a> behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:random.random.randbytes"><code class="sig-name">Random.randbytes(n)</code></dt>
+  <dt id="py:method:random.Random.randbytes"><code class="sig-name">Random.randbytes(n)</code></dt>
   <dd><p>Override this method in subclasses to customise the
-<a class="reference internal" href="random.html#py:method:random.random.randbytes"><code class="xref py method docutils literal">randbytes</code></a> behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">randbytes</code></a> behaviour of <code class="xref py class docutils literal">Random</code> instances.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:random.systemrandom"><em class="property">class</em> <code class="sig-name">SystemRandom([seed])</code></dt>
+  <dt id="py:class:random.SystemRandom"><em class="property">class</em> <code class="sig-name">SystemRandom([seed])</code></dt>
   <dd><p>Class that uses the <a class="reference internal" href="os.html#py:function:os.urandom"><code class="xref py function docutils literal">os.urandom</code></a> function for generating random numbers
 from sources provided by the operating system. Not available on all systems.
 Does not rely on software state, and sequences are not reproducible. Accordingly,
 the <a href="#" class="broken-link"><code class="xref py method docutils literal">seed</code></a> method has no effect and is ignored.
 The <a href="#" class="broken-link"><code class="xref py method docutils literal">getstate</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">setstate</code></a> methods raise
-<a class="reference internal" href="exceptions.html#py:exception:notimplementederror"><code class="xref py exception docutils literal">NotImplementedError</code></a> if called.</p>
+<a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a> if called.</p>
 </dd>
 </dl>
 <h2 id="notes-on-reproducibility">Notes on Reproducibility</h2>
@@ -864,7 +864,7 @@ change across Python versions, but two aspects are guaranteed not to change:</p>
 <li><p>If a new seeding method is added, then a backward compatible seeder will be
 offered.</p>
 </li>
-<li><p>The generator's <a class="reference internal" href="random.html#py:method:random.random.random"><code class="xref py method docutils literal">random</code></a> method will continue to produce the same
+<li><p>The generator's <a class="reference internal" href="random.html#py:method:random.Random.random"><code class="xref py method docutils literal">random</code></a> method will continue to produce the same
 sequence when the compatible seeder is given the same seed.</p>
 </li>
 </ul>

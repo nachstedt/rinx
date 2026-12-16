@@ -271,8 +271,8 @@
 <p>These functions are useful when creating your own extension functions and
 methods.  Additional information and examples are available in
 <a href="../extending/index.html#extending-index">Extending and Embedding the Python Interpreter</a>.</p>
-<p>The first three of these functions described, <a class="reference internal" href="arg.html#c:function:pyarg_parsetuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>,
-<a class="reference internal" href="arg.html#c:function:pyarg_parsetupleandkeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a>, and <a class="reference internal" href="arg.html#c:function:pyarg_parse"><code class="xref c function docutils literal">PyArg_Parse</code></a>, all use <em>format
+<p>The first three of these functions described, <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>,
+<a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a>, and <a class="reference internal" href="arg.html#c:function:PyArg_Parse"><code class="xref c function docutils literal">PyArg_Parse</code></a>, all use <em>format
 strings</em> which are used to tell the function about the expected arguments.  The
 format strings use the same syntax for each of these functions.</p>
 <h2 id="parsing-arguments">Parsing arguments</h2>
@@ -299,15 +299,15 @@ area.</p>
 <p>Unless otherwise stated, buffers are not NUL-terminated.</p>
 <p>There are three ways strings and buffers can be converted to C:</p>
 <ul>
-<li><p>Formats such as <code>y*</code> and <code>s*</code> fill a <a class="reference internal" href="buffer.html#c:type:py_buffer"><code class="xref c type docutils literal">Py_buffer</code></a> structure.
+<li><p>Formats such as <code>y*</code> and <code>s*</code> fill a <a class="reference internal" href="buffer.html#c:type:Py_buffer"><code class="xref c type docutils literal">Py_buffer</code></a> structure.
 This locks the underlying buffer so that the caller can subsequently use
 the buffer even inside a <a href="#" class="broken-link"><code class="xref c type docutils literal">Py_BEGIN_ALLOW_THREADS</code></a>
 block without the risk of mutable data being resized or destroyed.
-As a result, <strong>you have to call</strong> <a class="reference internal" href="buffer.html#c:function:pybuffer_release"><code class="xref c function docutils literal">PyBuffer_Release</code></a> after you have
+As a result, <strong>you have to call</strong> <a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release</code></a> after you have
 finished processing the data (or in any early abort case).</p>
 </li>
 <li><p>The <code>es</code>, <code>es#</code>, <code>et</code> and <code>et#</code> formats allocate the result buffer.
-<strong>You have to call</strong> <a class="reference internal" href="memory.html#c:function:pymem_free"><code class="xref c function docutils literal">PyMem_Free</code></a> after you have finished
+<strong>You have to call</strong> <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free</code></a> after you have finished
 processing the data (or in any early abort case).</p>
 </li>
 <li><a id="c-arg-borrowed-buffer"></a>
@@ -318,7 +318,7 @@ In this case the buffer is "borrowed": it is managed by the corresponding
 Python object, and shares the lifetime of this object.
 You won't have to release any memory yourself.</p>
 <p>To ensure that the underlying buffer may be safely borrowed, the object's
-<a class="reference internal" href="typeobj.html#c:member:pybufferprocs.bf_releasebuffer"><code class="xref c member docutils literal">PyBufferProcs.bf_releasebuffer</code></a> field must be <code>NULL</code>.
+<a class="reference internal" href="typeobj.html#c:member:PyBufferProcs.bf_releasebuffer"><code class="xref c member docutils literal">PyBufferProcs.bf_releasebuffer</code></a> field must be <code>NULL</code>.
 This disallows common mutable objects such as <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>,
 but also some read-only objects such as <a class="reference internal" href="../library/stdtypes.html#py:class:memoryview"><code class="xref py class docutils literal">memoryview</code></a> of
 <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.</p>
@@ -333,29 +333,29 @@ for a writable buffer, or whether another thread can mutate the data).</p>
 A pointer to an existing string is stored in the character pointer
 variable whose address you pass.  The C string is NUL-terminated.
 The Python string must not contain embedded null code points; if it does,
-a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> exception is raised. Unicode objects are converted
+a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> exception is raised. Unicode objects are converted
 to C strings using <code>'utf-8'</code> encoding. If this conversion fails, a
-<a class="reference internal" href="../library/exceptions.html#py:exception:unicodeerror"><code class="xref py exception docutils literal">UnicodeError</code></a> is raised.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:UnicodeError"><code class="xref py exception docutils literal">UnicodeError</code></a> is raised.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This format does not accept <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like objects</span></a>.  If you want to accept
 filesystem paths and convert them to C character strings, it is
-preferable to use the <code>O&amp;</code> format with <a class="reference internal" href="unicode.html#c:function:pyunicode_fsconverter"><code class="xref c function docutils literal">PyUnicode_FSConverter</code></a>
+preferable to use the <code>O&amp;</code> format with <a class="reference internal" href="unicode.html#c:function:PyUnicode_FSConverter"><code class="xref c function docutils literal">PyUnicode_FSConverter</code></a>
 as <em>converter</em>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p>Previously, <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> was raised when embedded null code points
+<p>Previously, <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> was raised when embedded null code points
 were encountered in the Python string.</p>
 </div>
 </dd>
 <dt><code>s*</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>) [Py_buffer]</dt>
 <dd><p>This format accepts Unicode objects as well as bytes-like objects.
-It fills a <a class="reference internal" href="buffer.html#c:type:py_buffer"><code class="xref c type docutils literal">Py_buffer</code></a> structure provided by the caller.
+It fills a <a class="reference internal" href="buffer.html#c:type:Py_buffer"><code class="xref c type docutils literal">Py_buffer</code></a> structure provided by the caller.
 In this case the resulting C string may contain embedded NUL bytes.
 Unicode objects are converted to C strings using <code>'utf-8'</code> encoding.</p>
 </dd>
-<dt><code>s#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, read-only <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>) [const char *, <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
+<dt><code>s#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, read-only <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>) [const char *, <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
 <dd><p>Like <code>s*</code>, except that it provides a <a href="arg.html#c-arg-borrowed-buffer">borrowed buffer</a>.
 The result is stored into two C variables,
 the first one a pointer to a C string, the second one its length.
@@ -368,9 +368,9 @@ pointer is set to <code>NULL</code>.</p>
 </dd>
 <dt><code>z*</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or <code>None</code>) [Py_buffer]</dt>
 <dd><p>Like <code>s*</code>, but the Python object may also be <code>None</code>, in which case the
-<code>buf</code> member of the <a class="reference internal" href="buffer.html#c:type:py_buffer"><code class="xref c type docutils literal">Py_buffer</code></a> structure is set to <code>NULL</code>.</p>
+<code>buf</code> member of the <a class="reference internal" href="buffer.html#c:type:Py_buffer"><code class="xref c type docutils literal">Py_buffer</code></a> structure is set to <code>NULL</code>.</p>
 </dd>
-<dt><code>z#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, read-only <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or <code>None</code>) [const char *, <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
+<dt><code>z#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, read-only <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> or <code>None</code>) [const char *, <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
 <dd><p>Like <code>s#</code>, but the Python object may also be <code>None</code>, in which case the C
 pointer is set to <code>NULL</code>.</p>
 </dd>
@@ -378,11 +378,11 @@ pointer is set to <code>NULL</code>.</p>
 <dd><p>This format converts a bytes-like object to a C pointer to a
 <a href="arg.html#c-arg-borrowed-buffer">borrowed</a> character string;
 it does not accept Unicode objects.  The bytes buffer must not
-contain embedded null bytes; if it does, a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>
+contain embedded null bytes; if it does, a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>
 exception is raised.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p>Previously, <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> was raised when embedded null bytes were
+<p>Previously, <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> was raised when embedded null bytes were
 encountered in the bytes buffer.</p>
 </div>
 </dd>
@@ -391,30 +391,30 @@ encountered in the bytes buffer.</p>
 bytes-like objects.  <strong>This is the recommended way to accept
 binary data.</strong></p>
 </dd>
-<dt><code>y#</code> (read-only <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>) [const char *, <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
+<dt><code>y#</code> (read-only <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>) [const char *, <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
 <dd><p>This variant on <code>s#</code> doesn't accept Unicode objects, only bytes-like
 objects.</p>
 </dd>
 <dt><code>S</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>) [PyBytesObject *]</dt>
 <dd><p>Requires that the Python object is a <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object, without
-attempting any conversion.  Raises <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> if the object is not
+attempting any conversion.  Raises <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if the object is not
 a bytes object.  The C variable may also be declared as :c:expr:`PyObject*`.</p>
 </dd>
 <dt><code>Y</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>) [PyByteArrayObject *]</dt>
 <dd><p>Requires that the Python object is a <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> object, without
-attempting any conversion.  Raises <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> if the object is not
+attempting any conversion.  Raises <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if the object is not
 a <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> object. The C variable may also be declared as :c:expr:`PyObject*`.</p>
 </dd>
 <dt><code>U</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>) [PyObject *]</dt>
 <dd><p>Requires that the Python object is a Unicode object, without attempting
-any conversion.  Raises <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> if the object is not a Unicode
+any conversion.  Raises <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if the object is not a Unicode
 object.  The C variable may also be declared as :c:expr:`PyObject*`.</p>
 </dd>
 <dt><code>w*</code> (read-write <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>) [Py_buffer]</dt>
 <dd><p>This format accepts any object which implements the read-write buffer
-interface. It fills a <a class="reference internal" href="buffer.html#c:type:py_buffer"><code class="xref c type docutils literal">Py_buffer</code></a> structure provided by the caller.
+interface. It fills a <a class="reference internal" href="buffer.html#c:type:Py_buffer"><code class="xref c type docutils literal">Py_buffer</code></a> structure provided by the caller.
 The buffer may contain embedded null bytes. The caller has to call
-<a class="reference internal" href="buffer.html#c:function:pybuffer_release"><code class="xref c function docutils literal">PyBuffer_Release</code></a> when it is done with the buffer.</p>
+<a class="reference internal" href="buffer.html#c:function:PyBuffer_Release"><code class="xref c function docutils literal">PyBuffer_Release</code></a> when it is done with the buffer.</p>
 </dd>
 <dt><code>es</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>) [const char *encoding, char **buffer]</dt>
 <dd><p>This variant on <code>s</code> is used for encoding Unicode into a character buffer.
@@ -426,9 +426,9 @@ An exception is raised if the named encoding is not known to Python.  The
 second argument must be a :c:expr:`char**`; the value of the pointer it
 references will be set to a buffer with the contents of the argument text.
 The text will be encoded in the encoding specified by the first argument.</p>
-<p><a class="reference internal" href="arg.html#c:function:pyarg_parsetuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> will allocate a buffer of the needed size, copy the
+<p><a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> will allocate a buffer of the needed size, copy the
 encoded data into this buffer and adjust <em>*buffer</em> to reference the newly
-allocated storage.  The caller is responsible for calling <a class="reference internal" href="memory.html#c:function:pymem_free"><code class="xref c function docutils literal">PyMem_Free</code></a> to
+allocated storage.  The caller is responsible for calling <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free</code></a> to
 free the allocated buffer after use.</p>
 </dd>
 <dt><code>et</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>) [const char *encoding, char **buffer]</dt>
@@ -436,7 +436,7 @@ free the allocated buffer after use.</p>
 recoding them.  Instead, the implementation assumes that the byte string object uses
 the encoding passed in as parameter.</p>
 </dd>
-<dt><code>es#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>) [const char *encoding, char **buffer, <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> *buffer_length]</dt>
+<dt><code>es#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>) [const char *encoding, char **buffer, <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> *buffer_length]</dt>
 <dd><p>This variant on <code>s#</code> is used for encoding Unicode into a character buffer.
 Unlike the <code>es</code> format, this variant allows input data which contains NUL
 characters.</p>
@@ -453,16 +453,16 @@ will be set to the number of bytes in the output buffer.</p>
 <p>If <em>*buffer</em> points a <code>NULL</code> pointer, the function will allocate a buffer of
 the needed size, copy the encoded data into this buffer and set <em>*buffer</em> to
 reference the newly allocated storage.  The caller is responsible for calling
-<a class="reference internal" href="memory.html#c:function:pymem_free"><code class="xref c function docutils literal">PyMem_Free</code></a> to free the allocated buffer after usage.</p>
+<a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free</code></a> to free the allocated buffer after usage.</p>
 <p>If <em>*buffer</em> points to a non-<code>NULL</code> pointer (an already allocated buffer),
-<a class="reference internal" href="arg.html#c:function:pyarg_parsetuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> will use this location as the buffer and interpret the
+<a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> will use this location as the buffer and interpret the
 initial value of <em>*buffer_length</em> as the buffer size.  It will then copy the
 encoded data into the buffer and NUL-terminate it.  If the buffer is not large
-enough, a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> will be set.</p>
+enough, a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> will be set.</p>
 <p>In both cases, <em>*buffer_length</em> is set to the length of the encoded data
 without the trailing NUL byte.</p>
 </dd>
-<dt><code>et#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>) [const char *encoding, char **buffer, <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> *buffer_length]</dt>
+<dt><code>et#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>) [const char *encoding, char **buffer, <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> *buffer_length]</dt>
 <dd><p>Same as <code>es#</code> except that byte string objects are passed through without recoding
 them. Instead, the implementation assumes that the byte string object uses the
 encoding passed in as parameter.</p>
@@ -478,7 +478,7 @@ Formats that require <a class="reference internal" href="../library/functions.ht
 also use the corresponding special methods <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a>,
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__float__"><code class="xref py method docutils literal">__float__</code></a> or <a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__</code></a> to convert
 the Python object to the required type.</p>
-<p>For signed integer formats, <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> is raised if the value
+<p>For signed integer formats, <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> is raised if the value
 is out of range for the C type.
 For unsigned integer formats, no range checking is done — the
 most significant bits are silently truncated when the receiving field is too
@@ -528,8 +528,8 @@ without overflow checking.</p>
 <p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> if available.</p>
 </div>
 </dd>
-<dt><code>n</code> (<a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>) [<a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
-<dd><p>Convert a Python integer to a C <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>.</p>
+<dt><code>n</code> (<a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>) [<a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
+<dd><p>Convert a Python integer to a C <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>.</p>
 </dd>
 <dt><code>c</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a> of length 1) [char]</dt>
 <dd><p>Convert a Python byte, represented as a <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or
@@ -550,7 +550,7 @@ length 1, to a C :c:expr:`int`.</p>
 <dd><p>Convert a Python floating-point number to a C :c:expr:`double`.</p>
 </dd>
 <dt><code>D</code> (<a class="reference internal" href="../library/functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a>) [Py_complex]</dt>
-<dd><p>Convert a Python complex number to a C <a class="reference internal" href="complex.html#c:type:py_complex"><code class="xref c type docutils literal">Py_complex</code></a> structure.</p>
+<dd><p>Convert a Python complex number to a C <a class="reference internal" href="complex.html#c:type:Py_complex"><code class="xref c type docutils literal">Py_complex</code></a> structure.</p>
 </dd>
 </dl>
 <h3 id="other-objects">Other objects</h3>
@@ -567,7 +567,7 @@ The pointer stored is not <code>NULL</code>.</p>
 takes two C arguments: the first is the address of a Python type object, the
 second is the address of the C variable (of type :c:expr:`PyObject*`) into which
 the object pointer is stored.  If the Python object does not have the required
-type, <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> is raised.</p>
+type, <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised.</p>
 </dd>
 </dl>
 <a id="o_ampersand"></a>
@@ -585,7 +585,7 @@ The returned <em>status</em> should be <code>1</code> for a successful conversio
 the conversion has failed.  When the conversion fails, the <em>converter</em> function
 should raise an exception and leave the content of <em>address</em> unmodified.</p>
 <dl class="c macro">
-  <dt id="c:macro:py_cleanup_supported"><code class="sig-name">Py_CLEANUP_SUPPORTED</code></dt>
+  <dt id="c:macro:Py_CLEANUP_SUPPORTED"><code class="sig-name">Py_CLEANUP_SUPPORTED</code></dt>
   <dd></dd>
 </dl>
 <p>If the <em>converter</em> returns <code class="xref c macro docutils literal">Py_CLEANUP_SUPPORTED</code>, it may get called a
@@ -593,8 +593,8 @@ second time if the argument parsing eventually fails, giving the converter a
 chance to release any memory that it had already allocated. In this second
 call, the <em>object</em> parameter will be <code>NULL</code>; <em>address</em> will have the same value
 as in the original call.</p>
-<p>Examples of converters: <a class="reference internal" href="unicode.html#c:function:pyunicode_fsconverter"><code class="xref c function docutils literal">PyUnicode_FSConverter</code></a> and
-<a class="reference internal" href="unicode.html#c:function:pyunicode_fsdecoder"><code class="xref c function docutils literal">PyUnicode_FSDecoder</code></a>.</p>
+<p>Examples of converters: <a class="reference internal" href="unicode.html#c:function:PyUnicode_FSConverter"><code class="xref c function docutils literal">PyUnicode_FSConverter</code></a> and
+<a class="reference internal" href="unicode.html#c:function:PyUnicode_FSDecoder"><code class="xref c function docutils literal">PyUnicode_FSDecoder</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.1:</span></p>
 <p><code class="xref c macro docutils literal">Py_CLEANUP_SUPPORTED</code> was added.</p>
@@ -638,11 +638,11 @@ inside nested parentheses.  They are:</p>
 <dd><p>Indicates that the remaining arguments in the Python argument list are optional.
 The C variables corresponding to optional arguments should be initialized to
 their default value — when an optional argument is not specified,
-<a class="reference internal" href="arg.html#c:function:pyarg_parsetuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> does not touch the contents of the corresponding C
+<a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> does not touch the contents of the corresponding C
 variable(s).</p>
 </dd>
 <dt><code>$</code></dt>
-<dd><p><a class="reference internal" href="arg.html#c:function:pyarg_parsetupleandkeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a> only:
+<dd><p><a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a> only:
 Indicates that the remaining arguments in the Python argument list are
 keyword-only.  Currently, all keyword-only arguments must also be optional
 arguments, so <code>|</code> must always be specified before <code>$</code> in the format
@@ -654,7 +654,7 @@ string.</p>
 <dt><code>:</code></dt>
 <dd><p>The list of format units ends here; the string after the colon is used as the
 function name in error messages (the "associated value" of the exception that
-<a class="reference internal" href="arg.html#c:function:pyarg_parsetuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> raises).</p>
+<a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> raises).</p>
 </dd>
 <dt><code>;</code></dt>
 <dd><p>The list of format units ends here; the string after the semicolon is used as
@@ -679,20 +679,20 @@ of the format units, the variables at the addresses corresponding to that
 and the following format units are left untouched.</p>
 <h3 id="api-functions">API Functions</h3>
 <dl class="c function">
-  <dt id="c:function:pyarg_parsetuple"><code class="sig-name">int PyArg_ParseTuple(PyObject *args, const char *format, ...)</code></dt>
+  <dt id="c:function:PyArg_ParseTuple"><code class="sig-name">int PyArg_ParseTuple(PyObject *args, const char *format, ...)</code></dt>
   <dd><p>Parse the parameters of a function that takes only positional parameters into
 local variables.  Returns true on success; on failure, it returns false and
 raises the appropriate exception.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyarg_vaparse"><code class="sig-name">int PyArg_VaParse(PyObject *args, const char *format, va_list vargs)</code></dt>
-  <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:pyarg_parsetuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>, except that it accepts a va_list rather
+  <dt id="c:function:PyArg_VaParse"><code class="sig-name">int PyArg_VaParse(PyObject *args, const char *format, va_list vargs)</code></dt>
+  <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>, except that it accepts a va_list rather
 than a variable number of arguments.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyarg_parsetupleandkeywords"><code class="sig-name">int PyArg_ParseTupleAndKeywords(PyObject *args, PyObject *kw, const char *format, char * const *keywords, ...)</code></dt>
+  <dt id="c:function:PyArg_ParseTupleAndKeywords"><code class="sig-name">int PyArg_ParseTupleAndKeywords(PyObject *args, PyObject *kw, const char *format, char * const *keywords, ...)</code></dt>
   <dd><p>Parse the parameters of a function that takes both positional and keyword
 parameters into local variables.
 The <em>keywords</em> argument is a <code>NULL</code>-terminated array of keyword parameter
@@ -705,7 +705,7 @@ appropriate exception.</p>
   <p class="admonition-title">Note</p>
 <p>The <em>keywords</em> parameter declaration is :c:expr:`char * const *` in C and
 :c:expr:`const char * const *` in C++.
-This can be overridden with the <a class="reference internal" href="arg.html#c:macro:py_cxx_const"><code class="xref c macro docutils literal">PY_CXX_CONST</code></a> macro.</p>
+This can be overridden with the <a class="reference internal" href="arg.html#c:macro:PY_CXX_CONST"><code class="xref c macro docutils literal">PY_CXX_CONST</code></a> macro.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -720,15 +720,15 @@ Added support for non-ASCII keyword parameter names.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyarg_vaparsetupleandkeywords"><code class="sig-name">int PyArg_VaParseTupleAndKeywords(PyObject *args, PyObject *kw, const char *format, char * const *keywords, va_list vargs)</code></dt>
-  <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:pyarg_parsetupleandkeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a>, except that it accepts a
+  <dt id="c:function:PyArg_VaParseTupleAndKeywords"><code class="sig-name">int PyArg_VaParseTupleAndKeywords(PyObject *args, PyObject *kw, const char *format, char * const *keywords, va_list vargs)</code></dt>
+  <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a>, except that it accepts a
 va_list rather than a variable number of arguments.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyarg_validatekeywordarguments"><code class="sig-name">int PyArg_ValidateKeywordArguments(PyObject *)</code></dt>
+  <dt id="c:function:PyArg_ValidateKeywordArguments"><code class="sig-name">int PyArg_ValidateKeywordArguments(PyObject *)</code></dt>
   <dd><p>Ensure that the keys in the keywords argument dictionary are strings.  This
-is only needed if <a class="reference internal" href="arg.html#c:function:pyarg_parsetupleandkeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a> is not used, since the
+is only needed if <a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a> is not used, since the
 latter already does this check.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -736,7 +736,7 @@ latter already does this check.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyarg_parse"><code class="sig-name">int PyArg_Parse(PyObject *args, const char *format, ...)</code></dt>
+  <dt id="c:function:PyArg_Parse"><code class="sig-name">int PyArg_Parse(PyObject *args, const char *format, ...)</code></dt>
   <dd><p>Parse the parameter of a function that takes a single positional parameter
 into a local variable.  Returns true on success; on failure, it returns
 false and raises the appropriate exception.</p>
@@ -757,10 +757,10 @@ false and raises the appropriate exception.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyarg_unpacktuple"><code class="sig-name">int PyArg_UnpackTuple(PyObject *args, const char *name, Py_ssize_t min, Py_ssize_t max, ...)</code></dt>
+  <dt id="c:function:PyArg_UnpackTuple"><code class="sig-name">int PyArg_UnpackTuple(PyObject *args, const char *name, Py_ssize_t min, Py_ssize_t max, ...)</code></dt>
   <dd><p>A simpler form of parameter retrieval which does not use a format string to
 specify the types of the arguments.  Functions which use this method to retrieve
-their parameters should be declared as <a class="reference internal" href="structures.html#c:macro:meth_varargs"><code class="xref c macro docutils literal">METH_VARARGS</code></a> in function or
+their parameters should be declared as <a class="reference internal" href="structures.html#c:macro:METH_VARARGS"><code class="xref c macro docutils literal">METH_VARARGS</code></a> in function or
 method tables.  The tuple containing the actual parameters should be passed as
 <em>args</em>; it must actually be a tuple.  The length of the tuple must be at least
 <em>min</em> and no more than <em>max</em>; <em>min</em> and <em>max</em> may be equal.  Additional
@@ -787,18 +787,18 @@ will be set if there was a failure.</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> result<span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
-<p>The call to <a class="reference internal" href="arg.html#c:function:pyarg_unpacktuple"><code class="xref c function docutils literal">PyArg_UnpackTuple</code></a> in this example is entirely equivalent to
-this call to <a class="reference internal" href="arg.html#c:function:pyarg_parsetuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>:</p>
+<p>The call to <a class="reference internal" href="arg.html#c:function:PyArg_UnpackTuple"><code class="xref c function docutils literal">PyArg_UnpackTuple</code></a> in this example is entirely equivalent to
+this call to <a class="reference internal" href="arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyArg_ParseTuple</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">args<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>O|O:ref<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>object<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>callback</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span></span></pre></div>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_cxx_const"><code class="sig-name">PY_CXX_CONST</code></dt>
+  <dt id="c:macro:PY_CXX_CONST"><code class="sig-name">PY_CXX_CONST</code></dt>
   <dd><p>The value to be inserted, if any, before :c:expr:`char * const *`
 in the <em>keywords</em> parameter declaration of
-<a class="reference internal" href="arg.html#c:function:pyarg_parsetupleandkeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a> and
-<a class="reference internal" href="arg.html#c:function:pyarg_vaparsetupleandkeywords"><code class="xref c function docutils literal">PyArg_VaParseTupleAndKeywords</code></a>.
+<a class="reference internal" href="arg.html#c:function:PyArg_ParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_ParseTupleAndKeywords</code></a> and
+<a class="reference internal" href="arg.html#c:function:PyArg_VaParseTupleAndKeywords"><code class="xref c function docutils literal">PyArg_VaParseTupleAndKeywords</code></a>.
 Default empty for C and <code>const</code> for C++
 (:c:expr:`const char * const *`).
 To override, define it to the desired value before including
@@ -810,12 +810,12 @@ To override, define it to the desired value before including
 </dl>
 <h2 id="building-values">Building values</h2>
 <dl class="c function">
-  <dt id="c:function:py_buildvalue"><code class="sig-name">PyObject* Py_BuildValue(const char *format, ...)</code></dt>
+  <dt id="c:function:Py_BuildValue"><code class="sig-name">PyObject* Py_BuildValue(const char *format, ...)</code></dt>
   <dd><p>Create a new value based on a format string similar to those accepted by the
 <code>PyArg_Parse*</code> family of functions and a sequence of values.  Returns
 the value or <code>NULL</code> in the case of an error; an exception will be raised if
 <code>NULL</code> is returned.</p>
-<p><a class="reference internal" href="arg.html#c:function:py_buildvalue"><code class="xref c function docutils literal">Py_BuildValue</code></a> does not always build a tuple.  It builds a tuple only if
+<p><a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a> does not always build a tuple.  It builds a tuple only if
 its format string contains two or more format units.  If the format string is
 empty, it returns <code>None</code>; if it contains exactly one format unit, it returns
 whatever object is described by that format unit.  To force it to return a tuple
@@ -823,10 +823,10 @@ of size 0 or one, parenthesize the format string.</p>
 <p>When memory buffers are passed as parameters to supply data to build objects, as
 for the <code>s</code> and <code>s#</code> formats, the required data is copied.  Buffers provided
 by the caller are never referenced by the objects created by
-<a class="reference internal" href="arg.html#c:function:py_buildvalue"><code class="xref c function docutils literal">Py_BuildValue</code></a>.  In other words, if your code invokes <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a>
-and passes the allocated memory to <a class="reference internal" href="arg.html#c:function:py_buildvalue"><code class="xref c function docutils literal">Py_BuildValue</code></a>, your code is
+<a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a>.  In other words, if your code invokes <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a>
+and passes the allocated memory to <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a>, your code is
 responsible for calling <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a> for that memory once
-<a class="reference internal" href="arg.html#c:function:py_buildvalue"><code class="xref c function docutils literal">Py_BuildValue</code></a> returns.</p>
+<a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a> returns.</p>
 <p>In the following description, the quoted form is the format unit; the entry in
 (round) parentheses is the Python object type that the format unit will return;
 and the entry in [square] brackets is the type of the C value(s) to be passed.</p>
@@ -838,7 +838,7 @@ strings a tad more readable.</p>
 <dd><p>Convert a null-terminated C string to a Python <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> object using <code>'utf-8'</code>
 encoding. If the C string pointer is <code>NULL</code>, <code>None</code> is used.</p>
 </dd>
-<dt><code>s#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <code>None</code>) [const char *, <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
+<dt><code>s#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <code>None</code>) [const char *, <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
 <dd><p>Convert a C string and its length to a Python <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> object using <code>'utf-8'</code>
 encoding. If the C string pointer is <code>NULL</code>, the length is ignored and
 <code>None</code> is returned.</p>
@@ -847,14 +847,14 @@ encoding. If the C string pointer is <code>NULL</code>, the length is ignored an
 <dd><p>This converts a C string to a Python <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.  If the C
 string pointer is <code>NULL</code>, <code>None</code> is returned.</p>
 </dd>
-<dt><code>y#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>) [const char *, <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
+<dt><code>y#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>) [const char *, <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
 <dd><p>This converts a C string and its lengths to a Python object.  If the C
 string pointer is <code>NULL</code>, <code>None</code> is returned.</p>
 </dd>
 <dt><code>z</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <code>None</code>) [const char *]</dt>
 <dd><p>Same as <code>s</code>.</p>
 </dd>
-<dt><code>z#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <code>None</code>) [const char *, <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
+<dt><code>z#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <code>None</code>) [const char *, <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
 <dd><p>Same as <code>s#</code>.</p>
 </dd>
 <dt><code>u</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>) [const wchar_t *]</dt>
@@ -862,7 +862,7 @@ string pointer is <code>NULL</code>, <code>None</code> is returned.</p>
 data to a Python Unicode object.  If the Unicode buffer pointer is <code>NULL</code>,
 <code>None</code> is returned.</p>
 </dd>
-<dt><code>u#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>) [const wchar_t *, <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
+<dt><code>u#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>) [const wchar_t *, <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
 <dd><p>Convert a Unicode (UTF-16 or UCS-4) data buffer and its length to a Python
 Unicode object.   If the Unicode buffer pointer is <code>NULL</code>, the length is ignored
 and <code>None</code> is returned.</p>
@@ -870,7 +870,7 @@ and <code>None</code> is returned.</p>
 <dt><code>U</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <code>None</code>) [const char *]</dt>
 <dd><p>Same as <code>s</code>.</p>
 </dd>
-<dt><code>U#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <code>None</code>) [const char *, <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
+<dt><code>U#</code> (<a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <code>None</code>) [const char *, <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
 <dd><p>Same as <code>s#</code>.</p>
 </dd>
 <dt><code>i</code> (<a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>) [int]</dt>
@@ -906,8 +906,8 @@ and <code>None</code> is returned.</p>
 <dt><code>K</code> (<a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>) [unsigned long long]</dt>
 <dd><p>Convert a C :c:expr:`unsigned long long` to a Python integer object.</p>
 </dd>
-<dt><code>n</code> (<a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>) [<a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
-<dd><p>Convert a C <a class="reference internal" href="intro.html#c:type:py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> to a Python integer.</p>
+<dt><code>n</code> (<a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>) [<a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a>]</dt>
+<dd><p>Convert a C <a class="reference internal" href="intro.html#c:type:Py_ssize_t"><code class="xref c type docutils literal">Py_ssize_t</code></a> to a Python integer.</p>
 </dd>
 <dt><code>p</code> (<a class="reference internal" href="../library/functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a>) [int]</dt>
 <dd><p>Convert a C :c:expr:`int` to a Python <a class="reference internal" href="../library/functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a> object.</p>
@@ -935,7 +935,7 @@ object of length 1.</p>
 <dd><p>Convert a C :c:expr:`float` to a Python floating-point number.</p>
 </dd>
 <dt><code>D</code> (<a class="reference internal" href="../library/functions.html#py:class:complex"><code class="xref py class docutils literal">complex</code></a>) [Py_complex *]</dt>
-<dd><p>Convert a C <a class="reference internal" href="complex.html#c:type:py_complex"><code class="xref c type docutils literal">Py_complex</code></a> structure to a Python complex number.</p>
+<dd><p>Convert a C <a class="reference internal" href="complex.html#c:type:Py_complex"><code class="xref c type docutils literal">Py_complex</code></a> structure to a Python complex number.</p>
 </dd>
 <dt><code>O</code> (object) [PyObject *]</dt>
 <dd><p>Pass a Python object untouched but create a new
@@ -943,8 +943,8 @@ object of length 1.</p>
 (i.e. its reference count is incremented by one).
 If the object passed in is a <code>NULL</code> pointer, it is assumed
 that this was caused because the call producing the argument found an error and
-set an exception. Therefore, <a class="reference internal" href="arg.html#c:function:py_buildvalue"><code class="xref c function docutils literal">Py_BuildValue</code></a> will return <code>NULL</code> but won't
-raise an exception.  If no exception has been raised yet, <a class="reference internal" href="../library/exceptions.html#py:exception:systemerror"><code class="xref py exception docutils literal">SystemError</code></a> is
+set an exception. Therefore, <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a> will return <code>NULL</code> but won't
+raise an exception.  If no exception has been raised yet, <a class="reference internal" href="../library/exceptions.html#py:exception:SystemError"><code class="xref py exception docutils literal">SystemError</code></a> is
 set.</p>
 </dd>
 <dt><code>S</code> (object) [PyObject *]</dt>
@@ -973,13 +973,13 @@ C values adds one item to the dictionary, serving as key and value,
 respectively.</p>
 </dd>
 </dl>
-<p>If there is an error in the format string, the <a class="reference internal" href="../library/exceptions.html#py:exception:systemerror"><code class="xref py exception docutils literal">SystemError</code></a> exception is
+<p>If there is an error in the format string, the <a class="reference internal" href="../library/exceptions.html#py:exception:SystemError"><code class="xref py exception docutils literal">SystemError</code></a> exception is
 set and <code>NULL</code> returned.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:py_vabuildvalue"><code class="sig-name">PyObject* Py_VaBuildValue(const char *format, va_list vargs)</code></dt>
-  <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:py_buildvalue"><code class="xref c function docutils literal">Py_BuildValue</code></a>, except that it accepts a va_list
+  <dt id="c:function:Py_VaBuildValue"><code class="sig-name">PyObject* Py_VaBuildValue(const char *format, va_list vargs)</code></dt>
+  <dd><p>Identical to <a class="reference internal" href="arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a>, except that it accepts a va_list
 rather than a variable number of arguments.</p>
 </dd>
 </dl>

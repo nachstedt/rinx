@@ -473,35 +473,35 @@ to cookie handling.  As a result, this module now uses parsing rules that are a
 bit less strict than they once were.</p>
 <p>The character set, <a class="reference internal" href="string.html#py:data:string.ascii_letters"><code class="xref py data docutils literal">string.ascii_letters</code></a>, <a class="reference internal" href="string.html#py:data:string.digits"><code class="xref py data docutils literal">string.digits</code></a> and
 <code>!#$%&amp;'*+-.^_`|~:</code> denote the set of valid characters allowed by this module
-in a cookie name (as <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.morsel.key"><code class="xref py attribute docutils literal">key</code></a>).</p>
+in a cookie name (as <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.key"><code class="xref py attribute docutils literal">key</code></a>).</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>Allowed ':' as a valid cookie name character.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>On encountering an invalid cookie, <a class="reference internal" href="http.cookies.html#py:exception:http.cookies.cookieerror"><code class="xref py exception docutils literal">CookieError</code></a> is raised, so if your
+<p>On encountering an invalid cookie, <a class="reference internal" href="http.cookies.html#py:exception:http.cookies.CookieError"><code class="xref py exception docutils literal">CookieError</code></a> is raised, so if your
 cookie data comes from a browser you should always prepare for invalid data
-and catch <a class="reference internal" href="http.cookies.html#py:exception:http.cookies.cookieerror"><code class="xref py exception docutils literal">CookieError</code></a> on parsing.</p>
+and catch <a class="reference internal" href="http.cookies.html#py:exception:http.cookies.CookieError"><code class="xref py exception docutils literal">CookieError</code></a> on parsing.</p>
 </div>
 <dl class="py exception">
-  <dt id="py:exception:http.cookies.cookieerror"><em class="property">exception</em> <code class="sig-name">CookieError</code></dt>
+  <dt id="py:exception:http.cookies.CookieError"><em class="property">exception</em> <code class="sig-name">CookieError</code></dt>
   <dd><p>Exception failing because of <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2109.html"><strong>RFC 2109</strong></a> invalidity: incorrect attributes,
 incorrect :mailheader:`Set-Cookie` header, etc.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:http.cookies.basecookie"><em class="property">class</em> <code class="sig-name">BaseCookie([input])</code></dt>
+  <dt id="py:class:http.cookies.BaseCookie"><em class="property">class</em> <code class="sig-name">BaseCookie([input])</code></dt>
   <dd><p>This class is a dictionary-like object whose keys are strings and whose values
-are <a class="reference internal" href="http.cookies.html#py:class:http.cookies.morsel"><code class="xref py class docutils literal">Morsel</code></a> instances. Note that upon setting a key to a value, the
-value is first converted to a <a class="reference internal" href="http.cookies.html#py:class:http.cookies.morsel"><code class="xref py class docutils literal">Morsel</code></a> containing the key and the value.</p>
-<p>If <em>input</em> is given, it is passed to the <a class="reference internal" href="http.cookies.html#py:method:http.cookies.basecookie.load"><code class="xref py method docutils literal">load</code></a> method.</p>
+are <a class="reference internal" href="http.cookies.html#py:class:http.cookies.Morsel"><code class="xref py class docutils literal">Morsel</code></a> instances. Note that upon setting a key to a value, the
+value is first converted to a <a class="reference internal" href="http.cookies.html#py:class:http.cookies.Morsel"><code class="xref py class docutils literal">Morsel</code></a> containing the key and the value.</p>
+<p>If <em>input</em> is given, it is passed to the <a class="reference internal" href="http.cookies.html#py:method:http.cookies.BaseCookie.load"><code class="xref py method docutils literal">load</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:http.cookies.simplecookie"><em class="property">class</em> <code class="sig-name">SimpleCookie([input])</code></dt>
-  <dd><p>This class derives from <a class="reference internal" href="http.cookies.html#py:class:http.cookies.basecookie"><code class="xref py class docutils literal">BaseCookie</code></a> and overrides <a class="reference internal" href="http.cookies.html#py:method:http.cookies.basecookie.value_decode"><code class="xref py method docutils literal">value_decode</code></a>
-and <a class="reference internal" href="http.cookies.html#py:method:http.cookies.basecookie.value_encode"><code class="xref py method docutils literal">value_encode</code></a>. <code class="xref py class docutils literal">SimpleCookie</code> supports
+  <dt id="py:class:http.cookies.SimpleCookie"><em class="property">class</em> <code class="sig-name">SimpleCookie([input])</code></dt>
+  <dd><p>This class derives from <a class="reference internal" href="http.cookies.html#py:class:http.cookies.BaseCookie"><code class="xref py class docutils literal">BaseCookie</code></a> and overrides <a class="reference internal" href="http.cookies.html#py:method:http.cookies.BaseCookie.value_decode"><code class="xref py method docutils literal">value_decode</code></a>
+and <a class="reference internal" href="http.cookies.html#py:method:http.cookies.BaseCookie.value_encode"><code class="xref py method docutils literal">value_encode</code></a>. <code class="xref py class docutils literal">SimpleCookie</code> supports
 strings as cookie values. When setting the value, <code class="xref py class docutils literal">SimpleCookie</code>
 calls the builtin <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> to convert
 the value to a string. Values received from HTTP are kept as strings.</p>
@@ -522,41 +522,41 @@ the value to a string. Values received from HTTP are kept as strings.</p>
 <a id="cookie-objects"></a>
 <h2 id="cookie-objects">Cookie Objects</h2>
 <dl class="py method">
-  <dt id="py:method:http.cookies.basecookie.value_decode"><code class="sig-name">BaseCookie.value_decode(val)</code></dt>
+  <dt id="py:method:http.cookies.BaseCookie.value_decode"><code class="sig-name">BaseCookie.value_decode(val)</code></dt>
   <dd><p>Return a tuple <code>(real_value, coded_value)</code> from a string representation.
 <code>real_value</code> can be any type. This method does no decoding in
-<a class="reference internal" href="http.cookies.html#py:class:http.cookies.basecookie"><code class="xref py class docutils literal">BaseCookie</code></a> — it exists so it can be overridden.</p>
+<a class="reference internal" href="http.cookies.html#py:class:http.cookies.BaseCookie"><code class="xref py class docutils literal">BaseCookie</code></a> — it exists so it can be overridden.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.cookies.basecookie.value_encode"><code class="sig-name">BaseCookie.value_encode(val)</code></dt>
+  <dt id="py:method:http.cookies.BaseCookie.value_encode"><code class="sig-name">BaseCookie.value_encode(val)</code></dt>
   <dd><p>Return a tuple <code>(real_value, coded_value)</code>. <em>val</em> can be any type, but
 <code>coded_value</code> will always be converted to a string.
-This method does no encoding in <a class="reference internal" href="http.cookies.html#py:class:http.cookies.basecookie"><code class="xref py class docutils literal">BaseCookie</code></a> — it exists so it can
+This method does no encoding in <a class="reference internal" href="http.cookies.html#py:class:http.cookies.BaseCookie"><code class="xref py class docutils literal">BaseCookie</code></a> — it exists so it can
 be overridden.</p>
-<p>In general, it should be the case that <a class="reference internal" href="http.cookies.html#py:method:http.cookies.basecookie.value_encode"><code class="xref py method docutils literal">value_encode</code></a> and
-<a class="reference internal" href="http.cookies.html#py:method:http.cookies.basecookie.value_decode"><code class="xref py method docutils literal">value_decode</code></a> are inverses on the range of <em>value_decode</em>.</p>
+<p>In general, it should be the case that <a class="reference internal" href="http.cookies.html#py:method:http.cookies.BaseCookie.value_encode"><code class="xref py method docutils literal">value_encode</code></a> and
+<a class="reference internal" href="http.cookies.html#py:method:http.cookies.BaseCookie.value_decode"><code class="xref py method docutils literal">value_decode</code></a> are inverses on the range of <em>value_decode</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.cookies.basecookie.output"><code class="sig-name">BaseCookie.output(attrs=None, header='Set-Cookie:', sep='\r\n')</code></dt>
+  <dt id="py:method:http.cookies.BaseCookie.output"><code class="sig-name">BaseCookie.output(attrs=None, header='Set-Cookie:', sep='\r\n')</code></dt>
   <dd><p>Return a string representation suitable to be sent as HTTP headers. <em>attrs</em> and
-<em>header</em> are sent to each <a class="reference internal" href="http.cookies.html#py:class:http.cookies.morsel"><code class="xref py class docutils literal">Morsel</code></a>'s <a class="reference internal" href="http.cookies.html#py:method:http.cookies.morsel.output"><code class="xref py method docutils literal">output</code></a> method. <em>sep</em> is used
+<em>header</em> are sent to each <a class="reference internal" href="http.cookies.html#py:class:http.cookies.Morsel"><code class="xref py class docutils literal">Morsel</code></a>'s <a class="reference internal" href="http.cookies.html#py:method:http.cookies.Morsel.output"><code class="xref py method docutils literal">output</code></a> method. <em>sep</em> is used
 to join the headers together, and is by default the combination <code>'\r\n'</code>
 (CRLF).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.cookies.basecookie.js_output"><code class="sig-name">BaseCookie.js_output(attrs=None)</code></dt>
+  <dt id="py:method:http.cookies.BaseCookie.js_output"><code class="sig-name">BaseCookie.js_output(attrs=None)</code></dt>
   <dd><p>Return an embeddable JavaScript snippet, which, if run on a browser which
 supports JavaScript, will act the same as if the HTTP headers was sent.</p>
-<p>The meaning for <em>attrs</em> is the same as in <a class="reference internal" href="http.cookies.html#py:method:http.cookies.basecookie.output"><code class="xref py method docutils literal">output</code></a>.</p>
+<p>The meaning for <em>attrs</em> is the same as in <a class="reference internal" href="http.cookies.html#py:method:http.cookies.BaseCookie.output"><code class="xref py method docutils literal">output</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.cookies.basecookie.load"><code class="sig-name">BaseCookie.load(rawdata)</code></dt>
+  <dt id="py:method:http.cookies.BaseCookie.load"><code class="sig-name">BaseCookie.load(rawdata)</code></dt>
   <dd><p>If <em>rawdata</em> is a string, parse it as an <code>HTTP_COOKIE</code> and add the values
-found there as <a class="reference internal" href="http.cookies.html#py:class:http.cookies.morsel"><code class="xref py class docutils literal">Morsel</code></a>s. If it is a dictionary, it is equivalent to:</p>
+found there as <a class="reference internal" href="http.cookies.html#py:class:http.cookies.Morsel"><code class="xref py class docutils literal">Morsel</code></a>s. If it is a dictionary, it is equivalent to:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">k</span><span class="hl-punctuation hl-separator hl-target-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">v</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">rawdata</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">items</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cookie</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">k</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">v</span></span></span></pre></div>
@@ -565,22 +565,22 @@ found there as <a class="reference internal" href="http.cookies.html#py:class:ht
 <a id="morsel-objects"></a>
 <h2 id="morsel-objects">Morsel Objects</h2>
 <dl class="py class">
-  <dt id="py:class:http.cookies.morsel"><em class="property">class</em> <code class="sig-name">Morsel</code></dt>
+  <dt id="py:class:http.cookies.Morsel"><em class="property">class</em> <code class="sig-name">Morsel</code></dt>
   <dd><p>Abstract a key/value pair, which has some <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2109.html"><strong>RFC 2109</strong></a> attributes.</p>
 <p>Morsels are dictionary-like objects, whose set of keys is constant — the valid
 <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2109.html"><strong>RFC 2109</strong></a> attributes, which are:</p>
 <blockquote>
 <dl class="py attribute">
-  <dt id="py:attribute:http.cookies.morsel.expires"><code class="sig-name">expires</code></dt>
-  <dt id="py:attribute:http.cookies.morsel.path"><code class="sig-name">path</code></dt>
-  <dt id="py:attribute:http.cookies.morsel.comment"><code class="sig-name">comment</code></dt>
-  <dt id="py:attribute:http.cookies.morsel.domain"><code class="sig-name">domain</code></dt>
-  <dt id="py:attribute:http.cookies.morsel.max-age"><code class="sig-name">max-age</code></dt>
-  <dt id="py:attribute:http.cookies.morsel.secure"><code class="sig-name">secure</code></dt>
-  <dt id="py:attribute:http.cookies.morsel.version"><code class="sig-name">version</code></dt>
-  <dt id="py:attribute:http.cookies.morsel.httponly"><code class="sig-name">httponly</code></dt>
-  <dt id="py:attribute:http.cookies.morsel.samesite"><code class="sig-name">samesite</code></dt>
-  <dt id="py:attribute:http.cookies.morsel.partitioned"><code class="sig-name">partitioned</code></dt>
+  <dt id="py:attribute:http.cookies.Morsel.expires"><code class="sig-name">expires</code></dt>
+  <dt id="py:attribute:http.cookies.Morsel.path"><code class="sig-name">path</code></dt>
+  <dt id="py:attribute:http.cookies.Morsel.comment"><code class="sig-name">comment</code></dt>
+  <dt id="py:attribute:http.cookies.Morsel.domain"><code class="sig-name">domain</code></dt>
+  <dt id="py:attribute:http.cookies.Morsel.max-age"><code class="sig-name">max-age</code></dt>
+  <dt id="py:attribute:http.cookies.Morsel.secure"><code class="sig-name">secure</code></dt>
+  <dt id="py:attribute:http.cookies.Morsel.version"><code class="sig-name">version</code></dt>
+  <dt id="py:attribute:http.cookies.Morsel.httponly"><code class="sig-name">httponly</code></dt>
+  <dt id="py:attribute:http.cookies.Morsel.samesite"><code class="sig-name">samesite</code></dt>
+  <dt id="py:attribute:http.cookies.Morsel.partitioned"><code class="sig-name">partitioned</code></dt>
   <dd></dd>
 </dl>
 </blockquote>
@@ -605,13 +605,13 @@ for full details and examples.</p>
 <p>The keys are case-insensitive and their default value is <code>''</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p><code class="xref py method docutils literal">__eq__</code> now takes <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.morsel.key"><code class="xref py attribute docutils literal">key</code></a> and <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.morsel.value"><code class="xref py attribute docutils literal">value</code></a>
+<p><code class="xref py method docutils literal">__eq__</code> now takes <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.key"><code class="xref py attribute docutils literal">key</code></a> and <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.value"><code class="xref py attribute docutils literal">value</code></a>
 into account.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>Attributes <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.morsel.key"><code class="xref py attribute docutils literal">key</code></a>, <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.morsel.value"><code class="xref py attribute docutils literal">value</code></a> and
-<a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.morsel.coded_value"><code class="xref py attribute docutils literal">coded_value</code></a> are read-only.  Use <a class="reference internal" href="http.cookies.html#py:method:http.cookies.morsel.set"><code class="xref py method docutils literal">set</code></a> for
+<p>Attributes <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.key"><code class="xref py attribute docutils literal">key</code></a>, <a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.value"><code class="xref py attribute docutils literal">value</code></a> and
+<a class="reference internal" href="http.cookies.html#py:attribute:http.cookies.Morsel.coded_value"><code class="xref py attribute docutils literal">coded_value</code></a> are read-only.  Use <a class="reference internal" href="http.cookies.html#py:method:http.cookies.Morsel.set"><code class="xref py method docutils literal">set</code></a> for
 setting them.</p>
 </div>
 <div class="versionchanged">
@@ -625,32 +625,32 @@ setting them.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:http.cookies.morsel.value"><code class="sig-name">Morsel.value</code></dt>
+  <dt id="py:attribute:http.cookies.Morsel.value"><code class="sig-name">Morsel.value</code></dt>
   <dd><p>The value of the cookie.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:http.cookies.morsel.coded_value"><code class="sig-name">Morsel.coded_value</code></dt>
+  <dt id="py:attribute:http.cookies.Morsel.coded_value"><code class="sig-name">Morsel.coded_value</code></dt>
   <dd><p>The encoded value of the cookie — this is what should be sent.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:http.cookies.morsel.key"><code class="sig-name">Morsel.key</code></dt>
+  <dt id="py:attribute:http.cookies.Morsel.key"><code class="sig-name">Morsel.key</code></dt>
   <dd><p>The name of the cookie.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.cookies.morsel.set"><code class="sig-name">Morsel.set(key, value, coded_value)</code></dt>
+  <dt id="py:method:http.cookies.Morsel.set"><code class="sig-name">Morsel.set(key, value, coded_value)</code></dt>
   <dd><p>Set the <em>key</em>, <em>value</em> and <em>coded_value</em> attributes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.cookies.morsel.isreservedkey"><code class="sig-name">Morsel.isReservedKey(K)</code></dt>
-  <dd><p>Whether <em>K</em> is a member of the set of keys of a <a class="reference internal" href="http.cookies.html#py:class:http.cookies.morsel"><code class="xref py class docutils literal">Morsel</code></a>.</p>
+  <dt id="py:method:http.cookies.Morsel.isReservedKey"><code class="sig-name">Morsel.isReservedKey(K)</code></dt>
+  <dd><p>Whether <em>K</em> is a member of the set of keys of a <a class="reference internal" href="http.cookies.html#py:class:http.cookies.Morsel"><code class="xref py class docutils literal">Morsel</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.cookies.morsel.output"><code class="sig-name">Morsel.output(attrs=None, header='Set-Cookie:')</code></dt>
+  <dt id="py:method:http.cookies.Morsel.output"><code class="sig-name">Morsel.output(attrs=None, header='Set-Cookie:')</code></dt>
   <dd><p>Return a string representation of the Morsel, suitable to be sent as an HTTP
 header. By default, all the attributes are included, unless <em>attrs</em> is given, in
 which case it should be a list of attributes to use. <em>header</em> is by default
@@ -658,21 +658,21 @@ which case it should be a list of attributes to use. <em>header</em> is by defau
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.cookies.morsel.js_output"><code class="sig-name">Morsel.js_output(attrs=None)</code></dt>
+  <dt id="py:method:http.cookies.Morsel.js_output"><code class="sig-name">Morsel.js_output(attrs=None)</code></dt>
   <dd><p>Return an embeddable JavaScript snippet, which, if run on a browser which
 supports JavaScript, will act the same as if the HTTP header was sent.</p>
-<p>The meaning for <em>attrs</em> is the same as in <a class="reference internal" href="http.cookies.html#py:method:http.cookies.morsel.output"><code class="xref py method docutils literal">output</code></a>.</p>
+<p>The meaning for <em>attrs</em> is the same as in <a class="reference internal" href="http.cookies.html#py:method:http.cookies.Morsel.output"><code class="xref py method docutils literal">output</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.cookies.morsel.outputstring"><code class="sig-name">Morsel.OutputString(attrs=None)</code></dt>
+  <dt id="py:method:http.cookies.Morsel.OutputString"><code class="sig-name">Morsel.OutputString(attrs=None)</code></dt>
   <dd><p>Return a string representing the Morsel, without any surrounding HTTP or
 JavaScript.</p>
-<p>The meaning for <em>attrs</em> is the same as in <a class="reference internal" href="http.cookies.html#py:method:http.cookies.morsel.output"><code class="xref py method docutils literal">output</code></a>.</p>
+<p>The meaning for <em>attrs</em> is the same as in <a class="reference internal" href="http.cookies.html#py:method:http.cookies.Morsel.output"><code class="xref py method docutils literal">output</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.cookies.morsel.update"><code class="sig-name">Morsel.update(values)</code></dt>
+  <dt id="py:method:http.cookies.Morsel.update"><code class="sig-name">Morsel.update(values)</code></dt>
   <dd><p>Update the values in the Morsel dictionary with the values in the dictionary
 <em>values</em>.  Raise an error if any of the keys in the <em>values</em> dict is not a
 valid <span class="target" id="index-6"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2109.html"><strong>RFC 2109</strong></a> attribute.</p>
@@ -683,7 +683,7 @@ valid <span class="target" id="index-6"></span><a class="rfc reference external"
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.cookies.morsel.copy"><code class="sig-name">Morsel.copy(value)</code></dt>
+  <dt id="py:method:http.cookies.Morsel.copy"><code class="sig-name">Morsel.copy(value)</code></dt>
   <dd><p>Return a shallow copy of the Morsel object.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
@@ -692,7 +692,7 @@ valid <span class="target" id="index-6"></span><a class="rfc reference external"
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:http.cookies.morsel.setdefault"><code class="sig-name">Morsel.setdefault(key, value=None)</code></dt>
+  <dt id="py:method:http.cookies.Morsel.setdefault"><code class="sig-name">Morsel.setdefault(key, value=None)</code></dt>
   <dd><p>Raise an error if key is not a valid <span class="target" id="index-7"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2109.html"><strong>RFC 2109</strong></a> attribute, otherwise
 behave the same as <a class="reference internal" href="stdtypes.html#py:method:dict.setdefault"><code class="xref py method docutils literal">dict.setdefault</code></a>.</p>
 </dd>

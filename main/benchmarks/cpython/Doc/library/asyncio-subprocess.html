@@ -512,10 +512,10 @@ to modify the above example to run several commands simultaneously:</p>
 <dl class="py function">
   <dt id="py:function:asyncio.create_subprocess_exec"><em class="property">async</em> <code class="sig-name">create_subprocess_exec(program, *args, stdin=None, stdout=None, stderr=None, limit=None, **kwds)</code></dt>
   <dd><p>Create a subprocess.</p>
-<p>The <em>limit</em> argument sets the buffer limit for <a class="reference internal" href="asyncio-stream.html#py:class:asyncio.streamreader"><code class="xref py class docutils literal">StreamReader</code></a>
-wrappers for <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.process.stdout"><code class="xref py attribute docutils literal">stdout</code></a> and <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.process.stderr"><code class="xref py attribute docutils literal">stderr</code></a>
-(if <a class="reference internal" href="subprocess.html#py:data:subprocess.pipe"><code class="xref py data docutils literal">subprocess.PIPE</code></a> is passed to <em>stdout</em> and <em>stderr</em> arguments).</p>
-<p>Return a <a class="reference internal" href="asyncio-subprocess.html#py:class:asyncio.subprocess.process"><code class="xref py class docutils literal">Process</code></a> instance.</p>
+<p>The <em>limit</em> argument sets the buffer limit for <a class="reference internal" href="asyncio-stream.html#py:class:asyncio.StreamReader"><code class="xref py class docutils literal">StreamReader</code></a>
+wrappers for <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stdout"><code class="xref py attribute docutils literal">stdout</code></a> and <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stderr"><code class="xref py attribute docutils literal">stderr</code></a>
+(if <a class="reference internal" href="subprocess.html#py:data:subprocess.PIPE"><code class="xref py data docutils literal">subprocess.PIPE</code></a> is passed to <em>stdout</em> and <em>stderr</em> arguments).</p>
+<p>Return a <a class="reference internal" href="asyncio-subprocess.html#py:class:asyncio.subprocess.Process"><code class="xref py class docutils literal">Process</code></a> instance.</p>
 <p>See the documentation of <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec</code></a> for other
 parameters.</p>
 <p>If the process object is garbage collected while the process is still
@@ -529,10 +529,10 @@ running, the child process will be killed.</p>
 <dl class="py function">
   <dt id="py:function:asyncio.create_subprocess_shell"><em class="property">async</em> <code class="sig-name">create_subprocess_shell(cmd, stdin=None, stdout=None, stderr=None, limit=None, **kwds)</code></dt>
   <dd><p>Run the <em>cmd</em> shell command.</p>
-<p>The <em>limit</em> argument sets the buffer limit for <a class="reference internal" href="asyncio-stream.html#py:class:asyncio.streamreader"><code class="xref py class docutils literal">StreamReader</code></a>
-wrappers for <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.process.stdout"><code class="xref py attribute docutils literal">stdout</code></a> and <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.process.stderr"><code class="xref py attribute docutils literal">stderr</code></a>
-(if <a class="reference internal" href="subprocess.html#py:data:subprocess.pipe"><code class="xref py data docutils literal">subprocess.PIPE</code></a> is passed to <em>stdout</em> and <em>stderr</em> arguments).</p>
-<p>Return a <a class="reference internal" href="asyncio-subprocess.html#py:class:asyncio.subprocess.process"><code class="xref py class docutils literal">Process</code></a> instance.</p>
+<p>The <em>limit</em> argument sets the buffer limit for <a class="reference internal" href="asyncio-stream.html#py:class:asyncio.StreamReader"><code class="xref py class docutils literal">StreamReader</code></a>
+wrappers for <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stdout"><code class="xref py attribute docutils literal">stdout</code></a> and <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stderr"><code class="xref py attribute docutils literal">stderr</code></a>
+(if <a class="reference internal" href="subprocess.html#py:data:subprocess.PIPE"><code class="xref py data docutils literal">subprocess.PIPE</code></a> is passed to <em>stdout</em> and <em>stderr</em> arguments).</p>
+<p>Return a <a class="reference internal" href="asyncio-subprocess.html#py:class:asyncio.subprocess.Process"><code class="xref py class docutils literal">Process</code></a> instance.</p>
 <p>See the documentation of <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_shell"><code class="xref py method docutils literal">loop.subprocess_shell</code></a> for other
 parameters.</p>
 <p>If the process object is garbage collected while the process is still
@@ -553,7 +553,7 @@ to be used to construct shell commands.</p>
 </dl>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Subprocesses are available for Windows if a <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.proactoreventloop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> is
+<p>Subprocesses are available for Windows if a <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.ProactorEventLoop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> is
 used. See <a href="asyncio-platforms.html#asyncio-windows-subprocess">Subprocess Support on Windows</a>
 for details.</p>
 </div>
@@ -567,25 +567,25 @@ and <a href="asyncio-protocol.html#asyncio-subprocess-protocols">Subprocess Prot
 </div>
 <h2 id="constants">Constants</h2>
 <dl class="py data">
-  <dt id="py:data:asyncio.subprocess.pipe"><code class="sig-name">asyncio.subprocess.PIPE</code></dt>
+  <dt id="py:data:asyncio.subprocess.PIPE"><code class="sig-name">asyncio.subprocess.PIPE</code></dt>
   <dd><p>Can be passed to the <em>stdin</em>, <em>stdout</em> or <em>stderr</em> parameters.</p>
 <p>If <em>PIPE</em> is passed to <em>stdin</em> argument, the
-<a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.process.stdin"><code class="xref py attribute docutils literal">Process.stdin</code></a> attribute
-will point to a <a class="reference internal" href="asyncio-stream.html#py:class:asyncio.streamwriter"><code class="xref py class docutils literal">StreamWriter</code></a> instance.</p>
+<a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stdin"><code class="xref py attribute docutils literal">Process.stdin</code></a> attribute
+will point to a <a class="reference internal" href="asyncio-stream.html#py:class:asyncio.StreamWriter"><code class="xref py class docutils literal">StreamWriter</code></a> instance.</p>
 <p>If <em>PIPE</em> is passed to <em>stdout</em> or <em>stderr</em> arguments, the
-<a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.process.stdout"><code class="xref py attribute docutils literal">Process.stdout</code></a> and
-<a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.process.stderr"><code class="xref py attribute docutils literal">Process.stderr</code></a>
-attributes will point to <a class="reference internal" href="asyncio-stream.html#py:class:asyncio.streamreader"><code class="xref py class docutils literal">StreamReader</code></a> instances.</p>
+<a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stdout"><code class="xref py attribute docutils literal">Process.stdout</code></a> and
+<a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stderr"><code class="xref py attribute docutils literal">Process.stderr</code></a>
+attributes will point to <a class="reference internal" href="asyncio-stream.html#py:class:asyncio.StreamReader"><code class="xref py class docutils literal">StreamReader</code></a> instances.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:asyncio.subprocess.stdout"><code class="sig-name">asyncio.subprocess.STDOUT</code></dt>
+  <dt id="py:data:asyncio.subprocess.STDOUT"><code class="sig-name">asyncio.subprocess.STDOUT</code></dt>
   <dd><p>Special value that can be used as the <em>stderr</em> argument and indicates
 that standard error should be redirected into standard output.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:asyncio.subprocess.devnull"><code class="sig-name">asyncio.subprocess.DEVNULL</code></dt>
+  <dt id="py:data:asyncio.subprocess.DEVNULL"><code class="sig-name">asyncio.subprocess.DEVNULL</code></dt>
   <dd><p>Special value that can be used as the <em>stdin</em>, <em>stdout</em> or <em>stderr</em> argument
 to process creation functions.  It indicates that the special file
 <a class="reference internal" href="os.html#py:data:os.devnull"><code class="xref py data docutils literal">os.devnull</code></a> will be used for the corresponding subprocess stream.</p>
@@ -597,23 +597,23 @@ functions return instances of the <em>Process</em> class.  <em>Process</em> is a
 wrapper that allows communicating with subprocesses and watching for
 their completion.</p>
 <dl class="py class">
-  <dt id="py:class:asyncio.subprocess.process"><em class="property">class</em> <code class="sig-name">asyncio.subprocess.Process</code></dt>
+  <dt id="py:class:asyncio.subprocess.Process"><em class="property">class</em> <code class="sig-name">asyncio.subprocess.Process</code></dt>
   <dd><p>An object that wraps OS processes created by the
 <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_exec"><code class="xref py function docutils literal">create_subprocess_exec</code></a> and <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_shell"><code class="xref py function docutils literal">create_subprocess_shell</code></a>
 functions.</p>
 <p>This class is designed to have a similar API to the
-<a class="reference internal" href="subprocess.html#py:class:subprocess.popen"><code class="xref py class docutils literal">subprocess.Popen</code></a> class, but there are some
+<a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">subprocess.Popen</code></a> class, but there are some
 notable differences:</p>
 <ul>
 <li><p>unlike Popen, Process instances do not have an equivalent to
-the <a class="reference internal" href="subprocess.html#py:method:subprocess.popen.poll"><code class="xref py method docutils literal">poll</code></a> method;</p>
+the <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.poll"><code class="xref py method docutils literal">poll</code></a> method;</p>
 </li>
-<li><p>the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.process.communicate"><code class="xref py method docutils literal">communicate</code></a> and
-<a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.process.wait"><code class="xref py method docutils literal">wait</code></a> methods don't have a
+<li><p>the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.communicate"><code class="xref py method docutils literal">communicate</code></a> and
+<a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.wait"><code class="xref py method docutils literal">wait</code></a> methods don't have a
 <em>timeout</em> parameter: use the <a class="reference internal" href="asyncio-task.html#py:function:asyncio.wait_for"><code class="xref py function docutils literal">wait_for</code></a> function;</p>
 </li>
-<li><p>the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.process.wait"><code class="xref py method docutils literal">Process.wait()</code></a> method
-is asynchronous, whereas <a class="reference internal" href="subprocess.html#py:method:subprocess.popen.wait"><code class="xref py method docutils literal">subprocess.Popen.wait</code></a> method
+<li><p>the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.wait"><code class="xref py method docutils literal">Process.wait()</code></a> method
+is asynchronous, whereas <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.wait"><code class="xref py method docutils literal">subprocess.Popen.wait</code></a> method
 is implemented as a blocking busy loop;</p>
 </li>
 <li><p>the <em>universal_newlines</em> parameter is not supported.</p>
@@ -623,21 +623,21 @@ is implemented as a blocking busy loop;</p>
 <p>See also the <a href="asyncio-subprocess.html#asyncio-subprocess-threads">Subprocess and Threads</a>
 section.</p>
 <dl class="py method">
-  <dt id="py:method:asyncio.subprocess.process.wait"><em class="property">async</em> <code class="sig-name">wait()</code></dt>
+  <dt id="py:method:asyncio.subprocess.Process.wait"><em class="property">async</em> <code class="sig-name">wait()</code></dt>
   <dd><p>Wait for the child process to terminate.</p>
-<p>Set and return the <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.process.returncode"><code class="xref py attribute docutils literal">returncode</code></a> attribute.</p>
+<p>Set and return the <a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.returncode"><code class="xref py attribute docutils literal">returncode</code></a> attribute.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This method can deadlock when using <code>stdout=PIPE</code> or
 <code>stderr=PIPE</code> and the child process generates so much output
 that it blocks waiting for the OS pipe buffer to accept
-more data. Use the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.process.communicate"><code class="xref py method docutils literal">communicate</code></a> method when using pipes
+more data. Use the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.communicate"><code class="xref py method docutils literal">communicate</code></a> method when using pipes
 to avoid this condition.</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.subprocess.process.communicate"><em class="property">async</em> <code class="sig-name">communicate(input=None)</code></dt>
+  <dt id="py:method:asyncio.subprocess.Process.communicate"><em class="property">async</em> <code class="sig-name">communicate(input=None)</code></dt>
   <dd><p>Interact with process:</p>
 <ol class="arabic period">
 <li><p>send data to <em>stdin</em> (if <em>input</em> is not <code>None</code>);</p>
@@ -652,7 +652,7 @@ to avoid this condition.</p>
 <p>The optional <em>input</em> argument is the data (<a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object)
 that will be sent to the child process.</p>
 <p>Return a tuple <code>(stdout_data, stderr_data)</code>.</p>
-<p>If either <a class="reference internal" href="exceptions.html#py:exception:brokenpipeerror"><code class="xref py exception docutils literal">BrokenPipeError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:connectionreseterror"><code class="xref py exception docutils literal">ConnectionResetError</code></a>
+<p>If either <a class="reference internal" href="exceptions.html#py:exception:BrokenPipeError"><code class="xref py exception docutils literal">BrokenPipeError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:ConnectionResetError"><code class="xref py exception docutils literal">ConnectionResetError</code></a>
 exception is raised when writing <em>input</em> into <em>stdin</em>, the
 exception is ignored.  This condition occurs when the process
 exits before all data are written into <em>stdin</em>.</p>
@@ -670,11 +670,11 @@ this method if the data size is large or unlimited.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.subprocess.process.send_signal"><code class="sig-name">send_signal(signal)</code></dt>
+  <dt id="py:method:asyncio.subprocess.Process.send_signal"><code class="sig-name">send_signal(signal)</code></dt>
   <dd><p>Sends the signal <em>signal</em> to the child process.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>On Windows, <a class="reference internal" href="signal.html#py:data:signal.sigterm"><code class="xref py data docutils literal">SIGTERM</code></a> is an alias for <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.process.terminate"><code class="xref py method docutils literal">terminate</code></a>.
+<p>On Windows, <a class="reference internal" href="signal.html#py:data:signal.SIGTERM"><code class="xref py data docutils literal">SIGTERM</code></a> is an alias for <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.terminate"><code class="xref py method docutils literal">terminate</code></a>.
 <code>CTRL_C_EVENT</code> and <code>CTRL_BREAK_EVENT</code> can be sent to processes
 started with a <em>creationflags</em> parameter which includes
 <code>CREATE_NEW_PROCESS_GROUP</code>.</p>
@@ -682,58 +682,58 @@ started with a <em>creationflags</em> parameter which includes
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.subprocess.process.terminate"><code class="sig-name">terminate()</code></dt>
+  <dt id="py:method:asyncio.subprocess.Process.terminate"><code class="sig-name">terminate()</code></dt>
   <dd><p>Stop the child process.</p>
-<p>On POSIX systems this method sends <a class="reference internal" href="signal.html#py:data:signal.sigterm"><code class="xref py data docutils literal">SIGTERM</code></a> to the
+<p>On POSIX systems this method sends <a class="reference internal" href="signal.html#py:data:signal.SIGTERM"><code class="xref py data docutils literal">SIGTERM</code></a> to the
 child process.</p>
 <p>On Windows the Win32 API function <code class="xref c function docutils literal">TerminateProcess</code> is
 called to stop the child process.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.subprocess.process.kill"><code class="sig-name">kill()</code></dt>
+  <dt id="py:method:asyncio.subprocess.Process.kill"><code class="sig-name">kill()</code></dt>
   <dd><p>Kill the child process.</p>
-<p>On POSIX systems this method sends <a class="reference internal" href="signal.html#py:data:signal.sigkill"><code class="xref py data docutils literal">SIGKILL</code></a> to the child
+<p>On POSIX systems this method sends <a class="reference internal" href="signal.html#py:data:signal.SIGKILL"><code class="xref py data docutils literal">SIGKILL</code></a> to the child
 process.</p>
-<p>On Windows this method is an alias for <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.process.terminate"><code class="xref py method docutils literal">terminate</code></a>.</p>
+<p>On Windows this method is an alias for <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.terminate"><code class="xref py method docutils literal">terminate</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:asyncio.subprocess.process.stdin"><code class="sig-name">stdin</code></dt>
-  <dd><p>Standard input stream (<a class="reference internal" href="asyncio-stream.html#py:class:asyncio.streamwriter"><code class="xref py class docutils literal">StreamWriter</code></a>) or <code>None</code>
+  <dt id="py:attribute:asyncio.subprocess.Process.stdin"><code class="sig-name">stdin</code></dt>
+  <dd><p>Standard input stream (<a class="reference internal" href="asyncio-stream.html#py:class:asyncio.StreamWriter"><code class="xref py class docutils literal">StreamWriter</code></a>) or <code>None</code>
 if the process was created with <code>stdin=None</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:asyncio.subprocess.process.stdout"><code class="sig-name">stdout</code></dt>
-  <dd><p>Standard output stream (<a class="reference internal" href="asyncio-stream.html#py:class:asyncio.streamreader"><code class="xref py class docutils literal">StreamReader</code></a>) or <code>None</code>
+  <dt id="py:attribute:asyncio.subprocess.Process.stdout"><code class="sig-name">stdout</code></dt>
+  <dd><p>Standard output stream (<a class="reference internal" href="asyncio-stream.html#py:class:asyncio.StreamReader"><code class="xref py class docutils literal">StreamReader</code></a>) or <code>None</code>
 if the process was created with <code>stdout=None</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:asyncio.subprocess.process.stderr"><code class="sig-name">stderr</code></dt>
-  <dd><p>Standard error stream (<a class="reference internal" href="asyncio-stream.html#py:class:asyncio.streamreader"><code class="xref py class docutils literal">StreamReader</code></a>) or <code>None</code>
+  <dt id="py:attribute:asyncio.subprocess.Process.stderr"><code class="sig-name">stderr</code></dt>
+  <dd><p>Standard error stream (<a class="reference internal" href="asyncio-stream.html#py:class:asyncio.StreamReader"><code class="xref py class docutils literal">StreamReader</code></a>) or <code>None</code>
 if the process was created with <code>stderr=None</code>.</p>
 </dd>
 </dl>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
-<p>Use the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.process.communicate"><code class="xref py method docutils literal">communicate</code></a> method rather than
-<a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.process.stdin"><code class="xref py attribute docutils literal">process.stdin.write()</code></a>,
-<a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.process.stdout"><code class="xref py attribute docutils literal">await process.stdout.read()</code></a> or
-<a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.process.stderr"><code class="xref py attribute docutils literal">await process.stderr.read()</code></a>.
+<p>Use the <a class="reference internal" href="asyncio-subprocess.html#py:method:asyncio.subprocess.Process.communicate"><code class="xref py method docutils literal">communicate</code></a> method rather than
+<a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stdin"><code class="xref py attribute docutils literal">process.stdin.write()</code></a>,
+<a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stdout"><code class="xref py attribute docutils literal">await process.stdout.read()</code></a> or
+<a class="reference internal" href="asyncio-subprocess.html#py:attribute:asyncio.subprocess.Process.stderr"><code class="xref py attribute docutils literal">await process.stderr.read()</code></a>.
 This avoids deadlocks due to streams pausing reading or writing
 and blocking the child process.</p>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:asyncio.subprocess.process.pid"><code class="sig-name">pid</code></dt>
+  <dt id="py:attribute:asyncio.subprocess.Process.pid"><code class="sig-name">pid</code></dt>
   <dd><p>Process identification number (PID).</p>
 <p>Note that for processes created by the <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_shell"><code class="xref py function docutils literal">create_subprocess_shell</code></a>
 function, this attribute is the PID of the spawned shell.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:asyncio.subprocess.process.returncode"><code class="sig-name">returncode</code></dt>
+  <dt id="py:attribute:asyncio.subprocess.Process.returncode"><code class="sig-name">returncode</code></dt>
   <dd><p>Return code of the process when it exits.</p>
 <p>A <code>None</code> value indicates that the process has not terminated yet.</p>
 <p>A negative value <code>-N</code> indicates that the child was terminated
@@ -746,8 +746,8 @@ by signal <code>N</code> (POSIX only).</p>
 <h3 id="subprocess-and-threads">Subprocess and Threads</h3>
 <p>Standard asyncio event loop supports running subprocesses from different threads by
 default.</p>
-<p>On Windows subprocesses are provided by <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.proactoreventloop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> only (default),
-<a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.selectoreventloop"><code class="xref py class docutils literal">SelectorEventLoop</code></a> has no subprocess support.</p>
+<p>On Windows subprocesses are provided by <a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.ProactorEventLoop"><code class="xref py class docutils literal">ProactorEventLoop</code></a> only (default),
+<a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.SelectorEventLoop"><code class="xref py class docutils literal">SelectorEventLoop</code></a> has no subprocess support.</p>
 <p>Note that alternative event loop implementations might have own limitations;
 please refer to their documentation.</p>
 <div class="admonition seealso">
@@ -755,8 +755,8 @@ please refer to their documentation.</p>
 <p>The <a href="asyncio-dev.html#asyncio-multithreading">Concurrency and multithreading in asyncio</a> section.</p>
 </div>
 <h3 id="examples">Examples</h3>
-<p>An example using the <a class="reference internal" href="asyncio-subprocess.html#py:class:asyncio.subprocess.process"><code class="xref py class docutils literal">Process</code></a> class to
-control a subprocess and the <a class="reference internal" href="asyncio-stream.html#py:class:asyncio.streamreader"><code class="xref py class docutils literal">StreamReader</code></a> class to read from
+<p>An example using the <a class="reference internal" href="asyncio-subprocess.html#py:class:asyncio.subprocess.Process"><code class="xref py class docutils literal">Process</code></a> class to
+control a subprocess and the <a class="reference internal" href="asyncio-stream.html#py:class:asyncio.StreamReader"><code class="xref py class docutils literal">StreamReader</code></a> class to read from
 its standard output.</p>
 <a id="asyncio_example_create_subprocess_exec"></a>
 <p>The subprocess is created by the <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_exec"><code class="xref py function docutils literal">create_subprocess_exec</code></a>

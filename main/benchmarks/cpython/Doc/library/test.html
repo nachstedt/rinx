@@ -547,9 +547,9 @@ basic test class with a class that specifies the input:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">AcceptTuples</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">TestFuncAcceptsSequencesMixin</span><span class="hl-punctuation hl-separator hl-inheritance hl-python">,</span> <span class="hl-entity hl-other hl-inherited-class hl-python">unittest<span class="hl-punctuation hl-accessor hl-dot hl-python">.</span>TestCase</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span></pre></div>
 <p>When using this pattern, remember that all classes that inherit from
-<a class="reference internal" href="unittest.html#py:class:unittest.testcase"><code class="xref py class docutils literal">unittest.TestCase</code></a> are run as tests.  The <code class="xref py class docutils literal">TestFuncAcceptsSequencesMixin</code> class in the example above
+<a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">unittest.TestCase</code></a> are run as tests.  The <code class="xref py class docutils literal">TestFuncAcceptsSequencesMixin</code> class in the example above
 does not have any data and so can't be run by itself, thus it does not
-inherit from <a class="reference internal" href="unittest.html#py:class:unittest.testcase"><code class="xref py class docutils literal">unittest.TestCase</code></a>.</p>
+inherit from <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">unittest.TestCase</code></a>.</p>
 </li>
 </ul>
 <div class="admonition seealso">
@@ -613,15 +613,15 @@ without backwards compatibility concerns between releases.</p>
 </div>
 <p>This module defines the following exceptions:</p>
 <dl class="py exception">
-  <dt id="py:exception:test.support.testfailed"><em class="property">exception</em> <code class="sig-name">TestFailed</code></dt>
+  <dt id="py:exception:test.support.TestFailed"><em class="property">exception</em> <code class="sig-name">TestFailed</code></dt>
   <dd><p>Exception to be raised when a test fails. This is deprecated in favor of
-<a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a>-based tests and <a class="reference internal" href="unittest.html#py:class:unittest.testcase"><code class="xref py class docutils literal">unittest.TestCase</code></a>'s assertion
+<a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a>-based tests and <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">unittest.TestCase</code></a>'s assertion
 methods.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:test.support.resourcedenied"><em class="property">exception</em> <code class="sig-name">ResourceDenied</code></dt>
-  <dd><p>Subclass of <a class="reference internal" href="unittest.html#py:exception:unittest.skiptest"><code class="xref py exception docutils literal">unittest.SkipTest</code></a>. Raised when a resource (such as a
+  <dt id="py:exception:test.support.ResourceDenied"><em class="property">exception</em> <code class="sig-name">ResourceDenied</code></dt>
+  <dd><p>Subclass of <a class="reference internal" href="unittest.html#py:exception:unittest.SkipTest"><code class="xref py exception docutils literal">unittest.SkipTest</code></a>. Raised when a resource (such as a
 network connection) is not available. Raised by the <a class="reference internal" href="test.html#py:function:test.support.requires"><code class="xref py function docutils literal">requires</code></a>
 function.</p>
 </dd>
@@ -670,7 +670,7 @@ detailed information is desired about a running test. <em>verbose</em> is set by
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.loopback_timeout"><code class="sig-name">LOOPBACK_TIMEOUT</code></dt>
+  <dt id="py:data:test.support.LOOPBACK_TIMEOUT"><code class="sig-name">LOOPBACK_TIMEOUT</code></dt>
   <dd><p>Timeout in seconds for tests using a network server listening on the network
 local loopback interface like <code>127.0.0.1</code>.</p>
 <p>The timeout is long enough to prevent test failure: it takes into account
@@ -680,56 +680,56 @@ different processes.</p>
 <a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">recv</code></a> and <a class="reference internal" href="socket.html#py:method:socket.socket.send"><code class="xref py method docutils literal">send</code></a> methods of
 <a class="reference internal" href="socket.html#py:class:socket.socket"><code class="xref py class docutils literal">socket.socket</code></a>.</p>
 <p>Its default value is 5 seconds.</p>
-<p>See also <a class="reference internal" href="test.html#py:data:test.support.internet_timeout"><code class="xref py data docutils literal">INTERNET_TIMEOUT</code></a>.</p>
+<p>See also <a class="reference internal" href="test.html#py:data:test.support.INTERNET_TIMEOUT"><code class="xref py data docutils literal">INTERNET_TIMEOUT</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.internet_timeout"><code class="sig-name">INTERNET_TIMEOUT</code></dt>
+  <dt id="py:data:test.support.INTERNET_TIMEOUT"><code class="sig-name">INTERNET_TIMEOUT</code></dt>
   <dd><p>Timeout in seconds for network requests going to the internet.</p>
 <p>The timeout is short enough to prevent a test to wait for too long if the
 internet request is blocked for whatever reason.</p>
-<p>Usually, a timeout using <a class="reference internal" href="test.html#py:data:test.support.internet_timeout"><code class="xref py data docutils literal">INTERNET_TIMEOUT</code></a> should not mark a test as
+<p>Usually, a timeout using <a class="reference internal" href="test.html#py:data:test.support.INTERNET_TIMEOUT"><code class="xref py data docutils literal">INTERNET_TIMEOUT</code></a> should not mark a test as
 failed, but skip the test instead: see
 <a class="reference internal" href="test.html#py:function:test.support.socket_helper.transient_internet"><code class="xref py function docutils literal">transient_internet</code></a>.</p>
 <p>Its default value is 1 minute.</p>
-<p>See also <a class="reference internal" href="test.html#py:data:test.support.loopback_timeout"><code class="xref py data docutils literal">LOOPBACK_TIMEOUT</code></a>.</p>
+<p>See also <a class="reference internal" href="test.html#py:data:test.support.LOOPBACK_TIMEOUT"><code class="xref py data docutils literal">LOOPBACK_TIMEOUT</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.short_timeout"><code class="sig-name">SHORT_TIMEOUT</code></dt>
+  <dt id="py:data:test.support.SHORT_TIMEOUT"><code class="sig-name">SHORT_TIMEOUT</code></dt>
   <dd><p>Timeout in seconds to mark a test as failed if the test takes "too long".</p>
 <p>The timeout value depends on the regrtest <code>--timeout</code> command line option.</p>
-<p>If a test using <a class="reference internal" href="test.html#py:data:test.support.short_timeout"><code class="xref py data docutils literal">SHORT_TIMEOUT</code></a> starts to fail randomly on slow
-buildbots, use <a class="reference internal" href="test.html#py:data:test.support.long_timeout"><code class="xref py data docutils literal">LONG_TIMEOUT</code></a> instead.</p>
+<p>If a test using <a class="reference internal" href="test.html#py:data:test.support.SHORT_TIMEOUT"><code class="xref py data docutils literal">SHORT_TIMEOUT</code></a> starts to fail randomly on slow
+buildbots, use <a class="reference internal" href="test.html#py:data:test.support.LONG_TIMEOUT"><code class="xref py data docutils literal">LONG_TIMEOUT</code></a> instead.</p>
 <p>Its default value is 30 seconds.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.long_timeout"><code class="sig-name">LONG_TIMEOUT</code></dt>
+  <dt id="py:data:test.support.LONG_TIMEOUT"><code class="sig-name">LONG_TIMEOUT</code></dt>
   <dd><p>Timeout in seconds to detect when a test hangs.</p>
 <p>It is long enough to reduce the risk of test failure on the slowest Python
 buildbots. It should not be used to mark a test as failed if the test takes
 "too long".  The timeout value depends on the regrtest <code>--timeout</code> command
 line option.</p>
 <p>Its default value is 5 minutes.</p>
-<p>See also <a class="reference internal" href="test.html#py:data:test.support.loopback_timeout"><code class="xref py data docutils literal">LOOPBACK_TIMEOUT</code></a>, <a class="reference internal" href="test.html#py:data:test.support.internet_timeout"><code class="xref py data docutils literal">INTERNET_TIMEOUT</code></a> and
-<a class="reference internal" href="test.html#py:data:test.support.short_timeout"><code class="xref py data docutils literal">SHORT_TIMEOUT</code></a>.</p>
+<p>See also <a class="reference internal" href="test.html#py:data:test.support.LOOPBACK_TIMEOUT"><code class="xref py data docutils literal">LOOPBACK_TIMEOUT</code></a>, <a class="reference internal" href="test.html#py:data:test.support.INTERNET_TIMEOUT"><code class="xref py data docutils literal">INTERNET_TIMEOUT</code></a> and
+<a class="reference internal" href="test.html#py:data:test.support.SHORT_TIMEOUT"><code class="xref py data docutils literal">SHORT_TIMEOUT</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.pgo"><code class="sig-name">PGO</code></dt>
+  <dt id="py:data:test.support.PGO"><code class="sig-name">PGO</code></dt>
   <dd><p>Set when tests can be skipped when they are not useful for PGO.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.pipe_max_size"><code class="sig-name">PIPE_MAX_SIZE</code></dt>
+  <dt id="py:data:test.support.PIPE_MAX_SIZE"><code class="sig-name">PIPE_MAX_SIZE</code></dt>
   <dd><p>A constant that is likely larger than the underlying OS pipe buffer size,
 to make writes blocking.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.py_debug"><code class="sig-name">Py_DEBUG</code></dt>
-  <dd><p><code>True</code> if Python was built with the <a class="reference internal" href="../c-api/intro.html#c:macro:py_debug"><code class="xref c macro docutils literal">Py_DEBUG</code></a> macro
+  <dt id="py:data:test.support.Py_DEBUG"><code class="sig-name">Py_DEBUG</code></dt>
+  <dd><p><code>True</code> if Python was built with the <a class="reference internal" href="../c-api/intro.html#c:macro:Py_DEBUG"><code class="xref c macro docutils literal">Py_DEBUG</code></a> macro
 defined, that is, if
 Python was <a href="../using/configure.html#debug-build">built in debug mode</a>.</p>
 <div class="versionadded">
@@ -738,82 +738,82 @@ Python was <a href="../using/configure.html#debug-build">built in debug mode</a>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.sock_max_size"><code class="sig-name">SOCK_MAX_SIZE</code></dt>
+  <dt id="py:data:test.support.SOCK_MAX_SIZE"><code class="sig-name">SOCK_MAX_SIZE</code></dt>
   <dd><p>A constant that is likely larger than the underlying OS socket buffer size,
 to make writes blocking.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.test_support_dir"><code class="sig-name">TEST_SUPPORT_DIR</code></dt>
+  <dt id="py:data:test.support.TEST_SUPPORT_DIR"><code class="sig-name">TEST_SUPPORT_DIR</code></dt>
   <dd><p>Set to the top level directory that contains <a class="reference internal" href="test.html#py:module:test.support" title="test.support: Support for Python's regression test suite."><code class="xref py module docutils literal">test.support</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.test_home_dir"><code class="sig-name">TEST_HOME_DIR</code></dt>
+  <dt id="py:data:test.support.TEST_HOME_DIR"><code class="sig-name">TEST_HOME_DIR</code></dt>
   <dd><p>Set to the top level directory for the test package.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.test_data_dir"><code class="sig-name">TEST_DATA_DIR</code></dt>
+  <dt id="py:data:test.support.TEST_DATA_DIR"><code class="sig-name">TEST_DATA_DIR</code></dt>
   <dd><p>Set to the <code>data</code> directory within the test package.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.max_py_ssize_t"><code class="sig-name">MAX_Py_ssize_t</code></dt>
+  <dt id="py:data:test.support.MAX_Py_ssize_t"><code class="sig-name">MAX_Py_ssize_t</code></dt>
   <dd><p>Set to <a class="reference internal" href="sys.html#py:data:sys.maxsize"><code class="xref py data docutils literal">sys.maxsize</code></a> for big memory tests.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:test.support.max_memuse"><code class="sig-name">max_memuse</code></dt>
   <dd><p>Set by <a class="reference internal" href="test.html#py:function:test.support.set_memlimit"><code class="xref py function docutils literal">set_memlimit</code></a> as the memory limit for big memory tests.
-Limited by <a class="reference internal" href="test.html#py:data:test.support.max_py_ssize_t"><code class="xref py data docutils literal">MAX_Py_ssize_t</code></a>.</p>
+Limited by <a class="reference internal" href="test.html#py:data:test.support.MAX_Py_ssize_t"><code class="xref py data docutils literal">MAX_Py_ssize_t</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:test.support.real_max_memuse"><code class="sig-name">real_max_memuse</code></dt>
   <dd><p>Set by <a class="reference internal" href="test.html#py:function:test.support.set_memlimit"><code class="xref py function docutils literal">set_memlimit</code></a> as the memory limit for big memory tests.  Not
-limited by <a class="reference internal" href="test.html#py:data:test.support.max_py_ssize_t"><code class="xref py data docutils literal">MAX_Py_ssize_t</code></a>.</p>
+limited by <a class="reference internal" href="test.html#py:data:test.support.MAX_Py_ssize_t"><code class="xref py data docutils literal">MAX_Py_ssize_t</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.missing_c_docstrings"><code class="sig-name">MISSING_C_DOCSTRINGS</code></dt>
+  <dt id="py:data:test.support.MISSING_C_DOCSTRINGS"><code class="sig-name">MISSING_C_DOCSTRINGS</code></dt>
   <dd><p>Set to <code>True</code> if Python is built without docstrings (the
 <a href="#" class="broken-link"><code class="xref c macro docutils literal">WITH_DOC_STRINGS</code></a> macro is not defined).
 See the <a class="reference internal" href="../using/configure.html#std:cmdoption:--without-doc-strings"><code class="xref std cmdoption docutils literal">configure --without-doc-strings</code></a> option.</p>
-<p>See also the <a class="reference internal" href="test.html#py:data:test.support.have_docstrings"><code class="xref py data docutils literal">HAVE_DOCSTRINGS</code></a> variable.</p>
+<p>See also the <a class="reference internal" href="test.html#py:data:test.support.HAVE_DOCSTRINGS"><code class="xref py data docutils literal">HAVE_DOCSTRINGS</code></a> variable.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.have_docstrings"><code class="sig-name">HAVE_DOCSTRINGS</code></dt>
+  <dt id="py:data:test.support.HAVE_DOCSTRINGS"><code class="sig-name">HAVE_DOCSTRINGS</code></dt>
   <dd><p>Set to <code>True</code> if function docstrings are available.
-See the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-o"><code class="xref std cmdoption docutils literal">python -OO</code></a> option, which strips docstrings of functions implemented in Python.</p>
-<p>See also the <a class="reference internal" href="test.html#py:data:test.support.missing_c_docstrings"><code class="xref py data docutils literal">MISSING_C_DOCSTRINGS</code></a> variable.</p>
+See the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-O"><code class="xref std cmdoption docutils literal">python -OO</code></a> option, which strips docstrings of functions implemented in Python.</p>
+<p>See also the <a class="reference internal" href="test.html#py:data:test.support.MISSING_C_DOCSTRINGS"><code class="xref py data docutils literal">MISSING_C_DOCSTRINGS</code></a> variable.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.test_http_url"><code class="sig-name">TEST_HTTP_URL</code></dt>
+  <dt id="py:data:test.support.TEST_HTTP_URL"><code class="sig-name">TEST_HTTP_URL</code></dt>
   <dd><p>Define the URL of a dedicated HTTP server for the network tests.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.always_eq"><code class="sig-name">ALWAYS_EQ</code></dt>
+  <dt id="py:data:test.support.ALWAYS_EQ"><code class="sig-name">ALWAYS_EQ</code></dt>
   <dd><p>Object that is equal to anything.  Used to test mixed type comparison.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.never_eq"><code class="sig-name">NEVER_EQ</code></dt>
-  <dd><p>Object that is not equal to anything (even to <a class="reference internal" href="test.html#py:data:test.support.always_eq"><code class="xref py data docutils literal">ALWAYS_EQ</code></a>).
+  <dt id="py:data:test.support.NEVER_EQ"><code class="sig-name">NEVER_EQ</code></dt>
+  <dd><p>Object that is not equal to anything (even to <a class="reference internal" href="test.html#py:data:test.support.ALWAYS_EQ"><code class="xref py data docutils literal">ALWAYS_EQ</code></a>).
 Used to test mixed type comparison.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.largest"><code class="sig-name">LARGEST</code></dt>
+  <dt id="py:data:test.support.LARGEST"><code class="sig-name">LARGEST</code></dt>
   <dd><p>Object that is greater than anything (except itself).
 Used to test mixed type comparison.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.smallest"><code class="sig-name">SMALLEST</code></dt>
+  <dt id="py:data:test.support.SMALLEST"><code class="sig-name">SMALLEST</code></dt>
   <dd><p>Object that is less than anything (except itself).
 Used to test mixed type comparison.</p>
 </dd>
@@ -822,7 +822,7 @@ Used to test mixed type comparison.</p>
 <dl class="py function">
   <dt id="py:function:test.support.busy_retry"><code class="sig-name">busy_retry(timeout, err_msg=None, /, *, error=True)</code></dt>
   <dd><p>Run the loop body until <code>break</code> stops the loop.</p>
-<p>After <em>timeout</em> seconds, raise an <a class="reference internal" href="exceptions.html#py:exception:assertionerror"><code class="xref py exception docutils literal">AssertionError</code></a> if <em>error</em> is true,
+<p>After <em>timeout</em> seconds, raise an <a class="reference internal" href="exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a> if <em>error</em> is true,
 or just stop the loop if <em>error</em> is false.</p>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
@@ -878,8 +878,8 @@ tests.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.requires"><code class="sig-name">requires(resource, msg=None)</code></dt>
-  <dd><p>Raise <a class="reference internal" href="test.html#py:exception:test.support.resourcedenied"><code class="xref py exception docutils literal">ResourceDenied</code></a> if <em>resource</em> is not available. <em>msg</em> is the
-argument to <a class="reference internal" href="test.html#py:exception:test.support.resourcedenied"><code class="xref py exception docutils literal">ResourceDenied</code></a> if it is raised. Always returns
+  <dd><p>Raise <a class="reference internal" href="test.html#py:exception:test.support.ResourceDenied"><code class="xref py exception docutils literal">ResourceDenied</code></a> if <em>resource</em> is not available. <em>msg</em> is the
+argument to <a class="reference internal" href="test.html#py:exception:test.support.ResourceDenied"><code class="xref py exception docutils literal">ResourceDenied</code></a> if it is raised. Always returns
 <code>True</code> if called by a function whose <code>__name__</code> is <code>'__main__'</code>.
 Used when tests are executed by <a class="reference internal" href="test.html#py:module:test.regrtest" title="test.regrtest: Drives the regression test suite."><code class="xref py module docutils literal">test.regrtest</code></a>.</p>
 </dd>
@@ -961,7 +961,7 @@ optimization settings in <code>sys.flags</code>.</p>
   <dt id="py:function:test.support.captured_stdout"><code class="sig-name">captured_stdout()</code></dt>
   <dt id="py:function:test.support.captured_stderr"><code class="sig-name">captured_stderr()</code></dt>
   <dd><p>A context managers that temporarily replaces the named stream with
-<a class="reference internal" href="io.html#py:class:io.stringio"><code class="xref py class docutils literal">io.StringIO</code></a> object.</p>
+<a class="reference internal" href="io.html#py:class:io.StringIO"><code class="xref py class docutils literal">io.StringIO</code></a> object.</p>
 <p>Example use with output streams:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">captured_stdout</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">stdout</span><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-punctuation hl-separator hl-with-resources hl-python">,</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">captured_stderr</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">stderr</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
@@ -1053,10 +1053,10 @@ consistent before writing into stderr.</p>
   <dt id="py:function:test.support.wait_process"><code class="sig-name">wait_process(pid, *, exitcode, timeout=None)</code></dt>
   <dd><p>Wait until process <em>pid</em> completes and check that the process exit code is
 <em>exitcode</em>.</p>
-<p>Raise an <a class="reference internal" href="exceptions.html#py:exception:assertionerror"><code class="xref py exception docutils literal">AssertionError</code></a> if the process exit code is not equal to
+<p>Raise an <a class="reference internal" href="exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a> if the process exit code is not equal to
 <em>exitcode</em>.</p>
-<p>If the process runs longer than <em>timeout</em> seconds (<a class="reference internal" href="test.html#py:data:test.support.short_timeout"><code class="xref py data docutils literal">SHORT_TIMEOUT</code></a> by
-default), kill the process and raise an <a class="reference internal" href="exceptions.html#py:exception:assertionerror"><code class="xref py exception docutils literal">AssertionError</code></a>. The timeout
+<p>If the process runs longer than <em>timeout</em> seconds (<a class="reference internal" href="test.html#py:data:test.support.SHORT_TIMEOUT"><code class="xref py data docutils literal">SHORT_TIMEOUT</code></a> by
+default), kill the process and raise an <a class="reference internal" href="exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a>. The timeout
 feature is not available on Windows.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
@@ -1065,13 +1065,13 @@ feature is not available on Windows.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.calcobjsize"><code class="sig-name">calcobjsize(fmt)</code></dt>
-  <dd><p>Return the size of the <a class="reference internal" href="../c-api/structures.html#c:type:pyobject"><code class="xref c type docutils literal">PyObject</code></a> whose structure members are
+  <dd><p>Return the size of the <a class="reference internal" href="../c-api/structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> whose structure members are
 defined by <em>fmt</em>. The returned value includes the size of the Python object header and alignment.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.calcvobjsize"><code class="sig-name">calcvobjsize(fmt)</code></dt>
-  <dd><p>Return the size of the <a class="reference internal" href="../c-api/structures.html#c:type:pyvarobject"><code class="xref c type docutils literal">PyVarObject</code></a> whose structure members are
+  <dd><p>Return the size of the <a class="reference internal" href="../c-api/structures.html#c:type:PyVarObject"><code class="xref c type docutils literal">PyVarObject</code></a> whose structure members are
 defined by <em>fmt</em>. The returned value includes the size of the Python object header and alignment.</p>
 </dd>
 </dl>
@@ -1084,7 +1084,7 @@ header size equals <em>size</em>.</p>
 <dl class="py function">
   <dt id="py:function:test.support.anticipate_failure"><code class="sig-name">@anticipate_failure(condition)</code></dt>
   <dd><p>A decorator to conditionally mark tests with
-<a class="reference internal" href="unittest.html#py:function:unittest.expectedfailure"><code class="xref py function docutils literal">unittest.expectedFailure</code></a>. Any use of this decorator should
+<a class="reference internal" href="unittest.html#py:function:unittest.expectedFailure"><code class="xref py function docutils literal">unittest.expectedFailure</code></a>. Any use of this decorator should
 have an associated comment identifying the relevant tracker issue.</p>
 </dd>
 </dl>
@@ -1132,7 +1132,7 @@ macOS version is less than the minimum, the test is skipped.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:test.support.requires_ieee_754"><code class="sig-name">@requires_IEEE_754</code></dt>
+  <dt id="py:function:test.support.requires_IEEE_754"><code class="sig-name">@requires_IEEE_754</code></dt>
   <dd><p>Decorator for skipping tests on non-IEEE 754 platforms.</p>
 </dd>
 </dl>
@@ -1163,7 +1163,7 @@ macOS version is less than the minimum, the test is skipped.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.requires_docstrings"><code class="sig-name">@requires_docstrings</code></dt>
-  <dd><p>Decorator for only running the test if <a class="reference internal" href="test.html#py:data:test.support.have_docstrings"><code class="xref py data docutils literal">HAVE_DOCSTRINGS</code></a>.</p>
+  <dd><p>Decorator for only running the test if <a class="reference internal" href="test.html#py:data:test.support.HAVE_DOCSTRINGS"><code class="xref py data docutils literal">HAVE_DOCSTRINGS</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1234,14 +1234,14 @@ compiled with <code>musl</code>; otherwise <code>platform.libc_ver</code> is che
   <dd><p>Test for syntax errors in <em>statement</em> by attempting to compile <em>statement</em>.
 <em>testcase</em> is the <a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a> instance for the test.  <em>errtext</em> is the
 regular expression which should match the string representation of the
-raised <a class="reference internal" href="exceptions.html#py:exception:syntaxerror"><code class="xref py exception docutils literal">SyntaxError</code></a>.  If <em>lineno</em> is not <code>None</code>, compares to
+raised <a class="reference internal" href="exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a>.  If <em>lineno</em> is not <code>None</code>, compares to
 the line of the exception.  If <em>offset</em> is not <code>None</code>, compares to
 the offset of the exception.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.open_urlresource"><code class="sig-name">open_urlresource(url, *args, **kw)</code></dt>
-  <dd><p>Open <em>url</em>.  If open fails, raises <a class="reference internal" href="test.html#py:exception:test.support.testfailed"><code class="xref py exception docutils literal">TestFailed</code></a>.</p>
+  <dd><p>Open <em>url</em>.  If open fails, raises <a class="reference internal" href="test.html#py:exception:test.support.TestFailed"><code class="xref py exception docutils literal">TestFailed</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1253,7 +1253,7 @@ hog resources and create problems when looking for refleaks.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.get_attribute"><code class="sig-name">get_attribute(obj, name)</code></dt>
-  <dd><p>Get an attribute, raising <a class="reference internal" href="unittest.html#py:exception:unittest.skiptest"><code class="xref py exception docutils literal">unittest.SkipTest</code></a> if <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>
+  <dd><p>Get an attribute, raising <a class="reference internal" href="unittest.html#py:exception:unittest.SkipTest"><code class="xref py exception docutils literal">unittest.SkipTest</code></a> if <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>
 is raised.</p>
 </dd>
 </dl>
@@ -1323,7 +1323,7 @@ cleanup procedure to <em>test_instance</em> to restore <em>object_to_patch</em> 
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.run_in_subinterp"><code class="sig-name">run_in_subinterp(code)</code></dt>
-  <dd><p>Run <em>code</em> in subinterpreter.  Raise <a class="reference internal" href="unittest.html#py:exception:unittest.skiptest"><code class="xref py exception docutils literal">unittest.SkipTest</code></a> if
+  <dd><p>Run <em>code</em> in subinterpreter.  Raise <a class="reference internal" href="unittest.html#py:exception:unittest.SkipTest"><code class="xref py exception docutils literal">unittest.SkipTest</code></a> if
 <a class="reference internal" href="tracemalloc.html#py:module:tracemalloc" title="tracemalloc: Trace memory allocations."><code class="xref py module docutils literal">tracemalloc</code></a> is enabled.</p>
 </dd>
 </dl>
@@ -1384,7 +1384,7 @@ as part of the public API even though their names indicate otherwise.</p>
   <dt id="py:function:test.support.skip_if_broken_multiprocessing_synchronize"><code class="sig-name">skip_if_broken_multiprocessing_synchronize()</code></dt>
   <dd><p>Skip tests if the <a href="#" class="broken-link"><code class="xref py module docutils literal">multiprocessing.synchronize</code></a> module is missing, if
 there is no available semaphore implementation, or if creating a lock raises
-an <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
 </div>
@@ -1411,44 +1411,44 @@ on the number of digits when converting between an integer and string.</p>
 </dl>
 <p>The <a class="reference internal" href="test.html#py:module:test.support" title="test.support: Support for Python's regression test suite."><code class="xref py module docutils literal">test.support</code></a> module defines the following classes:</p>
 <dl class="py class">
-  <dt id="py:class:test.support.suppresscrashreport"><em class="property">class</em> <code class="sig-name">SuppressCrashReport()</code></dt>
+  <dt id="py:class:test.support.SuppressCrashReport"><em class="property">class</em> <code class="sig-name">SuppressCrashReport()</code></dt>
   <dd><p>A context manager used to try to prevent crash dialog popups on tests that
 are expected to crash a subprocess.</p>
 <p>On Windows, it disables Windows Error Reporting dialogs using
 <a href="https://msdn.microsoft.com/en-us/library/windows/desktop/ms680621.aspx">SetErrorMode</a>.</p>
 <p>On UNIX, <a class="reference internal" href="resource.html#py:function:resource.setrlimit"><code class="xref py function docutils literal">resource.setrlimit</code></a> is used to set
-<a class="reference internal" href="resource.html#py:data:resource.rlimit_core"><code class="xref py data docutils literal">resource.RLIMIT_CORE</code></a>'s soft limit to 0 to prevent coredump file
+<a class="reference internal" href="resource.html#py:data:resource.RLIMIT_CORE"><code class="xref py data docutils literal">resource.RLIMIT_CORE</code></a>'s soft limit to 0 to prevent coredump file
 creation.</p>
 <p>On both platforms, the old value is restored by <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:test.support.savesignals"><em class="property">class</em> <code class="sig-name">SaveSignals()</code></dt>
+  <dt id="py:class:test.support.SaveSignals"><em class="property">class</em> <code class="sig-name">SaveSignals()</code></dt>
   <dd><p>Class to save and restore signal handlers registered by the Python signal
 handler.</p>
 <dl class="py method">
-  <dt id="py:method:test.support.savesignals.save"><code class="sig-name">save(self)</code></dt>
+  <dt id="py:method:test.support.SaveSignals.save"><code class="sig-name">save(self)</code></dt>
   <dd><p>Save the signal handlers to a dictionary mapping signal numbers to the
 current signal handler.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:test.support.savesignals.restore"><code class="sig-name">restore(self)</code></dt>
-  <dd><p>Set the signal numbers from the <a class="reference internal" href="test.html#py:method:test.support.savesignals.save"><code class="xref py method docutils literal">save</code></a> dictionary to the saved
+  <dt id="py:method:test.support.SaveSignals.restore"><code class="sig-name">restore(self)</code></dt>
+  <dd><p>Set the signal numbers from the <a class="reference internal" href="test.html#py:method:test.support.SaveSignals.save"><code class="xref py method docutils literal">save</code></a> dictionary to the saved
 handler.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:test.support.matcher"><em class="property">class</em> <code class="sig-name">Matcher()</code></dt>
+  <dt id="py:class:test.support.Matcher"><em class="property">class</em> <code class="sig-name">Matcher()</code></dt>
   <dd><dl class="py method">
-  <dt id="py:method:test.support.matcher.matches"><code class="sig-name">matches(self, d, **kwargs)</code></dt>
+  <dt id="py:method:test.support.Matcher.matches"><code class="sig-name">matches(self, d, **kwargs)</code></dt>
   <dd><p>Try to match a single dict with the supplied arguments.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:test.support.matcher.match_value"><code class="sig-name">match_value(self, k, dv, v)</code></dt>
+  <dt id="py:method:test.support.Matcher.match_value"><code class="sig-name">match_value(self, k, dv, v)</code></dt>
   <dd><p>Try to match a single stored value (<em>dv</em>) with a supplied value (<em>v</em>).</p>
 </dd>
 </dl>
@@ -1464,7 +1464,7 @@ handler.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
 </div>
 <dl class="py data">
-  <dt id="py:data:test.support.socket_helper.ipv6_enabled"><code class="sig-name">IPV6_ENABLED</code></dt>
+  <dt id="py:data:test.support.socket_helper.IPV6_ENABLED"><code class="sig-name">IPV6_ENABLED</code></dt>
   <dd><p>Set to <code>True</code> if IPv6 is enabled on this host, <code>False</code> otherwise.</p>
 </dd>
 </dl>
@@ -1472,8 +1472,8 @@ handler.</p>
   <dt id="py:function:test.support.socket_helper.find_unused_port"><code class="sig-name">find_unused_port(family=socket.AF_INET, socktype=socket.SOCK_STREAM)</code></dt>
   <dd><p>Returns an unused port that should be suitable for binding.  This is
 achieved by creating a temporary socket with the same family and type as
-the <code>sock</code> parameter (default is <a class="reference internal" href="socket.html#py:data:socket.af_inet"><code class="xref py data docutils literal">AF_INET</code></a>,
-<a class="reference internal" href="socket.html#py:data:socket.sock_stream"><code class="xref py data docutils literal">SOCK_STREAM</code></a>),
+the <code>sock</code> parameter (default is <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a>,
+<a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">SOCK_STREAM</code></a>),
 and binding it to the specified host address (defaults to <code>0.0.0.0</code>)
 with the port set to 0, eliciting an unused ephemeral port from the OS.
 The temporary socket is then closed and deleted, and the ephemeral port is
@@ -1496,8 +1496,8 @@ run simultaneously, which is a problem for buildbots.</p>
 ephemeral ports in order to ensure we are using an unbound port.  This is
 important as many tests may be running simultaneously, especially in a
 buildbot environment.  This method raises an exception if the
-<code>sock.family</code> is <a class="reference internal" href="socket.html#py:data:socket.af_inet"><code class="xref py data docutils literal">AF_INET</code></a> and <code>sock.type</code> is
-<a class="reference internal" href="socket.html#py:data:socket.sock_stream"><code class="xref py data docutils literal">SOCK_STREAM</code></a>, and the socket has
+<code>sock.family</code> is <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a> and <code>sock.type</code> is
+<a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">SOCK_STREAM</code></a>, and the socket has
 <a href="#" class="broken-link"><code class="xref py data docutils literal">SO_REUSEADDR</code></a> or <a href="#" class="broken-link"><code class="xref py data docutils literal">SO_REUSEPORT</code></a> set on it.
 Tests should never set these socket options for TCP/IP sockets.
 The only case for setting these options is testing multicasting via
@@ -1510,8 +1510,8 @@ test.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.socket_helper.bind_unix_socket"><code class="sig-name">bind_unix_socket(sock, addr)</code></dt>
-  <dd><p>Bind a Unix socket, raising <a class="reference internal" href="unittest.html#py:exception:unittest.skiptest"><code class="xref py exception docutils literal">unittest.SkipTest</code></a> if
-<a class="reference internal" href="exceptions.html#py:exception:permissionerror"><code class="xref py exception docutils literal">PermissionError</code></a> is raised.</p>
+  <dd><p>Bind a Unix socket, raising <a class="reference internal" href="unittest.html#py:exception:unittest.SkipTest"><code class="xref py exception docutils literal">unittest.SkipTest</code></a> if
+<a class="reference internal" href="exceptions.html#py:exception:PermissionError"><code class="xref py exception docutils literal">PermissionError</code></a> is raised.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1522,7 +1522,7 @@ sockets.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.socket_helper.transient_internet"><code class="sig-name">transient_internet(resource_name, *, timeout=30.0, errnos=())</code></dt>
-  <dd><p>A context manager that raises <a class="reference internal" href="test.html#py:exception:test.support.resourcedenied"><code class="xref py exception docutils literal">ResourceDenied</code></a> when
+  <dd><p>A context manager that raises <a class="reference internal" href="test.html#py:exception:test.support.ResourceDenied"><code class="xref py exception docutils literal">ResourceDenied</code></a> when
 various issues with the internet connection manifest themselves as
 exceptions.</p>
 </dd>
@@ -1592,12 +1592,12 @@ stdout, stderr)</code> tuple.</p>
   <dt id="py:function:test.support.script_helper.spawn_python"><code class="sig-name">spawn_python(*args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **kw)</code></dt>
   <dd><p>Run a Python subprocess with the given arguments.</p>
 <p><em>kw</em> is extra keyword args to pass to <a href="#" class="broken-link"><code class="xref py function docutils literal">subprocess.Popen</code></a>. Returns a
-<a class="reference internal" href="subprocess.html#py:class:subprocess.popen"><code class="xref py class docutils literal">subprocess.Popen</code></a> object.</p>
+<a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">subprocess.Popen</code></a> object.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.script_helper.kill_python"><code class="sig-name">kill_python(p)</code></dt>
-  <dd><p>Run the given <a class="reference internal" href="subprocess.html#py:class:subprocess.popen"><code class="xref py class docutils literal">subprocess.Popen</code></a> process until completion and return
+  <dd><p>Run the given <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">subprocess.Popen</code></a> process until completion and return
 stdout.</p>
 </dd>
 </dl>
@@ -1642,23 +1642,23 @@ and inspecting bytecode generation.</p>
 </div>
 <p>The module defines the following class:</p>
 <dl class="py class">
-  <dt id="py:class:test.support.bytecode_helper.bytecodetestcase"><em class="property">class</em> <code class="sig-name">BytecodeTestCase(unittest.TestCase)</code></dt>
+  <dt id="py:class:test.support.bytecode_helper.BytecodeTestCase"><em class="property">class</em> <code class="sig-name">BytecodeTestCase(unittest.TestCase)</code></dt>
   <dd><p>This class has custom assertion methods for inspecting bytecode.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:test.support.bytecode_helper.bytecodetestcase.get_disassembly_as_string"><code class="sig-name">BytecodeTestCase.get_disassembly_as_string(co)</code></dt>
+  <dt id="py:method:test.support.bytecode_helper.BytecodeTestCase.get_disassembly_as_string"><code class="sig-name">BytecodeTestCase.get_disassembly_as_string(co)</code></dt>
   <dd><p>Return the disassembly of <em>co</em> as string.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:test.support.bytecode_helper.bytecodetestcase.assertinbytecode"><code class="sig-name">BytecodeTestCase.assertInBytecode(x, opname, argval=_UNSPECIFIED)</code></dt>
-  <dd><p>Return instr if <em>opname</em> is found, otherwise throws <a class="reference internal" href="exceptions.html#py:exception:assertionerror"><code class="xref py exception docutils literal">AssertionError</code></a>.</p>
+  <dt id="py:method:test.support.bytecode_helper.BytecodeTestCase.assertInBytecode"><code class="sig-name">BytecodeTestCase.assertInBytecode(x, opname, argval=_UNSPECIFIED)</code></dt>
+  <dd><p>Return instr if <em>opname</em> is found, otherwise throws <a class="reference internal" href="exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:test.support.bytecode_helper.bytecodetestcase.assertnotinbytecode"><code class="sig-name">BytecodeTestCase.assertNotInBytecode(x, opname, argval=_UNSPECIFIED)</code></dt>
-  <dd><p>Throws <a class="reference internal" href="exceptions.html#py:exception:assertionerror"><code class="xref py exception docutils literal">AssertionError</code></a> if <em>opname</em> is found.</p>
+  <dt id="py:method:test.support.bytecode_helper.BytecodeTestCase.assertNotInBytecode"><code class="sig-name">BytecodeTestCase.assertNotInBytecode(x, opname, argval=_UNSPECIFIED)</code></dt>
+  <dd><p>Throws <a class="reference internal" href="exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a> if <em>opname</em> is found.</p>
 </dd>
 </dl>
 <h1 id="test-support-threading-helper-utilities-for-threading-tests"><a class="reference internal" href="test.html#py:module:test.support.threading_helper" title="test.support.threading_helper: Support for threading tests."><code class="xref py module docutils literal">test.support.threading_helper</code></a> — Utilities for threading tests</h1>
@@ -1672,7 +1672,7 @@ and inspecting bytecode generation.</p>
 </div>
 <dl class="py function">
   <dt id="py:function:test.support.threading_helper.join_thread"><code class="sig-name">join_thread(thread, timeout=None)</code></dt>
-  <dd><p>Join a <em>thread</em> within <em>timeout</em>.  Raise an <a class="reference internal" href="exceptions.html#py:exception:assertionerror"><code class="xref py exception docutils literal">AssertionError</code></a> if thread
+  <dd><p>Join a <em>thread</em> within <em>timeout</em>.  Raise an <a class="reference internal" href="exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a> if thread
 is still alive after <em>timeout</em> seconds.</p>
 </dd>
 </dl>
@@ -1685,7 +1685,7 @@ is still alive after <em>timeout</em> seconds.</p>
   <dt id="py:function:test.support.threading_helper.start_threads"><code class="sig-name">start_threads(threads, unlock=None)</code></dt>
   <dd><p>Context manager to start <em>threads</em>, which is a sequence of threads.
 <em>unlock</em> is a function called after the threads are started, even if an
-exception was raised; an example would be <a class="reference internal" href="threading.html#py:method:threading.event.set"><code class="xref py method docutils literal">threading.Event.set</code></a>.
+exception was raised; an example would be <a class="reference internal" href="threading.html#py:method:threading.Event.set"><code class="xref py method docutils literal">threading.Event.set</code></a>.
 <code>start_threads</code> will attempt to join the started threads upon exit.</p>
 </dd>
 </dl>
@@ -1708,7 +1708,7 @@ exit.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.threading_helper.catch_threading_exception"><code class="sig-name">catch_threading_exception()</code></dt>
-  <dd><p>Context manager catching <a class="reference internal" href="threading.html#py:class:threading.thread"><code class="xref py class docutils literal">threading.Thread</code></a> exception using
+  <dd><p>Context manager catching <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">threading.Thread</code></a> exception using
 <a class="reference internal" href="threading.html#py:function:threading.excepthook"><code class="xref py function docutils literal">threading.excepthook</code></a>.</p>
 <p>Attributes set when an exception is caught:</p>
 <ul>
@@ -1763,50 +1763,50 @@ finished.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
 </div>
 <dl class="py data">
-  <dt id="py:data:test.support.os_helper.fs_nonascii"><code class="sig-name">FS_NONASCII</code></dt>
+  <dt id="py:data:test.support.os_helper.FS_NONASCII"><code class="sig-name">FS_NONASCII</code></dt>
   <dd><p>A non-ASCII character encodable by <a class="reference internal" href="os.html#py:function:os.fsencode"><code class="xref py function docutils literal">os.fsencode</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.os_helper.savedcwd"><code class="sig-name">SAVEDCWD</code></dt>
+  <dt id="py:data:test.support.os_helper.SAVEDCWD"><code class="sig-name">SAVEDCWD</code></dt>
   <dd><p>Set to <a class="reference internal" href="os.html#py:function:os.getcwd"><code class="xref py function docutils literal">os.getcwd</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.os_helper.testfn"><code class="sig-name">TESTFN</code></dt>
+  <dt id="py:data:test.support.os_helper.TESTFN"><code class="sig-name">TESTFN</code></dt>
   <dd><p>Set to a name that is safe to use as the name of a temporary file.  Any
 temporary file that is created should be closed and unlinked (removed).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.os_helper.testfn_nonascii"><code class="sig-name">TESTFN_NONASCII</code></dt>
-  <dd><p>Set to a filename containing the <a class="reference internal" href="test.html#py:data:test.support.os_helper.fs_nonascii"><code class="xref py data docutils literal">FS_NONASCII</code></a> character, if it exists.
+  <dt id="py:data:test.support.os_helper.TESTFN_NONASCII"><code class="sig-name">TESTFN_NONASCII</code></dt>
+  <dd><p>Set to a filename containing the <a class="reference internal" href="test.html#py:data:test.support.os_helper.FS_NONASCII"><code class="xref py data docutils literal">FS_NONASCII</code></a> character, if it exists.
 This guarantees that if the filename exists, it can be encoded and decoded
 with the default filesystem encoding. This allows tests that require a
 non-ASCII filename to be easily skipped on platforms where they can't work.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.os_helper.testfn_unencodable"><code class="sig-name">TESTFN_UNENCODABLE</code></dt>
+  <dt id="py:data:test.support.os_helper.TESTFN_UNENCODABLE"><code class="sig-name">TESTFN_UNENCODABLE</code></dt>
   <dd><p>Set to a filename (str type) that should not be able to be encoded by file
 system encoding in strict mode.  It may be <code>None</code> if it's not possible to
 generate such a filename.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.os_helper.testfn_undecodable"><code class="sig-name">TESTFN_UNDECODABLE</code></dt>
+  <dt id="py:data:test.support.os_helper.TESTFN_UNDECODABLE"><code class="sig-name">TESTFN_UNDECODABLE</code></dt>
   <dd><p>Set to a filename (bytes type) that should not be able to be decoded by
 file system encoding in strict mode.  It may be <code>None</code> if it's not
 possible to generate such a filename.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:test.support.os_helper.testfn_unicode"><code class="sig-name">TESTFN_UNICODE</code></dt>
+  <dt id="py:data:test.support.os_helper.TESTFN_UNICODE"><code class="sig-name">TESTFN_UNICODE</code></dt>
   <dd><p>Set to a non-ASCII name for a temporary file.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:test.support.os_helper.environmentvarguard"><em class="property">class</em> <code class="sig-name">EnvironmentVarGuard()</code></dt>
+  <dt id="py:class:test.support.os_helper.EnvironmentVarGuard"><em class="property">class</em> <code class="sig-name">EnvironmentVarGuard()</code></dt>
   <dd><p>Class used to temporarily set or unset environment variables.  Instances can
 be used as a context manager and have a complete dictionary interface for
 querying/modifying the underlying <code>os.environ</code>. After exit from the
@@ -1819,21 +1819,21 @@ instance will be rolled back.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:test.support.os_helper.fakepath"><em class="property">class</em> <code class="sig-name">FakePath(path)</code></dt>
+  <dt id="py:class:test.support.os_helper.FakePath"><em class="property">class</em> <code class="sig-name">FakePath(path)</code></dt>
   <dd><p>Simple <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.  It implements the
-<a class="reference internal" href="os.html#py:method:os.pathlike.__fspath__"><code class="xref py method docutils literal">__fspath__</code></a>
+<a class="reference internal" href="os.html#py:method:os.PathLike.__fspath__"><code class="xref py method docutils literal">__fspath__</code></a>
 method which just returns the <em>path</em> argument.  If <em>path</em> is an exception,
 it will be raised in <code class="xref py method docutils literal">__fspath__</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:test.support.os_helper.environmentvarguard.set"><code class="sig-name">EnvironmentVarGuard.set(envvar, value)</code></dt>
+  <dt id="py:method:test.support.os_helper.EnvironmentVarGuard.set"><code class="sig-name">EnvironmentVarGuard.set(envvar, value)</code></dt>
   <dd><p>Temporarily set the environment variable <code>envvar</code> to the value of
 <code>value</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:test.support.os_helper.environmentvarguard.unset"><code class="sig-name">EnvironmentVarGuard.unset(envvar, *others)</code></dt>
+  <dt id="py:method:test.support.os_helper.EnvironmentVarGuard.unset"><code class="sig-name">EnvironmentVarGuard.unset(envvar, *others)</code></dt>
   <dd><p>Temporarily unset one or more environment variables.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
@@ -1969,13 +1969,13 @@ this operation.</p>
 from the <code>sys.modules</code> cache before doing the import.</p>
 <p><em>blocked</em> is an iterable of module names that are replaced with <code>None</code>
 in the module cache during the import to ensure that attempts to import
-them raise <a class="reference internal" href="exceptions.html#py:exception:importerror"><code class="xref py exception docutils literal">ImportError</code></a>.</p>
+them raise <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>.</p>
 <p>The named module and any modules named in the <em>fresh</em> and <em>blocked</em>
 parameters are saved before starting the import and then reinserted into
 <code>sys.modules</code> when the fresh import is complete.</p>
 <p>Module and package deprecation messages are suppressed during this import
 if <em>deprecated</em> is <code>True</code>.</p>
-<p>This function will raise <a class="reference internal" href="exceptions.html#py:exception:importerror"><code class="xref py exception docutils literal">ImportError</code></a> if the named module cannot be
+<p>This function will raise <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> if the named module cannot be
 imported.</p>
 <p>Example use:</p>
 <div class="highlight hl-code"><pre>
@@ -1997,7 +1997,7 @@ imported.</p>
 <dl class="py function">
   <dt id="py:function:test.support.import_helper.import_module"><code class="sig-name">import_module(name, deprecated=False, *, required_on=())</code></dt>
   <dd><p>This function imports and returns the named module. Unlike a normal
-import, this function raises <a class="reference internal" href="unittest.html#py:exception:unittest.skiptest"><code class="xref py exception docutils literal">unittest.SkipTest</code></a> if the module
+import, this function raises <a class="reference internal" href="unittest.html#py:exception:unittest.SkipTest"><code class="xref py exception docutils literal">unittest.SkipTest</code></a> if the module
 cannot be imported.</p>
 <p>Module and package deprecation messages are suppressed during this import
 if <em>deprecated</em> is <code>True</code>.  If a module is required on a platform but
@@ -2033,17 +2033,17 @@ path to the source file.  It does not need to exist, however the PEP
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:test.support.import_helper.cleanimport"><em class="property">class</em> <code class="sig-name">CleanImport(*module_names)</code></dt>
+  <dt id="py:class:test.support.import_helper.CleanImport"><em class="property">class</em> <code class="sig-name">CleanImport(*module_names)</code></dt>
   <dd><p>A context manager to force import to return a new module reference.  This
 is useful for testing module-level behaviors, such as the emission of a
-<a class="reference internal" href="exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> on import.  Example usage:</p>
+<a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> on import.  Example usage:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">CleanImport</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">import_module</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> New reference.</span></span></pre></div>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:test.support.import_helper.dirsonsyspath"><em class="property">class</em> <code class="sig-name">DirsOnSysPath(*paths)</code></dt>
+  <dt id="py:class:test.support.import_helper.DirsOnSysPath"><em class="property">class</em> <code class="sig-name">DirsOnSysPath(*paths)</code></dt>
   <dd><p>A context manager to temporarily add directories to <a class="reference internal" href="sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>.</p>
 <p>This makes a copy of <a class="reference internal" href="sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>, appends any directories given
 as positional arguments, then reverts <a class="reference internal" href="sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> to the copied
@@ -2065,7 +2065,7 @@ will be reverted at the end of the block.</p>
 <dl class="py function">
   <dt id="py:function:test.support.warnings_helper.ignore_warnings"><code class="sig-name">ignore_warnings(*, category)</code></dt>
   <dd><p>Suppress warnings that are instances of <em>category</em>,
-which must be <a class="reference internal" href="exceptions.html#py:exception:warning"><code class="xref py exception docutils literal">Warning</code></a> or a subclass.
+which must be <a class="reference internal" href="exceptions.html#py:exception:Warning"><code class="xref py exception docutils literal">Warning</code></a> or a subclass.
 Roughly equivalent to <a href="#" class="broken-link"><code class="xref py function docutils literal">warnings.catch_warnings</code></a>
 with <a href="#" class="broken-link"><code class="xref py method docutils literal">warnings.simplefilter('ignore', category=category)</code></a>.
 For example:</p>
@@ -2080,19 +2080,19 @@ For example:</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.warnings_helper.check_no_resource_warning"><code class="sig-name">check_no_resource_warning(testcase)</code></dt>
-  <dd><p>Context manager to check that no <a class="reference internal" href="exceptions.html#py:exception:resourcewarning"><code class="xref py exception docutils literal">ResourceWarning</code></a> was raised.  You
-must remove the object which may emit <a class="reference internal" href="exceptions.html#py:exception:resourcewarning"><code class="xref py exception docutils literal">ResourceWarning</code></a> before the
+  <dd><p>Context manager to check that no <a class="reference internal" href="exceptions.html#py:exception:ResourceWarning"><code class="xref py exception docutils literal">ResourceWarning</code></a> was raised.  You
+must remove the object which may emit <a class="reference internal" href="exceptions.html#py:exception:ResourceWarning"><code class="xref py exception docutils literal">ResourceWarning</code></a> before the
 end of the context manager.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:test.support.warnings_helper.check_syntax_warning"><code class="sig-name">check_syntax_warning(testcase, statement, errtext='', *, lineno=1, offset=None)</code></dt>
   <dd><p>Test for syntax warning in <em>statement</em> by attempting to compile <em>statement</em>.
-Test also that the <a class="reference internal" href="exceptions.html#py:exception:syntaxwarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a> is emitted only once, and that it
-will be converted to a <a class="reference internal" href="exceptions.html#py:exception:syntaxerror"><code class="xref py exception docutils literal">SyntaxError</code></a> when turned into error.
+Test also that the <a class="reference internal" href="exceptions.html#py:exception:SyntaxWarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a> is emitted only once, and that it
+will be converted to a <a class="reference internal" href="exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> when turned into error.
 <em>testcase</em> is the <a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a> instance for the test.  <em>errtext</em> is the
 regular expression which should match the string representation of the
-emitted <a class="reference internal" href="exceptions.html#py:exception:syntaxwarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a> and raised <a class="reference internal" href="exceptions.html#py:exception:syntaxerror"><code class="xref py exception docutils literal">SyntaxError</code></a>.  If <em>lineno</em>
+emitted <a class="reference internal" href="exceptions.html#py:exception:SyntaxWarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a> and raised <a class="reference internal" href="exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a>.  If <em>lineno</em>
 is not <code>None</code>, compares to the line of the warning and exception.
 If <em>offset</em> is not <code>None</code>, compares to the offset of the exception.</p>
 <div class="versionadded">
@@ -2158,7 +2158,7 @@ warnings directly.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:test.support.warnings_helper.warningsrecorder"><em class="property">class</em> <code class="sig-name">WarningsRecorder()</code></dt>
+  <dt id="py:class:test.support.warnings_helper.WarningsRecorder"><em class="property">class</em> <code class="sig-name">WarningsRecorder()</code></dt>
   <dd><p>Class used to record warnings for unit tests. See documentation of
 <a class="reference internal" href="test.html#py:function:test.support.warnings_helper.check_warnings"><code class="xref py function docutils literal">check_warnings</code></a> above for more details.</p>
 </dd>

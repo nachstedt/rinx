@@ -410,7 +410,7 @@ exists.</p>
 raise a TypeError exception when the operands don't have a
 meaningful natural ordering.  Thus, expressions like <code>1 &lt; ''</code>, <code>0
 &gt; None</code> or <code>len &lt;= len</code> are no longer valid, and e.g. <code>None &lt;
-None</code> raises <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> instead of returning
+None</code> raises <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> instead of returning
 <code>False</code>.  A corollary is that sorting a heterogeneous list
 no longer makes sense – all the elements must be comparable to each
 other.  Note that this does not apply to the <code>==</code> and <code>!=</code>
@@ -464,10 +464,10 @@ of Unicode strings and 8-bit strings.  All text is Unicode; however
 hold text is <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, the type used to hold data is
 <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>.  The biggest difference with the 2.x situation is
 that any attempt to mix text and data in Python 3.0 raises
-<a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>, whereas if you were to mix Unicode and 8-bit
+<a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>, whereas if you were to mix Unicode and 8-bit
 strings in Python 2.x, it would work if the 8-bit string happened to
 contain only 7-bit (ASCII) bytes, but you would get
-<a class="reference internal" href="../library/exceptions.html#py:exception:unicodedecodeerror"><code class="xref py exception docutils literal">UnicodeDecodeError</code></a> if it contained non-ASCII values.  This
+<a class="reference internal" href="../library/exceptions.html#py:exception:UnicodeDecodeError"><code class="xref py exception docutils literal">UnicodeDecodeError</code></a> if it contained non-ASCII values.  This
 value-specific behavior has caused numerous sad faces over the
 years.</p>
 </li>
@@ -493,7 +493,7 @@ respectively.</p>
 separate <em>mutable</em> type to hold buffered binary data,
 <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>.  Nearly all APIs that accept <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> also
 accept <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>.  The mutable API is based on
-<a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.mutablesequence"><code class="xref py class docutils literal">collections.MutableSequence</code></a>.</p>
+<a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.MutableSequence"><code class="xref py class docutils literal">collections.MutableSequence</code></a>.</p>
 </li>
 <li><p>All backslashes in raw string literals are interpreted literally.
 This means that <code>'\U'</code> and <code>'\u'</code> escapes in raw strings are not
@@ -527,7 +527,7 @@ in the <a class="reference internal" href="../library/codecs.html#py:module:code
 </li>
 <li><p>The initial values of <a class="reference internal" href="../library/sys.html#py:data:sys.stdin"><code class="xref py data docutils literal">sys.stdin</code></a>, <a class="reference internal" href="../library/sys.html#py:data:sys.stdout"><code class="xref py data docutils literal">sys.stdout</code></a> and
 <a class="reference internal" href="../library/sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a> are now unicode-only text files (i.e., they are
-instances of <a class="reference internal" href="../library/io.html#py:class:io.textiobase"><code class="xref py class docutils literal">io.TextIOBase</code></a>).  To read and write bytes data
+instances of <a class="reference internal" href="../library/io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">io.TextIOBase</code></a>).  To read and write bytes data
 with these streams, you need to use their <a href="#" class="broken-link"><code class="xref py data docutils literal">io.TextIOBase.buffer</code></a>
 attribute.</p>
 </li>
@@ -544,7 +544,7 @@ instance, and <a class="reference internal" href="../library/os.html#py:function
 directory as a <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> instance.  Note that when
 <a class="reference internal" href="../library/os.html#py:function:os.listdir"><code class="xref py function docutils literal">os.listdir</code></a> returns a list of strings, filenames that
 cannot be decoded properly are omitted rather than raising
-<a class="reference internal" href="../library/exceptions.html#py:exception:unicodeerror"><code class="xref py exception docutils literal">UnicodeError</code></a>.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:UnicodeError"><code class="xref py exception docutils literal">UnicodeError</code></a>.</p>
 </li>
 <li><p>Some system APIs like <a class="reference internal" href="../library/os.html#py:data:os.environ"><code class="xref py data docutils literal">os.environ</code></a> and <a class="reference internal" href="../library/sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a> can
 also present problems when the bytes made available by the system is
@@ -562,8 +562,8 @@ points with non-printable status in the Unicode standard, however.</p>
 of contributor names in comments.)</p>
 </li>
 <li><p>The <code class="xref py module docutils literal">StringIO</code> and <code class="xref py module docutils literal">cStringIO</code> modules are gone.  Instead,
-import the <a class="reference internal" href="../library/io.html#py:module:io" title="io: Core tools for working with streams."><code class="xref py module docutils literal">io</code></a> module and use <a class="reference internal" href="../library/io.html#py:class:io.stringio"><code class="xref py class docutils literal">io.StringIO</code></a> or
-<a class="reference internal" href="../library/io.html#py:class:io.bytesio"><code class="xref py class docutils literal">io.BytesIO</code></a> for text and data respectively.</p>
+import the <a class="reference internal" href="../library/io.html#py:module:io" title="io: Core tools for working with streams."><code class="xref py module docutils literal">io</code></a> module and use <a class="reference internal" href="../library/io.html#py:class:io.StringIO"><code class="xref py class docutils literal">io.StringIO</code></a> or
+<a class="reference internal" href="../library/io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">io.BytesIO</code></a> for text and data respectively.</p>
 </li>
 <li><p>See also the <a href="../howto/unicode.html#unicode-howto">Unicode HOWTO</a>, which was updated for Python 3.0.</p>
 </li>
@@ -735,8 +735,8 @@ produces a literal of type <a class="reference internal" href="../library/stdtyp
 doing file I/O.  The built-in <a class="reference internal" href="../library/functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> function is now an
 alias for <a class="reference internal" href="../library/io.html#py:function:io.open"><code class="xref py function docutils literal">io.open</code></a> and has additional keyword arguments
 <em>encoding</em>, <em>errors</em>, <em>newline</em> and <em>closefd</em>.  Also note that an
-invalid <em>mode</em> argument now raises <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>, not
-<a class="reference internal" href="../library/exceptions.html#py:exception:ioerror"><code class="xref py exception docutils literal">IOError</code></a>.  The binary file object underlying a text file
+invalid <em>mode</em> argument now raises <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>, not
+<a class="reference internal" href="../library/exceptions.html#py:exception:IOError"><code class="xref py exception docutils literal">IOError</code></a>.  The binary file object underlying a text file
 object can be accessed as <code class="xref py attribute docutils literal">f.buffer</code> (but beware that the
 text object maintains a buffer of itself in order to speed up
 the encoding and decoding operations).</p>
@@ -748,8 +748,8 @@ functionality.</p>
 <li><p><a href="2.6.html#pep-3119">PEP 3119: Abstract Base Classes</a>.  The <a class="reference internal" href="../library/abc.html#py:module:abc" title="abc: Abstract base classes according to :pep:`3119`."><code class="xref py module docutils literal">abc</code></a> module and the ABCs defined in the
 <a class="reference internal" href="../library/collections.html#py:module:collections" title="collections: Container datatypes"><code class="xref py module docutils literal">collections</code></a> module plays a somewhat more prominent role in
 the language now, and built-in collection types like <a class="reference internal" href="../library/stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>
-and <a class="reference internal" href="../library/stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> conform to the <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.mutablemapping"><code class="xref py class docutils literal">collections.MutableMapping</code></a>
-and <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.mutablesequence"><code class="xref py class docutils literal">collections.MutableSequence</code></a> ABCs, respectively.</p>
+and <a class="reference internal" href="../library/stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> conform to the <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.MutableMapping"><code class="xref py class docutils literal">collections.MutableMapping</code></a>
+and <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.MutableSequence"><code class="xref py class docutils literal">collections.MutableSequence</code></a> ABCs, respectively.</p>
 </li>
 <li><p><a href="2.6.html#pep-3127">PEP 3127: Integer Literal Support and Syntax</a>.  As mentioned above, the new octal literal
 notation is the only one supported, and binary literals have been
@@ -759,7 +759,7 @@ added.</p>
 </li>
 <li><p><a href="2.6.html#pep-3141">PEP 3141: A Type Hierarchy for Numbers</a>.  The <a class="reference internal" href="../library/numbers.html#py:module:numbers" title="numbers: Numeric abstract base classes (Complex, Real, Integral, etc.)."><code class="xref py module docutils literal">numbers</code></a> module is another new use of
 ABCs, defining Python's "numeric tower".  Also note the new
-<a class="reference internal" href="../library/fractions.html#py:module:fractions" title="fractions: Rational numbers."><code class="xref py module docutils literal">fractions</code></a> module which implements <a class="reference internal" href="../library/numbers.html#py:class:numbers.rational"><code class="xref py class docutils literal">numbers.Rational</code></a>.</p>
+<a class="reference internal" href="../library/fractions.html#py:module:fractions" title="fractions: Rational numbers."><code class="xref py module docutils literal">fractions</code></a> module which implements <a class="reference internal" href="../library/numbers.html#py:class:numbers.Rational"><code class="xref py class docutils literal">numbers.Rational</code></a>.</p>
 </li>
 </ul>
 <h2 id="library-changes">Library Changes</h2>
@@ -906,8 +906,8 @@ characters.</p>
 <code class="xref py function docutils literal">sequenceIncludes</code> and <code class="xref py function docutils literal">isCallable</code>.</p>
 </li>
 <li><p>Cleanup of the <code class="xref py module docutils literal">thread</code> module: <code class="xref py function docutils literal">acquire_lock</code> and
-<code class="xref py function docutils literal">release_lock</code> are gone; use <a class="reference internal" href="../library/threading.html#py:method:threading.lock.acquire"><code class="xref py method docutils literal">acquire</code></a> and
-<a class="reference internal" href="../library/threading.html#py:method:threading.lock.release"><code class="xref py method docutils literal">release</code></a> instead.</p>
+<code class="xref py function docutils literal">release_lock</code> are gone; use <a class="reference internal" href="../library/threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">acquire</code></a> and
+<a class="reference internal" href="../library/threading.html#py:method:threading.Lock.release"><code class="xref py method docutils literal">release</code></a> instead.</p>
 </li>
 <li><p>Cleanup of the <a class="reference internal" href="../library/random.html#py:module:random" title="random: Generate pseudo-random numbers with various common distributions."><code class="xref py module docutils literal">random</code></a> module: removed the <code class="xref py function docutils literal">jumpahead</code> API.</p>
 </li>
@@ -948,30 +948,30 @@ scoop.</p>
 new powerful features added:</p>
 <ul>
 <li><p><span class="target" id="index-25"></span><a class="pep reference external" href="https://peps.python.org/pep-0352/"><strong>PEP 352</strong></a>: All exceptions must be derived (directly or indirectly)
-from <a class="reference internal" href="../library/exceptions.html#py:exception:baseexception"><code class="xref py exception docutils literal">BaseException</code></a>.  This is the root of the exception
+from <a class="reference internal" href="../library/exceptions.html#py:exception:BaseException"><code class="xref py exception docutils literal">BaseException</code></a>.  This is the root of the exception
 hierarchy.  This is not new as a recommendation, but the
-<em>requirement</em> to inherit from <a class="reference internal" href="../library/exceptions.html#py:exception:baseexception"><code class="xref py exception docutils literal">BaseException</code></a> is new.  (Python
+<em>requirement</em> to inherit from <a class="reference internal" href="../library/exceptions.html#py:exception:BaseException"><code class="xref py exception docutils literal">BaseException</code></a> is new.  (Python
 2.6 still allowed classic classes to be raised, and placed no
 restriction on what you can catch.)  As a consequence, string
 exceptions are finally truly and utterly dead.</p>
 </li>
-<li><p>Almost all exceptions should actually derive from <a class="reference internal" href="../library/exceptions.html#py:exception:exception"><code class="xref py exception docutils literal">Exception</code></a>;
-<a class="reference internal" href="../library/exceptions.html#py:exception:baseexception"><code class="xref py exception docutils literal">BaseException</code></a> should only be used as a base class for
+<li><p>Almost all exceptions should actually derive from <a class="reference internal" href="../library/exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>;
+<a class="reference internal" href="../library/exceptions.html#py:exception:BaseException"><code class="xref py exception docutils literal">BaseException</code></a> should only be used as a base class for
 exceptions that should only be handled at the top level, such as
-<a class="reference internal" href="../library/exceptions.html#py:exception:systemexit"><code class="xref py exception docutils literal">SystemExit</code></a> or <a class="reference internal" href="../library/exceptions.html#py:exception:keyboardinterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>.  The recommended
+<a class="reference internal" href="../library/exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> or <a class="reference internal" href="../library/exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>.  The recommended
 idiom for handling all exceptions except for this latter category is
-to use :keyword:`except` <a class="reference internal" href="../library/exceptions.html#py:exception:exception"><code class="xref py exception docutils literal">Exception</code></a>.</p>
+to use :keyword:`except` <a class="reference internal" href="../library/exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>.</p>
 </li>
 <li><p><code class="xref py exception docutils literal">StandardError</code> was removed.</p>
 </li>
-<li><p>Exceptions no longer behave as sequences.  Use the <a class="reference internal" href="../library/exceptions.html#py:attribute:baseexception.args"><code class="xref py attribute docutils literal">args</code></a>
+<li><p>Exceptions no longer behave as sequences.  Use the <a class="reference internal" href="../library/exceptions.html#py:attribute:BaseException.args"><code class="xref py attribute docutils literal">args</code></a>
 attribute instead.</p>
 </li>
 <li><p><span class="target" id="index-26"></span><a class="pep reference external" href="https://peps.python.org/pep-3109/"><strong>PEP 3109</strong></a>: Raising exceptions.  You must now use :samp:`raise
 {Exception}({args})` instead of :samp:`raise {Exception}, {args}`.
 Additionally, you can no longer explicitly specify a traceback;
 instead, if you <em>have</em> to do this, you can assign directly to the
-<a class="reference internal" href="../library/exceptions.html#py:attribute:baseexception.__traceback__"><code class="xref py attribute docutils literal">__traceback__</code></a> attribute (see below).</p>
+<a class="reference internal" href="../library/exceptions.html#py:attribute:BaseException.__traceback__"><code class="xref py attribute docutils literal">__traceback__</code></a> attribute (see below).</p>
 </li>
 <li><p><span class="target" id="index-27"></span><a class="pep reference external" href="https://peps.python.org/pep-3110/"><strong>PEP 3110</strong></a>: Catching exceptions.  You must now use
 :samp:`except {SomeException} as {variable}` instead
@@ -985,22 +985,22 @@ exception is raised in an :keyword:`except` or :keyword:`finally`
 handler block.  This usually happens due to a bug in the handler
 block; we call this a <em>secondary</em> exception.  In this case, the
 original exception (that was being handled) is saved as the
-<a class="reference internal" href="../library/exceptions.html#py:attribute:baseexception.__context__"><code class="xref py attribute docutils literal">__context__</code></a> attribute of the secondary exception.
+<a class="reference internal" href="../library/exceptions.html#py:attribute:BaseException.__context__"><code class="xref py attribute docutils literal">__context__</code></a> attribute of the secondary exception.
 Explicit chaining is invoked with this syntax:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-keyword hl-control hl-flow hl-raise hl-python">raise</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">SecondaryException</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-keyword hl-control hl-flow hl-raise hl-from hl-python">from</span></span></span><span class="hl-meta hl-statement hl-raise hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">primary_exception</span></span></span></span></pre></div>
 <p>(where <em>primary_exception</em> is any expression that produces an
 exception object, probably an exception that was previously caught).
 In this case, the primary exception is stored on the
-<a class="reference internal" href="../library/exceptions.html#py:attribute:baseexception.__cause__"><code class="xref py attribute docutils literal">__cause__</code></a> attribute of the secondary exception.  The
+<a class="reference internal" href="../library/exceptions.html#py:attribute:BaseException.__cause__"><code class="xref py attribute docutils literal">__cause__</code></a> attribute of the secondary exception.  The
 traceback printed when an unhandled exception occurs walks the chain
-of <code class="xref py attribute docutils literal">__cause__</code> and <a class="reference internal" href="../library/exceptions.html#py:attribute:baseexception.__context__"><code class="xref py attribute docutils literal">__context__</code></a> attributes and
+of <code class="xref py attribute docutils literal">__cause__</code> and <a class="reference internal" href="../library/exceptions.html#py:attribute:BaseException.__context__"><code class="xref py attribute docutils literal">__context__</code></a> attributes and
 prints a
 separate traceback for each component of the chain, with the primary
 exception at the top.  (Java users may recognize this behavior.)</p>
 </li>
 <li><p><span class="target" id="index-29"></span><a class="pep reference external" href="https://peps.python.org/pep-3134/"><strong>PEP 3134</strong></a>: Exception objects now store their traceback as the
-<a class="reference internal" href="../library/exceptions.html#py:attribute:baseexception.__traceback__"><code class="xref py attribute docutils literal">__traceback__</code></a> attribute.  This means that an exception
+<a class="reference internal" href="../library/exceptions.html#py:attribute:BaseException.__traceback__"><code class="xref py attribute docutils literal">__traceback__</code></a> attribute.  This means that an exception
 object now contains all the information pertaining to an exception,
 and there are fewer reasons to use <a class="reference internal" href="../library/sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info</code></a> (though the
 latter is not removed).</p>
@@ -1015,7 +1015,7 @@ locales.</p>
 <h3 id="operators-and-special-methods">Operators And Special Methods</h3>
 <ul>
 <li><p><code>!=</code> now returns the opposite of <code>==</code>, unless <code>==</code> returns
-<a class="reference internal" href="../library/constants.html#py:data:notimplemented"><code class="xref py data docutils literal">NotImplemented</code></a>.</p>
+<a class="reference internal" href="../library/constants.html#py:data:NotImplemented"><code class="xref py data docutils literal">NotImplemented</code></a>.</p>
 </li>
 <li><p>The concept of "unbound methods" has been removed from the language.
 When referencing a method as a class attribute, you now get a plain
@@ -1061,7 +1061,7 @@ of <a href="#" class="broken-link"><code class="xref py function docutils litera
 <li><p><span class="target" id="index-32"></span><a class="pep reference external" href="https://peps.python.org/pep-3111/"><strong>PEP 3111</strong></a>: <code class="xref py function docutils literal">raw_input</code> was renamed to <a class="reference internal" href="../library/functions.html#py:function:input"><code class="xref py function docutils literal">input</code></a>.  That
 is, the new <a class="reference internal" href="../library/functions.html#py:function:input"><code class="xref py function docutils literal">input</code></a> function reads a line from
 <a class="reference internal" href="../library/sys.html#py:data:sys.stdin"><code class="xref py data docutils literal">sys.stdin</code></a> and returns it with the trailing newline stripped.
-It raises <a class="reference internal" href="../library/exceptions.html#py:exception:eoferror"><code class="xref py exception docutils literal">EOFError</code></a> if the input is terminated prematurely.
+It raises <a class="reference internal" href="../library/exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a> if the input is terminated prematurely.
 To get the old behavior of <a class="reference internal" href="../library/functions.html#py:function:input"><code class="xref py function docutils literal">input</code></a>, use <code>eval(input())</code>.</p>
 </li>
 <li><p>A new built-in function <a class="reference internal" href="../library/functions.html#py:function:next"><code class="xref py function docutils literal">next</code></a> was added to call the
@@ -1115,15 +1115,15 @@ to Mac OS 9, BeOS, RISCOS, Irix, and Tru64.</p>
 </li>
 <li><p><span class="target" id="index-34"></span><a class="pep reference external" href="https://peps.python.org/pep-3121/"><strong>PEP 3121</strong></a>: Extension Module Initialization &amp; Finalization.</p>
 </li>
-<li><p><span class="target" id="index-35"></span><a class="pep reference external" href="https://peps.python.org/pep-3123/"><strong>PEP 3123</strong></a>: Making <a class="reference internal" href="../c-api/structures.html#c:macro:pyobject_head"><code class="xref c macro docutils literal">PyObject_HEAD</code></a> conform to standard C.</p>
+<li><p><span class="target" id="index-35"></span><a class="pep reference external" href="https://peps.python.org/pep-3123/"><strong>PEP 3123</strong></a>: Making <a class="reference internal" href="../c-api/structures.html#c:macro:PyObject_HEAD"><code class="xref c macro docutils literal">PyObject_HEAD</code></a> conform to standard C.</p>
 </li>
 <li><p>No more C API support for restricted execution.</p>
 </li>
 <li><p><code class="xref c function docutils literal">PyNumber_Coerce</code>, <code class="xref c function docutils literal">PyNumber_CoerceEx</code>,
 <code class="xref c function docutils literal">PyMember_Get</code>, and <code class="xref c function docutils literal">PyMember_Set</code> C APIs are removed.</p>
 </li>
-<li><p>New C API <a class="reference internal" href="../c-api/import.html#c:function:pyimport_importmodulenoblock"><code class="xref c function docutils literal">PyImport_ImportModuleNoBlock</code></a>, works like
-<a class="reference internal" href="../c-api/import.html#c:function:pyimport_importmodule"><code class="xref c function docutils literal">PyImport_ImportModule</code></a> but won't block on the import lock
+<li><p>New C API <a class="reference internal" href="../c-api/import.html#c:function:PyImport_ImportModuleNoBlock"><code class="xref c function docutils literal">PyImport_ImportModuleNoBlock</code></a>, works like
+<a class="reference internal" href="../c-api/import.html#c:function:PyImport_ImportModule"><code class="xref c function docutils literal">PyImport_ImportModule</code></a> but won't block on the import lock
 (returning an error instead).</p>
 </li>
 <li><p>Renamed the boolean conversion C-level slot and method:

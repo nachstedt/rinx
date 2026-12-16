@@ -219,7 +219,7 @@ This chapter describes how the lexical analyzer produces these tokens.</p>
 <p>The lexical analyzer determines the program text's <a href="lexical_analysis.html#encodings">encoding</a>
 (UTF-8 by default), and decodes the text into
 <a href="lexical_analysis.html#lexical-source-character">source characters</a>.
-If the text cannot be decoded, a <a class="reference internal" href="../library/exceptions.html#py:exception:syntaxerror"><code class="xref py exception docutils literal">SyntaxError</code></a> is raised.</p>
+If the text cannot be decoded, a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> is raised.</p>
 <p>Next, the lexical analyzer uses the source characters to generate a stream of tokens.
 The type of a generated token generally depends on the next source character to
 be processed. Similarly, other special behavior of the analyzer depends on
@@ -411,7 +411,7 @@ with links to sections that contain more information.</p>
 <a id="logical-lines"></a>
 <h3 id="logical-lines"><span class="section-number">2.1.1. </span>Logical lines</h3>
 <span id="index-2"></span>
-<p>The end of a logical line is represented by the token <a class="reference internal" href="../library/token.html#py:data:token.newline"><code class="xref py data docutils literal">NEWLINE</code></a>.
+<p>The end of a logical line is represented by the token <a class="reference internal" href="../library/token.html#py:data:token.NEWLINE"><code class="xref py data docutils literal">NEWLINE</code></a>.
 Statements cannot cross logical line boundaries except where <code class="xref py data docutils literal">NEWLINE</code>
 is allowed by the syntax (e.g., between statements in compound statements).
 A logical line is constructed from one or more <em>physical lines</em> by following
@@ -526,7 +526,7 @@ case they cannot carry comments.</p>
 <h3 id="blank-lines"><span class="section-number">2.1.7. </span>Blank lines</h3>
 <span id="index-6"></span>
 <p>A logical line that contains only spaces, tabs, formfeeds and possibly a
-comment, is ignored (i.e., no <a class="reference internal" href="../library/token.html#py:data:token.newline"><code class="xref py data docutils literal">NEWLINE</code></a> token is generated).
+comment, is ignored (i.e., no <a class="reference internal" href="../library/token.html#py:data:token.NEWLINE"><code class="xref py data docutils literal">NEWLINE</code></a> token is generated).
 During interactive input of statements, handling of a blank line may differ
 depending on the implementation of the read-eval-print loop.
 In the standard interactive interpreter, an entirely blank logical line (that
@@ -547,7 +547,7 @@ backslashes; the whitespace up to the first backslash determines the
 indentation.</p>
 <p>Indentation is rejected as inconsistent if a source file mixes tabs and spaces
 in a way that makes the meaning dependent on the worth of a tab in spaces; a
-<a class="reference internal" href="../library/exceptions.html#py:exception:taberror"><code class="xref py exception docutils literal">TabError</code></a> is raised in that case.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:TabError"><code class="xref py exception docutils literal">TabError</code></a> is raised in that case.</p>
 <p><strong>Cross-platform compatibility note:</strong> because of the nature of text editors on
 non-UNIX platforms, it is unwise to use a mixture of spaces and tabs for the
 indentation in a single source file.  It should also be noted that different
@@ -558,7 +558,7 @@ in the leading whitespace have an undefined effect (for instance, they may reset
 the space count to zero).</p>
 <span id="index-8"></span>
 <p>The indentation levels of consecutive lines are used to generate
-<a class="reference internal" href="../library/token.html#py:data:token.indent"><code class="xref py data docutils literal">INDENT</code></a> and <a class="reference internal" href="../library/token.html#py:data:token.dedent"><code class="xref py data docutils literal">DEDENT</code></a> tokens, using a stack,
+<a class="reference internal" href="../library/token.html#py:data:token.INDENT"><code class="xref py data docutils literal">INDENT</code></a> and <a class="reference internal" href="../library/token.html#py:data:token.DEDENT"><code class="xref py data docutils literal">DEDENT</code></a> tokens, using a stack,
 as follows.</p>
 <p>Before the first line of the file is read, a single zero is pushed on the stack;
 this will never be popped off again.  The numbers pushed on the stack will
@@ -624,14 +624,14 @@ two tokens, <code>+</code> and <code>a</code>, as <code>+a</code> is not a valid
 <a id="endmarker-token"></a>
 <h3 id="end-marker"><span class="section-number">2.1.10. </span>End marker</h3>
 <p>At the end of non-interactive input, the lexical analyzer generates an
-<a class="reference internal" href="../library/token.html#py:data:token.endmarker"><code class="xref py data docutils literal">ENDMARKER</code></a> token.</p>
+<a class="reference internal" href="../library/token.html#py:data:token.ENDMARKER"><code class="xref py data docutils literal">ENDMARKER</code></a> token.</p>
 <a id="other-tokens"></a>
 <h2 id="other-tokens"><span class="section-number">2.2. </span>Other tokens</h2>
-<p>Besides <a class="reference internal" href="../library/token.html#py:data:token.newline"><code class="xref py data docutils literal">NEWLINE</code></a>, <a class="reference internal" href="../library/token.html#py:data:token.indent"><code class="xref py data docutils literal">INDENT</code></a> and <a class="reference internal" href="../library/token.html#py:data:token.dedent"><code class="xref py data docutils literal">DEDENT</code></a>,
+<p>Besides <a class="reference internal" href="../library/token.html#py:data:token.NEWLINE"><code class="xref py data docutils literal">NEWLINE</code></a>, <a class="reference internal" href="../library/token.html#py:data:token.INDENT"><code class="xref py data docutils literal">INDENT</code></a> and <a class="reference internal" href="../library/token.html#py:data:token.DEDENT"><code class="xref py data docutils literal">DEDENT</code></a>,
 the following categories of tokens exist:
-<em>identifiers</em> and <em>keywords</em> (<a class="reference internal" href="../library/token.html#py:data:token.name"><code class="xref py data docutils literal">NAME</code></a>), <em>literals</em> (such as
-<a class="reference internal" href="../library/token.html#py:data:token.number"><code class="xref py data docutils literal">NUMBER</code></a> and <a class="reference internal" href="../library/token.html#py:data:token.string"><code class="xref py data docutils literal">STRING</code></a>), and other symbols
-(<em>operators</em> and <em>delimiters</em>, <a class="reference internal" href="../library/token.html#py:data:token.op"><code class="xref py data docutils literal">OP</code></a>).
+<em>identifiers</em> and <em>keywords</em> (<a class="reference internal" href="../library/token.html#py:data:token.NAME"><code class="xref py data docutils literal">NAME</code></a>), <em>literals</em> (such as
+<a class="reference internal" href="../library/token.html#py:data:token.NUMBER"><code class="xref py data docutils literal">NUMBER</code></a> and <a class="reference internal" href="../library/token.html#py:data:token.STRING"><code class="xref py data docutils literal">STRING</code></a>), and other symbols
+(<em>operators</em> and <em>delimiters</em>, <a class="reference internal" href="../library/token.html#py:data:token.OP"><code class="xref py data docutils literal">OP</code></a>).
 Whitespace characters (other than logical line terminators, discussed earlier)
 are not tokens, but serve to delimit tokens.
 Where ambiguity exists, a token comprises the longest possible string that
@@ -639,7 +639,7 @@ forms a legal token, when read from left to right.</p>
 <a id="identifiers"></a>
 <h2 id="names-identifiers-and-keywords"><span class="section-number">2.3. </span>Names (identifiers and keywords)</h2>
 <span id="index-9"></span>
-<p><a class="reference internal" href="../library/token.html#py:data:token.name"><code class="xref py data docutils literal">NAME</code></a> tokens represent <em>identifiers</em>, <em>keywords</em>, and
+<p><a class="reference internal" href="../library/token.html#py:data:token.NAME"><code class="xref py data docutils literal">NAME</code></a> tokens represent <em>identifiers</em>, <em>keywords</em>, and
 <em>soft keywords</em>.</p>
 <p>Names are composed of the following characters:</p>
 <ul>
@@ -1107,13 +1107,13 @@ In a string literal, it means a Unicode character with the given value.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
 <p>Octal escapes with value larger than <code>0o377</code> (255) produce a
-<a class="reference internal" href="../library/exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p>Octal escapes with value larger than <code>0o377</code> (255) produce a
-<a class="reference internal" href="../library/exceptions.html#py:exception:syntaxwarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a>.
-In a future Python version they will raise a <a class="reference internal" href="../library/exceptions.html#py:exception:syntaxerror"><code class="xref py exception docutils literal">SyntaxError</code></a>.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxWarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a>.
+In a future Python version they will raise a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a>.</p>
 </div>
 <a id="string-escape-hex"></a>
 <h4 id="hexadecimal-character"><span class="section-number">2.5.4.4. </span>Hexadecimal character</h4>
@@ -1169,12 +1169,12 @@ literals (<code>\N...</code>, <code>\u...</code>, <code>\U...</code>) fall into 
 unrecognized escapes.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Unrecognized escape sequences produce a <a class="reference internal" href="../library/exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>.</p>
+<p>Unrecognized escape sequences produce a <a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
-<p>Unrecognized escape sequences produce a <a class="reference internal" href="../library/exceptions.html#py:exception:syntaxwarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a>.
-In a future Python version they will raise a <a class="reference internal" href="../library/exceptions.html#py:exception:syntaxerror"><code class="xref py exception docutils literal">SyntaxError</code></a>.</p>
+<p>Unrecognized escape sequences produce a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxWarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a>.
+In a future Python version they will raise a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a>.</p>
 </div>
 <span id="index-19"></span>
 <a id="bytes-literal"></a>
@@ -1386,18 +1386,18 @@ For differences in evaluation rules, see the
 <a href="../library/stdtypes.html#stdtypes-tstrings">Standard Library section on t-strings</a></p>
 <h3 id="formal-grammar-for-f-strings"><span class="section-number">2.5.9. </span>Formal grammar for f-strings</h3>
 <p>F-strings are handled partly by the <a class="reference internal" href="../glossary.html#term-lexical-analyzer"><span class="xref std std-term">lexical analyzer</span></a>, which produces the
-tokens <a class="reference internal" href="../library/token.html#py:data:token.fstring_start"><code class="xref py data docutils literal">FSTRING_START</code></a>, <a class="reference internal" href="../library/token.html#py:data:token.fstring_middle"><code class="xref py data docutils literal">FSTRING_MIDDLE</code></a>
-and <a class="reference internal" href="../library/token.html#py:data:token.fstring_end"><code class="xref py data docutils literal">FSTRING_END</code></a>, and partly by the parser, which handles
+tokens <a class="reference internal" href="../library/token.html#py:data:token.FSTRING_START"><code class="xref py data docutils literal">FSTRING_START</code></a>, <a class="reference internal" href="../library/token.html#py:data:token.FSTRING_MIDDLE"><code class="xref py data docutils literal">FSTRING_MIDDLE</code></a>
+and <a class="reference internal" href="../library/token.html#py:data:token.FSTRING_END"><code class="xref py data docutils literal">FSTRING_END</code></a>, and partly by the parser, which handles
 expressions in the replacement field.
 The exact way the work is split is a CPython implementation detail.</p>
 <p>Correspondingly, the f-string grammar is a mix of
 <a href="introduction.html#notation-lexical-vs-syntactic">lexical and syntactic definitions</a>.</p>
 <p>Whitespace is significant in these situations:</p>
 <ul>
-<li><p>There may be no whitespace in <a class="reference internal" href="../library/token.html#py:data:token.fstring_start"><code class="xref py data docutils literal">FSTRING_START</code></a> (between
+<li><p>There may be no whitespace in <a class="reference internal" href="../library/token.html#py:data:token.FSTRING_START"><code class="xref py data docutils literal">FSTRING_START</code></a> (between
 the prefix and quote).</p>
 </li>
-<li><p>Whitespace in <a class="reference internal" href="../library/token.html#py:data:token.fstring_middle"><code class="xref py data docutils literal">FSTRING_MIDDLE</code></a> is part of the literal
+<li><p>Whitespace in <a class="reference internal" href="../library/token.html#py:data:token.FSTRING_MIDDLE"><code class="xref py data docutils literal">FSTRING_MIDDLE</code></a> is part of the literal
 string contents.</p>
 </li>
 <li><p>In <code>fstring_replacement_field</code>, if <code>f_debug_specifier</code> is present,
@@ -1476,7 +1476,7 @@ instead of <em>f</em> at the beginning of rule and token names and in the prefix
 <a id="numbers"></a>
 <h2 id="numeric-literals"><span class="section-number">2.6. </span>Numeric literals</h2>
 <span id="index-22"></span>
-<p><a class="reference internal" href="../library/token.html#py:data:token.number"><code class="xref py data docutils literal">NUMBER</code></a> tokens represent numeric literals, of which there are
+<p><a class="reference internal" href="../library/token.html#py:data:token.NUMBER"><code class="xref py data docutils literal">NUMBER</code></a> tokens represent numeric literals, of which there are
 three types: integers, floating-point numbers, and imaginary numbers.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'grammar-snippet'</p>
@@ -1667,7 +1667,7 @@ That means you can use <code>J</code> instead:</p>
 <h2 id="operators-and-delimiters"><span class="section-number">2.7. </span>Operators and delimiters</h2>
 <span id="index-26"></span>
 <p>The following grammar defines :dfn:`operator` and :dfn:`delimiter` tokens,
-that is, the generic <a class="reference internal" href="../library/token.html#py:data:token.op"><code class="xref py data docutils literal">OP</code></a> token type.
+that is, the generic <a class="reference internal" href="../library/token.html#py:data:token.OP"><code class="xref py data docutils literal">OP</code></a> token type.
 A <a href="../library/token.html#token_operators_delimiters">list of these tokens and their names</a>
 is also available in the <code class="xref py module docutils literal">token</code> module documentation.</p>
 <div class="directive-error">
@@ -1710,7 +1710,7 @@ see the <a class="reference internal" href="../library/functions.html#py:functio
 <a href="lexical_analysis.html#keywords">keyword</a> tokens rather than "symbols" (operator tokens).</p>
 </div>
 <p>A sequence of three consecutive periods (<code>...</code>) has a special
-meaning as an <a class="reference internal" href="../library/constants.html#py:data:ellipsis"><code class="xref py data docutils literal">Ellipsis</code></a> literal.</p>
+meaning as an <a class="reference internal" href="../library/constants.html#py:data:Ellipsis"><code class="xref py data docutils literal">Ellipsis</code></a> literal.</p>
 
       
       <nav class="page-relations">

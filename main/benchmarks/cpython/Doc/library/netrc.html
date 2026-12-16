@@ -374,11 +374,11 @@ the Unix <strong class="program">ftp</strong> program and other FTP clients.</p>
 file.  The initialization argument, if present, specifies the file to parse.  If
 no argument is given, the file :file:`.netrc` in the user's home directory –
 as determined by <a class="reference internal" href="os.path.html#py:function:os.path.expanduser"><code class="xref py function docutils literal">os.path.expanduser</code></a> – will be read.  Otherwise,
-a <a class="reference internal" href="exceptions.html#py:exception:filenotfounderror"><code class="xref py exception docutils literal">FileNotFoundError</code></a> exception will be raised.
-Parse errors will raise <a class="reference internal" href="netrc.html#py:exception:netrc.netrcparseerror"><code class="xref py exception docutils literal">NetrcParseError</code></a> with diagnostic
+a <a class="reference internal" href="exceptions.html#py:exception:FileNotFoundError"><code class="xref py exception docutils literal">FileNotFoundError</code></a> exception will be raised.
+Parse errors will raise <a class="reference internal" href="netrc.html#py:exception:netrc.NetrcParseError"><code class="xref py exception docutils literal">NetrcParseError</code></a> with diagnostic
 information including the file name, line number, and terminating token.</p>
 <p>If no argument is specified on a POSIX system, the presence of passwords in
-the :file:`.netrc` file will raise a <a class="reference internal" href="netrc.html#py:exception:netrc.netrcparseerror"><code class="xref py exception docutils literal">NetrcParseError</code></a> if the file
+the :file:`.netrc` file will raise a <a class="reference internal" href="netrc.html#py:exception:netrc.NetrcParseError"><code class="xref py exception docutils literal">NetrcParseError</code></a> if the file
 ownership or permissions are insecure (owned by a user other than the user
 running the process, or accessible for read or write by any other user).
 This implements security behavior equivalent to that of ftp and other
@@ -405,22 +405,22 @@ If the login name is anonymous, it won't trigger the security check.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:netrc.netrcparseerror"><em class="property">exception</em> <code class="sig-name">NetrcParseError</code></dt>
+  <dt id="py:exception:netrc.NetrcParseError"><em class="property">exception</em> <code class="sig-name">NetrcParseError</code></dt>
   <dd><p>Exception raised by the <a class="reference internal" href="netrc.html#py:class:netrc.netrc"><code class="xref py class docutils literal">netrc</code></a> class when syntactical errors are
 encountered in source text.  Instances of this exception provide three
 interesting attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:netrc.netrcparseerror.msg"><code class="sig-name">msg</code></dt>
+  <dt id="py:attribute:netrc.NetrcParseError.msg"><code class="sig-name">msg</code></dt>
   <dd><p>Textual explanation of the error.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:netrc.netrcparseerror.filename"><code class="sig-name">filename</code></dt>
+  <dt id="py:attribute:netrc.NetrcParseError.filename"><code class="sig-name">filename</code></dt>
   <dd><p>The name of the source file.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:netrc.netrcparseerror.lineno"><code class="sig-name">lineno</code></dt>
+  <dt id="py:attribute:netrc.NetrcParseError.lineno"><code class="sig-name">lineno</code></dt>
   <dd><p>The line number on which the error was found.</p>
 </dd>
 </dl>

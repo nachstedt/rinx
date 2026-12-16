@@ -326,19 +326,19 @@
       <a id="slice-objects"></a>
 <h1 id="slice-objects">Slice Objects</h1>
 <dl class="c member">
-  <dt id="c:member:pyslice_type"><code class="sig-name">PyTypeObject PySlice_Type</code></dt>
+  <dt id="c:member:PySlice_Type"><code class="sig-name">PyTypeObject PySlice_Type</code></dt>
   <dd><p>The type object for slice objects.  This is the same as <a class="reference internal" href="../library/functions.html#py:class:slice"><code class="xref py class docutils literal">slice</code></a> in the
 Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyslice_check"><code class="sig-name">int PySlice_Check(PyObject *ob)</code></dt>
+  <dt id="c:function:PySlice_Check"><code class="sig-name">int PySlice_Check(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em> is a slice object; <em>ob</em> must not be <code>NULL</code>.  This
 function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyslice_new"><code class="sig-name">PyObject* PySlice_New(PyObject *start, PyObject *stop, PyObject *step)</code></dt>
+  <dt id="c:function:PySlice_New"><code class="sig-name">PyObject* PySlice_New(PyObject *start, PyObject *stop, PyObject *step)</code></dt>
   <dd><p>Return a new slice object with the given values.  The <em>start</em>, <em>stop</em>, and
 <em>step</em> parameters are used as the values of the slice object attributes of
 the same names.  Any of the values may be <code>NULL</code>, in which case the
@@ -348,7 +348,7 @@ the new object could not be allocated.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyslice_getindices"><code class="sig-name">int PySlice_GetIndices(PyObject *slice, Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step)</code></dt>
+  <dt id="c:function:PySlice_GetIndices"><code class="sig-name">int PySlice_GetIndices(PyObject *slice, Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step)</code></dt>
   <dd><p>Retrieve the start, stop and step indices from the slice object <em>slice</em>,
 assuming a sequence of length <em>length</em>. Treats indices greater than
 <em>length</em> as errors.</p>
@@ -364,8 +364,8 @@ before.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyslice_getindicesex"><code class="sig-name">int PySlice_GetIndicesEx(PyObject *slice, Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step, Py_ssize_t *slicelength)</code></dt>
-  <dd><p>Usable replacement for <a class="reference internal" href="slice.html#c:function:pyslice_getindices"><code class="xref c function docutils literal">PySlice_GetIndices</code></a>.  Retrieve the start,
+  <dt id="c:function:PySlice_GetIndicesEx"><code class="sig-name">int PySlice_GetIndicesEx(PyObject *slice, Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step, Py_ssize_t *slicelength)</code></dt>
+  <dd><p>Usable replacement for <a class="reference internal" href="slice.html#c:function:PySlice_GetIndices"><code class="xref c function docutils literal">PySlice_GetIndices</code></a>.  Retrieve the start,
 stop, and step indices from the slice object <em>slice</em> assuming a sequence of
 length <em>length</em>, and store the length of the slice in <em>slicelength</em>.  Out
 of bounds indices are clipped in a manner consistent with the handling of
@@ -375,7 +375,7 @@ normal slices.</p>
   <p class="admonition-title">Note</p>
 <p>This function is considered not safe for resizable sequences.
 Its invocation should be replaced by a combination of
-<a class="reference internal" href="slice.html#c:function:pyslice_unpack"><code class="xref c function docutils literal">PySlice_Unpack</code></a> and <a class="reference internal" href="slice.html#c:function:pyslice_adjustindices"><code class="xref c function docutils literal">PySlice_AdjustIndices</code></a> where :</p>
+<a class="reference internal" href="slice.html#c:function:PySlice_Unpack"><code class="xref c function docutils literal">PySlice_Unpack</code></a> and <a class="reference internal" href="slice.html#c:function:PySlice_AdjustIndices"><code class="xref c function docutils literal">PySlice_AdjustIndices</code></a> where :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-keyword hl-control hl-c">if</span> <span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PySlice_GetIndicesEx</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">slice<span class="hl-punctuation hl-separator hl-c">,</span> length<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>start<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>stop<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>step<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>slicelength</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span> <span class="hl-keyword hl-operator hl-comparison hl-c">&lt;</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> return error
@@ -411,7 +411,7 @@ between <code>0x03060000</code> and <code>0x03060100</code> (not including)
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyslice_unpack"><code class="sig-name">int PySlice_Unpack(PyObject *slice, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step)</code></dt>
+  <dt id="c:function:PySlice_Unpack"><code class="sig-name">int PySlice_Unpack(PyObject *slice, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t *step)</code></dt>
   <dd><p>Extract the start, stop and step data members from a slice object as
 C integers.  Silently reduce values larger than <code>PY_SSIZE_T_MAX</code> to
 <code>PY_SSIZE_T_MAX</code>, silently boost the start and stop values less than
@@ -424,7 +424,7 @@ values less than <code>-PY_SSIZE_T_MAX</code> to <code>-PY_SSIZE_T_MAX</code>.</
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyslice_adjustindices"><code class="sig-name">Py_ssize_t PySlice_AdjustIndices(Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t step)</code></dt>
+  <dt id="c:function:PySlice_AdjustIndices"><code class="sig-name">Py_ssize_t PySlice_AdjustIndices(Py_ssize_t length, Py_ssize_t *start, Py_ssize_t *stop, Py_ssize_t step)</code></dt>
   <dd><p>Adjust start/end slice indices assuming a sequence of the specified length.
 Out of bounds indices are clipped in a manner consistent with the handling
 of normal slices.</p>
@@ -437,18 +437,18 @@ code.</p>
 </dl>
 <h2 id="ellipsis-object">Ellipsis Object</h2>
 <dl class="c member">
-  <dt id="c:member:pyellipsis_type"><code class="sig-name">PyTypeObject PyEllipsis_Type</code></dt>
-  <dd><p>The type of Python <a class="reference internal" href="../library/constants.html#py:data:ellipsis"><code class="xref py data docutils literal">Ellipsis</code></a> object.  Same as <a href="#" class="broken-link"><code class="xref py class docutils literal">types.EllipsisType</code></a>
+  <dt id="c:member:PyEllipsis_Type"><code class="sig-name">PyTypeObject PyEllipsis_Type</code></dt>
+  <dd><p>The type of Python <a class="reference internal" href="../library/constants.html#py:data:Ellipsis"><code class="xref py data docutils literal">Ellipsis</code></a> object.  Same as <a href="#" class="broken-link"><code class="xref py class docutils literal">types.EllipsisType</code></a>
 in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:py_ellipsis"><code class="sig-name">PyObject *Py_Ellipsis</code></dt>
+  <dt id="c:member:Py_Ellipsis"><code class="sig-name">PyObject *Py_Ellipsis</code></dt>
   <dd><p>The Python <code>Ellipsis</code> object.  This object has no methods.  Like
-<a class="reference internal" href="none.html#c:member:py_none"><code class="xref c member docutils literal">Py_None</code></a>, it is an <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a> singleton object.</p>
+<a class="reference internal" href="none.html#c:member:Py_None"><code class="xref c member docutils literal">Py_None</code></a>, it is an <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a> singleton object.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
-<p><a class="reference internal" href="slice.html#c:member:py_ellipsis"><code class="xref c member docutils literal">Py_Ellipsis</code></a> is immortal.</p>
+<p><a class="reference internal" href="slice.html#c:member:Py_Ellipsis"><code class="xref c member docutils literal">Py_Ellipsis</code></a> is immortal.</p>
 </div>
 </dd>
 </dl>

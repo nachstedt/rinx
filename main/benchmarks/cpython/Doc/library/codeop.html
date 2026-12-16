@@ -364,12 +364,12 @@ attribute of the code object will be <em>filename</em>, which defaults to
 <code>'&lt;input&gt;'</code>.  Returns <code>None</code> if <em>source</em> is <em>not</em> valid Python code, but is a
 prefix of valid Python code.</p>
 <p>If there is a problem with <em>source</em>, an exception will be raised.
-<a class="reference internal" href="exceptions.html#py:exception:syntaxerror"><code class="xref py exception docutils literal">SyntaxError</code></a> is raised if there is invalid Python syntax, and
-<a class="reference internal" href="exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if there is an invalid literal.</p>
+<a class="reference internal" href="exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> is raised if there is invalid Python syntax, and
+<a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if there is an invalid literal.</p>
 <p>The <em>symbol</em> argument determines whether <em>source</em> is compiled as a statement
 (<code>'single'</code>, the default), as a sequence of <a class="reference internal" href="../glossary.html#term-statement"><span class="xref std std-term">statement</span></a> (<code>'exec'</code>) or
 as an <a class="reference internal" href="../glossary.html#term-expression"><span class="xref std std-term">expression</span></a> (<code>'eval'</code>).  Any other value will
-cause <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> to be raised.</p>
+cause <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> to be raised.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>It is possible (but not likely) that the parser stops parsing with a
@@ -381,7 +381,7 @@ This will be fixed once the API for the parser is better.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:codeop.compile"><em class="property">class</em> <code class="sig-name">Compile()</code></dt>
+  <dt id="py:class:codeop.Compile"><em class="property">class</em> <code class="sig-name">Compile()</code></dt>
   <dd><p>Instances of this class have <a class="reference internal" href="../reference/datamodel.html#py:method:object.__call__"><code class="xref py method docutils literal">__call__</code></a> methods identical in signature to
 the built-in function <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile</code></a>, but with the difference that if the
 instance compiles program text containing a <a class="reference internal" href="__future__.html#py:module:__future__" title="__future__: Future statement definitions"><code class="xref py module docutils literal">__future__</code></a> statement, the
@@ -390,7 +390,7 @@ statement in force.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:codeop.commandcompiler"><em class="property">class</em> <code class="sig-name">CommandCompiler()</code></dt>
+  <dt id="py:class:codeop.CommandCompiler"><em class="property">class</em> <code class="sig-name">CommandCompiler()</code></dt>
   <dd><p>Instances of this class have <a class="reference internal" href="../reference/datamodel.html#py:method:object.__call__"><code class="xref py method docutils literal">__call__</code></a> methods identical in signature to
 <a class="reference internal" href="codeop.html#py:function:codeop.compile_command"><code class="xref py function docutils literal">compile_command</code></a>; the difference is that if the instance compiles program
 text containing a <a class="reference internal" href="__future__.html#py:module:__future__" title="__future__: Future statement definitions"><code class="xref py module docutils literal">__future__</code></a> statement, the instance 'remembers' and

@@ -405,16 +405,16 @@ of the desired type.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:tkinter.simpledialog.dialog"><em class="property">class</em> <code class="sig-name">Dialog(parent, title=None)</code></dt>
+  <dt id="py:class:tkinter.simpledialog.Dialog"><em class="property">class</em> <code class="sig-name">Dialog(parent, title=None)</code></dt>
   <dd><p>The base class for custom dialogs.</p>
 <dl class="py method">
-  <dt id="py:method:tkinter.simpledialog.dialog.body"><code class="sig-name">body(master)</code></dt>
+  <dt id="py:method:tkinter.simpledialog.Dialog.body"><code class="sig-name">body(master)</code></dt>
   <dd><p>Override to construct the dialog's interface and return the widget that
 should have initial focus.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.simpledialog.dialog.buttonbox"><code class="sig-name">buttonbox()</code></dt>
+  <dt id="py:method:tkinter.simpledialog.Dialog.buttonbox"><code class="sig-name">buttonbox()</code></dt>
   <dd><p>Default behaviour adds OK and Cancel buttons. Override for custom button
 layouts.</p>
 </dd>
@@ -465,25 +465,25 @@ caller.</p>
 <dl class="py function">
   <dt id="py:function:tkinter.filedialog.askopenfile"><code class="sig-name">askopenfile(mode="r", **options)</code></dt>
   <dt id="py:function:tkinter.filedialog.askopenfiles"><code class="sig-name">askopenfiles(mode="r", **options)</code></dt>
-  <dd><p>The above two functions create an <a class="reference internal" href="dialog.html#py:class:tkinter.filedialog.open"><code class="xref py class docutils literal">Open</code></a> dialog and return the opened
+  <dd><p>The above two functions create an <a class="reference internal" href="dialog.html#py:class:tkinter.filedialog.Open"><code class="xref py class docutils literal">Open</code></a> dialog and return the opened
 file object(s) in read-only mode.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:tkinter.filedialog.asksaveasfile"><code class="sig-name">asksaveasfile(mode="w", **options)</code></dt>
-  <dd><p>Create a <a class="reference internal" href="dialog.html#py:class:tkinter.filedialog.saveas"><code class="xref py class docutils literal">SaveAs</code></a> dialog and return a file object opened in write-only mode.</p>
+  <dd><p>Create a <a class="reference internal" href="dialog.html#py:class:tkinter.filedialog.SaveAs"><code class="xref py class docutils literal">SaveAs</code></a> dialog and return a file object opened in write-only mode.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:tkinter.filedialog.askopenfilename"><code class="sig-name">askopenfilename(**options)</code></dt>
   <dt id="py:function:tkinter.filedialog.askopenfilenames"><code class="sig-name">askopenfilenames(**options)</code></dt>
-  <dd><p>The above two functions create an <a class="reference internal" href="dialog.html#py:class:tkinter.filedialog.open"><code class="xref py class docutils literal">Open</code></a> dialog and return the
+  <dd><p>The above two functions create an <a class="reference internal" href="dialog.html#py:class:tkinter.filedialog.Open"><code class="xref py class docutils literal">Open</code></a> dialog and return the
 selected filename(s) that correspond to existing file(s).</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:tkinter.filedialog.asksaveasfilename"><code class="sig-name">asksaveasfilename(**options)</code></dt>
-  <dd><p>Create a <a class="reference internal" href="dialog.html#py:class:tkinter.filedialog.saveas"><code class="xref py class docutils literal">SaveAs</code></a> dialog and return the selected filename.</p>
+  <dd><p>Create a <a class="reference internal" href="dialog.html#py:class:tkinter.filedialog.SaveAs"><code class="xref py class docutils literal">SaveAs</code></a> dialog and return the selected filename.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -498,8 +498,8 @@ selected filename(s) that correspond to existing file(s).</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:tkinter.filedialog.open"><em class="property">class</em> <code class="sig-name">Open(master=None, **options)</code></dt>
-  <dt id="py:class:tkinter.filedialog.saveas"><em class="property">class</em> <code class="sig-name">SaveAs(master=None, **options)</code></dt>
+  <dt id="py:class:tkinter.filedialog.Open"><em class="property">class</em> <code class="sig-name">Open(master=None, **options)</code></dt>
+  <dt id="py:class:tkinter.filedialog.SaveAs"><em class="property">class</em> <code class="sig-name">SaveAs(master=None, **options)</code></dt>
   <dd><p>The above two classes provide native dialog windows for saving and loading
 files.</p>
 </dd>
@@ -508,7 +508,7 @@ files.</p>
 <p>The below classes are used for creating file/directory windows from scratch.
 These do not emulate the native look-and-feel of the platform.</p>
 <dl class="py class">
-  <dt id="py:class:tkinter.filedialog.directory"><em class="property">class</em> <code class="sig-name">Directory(master=None, **options)</code></dt>
+  <dt id="py:class:tkinter.filedialog.Directory"><em class="property">class</em> <code class="sig-name">Directory(master=None, **options)</code></dt>
   <dd><p>Create a dialog prompting the user to select a directory.</p>
 </dd>
 </dl>
@@ -518,81 +518,81 @@ These do not emulate the native look-and-feel of the platform.</p>
 handling and behaviour.</p>
 </div>
 <dl class="py class">
-  <dt id="py:class:tkinter.filedialog.filedialog"><em class="property">class</em> <code class="sig-name">FileDialog(master, title=None)</code></dt>
+  <dt id="py:class:tkinter.filedialog.FileDialog"><em class="property">class</em> <code class="sig-name">FileDialog(master, title=None)</code></dt>
   <dd><p>Create a basic file selection dialog.</p>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.filedialog.cancel_command"><code class="sig-name">cancel_command(event=None)</code></dt>
+  <dt id="py:method:tkinter.filedialog.FileDialog.cancel_command"><code class="sig-name">cancel_command(event=None)</code></dt>
   <dd><p>Trigger the termination of the dialog window.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.filedialog.dirs_double_event"><code class="sig-name">dirs_double_event(event)</code></dt>
+  <dt id="py:method:tkinter.filedialog.FileDialog.dirs_double_event"><code class="sig-name">dirs_double_event(event)</code></dt>
   <dd><p>Event handler for double-click event on directory.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.filedialog.dirs_select_event"><code class="sig-name">dirs_select_event(event)</code></dt>
+  <dt id="py:method:tkinter.filedialog.FileDialog.dirs_select_event"><code class="sig-name">dirs_select_event(event)</code></dt>
   <dd><p>Event handler for click event on directory.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.filedialog.files_double_event"><code class="sig-name">files_double_event(event)</code></dt>
+  <dt id="py:method:tkinter.filedialog.FileDialog.files_double_event"><code class="sig-name">files_double_event(event)</code></dt>
   <dd><p>Event handler for double-click event on file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.filedialog.files_select_event"><code class="sig-name">files_select_event(event)</code></dt>
+  <dt id="py:method:tkinter.filedialog.FileDialog.files_select_event"><code class="sig-name">files_select_event(event)</code></dt>
   <dd><p>Event handler for single-click event on file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.filedialog.filter_command"><code class="sig-name">filter_command(event=None)</code></dt>
+  <dt id="py:method:tkinter.filedialog.FileDialog.filter_command"><code class="sig-name">filter_command(event=None)</code></dt>
   <dd><p>Filter the files by directory.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.filedialog.get_filter"><code class="sig-name">get_filter()</code></dt>
+  <dt id="py:method:tkinter.filedialog.FileDialog.get_filter"><code class="sig-name">get_filter()</code></dt>
   <dd><p>Retrieve the file filter currently in use.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.filedialog.get_selection"><code class="sig-name">get_selection()</code></dt>
+  <dt id="py:method:tkinter.filedialog.FileDialog.get_selection"><code class="sig-name">get_selection()</code></dt>
   <dd><p>Retrieve the currently selected item.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.filedialog.go"><code class="sig-name">go(dir_or_file=os.curdir, pattern="*", default="", key=None)</code></dt>
+  <dt id="py:method:tkinter.filedialog.FileDialog.go"><code class="sig-name">go(dir_or_file=os.curdir, pattern="*", default="", key=None)</code></dt>
   <dd><p>Render dialog and start event loop.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.filedialog.ok_event"><code class="sig-name">ok_event(event)</code></dt>
+  <dt id="py:method:tkinter.filedialog.FileDialog.ok_event"><code class="sig-name">ok_event(event)</code></dt>
   <dd><p>Exit dialog returning current selection.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.filedialog.quit"><code class="sig-name">quit(how=None)</code></dt>
+  <dt id="py:method:tkinter.filedialog.FileDialog.quit"><code class="sig-name">quit(how=None)</code></dt>
   <dd><p>Exit dialog returning filename, if any.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.filedialog.set_filter"><code class="sig-name">set_filter(dir, pat)</code></dt>
+  <dt id="py:method:tkinter.filedialog.FileDialog.set_filter"><code class="sig-name">set_filter(dir, pat)</code></dt>
   <dd><p>Set the file filter.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.filedialog.set_selection"><code class="sig-name">set_selection(file)</code></dt>
+  <dt id="py:method:tkinter.filedialog.FileDialog.set_selection"><code class="sig-name">set_selection(file)</code></dt>
   <dd><p>Update the current file selection to <em>file</em>.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:tkinter.filedialog.loadfiledialog"><em class="property">class</em> <code class="sig-name">LoadFileDialog(master, title=None)</code></dt>
+  <dt id="py:class:tkinter.filedialog.LoadFileDialog"><em class="property">class</em> <code class="sig-name">LoadFileDialog(master, title=None)</code></dt>
   <dd><p>A subclass of FileDialog that creates a dialog window for selecting an
 existing file.</p>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.loadfiledialog.ok_command"><code class="sig-name">ok_command()</code></dt>
+  <dt id="py:method:tkinter.filedialog.LoadFileDialog.ok_command"><code class="sig-name">ok_command()</code></dt>
   <dd><p>Test that a file is provided and that the selection indicates an
 already existing file.</p>
 </dd>
@@ -600,11 +600,11 @@ already existing file.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:tkinter.filedialog.savefiledialog"><em class="property">class</em> <code class="sig-name">SaveFileDialog(master, title=None)</code></dt>
+  <dt id="py:class:tkinter.filedialog.SaveFileDialog"><em class="property">class</em> <code class="sig-name">SaveFileDialog(master, title=None)</code></dt>
   <dd><p>A subclass of FileDialog that creates a dialog window for selecting a
 destination file.</p>
 <dl class="py method">
-  <dt id="py:method:tkinter.filedialog.savefiledialog.ok_command"><code class="sig-name">ok_command()</code></dt>
+  <dt id="py:method:tkinter.filedialog.SaveFileDialog.ok_command"><code class="sig-name">ok_command()</code></dt>
   <dd><p>Test whether or not the selection points to a valid file that is not a
 directory. Confirmation is required if an already existing file is
 selected.</p>
@@ -619,12 +619,12 @@ selected.</p>
 </dl>
 <p><strong>Source code:</strong> :source:`Lib/tkinter/commondialog.py`</p>
 <hr />
-<p>The <a class="reference internal" href="dialog.html#py:module:tkinter.commondialog" title="tkinter.commondialog: Tkinter base class for dialogs (Tk)"><code class="xref py module docutils literal">tkinter.commondialog</code></a> module provides the <a class="reference internal" href="dialog.html#py:class:tkinter.commondialog.dialog"><code class="xref py class docutils literal">Dialog</code></a> class that
+<p>The <a class="reference internal" href="dialog.html#py:module:tkinter.commondialog" title="tkinter.commondialog: Tkinter base class for dialogs (Tk)"><code class="xref py module docutils literal">tkinter.commondialog</code></a> module provides the <a class="reference internal" href="dialog.html#py:class:tkinter.commondialog.Dialog"><code class="xref py class docutils literal">Dialog</code></a> class that
 is the base class for dialogs defined in other supporting modules.</p>
 <dl class="py class">
-  <dt id="py:class:tkinter.commondialog.dialog"><em class="property">class</em> <code class="sig-name">Dialog(master=None, **options)</code></dt>
+  <dt id="py:class:tkinter.commondialog.Dialog"><em class="property">class</em> <code class="sig-name">Dialog(master=None, **options)</code></dt>
   <dd><dl class="py method">
-  <dt id="py:method:tkinter.commondialog.dialog.show"><code class="sig-name">show(**options)</code></dt>
+  <dt id="py:method:tkinter.commondialog.Dialog.show"><code class="sig-name">show(**options)</code></dt>
   <dd><p>Render the Dialog window.</p>
 </dd>
 </dl>

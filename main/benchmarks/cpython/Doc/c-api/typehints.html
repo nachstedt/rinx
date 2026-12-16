@@ -317,10 +317,10 @@
 two types exist – <a href="../library/stdtypes.html#types-genericalias">GenericAlias</a> and
 <a href="../library/stdtypes.html#types-union">Union</a>.  Only <code>GenericAlias</code> is exposed to C.</p>
 <dl class="c function">
-  <dt id="c:function:py_genericalias"><code class="sig-name">PyObject* Py_GenericAlias(PyObject *origin, PyObject *args)</code></dt>
+  <dt id="c:function:Py_GenericAlias"><code class="sig-name">PyObject* Py_GenericAlias(PyObject *origin, PyObject *args)</code></dt>
   <dd><p>Create a <a href="../library/stdtypes.html#types-genericalias">GenericAlias</a> object.
 Equivalent to calling the Python class
-<a class="reference internal" href="../library/types.html#py:class:types.genericalias"><code class="xref py class docutils literal">types.GenericAlias</code></a>.  The <em>origin</em> and <em>args</em> arguments set the
+<a class="reference internal" href="../library/types.html#py:class:types.GenericAlias"><code class="xref py class docutils literal">types.GenericAlias</code></a>.  The <em>origin</em> and <em>args</em> arguments set the
 <code>GenericAlias</code>'s <code>__origin__</code> and <code>__args__</code> attributes respectively.
 <em>origin</em> should be a :c:expr:`PyTypeObject*`, and <em>args</em> can be a
 :c:expr:`PyTupleObject*` or any <code>PyObject*</code>.  If <em>args</em> passed is
@@ -351,9 +351,9 @@ returned.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:py_genericaliastype"><code class="sig-name">PyTypeObject Py_GenericAliasType</code></dt>
-  <dd><p>The C type of the object returned by <a class="reference internal" href="typehints.html#c:function:py_genericalias"><code class="xref c function docutils literal">Py_GenericAlias</code></a>. Equivalent to
-<a class="reference internal" href="../library/types.html#py:class:types.genericalias"><code class="xref py class docutils literal">types.GenericAlias</code></a> in Python.</p>
+  <dt id="c:member:Py_GenericAliasType"><code class="sig-name">PyTypeObject Py_GenericAliasType</code></dt>
+  <dd><p>The C type of the object returned by <a class="reference internal" href="typehints.html#c:function:Py_GenericAlias"><code class="xref c function docutils literal">Py_GenericAlias</code></a>. Equivalent to
+<a class="reference internal" href="../library/types.html#py:class:types.GenericAlias"><code class="xref py class docutils literal">types.GenericAlias</code></a> in Python.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
 </div>

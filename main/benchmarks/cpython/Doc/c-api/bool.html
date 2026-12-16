@@ -264,54 +264,54 @@
       <a id="boolobjects"></a>
 <h1 id="boolean-objects">Boolean Objects</h1>
 <p>Booleans in Python are implemented as a subclass of integers.  There are only
-two booleans, <a class="reference internal" href="bool.html#c:member:py_false"><code class="xref c member docutils literal">Py_False</code></a> and <a class="reference internal" href="bool.html#c:member:py_true"><code class="xref c member docutils literal">Py_True</code></a>.  As such, the normal
+two booleans, <a class="reference internal" href="bool.html#c:member:Py_False"><code class="xref c member docutils literal">Py_False</code></a> and <a class="reference internal" href="bool.html#c:member:Py_True"><code class="xref c member docutils literal">Py_True</code></a>.  As such, the normal
 creation and deletion functions don't apply to booleans.  The following macros
 are available, however.</p>
 <dl class="c member">
-  <dt id="c:member:pybool_type"><code class="sig-name">PyTypeObject PyBool_Type</code></dt>
-  <dd><p>This instance of <a class="reference internal" href="type.html#c:type:pytypeobject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python boolean type; it
+  <dt id="c:member:PyBool_Type"><code class="sig-name">PyTypeObject PyBool_Type</code></dt>
+  <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python boolean type; it
 is the same object as <a class="reference internal" href="../library/functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybool_check"><code class="sig-name">int PyBool_Check(PyObject *o)</code></dt>
-  <dd><p>Return true if <em>o</em> is of type <a class="reference internal" href="bool.html#c:member:pybool_type"><code class="xref c member docutils literal">PyBool_Type</code></a>.  This function always
+  <dt id="c:function:PyBool_Check"><code class="sig-name">int PyBool_Check(PyObject *o)</code></dt>
+  <dd><p>Return true if <em>o</em> is of type <a class="reference internal" href="bool.html#c:member:PyBool_Type"><code class="xref c member docutils literal">PyBool_Type</code></a>.  This function always
 succeeds.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:py_false"><code class="sig-name">PyObject* Py_False</code></dt>
+  <dt id="c:member:Py_False"><code class="sig-name">PyObject* Py_False</code></dt>
   <dd><p>The Python <code>False</code> object.  This object has no methods and is
 <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
-<p><a class="reference internal" href="bool.html#c:member:py_false"><code class="xref c member docutils literal">Py_False</code></a> is <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a>.</p>
+<p><a class="reference internal" href="bool.html#c:member:Py_False"><code class="xref c member docutils literal">Py_False</code></a> is <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:py_true"><code class="sig-name">PyObject* Py_True</code></dt>
+  <dt id="c:member:Py_True"><code class="sig-name">PyObject* Py_True</code></dt>
   <dd><p>The Python <code>True</code> object.  This object has no methods and is
 <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
-<p><a class="reference internal" href="bool.html#c:member:py_true"><code class="xref c member docutils literal">Py_True</code></a> is <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a>.</p>
+<p><a class="reference internal" href="bool.html#c:member:Py_True"><code class="xref c member docutils literal">Py_True</code></a> is <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_return_false"><code class="sig-name">Py_RETURN_FALSE</code></dt>
-  <dd><p>Return <a class="reference internal" href="bool.html#c:member:py_false"><code class="xref c member docutils literal">Py_False</code></a> from a function.</p>
+  <dt id="c:macro:Py_RETURN_FALSE"><code class="sig-name">Py_RETURN_FALSE</code></dt>
+  <dd><p>Return <a class="reference internal" href="bool.html#c:member:Py_False"><code class="xref c member docutils literal">Py_False</code></a> from a function.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_return_true"><code class="sig-name">Py_RETURN_TRUE</code></dt>
-  <dd><p>Return <a class="reference internal" href="bool.html#c:member:py_true"><code class="xref c member docutils literal">Py_True</code></a> from a function.</p>
+  <dt id="c:macro:Py_RETURN_TRUE"><code class="sig-name">Py_RETURN_TRUE</code></dt>
+  <dd><p>Return <a class="reference internal" href="bool.html#c:member:Py_True"><code class="xref c member docutils literal">Py_True</code></a> from a function.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pybool_fromlong"><code class="sig-name">PyObject* PyBool_FromLong(long v)</code></dt>
-  <dd><p>Return <a class="reference internal" href="bool.html#c:member:py_true"><code class="xref c member docutils literal">Py_True</code></a> or <a class="reference internal" href="bool.html#c:member:py_false"><code class="xref c member docutils literal">Py_False</code></a>, depending on the truth value of <em>v</em>.</p>
+  <dt id="c:function:PyBool_FromLong"><code class="sig-name">PyObject* PyBool_FromLong(long v)</code></dt>
+  <dd><p>Return <a class="reference internal" href="bool.html#c:member:Py_True"><code class="xref c member docutils literal">Py_True</code></a> or <a class="reference internal" href="bool.html#c:member:Py_False"><code class="xref c member docutils literal">Py_False</code></a>, depending on the truth value of <em>v</em>.</p>
 </dd>
 </dl>
 

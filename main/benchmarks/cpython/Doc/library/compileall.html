@@ -588,13 +588,13 @@ compile files in parallel. The default is to not use multiple workers.
 If the platform can't use multiple workers and <em>workers</em> argument is given,
 then sequential compilation will be used as a fallback.  If <em>workers</em>
 is 0, the number of cores in the system is used.  If <em>workers</em> is
-lower than <code>0</code>, a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> will be raised.</p>
+lower than <code>0</code>, a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> will be raised.</p>
 <p><em>invalidation_mode</em> should be a member of the
-<a class="reference internal" href="py_compile.html#py:class:py_compile.pycinvalidationmode"><code class="xref py class docutils literal">py_compile.PycInvalidationMode</code></a> enum and controls how the generated
+<a class="reference internal" href="py_compile.html#py:class:py_compile.PycInvalidationMode"><code class="xref py class docutils literal">py_compile.PycInvalidationMode</code></a> enum and controls how the generated
 pycs are invalidated at runtime.</p>
 <p>The <em>stripdir</em>, <em>prependdir</em> and <em>limit_sl_dest</em> arguments correspond to
 the <code>-s</code>, <code>-p</code> and <code>-e</code> options described above.
-They may be specified as <code>str</code> or <a class="reference internal" href="os.html#py:class:os.pathlike"><code class="xref py class docutils literal">os.PathLike</code></a>.</p>
+They may be specified as <code>str</code> or <a class="reference internal" href="os.html#py:class:os.PathLike"><code class="xref py class docutils literal">os.PathLike</code></a>.</p>
 <p>If <em>hardlink_dupes</em> is true and two <code>.pyc</code> files with different optimization
 level have the same content, use hard links to consolidate duplicate files.</p>
 <div class="versionchanged">
@@ -662,11 +662,11 @@ coexist.</p>
 the built-in <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile</code></a> function. Accepts also a sequence of optimization
 levels which lead to multiple compilations of one :file:`.py` file in one call.</p>
 <p><em>invalidation_mode</em> should be a member of the
-<a class="reference internal" href="py_compile.html#py:class:py_compile.pycinvalidationmode"><code class="xref py class docutils literal">py_compile.PycInvalidationMode</code></a> enum and controls how the generated
+<a class="reference internal" href="py_compile.html#py:class:py_compile.PycInvalidationMode"><code class="xref py class docutils literal">py_compile.PycInvalidationMode</code></a> enum and controls how the generated
 pycs are invalidated at runtime.</p>
 <p>The <em>stripdir</em>, <em>prependdir</em> and <em>limit_sl_dest</em> arguments correspond to
 the <code>-s</code>, <code>-p</code> and <code>-e</code> options described above.
-They may be specified as <code>str</code> or <a class="reference internal" href="os.html#py:class:os.pathlike"><code class="xref py class docutils literal">os.PathLike</code></a>.</p>
+They may be specified as <code>str</code> or <a class="reference internal" href="os.html#py:class:os.PathLike"><code class="xref py class docutils literal">os.PathLike</code></a>.</p>
 <p>If <em>hardlink_dupes</em> is true and two <code>.pyc</code> files with different optimization
 level have the same content, use hard links to consolidate duplicate files.</p>
 <div class="versionadded">

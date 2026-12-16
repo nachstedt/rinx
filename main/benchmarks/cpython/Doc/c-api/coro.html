@@ -319,23 +319,23 @@
 <p>Coroutine objects are what functions declared with an <code>async</code> keyword
 return.</p>
 <dl class="c type">
-  <dt id="c:type:pycoroobject"><code class="sig-name">PyCoroObject</code></dt>
+  <dt id="c:type:PyCoroObject"><code class="sig-name">PyCoroObject</code></dt>
   <dd><p>The C structure used for coroutine objects.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pycoro_type"><code class="sig-name">PyTypeObject PyCoro_Type</code></dt>
+  <dt id="c:member:PyCoro_Type"><code class="sig-name">PyTypeObject PyCoro_Type</code></dt>
   <dd><p>The type object corresponding to coroutine objects.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycoro_checkexact"><code class="sig-name">int PyCoro_CheckExact(PyObject *ob)</code></dt>
+  <dt id="c:function:PyCoro_CheckExact"><code class="sig-name">int PyCoro_CheckExact(PyObject *ob)</code></dt>
   <dd><p>Return true if <em>ob</em>'s type is <a href="#" class="broken-link"><code class="xref c type docutils literal">PyCoro_Type</code></a>; <em>ob</em> must not be <code>NULL</code>.
 This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycoro_new"><code class="sig-name">PyObject* PyCoro_New(PyFrameObject *frame, PyObject *name, PyObject *qualname)</code></dt>
+  <dt id="c:function:PyCoro_New"><code class="sig-name">PyObject* PyCoro_New(PyFrameObject *frame, PyObject *name, PyObject *qualname)</code></dt>
   <dd><p>Create and return a new coroutine object based on the <em>frame</em> object,
 with <code>__name__</code> and <code>__qualname__</code> set to <em>name</em> and <em>qualname</em>.
 A reference to <em>frame</em> is stolen by this function.  The <em>frame</em> argument

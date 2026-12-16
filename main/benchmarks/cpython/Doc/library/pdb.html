@@ -386,7 +386,7 @@ the source line level, inspection of stack frames, source code listing, and
 evaluation of arbitrary Python code in the context of any stack frame.  It also
 supports post-mortem debugging and can be called under program control.</p>
 <span id="index-1"></span>
-<p>The debugger is extensible – it is actually defined as the class <a class="reference internal" href="pdb.html#py:class:pdb.pdb"><code class="xref py class docutils literal">Pdb</code></a>.
+<p>The debugger is extensible – it is actually defined as the class <a class="reference internal" href="pdb.html#py:class:pdb.Pdb"><code class="xref py class docutils literal">Pdb</code></a>.
 This is currently undocumented but easily understood by reading the source.  The
 extension interface uses the modules <a class="reference internal" href="bdb.html#py:module:bdb" title="bdb: Debugger framework."><code class="xref py module docutils literal">bdb</code></a> and <a class="reference internal" href="cmd.html#py:module:cmd" title="cmd: Build line-oriented command interpreters."><code class="xref py module docutils literal">cmd</code></a>.</p>
 <div class="admonition seealso">
@@ -605,8 +605,8 @@ there isn’t one.</p>
 <dl class="py function">
   <dt id="py:function:pdb.set_default_backend"><code class="sig-name">set_default_backend(backend)</code></dt>
   <dd><p>There are two supported backends for pdb: <code>'settrace'</code> and <code>'monitoring'</code>.
-See <a class="reference internal" href="bdb.html#py:class:bdb.bdb"><code class="xref py class docutils literal">bdb.Bdb</code></a> for details. The user can set the default backend to
-use if none is specified when instantiating <a class="reference internal" href="pdb.html#py:class:pdb.pdb"><code class="xref py class docutils literal">Pdb</code></a>. If no backend is
+See <a class="reference internal" href="bdb.html#py:class:bdb.Bdb"><code class="xref py class docutils literal">bdb.Bdb</code></a> for details. The user can set the default backend to
+use if none is specified when instantiating <a class="reference internal" href="pdb.html#py:class:pdb.Pdb"><code class="xref py class docutils literal">Pdb</code></a>. If no backend is
 specified, the default is <code>'settrace'</code>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -627,13 +627,13 @@ function. They always use <code>'monitoring'</code> backend.</p>
 </dd>
 </dl>
 <p>The <code>run*</code> functions and <a class="reference internal" href="pdb.html#py:function:pdb.set_trace"><code class="xref py function docutils literal">set_trace</code></a> are aliases for instantiating the
-<a class="reference internal" href="pdb.html#py:class:pdb.pdb"><code class="xref py class docutils literal">Pdb</code></a> class and calling the method of the same name.  If you want to
+<a class="reference internal" href="pdb.html#py:class:pdb.Pdb"><code class="xref py class docutils literal">Pdb</code></a> class and calling the method of the same name.  If you want to
 access further features, you have to do this yourself:</p>
 <dl class="py class">
-  <dt id="py:class:pdb.pdb"><em class="property">class</em> <code class="sig-name">Pdb(completekey='tab', stdin=None, stdout=None, skip=None, nosigint=False, readrc=True, mode=None, backend=None, colorize=False)</code></dt>
-  <dd><p><a class="reference internal" href="pdb.html#py:class:pdb.pdb"><code class="xref py class docutils literal">Pdb</code></a> is the debugger class.</p>
+  <dt id="py:class:pdb.Pdb"><em class="property">class</em> <code class="sig-name">Pdb(completekey='tab', stdin=None, stdout=None, skip=None, nosigint=False, readrc=True, mode=None, backend=None, colorize=False)</code></dt>
+  <dd><p><a class="reference internal" href="pdb.html#py:class:pdb.Pdb"><code class="xref py class docutils literal">Pdb</code></a> is the debugger class.</p>
 <p>The <em>completekey</em>, <em>stdin</em> and <em>stdout</em> arguments are passed to the
-underlying <a class="reference internal" href="cmd.html#py:class:cmd.cmd"><code class="xref py class docutils literal">cmd.Cmd</code></a> class; see the description there.</p>
+underlying <a class="reference internal" href="cmd.html#py:class:cmd.Cmd"><code class="xref py class docutils literal">cmd.Cmd</code></a> class; see the description there.</p>
 <p>The <em>skip</em> argument, if given, must be an iterable of glob-style module name
 patterns.  The debugger will not step into frames that originate in a module
 that matches one of these patterns. [1]_</p>
@@ -692,10 +692,10 @@ Previously, a SIGINT handler was never set by Pdb.</p>
 always stop the program at calling frame, ignoring the <em>skip</em> pattern (if any).</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:pdb.pdb.run"><code class="sig-name">run(statement, globals=None, locals=None)</code></dt>
-  <dt id="py:method:pdb.pdb.runeval"><code class="sig-name">runeval(expression, globals=None, locals=None)</code></dt>
-  <dt id="py:method:pdb.pdb.runcall"><code class="sig-name">runcall(function, *args, **kwds)</code></dt>
-  <dt id="py:method:pdb.pdb.set_trace"><code class="sig-name">set_trace()</code></dt>
+  <dt id="py:method:pdb.Pdb.run"><code class="sig-name">run(statement, globals=None, locals=None)</code></dt>
+  <dt id="py:method:pdb.Pdb.runeval"><code class="sig-name">runeval(expression, globals=None, locals=None)</code></dt>
+  <dt id="py:method:pdb.Pdb.runcall"><code class="sig-name">runcall(function, *args, **kwds)</code></dt>
+  <dt id="py:method:pdb.Pdb.set_trace"><code class="sig-name">set_trace()</code></dt>
   <dd><p>See the documentation for the functions explained above.</p>
 </dd>
 </dl>

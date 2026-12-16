@@ -303,7 +303,7 @@ programs, however, and result in error messages as shown here:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">TypeError</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">can</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">only</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">concatenate</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">str</span></span></span> </span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">int<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">to</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">str</span></span></span></pre></div>
 <p>The last line of the error message indicates what happened. Exceptions come in
 different types, and the type is printed as part of the message: the types in
-the example are <a class="reference internal" href="../library/exceptions.html#py:exception:zerodivisionerror"><code class="xref py exception docutils literal">ZeroDivisionError</code></a>, <a class="reference internal" href="../library/exceptions.html#py:exception:nameerror"><code class="xref py exception docutils literal">NameError</code></a> and <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.
+the example are <a class="reference internal" href="../library/exceptions.html#py:exception:ZeroDivisionError"><code class="xref py exception docutils literal">ZeroDivisionError</code></a>, <a class="reference internal" href="../library/exceptions.html#py:exception:NameError"><code class="xref py exception docutils literal">NameError</code></a> and <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.
 The string printed as the exception type is the name of the built-in exception
 that occurred.  This is true for all built-in exceptions, but need not be true
 for user-defined exceptions (although it is a useful convention). Standard
@@ -321,7 +321,7 @@ standard input.</p>
 following example, which asks the user for input until a valid integer has been
 entered, but allows the user to interrupt the program (using :kbd:`Control-C` or
 whatever the operating system supports); note that a user-generated interruption
-is signalled by raising the <a class="reference internal" href="../library/exceptions.html#py:exception:keyboardinterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a> exception. :</p>
+is signalled by raising the <a class="reference internal" href="../library/exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a> exception. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-loop hl-while hl-python"><span class="hl-keyword hl-control hl-loop hl-while hl-python">while</span> <span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-block hl-loop hl-while hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
@@ -413,18 +413,18 @@ accessing <code>.args</code>.  :</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">y</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">eggs</span></span></span></pre></div>
 <p>The exception's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__</code></a> output is printed as the last part ('detail')
 of the message for unhandled exceptions.</p>
-<p><a class="reference internal" href="../library/exceptions.html#py:exception:baseexception"><code class="xref py exception docutils literal">BaseException</code></a> is the common base class of all exceptions. One of its
-subclasses, <a class="reference internal" href="../library/exceptions.html#py:exception:exception"><code class="xref py exception docutils literal">Exception</code></a>, is the base class of all the non-fatal exceptions.
-Exceptions which are not subclasses of <a class="reference internal" href="../library/exceptions.html#py:exception:exception"><code class="xref py exception docutils literal">Exception</code></a> are not typically
+<p><a class="reference internal" href="../library/exceptions.html#py:exception:BaseException"><code class="xref py exception docutils literal">BaseException</code></a> is the common base class of all exceptions. One of its
+subclasses, <a class="reference internal" href="../library/exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>, is the base class of all the non-fatal exceptions.
+Exceptions which are not subclasses of <a class="reference internal" href="../library/exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a> are not typically
 handled, because they are used to indicate that the program should terminate.
-They include <a class="reference internal" href="../library/exceptions.html#py:exception:systemexit"><code class="xref py exception docutils literal">SystemExit</code></a> which is raised by <a href="#" class="broken-link"><code class="xref py method docutils literal">sys.exit</code></a> and
-<a class="reference internal" href="../library/exceptions.html#py:exception:keyboardinterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a> which is raised when a user wishes to interrupt
+They include <a class="reference internal" href="../library/exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> which is raised by <a href="#" class="broken-link"><code class="xref py method docutils literal">sys.exit</code></a> and
+<a class="reference internal" href="../library/exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a> which is raised when a user wishes to interrupt
 the program.</p>
-<p><a class="reference internal" href="../library/exceptions.html#py:exception:exception"><code class="xref py exception docutils literal">Exception</code></a> can be used as a wildcard that catches (almost) everything.
+<p><a class="reference internal" href="../library/exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a> can be used as a wildcard that catches (almost) everything.
 However, it is good practice to be as specific as possible with the types
 of exceptions that we intend to handle, and to allow any unexpected
 exceptions to propagate on.</p>
-<p>The most common pattern for handling <a class="reference internal" href="../library/exceptions.html#py:exception:exception"><code class="xref py exception docutils literal">Exception</code></a> is to print or log
+<p>The most common pattern for handling <a class="reference internal" href="../library/exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a> is to print or log
 the exception and then re-raise it (allowing a caller to handle the
 exception as well):</p>
 <div class="highlight hl-code"><pre>
@@ -483,7 +483,7 @@ exception to occur. For example:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">NameError</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">HiThere</span></span></span></pre></div>
 <p>The sole argument to :keyword:`raise` indicates the exception to be raised.
 This must be either an exception instance or an exception class (a class that
-derives from <a class="reference internal" href="../library/exceptions.html#py:exception:baseexception"><code class="xref py class docutils literal">BaseException</code></a>, such as <a class="reference internal" href="../library/exceptions.html#py:exception:exception"><code class="xref py exception docutils literal">Exception</code></a> or one of its
+derives from <a class="reference internal" href="../library/exceptions.html#py:exception:BaseException"><code class="xref py class docutils literal">BaseException</code></a>, such as <a class="reference internal" href="../library/exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a> or one of its
 subclasses).  If an exception class is passed, it will be implicitly
 instantiated by calling its constructor with no arguments:</p>
 <div class="highlight hl-code"><pre>
@@ -572,7 +572,7 @@ idiom:</p>
 <h2 id="user-defined-exceptions"><span class="section-number">8.6. </span>User-defined Exceptions</h2>
 <p>Programs may name their own exceptions by creating a new exception class (see
 <a href="classes.html#tut-classes">Classes</a> for more about Python classes).  Exceptions should typically
-be derived from the <a class="reference internal" href="../library/exceptions.html#py:exception:exception"><code class="xref py exception docutils literal">Exception</code></a> class, either directly or indirectly.</p>
+be derived from the <a class="reference internal" href="../library/exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a> class, either directly or indirectly.</p>
 <p>Exception classes can be defined which do anything any other class can do, but
 are usually kept simple, often only offering a number of attributes that allow
 information about the error to be extracted by handlers for the exception.</p>
@@ -615,7 +615,7 @@ the :keyword:`!finally` clause has been executed.</p>
 <li><p>If the :keyword:`!finally` clause executes a :keyword:`break`,
 :keyword:`continue` or :keyword:`return` statement, exceptions are not
 re-raised. This can be confusing and is therefore discouraged. From
-version 3.14 the compiler emits a <a class="reference internal" href="../library/exceptions.html#py:exception:syntaxwarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a> for it
+version 3.14 the compiler emits a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxWarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a> for it
 (see <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0765/"><strong>PEP 765</strong></a>).</p>
 </li>
 <li><p>If the :keyword:`!try` statement reaches a :keyword:`break`,
@@ -629,7 +629,7 @@ statement, the returned value will be the one from the
 :keyword:`!finally` clause's :keyword:`!return` statement, not the
 value from the :keyword:`!try` clause's :keyword:`!return`
 statement. This can be confusing and is therefore discouraged. From
-version 3.14 the compiler emits a <a class="reference internal" href="../library/exceptions.html#py:exception:syntaxwarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a> for it
+version 3.14 the compiler emits a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxWarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a> for it
 (see <span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0765/"><strong>PEP 765</strong></a>).</p>
 </li>
 </ul>
@@ -672,7 +672,7 @@ version 3.14 the compiler emits a <a class="reference internal" href="../library
 <span class="hl-source hl-python">             <span class="hl-keyword hl-operator hl-arithmetic hl-python">~</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">~</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">^</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">~</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">~</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">TypeError</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">unsupported</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">operand</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">type</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> /<span class="hl-invalid hl-illegal hl-missing-in hl-python">:</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">str<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">and</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">str<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p>As you can see, the :keyword:`finally` clause is executed in any event.  The
-<a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> raised by dividing two strings is not handled by the
+<a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> raised by dividing two strings is not handled by the
 :keyword:`except` clause and therefore re-raised after the :keyword:`!finally`
 clause has been executed.</p>
 <p>In real world applications, the :keyword:`finally` clause is useful for
@@ -706,7 +706,7 @@ have occurred. This is often the case in concurrency frameworks, when several
 tasks may have failed in parallel, but there are also other use cases where
 it is desirable to continue execution and collect multiple errors rather than
 raise the first exception.</p>
-<p>The builtin <a class="reference internal" href="../library/exceptions.html#py:exception:exceptiongroup"><code class="xref py exception docutils literal">ExceptionGroup</code></a> wraps a list of exception instances so
+<p>The builtin <a class="reference internal" href="../library/exceptions.html#py:exception:ExceptionGroup"><code class="xref py exception docutils literal">ExceptionGroup</code></a> wraps a list of exception instances so
 that they can be raised together. It is an exception itself, so it can be
 caught like any other exception. :</p>
 <div class="highlight hl-code"><pre>

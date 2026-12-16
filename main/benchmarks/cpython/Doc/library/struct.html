@@ -378,7 +378,7 @@ communicating data between external sources, the programmer is
 responsible for defining byte ordering and padding between elements.
 See <a href="struct.html#struct-alignment">Byte Order, Size, and Alignment</a> for details.</p>
 </div>
-<p>Several <a class="reference internal" href="struct.html#py:module:struct" title="struct: Interpret bytes as packed binary data."><code class="xref py module docutils literal">struct</code></a> functions (and methods of <a class="reference internal" href="struct.html#py:class:struct.struct"><code class="xref py class docutils literal">Struct</code></a>) take a <em>buffer</em>
+<p>Several <a class="reference internal" href="struct.html#py:module:struct" title="struct: Interpret bytes as packed binary data."><code class="xref py module docutils literal">struct</code></a> functions (and methods of <a class="reference internal" href="struct.html#py:class:struct.Struct"><code class="xref py class docutils literal">Struct</code></a>) take a <em>buffer</em>
 argument.  This refers to objects that implement the <a href="../c-api/buffer.html#bufferobjects">Buffer Protocol</a> and
 provide either a readable or read-writable buffer.  The most common types used
 for that purpose are <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> and <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>, but many other types
@@ -971,11 +971,11 @@ then <a class="reference internal" href="struct.html#py:exception:struct.error">
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.1:</span></p>
 <p>Previously, some of the integer formats wrapped out-of-range values and
-raised <a class="reference internal" href="exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> instead of <a class="reference internal" href="struct.html#py:exception:struct.error"><code class="xref py exception docutils literal">struct.error</code></a>.</p>
+raised <a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> instead of <a class="reference internal" href="struct.html#py:exception:struct.error"><code class="xref py exception docutils literal">struct.error</code></a>.</p>
 </div>
 <span id="index-3"></span>
-<p>For the <code>'?'</code> format character, the return value is either <a class="reference internal" href="constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a> or
-<a class="reference internal" href="constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a>. When packing, the truth value of the argument object is used.
+<p>For the <code>'?'</code> format character, the return value is either <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> or
+<a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>. When packing, the truth value of the argument object is used.
 Either 0 or 1 in the native or standard bool representation will be packed, and
 any non-zero value will be <code>True</code> when unpacking.</p>
 <a id="struct-examples"></a>
@@ -1131,7 +1131,7 @@ below were executed on a 32-bit machine:</p>
 <h2 id="classes">Classes</h2>
 <p>The <a class="reference internal" href="struct.html#py:module:struct" title="struct: Interpret bytes as packed binary data."><code class="xref py module docutils literal">struct</code></a> module also defines the following type:</p>
 <dl class="py class">
-  <dt id="py:class:struct.struct"><em class="property">class</em> <code class="sig-name">Struct(format)</code></dt>
+  <dt id="py:class:struct.Struct"><em class="property">class</em> <code class="sig-name">Struct(format)</code></dt>
   <dd><p>Return a new Struct object which writes and reads binary data according to
 the format string <em>format</em>.  Creating a <code>Struct</code> object once and calling its
 methods is more efficient than calling module-level functions with the
@@ -1140,45 +1140,45 @@ same format since the format string is only compiled once.</p>
   <p class="admonition-title">Note</p>
 <p>The compiled versions of the most recent format strings passed to
 the module-level functions are cached, so programs that use only a few
-format strings needn't worry about reusing a single <a class="reference internal" href="struct.html#py:class:struct.struct"><code class="xref py class docutils literal">Struct</code></a>
+format strings needn't worry about reusing a single <a class="reference internal" href="struct.html#py:class:struct.Struct"><code class="xref py class docutils literal">Struct</code></a>
 instance.</p>
 </div>
 <p>Compiled Struct objects support the following methods and attributes:</p>
 <dl class="py method">
-  <dt id="py:method:struct.struct.pack"><code class="sig-name">pack(v1, v2, ...)</code></dt>
+  <dt id="py:method:struct.Struct.pack"><code class="sig-name">pack(v1, v2, ...)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.pack"><code class="xref py function docutils literal">pack</code></a> function, using the compiled format.
-(<code>len(result)</code> will equal <a class="reference internal" href="struct.html#py:attribute:struct.struct.size"><code class="xref py attribute docutils literal">size</code></a>.)</p>
+(<code>len(result)</code> will equal <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:struct.struct.pack_into"><code class="sig-name">pack_into(buffer, offset, v1, v2, ...)</code></dt>
+  <dt id="py:method:struct.Struct.pack_into"><code class="sig-name">pack_into(buffer, offset, v1, v2, ...)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.pack_into"><code class="xref py function docutils literal">pack_into</code></a> function, using the compiled format.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:struct.struct.unpack"><code class="sig-name">unpack(buffer)</code></dt>
+  <dt id="py:method:struct.Struct.unpack"><code class="sig-name">unpack(buffer)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.unpack"><code class="xref py function docutils literal">unpack</code></a> function, using the compiled format.
-The buffer's size in bytes must equal <a class="reference internal" href="struct.html#py:attribute:struct.struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
+The buffer's size in bytes must equal <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:struct.struct.unpack_from"><code class="sig-name">unpack_from(buffer, offset=0)</code></dt>
+  <dt id="py:method:struct.Struct.unpack_from"><code class="sig-name">unpack_from(buffer, offset=0)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.unpack_from"><code class="xref py function docutils literal">unpack_from</code></a> function, using the compiled format.
 The buffer's size in bytes, starting at position <em>offset</em>, must be at least
-<a class="reference internal" href="struct.html#py:attribute:struct.struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
+<a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:struct.struct.iter_unpack"><code class="sig-name">iter_unpack(buffer)</code></dt>
+  <dt id="py:method:struct.Struct.iter_unpack"><code class="sig-name">iter_unpack(buffer)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="struct.html#py:function:struct.iter_unpack"><code class="xref py function docutils literal">iter_unpack</code></a> function, using the compiled format.
-The buffer's size in bytes must be a multiple of <a class="reference internal" href="struct.html#py:attribute:struct.struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
+The buffer's size in bytes must be a multiple of <a class="reference internal" href="struct.html#py:attribute:struct.Struct.size"><code class="xref py attribute docutils literal">size</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:struct.struct.format"><code class="sig-name">format</code></dt>
+  <dt id="py:attribute:struct.Struct.format"><code class="sig-name">format</code></dt>
   <dd><p>The format string used to construct this Struct object.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
@@ -1187,9 +1187,9 @@ The buffer's size in bytes must be a multiple of <a class="reference internal" h
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:struct.struct.size"><code class="sig-name">size</code></dt>
+  <dt id="py:attribute:struct.Struct.size"><code class="sig-name">size</code></dt>
   <dd><p>The calculated size of the struct (and hence of the bytes object produced
-by the <a class="reference internal" href="struct.html#py:method:struct.struct.pack"><code class="xref py method docutils literal">pack</code></a> method) corresponding to <a class="reference internal" href="struct.html#py:attribute:struct.struct.format"><code class="xref py attribute docutils literal">format</code></a>.</p>
+by the <a class="reference internal" href="struct.html#py:method:struct.Struct.pack"><code class="xref py method docutils literal">pack</code></a> method) corresponding to <a class="reference internal" href="struct.html#py:attribute:struct.Struct.format"><code class="xref py attribute docutils literal">format</code></a>.</p>
 </dd>
 </dl>
 <div class="versionchanged">

@@ -427,7 +427,7 @@ Actual concurrency is available separately through
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt><a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.interpreterpoolexecutor"><code class="xref py class docutils literal">InterpreterPoolExecutor</code></a></dt>
+<dt><a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.InterpreterPoolExecutor"><code class="xref py class docutils literal">InterpreterPoolExecutor</code></a></dt>
 <dd><p>Combines threads with interpreters in a familiar interface.</p>
 </dd>
 </dl>
@@ -537,7 +537,7 @@ to communicate between them.  This usually involves some form of
 message passing, but can even mean sharing data in some carefully
 managed way.</p>
 <p>With this in mind, the <code class="xref py module docutils literal">concurrent.interpreters</code> module provides
-a <a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">queue.Queue</code></a> implementation, available through
+a <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> implementation, available through
 <a class="reference internal" href="concurrent.interpreters.html#py:function:concurrent.interpreters.create_queue"><code class="xref py function docutils literal">create_queue</code></a>.</p>
 <a id="interp-object-sharing"></a>
 <h3 id="sharing-objects">"Sharing" Objects</h3>
@@ -551,9 +551,9 @@ objects won't stay in sync.</p>
 passed to another interpreter.  Nearly all of the immutable builtin
 objects are either directly shared or copied efficiently.  For example:</p>
 <ul>
-<li><p><a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a></p>
+<li><p><a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a></p>
 </li>
-<li><p><a class="reference internal" href="functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a> (<a class="reference internal" href="constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a> and <a class="reference internal" href="constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a>)</p>
+<li><p><a class="reference internal" href="functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a> (<a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> and <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>)</p>
 </li>
 <li><p><a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a></p>
 </li>
@@ -571,26 +571,26 @@ data between interpreters:</p>
 <ul>
 <li><p><a class="reference internal" href="stdtypes.html#py:class:memoryview"><code class="xref py class docutils literal">memoryview</code></a></p>
 </li>
-<li><p><a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.queue"><code class="xref py class docutils literal">Queue</code></a></p>
+<li><p><a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.Queue"><code class="xref py class docutils literal">Queue</code></a></p>
 </li>
 </ul>
 <h2 id="reference">Reference</h2>
 <p>This module defines the following functions:</p>
 <dl class="py function">
   <dt id="py:function:concurrent.interpreters.list_all"><code class="sig-name">list_all()</code></dt>
-  <dd><p>Return a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> of <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.interpreter"><code class="xref py class docutils literal">Interpreter</code></a> objects,
+  <dd><p>Return a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> of <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.Interpreter"><code class="xref py class docutils literal">Interpreter</code></a> objects,
 one for each existing interpreter.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:concurrent.interpreters.get_current"><code class="sig-name">get_current()</code></dt>
-  <dd><p>Return an <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.interpreter"><code class="xref py class docutils literal">Interpreter</code></a> object for the currently running
+  <dd><p>Return an <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.Interpreter"><code class="xref py class docutils literal">Interpreter</code></a> object for the currently running
 interpreter.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:concurrent.interpreters.get_main"><code class="sig-name">get_main()</code></dt>
-  <dd><p>Return an <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.interpreter"><code class="xref py class docutils literal">Interpreter</code></a> object for the main interpreter.
+  <dd><p>Return an <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.Interpreter"><code class="xref py class docutils literal">Interpreter</code></a> object for the main interpreter.
 This is the interpreter the runtime created to run the <a class="reference internal" href="../glossary.html#term-repl"><span class="xref std std-term">REPL</span></a>
 or the script given at the command-line.  It is usually the only one.</p>
 </dd>
@@ -598,65 +598,65 @@ or the script given at the command-line.  It is usually the only one.</p>
 <dl class="py function">
   <dt id="py:function:concurrent.interpreters.create"><code class="sig-name">create()</code></dt>
   <dd><p>Initialize a new (idle) Python interpreter
-and return a <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.interpreter"><code class="xref py class docutils literal">Interpreter</code></a> object for it.</p>
+and return a <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.Interpreter"><code class="xref py class docutils literal">Interpreter</code></a> object for it.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:concurrent.interpreters.create_queue"><code class="sig-name">create_queue()</code></dt>
-  <dd><p>Initialize a new cross-interpreter queue and return a <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.queue"><code class="xref py class docutils literal">Queue</code></a>
+  <dd><p>Initialize a new cross-interpreter queue and return a <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.Queue"><code class="xref py class docutils literal">Queue</code></a>
 object for it.</p>
 </dd>
 </dl>
 <h3 id="interpreter-objects">Interpreter objects</h3>
 <dl class="py class">
-  <dt id="py:class:concurrent.interpreters.interpreter"><em class="property">class</em> <code class="sig-name">Interpreter(id)</code></dt>
+  <dt id="py:class:concurrent.interpreters.Interpreter"><em class="property">class</em> <code class="sig-name">Interpreter(id)</code></dt>
   <dd><p>A single interpreter in the current process.</p>
-<p>Generally, <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.interpreter"><code class="xref py class docutils literal">Interpreter</code></a> shouldn't be called directly.
+<p>Generally, <a class="reference internal" href="concurrent.interpreters.html#py:class:concurrent.interpreters.Interpreter"><code class="xref py class docutils literal">Interpreter</code></a> shouldn't be called directly.
 Instead, use <a class="reference internal" href="concurrent.interpreters.html#py:function:concurrent.interpreters.create"><code class="xref py function docutils literal">create</code></a> or one of the other module functions.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:concurrent.interpreters.interpreter.id"><code class="sig-name">id</code></dt>
+  <dt id="py:attribute:concurrent.interpreters.Interpreter.id"><code class="sig-name">id</code></dt>
   <dd><p>(read-only)</p>
 <p>The underlying interpreter's ID.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:concurrent.interpreters.interpreter.whence"><code class="sig-name">whence</code></dt>
+  <dt id="py:attribute:concurrent.interpreters.Interpreter.whence"><code class="sig-name">whence</code></dt>
   <dd><p>(read-only)</p>
 <p>A string describing where the interpreter came from.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.interpreters.interpreter.is_running"><code class="sig-name">is_running()</code></dt>
+  <dt id="py:method:concurrent.interpreters.Interpreter.is_running"><code class="sig-name">is_running()</code></dt>
   <dd><p>Return <code>True</code> if the interpreter is currently executing code
 in its <code class="xref py module docutils literal">__main__</code> module and <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.interpreters.interpreter.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:concurrent.interpreters.Interpreter.close"><code class="sig-name">close()</code></dt>
   <dd><p>Finalize and destroy the interpreter.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.interpreters.interpreter.prepare_main"><code class="sig-name">prepare_main(ns=None, **kwargs)</code></dt>
+  <dt id="py:method:concurrent.interpreters.Interpreter.prepare_main"><code class="sig-name">prepare_main(ns=None, **kwargs)</code></dt>
   <dd><p>Bind objects in the interpreter's <code class="xref py module docutils literal">__main__</code> module.</p>
 <p>Some objects are actually shared and some are copied efficiently,
 but most are copied via <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a>.  See <a href="concurrent.interpreters.html#interp-object-sharing">"Sharing" Objects</a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.interpreters.interpreter.exec"><code class="sig-name">exec(code, /, dedent=True)</code></dt>
+  <dt id="py:method:concurrent.interpreters.Interpreter.exec"><code class="sig-name">exec(code, /, dedent=True)</code></dt>
   <dd><p>Run the given source code in the interpreter (in the current thread).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:concurrent.interpreters.interpreter.call"><code class="sig-name">call(callable, /, *args, **kwargs)</code></dt>
+  <dt id="py:method:concurrent.interpreters.Interpreter.call"><code class="sig-name">call(callable, /, *args, **kwargs)</code></dt>
   <dd><p>Return the result of calling running the given function in the
 interpreter (in the current thread).</p>
 </dd>
 </dl>
 <a id="interp-call-in-thread"></a>
 <dl class="py method">
-  <dt id="py:method:concurrent.interpreters.interpreter.call_in_thread"><code class="sig-name">call_in_thread(callable, /, *args, **kwargs)</code></dt>
+  <dt id="py:method:concurrent.interpreters.Interpreter.call_in_thread"><code class="sig-name">call_in_thread(callable, /, *args, **kwargs)</code></dt>
   <dd><p>Run the given function in the interpreter (in a new thread).</p>
 </dd>
 </dl>
@@ -664,44 +664,44 @@ interpreter (in the current thread).</p>
 </dl>
 <h3 id="exceptions">Exceptions</h3>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.interpreters.interpretererror"><em class="property">exception</em> <code class="sig-name">InterpreterError</code></dt>
-  <dd><p>This exception, a subclass of <a class="reference internal" href="exceptions.html#py:exception:exception"><code class="xref py exception docutils literal">Exception</code></a>, is raised when
+  <dt id="py:exception:concurrent.interpreters.InterpreterError"><em class="property">exception</em> <code class="sig-name">InterpreterError</code></dt>
+  <dd><p>This exception, a subclass of <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>, is raised when
 an interpreter-related error happens.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.interpreters.interpreternotfounderror"><em class="property">exception</em> <code class="sig-name">InterpreterNotFoundError</code></dt>
-  <dd><p>This exception, a subclass of <a class="reference internal" href="concurrent.interpreters.html#py:exception:concurrent.interpreters.interpretererror"><code class="xref py exception docutils literal">InterpreterError</code></a>, is raised when
+  <dt id="py:exception:concurrent.interpreters.InterpreterNotFoundError"><em class="property">exception</em> <code class="sig-name">InterpreterNotFoundError</code></dt>
+  <dd><p>This exception, a subclass of <a class="reference internal" href="concurrent.interpreters.html#py:exception:concurrent.interpreters.InterpreterError"><code class="xref py exception docutils literal">InterpreterError</code></a>, is raised when
 the targeted interpreter no longer exists.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.interpreters.executionfailed"><em class="property">exception</em> <code class="sig-name">ExecutionFailed</code></dt>
-  <dd><p>This exception, a subclass of <a class="reference internal" href="concurrent.interpreters.html#py:exception:concurrent.interpreters.interpretererror"><code class="xref py exception docutils literal">InterpreterError</code></a>, is raised when
+  <dt id="py:exception:concurrent.interpreters.ExecutionFailed"><em class="property">exception</em> <code class="sig-name">ExecutionFailed</code></dt>
+  <dd><p>This exception, a subclass of <a class="reference internal" href="concurrent.interpreters.html#py:exception:concurrent.interpreters.InterpreterError"><code class="xref py exception docutils literal">InterpreterError</code></a>, is raised when
 the running code raised an uncaught exception.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:concurrent.interpreters.executionfailed.excinfo"><code class="sig-name">excinfo</code></dt>
+  <dt id="py:attribute:concurrent.interpreters.ExecutionFailed.excinfo"><code class="sig-name">excinfo</code></dt>
   <dd><p>A basic snapshot of the exception raised in the other interpreter.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.interpreters.notshareableerror"><em class="property">exception</em> <code class="sig-name">NotShareableError</code></dt>
-  <dd><p>This exception, a subclass of <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>, is raised when
+  <dt id="py:exception:concurrent.interpreters.NotShareableError"><em class="property">exception</em> <code class="sig-name">NotShareableError</code></dt>
+  <dd><p>This exception, a subclass of <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>, is raised when
 an object cannot be sent to another interpreter.</p>
 </dd>
 </dl>
 <h3 id="communicating-between-interpreters">Communicating Between Interpreters</h3>
 <dl class="py class">
-  <dt id="py:class:concurrent.interpreters.queue"><em class="property">class</em> <code class="sig-name">Queue(id)</code></dt>
+  <dt id="py:class:concurrent.interpreters.Queue"><em class="property">class</em> <code class="sig-name">Queue(id)</code></dt>
   <dd><p>A wrapper around a low-level, cross-interpreter queue, which
-implements the <a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">queue.Queue</code></a> interface.  The underlying queue
+implements the <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> interface.  The underlying queue
 can only be created through <a class="reference internal" href="concurrent.interpreters.html#py:function:concurrent.interpreters.create_queue"><code class="xref py function docutils literal">create_queue</code></a>.</p>
 <p>Some objects are actually shared and some are copied efficiently,
 but most are copied via <a class="reference internal" href="pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a>.  See <a href="concurrent.interpreters.html#interp-object-sharing">"Sharing" Objects</a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:concurrent.interpreters.queue.id"><code class="sig-name">id</code></dt>
+  <dt id="py:attribute:concurrent.interpreters.Queue.id"><code class="sig-name">id</code></dt>
   <dd><p>(read-only)</p>
 <p>The queue's ID.</p>
 </dd>
@@ -709,15 +709,15 @@ but most are copied via <a class="reference internal" href="pickle.html#py:modul
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.interpreters.queueemptyerror"><em class="property">exception</em> <code class="sig-name">QueueEmptyError</code></dt>
-  <dd><p>This exception, a subclass of <a class="reference internal" href="queue.html#py:exception:queue.empty"><code class="xref py exception docutils literal">queue.Empty</code></a>, is raised from
+  <dt id="py:exception:concurrent.interpreters.QueueEmptyError"><em class="property">exception</em> <code class="sig-name">QueueEmptyError</code></dt>
+  <dd><p>This exception, a subclass of <a class="reference internal" href="queue.html#py:exception:queue.Empty"><code class="xref py exception docutils literal">queue.Empty</code></a>, is raised from
 <code class="xref py method docutils literal">Queue.get</code> and <code class="xref py method docutils literal">Queue.get_nowait</code> when the queue
 is empty.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:concurrent.interpreters.queuefullerror"><em class="property">exception</em> <code class="sig-name">QueueFullError</code></dt>
-  <dd><p>This exception, a subclass of <a class="reference internal" href="queue.html#py:exception:queue.full"><code class="xref py exception docutils literal">queue.Full</code></a>, is raised from
+  <dt id="py:exception:concurrent.interpreters.QueueFullError"><em class="property">exception</em> <code class="sig-name">QueueFullError</code></dt>
+  <dd><p>This exception, a subclass of <a class="reference internal" href="queue.html#py:exception:queue.Full"><code class="xref py exception docutils literal">queue.Full</code></a>, is raised from
 <code class="xref py method docutils literal">Queue.put</code> and <code class="xref py method docutils literal">Queue.put_nowait</code> when the queue
 is full.</p>
 </dd>

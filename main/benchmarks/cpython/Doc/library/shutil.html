@@ -434,8 +434,8 @@ the destination file.</p>
 <em>src</em> and <em>dst</em> are <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like objects</span></a> or path names given as strings.</p>
 <p><em>dst</em> must be the complete target file name; look at <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy</code></a>
 for a copy that accepts a target directory path.  If <em>src</em> and <em>dst</em>
-specify the same file, <a class="reference internal" href="shutil.html#py:exception:shutil.samefileerror"><code class="xref py exception docutils literal">SameFileError</code></a> is raised.</p>
-<p>The destination location must be writable; otherwise, an <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>
+specify the same file, <a class="reference internal" href="shutil.html#py:exception:shutil.SameFileError"><code class="xref py exception docutils literal">SameFileError</code></a> is raised.</p>
+<p>The destination location must be writable; otherwise, an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>
 exception will be raised. If <em>dst</em> already exists, it will be replaced.
 Special files such as character or block devices and pipes cannot be
 copied with this function.</p>
@@ -448,13 +448,13 @@ file <em>src</em> points to.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p><a class="reference internal" href="exceptions.html#py:exception:ioerror"><code class="xref py exception docutils literal">IOError</code></a> used to be raised instead of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.
+<p><a class="reference internal" href="exceptions.html#py:exception:IOError"><code class="xref py exception docutils literal">IOError</code></a> used to be raised instead of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.
 Added <em>follow_symlinks</em> argument.
 Now returns <em>dst</em>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<p>Raise <a class="reference internal" href="shutil.html#py:exception:shutil.samefileerror"><code class="xref py exception docutils literal">SameFileError</code></a> instead of <a class="reference internal" href="shutil.html#py:exception:shutil.error"><code class="xref py exception docutils literal">Error</code></a>.  Since the former is
+<p>Raise <a class="reference internal" href="shutil.html#py:exception:shutil.SameFileError"><code class="xref py exception docutils literal">SameFileError</code></a> instead of <a class="reference internal" href="shutil.html#py:exception:shutil.Error"><code class="xref py exception docutils literal">Error</code></a>.  Since the former is
 a subclass of the latter, this change is backward compatible.</p>
 </div>
 <div class="versionchanged">
@@ -466,7 +466,7 @@ copy the file more efficiently. See
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:shutil.specialfileerror"><em class="property">exception</em> <code class="sig-name">SpecialFileError</code></dt>
+  <dt id="py:exception:shutil.SpecialFileError"><em class="property">exception</em> <code class="sig-name">SpecialFileError</code></dt>
   <dd><p>This exception is raised when <a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">copyfile</code></a> or <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree</code></a> attempt
 to copy a named pipe.</p>
 <div class="versionadded">
@@ -475,7 +475,7 @@ to copy a named pipe.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:shutil.samefileerror"><em class="property">exception</em> <code class="sig-name">SameFileError</code></dt>
+  <dt id="py:exception:shutil.SameFileError"><em class="property">exception</em> <code class="sig-name">SameFileError</code></dt>
   <dd><p>This exception is raised if source and destination in <a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">copyfile</code></a>
 are the same file.</p>
 <div class="versionadded">
@@ -648,7 +648,7 @@ be copied as far as the platform allows; if false or omitted, the contents
 and metadata of the linked files are copied to the new tree.</p>
 <p>When <em>symlinks</em> is false, if the file pointed to by the symlink doesn't
 exist, an exception will be added in the list of errors raised in
-an <a class="reference internal" href="shutil.html#py:exception:shutil.error"><code class="xref py exception docutils literal">Error</code></a> exception at the end of the copy process.
+an <a class="reference internal" href="shutil.html#py:exception:shutil.Error"><code class="xref py exception docutils literal">Error</code></a> exception at the end of the copy process.
 You can set the optional <em>ignore_dangling_symlinks</em> flag to true if you
 want to silence this exception. Notice that this option has no effect
 on platforms that don't support <a class="reference internal" href="os.html#py:function:os.symlink"><code class="xref py function docutils literal">os.symlink</code></a>.</p>
@@ -661,13 +661,13 @@ and file names relative to the current directory (i.e. a subset of the items
 in its second argument); these names will then be ignored in the copy
 process.  <a class="reference internal" href="shutil.html#py:function:shutil.ignore_patterns"><code class="xref py function docutils literal">ignore_patterns</code></a> can be used to create such a callable that
 ignores names based on glob-style patterns.</p>
-<p>If exception(s) occur, an <a class="reference internal" href="shutil.html#py:exception:shutil.error"><code class="xref py exception docutils literal">Error</code></a> is raised with a list of reasons.</p>
+<p>If exception(s) occur, an <a class="reference internal" href="shutil.html#py:exception:shutil.Error"><code class="xref py exception docutils literal">Error</code></a> is raised with a list of reasons.</p>
 <p>If <em>copy_function</em> is given, it must be a callable that will be used to copy
 each file. It will be called with the source path and the destination path
 as arguments. By default, <a class="reference internal" href="shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a> is used, but any function
 that supports the same signature (like <a class="reference internal" href="shutil.html#py:function:shutil.copy"><code class="xref py function docutils literal">copy</code></a>) can be used.</p>
 <p>If <em>dirs_exist_ok</em> is false (the default) and <em>dst</em> already exists, a
-<a class="reference internal" href="exceptions.html#py:exception:fileexistserror"><code class="xref py exception docutils literal">FileExistsError</code></a> is raised. If <em>dirs_exist_ok</em> is true, the copying
+<a class="reference internal" href="exceptions.html#py:exception:FileExistsError"><code class="xref py exception docutils literal">FileExistsError</code></a> is raised. If <em>dirs_exist_ok</em> is true, the copying
 operation will continue if it encounters existing directories, and files
 within the <em>dst</em> tree will be overwritten by corresponding files from the
 <em>src</em> tree.</p>
@@ -756,9 +756,9 @@ before removing the junction.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p><code class="xref py function docutils literal">rmtree</code> now ignores <a class="reference internal" href="exceptions.html#py:exception:filenotfounderror"><code class="xref py exception docutils literal">FileNotFoundError</code></a> exceptions for all
+<p><code class="xref py function docutils literal">rmtree</code> now ignores <a class="reference internal" href="exceptions.html#py:exception:FileNotFoundError"><code class="xref py exception docutils literal">FileNotFoundError</code></a> exceptions for all
 but the top-level path.
-Exceptions other than <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> and subclasses of <code class="xref py exception docutils literal">OSError</code>
+Exceptions other than <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> and subclasses of <code class="xref py exception docutils literal">OSError</code>
 are now always propagated to the caller.</p>
 </div>
 <dl class="py attribute">
@@ -920,7 +920,7 @@ have no extension can now be found.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:shutil.error"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
+  <dt id="py:exception:shutil.Error"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
   <dd><p>This exception collects exceptions that are raised during a multi-file
 operation. For <a class="reference internal" href="shutil.html#py:function:shutil.copytree"><code class="xref py function docutils literal">copytree</code></a>, the exception argument is a list of 3-tuples
 (<em>srcname</em>, <em>dstname</em>, <em>exception</em>).</p>
@@ -1027,7 +1027,7 @@ executed are logged to <em>logger</em>.</p>
 <p><em>owner</em> and <em>group</em> are used when creating a tar archive. By default,
 uses the current owner and group.</p>
 <p><em>logger</em> must be an object compatible with <span class="target" id="index-2"></span><a class="pep reference external" href="https://peps.python.org/pep-0282/"><strong>PEP 282</strong></a>, usually an instance of
-<a class="reference internal" href="logging.html#py:class:logging.logger"><code class="xref py class docutils literal">logging.Logger</code></a>.</p>
+<a class="reference internal" href="logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">logging.Logger</code></a>.</p>
 <p>The <em>verbose</em> argument is unused and deprecated.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -1115,7 +1115,7 @@ unpacked. If not provided, the current working directory is used.</p>
 <a class="reference internal" href="shutil.html#py:function:shutil.register_unpack_format"><code class="xref py function docutils literal">register_unpack_format</code></a>.  If not provided, <a class="reference internal" href="shutil.html#py:function:shutil.unpack_archive"><code class="xref py function docutils literal">unpack_archive</code></a>
 will use the archive file name extension and see if an unpacker was
 registered for that extension.  In case none is found,
-a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
+a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
 <p>The keyword-only <em>filter</em> argument is passed to the underlying unpacking
 function. For zip files, <em>filter</em> is not accepted.
 For tar files, it is recommended to use <code>'data'</code> (default since Python

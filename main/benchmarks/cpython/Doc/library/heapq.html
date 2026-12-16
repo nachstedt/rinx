@@ -481,7 +481,7 @@ functions, respectively.</p>
 <dl class="py function">
   <dt id="py:function:heapq.heappop"><code class="sig-name">heappop(heap)</code></dt>
   <dd><p>Pop and return the smallest item from the <em>heap</em>, maintaining the min-heap
-invariant.  If the heap is empty, <a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a> is raised.  To access the
+invariant.  If the heap is empty, <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> is raised.  To access the
 smallest item without popping it, use <code>heap[0]</code>.</p>
 </dd>
 </dl>
@@ -495,7 +495,7 @@ followed by a separate call to <a class="reference internal" href="heapq.html#py
 <dl class="py function">
   <dt id="py:function:heapq.heapreplace"><code class="sig-name">heapreplace(heap, item)</code></dt>
   <dd><p>Pop and return the smallest item from the <em>heap</em>, and also push the new <em>item</em>.
-The heap size doesn't change. If the heap is empty, <a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a> is raised.</p>
+The heap size doesn't change. If the heap is empty, <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> is raised.</p>
 <p>This one step operation is more efficient than a <a class="reference internal" href="heapq.html#py:function:heapq.heappop"><code class="xref py function docutils literal">heappop</code></a> followed by
 <a class="reference internal" href="heapq.html#py:function:heapq.heappush"><code class="xref py function docutils literal">heappush</code></a> and can be more appropriate when using a fixed-size heap.
 The pop/push combination always returns an element from the heap and replaces
@@ -527,7 +527,7 @@ invariant.</p>
 <dl class="py function">
   <dt id="py:function:heapq.heappop_max"><code class="sig-name">heappop_max(heap)</code></dt>
   <dd><p>Pop and return the largest item from the max-heap <em>heap</em>, maintaining the
-max-heap invariant.  If the max-heap is empty, <a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a> is raised.
+max-heap invariant.  If the max-heap is empty, <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> is raised.
 To access the largest item without popping it, use <code>maxheap[0]</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -550,7 +550,7 @@ followed by a separate call to <a class="reference internal" href="heapq.html#py
   <dd><p>Pop and return the largest item from the max-heap <em>heap</em> and also push the
 new <em>item</em>.
 The max-heap size doesn't change. If the max-heap is empty,
-<a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a> is raised.</p>
+<a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> is raised.</p>
 <p>The value returned may be smaller than the <em>item</em> added.  Refer to the
 analogous function <a class="reference internal" href="heapq.html#py:function:heapq.heapreplace"><code class="xref py function docutils literal">heapreplace</code></a> for detailed usage notes.</p>
 <div class="versionadded">

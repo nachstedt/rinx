@@ -468,7 +468,7 @@ and debuggers.</p>
 <dl class="py function">
   <dt id="py:function:asyncio.print_call_graph"><code class="sig-name">print_call_graph(future=None, /, *, file=None, depth=1, limit=None)</code></dt>
   <dd><p>Print the async call graph for the current task or the provided
-<a class="reference internal" href="asyncio-task.html#py:class:asyncio.task"><code class="xref py class docutils literal">Task</code></a> or <a class="reference internal" href="asyncio-future.html#py:class:asyncio.future"><code class="xref py class docutils literal">Future</code></a>.</p>
+<a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> or <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a>.</p>
 <p>This function prints entries starting from the top frame and going
 down towards the invocation point.</p>
 <p>The function receives an optional <em>future</em> argument.
@@ -522,7 +522,7 @@ the function returns an empty string.</p>
 <dl class="py function">
   <dt id="py:function:asyncio.capture_call_graph"><code class="sig-name">capture_call_graph(future=None, /, *, depth=1, limit=None)</code></dt>
   <dd><p>Capture the async call graph for the current task or the provided
-<a class="reference internal" href="asyncio-task.html#py:class:asyncio.task"><code class="xref py class docutils literal">Task</code></a> or <a class="reference internal" href="asyncio-future.html#py:class:asyncio.future"><code class="xref py class docutils literal">Future</code></a>.</p>
+<a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> or <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a>.</p>
 <p>The function receives an optional <em>future</em> argument.
 If not passed, the current running task will be used. If there's no
 current task, the function returns <code>None</code>.</p>
@@ -533,8 +533,8 @@ number of frames from top of the stack.</p>
 <ul>
 <li><p><code>FutureCallGraph(future, call_stack, awaited_by)</code></p>
 <blockquote>
-<p>Where <em>future</em> is a reference to a <a class="reference internal" href="asyncio-future.html#py:class:asyncio.future"><code class="xref py class docutils literal">Future</code></a> or
-a <a class="reference internal" href="asyncio-task.html#py:class:asyncio.task"><code class="xref py class docutils literal">Task</code></a> (or their subclasses.)</p>
+<p>Where <em>future</em> is a reference to a <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a> or
+a <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> (or their subclasses.)</p>
 <p><code>call_stack</code> is a tuple of <code>FrameCallGraphEntry</code> objects.</p>
 <p><code>awaited_by</code> is a tuple of <code>FutureCallGraph</code> objects.</p>
 </blockquote>
@@ -550,9 +550,9 @@ in the call stack.</p>
 </dl>
 <h2 id="low-level-utility-functions">Low level utility functions</h2>
 <p>To introspect an async call graph asyncio requires cooperation from
-control flow structures, such as <a href="#" class="broken-link"><code class="xref py function docutils literal">shield</code></a> or <a class="reference internal" href="asyncio-task.html#py:class:asyncio.taskgroup"><code class="xref py class docutils literal">TaskGroup</code></a>.
-Any time an intermediate <a class="reference internal" href="asyncio-future.html#py:class:asyncio.future"><code class="xref py class docutils literal">Future</code></a> object with low-level APIs like
-<a class="reference internal" href="asyncio-future.html#py:method:asyncio.future.add_done_callback"><code class="xref py method docutils literal">Future.add_done_callback()</code></a> is
+control flow structures, such as <a href="#" class="broken-link"><code class="xref py function docutils literal">shield</code></a> or <a class="reference internal" href="asyncio-task.html#py:class:asyncio.TaskGroup"><code class="xref py class docutils literal">TaskGroup</code></a>.
+Any time an intermediate <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a> object with low-level APIs like
+<a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.add_done_callback"><code class="xref py method docutils literal">Future.add_done_callback()</code></a> is
 involved, the following two functions should be used to inform asyncio
 about how exactly such intermediate future objects are connected with
 the tasks they wrap or control.</p>
@@ -560,7 +560,7 @@ the tasks they wrap or control.</p>
   <dt id="py:function:asyncio.future_add_to_awaited_by"><code class="sig-name">future_add_to_awaited_by(future, waiter, /)</code></dt>
   <dd><p>Record that <em>future</em> is awaited on by <em>waiter</em>.</p>
 <p>Both <em>future</em> and <em>waiter</em> must be instances of
-<a class="reference internal" href="asyncio-future.html#py:class:asyncio.future"><code class="xref py class docutils literal">Future</code></a> or <a class="reference internal" href="asyncio-task.html#py:class:asyncio.task"><code class="xref py class docutils literal">Task</code></a> or their subclasses,
+<a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a> or <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> or their subclasses,
 otherwise the call would have no effect.</p>
 <p>A call to <code>future_add_to_awaited_by()</code> must be followed by an
 eventual call to the <a class="reference internal" href="asyncio-graph.html#py:function:asyncio.future_discard_from_awaited_by"><code class="xref py function docutils literal">future_discard_from_awaited_by</code></a> function
@@ -571,7 +571,7 @@ with the same arguments.</p>
   <dt id="py:function:asyncio.future_discard_from_awaited_by"><code class="sig-name">future_discard_from_awaited_by(future, waiter, /)</code></dt>
   <dd><p>Record that <em>future</em> is no longer awaited on by <em>waiter</em>.</p>
 <p>Both <em>future</em> and <em>waiter</em> must be instances of
-<a class="reference internal" href="asyncio-future.html#py:class:asyncio.future"><code class="xref py class docutils literal">Future</code></a> or <a class="reference internal" href="asyncio-task.html#py:class:asyncio.task"><code class="xref py class docutils literal">Task</code></a> or their subclasses, otherwise
+<a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a> or <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> or their subclasses, otherwise
 the call would have no effect.</p>
 </dd>
 </dl>

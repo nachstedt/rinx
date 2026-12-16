@@ -262,10 +262,10 @@ the path <code>Frameworks/foo.bar._whiz/foo.bar._whiz</code>. The framework woul
 contain <code>Frameworks/foo.bar._whiz.framework/foo.bar._whiz.origin</code>, containing
 the path to the <code>.fwork</code> file.</p>
 <p>When running on iOS, the Python interpreter will install an
-<a class="reference internal" href="../library/importlib.html#py:class:importlib.machinery.appleframeworkloader"><code class="xref py class docutils literal">AppleFrameworkLoader</code></a> that is able to read and
+<a class="reference internal" href="../library/importlib.html#py:class:importlib.machinery.AppleFrameworkLoader"><code class="xref py class docutils literal">AppleFrameworkLoader</code></a> that is able to read and
 import <code>.fwork</code> files. Once imported, the <code>__file__</code> attribute of the
 binary module will report as the location of the <code>.fwork</code> file. However, the
-<a class="reference internal" href="../library/importlib.html#py:class:importlib.machinery.modulespec"><code class="xref py class docutils literal">ModuleSpec</code></a> for the loaded module will report the
+<a class="reference internal" href="../library/importlib.html#py:class:importlib.machinery.ModuleSpec"><code class="xref py class docutils literal">ModuleSpec</code></a> for the loaded module will report the
 <code>origin</code> as the location of the binary in the framework folder.</p>
 <h3 id="compiler-stub-binaries"><span class="section-number">7.1.5. </span>Compiler stub binaries</h3>
 <p>Xcode doesn't expose explicit compilers for iOS; instead, it uses an <code>xcrun</code>
@@ -377,15 +377,15 @@ project, modify the path to the first argument.</p>
 <li><p>Add Objective C code to initialize and use a Python interpreter in embedded
 mode. You should ensure that:</p>
 <ul>
-<li><p>UTF-8 mode (<a class="reference internal" href="../c-api/init_config.html#c:member:pypreconfig.utf8_mode"><code class="xref c member docutils literal">PyPreConfig.utf8_mode</code></a>) is <em>enabled</em>;</p>
+<li><p>UTF-8 mode (<a class="reference internal" href="../c-api/init_config.html#c:member:PyPreConfig.utf8_mode"><code class="xref c member docutils literal">PyPreConfig.utf8_mode</code></a>) is <em>enabled</em>;</p>
 </li>
-<li><p>Buffered stdio (<a class="reference internal" href="../c-api/init_config.html#c:member:pyconfig.buffered_stdio"><code class="xref c member docutils literal">PyConfig.buffered_stdio</code></a>) is <em>disabled</em>;</p>
+<li><p>Buffered stdio (<a class="reference internal" href="../c-api/init_config.html#c:member:PyConfig.buffered_stdio"><code class="xref c member docutils literal">PyConfig.buffered_stdio</code></a>) is <em>disabled</em>;</p>
 </li>
-<li><p>Writing bytecode (<a class="reference internal" href="../c-api/init_config.html#c:member:pyconfig.write_bytecode"><code class="xref c member docutils literal">PyConfig.write_bytecode</code></a>) is <em>disabled</em>;</p>
+<li><p>Writing bytecode (<a class="reference internal" href="../c-api/init_config.html#c:member:PyConfig.write_bytecode"><code class="xref c member docutils literal">PyConfig.write_bytecode</code></a>) is <em>disabled</em>;</p>
 </li>
-<li><p>Signal handlers (<a class="reference internal" href="../c-api/init_config.html#c:member:pyconfig.install_signal_handlers"><code class="xref c member docutils literal">PyConfig.install_signal_handlers</code></a>) are <em>enabled</em>;</p>
+<li><p>Signal handlers (<a class="reference internal" href="../c-api/init_config.html#c:member:PyConfig.install_signal_handlers"><code class="xref c member docutils literal">PyConfig.install_signal_handlers</code></a>) are <em>enabled</em>;</p>
 </li>
-<li><p>System logging (<a class="reference internal" href="../c-api/init_config.html#c:member:pyconfig.use_system_logger"><code class="xref c member docutils literal">PyConfig.use_system_logger</code></a>) is <em>enabled</em>
+<li><p>System logging (<a class="reference internal" href="../c-api/init_config.html#c:member:PyConfig.use_system_logger"><code class="xref c member docutils literal">PyConfig.use_system_logger</code></a>) is <em>enabled</em>
 (optional, but strongly recommended; this is enabled by default);</p>
 </li>
 <li><p>:envvar:`PYTHONHOME` for the interpreter is configured to point at the

@@ -382,24 +382,24 @@
 </div>
 <p><strong>Source code:</strong> :source:`Lib/modulefinder.py`</p>
 <hr />
-<p>This module provides a <a class="reference internal" href="modulefinder.html#py:class:modulefinder.modulefinder"><code class="xref py class docutils literal">ModuleFinder</code></a> class that can be used to determine
+<p>This module provides a <a class="reference internal" href="modulefinder.html#py:class:modulefinder.ModuleFinder"><code class="xref py class docutils literal">ModuleFinder</code></a> class that can be used to determine
 the set of modules imported by a script. <code>modulefinder.py</code> can also be run as
 a script, giving the filename of a Python script as its argument, after which a
 report of the imported modules will be printed.</p>
 <dl class="py function">
-  <dt id="py:function:modulefinder.addpackagepath"><code class="sig-name">AddPackagePath(pkg_name, path)</code></dt>
+  <dt id="py:function:modulefinder.AddPackagePath"><code class="sig-name">AddPackagePath(pkg_name, path)</code></dt>
   <dd><p>Record that the package named <em>pkg_name</em> can be found in the specified <em>path</em>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:modulefinder.replacepackage"><code class="sig-name">ReplacePackage(oldname, newname)</code></dt>
+  <dt id="py:function:modulefinder.ReplacePackage"><code class="sig-name">ReplacePackage(oldname, newname)</code></dt>
   <dd><p>Allows specifying that the module named <em>oldname</em> is in fact the package named
 <em>newname</em>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:modulefinder.modulefinder"><em class="property">class</em> <code class="sig-name">ModuleFinder(path=None, debug=0, excludes=[], replace_paths=[])</code></dt>
-  <dd><p>This class provides <a class="reference internal" href="modulefinder.html#py:method:modulefinder.modulefinder.run_script"><code class="xref py method docutils literal">run_script</code></a> and <a class="reference internal" href="modulefinder.html#py:method:modulefinder.modulefinder.report"><code class="xref py method docutils literal">report</code></a> methods to determine
+  <dt id="py:class:modulefinder.ModuleFinder"><em class="property">class</em> <code class="sig-name">ModuleFinder(path=None, debug=0, excludes=[], replace_paths=[])</code></dt>
+  <dd><p>This class provides <a class="reference internal" href="modulefinder.html#py:method:modulefinder.ModuleFinder.run_script"><code class="xref py method docutils literal">run_script</code></a> and <a class="reference internal" href="modulefinder.html#py:method:modulefinder.ModuleFinder.report"><code class="xref py method docutils literal">report</code></a> methods to determine
 the set of modules imported by a script. <em>path</em> can be a list of directories to
 search for modules; if not specified, <code>sys.path</code> is used.  <em>debug</em> sets the
 debugging level; higher values make the class print debugging messages about
@@ -407,20 +407,20 @@ what it's doing. <em>excludes</em> is a list of module names to exclude from the
 analysis. <em>replace_paths</em> is a list of <code>(oldpath, newpath)</code> tuples that will
 be replaced in module paths.</p>
 <dl class="py method">
-  <dt id="py:method:modulefinder.modulefinder.report"><code class="sig-name">report()</code></dt>
+  <dt id="py:method:modulefinder.ModuleFinder.report"><code class="sig-name">report()</code></dt>
   <dd><p>Print a report to standard output that lists the modules imported by the
 script and their paths, as well as modules that are missing or seem to be
 missing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:modulefinder.modulefinder.run_script"><code class="sig-name">run_script(pathname)</code></dt>
+  <dt id="py:method:modulefinder.ModuleFinder.run_script"><code class="sig-name">run_script(pathname)</code></dt>
   <dd><p>Analyze the contents of the <em>pathname</em> file, which must contain Python
 code.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:modulefinder.modulefinder.modules"><code class="sig-name">modules</code></dt>
+  <dt id="py:attribute:modulefinder.ModuleFinder.modules"><code class="sig-name">modules</code></dt>
   <dd><p>A dictionary mapping module names to modules. See
 <a href="modulefinder.html#modulefinder-example">Example usage of ModuleFinder</a>.</p>
 </dd>
@@ -428,7 +428,7 @@ code.</p>
 </dd>
 </dl>
 <a id="modulefinder-example"></a>
-<h2 id="example-usage-of-modulefinder">Example usage of <a class="reference internal" href="modulefinder.html#py:class:modulefinder.modulefinder"><code class="xref py class docutils literal">ModuleFinder</code></a></h2>
+<h2 id="example-usage-of-modulefinder">Example usage of <a class="reference internal" href="modulefinder.html#py:class:modulefinder.ModuleFinder"><code class="xref py class docutils literal">ModuleFinder</code></a></h2>
 <p>The script that is going to get analyzed later on (bacon.py):</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">re</span></span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">itertools</span></span></span></span>

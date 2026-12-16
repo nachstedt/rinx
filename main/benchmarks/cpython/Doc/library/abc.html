@@ -418,11 +418,11 @@ ABCs; these can, of course, be further derived. In addition, the
 <a class="reference internal" href="collections.abc.html#py:module:collections.abc" title="collections.abc: Abstract base classes for containers"><code class="xref py module docutils literal">collections.abc</code></a> submodule has some ABCs that can be used to test whether
 a class or instance provides a particular interface, for example, if it is
 <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a> or if it is a <a class="reference internal" href="../glossary.html#term-mapping"><span class="xref std std-term">mapping</span></a>.</p>
-<p>This module provides the metaclass <a class="reference internal" href="abc.html#py:class:abc.abcmeta"><code class="xref py class docutils literal">ABCMeta</code></a> for defining ABCs and
-a helper class <a class="reference internal" href="abc.html#py:class:abc.abc"><code class="xref py class docutils literal">ABC</code></a> to alternatively define ABCs through inheritance:</p>
+<p>This module provides the metaclass <a class="reference internal" href="abc.html#py:class:abc.ABCMeta"><code class="xref py class docutils literal">ABCMeta</code></a> for defining ABCs and
+a helper class <a class="reference internal" href="abc.html#py:class:abc.ABC"><code class="xref py class docutils literal">ABC</code></a> to alternatively define ABCs through inheritance:</p>
 <dl class="py class">
-  <dt id="py:class:abc.abc"><em class="property">class</em> <code class="sig-name">ABC</code></dt>
-  <dd><p>A helper class that has <a class="reference internal" href="abc.html#py:class:abc.abcmeta"><code class="xref py class docutils literal">ABCMeta</code></a> as its metaclass.  With this class,
+  <dt id="py:class:abc.ABC"><em class="property">class</em> <code class="sig-name">ABC</code></dt>
+  <dd><p>A helper class that has <a class="reference internal" href="abc.html#py:class:abc.ABCMeta"><code class="xref py class docutils literal">ABCMeta</code></a> as its metaclass.  With this class,
 an abstract base class can be created by simply deriving from <code class="xref py class docutils literal">ABC</code>
 avoiding sometimes confusing metaclass usage, for example:</p>
 <div class="highlight hl-code"><pre>
@@ -430,7 +430,7 @@ avoiding sometimes confusing metaclass usage, for example:</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">MyABC</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">ABC</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
-<p>Note that the type of <code class="xref py class docutils literal">ABC</code> is still <a class="reference internal" href="abc.html#py:class:abc.abcmeta"><code class="xref py class docutils literal">ABCMeta</code></a>, therefore
+<p>Note that the type of <code class="xref py class docutils literal">ABC</code> is still <a class="reference internal" href="abc.html#py:class:abc.ABCMeta"><code class="xref py class docutils literal">ABCMeta</code></a>, therefore
 inheriting from <code class="xref py class docutils literal">ABC</code> requires the usual precautions regarding
 metaclass usage, as multiple inheritance may lead to metaclass conflicts.
 One may also define an abstract base class by passing the metaclass
@@ -446,7 +446,7 @@ keyword and using <code class="xref py class docutils literal">ABCMeta</code> di
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:abc.abcmeta"><em class="property">class</em> <code class="sig-name">ABCMeta</code></dt>
+  <dt id="py:class:abc.ABCMeta"><em class="property">class</em> <code class="sig-name">ABCMeta</code></dt>
   <dd><p>Metaclass for defining Abstract Base Classes (ABCs).</p>
 <p>Use this metaclass to create an ABC.  An ABC can be subclassed directly, and
 then acts as a mix-in class.  You can also register unrelated concrete
@@ -458,7 +458,7 @@ implementations defined by the registering ABC be callable (not even via
 <a href="#" class="broken-link"><code class="xref py function docutils literal">super</code></a>). [#]_</p>
 <p>Classes created with a metaclass of <code class="xref py class docutils literal">ABCMeta</code> have the following method:</p>
 <dl class="py method">
-  <dt id="py:method:abc.abcmeta.register"><code class="sig-name">register(subclass)</code></dt>
+  <dt id="py:method:abc.ABCMeta.register"><code class="sig-name">register(subclass)</code></dt>
   <dd><p>Register <em>subclass</em> as a "virtual subclass" of this ABC. For
 example:</p>
 <div class="highlight hl-code"><pre>
@@ -484,14 +484,14 @@ example:</p>
 </dl>
 <p>You can also override this method in an abstract base class:</p>
 <dl class="py method">
-  <dt id="py:method:abc.abcmeta.__subclasshook__"><code class="sig-name">__subclasshook__(subclass)</code></dt>
+  <dt id="py:method:abc.ABCMeta.__subclasshook__"><code class="sig-name">__subclasshook__(subclass)</code></dt>
   <dd><p>(Must be defined as a class method.)</p>
 <p>Check whether <em>subclass</em> is considered a subclass of this ABC.  This means
 that you can customize the behavior of <a class="reference internal" href="functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass</code></a> further without the
-need to call <a class="reference internal" href="abc.html#py:method:abc.abcmeta.register"><code class="xref py method docutils literal">register</code></a> on every class you want to consider a
+need to call <a class="reference internal" href="abc.html#py:method:abc.ABCMeta.register"><code class="xref py method docutils literal">register</code></a> on every class you want to consider a
 subclass of the ABC.  (This class method is called from the
 <a class="reference internal" href="../reference/datamodel.html#py:method:type.__subclasscheck__"><code class="xref py method docutils literal">__subclasscheck__</code></a> method of the ABC.)</p>
-<p>This method should return <code>True</code>, <code>False</code> or <a class="reference internal" href="constants.html#py:data:notimplemented"><code class="xref py data docutils literal">NotImplemented</code></a>.  If
+<p>This method should return <code>True</code>, <code>False</code> or <a class="reference internal" href="constants.html#py:data:NotImplemented"><code class="xref py data docutils literal">NotImplemented</code></a>.  If
 it returns <code>True</code>, the <em>subclass</em> is considered a subclass of this ABC.
 If it returns <code>False</code>, the <em>subclass</em> is not considered a subclass of
 this ABC, even if it would normally be one.  If it returns
@@ -532,7 +532,7 @@ mechanism.</p>
 here can still be called from subclasses.  The <code class="xref py method docutils literal">get_iterator</code> method
 is also part of the <code>MyIterable</code> abstract base class, but it does not have
 to be overridden in non-abstract derived classes.</p>
-<p>The <a class="reference internal" href="abc.html#py:method:abc.abcmeta.__subclasshook__"><code class="xref py method docutils literal">__subclasshook__</code></a> class method defined here says that any class
+<p>The <a class="reference internal" href="abc.html#py:method:abc.ABCMeta.__subclasshook__"><code class="xref py method docutils literal">__subclasshook__</code></a> class method defined here says that any class
 that has an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__iter__"><code class="xref py method docutils literal">__iter__</code></a> method in its
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> (or in that of one of its base classes, accessed
 via the <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__mro__"><code class="xref py attribute docutils literal">__mro__</code></a> list) is considered a <code>MyIterable</code> too.</p>
@@ -547,7 +547,7 @@ available as a method of <code>Foo</code>, so it is provided separately.</p>
 <dl class="py function">
   <dt id="py:function:abc.abstractmethod"><code class="sig-name">@abstractmethod</code></dt>
   <dd><p>A decorator indicating abstract methods.</p>
-<p>Using this decorator requires that the class's metaclass is <a class="reference internal" href="abc.html#py:class:abc.abcmeta"><code class="xref py class docutils literal">ABCMeta</code></a>
+<p>Using this decorator requires that the class's metaclass is <a class="reference internal" href="abc.html#py:class:abc.ABCMeta"><code class="xref py class docutils literal">ABCMeta</code></a>
 or is derived from it.  A class that has a metaclass derived from
 <code class="xref py class docutils literal">ABCMeta</code> cannot be instantiated unless all of its abstract methods
 and properties are overridden.  The abstract methods can be called using any
@@ -558,7 +558,7 @@ abstraction status of a method or class once it is created, are only
 supported using the <a class="reference internal" href="abc.html#py:function:abc.update_abstractmethods"><code class="xref py function docutils literal">update_abstractmethods</code></a> function.  The
 <code class="xref py function docutils literal">abstractmethod</code> only affects subclasses derived using regular
 inheritance; "virtual subclasses" registered with the ABC's
-<a class="reference internal" href="abc.html#py:method:abc.abcmeta.register"><code class="xref py method docutils literal">register</code></a> method are not affected.</p>
+<a class="reference internal" href="abc.html#py:method:abc.ABCMeta.register"><code class="xref py method docutils literal">register</code></a> method are not affected.</p>
 <p>When <code class="xref py function docutils literal">abstractmethod</code> is applied in combination with other method
 descriptors, it should be applied as the innermost decorator, as shown in
 the following usage examples:</p>
@@ -709,7 +709,7 @@ updated to create a concrete property in a subclass:</p>
   <dd><p>Returns the current abstract base class cache token.</p>
 <p>The token is an opaque object (that supports equality testing) identifying
 the current version of the abstract base class cache for virtual subclasses.
-The token changes with every call to <a class="reference internal" href="abc.html#py:method:abc.abcmeta.register"><code class="xref py method docutils literal">ABCMeta.register</code></a> on any ABC.</p>
+The token changes with every call to <a class="reference internal" href="abc.html#py:method:abc.ABCMeta.register"><code class="xref py method docutils literal">ABCMeta.register</code></a> on any ABC.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
@@ -722,7 +722,7 @@ function should be called if a class's abstract methods have been
 implemented or changed after it was created. Usually, this function should
 be called from within a class decorator.</p>
 <p>Returns <em>cls</em>, to allow usage as a class decorator.</p>
-<p>If <em>cls</em> is not an instance of <a class="reference internal" href="abc.html#py:class:abc.abcmeta"><code class="xref py class docutils literal">ABCMeta</code></a>, does nothing.</p>
+<p>If <em>cls</em> is not an instance of <a class="reference internal" href="abc.html#py:class:abc.ABCMeta"><code class="xref py class docutils literal">ABCMeta</code></a>, does nothing.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This function assumes that <em>cls</em>'s superclasses are already updated.

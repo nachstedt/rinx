@@ -511,7 +511,7 @@ This scheme defines paths located under a specific home prefix.</p>
 </li>
 <li><p><em>posix_user</em>: scheme for POSIX platforms, when the <em>user</em> option is used.
 This scheme defines paths located under the user's home directory
-(<a class="reference internal" href="site.html#py:data:site.user_base"><code class="xref py data docutils literal">site.USER_BASE</code></a>).</p>
+(<a class="reference internal" href="site.html#py:data:site.USER_BASE"><code class="xref py data docutils literal">site.USER_BASE</code></a>).</p>
 </li>
 <li><p><em>posix_venv</em>: scheme for <a class="reference internal" href="venv.html#py:module:venv" title="venv: Creation of virtual environments."><code class="xref py module docutils literal">Python virtual environments</code></a> on POSIX
 platforms; by default it is the same as <em>posix_prefix</em>.</p>
@@ -559,9 +559,9 @@ the Python C-API.</p>
 <p>This scheme is designed to be the most convenient solution for users that don't
 have write permission to the global site-packages directory or don't want to
 install into it.</p>
-<p>Files will be installed into subdirectories of <a class="reference internal" href="site.html#py:data:site.user_base"><code class="xref py data docutils literal">site.USER_BASE</code></a> (written
+<p>Files will be installed into subdirectories of <a class="reference internal" href="site.html#py:data:site.USER_BASE"><code class="xref py data docutils literal">site.USER_BASE</code></a> (written
 as :file:`{userbase}` hereafter).  This scheme installs pure Python modules and
-extension modules in the same location (also known as <a class="reference internal" href="site.html#py:data:site.user_site"><code class="xref py data docutils literal">site.USER_SITE</code></a>).</p>
+extension modules in the same location (also known as <a class="reference internal" href="site.html#py:data:site.USER_SITE"><code class="xref py data docutils literal">site.USER_SITE</code></a>).</p>
 <h3 id="posix-user"><code>posix_user</code></h3>
 <table>
 <thead>
@@ -1016,7 +1016,7 @@ platform is used.</p>
 the dictionary returned by <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_vars"><code class="xref py function docutils literal">get_config_vars</code></a>.</p>
 <p>If <em>expand</em> is set to <code>False</code>, the path will not be expanded using the
 variables.</p>
-<p>If <em>name</em> is not found, raise a <a class="reference internal" href="exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a>.</p>
+<p>If <em>name</em> is not found, raise a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1029,7 +1029,7 @@ platform.</p>
 update the dictionary used to expand the paths.</p>
 <p>If <em>expand</em> is set to false, the paths will not be expanded.</p>
 <p>If <em>scheme</em> is not an existing scheme, <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_paths"><code class="xref py function docutils literal">get_paths</code></a> will raise a
-<a class="reference internal" href="exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a>.</p>
+<a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>.</p>
 </dd>
 </dl>
 <h2 id="other-functions">Other functions</h2>

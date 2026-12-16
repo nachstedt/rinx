@@ -328,89 +328,89 @@
 <p>"Descriptors" are objects that describe some attribute of an object. They are
 found in the dictionary of type objects.</p>
 <dl class="c member">
-  <dt id="c:member:pyproperty_type"><code class="sig-name">PyTypeObject PyProperty_Type</code></dt>
+  <dt id="c:member:PyProperty_Type"><code class="sig-name">PyTypeObject PyProperty_Type</code></dt>
   <dd><p>The type object for the built-in descriptor types.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pydescr_newgetset"><code class="sig-name">PyObject* PyDescr_NewGetSet(PyTypeObject *type, struct PyGetSetDef *getset)</code></dt>
+  <dt id="c:function:PyDescr_NewGetSet"><code class="sig-name">PyObject* PyDescr_NewGetSet(PyTypeObject *type, struct PyGetSetDef *getset)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pydescr_newmember"><code class="sig-name">PyObject* PyDescr_NewMember(PyTypeObject *type, struct PyMemberDef *meth)</code></dt>
+  <dt id="c:function:PyDescr_NewMember"><code class="sig-name">PyObject* PyDescr_NewMember(PyTypeObject *type, struct PyMemberDef *meth)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pymemberdescr_type"><code class="sig-name">PyTypeObject PyMemberDescr_Type</code></dt>
+  <dt id="c:member:PyMemberDescr_Type"><code class="sig-name">PyTypeObject PyMemberDescr_Type</code></dt>
   <dd><p>The type object for member descriptor objects created from
-<a class="reference internal" href="structures.html#c:type:pymemberdef"><code class="xref c type docutils literal">PyMemberDef</code></a> structures. These descriptors expose fields of a
+<a class="reference internal" href="structures.html#c:type:PyMemberDef"><code class="xref c type docutils literal">PyMemberDef</code></a> structures. These descriptors expose fields of a
 C struct as attributes on a type, and correspond
 to <a href="#" class="broken-link"><code class="xref py class docutils literal">types.MemberDescriptorType</code></a> objects in Python.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pygetsetdescr_type"><code class="sig-name">PyTypeObject PyGetSetDescr_Type</code></dt>
+  <dt id="c:member:PyGetSetDescr_Type"><code class="sig-name">PyTypeObject PyGetSetDescr_Type</code></dt>
   <dd><p>The type object for get/set descriptor objects created from
-<a class="reference internal" href="structures.html#c:type:pygetsetdef"><code class="xref c type docutils literal">PyGetSetDef</code></a> structures. These descriptors implement attributes
+<a class="reference internal" href="structures.html#c:type:PyGetSetDef"><code class="xref c type docutils literal">PyGetSetDef</code></a> structures. These descriptors implement attributes
 whose value is computed by C getter and setter functions, and are used
 for many built-in type attributes.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pydescr_newmethod"><code class="sig-name">PyObject* PyDescr_NewMethod(PyTypeObject *type, struct PyMethodDef *meth)</code></dt>
+  <dt id="c:function:PyDescr_NewMethod"><code class="sig-name">PyObject* PyDescr_NewMethod(PyTypeObject *type, struct PyMethodDef *meth)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pymethoddescr_type"><code class="sig-name">PyTypeObject PyMethodDescr_Type</code></dt>
+  <dt id="c:member:PyMethodDescr_Type"><code class="sig-name">PyTypeObject PyMethodDescr_Type</code></dt>
   <dd><p>The type object for method descriptor objects created from
-<a class="reference internal" href="structures.html#c:type:pymethoddef"><code class="xref c type docutils literal">PyMethodDef</code></a> structures. These descriptors expose C functions as
+<a class="reference internal" href="structures.html#c:type:PyMethodDef"><code class="xref c type docutils literal">PyMethodDef</code></a> structures. These descriptors expose C functions as
 methods on a type, and correspond to <a href="#" class="broken-link"><code class="xref py class docutils literal">types.MemberDescriptorType</code></a>
 objects in Python.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pydescr_newwrapper"><code class="sig-name">PyObject* PyDescr_NewWrapper(PyTypeObject *type, struct wrapperbase *wrapper, void *wrapped)</code></dt>
+  <dt id="c:function:PyDescr_NewWrapper"><code class="sig-name">PyObject* PyDescr_NewWrapper(PyTypeObject *type, struct wrapperbase *wrapper, void *wrapped)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pywrapperdescr_type"><code class="sig-name">PyTypeObject PyWrapperDescr_Type</code></dt>
+  <dt id="c:member:PyWrapperDescr_Type"><code class="sig-name">PyTypeObject PyWrapperDescr_Type</code></dt>
   <dd><p>The type object for wrapper descriptor objects created by
-<a class="reference internal" href="descriptor.html#c:function:pydescr_newwrapper"><code class="xref c function docutils literal">PyDescr_NewWrapper</code></a> and <a class="reference internal" href="descriptor.html#c:function:pywrapper_new"><code class="xref c function docutils literal">PyWrapper_New</code></a>. Wrapper
+<a class="reference internal" href="descriptor.html#c:function:PyDescr_NewWrapper"><code class="xref c function docutils literal">PyDescr_NewWrapper</code></a> and <a class="reference internal" href="descriptor.html#c:function:PyWrapper_New"><code class="xref c function docutils literal">PyWrapper_New</code></a>. Wrapper
 descriptors are used internally to expose special methods implemented
 via wrapper structures, and appear in Python as
 <a href="#" class="broken-link"><code class="xref py class docutils literal">types.WrapperDescriptorType</code></a> objects.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pydescr_newclassmethod"><code class="sig-name">PyObject* PyDescr_NewClassMethod(PyTypeObject *type, PyMethodDef *method)</code></dt>
+  <dt id="c:function:PyDescr_NewClassMethod"><code class="sig-name">PyObject* PyDescr_NewClassMethod(PyTypeObject *type, PyMethodDef *method)</code></dt>
   <dd></dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pydescr_isdata"><code class="sig-name">int PyDescr_IsData(PyObject *descr)</code></dt>
+  <dt id="c:function:PyDescr_IsData"><code class="sig-name">int PyDescr_IsData(PyObject *descr)</code></dt>
   <dd><p>Return non-zero if the descriptor object <em>descr</em> describes a data attribute, or
 <code>0</code> if it describes a method.  <em>descr</em> must be a descriptor object; there is
 no error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pywrapper_new"><code class="sig-name">PyObject* PyWrapper_New(PyObject *, PyObject *)</code></dt>
+  <dt id="c:function:PyWrapper_New"><code class="sig-name">PyObject* PyWrapper_New(PyObject *, PyObject *)</code></dt>
   <dd></dd>
 </dl>
 <h2 id="built-in-descriptors">Built-in descriptors</h2>
 <dl class="c member">
-  <dt id="c:member:pysuper_type"><code class="sig-name">PyTypeObject PySuper_Type</code></dt>
+  <dt id="c:member:PySuper_Type"><code class="sig-name">PyTypeObject PySuper_Type</code></dt>
   <dd><p>The type object for super objects. This is the same object as
 <a class="reference internal" href="../library/functions.html#py:class:super"><code class="xref py class docutils literal">super</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pyclassmethod_type"><code class="sig-name">PyTypeObject PyClassMethod_Type</code></dt>
+  <dt id="c:member:PyClassMethod_Type"><code class="sig-name">PyTypeObject PyClassMethod_Type</code></dt>
   <dd><p>The type of class method objects. This is the same object as
 <a href="#" class="broken-link"><code class="xref py class docutils literal">classmethod</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pyclassmethoddescr_type"><code class="sig-name">PyTypeObject PyClassMethodDescr_Type</code></dt>
+  <dt id="c:member:PyClassMethodDescr_Type"><code class="sig-name">PyTypeObject PyClassMethodDescr_Type</code></dt>
   <dd><p>The type object for C-level class method descriptor objects.
 This is the type of the descriptors created for <a class="reference internal" href="../library/functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod</code></a> defined in
 C extension types, and is the same object as <a href="#" class="broken-link"><code class="xref py class docutils literal">classmethod</code></a>
@@ -418,7 +418,7 @@ in Python.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyclassmethod_new"><code class="sig-name">PyObject *PyClassMethod_New(PyObject *callable)</code></dt>
+  <dt id="c:function:PyClassMethod_New"><code class="sig-name">PyObject *PyClassMethod_New(PyObject *callable)</code></dt>
   <dd><p>Create a new <a href="#" class="broken-link"><code class="xref py class docutils literal">classmethod</code></a> object wrapping <em>callable</em>.
 <em>callable</em> must be a callable object and must not be <code>NULL</code>.</p>
 <p>On success, this function returns a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to a new class
@@ -427,13 +427,13 @@ exception set.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pystaticmethod_type"><code class="sig-name">PyTypeObject PyStaticMethod_Type</code></dt>
+  <dt id="c:member:PyStaticMethod_Type"><code class="sig-name">PyTypeObject PyStaticMethod_Type</code></dt>
   <dd><p>The type of static method objects. This is the same object as
 <a href="#" class="broken-link"><code class="xref py class docutils literal">staticmethod</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pystaticmethod_new"><code class="sig-name">PyObject *PyStaticMethod_New(PyObject *callable)</code></dt>
+  <dt id="c:function:PyStaticMethod_New"><code class="sig-name">PyObject *PyStaticMethod_New(PyObject *callable)</code></dt>
   <dd><p>Create a new <a href="#" class="broken-link"><code class="xref py class docutils literal">staticmethod</code></a> object wrapping <em>callable</em>.
 <em>callable</em> must be a callable object and must not be <code>NULL</code>.</p>
 <p>On success, this function returns a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to a new static

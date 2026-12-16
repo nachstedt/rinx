@@ -408,19 +408,19 @@ the new <a class="reference internal" href="../library/graphlib.html#py:module:g
 <p>When Python 2.7 was still supported, a lot of functionality in Python 3
 was kept for backward compatibility with Python 2.7. With the end of Python
 2 support, these backward compatibility layers have been removed, or will
-be removed soon. Most of them emitted a <a class="reference internal" href="../library/exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> warning for
+be removed soon. Most of them emitted a <a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> warning for
 several years. For example, using <code>collections.Mapping</code> instead of
-<code>collections.abc.Mapping</code> emits a <a class="reference internal" href="../library/exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> since Python
+<code>collections.abc.Mapping</code> emits a <a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> since Python
 3.3, released in 2012.</p>
-<p>Test your application with the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-w"><code class="xref std cmdoption docutils literal">-W</code></a> <code>default</code> command-line option to see
-<a class="reference internal" href="../library/exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> and <a class="reference internal" href="../library/exceptions.html#py:exception:pendingdeprecationwarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a>, or even with
-<a class="reference internal" href="../using/cmdline.html#std:cmdoption:-w"><code class="xref std cmdoption docutils literal">-W</code></a> <code>error</code> to treat them as errors. <a href="../library/warnings.html#warning-filter">Warnings Filter</a> can be used to ignore warnings from third-party code.</p>
+<p>Test your application with the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W</code></a> <code>default</code> command-line option to see
+<a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> and <a class="reference internal" href="../library/exceptions.html#py:exception:PendingDeprecationWarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a>, or even with
+<a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W</code></a> <code>error</code> to treat them as errors. <a href="../library/warnings.html#warning-filter">Warnings Filter</a> can be used to ignore warnings from third-party code.</p>
 <p>Python 3.9 is the last version providing those Python 2 backward compatibility
 layers, to give more time to Python projects maintainers to organize the
 removal of the Python 2 support and add support for Python 3.9.</p>
 <p>Aliases to <a href="../library/collections.abc.html#collections-abstract-base-classes">Abstract Base Classes</a> in
 the <a class="reference internal" href="../library/collections.html#py:module:collections" title="collections: Container datatypes"><code class="xref py module docutils literal">collections</code></a> module, like <code>collections.Mapping</code> alias to
-<a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.mapping"><code class="xref py class docutils literal">collections.abc.Mapping</code></a>, are kept for one last release for backward
+<a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.Mapping"><code class="xref py class docutils literal">collections.abc.Mapping</code></a>, are kept for one last release for backward
 compatibility. They will be removed from Python 3.10.</p>
 <p>More generally, try to run your tests in the <a href="../library/devmode.html#devmode">Python Development Mode</a> which helps to prepare your code to make it compatible with the
 next Python version.</p>
@@ -481,8 +481,8 @@ oldparser</code>) or an environment variable (<code>PYTHONOLDPARSER=1</code>).</
 Pablo Galindo and Lysandros Nikolaou in 40334.)</p>
 <h2 id="other-language-changes">Other Language Changes</h2>
 <ul>
-<li><p><a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> now raises <a class="reference internal" href="../library/exceptions.html#py:exception:importerror"><code class="xref py exception docutils literal">ImportError</code></a> instead of
-<a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>, which used to occur when a relative import went past
+<li><p><a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> now raises <a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> instead of
+<a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>, which used to occur when a relative import went past
 its top-level package.
 (Contributed by Ngalim Siregar in 37444.)</p>
 </li>
@@ -525,8 +525,8 @@ the actual running status of the async generator.
 </li>
 <li><p>Unexpected errors in calling the <code>__iter__</code> method are no longer masked by
 <code>TypeError</code> in the :keyword:`in` operator and functions
-<a class="reference internal" href="../library/operator.html#py:function:operator.contains"><code class="xref py function docutils literal">contains</code></a>, <a class="reference internal" href="../library/operator.html#py:function:operator.indexof"><code class="xref py function docutils literal">indexOf</code></a> and
-<a class="reference internal" href="../library/operator.html#py:function:operator.countof"><code class="xref py function docutils literal">countOf</code></a> of the <a class="reference internal" href="../library/operator.html#py:module:operator" title="operator: Functions corresponding to the standard operators."><code class="xref py module docutils literal">operator</code></a> module.
+<a class="reference internal" href="../library/operator.html#py:function:operator.contains"><code class="xref py function docutils literal">contains</code></a>, <a class="reference internal" href="../library/operator.html#py:function:operator.indexOf"><code class="xref py function docutils literal">indexOf</code></a> and
+<a class="reference internal" href="../library/operator.html#py:function:operator.countOf"><code class="xref py function docutils literal">countOf</code></a> of the <a class="reference internal" href="../library/operator.html#py:module:operator" title="operator: Functions corresponding to the standard operators."><code class="xref py module docutils literal">operator</code></a> module.
 (Contributed by Serhiy Storchaka in 40824.)</p>
 </li>
 <li><p>Unparenthesized lambda expressions can no longer be the expression part in an
@@ -537,7 +537,7 @@ and 43755 for details.</p>
 <h2 id="new-modules">New Modules</h2>
 <h3 id="zoneinfo">zoneinfo</h3>
 <p>The <a class="reference internal" href="../library/zoneinfo.html#py:module:zoneinfo" title="zoneinfo: IANA time zone support"><code class="xref py module docutils literal">zoneinfo</code></a> module brings support for the IANA time zone database to
-the standard library. It adds <a class="reference internal" href="../library/zoneinfo.html#py:class:zoneinfo.zoneinfo"><code class="xref py class docutils literal">zoneinfo.ZoneInfo</code></a>, a concrete
+the standard library. It adds <a class="reference internal" href="../library/zoneinfo.html#py:class:zoneinfo.ZoneInfo"><code class="xref py class docutils literal">zoneinfo.ZoneInfo</code></a>, a concrete
 <a class="reference internal" href="../library/datetime.html#py:class:datetime.tzinfo"><code class="xref py class docutils literal">datetime.tzinfo</code></a> implementation backed by the system's time zone data.</p>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
@@ -572,7 +572,7 @@ PyPI and maintained by the CPython core team.</p>
 </div>
 <h3 id="graphlib">graphlib</h3>
 <p>A new module, <a class="reference internal" href="../library/graphlib.html#py:module:graphlib" title="graphlib: Functionality to operate with graph-like structures"><code class="xref py module docutils literal">graphlib</code></a>, was added that contains the
-<a class="reference internal" href="../library/graphlib.html#py:class:graphlib.topologicalsorter"><code class="xref py class docutils literal">graphlib.TopologicalSorter</code></a> class to offer functionality to perform
+<a class="reference internal" href="../library/graphlib.html#py:class:graphlib.TopologicalSorter"><code class="xref py class docutils literal">graphlib.TopologicalSorter</code></a> class to offer functionality to perform
 topological sorting of graphs. (Contributed by Pablo Galindo, Tim Peters and
 Larry Hastings in 17005.)</p>
 <h2 id="improved-modules">Improved Modules</h2>
@@ -581,8 +581,8 @@ Larry Hastings in 17005.)</p>
 multiline indented output.
 (Contributed by Serhiy Storchaka in 37995.)</p>
 <p>Added <a class="reference internal" href="../library/ast.html#py:function:ast.unparse"><code class="xref py function docutils literal">ast.unparse</code></a> as a function in the <a class="reference internal" href="../library/ast.html#py:module:ast" title="ast: Abstract Syntax Tree classes and manipulation."><code class="xref py module docutils literal">ast</code></a> module that can
-be used to unparse an <a class="reference internal" href="../library/ast.html#py:class:ast.ast"><code class="xref py class docutils literal">ast.AST</code></a> object and produce a string with code
-that would produce an equivalent <a class="reference internal" href="../library/ast.html#py:class:ast.ast"><code class="xref py class docutils literal">ast.AST</code></a> object when parsed.
+be used to unparse an <a class="reference internal" href="../library/ast.html#py:class:ast.AST"><code class="xref py class docutils literal">ast.AST</code></a> object and produce a string with code
+that would produce an equivalent <a class="reference internal" href="../library/ast.html#py:class:ast.AST"><code class="xref py class docutils literal">ast.AST</code></a> object when parsed.
 (Contributed by Pablo Galindo and Batuhan Taskaya in 38870.)</p>
 <p>Added docstrings to AST nodes that contains the ASDL signature used to
 construct that node. (Contributed by Batuhan Taskaya in 39638.)</p>
@@ -595,7 +595,7 @@ details, see the documentation for <code>loop.create_datagram_endpoint()</code>.
 37228.)</p>
 <p>Added a new <a class="reference internal" href="../glossary.html#term-coroutine"><span class="xref std std-term">coroutine</span></a> <a class="reference internal" href="../library/asyncio-eventloop.html#py:method:asyncio.loop.shutdown_default_executor"><code class="xref py method docutils literal">shutdown_default_executor</code></a>
 that schedules a shutdown for the default executor that waits on the
-<a class="reference internal" href="../library/concurrent.futures.html#py:class:concurrent.futures.threadpoolexecutor"><code class="xref py class docutils literal">ThreadPoolExecutor</code></a> to finish closing. Also,
+<a class="reference internal" href="../library/concurrent.futures.html#py:class:concurrent.futures.ThreadPoolExecutor"><code class="xref py class docutils literal">ThreadPoolExecutor</code></a> to finish closing. Also,
 <a class="reference internal" href="../library/asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">asyncio.run</code></a> has been updated to use the new <a class="reference internal" href="../glossary.html#term-coroutine"><span class="xref std std-term">coroutine</span></a>.
 (Contributed by Kyle Stanley in 34037.)</p>
 <p>Added <code class="xref py class docutils literal">asyncio.PidfdChildWatcher</code>, a Linux-specific child watcher
@@ -609,8 +609,8 @@ loop, and essentially works as a high-level version of
 wait until the cancellation is complete also in the case when <em>timeout</em> is
 &lt;= 0, like it does with positive timeouts.
 (Contributed by Elvis Pranskevichus in 32751.)</p>
-<p><a class="reference internal" href="../library/asyncio.html#py:module:asyncio" title="asyncio: Asynchronous I/O."><code class="xref py module docutils literal">asyncio</code></a> now raises <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> when calling incompatible
-methods with an <a class="reference internal" href="../library/ssl.html#py:class:ssl.sslsocket"><code class="xref py class docutils literal">ssl.SSLSocket</code></a> socket.
+<p><a class="reference internal" href="../library/asyncio.html#py:module:asyncio" title="asyncio: Asynchronous I/O."><code class="xref py module docutils literal">asyncio</code></a> now raises <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> when calling incompatible
+methods with an <a class="reference internal" href="../library/ssl.html#py:class:ssl.SSLSocket"><code class="xref py class docutils literal">ssl.SSLSocket</code></a> socket.
 (Contributed by Ido Michael in 37404.)</p>
 <h3 id="compileall">compileall</h3>
 <p>Added new possibility to use hardlinks for duplicated <code>.pyc</code> files: <em>hardlink_dupes</em> parameter and –hardlink-dupes command line option.
@@ -620,15 +620,15 @@ Added the possibility to specify the option for an optimization level multiple t
 (Contributed by Lumír 'Frenzy' Balhar in 38112.)</p>
 <h3 id="concurrent-futures">concurrent.futures</h3>
 <p>Added a new <em>cancel_futures</em> parameter to
-<a class="reference internal" href="../library/concurrent.futures.html#py:method:concurrent.futures.executor.shutdown"><code class="xref py method docutils literal">concurrent.futures.Executor.shutdown</code></a> that cancels all pending futures
+<a class="reference internal" href="../library/concurrent.futures.html#py:method:concurrent.futures.Executor.shutdown"><code class="xref py method docutils literal">concurrent.futures.Executor.shutdown</code></a> that cancels all pending futures
 which have not started running, instead of waiting for them to complete before
 shutting down the executor.
 (Contributed by Kyle Stanley in 39349.)</p>
-<p>Removed daemon threads from <a class="reference internal" href="../library/concurrent.futures.html#py:class:concurrent.futures.threadpoolexecutor"><code class="xref py class docutils literal">ThreadPoolExecutor</code></a>
-and <a class="reference internal" href="../library/concurrent.futures.html#py:class:concurrent.futures.processpoolexecutor"><code class="xref py class docutils literal">ProcessPoolExecutor</code></a>. This improves
+<p>Removed daemon threads from <a class="reference internal" href="../library/concurrent.futures.html#py:class:concurrent.futures.ThreadPoolExecutor"><code class="xref py class docutils literal">ThreadPoolExecutor</code></a>
+and <a class="reference internal" href="../library/concurrent.futures.html#py:class:concurrent.futures.ProcessPoolExecutor"><code class="xref py class docutils literal">ProcessPoolExecutor</code></a>. This improves
 compatibility with subinterpreters and predictability in their shutdown
 processes. (Contributed by Kyle Stanley in 39812.)</p>
-<p>Workers in <a class="reference internal" href="../library/concurrent.futures.html#py:class:concurrent.futures.processpoolexecutor"><code class="xref py class docutils literal">ProcessPoolExecutor</code></a> are now spawned on
+<p>Workers in <a class="reference internal" href="../library/concurrent.futures.html#py:class:concurrent.futures.ProcessPoolExecutor"><code class="xref py class docutils literal">ProcessPoolExecutor</code></a> are now spawned on
 demand, only when there are no available idle workers to reuse. This optimizes
 startup overhead and reduces the amount of lost CPU time to idle workers.
 (Contributed by Kyle Stanley in 39207.)</p>
@@ -650,7 +650,7 @@ digests. It skips MD5 on platforms that block MD5 digest.
 and <code class="xref py data docutils literal">fcntl.F_OFD_SETLKW</code>.
 (Contributed by Donghee Na in 38602.)</p>
 <h3 id="ftplib">ftplib</h3>
-<p><a class="reference internal" href="../library/ftplib.html#py:class:ftplib.ftp"><code class="xref py class docutils literal">FTP</code></a> and <a class="reference internal" href="../library/ftplib.html#py:class:ftplib.ftp_tls"><code class="xref py class docutils literal">FTP_TLS</code></a> now raise a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py class docutils literal">ValueError</code></a>
+<p><a class="reference internal" href="../library/ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">FTP</code></a> and <a class="reference internal" href="../library/ftplib.html#py:class:ftplib.FTP_TLS"><code class="xref py class docutils literal">FTP_TLS</code></a> now raise a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py class docutils literal">ValueError</code></a>
 if the given timeout for their constructor is zero to prevent the creation of
 a non-blocking socket. (Contributed by Donghee Na in 39259.)</p>
 <h3 id="gc">gc</h3>
@@ -672,7 +672,7 @@ of OpenSSL based implementation.
 (Contributed by Christian Heimes in 40479)</p>
 <h3 id="http">http</h3>
 <p>HTTP status codes <code>103 EARLY_HINTS</code>, <code>418 IM_A_TEAPOT</code> and <code>425 TOO_EARLY</code> are added to
-<a class="reference internal" href="../library/http.html#py:class:http.httpstatus"><code class="xref py class docutils literal">http.HTTPStatus</code></a>. (Contributed by Donghee Na in 39509 and Ross Rhodes in 39507.)</p>
+<a class="reference internal" href="../library/http.html#py:class:http.HTTPStatus"><code class="xref py class docutils literal">http.HTTPStatus</code></a>. (Contributed by Donghee Na in 39509 and Ross Rhodes in 39507.)</p>
 <h3 id="idle-and-idlelib">IDLE and idlelib</h3>
 <p>Added option to toggle cursor blink off.  (Contributed by Zackery Spytz
 in 4603.)</p>
@@ -695,21 +695,21 @@ the new Windows tab.  (Contributed by Mark Roseman and Terry Jan Reedy in
 <p>Apply syntax highlighting to <code>.pyi</code> files. (Contributed by Alex
 Waygood and Terry Jan Reedy in 45447.)</p>
 <h3 id="imaplib">imaplib</h3>
-<p><a class="reference internal" href="../library/imaplib.html#py:class:imaplib.imap4"><code class="xref py class docutils literal">IMAP4</code></a> and <a class="reference internal" href="../library/imaplib.html#py:class:imaplib.imap4_ssl"><code class="xref py class docutils literal">IMAP4_SSL</code></a> now have
+<p><a class="reference internal" href="../library/imaplib.html#py:class:imaplib.IMAP4"><code class="xref py class docutils literal">IMAP4</code></a> and <a class="reference internal" href="../library/imaplib.html#py:class:imaplib.IMAP4_SSL"><code class="xref py class docutils literal">IMAP4_SSL</code></a> now have
 an optional <em>timeout</em> parameter for their constructors.
-Also, the <a class="reference internal" href="../library/imaplib.html#py:method:imaplib.imap4.open"><code class="xref py method docutils literal">open</code></a> method now has an optional <em>timeout</em> parameter
-with this change. The overridden methods of <a class="reference internal" href="../library/imaplib.html#py:class:imaplib.imap4_ssl"><code class="xref py class docutils literal">IMAP4_SSL</code></a> and
-<a class="reference internal" href="../library/imaplib.html#py:class:imaplib.imap4_stream"><code class="xref py class docutils literal">IMAP4_stream</code></a> were applied to this change.
+Also, the <a class="reference internal" href="../library/imaplib.html#py:method:imaplib.IMAP4.open"><code class="xref py method docutils literal">open</code></a> method now has an optional <em>timeout</em> parameter
+with this change. The overridden methods of <a class="reference internal" href="../library/imaplib.html#py:class:imaplib.IMAP4_SSL"><code class="xref py class docutils literal">IMAP4_SSL</code></a> and
+<a class="reference internal" href="../library/imaplib.html#py:class:imaplib.IMAP4_stream"><code class="xref py class docutils literal">IMAP4_stream</code></a> were applied to this change.
 (Contributed by Donghee Na in 38615.)</p>
-<p><a class="reference internal" href="../library/imaplib.html#py:method:imaplib.imap4.unselect"><code class="xref py method docutils literal">imaplib.IMAP4.unselect</code></a> is added.
-<a class="reference internal" href="../library/imaplib.html#py:method:imaplib.imap4.unselect"><code class="xref py method docutils literal">imaplib.IMAP4.unselect</code></a> frees server's resources associated with the
+<p><a class="reference internal" href="../library/imaplib.html#py:method:imaplib.IMAP4.unselect"><code class="xref py method docutils literal">imaplib.IMAP4.unselect</code></a> is added.
+<a class="reference internal" href="../library/imaplib.html#py:method:imaplib.IMAP4.unselect"><code class="xref py method docutils literal">imaplib.IMAP4.unselect</code></a> frees server's resources associated with the
 selected mailbox and returns the server to the authenticated
-state. This command performs the same actions as <a class="reference internal" href="../library/imaplib.html#py:method:imaplib.imap4.close"><code class="xref py method docutils literal">imaplib.IMAP4.close</code></a>, except
+state. This command performs the same actions as <a class="reference internal" href="../library/imaplib.html#py:method:imaplib.IMAP4.close"><code class="xref py method docutils literal">imaplib.IMAP4.close</code></a>, except
 that no messages are permanently removed from the currently
 selected mailbox. (Contributed by Donghee Na in 40375.)</p>
 <h3 id="importlib">importlib</h3>
 <p>To improve consistency with import statements, <a class="reference internal" href="../library/importlib.html#py:function:importlib.util.resolve_name"><code class="xref py function docutils literal">importlib.util.resolve_name</code></a>
-now raises <a class="reference internal" href="../library/exceptions.html#py:exception:importerror"><code class="xref py exception docutils literal">ImportError</code></a> instead of <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> for invalid relative
+now raises <a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> instead of <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> for invalid relative
 import attempts.
 (Contributed by Ngalim Siregar in 37444.)</p>
 <p>Import loaders which publish immutable module objects can now publish
@@ -721,12 +721,12 @@ version 1.5.
 (Contributed by Jason R. Coombs in 39791.)</p>
 <p>Refreshed <code>importlib.metadata</code> from <code>importlib_metadata</code> version 1.6.1.</p>
 <h3 id="inspect">inspect</h3>
-<p><a class="reference internal" href="../library/inspect.html#py:attribute:inspect.boundarguments.arguments"><code class="xref py attribute docutils literal">inspect.BoundArguments.arguments</code></a> is changed from <code>OrderedDict</code> to regular
+<p><a class="reference internal" href="../library/inspect.html#py:attribute:inspect.BoundArguments.arguments"><code class="xref py attribute docutils literal">inspect.BoundArguments.arguments</code></a> is changed from <code>OrderedDict</code> to regular
 dict.  (Contributed by Inada Naoki in 36350 and 39775.)</p>
 <h3 id="ipaddress">ipaddress</h3>
 <p><a class="reference internal" href="../library/ipaddress.html#py:module:ipaddress" title="ipaddress: IPv4/IPv6 manipulation library."><code class="xref py module docutils literal">ipaddress</code></a> now supports IPv6 Scoped Addresses (IPv6 address with suffix <code>%&lt;scope_id&gt;</code>).</p>
-<p>Scoped IPv6 addresses can be parsed using <a class="reference internal" href="../library/ipaddress.html#py:class:ipaddress.ipv6address"><code class="xref py class docutils literal">ipaddress.IPv6Address</code></a>.
-If present, scope zone ID is available through the <a class="reference internal" href="../library/ipaddress.html#py:attribute:ipaddress.ipv6address.scope_id"><code class="xref py attribute docutils literal">scope_id</code></a> attribute.
+<p>Scoped IPv6 addresses can be parsed using <a class="reference internal" href="../library/ipaddress.html#py:class:ipaddress.IPv6Address"><code class="xref py class docutils literal">ipaddress.IPv6Address</code></a>.
+If present, scope zone ID is available through the <a class="reference internal" href="../library/ipaddress.html#py:attribute:ipaddress.IPv6Address.scope_id"><code class="xref py attribute docutils literal">scope_id</code></a> attribute.
 (Contributed by Oleksandr Pavliuk in 34788.)</p>
 <p>Starting with Python 3.9.5 the <a class="reference internal" href="../library/ipaddress.html#py:module:ipaddress" title="ipaddress: IPv4/IPv6 manipulation library."><code class="xref py module docutils literal">ipaddress</code></a> module no longer
 accepts any leading zeros in IPv4 address strings.
@@ -745,19 +745,19 @@ towards <em>y</em>.
 of a float.
 (Contributed by Victor Stinner in 39310.)</p>
 <h3 id="multiprocessing">multiprocessing</h3>
-<p>The <a class="reference internal" href="../library/multiprocessing.html#py:class:multiprocessing.simplequeue"><code class="xref py class docutils literal">multiprocessing.SimpleQueue</code></a> class has a new
-<a class="reference internal" href="../library/multiprocessing.html#py:method:multiprocessing.simplequeue.close"><code class="xref py method docutils literal">close</code></a> method to explicitly close the
+<p>The <a class="reference internal" href="../library/multiprocessing.html#py:class:multiprocessing.SimpleQueue"><code class="xref py class docutils literal">multiprocessing.SimpleQueue</code></a> class has a new
+<a class="reference internal" href="../library/multiprocessing.html#py:method:multiprocessing.SimpleQueue.close"><code class="xref py method docutils literal">close</code></a> method to explicitly close the
 queue.
 (Contributed by Victor Stinner in 30966.)</p>
 <h3 id="nntplib">nntplib</h3>
-<p><code class="xref py class docutils literal">NNTP</code> and <code class="xref py class docutils literal">NNTP_SSL</code> now raise a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py class docutils literal">ValueError</code></a>
+<p><code class="xref py class docutils literal">NNTP</code> and <code class="xref py class docutils literal">NNTP_SSL</code> now raise a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py class docutils literal">ValueError</code></a>
 if the given timeout for their constructor is zero to prevent the creation of
 a non-blocking socket. (Contributed by Donghee Na in 39259.)</p>
 <h3 id="os">os</h3>
-<p>Added <a class="reference internal" href="../library/os.html#py:data:os.cld_killed"><code class="xref py data docutils literal">CLD_KILLED</code></a> and <a class="reference internal" href="../library/os.html#py:data:os.cld_stopped"><code class="xref py data docutils literal">CLD_STOPPED</code></a> for <code class="xref py attribute docutils literal">si_code</code>.
+<p>Added <a class="reference internal" href="../library/os.html#py:data:os.CLD_KILLED"><code class="xref py data docutils literal">CLD_KILLED</code></a> and <a class="reference internal" href="../library/os.html#py:data:os.CLD_STOPPED"><code class="xref py data docutils literal">CLD_STOPPED</code></a> for <code class="xref py attribute docutils literal">si_code</code>.
 (Contributed by Donghee Na in 38493.)</p>
 <p>Exposed the Linux-specific <a class="reference internal" href="../library/os.html#py:function:os.pidfd_open"><code class="xref py function docutils literal">os.pidfd_open</code></a> (38692) and
-<a class="reference internal" href="../library/os.html#py:data:os.p_pidfd"><code class="xref py data docutils literal">os.P_PIDFD</code></a> (38713) for process management with file
+<a class="reference internal" href="../library/os.html#py:data:os.P_PIDFD"><code class="xref py data docutils literal">os.P_PIDFD</code></a> (38713) for process management with file
 descriptors.</p>
 <p>The <a class="reference internal" href="../library/os.html#py:function:os.unsetenv"><code class="xref py function docutils literal">os.unsetenv</code></a> function is now also available on Windows.
 (Contributed by Victor Stinner in 39413.)</p>
@@ -768,18 +768,18 @@ available.
 convert a wait status to an exit code.
 (Contributed by Victor Stinner in 40094.)</p>
 <h3 id="pathlib">pathlib</h3>
-<p>Added <a class="reference internal" href="../library/pathlib.html#py:method:pathlib.path.readlink"><code class="xref py method docutils literal">pathlib.Path.readlink</code></a> which acts similarly to
+<p>Added <a class="reference internal" href="../library/pathlib.html#py:method:pathlib.Path.readlink"><code class="xref py method docutils literal">pathlib.Path.readlink</code></a> which acts similarly to
 <a class="reference internal" href="../library/os.html#py:function:os.readlink"><code class="xref py function docutils literal">os.readlink</code></a>.
 (Contributed by Girts Folkmanis in 30618)</p>
 <h3 id="pdb">pdb</h3>
-<p>On Windows now <a class="reference internal" href="../library/pdb.html#py:class:pdb.pdb"><code class="xref py class docutils literal">Pdb</code></a> supports <code>~/.pdbrc</code>.
+<p>On Windows now <a class="reference internal" href="../library/pdb.html#py:class:pdb.Pdb"><code class="xref py class docutils literal">Pdb</code></a> supports <code>~/.pdbrc</code>.
 (Contributed by Tim Hopper and Dan Lidral-Porter in 20523.)</p>
 <h3 id="poplib">poplib</h3>
-<p><a class="reference internal" href="../library/poplib.html#py:class:poplib.pop3"><code class="xref py class docutils literal">POP3</code></a> and <a class="reference internal" href="../library/poplib.html#py:class:poplib.pop3_ssl"><code class="xref py class docutils literal">POP3_SSL</code></a> now raise a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py class docutils literal">ValueError</code></a>
+<p><a class="reference internal" href="../library/poplib.html#py:class:poplib.POP3"><code class="xref py class docutils literal">POP3</code></a> and <a class="reference internal" href="../library/poplib.html#py:class:poplib.POP3_SSL"><code class="xref py class docutils literal">POP3_SSL</code></a> now raise a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py class docutils literal">ValueError</code></a>
 if the given timeout for their constructor is zero to prevent the creation of
 a non-blocking socket. (Contributed by Donghee Na in 39259.)</p>
 <h3 id="pprint">pprint</h3>
-<p><a class="reference internal" href="../library/pprint.html#py:module:pprint" title="pprint: Data pretty printer."><code class="xref py module docutils literal">pprint</code></a> can now pretty-print <a class="reference internal" href="../library/types.html#py:class:types.simplenamespace"><code class="xref py class docutils literal">types.SimpleNamespace</code></a>.
+<p><a class="reference internal" href="../library/pprint.html#py:module:pprint" title="pprint: Data pretty printer."><code class="xref py module docutils literal">pprint</code></a> can now pretty-print <a class="reference internal" href="../library/types.html#py:class:types.SimpleNamespace"><code class="xref py class docutils literal">types.SimpleNamespace</code></a>.
 (Contributed by Carl Bordum Hansen in 37376.)</p>
 <h3 id="pydoc">pydoc</h3>
 <p>The documentation string is now shown not only for class, function,
@@ -787,22 +787,22 @@ method etc, but for any object that has its own <a class="reference internal" hr
 attribute.
 (Contributed by Serhiy Storchaka in 40257.)</p>
 <h3 id="random">random</h3>
-<p>Added a new <a class="reference internal" href="../library/random.html#py:method:random.random.randbytes"><code class="xref py method docutils literal">random.Random.randbytes</code></a> method: generate random bytes.
+<p>Added a new <a class="reference internal" href="../library/random.html#py:method:random.Random.randbytes"><code class="xref py method docutils literal">random.Random.randbytes</code></a> method: generate random bytes.
 (Contributed by Victor Stinner in 40286.)</p>
 <h3 id="signal">signal</h3>
 <p>Exposed the Linux-specific <a class="reference internal" href="../library/signal.html#py:function:signal.pidfd_send_signal"><code class="xref py function docutils literal">signal.pidfd_send_signal</code></a> for sending to
 signals to a process using a file descriptor instead of a pid. (38712)</p>
 <h3 id="smtplib">smtplib</h3>
-<p><a class="reference internal" href="../library/smtplib.html#py:class:smtplib.smtp"><code class="xref py class docutils literal">SMTP</code></a> and <a class="reference internal" href="../library/smtplib.html#py:class:smtplib.smtp_ssl"><code class="xref py class docutils literal">SMTP_SSL</code></a> now raise a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py class docutils literal">ValueError</code></a>
+<p><a class="reference internal" href="../library/smtplib.html#py:class:smtplib.SMTP"><code class="xref py class docutils literal">SMTP</code></a> and <a class="reference internal" href="../library/smtplib.html#py:class:smtplib.SMTP_SSL"><code class="xref py class docutils literal">SMTP_SSL</code></a> now raise a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py class docutils literal">ValueError</code></a>
 if the given timeout for their constructor is zero to prevent the creation of
 a non-blocking socket. (Contributed by Donghee Na in 39259.)</p>
-<p><a class="reference internal" href="../library/smtplib.html#py:class:smtplib.lmtp"><code class="xref py class docutils literal">LMTP</code></a> constructor  now has an optional <em>timeout</em> parameter.
+<p><a class="reference internal" href="../library/smtplib.html#py:class:smtplib.LMTP"><code class="xref py class docutils literal">LMTP</code></a> constructor  now has an optional <em>timeout</em> parameter.
 (Contributed by Donghee Na in 39329.)</p>
 <h3 id="socket">socket</h3>
-<p>The <a class="reference internal" href="../library/socket.html#py:module:socket" title="socket: Low-level networking interface."><code class="xref py module docutils literal">socket</code></a> module now exports the <a class="reference internal" href="../library/socket.html#py:data:socket.can_raw_join_filters"><code class="xref py data docutils literal">CAN_RAW_JOIN_FILTERS</code></a>
+<p>The <a class="reference internal" href="../library/socket.html#py:module:socket" title="socket: Low-level networking interface."><code class="xref py module docutils literal">socket</code></a> module now exports the <a class="reference internal" href="../library/socket.html#py:data:socket.CAN_RAW_JOIN_FILTERS"><code class="xref py data docutils literal">CAN_RAW_JOIN_FILTERS</code></a>
 constant on Linux 4.1 and greater.
 (Contributed by Stefan Tatschner and Zackery Spytz in 25780.)</p>
-<p>The socket module now supports the <a class="reference internal" href="../library/socket.html#py:data:socket.can_j1939"><code class="xref py data docutils literal">CAN_J1939</code></a> protocol on
+<p>The socket module now supports the <a class="reference internal" href="../library/socket.html#py:data:socket.CAN_J1939"><code class="xref py data docutils literal">CAN_J1939</code></a> protocol on
 platforms that support it.  (Contributed by Karl Ding in 40291.)</p>
 <p>The socket module now has the <a class="reference internal" href="../library/socket.html#py:function:socket.send_fds"><code class="xref py function docutils literal">socket.send_fds</code></a> and
 <a class="reference internal" href="../library/socket.html#py:function:socket.recv_fds"><code class="xref py function docutils literal">socket.recv_fds</code></a> functions. (Contributed by Joannah Nanjekye, Shinya
@@ -826,7 +826,7 @@ platforms.  On Fedora and SuSE, it is equal to <code>"lib64"</code> on 64-bit pl
 blocks to the current size, to measure the peak of specific pieces of code.
 (Contributed by Huon Wilson in 40630.)</p>
 <h3 id="typing">typing</h3>
-<p><span class="target" id="index-17"></span><a class="pep reference external" href="https://peps.python.org/pep-0593/"><strong>PEP 593</strong></a> introduced an <a class="reference internal" href="../library/typing.html#py:data:typing.annotated"><code class="xref py data docutils literal">typing.Annotated</code></a> type to decorate existing
+<p><span class="target" id="index-17"></span><a class="pep reference external" href="https://peps.python.org/pep-0593/"><strong>PEP 593</strong></a> introduced an <a class="reference internal" href="../library/typing.html#py:data:typing.Annotated"><code class="xref py data docutils literal">typing.Annotated</code></a> type to decorate existing
 types with context-specific metadata and new <code>include_extras</code> parameter to
 <a class="reference internal" href="../library/typing.html#py:function:typing.get_type_hints"><code class="xref py function docutils literal">typing.get_type_hints</code></a> to access the metadata at runtime. (Contributed
 by Till Varoquaux and Konstantin Kashin.)</p>
@@ -841,7 +841,7 @@ case), and one used <code>__VENV_NAME__</code> instead.
 (Contributed by Brett Cannon in 37663.)</p>
 <h3 id="xml">xml</h3>
 <p>White space characters within attributes are now preserved when serializing
-<a class="reference internal" href="../library/xml.etree.elementtree.html#py:module:xml.etree.elementtree" title="xml.etree.ElementTree: Implementation of the ElementTree API."><code class="xref py module docutils literal">xml.etree.ElementTree</code></a> to XML file. EOLNs are no longer normalized
+<a class="reference internal" href="../library/xml.etree.elementtree.html#py:module:xml.etree.ElementTree" title="xml.etree.ElementTree: Implementation of the ElementTree API."><code class="xref py module docutils literal">xml.etree.ElementTree</code></a> to XML file. EOLNs are no longer normalized
 to "n". This is the result of discussion about how to interpret
 section 2.11 of XML spec.
 (Contributed by Mefistotelis in 39011.)</p>
@@ -870,7 +870,7 @@ until the main thread handles signals.
 (Contributed by Ed Maste, Conrad Meyer, Kyle Evans, Kubilay Kocak and Victor
 Stinner in 38061.)</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/long.html#c:function:pylong_fromdouble"><code class="xref c function docutils literal">PyLong_FromDouble</code></a> is now up to 1.87x faster for values that
+<li><p><a class="reference internal" href="../c-api/long.html#c:function:PyLong_FromDouble"><code class="xref c function docutils literal">PyLong_FromDouble</code></a> is now up to 1.87x faster for values that
 fit into :c:expr:`long`.
 (Contributed by Sergey Fedoseev in 37986.)</p>
 </li>
@@ -890,7 +890,7 @@ be created and destroyed anew on each iteration.
 (Contributed by Tim Peters in 37257.)</p>
 </li>
 <li><p><a class="reference internal" href="../glossary.html#term-floor-division"><span class="xref std std-term">floor division</span></a> of float operation now has a better performance. Also
-the message of <a class="reference internal" href="../library/exceptions.html#py:exception:zerodivisionerror"><code class="xref py exception docutils literal">ZeroDivisionError</code></a> for this operation is updated.
+the message of <a class="reference internal" href="../library/exceptions.html#py:exception:ZeroDivisionError"><code class="xref py exception docutils literal">ZeroDivisionError</code></a> for this operation is updated.
 (Contributed by Donghee Na in 39434.)</p>
 </li>
 <li><p>Decoding short ASCII strings with UTF-8 and ascii codecs is now about
@@ -956,9 +956,9 @@ running the macOS 64-bit builds found at
 (Contributed by Hugo van Kemenade in 39586.)</p>
 </li>
 <li><p>Currently <a class="reference internal" href="../library/math.html#py:function:math.factorial"><code class="xref py function docutils literal">math.factorial</code></a> accepts <a class="reference internal" href="../library/functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> instances with
-non-negative integer values (like <code>5.0</code>).  It raises a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>
+non-negative integer values (like <code>5.0</code>).  It raises a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>
 for non-integral and negative floats.  It is now deprecated.  In future
-Python versions it will raise a <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> for all floats.
+Python versions it will raise a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> for all floats.
 (Contributed by Serhiy Storchaka in 37315.)</p>
 </li>
 <li><p>The <code class="xref py module docutils literal">parser</code> and <code class="xref py module docutils literal">symbol</code> modules are deprecated and will be
@@ -971,19 +971,19 @@ stage, using the <a class="reference internal" href="../library/ast.html#py:modu
 <code class="xref c function docutils literal">PyParser_SimpleParseFileFlags</code> and <code class="xref c function docutils literal">PyNode_Compile</code>
 are deprecated and will be removed in Python 3.10 together with the old parser.</p>
 </li>
-<li><p>Using <a class="reference internal" href="../library/constants.html#py:data:notimplemented"><code class="xref py data docutils literal">NotImplemented</code></a> in a boolean context has been deprecated,
+<li><p>Using <a class="reference internal" href="../library/constants.html#py:data:NotImplemented"><code class="xref py data docutils literal">NotImplemented</code></a> in a boolean context has been deprecated,
 as it is almost exclusively the result of incorrect rich comparator
-implementations. It will be made a <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> in a future version
+implementations. It will be made a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> in a future version
 of Python.
 (Contributed by Josh Rosenberg in 35712.)</p>
 </li>
 <li><p>The <a class="reference internal" href="../library/random.html#py:module:random" title="random: Generate pseudo-random numbers with various common distributions."><code class="xref py module docutils literal">random</code></a> module currently accepts any hashable type as a
 possible seed value.  Unfortunately, some of those types are not
 guaranteed to have a deterministic hash value.  After Python 3.9,
-the module will restrict its seeds to <a class="reference internal" href="../library/constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a>, <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>,
+the module will restrict its seeds to <a class="reference internal" href="../library/constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>,
 <a class="reference internal" href="../library/functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>, <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, <a class="reference internal" href="../library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, and <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>.</p>
 </li>
-<li><p>Opening the <a class="reference internal" href="../library/gzip.html#py:class:gzip.gzipfile"><code class="xref py class docutils literal">GzipFile</code></a> file for writing without specifying
+<li><p>Opening the <a class="reference internal" href="../library/gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">GzipFile</code></a> file for writing without specifying
 the <em>mode</em> argument is deprecated.  In future Python versions it will always
 be opened for reading by default.  Specify the <em>mode</em> argument for opening
 it for writing and silencing a warning.
@@ -1024,7 +1024,7 @@ and Serhiy Storchaka in 39988.)</p>
 <li><p>The <code class="xref c function docutils literal">PyEval_InitThreads</code> and <code class="xref c function docutils literal">PyEval_ThreadsInitialized</code>
 functions are now deprecated and will be removed in Python 3.11. Calling
 <code class="xref c function docutils literal">PyEval_InitThreads</code> now does nothing. The <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a> is initialized
-by <a class="reference internal" href="../c-api/init.html#c:function:py_initialize"><code class="xref c function docutils literal">Py_Initialize</code></a> since Python 3.7.
+by <a class="reference internal" href="../c-api/init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a> since Python 3.7.
 (Contributed by Victor Stinner in 39877.)</p>
 </li>
 <li><p>Passing <code>None</code> as the first argument to the <a class="reference internal" href="../library/shlex.html#py:function:shlex.split"><code class="xref py function docutils literal">shlex.split</code></a> function
@@ -1033,7 +1033,7 @@ has been deprecated.  (Contributed by Zackery Spytz in 33262.)</p>
 <li><p><code class="xref py function docutils literal">smtpd.MailmanProxy</code> is now deprecated as it is unusable without
 an external module, <code>mailman</code>.  (Contributed by Samuel Colvin in 35800.)</p>
 </li>
-<li><p>The <code class="xref py module docutils literal">lib2to3</code> module now emits a <a class="reference internal" href="../library/exceptions.html#py:exception:pendingdeprecationwarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a>.
+<li><p>The <code class="xref py module docutils literal">lib2to3</code> module now emits a <a class="reference internal" href="../library/exceptions.html#py:exception:PendingDeprecationWarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a>.
 Python 3.9 switched to a PEG parser (see <span class="target" id="index-19"></span><a class="pep reference external" href="https://peps.python.org/pep-0617/"><strong>PEP 617</strong></a>), and Python 3.10 may
 include new language syntax that is not parsable by lib2to3's LL(1) parser.
 The <code class="xref py module docutils literal">lib2to3</code> module may be removed from the standard library in a future
@@ -1063,7 +1063,7 @@ since Python 3.2.
 (Contributed by Victor Stinner in 38916.)</p>
 </li>
 <li><p>The undocumented <code>sys.callstats()</code> function has been removed. Since Python
-3.7, it was deprecated and always returned <a class="reference internal" href="../library/constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a>. It required a special
+3.7, it was deprecated and always returned <a class="reference internal" href="../library/constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>. It required a special
 build option <code>CALL_PROFILE</code> which was already removed in Python 3.7.
 (Contributed by Victor Stinner in 37414.)</p>
 </li>
@@ -1085,14 +1085,14 @@ modules were deprecated since Python 3.7 which requires threading support.
 removed. They were deprecated since Python 3.7.
 (Contributed by Victor Stinner in 37320.)</p>
 </li>
-<li><p>The <code class="xref py method docutils literal">isAlive</code> method of <a class="reference internal" href="../library/threading.html#py:class:threading.thread"><code class="xref py class docutils literal">threading.Thread</code></a>
+<li><p>The <code class="xref py method docutils literal">isAlive</code> method of <a class="reference internal" href="../library/threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">threading.Thread</code></a>
 has been removed. It was deprecated since Python 3.8.
-Use <a class="reference internal" href="../library/threading.html#py:method:threading.thread.is_alive"><code class="xref py method docutils literal">is_alive</code></a> instead.
+Use <a class="reference internal" href="../library/threading.html#py:method:threading.Thread.is_alive"><code class="xref py method docutils literal">is_alive</code></a> instead.
 (Contributed by Donghee Na in 37804.)</p>
 </li>
 <li><p>Methods <code>getchildren()</code> and <code>getiterator()</code> of classes
-<a class="reference internal" href="../library/xml.etree.elementtree.html#py:class:xml.etree.elementtree.elementtree"><code class="xref py class docutils literal">ElementTree</code></a> and
-<a class="reference internal" href="../library/xml.etree.elementtree.html#py:class:xml.etree.elementtree.element"><code class="xref py class docutils literal">Element</code></a> in the <a class="reference internal" href="../library/xml.etree.elementtree.html#py:module:xml.etree.elementtree" title="xml.etree.ElementTree: Implementation of the ElementTree API."><code class="xref py module docutils literal">ElementTree</code></a>
+<a class="reference internal" href="../library/xml.etree.elementtree.html#py:class:xml.etree.ElementTree.ElementTree"><code class="xref py class docutils literal">ElementTree</code></a> and
+<a class="reference internal" href="../library/xml.etree.elementtree.html#py:class:xml.etree.ElementTree.Element"><code class="xref py class docutils literal">Element</code></a> in the <a class="reference internal" href="../library/xml.etree.elementtree.html#py:module:xml.etree.ElementTree" title="xml.etree.ElementTree: Implementation of the ElementTree API."><code class="xref py module docutils literal">ElementTree</code></a>
 module have been removed.  They were deprecated in Python 3.2.
 Use <code>iter(x)</code> or <code>list(x)</code> instead of <code>x.getchildren()</code> and
 <code>x.iter()</code> or <code>list(x.iter())</code> instead of <code>x.getiterator()</code>.
@@ -1118,14 +1118,14 @@ since Python 3.1, have been removed: use <a class="reference internal" href="../
 3.5 (22486): use <a class="reference internal" href="../library/math.html#py:function:math.gcd"><code class="xref py function docutils literal">math.gcd</code></a> instead.
 (Contributed by Victor Stinner in 39350.)</p>
 </li>
-<li><p>The <em>buffering</em> parameter of <a class="reference internal" href="../library/bz2.html#py:class:bz2.bz2file"><code class="xref py class docutils literal">bz2.BZ2File</code></a> has been removed. Since
-Python 3.0, it was ignored and using it emitted a <a class="reference internal" href="../library/exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>.
+<li><p>The <em>buffering</em> parameter of <a class="reference internal" href="../library/bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">bz2.BZ2File</code></a> has been removed. Since
+Python 3.0, it was ignored and using it emitted a <a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>.
 Pass an open file object to control how the file is opened.
 (Contributed by Victor Stinner in 39357.)</p>
 </li>
 <li><p>The <em>encoding</em> parameter of <a class="reference internal" href="../library/json.html#py:function:json.loads"><code class="xref py function docutils literal">json.loads</code></a> has been removed.
 As of Python 3.1, it was deprecated and ignored; using it has emitted a
-<a class="reference internal" href="../library/exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> since Python 3.8.
+<a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> since Python 3.8.
 (Contributed by Inada Naoki in 39377)</p>
 </li>
 <li><p><code>with (await asyncio.lock):</code> and <code>with (yield from asyncio.lock):</code> statements are
@@ -1135,11 +1135,11 @@ not longer supported, use <code>async with lock</code> instead.  The same is cor
 </li>
 <li><p>The <code class="xref py function docutils literal">sys.getcounts</code> function, the <code>-X showalloccount</code> command line
 option and the <code>show_alloc_count</code> field of the C structure
-<a class="reference internal" href="../c-api/init_config.html#c:type:pyconfig"><code class="xref c type docutils literal">PyConfig</code></a> have been removed. They required a special Python build by
+<a class="reference internal" href="../c-api/init_config.html#c:type:PyConfig"><code class="xref c type docutils literal">PyConfig</code></a> have been removed. They required a special Python build by
 defining <code>COUNT_ALLOCS</code> macro.
 (Contributed by Victor Stinner in 39489.)</p>
 </li>
-<li><p>The <code>_field_types</code> attribute of the <a class="reference internal" href="../library/typing.html#py:class:typing.namedtuple"><code class="xref py class docutils literal">typing.NamedTuple</code></a> class
+<li><p>The <code>_field_types</code> attribute of the <a class="reference internal" href="../library/typing.html#py:class:typing.NamedTuple"><code class="xref py class docutils literal">typing.NamedTuple</code></a> class
 has been removed.  It was deprecated since Python 3.8.  Use
 the <code>__annotations__</code> attribute instead.
 (Contributed by Serhiy Storchaka in 40182.)</p>
@@ -1153,7 +1153,7 @@ have been removed. They were deprecated since Python 3.7 and you can use
 <a class="reference internal" href="../library/asyncio-task.html#py:function:asyncio.current_task"><code class="xref py function docutils literal">asyncio.current_task</code></a> and <a class="reference internal" href="../library/asyncio-task.html#py:function:asyncio.all_tasks"><code class="xref py function docutils literal">asyncio.all_tasks</code></a> instead.
 (Contributed by Rémi Lapeyre in 40967)</p>
 </li>
-<li><p>The <code>unescape()</code> method in the <a class="reference internal" href="../library/html.parser.html#py:class:html.parser.htmlparser"><code class="xref py class docutils literal">html.parser.HTMLParser</code></a> class
+<li><p>The <code>unescape()</code> method in the <a class="reference internal" href="../library/html.parser.html#py:class:html.parser.HTMLParser"><code class="xref py class docutils literal">html.parser.HTMLParser</code></a> class
 has been removed (it was deprecated since Python 3.4).  <a class="reference internal" href="../library/html.html#py:function:html.unescape"><code class="xref py function docutils literal">html.unescape</code></a>
 should be used for converting character references to the corresponding
 unicode characters.</p>
@@ -1165,7 +1165,7 @@ that may require changes to your code.</p>
 <h3 id="changes-in-the-python-api">Changes in the Python API</h3>
 <ul>
 <li><p><a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> and <a class="reference internal" href="../library/importlib.html#py:function:importlib.util.resolve_name"><code class="xref py function docutils literal">importlib.util.resolve_name</code></a> now raise
-<a class="reference internal" href="../library/exceptions.html#py:exception:importerror"><code class="xref py exception docutils literal">ImportError</code></a> where it previously raised <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>. Callers
+<a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> where it previously raised <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>. Callers
 catching the specific exception type and supporting both Python 3.9 and
 earlier versions will need to catch both using <code>except (ImportError, ValueError):</code>.</p>
 </li>
@@ -1173,10 +1173,10 @@ earlier versions will need to catch both using <code>except (ImportError, ValueE
 <code>__VENV_PROMPT__</code> is set to <code>""</code>.</p>
 </li>
 <li><p>The <a class="reference internal" href="../library/select.html#py:method:select.epoll.unregister"><code class="xref py method docutils literal">select.epoll.unregister</code></a> method no longer ignores the
-<a class="reference internal" href="../library/errno.html#py:data:errno.ebadf"><code class="xref py data docutils literal">EBADF</code></a> error.
+<a class="reference internal" href="../library/errno.html#py:data:errno.EBADF"><code class="xref py data docutils literal">EBADF</code></a> error.
 (Contributed by Victor Stinner in 39239.)</p>
 </li>
-<li><p>The <em>compresslevel</em> parameter of <a class="reference internal" href="../library/bz2.html#py:class:bz2.bz2file"><code class="xref py class docutils literal">bz2.BZ2File</code></a> became keyword-only,
+<li><p>The <em>compresslevel</em> parameter of <a class="reference internal" href="../library/bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">bz2.BZ2File</code></a> became keyword-only,
 since the <em>buffering</em> parameter has been removed.
 (Contributed by Victor Stinner in 39357.)</p>
 </li>
@@ -1187,15 +1187,15 @@ will return <code>Tuple(slices, Load())</code>.
 (Contributed by Serhiy Storchaka in 34822.)</p>
 </li>
 <li><p>The <a class="reference internal" href="../library/importlib.html#py:module:importlib" title="importlib: The implementation of the import machinery."><code class="xref py module docutils literal">importlib</code></a> module now ignores the :envvar:`PYTHONCASEOK`
-environment variable when the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-e"><code class="xref std cmdoption docutils literal">-E</code></a> or <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-i"><code class="xref std cmdoption docutils literal">-I</code></a> command line
+environment variable when the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-E"><code class="xref std cmdoption docutils literal">-E</code></a> or <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-I"><code class="xref std cmdoption docutils literal">-I</code></a> command line
 options are being used.</p>
 </li>
-<li><p>The <em>encoding</em> parameter has been added to the classes <a class="reference internal" href="../library/ftplib.html#py:class:ftplib.ftp"><code class="xref py class docutils literal">ftplib.FTP</code></a> and
-<a class="reference internal" href="../library/ftplib.html#py:class:ftplib.ftp_tls"><code class="xref py class docutils literal">ftplib.FTP_TLS</code></a> as a keyword-only parameter, and the default encoding
+<li><p>The <em>encoding</em> parameter has been added to the classes <a class="reference internal" href="../library/ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">ftplib.FTP</code></a> and
+<a class="reference internal" href="../library/ftplib.html#py:class:ftplib.FTP_TLS"><code class="xref py class docutils literal">ftplib.FTP_TLS</code></a> as a keyword-only parameter, and the default encoding
 is changed from Latin-1 to UTF-8 to follow <span class="target" id="index-21"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2640.html"><strong>RFC 2640</strong></a>.</p>
 </li>
 <li><p><a class="reference internal" href="../library/asyncio-eventloop.html#py:method:asyncio.loop.shutdown_default_executor"><code class="xref py method docutils literal">asyncio.loop.shutdown_default_executor</code></a> has been added to
-<a class="reference internal" href="../library/asyncio-eventloop.html#py:class:asyncio.abstracteventloop"><code class="xref py class docutils literal">AbstractEventLoop</code></a>, meaning alternative event loops that
+<a class="reference internal" href="../library/asyncio-eventloop.html#py:class:asyncio.AbstractEventLoop"><code class="xref py class docutils literal">AbstractEventLoop</code></a>, meaning alternative event loops that
 inherit from it should have this method defined.
 (Contributed by Kyle Stanley in 34037.)</p>
 </li>
@@ -1209,16 +1209,16 @@ This change doesn't affect to its behavior because <code>Py_UNICODE</code> is al
 of <a href="#" class="broken-link"><code class="xref c type docutils literal">wchar_t</code></a> since Python 3.3.
 (Contributed by Inada Naoki in 34538.)</p>
 </li>
-<li><p>The <a class="reference internal" href="../library/logging.html#py:function:logging.getlogger"><code class="xref py function docutils literal">logging.getLogger</code></a> API now returns the root logger when passed
+<li><p>The <a class="reference internal" href="../library/logging.html#py:function:logging.getLogger"><code class="xref py function docutils literal">logging.getLogger</code></a> API now returns the root logger when passed
 the name <code>'root'</code>, whereas previously it returned a non-root logger named
 <code>'root'</code>. This could affect cases where user code explicitly wants a
 non-root logger named <code>'root'</code>, or instantiates a logger using
 <code>logging.getLogger(__name__)</code> in some top-level module called <code>'root.py'</code>.
 (Contributed by Vinay Sajip in 37742.)</p>
 </li>
-<li><p>Division handling of <a class="reference internal" href="../library/pathlib.html#py:class:pathlib.purepath"><code class="xref py class docutils literal">PurePath</code></a> now returns <a class="reference internal" href="../library/constants.html#py:data:notimplemented"><code class="xref py data docutils literal">NotImplemented</code></a>
-instead of raising a <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> when passed something other than an
-instance of <code>str</code> or <a class="reference internal" href="../library/pathlib.html#py:class:pathlib.purepath"><code class="xref py class docutils literal">PurePath</code></a>.  This allows creating
+<li><p>Division handling of <a class="reference internal" href="../library/pathlib.html#py:class:pathlib.PurePath"><code class="xref py class docutils literal">PurePath</code></a> now returns <a class="reference internal" href="../library/constants.html#py:data:NotImplemented"><code class="xref py data docutils literal">NotImplemented</code></a>
+instead of raising a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> when passed something other than an
+instance of <code>str</code> or <a class="reference internal" href="../library/pathlib.html#py:class:pathlib.PurePath"><code class="xref py class docutils literal">PurePath</code></a>.  This allows creating
 compatible classes that don't inherit from those mentioned types.
 (Contributed by Roger Aiudi in 34775).</p>
 </li>
@@ -1240,10 +1240,10 @@ name is now normalized to <code>"latex_latin1"</code>.
 <h3 id="changes-in-the-c-api">Changes in the C API</h3>
 <ul>
 <li><p>Instances of <a href="../c-api/typeobj.html#heap-types">heap-allocated types</a> (such as those created with
-<a class="reference internal" href="../c-api/type.html#c:function:pytype_fromspec"><code class="xref c function docutils literal">PyType_FromSpec</code></a> and similar APIs) hold a reference to their type
+<a class="reference internal" href="../c-api/type.html#c:function:PyType_FromSpec"><code class="xref c function docutils literal">PyType_FromSpec</code></a> and similar APIs) hold a reference to their type
 object since Python 3.8. As indicated in the "Changes in the C API" of Python
 3.8, for the vast majority of cases, there should be no side effect but for
-types that have a custom <a class="reference internal" href="../c-api/typeobj.html#c:member:pytypeobject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> function,
+types that have a custom <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> function,
 ensure that all custom <code>tp_traverse</code> functions of heap-allocated types
 visit the object's type.</p>
 <blockquote>
@@ -1294,7 +1294,7 @@ in <code>tp_traverse</code>.</p>
 </li>
 <li><p>The functions <code>PyEval_CallObject</code>, <code>PyEval_CallFunction</code>,
 <code>PyEval_CallMethod</code> and <code>PyEval_CallObjectWithKeywords</code> are deprecated.
-Use <a class="reference internal" href="../c-api/call.html#c:function:pyobject_call"><code class="xref c function docutils literal">PyObject_Call</code></a> and its variants instead.
+Use <a class="reference internal" href="../c-api/call.html#c:function:PyObject_Call"><code class="xref c function docutils literal">PyObject_Call</code></a> and its variants instead.
 (See more details in 29548.)</p>
 </li>
 </ul>
@@ -1302,7 +1302,7 @@ Use <a class="reference internal" href="../c-api/call.html#c:function:pyobject_c
 <ul>
 <li><p>The !LOAD_ASSERTION_ERROR opcode was added for handling the
 :keyword:`assert` statement. Previously, the assert statement would not work
-correctly if the <a class="reference internal" href="../library/exceptions.html#py:exception:assertionerror"><code class="xref py exception docutils literal">AssertionError</code></a> exception was being shadowed.
+correctly if the <a class="reference internal" href="../library/exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a> exception was being shadowed.
 (Contributed by Zackery Spytz in 34880.)</p>
 </li>
 <li><p>The COMPARE_OP opcode was split into four distinct instructions:</p>
@@ -1367,36 +1367,36 @@ environment, workload, and compiler tool chain.
 <h2 id="c-api-changes">C API Changes</h2>
 <h3 id="new-features-1">New Features</h3>
 <ul>
-<li><p><span class="target" id="index-22"></span><a class="pep reference external" href="https://peps.python.org/pep-0573/"><strong>PEP 573</strong></a>: Added <a class="reference internal" href="../c-api/type.html#c:function:pytype_frommoduleandspec"><code class="xref c function docutils literal">PyType_FromModuleAndSpec</code></a> to associate
-a module with a class; <a class="reference internal" href="../c-api/type.html#c:function:pytype_getmodule"><code class="xref c function docutils literal">PyType_GetModule</code></a> and
-<a class="reference internal" href="../c-api/type.html#c:function:pytype_getmodulestate"><code class="xref c function docutils literal">PyType_GetModuleState</code></a> to retrieve the module and its state; and
-<a class="reference internal" href="../c-api/structures.html#c:type:pycmethod"><code class="xref c type docutils literal">PyCMethod</code></a> and <a class="reference internal" href="../c-api/structures.html#c:macro:meth_method"><code class="xref c macro docutils literal">METH_METHOD</code></a> to allow a method to
+<li><p><span class="target" id="index-22"></span><a class="pep reference external" href="https://peps.python.org/pep-0573/"><strong>PEP 573</strong></a>: Added <a class="reference internal" href="../c-api/type.html#c:function:PyType_FromModuleAndSpec"><code class="xref c function docutils literal">PyType_FromModuleAndSpec</code></a> to associate
+a module with a class; <a class="reference internal" href="../c-api/type.html#c:function:PyType_GetModule"><code class="xref c function docutils literal">PyType_GetModule</code></a> and
+<a class="reference internal" href="../c-api/type.html#c:function:PyType_GetModuleState"><code class="xref c function docutils literal">PyType_GetModuleState</code></a> to retrieve the module and its state; and
+<a class="reference internal" href="../c-api/structures.html#c:type:PyCMethod"><code class="xref c type docutils literal">PyCMethod</code></a> and <a class="reference internal" href="../c-api/structures.html#c:macro:METH_METHOD"><code class="xref c macro docutils literal">METH_METHOD</code></a> to allow a method to
 access the class it was defined in.
 (Contributed by Marcel Plch and Petr Viktorin in 38787.)</p>
 </li>
-<li><p>Added <a class="reference internal" href="../c-api/frame.html#c:function:pyframe_getcode"><code class="xref c function docutils literal">PyFrame_GetCode</code></a> function: get a frame code.
-Added <a class="reference internal" href="../c-api/frame.html#c:function:pyframe_getback"><code class="xref c function docutils literal">PyFrame_GetBack</code></a> function: get the frame next outer frame.
+<li><p>Added <a class="reference internal" href="../c-api/frame.html#c:function:PyFrame_GetCode"><code class="xref c function docutils literal">PyFrame_GetCode</code></a> function: get a frame code.
+Added <a class="reference internal" href="../c-api/frame.html#c:function:PyFrame_GetBack"><code class="xref c function docutils literal">PyFrame_GetBack</code></a> function: get the frame next outer frame.
 (Contributed by Victor Stinner in 40421.)</p>
 </li>
-<li><p>Added <a class="reference internal" href="../c-api/frame.html#c:function:pyframe_getlinenumber"><code class="xref c function docutils literal">PyFrame_GetLineNumber</code></a> to the limited C API.
+<li><p>Added <a class="reference internal" href="../c-api/frame.html#c:function:PyFrame_GetLineNumber"><code class="xref c function docutils literal">PyFrame_GetLineNumber</code></a> to the limited C API.
 (Contributed by Victor Stinner in 40421.)</p>
 </li>
-<li><p>Added <a class="reference internal" href="../c-api/init.html#c:function:pythreadstate_getinterpreter"><code class="xref c function docutils literal">PyThreadState_GetInterpreter</code></a> and
-<a class="reference internal" href="../c-api/init.html#c:function:pyinterpreterstate_get"><code class="xref c function docutils literal">PyInterpreterState_Get</code></a> functions to get the interpreter.
-Added <a class="reference internal" href="../c-api/init.html#c:function:pythreadstate_getframe"><code class="xref c function docutils literal">PyThreadState_GetFrame</code></a> function to get the current frame of a
+<li><p>Added <a class="reference internal" href="../c-api/init.html#c:function:PyThreadState_GetInterpreter"><code class="xref c function docutils literal">PyThreadState_GetInterpreter</code></a> and
+<a class="reference internal" href="../c-api/init.html#c:function:PyInterpreterState_Get"><code class="xref c function docutils literal">PyInterpreterState_Get</code></a> functions to get the interpreter.
+Added <a class="reference internal" href="../c-api/init.html#c:function:PyThreadState_GetFrame"><code class="xref c function docutils literal">PyThreadState_GetFrame</code></a> function to get the current frame of a
 Python thread state.
-Added <a class="reference internal" href="../c-api/init.html#c:function:pythreadstate_getid"><code class="xref c function docutils literal">PyThreadState_GetID</code></a> function: get the unique identifier of a
+Added <a class="reference internal" href="../c-api/init.html#c:function:PyThreadState_GetID"><code class="xref c function docutils literal">PyThreadState_GetID</code></a> function: get the unique identifier of a
 Python thread state.
 (Contributed by Victor Stinner in 39947.)</p>
 </li>
-<li><p>Added a new public <a class="reference internal" href="../c-api/call.html#c:function:pyobject_callnoargs"><code class="xref c function docutils literal">PyObject_CallNoArgs</code></a> function to the C API, which
+<li><p>Added a new public <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallNoArgs"><code class="xref c function docutils literal">PyObject_CallNoArgs</code></a> function to the C API, which
 calls a callable Python object without any arguments. It is the most efficient
 way to call a callable Python object without any argument.
 (Contributed by Victor Stinner in 37194.)</p>
 </li>
 <li><p>Changes in the limited C API (if <code>Py_LIMITED_API</code> macro is defined):</p>
 <ul>
-<li><p>Provide <a class="reference internal" href="../c-api/exceptions.html#c:function:py_enterrecursivecall"><code class="xref c function docutils literal">Py_EnterRecursiveCall</code></a> and <a class="reference internal" href="../c-api/exceptions.html#c:function:py_leaverecursivecall"><code class="xref c function docutils literal">Py_LeaveRecursiveCall</code></a>
+<li><p>Provide <a class="reference internal" href="../c-api/exceptions.html#c:function:Py_EnterRecursiveCall"><code class="xref c function docutils literal">Py_EnterRecursiveCall</code></a> and <a class="reference internal" href="../c-api/exceptions.html#c:function:Py_LeaveRecursiveCall"><code class="xref c function docutils literal">Py_LeaveRecursiveCall</code></a>
 as regular functions for the limited API. Previously, there were defined as
 macros, but these macros didn't compile with the limited C API which cannot
 access <code>PyThreadState.recursion_depth</code> field (the structure is opaque in
@@ -1408,12 +1408,12 @@ function to hide implementation details.</p>
 </ul>
 <p>(Contributed by Victor Stinner in 38644 and 39542.)</p>
 </li>
-<li><p>The <a class="reference internal" href="../c-api/module.html#c:function:pymodule_addtype"><code class="xref c function docutils literal">PyModule_AddType</code></a> function is added to help adding a type
+<li><p>The <a class="reference internal" href="../c-api/module.html#c:function:PyModule_AddType"><code class="xref c function docutils literal">PyModule_AddType</code></a> function is added to help adding a type
 to a module.
 (Contributed by Donghee Na in 40024.)</p>
 </li>
-<li><p>Added the functions <a class="reference internal" href="../c-api/gcsupport.html#c:function:pyobject_gc_istracked"><code class="xref c function docutils literal">PyObject_GC_IsTracked</code></a> and
-<a class="reference internal" href="../c-api/gcsupport.html#c:function:pyobject_gc_isfinalized"><code class="xref c function docutils literal">PyObject_GC_IsFinalized</code></a> to the public API to allow to query if
+<li><p>Added the functions <a class="reference internal" href="../c-api/gcsupport.html#c:function:PyObject_GC_IsTracked"><code class="xref c function docutils literal">PyObject_GC_IsTracked</code></a> and
+<a class="reference internal" href="../c-api/gcsupport.html#c:function:PyObject_GC_IsFinalized"><code class="xref c function docutils literal">PyObject_GC_IsFinalized</code></a> to the public API to allow to query if
 Python objects are being currently tracked or have been already finalized by
 the garbage collector respectively.
 (Contributed by Pablo Galindo Salgado in 40241.)</p>
@@ -1422,7 +1422,7 @@ the garbage collector respectively.
 representation of a function-like object.
 (Patch by Jeroen Demeyer in 37645.)</p>
 </li>
-<li><p>Added <a class="reference internal" href="../c-api/call.html#c:function:pyobject_callonearg"><code class="xref c function docutils literal">PyObject_CallOneArg</code></a> for calling an object with one
+<li><p>Added <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallOneArg"><code class="xref c function docutils literal">PyObject_CallOneArg</code></a> for calling an object with one
 positional argument
 (Patch by Jeroen Demeyer in 37483.)</p>
 </li>
@@ -1433,28 +1433,28 @@ positional argument
 <em>tstate</em> parameter (<code>PyThreadState*</code>).
 (Contributed by Victor Stinner in 38500.)</p>
 </li>
-<li><p>Extension modules: <a class="reference internal" href="../c-api/module.html#c:member:pymoduledef.m_traverse"><code class="xref c member docutils literal">m_traverse</code></a>,
-<a class="reference internal" href="../c-api/module.html#c:member:pymoduledef.m_clear"><code class="xref c member docutils literal">m_clear</code></a> and <a class="reference internal" href="../c-api/module.html#c:member:pymoduledef.m_free"><code class="xref c member docutils literal">m_free</code></a>
-functions of <a class="reference internal" href="../c-api/module.html#c:type:pymoduledef"><code class="xref c type docutils literal">PyModuleDef</code></a> are no longer called if the module state
+<li><p>Extension modules: <a class="reference internal" href="../c-api/module.html#c:member:PyModuleDef.m_traverse"><code class="xref c member docutils literal">m_traverse</code></a>,
+<a class="reference internal" href="../c-api/module.html#c:member:PyModuleDef.m_clear"><code class="xref c member docutils literal">m_clear</code></a> and <a class="reference internal" href="../c-api/module.html#c:member:PyModuleDef.m_free"><code class="xref c member docutils literal">m_free</code></a>
+functions of <a class="reference internal" href="../c-api/module.html#c:type:PyModuleDef"><code class="xref c type docutils literal">PyModuleDef</code></a> are no longer called if the module state
 was requested but is not allocated yet. This is the case immediately after
 the module is created and before the module is executed
-(<a class="reference internal" href="../c-api/module.html#c:macro:py_mod_exec"><code class="xref c member docutils literal">Py_mod_exec</code></a> function). More precisely, these functions are not called
-if <a class="reference internal" href="../c-api/module.html#c:member:pymoduledef.m_size"><code class="xref c member docutils literal">m_size</code></a> is greater than 0 and the module state (as
-returned by <a class="reference internal" href="../c-api/module.html#c:function:pymodule_getstate"><code class="xref c function docutils literal">PyModule_GetState</code></a>) is <code>NULL</code>.</p>
+(<a class="reference internal" href="../c-api/module.html#c:macro:Py_mod_exec"><code class="xref c member docutils literal">Py_mod_exec</code></a> function). More precisely, these functions are not called
+if <a class="reference internal" href="../c-api/module.html#c:member:PyModuleDef.m_size"><code class="xref c member docutils literal">m_size</code></a> is greater than 0 and the module state (as
+returned by <a class="reference internal" href="../c-api/module.html#c:function:PyModule_GetState"><code class="xref c function docutils literal">PyModule_GetState</code></a>) is <code>NULL</code>.</p>
 <p>Extension modules without module state (<code>m_size &lt;= 0</code>) are not affected.</p>
 </li>
-<li><p>If <a class="reference internal" href="../c-api/init.html#c:function:py_addpendingcall"><code class="xref c function docutils literal">Py_AddPendingCall</code></a> is called in a subinterpreter, the function is
+<li><p>If <a class="reference internal" href="../c-api/init.html#c:function:Py_AddPendingCall"><code class="xref c function docutils literal">Py_AddPendingCall</code></a> is called in a subinterpreter, the function is
 now scheduled to be called from the subinterpreter, rather than being called
 from the main interpreter. Each subinterpreter now has its own list of
 scheduled calls.
 (Contributed by Victor Stinner in 39984.)</p>
 </li>
 <li><p>The Windows registry is no longer used to initialize <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> when
-the <code>-E</code> option is used (if <a class="reference internal" href="../c-api/init_config.html#c:member:pyconfig.use_environment"><code class="xref c member docutils literal">PyConfig.use_environment</code></a> is set to
+the <code>-E</code> option is used (if <a class="reference internal" href="../c-api/init_config.html#c:member:PyConfig.use_environment"><code class="xref c member docutils literal">PyConfig.use_environment</code></a> is set to
 <code>0</code>). This is significant when embedding Python on Windows.
 (Contributed by Zackery Spytz in 8901.)</p>
 </li>
-<li><p>The global variable <a class="reference internal" href="../c-api/tuple.html#c:member:pystructsequence_unnamedfield"><code class="xref c member docutils literal">PyStructSequence_UnnamedField</code></a> is now a constant
+<li><p>The global variable <a class="reference internal" href="../c-api/tuple.html#c:member:PyStructSequence_UnnamedField"><code class="xref c member docutils literal">PyStructSequence_UnnamedField</code></a> is now a constant
 and refers to a constant string.
 (Contributed by Serhiy Storchaka in 38650.)</p>
 </li>
@@ -1469,7 +1469,7 @@ marked as deprecated in C.  They have been deprecated by <span class="target" id
 Python 3.3.
 (Contributed by Inada Naoki in 36346.)</p>
 </li>
-<li><p>The <a class="reference internal" href="../c-api/sys.html#c:function:py_fatalerror"><code class="xref c function docutils literal">Py_FatalError</code></a> function is replaced with a macro which logs
+<li><p>The <a class="reference internal" href="../c-api/sys.html#c:function:Py_FatalError"><code class="xref c function docutils literal">Py_FatalError</code></a> function is replaced with a macro which logs
 automatically the name of the current function, unless the
 <code>Py_LIMITED_API</code> macro is defined.
 (Contributed by Victor Stinner in 39882.)</p>
@@ -1479,23 +1479,23 @@ keyword names. (See 37540 for more information.)</p>
 </li>
 <li><p>Implementation details of a number of macros and functions are now hidden:</p>
 <ul>
-<li><p><a class="reference internal" href="../c-api/gcsupport.html#c:function:pyobject_is_gc"><code class="xref c function docutils literal">PyObject_IS_GC</code></a> macro was converted to a function.</p>
+<li><p><a class="reference internal" href="../c-api/gcsupport.html#c:function:PyObject_IS_GC"><code class="xref c function docutils literal">PyObject_IS_GC</code></a> macro was converted to a function.</p>
 </li>
 <li><p>The <code class="xref c function docutils literal">PyObject_NEW</code> macro becomes an alias to the
-<a class="reference internal" href="../c-api/allocation.html#c:macro:pyobject_new"><code class="xref c macro docutils literal">PyObject_New</code></a> macro, and the <code class="xref c function docutils literal">PyObject_NEW_VAR</code> macro
-becomes an alias to the <a class="reference internal" href="../c-api/allocation.html#c:macro:pyobject_newvar"><code class="xref c macro docutils literal">PyObject_NewVar</code></a> macro. They no longer
-access directly the <a class="reference internal" href="../c-api/typeobj.html#c:member:pytypeobject.tp_basicsize"><code class="xref c member docutils literal">PyTypeObject.tp_basicsize</code></a> member.</p>
+<a class="reference internal" href="../c-api/allocation.html#c:macro:PyObject_New"><code class="xref c macro docutils literal">PyObject_New</code></a> macro, and the <code class="xref c function docutils literal">PyObject_NEW_VAR</code> macro
+becomes an alias to the <a class="reference internal" href="../c-api/allocation.html#c:macro:PyObject_NewVar"><code class="xref c macro docutils literal">PyObject_NewVar</code></a> macro. They no longer
+access directly the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_basicsize"><code class="xref c member docutils literal">PyTypeObject.tp_basicsize</code></a> member.</p>
 </li>
 <li><p><code class="xref c function docutils literal">PyObject_GET_WEAKREFS_LISTPTR</code> macro was converted to a function:
-the macro accessed directly the <a class="reference internal" href="../c-api/typeobj.html#c:member:pytypeobject.tp_weaklistoffset"><code class="xref c member docutils literal">PyTypeObject.tp_weaklistoffset</code></a>
+the macro accessed directly the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_weaklistoffset"><code class="xref c member docutils literal">PyTypeObject.tp_weaklistoffset</code></a>
 member.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/buffer.html#c:function:pyobject_checkbuffer"><code class="xref c function docutils literal">PyObject_CheckBuffer</code></a> macro was converted to a function: the macro
-accessed directly the <a class="reference internal" href="../c-api/typeobj.html#c:member:pytypeobject.tp_as_buffer"><code class="xref c member docutils literal">PyTypeObject.tp_as_buffer</code></a> member.</p>
+<li><p><a class="reference internal" href="../c-api/buffer.html#c:function:PyObject_CheckBuffer"><code class="xref c function docutils literal">PyObject_CheckBuffer</code></a> macro was converted to a function: the macro
+accessed directly the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_as_buffer"><code class="xref c member docutils literal">PyTypeObject.tp_as_buffer</code></a> member.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/number.html#c:function:pyindex_check"><code class="xref c function docutils literal">PyIndex_Check</code></a> is now always declared as an opaque function to hide
+<li><p><a class="reference internal" href="../c-api/number.html#c:function:PyIndex_Check"><code class="xref c function docutils literal">PyIndex_Check</code></a> is now always declared as an opaque function to hide
 implementation details: removed the <code>PyIndex_Check()</code> macro. The macro accessed
-directly the <a class="reference internal" href="../c-api/typeobj.html#c:member:pytypeobject.tp_as_number"><code class="xref c member docutils literal">PyTypeObject.tp_as_number</code></a> member.</p>
+directly the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_as_number"><code class="xref c member docutils literal">PyTypeObject.tp_as_number</code></a> member.</p>
 </li>
 </ul>
 <p>(See 40170 for more details.)</p>
@@ -1567,7 +1567,7 @@ macro which was an alias to <code>_PyRuntime.getframe</code>. They were only exp
 by the internal C API. Removed also <code>PyThreadFrameGetter</code> type.
 (Contributed by Victor Stinner in 39946.)</p>
 </li>
-<li><p>Removed the following functions from the C API. Call <a class="reference internal" href="../c-api/gcsupport.html#c:function:pygc_collect"><code class="xref c function docutils literal">PyGC_Collect</code></a>
+<li><p>Removed the following functions from the C API. Call <a class="reference internal" href="../c-api/gcsupport.html#c:function:PyGC_Collect"><code class="xref c function docutils literal">PyGC_Collect</code></a>
 explicitly to clear all free lists.
 (Contributed by Inada Naoki and Victor Stinner in 37340,
 38896 and 40428.)</p>
@@ -1601,7 +1601,7 @@ Python 3.3.</p>
 (Contributed by Victor Stinner in 39465.)</p>
 </li>
 <li><p>Removed <code>Py_UNICODE_MATCH</code>. It has been deprecated by <span class="target" id="index-25"></span><a class="pep reference external" href="https://peps.python.org/pep-0393/"><strong>PEP 393</strong></a>, and
-broken since Python 3.3. The <a class="reference internal" href="../c-api/unicode.html#c:function:pyunicode_tailmatch"><code class="xref c function docutils literal">PyUnicode_Tailmatch</code></a> function can be
+broken since Python 3.3. The <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Tailmatch"><code class="xref c function docutils literal">PyUnicode_Tailmatch</code></a> function can be
 used instead.
 (Contributed by Inada Naoki in 36346.)</p>
 </li>
@@ -1630,7 +1630,7 @@ and to match the behavior of static type checkers specified in the PEP.</p>
 now <code>False</code>.  To support this change, the internally used type cache now
 supports differentiating types.</p>
 </li>
-<li><p><code>Literal</code> objects will now raise a <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception during
+<li><p><code>Literal</code> objects will now raise a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception during
 equality comparisons if any of their parameters are not <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a>.
 Note that declaring <code>Literal</code> with mutable parameters will not throw
 an error:</p>
@@ -1656,17 +1656,17 @@ version in use at runtime ("weaklinking").</p>
 <p>(Contributed by Ronald Oussoren and Lawrence D'Anna in 41100.)</p>
 <h2 id="notable-changes-in-python-3-9-2">Notable changes in Python 3.9.2</h2>
 <h3 id="collections-abc">collections.abc</h3>
-<p><a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.callable"><code class="xref py class docutils literal">collections.abc.Callable</code></a> generic now flattens type parameters, similar
-to what <a class="reference internal" href="../library/typing.html#py:data:typing.callable"><code class="xref py data docutils literal">typing.Callable</code></a> currently does.  This means that
+<p><a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.Callable"><code class="xref py class docutils literal">collections.abc.Callable</code></a> generic now flattens type parameters, similar
+to what <a class="reference internal" href="../library/typing.html#py:data:typing.Callable"><code class="xref py data docutils literal">typing.Callable</code></a> currently does.  This means that
 <code>collections.abc.Callable[[int, str], str]</code> will have <code>__args__</code> of
 <code>(int, str, str)</code>; previously this was <code>([int, str], str)</code>.  To allow this
-change, <a class="reference internal" href="../library/types.html#py:class:types.genericalias"><code class="xref py class docutils literal">types.GenericAlias</code></a> can now be subclassed, and a subclass will
-be returned when subscripting the <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.callable"><code class="xref py class docutils literal">collections.abc.Callable</code></a> type.
+change, <a class="reference internal" href="../library/types.html#py:class:types.GenericAlias"><code class="xref py class docutils literal">types.GenericAlias</code></a> can now be subclassed, and a subclass will
+be returned when subscripting the <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.Callable"><code class="xref py class docutils literal">collections.abc.Callable</code></a> type.
 Code which accesses the arguments via <a class="reference internal" href="../library/typing.html#py:function:typing.get_args"><code class="xref py function docutils literal">typing.get_args</code></a> or <code>__args__</code>
-need to account for this change.  A <a class="reference internal" href="../library/exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> may be emitted for
-invalid forms of parameterizing <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.callable"><code class="xref py class docutils literal">collections.abc.Callable</code></a> which may have
-passed silently in Python 3.9.1.  This <a class="reference internal" href="../library/exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> will
-become a <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> in Python 3.10.
+need to account for this change.  A <a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> may be emitted for
+invalid forms of parameterizing <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.Callable"><code class="xref py class docutils literal">collections.abc.Callable</code></a> which may have
+passed silently in Python 3.9.1.  This <a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> will
+become a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> in Python 3.10.
 (Contributed by Ken Jin in 42195.)</p>
 <h3 id="urllib-parse">urllib.parse</h3>
 <p>Earlier Python versions allowed using both <code>;</code> and <code>&amp;</code> as
@@ -1679,7 +1679,7 @@ functions internally. For more details, please see their respective
 documentation.
 (Contributed by Adam Goldschmidt, Senthil Kumaran and Ken Jin in 42967.)</p>
 <h2 id="notable-changes-in-python-3-9-3">Notable changes in Python 3.9.3</h2>
-<p>A security fix alters the <a class="reference internal" href="../library/ftplib.html#py:class:ftplib.ftp"><code class="xref py class docutils literal">ftplib.FTP</code></a> behavior to not trust the
+<p>A security fix alters the <a class="reference internal" href="../library/ftplib.html#py:class:ftplib.FTP"><code class="xref py class docutils literal">ftplib.FTP</code></a> behavior to not trust the
 IPv4 address sent from the remote server when setting up a passive data
 channel.  We reuse the ftp server IP address instead.  For unusual code
 requiring the old behavior, set a <code>trust_server_pasv_ipv4_address</code>
@@ -1695,7 +1695,7 @@ characters are controlled by a new module level variable
 <h2 id="notable-security-feature-in-3-9-14">Notable security feature in 3.9.14</h2>
 <p>Converting between <a class="reference internal" href="../library/functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> and <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> in bases other than 2
 (binary), 4, 8 (octal), 16 (hexadecimal), or 32 such as base 10 (decimal)
-now raises a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if the number of digits in string form is
+now raises a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if the number of digits in string form is
 above a limit to avoid potential denial of service attacks due to the
 algorithmic complexity. This is a mitigation for <span class="target" id="index-28"></span><a class="cve reference external" href="https://www.cve.org/CVERecord?id=CVE-2020-10735"><strong>CVE 2020-10735</strong></a>.
 This limit can be configured or disabled by environment variable, command
@@ -1711,7 +1711,7 @@ surprising or dangerous, such as creating files outside the destination
 directory.
 See <a href="../library/tarfile.html#tarfile-extraction-filter">Extraction filters</a> for details.
 In Python 3.12, use without the <em>filter</em> argument will show a
-<a class="reference internal" href="../library/exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>.
+<a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>.
 In Python 3.14, the default will switch to <code>'data'</code>.
 (Contributed by Petr Viktorin in <span class="target" id="index-29"></span><a class="pep reference external" href="https://peps.python.org/pep-0706/"><strong>PEP 706</strong></a>.)</p>
 </li>

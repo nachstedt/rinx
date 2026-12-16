@@ -389,7 +389,7 @@ the current file position, and <a href="#" class="broken-link"><code class="xref
 <p>A memory-mapped file is created by the <a class="reference internal" href="mmap.html#py:class:mmap.mmap"><code class="xref py class docutils literal">mmap</code></a> constructor, which is
 different on Unix and on Windows.  In either case you must provide a file
 descriptor for a file opened for update. If you wish to map an existing Python
-file object, use its <a class="reference internal" href="io.html#py:method:io.iobase.fileno"><code class="xref py method docutils literal">fileno</code></a> method to obtain the correct value for the
+file object, use its <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> method to obtain the correct value for the
 <em>fileno</em> parameter.  Otherwise, you can open the file using the
 <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open</code></a> function, which returns a file descriptor directly (the file
 still needs to be closed when done).</p>
@@ -408,7 +408,7 @@ specify read-only, write-through or copy-on-write memory respectively, or
 and Windows.  If <em>access</em> is not specified, Windows mmap returns a
 write-through mapping.  The initial memory values for all three access types
 are taken from the specified file.  Assignment to an <a href="#" class="broken-link"><code class="xref py data docutils literal">ACCESS_READ</code></a>
-memory map raises a <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception.  Assignment to an
+memory map raises a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception.  Assignment to an
 <a href="#" class="broken-link"><code class="xref py data docutils literal">ACCESS_WRITE</code></a> memory map affects both memory and the underlying file.
 Assignment to an <a href="#" class="broken-link"><code class="xref py data docutils literal">ACCESS_COPY</code></a> memory map affects memory but does not
 update the underlying file.</p>
@@ -447,11 +447,11 @@ defaults to 0.  <em>offset</em> must be a multiple of the <a href="#" class="bro
 descriptor <em>fileno</em>, and returns a mmap object.  If <em>length</em> is <code>0</code>, the
 maximum length of the map will be the current size of the file when
 <a class="reference internal" href="mmap.html#py:class:mmap.mmap"><code class="xref py class docutils literal">mmap</code></a> is called.</p>
-<p><em>flags</em> specifies the nature of the mapping. <a class="reference internal" href="mmap.html#py:data:mmap.map_private"><code class="xref py data docutils literal">MAP_PRIVATE</code></a> creates a
+<p><em>flags</em> specifies the nature of the mapping. <a class="reference internal" href="mmap.html#py:data:mmap.MAP_PRIVATE"><code class="xref py data docutils literal">MAP_PRIVATE</code></a> creates a
 private copy-on-write mapping, so changes to the contents of the mmap
-object will be private to this process, and <a class="reference internal" href="mmap.html#py:data:mmap.map_shared"><code class="xref py data docutils literal">MAP_SHARED</code></a> creates a
+object will be private to this process, and <a class="reference internal" href="mmap.html#py:data:mmap.MAP_SHARED"><code class="xref py data docutils literal">MAP_SHARED</code></a> creates a
 mapping that's shared with all other processes mapping the same areas of
-the file.  The default value is <a class="reference internal" href="mmap.html#py:data:mmap.map_shared"><code class="xref py data docutils literal">MAP_SHARED</code></a>. Some systems have
+the file.  The default value is <a class="reference internal" href="mmap.html#py:data:mmap.MAP_SHARED"><code class="xref py data docutils literal">MAP_SHARED</code></a>. Some systems have
 additional possible flags with the full list specified in
 <a href="mmap.html#map-constants">MAP_* constants</a>.</p>
 <p><em>prot</em>, if specified, gives the desired memory protection; the two most
@@ -610,7 +610,7 @@ some systems (including Linux), <em>start</em> must be a multiple of the
   <dt id="py:method:mmap.mmap.move"><code class="sig-name">move(dest, src, count)</code></dt>
   <dd><p>Copy the <em>count</em> bytes starting at offset <em>src</em> to the destination index
 <em>dest</em>.  If the mmap was created with <a href="#" class="broken-link"><code class="xref py data docutils literal">ACCESS_READ</code></a>, then calls to
-move will raise a <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception.</p>
+move will raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -643,10 +643,10 @@ returned.</p>
   <dt id="py:method:mmap.mmap.resize"><code class="sig-name">resize(newsize)</code></dt>
   <dd><p>Resizes the map and the underlying file, if any.</p>
 <p>Resizing a map created with <em>access</em> of <a href="#" class="broken-link"><code class="xref py data docutils literal">ACCESS_READ</code></a> or
-<a href="#" class="broken-link"><code class="xref py data docutils literal">ACCESS_COPY</code></a>, will raise a <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception.
+<a href="#" class="broken-link"><code class="xref py data docutils literal">ACCESS_COPY</code></a>, will raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception.
 Resizing a map created with <em>trackfd</em> set to <code>False</code>,
-will raise a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> exception.</p>
-<p><strong>On Windows</strong>: Resizing the map will raise an <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> if there are other
+will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> exception.</p>
+<p><strong>On Windows</strong>: Resizing the map will raise an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if there are other
 maps against the same named file. Resizing an anonymous map (ie against the
 pagefile) will silently create a new map with the original data copied over
 up to the length of the new size.</p>
@@ -704,10 +704,10 @@ memory-mapped area.</p>
   <dt id="py:method:mmap.mmap.write"><code class="sig-name">write(bytes)</code></dt>
   <dd><p>Write the bytes in <em>bytes</em> into memory at the current position of the
 file pointer and return the number of bytes written (never less than
-<code>len(bytes)</code>, since if the write fails, a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> will be
+<code>len(bytes)</code>, since if the write fails, a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> will be
 raised).  The file position is updated to point after the bytes that
 were written.  If the mmap was created with <a href="#" class="broken-link"><code class="xref py data docutils literal">ACCESS_READ</code></a>, then
-writing to it will raise a <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception.</p>
+writing to it will raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>Writable <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> is now accepted.</p>
@@ -723,7 +723,7 @@ writing to it will raise a <a class="reference internal" href="exceptions.html#p
   <dd><p>Write the integer <em>byte</em> into memory at the current
 position of the file pointer; the file position is advanced by <code>1</code>. If
 the mmap was created with <a href="#" class="broken-link"><code class="xref py data docutils literal">ACCESS_READ</code></a>, then writing to it will
-raise a <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception.</p>
+raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception.</p>
 </dd>
 </dl>
 </dd>
@@ -731,30 +731,30 @@ raise a <a class="reference internal" href="exceptions.html#py:exception:typeerr
 <a id="madvise-constants"></a>
 <h2 id="madv-constants"><a href="#" class="broken-link">MADV</a>* Constants</h2>
 <dl class="py data">
-  <dt id="py:data:mmap.madv_normal"><code class="sig-name">MADV_NORMAL</code></dt>
-  <dt id="py:data:mmap.madv_random"><code class="sig-name">MADV_RANDOM</code></dt>
-  <dt id="py:data:mmap.madv_sequential"><code class="sig-name">MADV_SEQUENTIAL</code></dt>
-  <dt id="py:data:mmap.madv_willneed"><code class="sig-name">MADV_WILLNEED</code></dt>
-  <dt id="py:data:mmap.madv_dontneed"><code class="sig-name">MADV_DONTNEED</code></dt>
-  <dt id="py:data:mmap.madv_remove"><code class="sig-name">MADV_REMOVE</code></dt>
-  <dt id="py:data:mmap.madv_dontfork"><code class="sig-name">MADV_DONTFORK</code></dt>
-  <dt id="py:data:mmap.madv_dofork"><code class="sig-name">MADV_DOFORK</code></dt>
-  <dt id="py:data:mmap.madv_hwpoison"><code class="sig-name">MADV_HWPOISON</code></dt>
-  <dt id="py:data:mmap.madv_mergeable"><code class="sig-name">MADV_MERGEABLE</code></dt>
-  <dt id="py:data:mmap.madv_unmergeable"><code class="sig-name">MADV_UNMERGEABLE</code></dt>
-  <dt id="py:data:mmap.madv_soft_offline"><code class="sig-name">MADV_SOFT_OFFLINE</code></dt>
-  <dt id="py:data:mmap.madv_hugepage"><code class="sig-name">MADV_HUGEPAGE</code></dt>
-  <dt id="py:data:mmap.madv_nohugepage"><code class="sig-name">MADV_NOHUGEPAGE</code></dt>
-  <dt id="py:data:mmap.madv_dontdump"><code class="sig-name">MADV_DONTDUMP</code></dt>
-  <dt id="py:data:mmap.madv_dodump"><code class="sig-name">MADV_DODUMP</code></dt>
-  <dt id="py:data:mmap.madv_free"><code class="sig-name">MADV_FREE</code></dt>
-  <dt id="py:data:mmap.madv_nosync"><code class="sig-name">MADV_NOSYNC</code></dt>
-  <dt id="py:data:mmap.madv_autosync"><code class="sig-name">MADV_AUTOSYNC</code></dt>
-  <dt id="py:data:mmap.madv_nocore"><code class="sig-name">MADV_NOCORE</code></dt>
-  <dt id="py:data:mmap.madv_core"><code class="sig-name">MADV_CORE</code></dt>
-  <dt id="py:data:mmap.madv_protect"><code class="sig-name">MADV_PROTECT</code></dt>
-  <dt id="py:data:mmap.madv_free_reusable"><code class="sig-name">MADV_FREE_REUSABLE</code></dt>
-  <dt id="py:data:mmap.madv_free_reuse"><code class="sig-name">MADV_FREE_REUSE</code></dt>
+  <dt id="py:data:mmap.MADV_NORMAL"><code class="sig-name">MADV_NORMAL</code></dt>
+  <dt id="py:data:mmap.MADV_RANDOM"><code class="sig-name">MADV_RANDOM</code></dt>
+  <dt id="py:data:mmap.MADV_SEQUENTIAL"><code class="sig-name">MADV_SEQUENTIAL</code></dt>
+  <dt id="py:data:mmap.MADV_WILLNEED"><code class="sig-name">MADV_WILLNEED</code></dt>
+  <dt id="py:data:mmap.MADV_DONTNEED"><code class="sig-name">MADV_DONTNEED</code></dt>
+  <dt id="py:data:mmap.MADV_REMOVE"><code class="sig-name">MADV_REMOVE</code></dt>
+  <dt id="py:data:mmap.MADV_DONTFORK"><code class="sig-name">MADV_DONTFORK</code></dt>
+  <dt id="py:data:mmap.MADV_DOFORK"><code class="sig-name">MADV_DOFORK</code></dt>
+  <dt id="py:data:mmap.MADV_HWPOISON"><code class="sig-name">MADV_HWPOISON</code></dt>
+  <dt id="py:data:mmap.MADV_MERGEABLE"><code class="sig-name">MADV_MERGEABLE</code></dt>
+  <dt id="py:data:mmap.MADV_UNMERGEABLE"><code class="sig-name">MADV_UNMERGEABLE</code></dt>
+  <dt id="py:data:mmap.MADV_SOFT_OFFLINE"><code class="sig-name">MADV_SOFT_OFFLINE</code></dt>
+  <dt id="py:data:mmap.MADV_HUGEPAGE"><code class="sig-name">MADV_HUGEPAGE</code></dt>
+  <dt id="py:data:mmap.MADV_NOHUGEPAGE"><code class="sig-name">MADV_NOHUGEPAGE</code></dt>
+  <dt id="py:data:mmap.MADV_DONTDUMP"><code class="sig-name">MADV_DONTDUMP</code></dt>
+  <dt id="py:data:mmap.MADV_DODUMP"><code class="sig-name">MADV_DODUMP</code></dt>
+  <dt id="py:data:mmap.MADV_FREE"><code class="sig-name">MADV_FREE</code></dt>
+  <dt id="py:data:mmap.MADV_NOSYNC"><code class="sig-name">MADV_NOSYNC</code></dt>
+  <dt id="py:data:mmap.MADV_AUTOSYNC"><code class="sig-name">MADV_AUTOSYNC</code></dt>
+  <dt id="py:data:mmap.MADV_NOCORE"><code class="sig-name">MADV_NOCORE</code></dt>
+  <dt id="py:data:mmap.MADV_CORE"><code class="sig-name">MADV_CORE</code></dt>
+  <dt id="py:data:mmap.MADV_PROTECT"><code class="sig-name">MADV_PROTECT</code></dt>
+  <dt id="py:data:mmap.MADV_FREE_REUSABLE"><code class="sig-name">MADV_FREE_REUSABLE</code></dt>
+  <dt id="py:data:mmap.MADV_FREE_REUSE"><code class="sig-name">MADV_FREE_REUSE</code></dt>
   <dd><p>These options can be passed to <a class="reference internal" href="mmap.html#py:method:mmap.mmap.madvise"><code class="xref py method docutils literal">mmap.madvise</code></a>.  Not every option will
 be present on every system.</p>
 <p>Availability: Systems with the madvise() system call.</p>
@@ -766,49 +766,49 @@ be present on every system.</p>
 <a id="map-constants"></a>
 <h2 id="map-constants"><a href="#" class="broken-link">MAP</a>* Constants</h2>
 <dl class="py data">
-  <dt id="py:data:mmap.map_shared"><code class="sig-name">MAP_SHARED</code></dt>
-  <dt id="py:data:mmap.map_private"><code class="sig-name">MAP_PRIVATE</code></dt>
-  <dt id="py:data:mmap.map_32bit"><code class="sig-name">MAP_32BIT</code></dt>
-  <dt id="py:data:mmap.map_aligned_super"><code class="sig-name">MAP_ALIGNED_SUPER</code></dt>
-  <dt id="py:data:mmap.map_anon"><code class="sig-name">MAP_ANON</code></dt>
-  <dt id="py:data:mmap.map_anonymous"><code class="sig-name">MAP_ANONYMOUS</code></dt>
-  <dt id="py:data:mmap.map_conceal"><code class="sig-name">MAP_CONCEAL</code></dt>
-  <dt id="py:data:mmap.map_denywrite"><code class="sig-name">MAP_DENYWRITE</code></dt>
-  <dt id="py:data:mmap.map_executable"><code class="sig-name">MAP_EXECUTABLE</code></dt>
-  <dt id="py:data:mmap.map_hassemaphore"><code class="sig-name">MAP_HASSEMAPHORE</code></dt>
-  <dt id="py:data:mmap.map_jit"><code class="sig-name">MAP_JIT</code></dt>
-  <dt id="py:data:mmap.map_nocache"><code class="sig-name">MAP_NOCACHE</code></dt>
-  <dt id="py:data:mmap.map_noextend"><code class="sig-name">MAP_NOEXTEND</code></dt>
-  <dt id="py:data:mmap.map_noreserve"><code class="sig-name">MAP_NORESERVE</code></dt>
-  <dt id="py:data:mmap.map_populate"><code class="sig-name">MAP_POPULATE</code></dt>
-  <dt id="py:data:mmap.map_resilient_codesign"><code class="sig-name">MAP_RESILIENT_CODESIGN</code></dt>
-  <dt id="py:data:mmap.map_resilient_media"><code class="sig-name">MAP_RESILIENT_MEDIA</code></dt>
-  <dt id="py:data:mmap.map_stack"><code class="sig-name">MAP_STACK</code></dt>
-  <dt id="py:data:mmap.map_tpro"><code class="sig-name">MAP_TPRO</code></dt>
-  <dt id="py:data:mmap.map_translated_allow_execute"><code class="sig-name">MAP_TRANSLATED_ALLOW_EXECUTE</code></dt>
-  <dt id="py:data:mmap.map_unix03"><code class="sig-name">MAP_UNIX03</code></dt>
-  <dd><p>These are the various flags that can be passed to <a href="#" class="broken-link"><code class="xref py method docutils literal">mmap.mmap</code></a>.  <a class="reference internal" href="mmap.html#py:data:mmap.map_aligned_super"><code class="xref py data docutils literal">MAP_ALIGNED_SUPER</code></a>
-is only available at FreeBSD and <a class="reference internal" href="mmap.html#py:data:mmap.map_conceal"><code class="xref py data docutils literal">MAP_CONCEAL</code></a> is only available at OpenBSD.  Note
+  <dt id="py:data:mmap.MAP_SHARED"><code class="sig-name">MAP_SHARED</code></dt>
+  <dt id="py:data:mmap.MAP_PRIVATE"><code class="sig-name">MAP_PRIVATE</code></dt>
+  <dt id="py:data:mmap.MAP_32BIT"><code class="sig-name">MAP_32BIT</code></dt>
+  <dt id="py:data:mmap.MAP_ALIGNED_SUPER"><code class="sig-name">MAP_ALIGNED_SUPER</code></dt>
+  <dt id="py:data:mmap.MAP_ANON"><code class="sig-name">MAP_ANON</code></dt>
+  <dt id="py:data:mmap.MAP_ANONYMOUS"><code class="sig-name">MAP_ANONYMOUS</code></dt>
+  <dt id="py:data:mmap.MAP_CONCEAL"><code class="sig-name">MAP_CONCEAL</code></dt>
+  <dt id="py:data:mmap.MAP_DENYWRITE"><code class="sig-name">MAP_DENYWRITE</code></dt>
+  <dt id="py:data:mmap.MAP_EXECUTABLE"><code class="sig-name">MAP_EXECUTABLE</code></dt>
+  <dt id="py:data:mmap.MAP_HASSEMAPHORE"><code class="sig-name">MAP_HASSEMAPHORE</code></dt>
+  <dt id="py:data:mmap.MAP_JIT"><code class="sig-name">MAP_JIT</code></dt>
+  <dt id="py:data:mmap.MAP_NOCACHE"><code class="sig-name">MAP_NOCACHE</code></dt>
+  <dt id="py:data:mmap.MAP_NOEXTEND"><code class="sig-name">MAP_NOEXTEND</code></dt>
+  <dt id="py:data:mmap.MAP_NORESERVE"><code class="sig-name">MAP_NORESERVE</code></dt>
+  <dt id="py:data:mmap.MAP_POPULATE"><code class="sig-name">MAP_POPULATE</code></dt>
+  <dt id="py:data:mmap.MAP_RESILIENT_CODESIGN"><code class="sig-name">MAP_RESILIENT_CODESIGN</code></dt>
+  <dt id="py:data:mmap.MAP_RESILIENT_MEDIA"><code class="sig-name">MAP_RESILIENT_MEDIA</code></dt>
+  <dt id="py:data:mmap.MAP_STACK"><code class="sig-name">MAP_STACK</code></dt>
+  <dt id="py:data:mmap.MAP_TPRO"><code class="sig-name">MAP_TPRO</code></dt>
+  <dt id="py:data:mmap.MAP_TRANSLATED_ALLOW_EXECUTE"><code class="sig-name">MAP_TRANSLATED_ALLOW_EXECUTE</code></dt>
+  <dt id="py:data:mmap.MAP_UNIX03"><code class="sig-name">MAP_UNIX03</code></dt>
+  <dd><p>These are the various flags that can be passed to <a href="#" class="broken-link"><code class="xref py method docutils literal">mmap.mmap</code></a>.  <a class="reference internal" href="mmap.html#py:data:mmap.MAP_ALIGNED_SUPER"><code class="xref py data docutils literal">MAP_ALIGNED_SUPER</code></a>
+is only available at FreeBSD and <a class="reference internal" href="mmap.html#py:data:mmap.MAP_CONCEAL"><code class="xref py data docutils literal">MAP_CONCEAL</code></a> is only available at OpenBSD.  Note
 that some options might not be present on some systems.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<p>Added <a class="reference internal" href="mmap.html#py:data:mmap.map_populate"><code class="xref py data docutils literal">MAP_POPULATE</code></a> constant.</p>
+<p>Added <a class="reference internal" href="mmap.html#py:data:mmap.MAP_POPULATE"><code class="xref py data docutils literal">MAP_POPULATE</code></a> constant.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
-<p>Added <a class="reference internal" href="mmap.html#py:data:mmap.map_stack"><code class="xref py data docutils literal">MAP_STACK</code></a> constant.</p>
+<p>Added <a class="reference internal" href="mmap.html#py:data:mmap.MAP_STACK"><code class="xref py data docutils literal">MAP_STACK</code></a> constant.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
-<p>Added <a class="reference internal" href="mmap.html#py:data:mmap.map_aligned_super"><code class="xref py data docutils literal">MAP_ALIGNED_SUPER</code></a> and <a class="reference internal" href="mmap.html#py:data:mmap.map_conceal"><code class="xref py data docutils literal">MAP_CONCEAL</code></a> constants.</p>
+<p>Added <a class="reference internal" href="mmap.html#py:data:mmap.MAP_ALIGNED_SUPER"><code class="xref py data docutils literal">MAP_ALIGNED_SUPER</code></a> and <a class="reference internal" href="mmap.html#py:data:mmap.MAP_CONCEAL"><code class="xref py data docutils literal">MAP_CONCEAL</code></a> constants.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
-<p>Added <a class="reference internal" href="mmap.html#py:data:mmap.map_32bit"><code class="xref py data docutils literal">MAP_32BIT</code></a>, <a class="reference internal" href="mmap.html#py:data:mmap.map_hassemaphore"><code class="xref py data docutils literal">MAP_HASSEMAPHORE</code></a>, <a class="reference internal" href="mmap.html#py:data:mmap.map_jit"><code class="xref py data docutils literal">MAP_JIT</code></a>,
-<a class="reference internal" href="mmap.html#py:data:mmap.map_nocache"><code class="xref py data docutils literal">MAP_NOCACHE</code></a>, <a class="reference internal" href="mmap.html#py:data:mmap.map_noextend"><code class="xref py data docutils literal">MAP_NOEXTEND</code></a>, <a class="reference internal" href="mmap.html#py:data:mmap.map_noreserve"><code class="xref py data docutils literal">MAP_NORESERVE</code></a>,
-<a class="reference internal" href="mmap.html#py:data:mmap.map_resilient_codesign"><code class="xref py data docutils literal">MAP_RESILIENT_CODESIGN</code></a>, <a class="reference internal" href="mmap.html#py:data:mmap.map_resilient_media"><code class="xref py data docutils literal">MAP_RESILIENT_MEDIA</code></a>,
-<a class="reference internal" href="mmap.html#py:data:mmap.map_tpro"><code class="xref py data docutils literal">MAP_TPRO</code></a>, <a class="reference internal" href="mmap.html#py:data:mmap.map_translated_allow_execute"><code class="xref py data docutils literal">MAP_TRANSLATED_ALLOW_EXECUTE</code></a>, and
-<a class="reference internal" href="mmap.html#py:data:mmap.map_unix03"><code class="xref py data docutils literal">MAP_UNIX03</code></a> constants.</p>
+<p>Added <a class="reference internal" href="mmap.html#py:data:mmap.MAP_32BIT"><code class="xref py data docutils literal">MAP_32BIT</code></a>, <a class="reference internal" href="mmap.html#py:data:mmap.MAP_HASSEMAPHORE"><code class="xref py data docutils literal">MAP_HASSEMAPHORE</code></a>, <a class="reference internal" href="mmap.html#py:data:mmap.MAP_JIT"><code class="xref py data docutils literal">MAP_JIT</code></a>,
+<a class="reference internal" href="mmap.html#py:data:mmap.MAP_NOCACHE"><code class="xref py data docutils literal">MAP_NOCACHE</code></a>, <a class="reference internal" href="mmap.html#py:data:mmap.MAP_NOEXTEND"><code class="xref py data docutils literal">MAP_NOEXTEND</code></a>, <a class="reference internal" href="mmap.html#py:data:mmap.MAP_NORESERVE"><code class="xref py data docutils literal">MAP_NORESERVE</code></a>,
+<a class="reference internal" href="mmap.html#py:data:mmap.MAP_RESILIENT_CODESIGN"><code class="xref py data docutils literal">MAP_RESILIENT_CODESIGN</code></a>, <a class="reference internal" href="mmap.html#py:data:mmap.MAP_RESILIENT_MEDIA"><code class="xref py data docutils literal">MAP_RESILIENT_MEDIA</code></a>,
+<a class="reference internal" href="mmap.html#py:data:mmap.MAP_TPRO"><code class="xref py data docutils literal">MAP_TPRO</code></a>, <a class="reference internal" href="mmap.html#py:data:mmap.MAP_TRANSLATED_ALLOW_EXECUTE"><code class="xref py data docutils literal">MAP_TRANSLATED_ALLOW_EXECUTE</code></a>, and
+<a class="reference internal" href="mmap.html#py:data:mmap.MAP_UNIX03"><code class="xref py data docutils literal">MAP_UNIX03</code></a> constants.</p>
 </div>
 </dd>
 </dl>

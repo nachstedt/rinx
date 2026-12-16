@@ -464,22 +464,22 @@ application can use this API to ask questions about an existing email, to
 construct a new email, or to add or remove email subcomponents that themselves
 use the same object model interface.  That is, following the nature of email
 messages and their MIME subcomponents, the email object model is a tree
-structure of objects that all provide the <a class="reference internal" href="email.message.html#py:class:email.message.emailmessage"><code class="xref py class docutils literal">EmailMessage</code></a>
+structure of objects that all provide the <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a>
 API.</p>
 <p>The other two major components of the package are the <a class="reference internal" href="email.parser.html#py:module:email.parser" title="email.parser: Parse flat text email messages to produce a message object structure."><code class="xref py module docutils literal">parser</code></a> and
 the <a class="reference internal" href="email.generator.html#py:module:email.generator" title="email.generator: Generate flat text email messages from a message structure."><code class="xref py module docutils literal">generator</code></a>.  The parser takes the serialized version of an
 email message (a stream of bytes) and converts it into a tree of
-<a class="reference internal" href="email.message.html#py:class:email.message.emailmessage"><code class="xref py class docutils literal">EmailMessage</code></a> objects.  The generator takes an
-<a class="reference internal" href="email.message.html#py:class:email.message.emailmessage"><code class="xref py class docutils literal">EmailMessage</code></a> and turns it back into a serialized byte
+<a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> objects.  The generator takes an
+<a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> and turns it back into a serialized byte
 stream.  (The parser and generator also handle streams of text characters, but
 this usage is discouraged as it is too easy to end up with messages that are
 not valid in one way or another.)</p>
 <p>The control component is the <a class="reference internal" href="email.policy.html#py:module:email.policy" title="email.policy: Controlling the parsing and generating of messages"><code class="xref py module docutils literal">policy</code></a> module.  Every
-<a class="reference internal" href="email.message.html#py:class:email.message.emailmessage"><code class="xref py class docutils literal">EmailMessage</code></a>, every <a class="reference internal" href="email.generator.html#py:module:email.generator" title="email.generator: Generate flat text email messages from a message structure."><code class="xref py module docutils literal">generator</code></a>, and every
+<a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a>, every <a class="reference internal" href="email.generator.html#py:module:email.generator" title="email.generator: Generate flat text email messages from a message structure."><code class="xref py module docutils literal">generator</code></a>, and every
 <a class="reference internal" href="email.parser.html#py:module:email.parser" title="email.parser: Parse flat text email messages to produce a message object structure."><code class="xref py module docutils literal">parser</code></a> has an associated <a class="reference internal" href="email.policy.html#py:module:email.policy" title="email.policy: Controlling the parsing and generating of messages"><code class="xref py module docutils literal">policy</code></a> object that
 controls its behavior.  Usually an application only needs to specify the policy
-when an <a class="reference internal" href="email.message.html#py:class:email.message.emailmessage"><code class="xref py class docutils literal">EmailMessage</code></a> is created, either by directly
-instantiating an <a class="reference internal" href="email.message.html#py:class:email.message.emailmessage"><code class="xref py class docutils literal">EmailMessage</code></a>  to create a new email,
+when an <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> is created, either by directly
+instantiating an <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a>  to create a new email,
 or by parsing an input stream using a <a class="reference internal" href="email.parser.html#py:module:email.parser" title="email.parser: Parse flat text email messages to produce a message object structure."><code class="xref py module docutils literal">parser</code></a>.  But the policy can
 be changed when the message is serialized using a <a class="reference internal" href="email.generator.html#py:module:email.generator" title="email.generator: Generate flat text email messages from a message structure."><code class="xref py module docutils literal">generator</code></a>.
 This allows, for example, a generic email message to be parsed from disk, but
@@ -514,7 +514,7 @@ to advanced applications.</p>
 <p>Following those is a set of examples of using the fundamental parts of the APIs
 covered in the preceding sections.</p>
 <p>The foregoing represent the modern (unicode friendly) API of the email package.
-The remaining sections, starting with the <a class="reference internal" href="email.compat32-message.html#py:class:email.message.message"><code class="xref py class docutils literal">Message</code></a>
+The remaining sections, starting with the <a class="reference internal" href="email.compat32-message.html#py:class:email.message.Message"><code class="xref py class docutils literal">Message</code></a>
 class, cover the legacy <a class="reference internal" href="email.policy.html#py:data:email.policy.compat32"><code class="xref py data docutils literal">compat32</code></a> API that deals much more
 directly with the details of how email messages are represented.  The
 <a class="reference internal" href="email.policy.html#py:data:email.policy.compat32"><code class="xref py data docutils literal">compat32</code></a> API does <em>not</em> hide the details of the RFCs from
@@ -525,7 +525,7 @@ compatibility reasons.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p>Docs reorganized and rewritten to promote the new
-<a class="reference internal" href="email.message.html#py:class:email.message.emailmessage"><code class="xref py class docutils literal">EmailMessage</code></a>/<a class="reference internal" href="email.policy.html#py:class:email.policy.emailpolicy"><code class="xref py class docutils literal">EmailPolicy</code></a>
+<a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a>/<a class="reference internal" href="email.policy.html#py:class:email.policy.EmailPolicy"><code class="xref py class docutils literal">EmailPolicy</code></a>
 API.</p>
 </div>
 <p>Contents of the <a class="reference internal" href="email.html#py:module:email" title="email: Package supporting the parsing, manipulating, and generating email messages."><code class="xref py module docutils literal">email</code></a> package documentation:</p>

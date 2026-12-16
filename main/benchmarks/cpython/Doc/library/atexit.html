@@ -448,7 +448,7 @@ last in, first out order.  The assumption is that lower level modules will
 normally be imported before higher level modules and thus must be cleaned up
 later.</p>
 <p>If an exception is raised during execution of the exit handlers, a traceback is
-printed (unless <a class="reference internal" href="exceptions.html#py:exception:systemexit"><code class="xref py exception docutils literal">SystemExit</code></a> is raised) and the exception information is
+printed (unless <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> is raised) and the exception information is
 saved.  After all exit handlers have had a chance to run, the last exception to
 be raised is re-raised.</p>
 <p>This function returns <em>func</em>, which makes it possible to use it as a
@@ -464,7 +464,7 @@ crashes rather than clean shutdown.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p>Attempts to start a new thread or <a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">os.fork</code></a> a new process
-in a registered function now leads to <a class="reference internal" href="exceptions.html#py:exception:runtimeerror"><code class="xref py exception docutils literal">RuntimeError</code></a>.</p>
+in a registered function now leads to <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a>.</p>
 </div>
 </dd>
 </dl>

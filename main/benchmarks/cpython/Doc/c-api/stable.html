@@ -237,7 +237,7 @@ but will need to be compiled separately for 3.9.x and 3.11.x.</p>
 a deprecation period. It is marked by the <code>PyUnstable</code> prefix in names.</p>
 </li>
 <li><p><a href="stable.html#limited-c-api">Limited API</a>, is compatible across several minor releases.
-When <a class="reference internal" href="stable.html#c:macro:py_limited_api"><code class="xref c macro docutils literal">Py_LIMITED_API</code></a> is defined, only this subset is exposed
+When <a class="reference internal" href="stable.html#c:macro:Py_LIMITED_API"><code class="xref c macro docutils literal">Py_LIMITED_API</code></a> is defined, only this subset is exposed
 from <code>Python.h</code>.</p>
 </li>
 </ul>
@@ -269,10 +269,10 @@ Extensions that only use the Limited API can be
 compiled once and be loaded on multiple versions of Python.
 Contents of the Limited API are <a href="stable.html#limited-api-list">listed below</a>.</p>
 <dl class="c macro">
-  <dt id="c:macro:py_limited_api"><code class="sig-name">Py_LIMITED_API</code></dt>
+  <dt id="c:macro:Py_LIMITED_API"><code class="sig-name">Py_LIMITED_API</code></dt>
   <dd><p>Define this macro before including <code>Python.h</code> to opt in to only use
 the Limited API, and to select the Limited API version.</p>
-<p>Define <code>Py_LIMITED_API</code> to the value of <a class="reference internal" href="apiabiversion.html#c:macro:py_version_hex"><code class="xref c macro docutils literal">PY_VERSION_HEX</code></a>
+<p>Define <code>Py_LIMITED_API</code> to the value of <a class="reference internal" href="apiabiversion.html#c:macro:PY_VERSION_HEX"><code class="xref c macro docutils literal">PY_VERSION_HEX</code></a>
 corresponding to the lowest Python version your extension supports.
 The extension will be ABI-compatible with all Python 3 releases
 from the specified one onward, and can use Limited API introduced up to that
@@ -313,8 +313,8 @@ use the C preprocessor.</p>
 <h3 id="limited-api-scope-and-performance">Limited API Scope and Performance</h3>
 <p>The goal for the Limited API is to allow everything that is possible with the
 full C API, but possibly with a performance penalty.</p>
-<p>For example, while <a class="reference internal" href="list.html#c:function:pylist_getitem"><code class="xref c function docutils literal">PyList_GetItem</code></a> is available, its “unsafe” macro
-variant <a class="reference internal" href="list.html#c:function:pylist_get_item"><code class="xref c function docutils literal">PyList_GET_ITEM</code></a> is not.
+<p>For example, while <a class="reference internal" href="list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem</code></a> is available, its “unsafe” macro
+variant <a class="reference internal" href="list.html#c:function:PyList_GET_ITEM"><code class="xref c function docutils literal">PyList_GET_ITEM</code></a> is not.
 The macro can be faster because it can rely on version-specific implementation
 details of the list object.</p>
 <p>Without <code>Py_LIMITED_API</code> defined, some C API functions are inlined or

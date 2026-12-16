@@ -1368,8 +1368,8 @@ environment variables, and also ignore <a class="reference internal" href="../li
 listed.</p>
 </li>
 <li><p>If you are loading :file:`python3.dll` or :file:`python37.dll` in your own
-executable, explicitly set <a class="reference internal" href="../c-api/init_config.html#c:member:pyconfig.module_search_paths"><code class="xref c member docutils literal">PyConfig.module_search_paths</code></a> before
-<a class="reference internal" href="../c-api/init.html#c:function:py_initializefromconfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a>.</p>
+executable, explicitly set <a class="reference internal" href="../c-api/init_config.html#c:member:PyConfig.module_search_paths"><code class="xref c member docutils literal">PyConfig.module_search_paths</code></a> before
+<a class="reference internal" href="../c-api/init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a>.</p>
 </li>
 <li><p>Clear and/or overwrite :envvar:`PYTHONPATH` and set :envvar:`PYTHONHOME`
 before launching :file:`python.exe` from your application.</p>
@@ -1399,7 +1399,7 @@ to the executable.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.6:</span></p>
 <p>Modules specified in the registry under <code>Modules</code> (not <code>PythonPath</code>)
-may be imported by <a class="reference internal" href="../library/importlib.html#py:class:importlib.machinery.windowsregistryfinder"><code class="xref py class docutils literal">importlib.machinery.WindowsRegistryFinder</code></a>.
+may be imported by <a class="reference internal" href="../library/importlib.html#py:class:importlib.machinery.WindowsRegistryFinder"><code class="xref py class docutils literal">importlib.machinery.WindowsRegistryFinder</code></a>.
 This finder is enabled on Windows in 3.6.0 and earlier, but may need to
 be explicitly added to <a class="reference internal" href="../library/sys.html#py:data:sys.meta_path"><code class="xref py data docutils literal">sys.meta_path</code></a> in the future.</p>
 </div>

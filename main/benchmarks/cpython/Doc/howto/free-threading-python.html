@@ -307,7 +307,7 @@ community-maintained installation guide for installing free-threaded Python.</p>
 <p>When building CPython from source, the <a class="reference internal" href="../using/configure.html#std:cmdoption:--disable-gil"><code class="xref std cmdoption docutils literal">--disable-gil</code></a> configure option
 should be used to build a free-threaded Python interpreter.</p>
 <h2 id="identifying-free-threaded-python">Identifying free-threaded Python</h2>
-<p>To check if the current interpreter supports free-threading, <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-v"><code class="xref std cmdoption docutils literal">python -VV</code></a>
+<p>To check if the current interpreter supports free-threading, <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-V"><code class="xref std cmdoption docutils literal">python -VV</code></a>
 and <a class="reference internal" href="../library/sys.html#py:data:sys.version"><code class="xref py data docutils literal">sys.version</code></a> contain "free-threading build".
 The new <a class="reference internal" href="../library/sys.html#py:function:sys._is_gil_enabled"><code class="xref py function docutils literal">sys._is_gil_enabled</code></a> function can be used to check whether
 the GIL is actually disabled in the running process.</p>
@@ -341,7 +341,7 @@ as a description of the current implementation, not a guarantee of current or
 future behavior.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>It's recommended to use the <a class="reference internal" href="../library/threading.html#py:class:threading.lock"><code class="xref py class docutils literal">threading.Lock</code></a> or other synchronization
+<p>It's recommended to use the <a class="reference internal" href="../library/threading.html#py:class:threading.Lock"><code class="xref py class docutils literal">threading.Lock</code></a> or other synchronization
 primitives instead of relying on the internal locks of built-in types, when
 possible.</p>
 </div>
@@ -380,11 +380,11 @@ build.</p>
 <h3 id="context-variables">Context variables</h3>
 <p>In the free-threaded build, the flag <a href="#" class="broken-link"><code class="xref py data docutils literal">thread_inherit_context</code></a>
 is set to true by default which causes threads created with
-<a class="reference internal" href="../library/threading.html#py:class:threading.thread"><code class="xref py class docutils literal">threading.Thread</code></a> to start with a copy of the
-<a class="reference internal" href="../library/contextvars.html#py:class:contextvars.context"><code class="xref py class docutils literal">Context()</code></a> of the caller of
-<a class="reference internal" href="../library/threading.html#py:method:threading.thread.start"><code class="xref py method docutils literal">start</code></a>.  In the default GIL-enabled build, the flag
+<a class="reference internal" href="../library/threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">threading.Thread</code></a> to start with a copy of the
+<a class="reference internal" href="../library/contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">Context()</code></a> of the caller of
+<a class="reference internal" href="../library/threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">start</code></a>.  In the default GIL-enabled build, the flag
 defaults to false so threads start with an
-empty <a class="reference internal" href="../library/contextvars.html#py:class:contextvars.context"><code class="xref py class docutils literal">Context()</code></a>.</p>
+empty <a class="reference internal" href="../library/contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">Context()</code></a>.</p>
 <h3 id="warning-filters">Warning filters</h3>
 <p>In the free-threaded build, the flag <a href="#" class="broken-link"><code class="xref py data docutils literal">context_aware_warnings</code></a>
 is set to true by default.  In the default GIL-enabled build, the flag defaults

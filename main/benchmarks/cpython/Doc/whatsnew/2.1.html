@@ -349,7 +349,7 @@ nested recursive function definition doesn't work:</p>
 <span class="hl-source hl-python">        <span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">g</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span>
 <span class="hl-source hl-python">    <span class="hl-constant hl-language hl-python">...</span></span></pre></div>
-<p>The function <code class="xref py function docutils literal">g</code> will always raise a <a class="reference internal" href="../library/exceptions.html#py:exception:nameerror"><code class="xref py exception docutils literal">NameError</code></a> exception, because
+<p>The function <code class="xref py function docutils literal">g</code> will always raise a <a class="reference internal" href="../library/exceptions.html#py:exception:NameError"><code class="xref py exception docutils literal">NameError</code></a> exception, because
 the binding of the name <code>g</code> isn't in either its local namespace or in the
 module-level namespace.  This isn't much of a problem in practice (how often do
 you recursively define interior functions like this?), but this also made using
@@ -388,7 +388,7 @@ module import *</code> and <code>exec</code> make it impossible for the compiler
 figure this out, because they add names to the local namespace that are
 unknowable at compile time. Therefore, if a function contains function
 definitions or :keyword:`lambda` expressions with free variables, the compiler
-will flag this by raising a <a class="reference internal" href="../library/exceptions.html#py:exception:syntaxerror"><code class="xref py exception docutils literal">SyntaxError</code></a> exception.</p>
+will flag this by raising a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> exception.</p>
 <p>To make the preceding explanation a bit clearer, here's an example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span>
@@ -573,7 +573,7 @@ now.  The warning can be suppressed by calling :</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                        <span class="hl-variable hl-parameter hl-python">category</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">DeprecationWarning</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                        <span class="hl-variable hl-parameter hl-python">module</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">__main__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>This adds a filter that will apply only to warnings of the class
-<a class="reference internal" href="../library/exceptions.html#py:exception:deprecationwarning"><code class="xref py class docutils literal">DeprecationWarning</code></a> triggered in the <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> module, and applies
+<a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py class docutils literal">DeprecationWarning</code></a> triggered in the <a class="reference internal" href="../library/__main__.html#py:module:__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py module docutils literal">__main__</code></a> module, and applies
 a regular expression to only match the message about the <code class="xref py module docutils literal">regex</code> module
 being deprecated, and will cause such warnings to be ignored.  Warnings can also
 be printed only once, printed every time the offending code is executed, or
@@ -745,7 +745,7 @@ distinguish the filenames <code>FILE.PY</code> and <code>file.py</code>, even th
 the file's name  in its original case (they're case-preserving, too).</p>
 <p>In Python 2.1, the :keyword:`import` statement will work to simulate case-sensitivity
 on case-insensitive platforms.  Python will now search for the first
-case-sensitive match by default, raising an <a class="reference internal" href="../library/exceptions.html#py:exception:importerror"><code class="xref py exception docutils literal">ImportError</code></a> if no such file
+case-sensitive match by default, raising an <a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> if no such file
 is found, so <code>import file</code> will not import a module named <code>FILE.PY</code>.
 Case-insensitive matching can be requested by setting the :envvar:`PYTHONCASEOK`
 environment variable before starting the Python interpreter.</p>
@@ -791,9 +791,9 @@ If the slot function is passed a type it can't handle, it can indicate the
 failure by returning a reference to the <code>Py_NotImplemented</code> singleton value.
 The numeric functions of the other type will then be tried, and perhaps they can
 handle the operation; if the other type also returns <code>Py_NotImplemented</code>, then
-a <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> will be raised.  Numeric methods written in Python can also
+a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> will be raised.  Numeric methods written in Python can also
 return <code>Py_NotImplemented</code>, causing the interpreter to act as if the method
-did not exist (perhaps raising a <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>, perhaps trying another
+did not exist (perhaps raising a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>, perhaps trying another
 object's numeric methods).</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -875,7 +875,7 @@ unit testing framework inspired by JUnit, which was in turn an adaptation of
 Kent Beck's Smalltalk testing framework.  See https://pyunit.sourceforge.net/ for
 more information about PyUnit.</p>
 </li>
-<li><p>The <a class="reference internal" href="../library/difflib.html#py:module:difflib" title="difflib: Helpers for computing differences between objects."><code class="xref py module docutils literal">difflib</code></a> module contains a class, <a class="reference internal" href="../library/difflib.html#py:class:difflib.sequencematcher"><code class="xref py class docutils literal">SequenceMatcher</code></a>, which
+<li><p>The <a class="reference internal" href="../library/difflib.html#py:module:difflib" title="difflib: Helpers for computing differences between objects."><code class="xref py module docutils literal">difflib</code></a> module contains a class, <a class="reference internal" href="../library/difflib.html#py:class:difflib.SequenceMatcher"><code class="xref py class docutils literal">SequenceMatcher</code></a>, which
 compares two sequences and computes the changes required to transform one
 sequence into the other.  For example, this module can be used to write a tool
 similar to the Unix <strong class="program">diff</strong> program, and in fact the sample program
@@ -958,8 +958,8 @@ previously been just aliases for the C library's <a href="#" class="broken-link"
 error wouldn't be noticeable.  When the object allocator is enabled, these
 functions aren't aliases of <code class="xref c function docutils literal">malloc</code> and <code class="xref c function docutils literal">free</code> any more, and
 calling the wrong function to free memory will get you a core dump.  For
-example, if memory was allocated using <a class="reference internal" href="../c-api/memory.html#c:macro:pymem_new"><code class="xref c macro docutils literal">PyMem_New</code></a>, it has to be freed
-using <a class="reference internal" href="../c-api/memory.html#c:function:pymem_del"><code class="xref c function docutils literal">PyMem_Del</code></a>, not <code class="xref c function docutils literal">free</code>.  A few modules included with Python
+example, if memory was allocated using <a class="reference internal" href="../c-api/memory.html#c:macro:PyMem_New"><code class="xref c macro docutils literal">PyMem_New</code></a>, it has to be freed
+using <a class="reference internal" href="../c-api/memory.html#c:function:PyMem_Del"><code class="xref c function docutils literal">PyMem_Del</code></a>, not <code class="xref c function docutils literal">free</code>.  A few modules included with Python
 fell afoul of this and had to be fixed; doubtless there are more third-party
 modules that will have the same problem.</p>
 <p>The object allocator was contributed by Vladimir Marangozov.</p>
@@ -1020,7 +1020,7 @@ filename and line number of the error, a pleasant side effect of the compiler
 reorganization done by Jeremy Hylton.</p>
 </li>
 <li><p>C extensions which import other modules have been changed to use
-<a class="reference internal" href="../c-api/import.html#c:function:pyimport_importmodule"><code class="xref c function docutils literal">PyImport_ImportModule</code></a>, which means that they will use any import hooks
+<a class="reference internal" href="../c-api/import.html#c:function:PyImport_ImportModule"><code class="xref c function docutils literal">PyImport_ImportModule</code></a>, which means that they will use any import hooks
 that have been installed.  This is also encouraged for third-party extensions
 that need to import some other module from C code.</p>
 </li>

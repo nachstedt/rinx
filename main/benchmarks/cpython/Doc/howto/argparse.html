@@ -765,13 +765,13 @@ foo</pre></div>
 </div>
 <p>Here is what's happening:</p>
 <ul>
-<li><p>We've added the <a class="reference internal" href="../library/argparse.html#py:method:argparse.argumentparser.add_argument"><code class="xref py method docutils literal">add_argument</code></a> method, which is what we use to specify
+<li><p>We've added the <a class="reference internal" href="../library/argparse.html#py:method:argparse.ArgumentParser.add_argument"><code class="xref py method docutils literal">add_argument</code></a> method, which is what we use to specify
 which command-line options the program is willing to accept. In this case,
 I've named it <code>echo</code> so that it's in line with its function.</p>
 </li>
 <li><p>Calling our program now requires us to specify an option.</p>
 </li>
-<li><p>The <a class="reference internal" href="../library/argparse.html#py:method:argparse.argumentparser.parse_args"><code class="xref py method docutils literal">parse_args</code></a> method actually returns some data from the
+<li><p>The <a class="reference internal" href="../library/argparse.html#py:method:argparse.ArgumentParser.parse_args"><code class="xref py method docutils literal">parse_args</code></a> method actually returns some data from the
 options specified, in this case, <code>echo</code>.</p>
 </li>
 <li><p>The variable is some form of 'magic' that <a class="reference internal" href="../library/argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a> performs for free
@@ -1178,7 +1178,7 @@ We've set it to <code>0</code> in order to make it comparable to the other int v
 Remember that by default,
 if an optional argument isn't specified,
 it gets the <code>None</code> value, and that cannot be compared to an int value
-(hence the <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception).</p>
+(hence the <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception).</p>
 <p>And:</p>
 <div class="highlight-shell-session notranslate">
 <div class="highlight hl-code"><pre>
@@ -1255,7 +1255,7 @@ Running 'prog.py'
 <a id="specifying-ambiguous-arguments"></a>
 <h3 id="specifying-ambiguous-arguments">Specifying ambiguous arguments</h3>
 <p>When there is ambiguity in deciding whether an argument is positional or for an
-argument, <code>--</code> can be used to tell <a class="reference internal" href="../library/argparse.html#py:method:argparse.argumentparser.parse_args"><code class="xref py method docutils literal">parse_args</code></a> that
+argument, <code>--</code> can be used to tell <a class="reference internal" href="../library/argparse.html#py:method:argparse.ArgumentParser.parse_args"><code class="xref py method docutils literal">parse_args</code></a> that
 everything after that is a positional argument:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">parser</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">argparse</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ArgumentParser</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">prog</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">PROG<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1280,8 +1280,8 @@ everything after that is a positional argument:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Namespace</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">args</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">2<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">3<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">n</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">1<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="conflicting-options">Conflicting options</h3>
 <p>So far, we have been working with two methods of an
-<a class="reference internal" href="../library/argparse.html#py:class:argparse.argumentparser"><code class="xref py class docutils literal">argparse.ArgumentParser</code></a> instance. Let's introduce a third one,
-<a class="reference internal" href="../library/argparse.html#py:method:argparse.argumentparser.add_mutually_exclusive_group"><code class="xref py method docutils literal">add_mutually_exclusive_group</code></a>. It allows for us to specify options that
+<a class="reference internal" href="../library/argparse.html#py:class:argparse.ArgumentParser"><code class="xref py class docutils literal">argparse.ArgumentParser</code></a> instance. Let's introduce a third one,
+<a class="reference internal" href="../library/argparse.html#py:method:argparse.ArgumentParser.add_mutually_exclusive_group"><code class="xref py method docutils literal">add_mutually_exclusive_group</code></a>. It allows for us to specify options that
 conflict with each other. Let's also change the rest of the program so that
 the new functionality makes more sense:
 we'll introduce the <code>--quiet</code> option,
@@ -1409,7 +1409,7 @@ translated messages.</p>
 <h2 id="custom-type-converters">Custom type converters</h2>
 <p>The <a class="reference internal" href="../library/argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a> module allows you to specify custom type converters for
 your command-line arguments. This allows you to modify user input before it's
-stored in the <a class="reference internal" href="../library/argparse.html#py:class:argparse.namespace"><code class="xref py class docutils literal">argparse.Namespace</code></a>. This can be useful when you need to
+stored in the <a class="reference internal" href="../library/argparse.html#py:class:argparse.Namespace"><code class="xref py class docutils literal">argparse.Namespace</code></a>. This can be useful when you need to
 pre-process the input before it is used in your program.</p>
 <p>When using a custom type converter, you can use any callable that takes a
 single string argument (the argument value) and returns the converted value.

@@ -305,9 +305,9 @@ developer ascribes to the event; the importance can also be called the <em>level
 or <em>severity</em>.</p>
 <h3 id="when-to-use-logging">When to use logging</h3>
 <p>You can access logging functionality by creating a logger via <code>logger =
-getLogger(__name__)</code>, and then calling the logger's <a class="reference internal" href="../library/logging.html#py:method:logging.logger.debug"><code class="xref py method docutils literal">debug</code></a>,
-<a class="reference internal" href="../library/logging.html#py:method:logging.logger.info"><code class="xref py method docutils literal">info</code></a>, <a class="reference internal" href="../library/logging.html#py:method:logging.logger.warning"><code class="xref py method docutils literal">warning</code></a>, <a class="reference internal" href="../library/logging.html#py:method:logging.logger.error"><code class="xref py method docutils literal">error</code></a> and
-<a class="reference internal" href="../library/logging.html#py:method:logging.logger.critical"><code class="xref py method docutils literal">critical</code></a> methods. To determine when to use logging, and to see
+getLogger(__name__)</code>, and then calling the logger's <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">debug</code></a>,
+<a class="reference internal" href="../library/logging.html#py:method:logging.Logger.info"><code class="xref py method docutils literal">info</code></a>, <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.warning"><code class="xref py method docutils literal">warning</code></a>, <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.error"><code class="xref py method docutils literal">error</code></a> and
+<a class="reference internal" href="../library/logging.html#py:method:logging.Logger.critical"><code class="xref py method docutils literal">critical</code></a> methods. To determine when to use logging, and to see
 which logger methods to use when, see the table below. It states, for each of a
 set of common tasks, the best tool to use for that task.</p>
 <table>
@@ -334,8 +334,8 @@ normal operation of a program (e.g.
 for status monitoring or fault
 investigation)</p>
 </td>
-<td><p>A logger's <a class="reference internal" href="../library/logging.html#py:method:logging.logger.info"><code class="xref py method docutils literal">info</code></a> (or
-<a class="reference internal" href="../library/logging.html#py:method:logging.logger.debug"><code class="xref py method docutils literal">debug</code></a> method for very
+<td><p>A logger's <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.info"><code class="xref py method docutils literal">info</code></a> (or
+<a class="reference internal" href="../library/logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">debug</code></a> method for very
 detailed output for diagnostic
 purposes)</p>
 </td>
@@ -348,7 +348,7 @@ particular runtime event</p>
 code if the issue is avoidable and
 the client application should be
 modified to eliminate the warning</p>
-<p>A logger's <a class="reference internal" href="../library/logging.html#py:method:logging.logger.warning"><code class="xref py method docutils literal">warning</code></a>
+<p>A logger's <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.warning"><code class="xref py method docutils literal">warning</code></a>
 method if there is nothing the client
 application can do about the
 situation, but the event should still
@@ -368,9 +368,9 @@ without raising an exception (e.g.
 error handler in a long-running
 server process)</p>
 </td>
-<td><p>A logger's <a class="reference internal" href="../library/logging.html#py:method:logging.logger.error"><code class="xref py method docutils literal">error</code></a>,
-<a class="reference internal" href="../library/logging.html#py:method:logging.logger.exception"><code class="xref py method docutils literal">exception</code></a> or
-<a class="reference internal" href="../library/logging.html#py:method:logging.logger.critical"><code class="xref py method docutils literal">critical</code></a> method as
+<td><p>A logger's <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.error"><code class="xref py method docutils literal">error</code></a>,
+<a class="reference internal" href="../library/logging.html#py:method:logging.Logger.exception"><code class="xref py method docutils literal">exception</code></a> or
+<a class="reference internal" href="../library/logging.html#py:method:logging.Logger.critical"><code class="xref py method docutils literal">critical</code></a> method as
 appropriate for the specific error
 and application domain</p>
 </td>
@@ -459,7 +459,7 @@ that; formatting options will also be explained later.</p>
 <p>Notice that in this example, we use functions directly on the <code>logging</code>
 module, like <code>logging.debug</code>, rather than creating a logger and calling
 functions on it. These functions operate on the root logger, but can be useful
-as they will call <a class="reference internal" href="../library/logging.html#py:function:logging.basicconfig"><code class="xref py function docutils literal">basicConfig</code></a> for you if it has not been called yet, like in
+as they will call <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig</code></a> for you if it has not been called yet, like in
 this example.  In larger programs you'll usually want to control the logging
 configuration explicitly however - so for that reason as well as others, it's
 better to create loggers and call their methods.</p>
@@ -504,7 +504,7 @@ threshold for tracking. In this case, because we set the threshold to
 <em>loglevel</em>, you can use:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">getattr</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loglevel</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">upper</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>to get the value which you'll pass to <a class="reference internal" href="../library/logging.html#py:function:logging.basicconfig"><code class="xref py function docutils literal">basicConfig</code></a> via the <em>level</em>
+<p>to get the value which you'll pass to <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig</code></a> via the <em>level</em>
 argument. You may want to error check any user input value, perhaps as in the
 following example:</p>
 <div class="highlight hl-code"><pre>
@@ -518,8 +518,8 @@ following example:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">isinstance</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">numeric_level</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">int</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-keyword hl-control hl-flow hl-raise hl-python">raise</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-exception hl-python">ValueError</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Invalid log level: <span class="hl-constant hl-other hl-placeholder hl-python">%s</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">%</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loglevel</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">basicConfig</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">level</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">numeric_level</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-language hl-python">...</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>The call to <a class="reference internal" href="../library/logging.html#py:function:logging.basicconfig"><code class="xref py function docutils literal">basicConfig</code></a> should come <em>before</em> any calls to a logger's
-methods such as <a class="reference internal" href="../library/logging.html#py:method:logging.logger.debug"><code class="xref py method docutils literal">debug</code></a>, <a class="reference internal" href="../library/logging.html#py:method:logging.logger.info"><code class="xref py method docutils literal">info</code></a>, etc. Otherwise,
+<p>The call to <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig</code></a> should come <em>before</em> any calls to a logger's
+methods such as <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">debug</code></a>, <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.info"><code class="xref py method docutils literal">info</code></a>, etc. Otherwise,
 that logging event may not be handled in the desired manner.</p>
 <p>If you run the above script several times, the messages from successive runs
 are appended to the file <em>example.log</em>. If you want each run to start afresh,
@@ -543,7 +543,7 @@ WARNING:root:Look before you leap!</pre></div>
 <p>As you can see, merging of variable data into the event description message
 uses the old, %-style of string formatting. This is for backwards
 compatibility: the logging package pre-dates newer formatting options such as
-<a class="reference internal" href="../library/stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format</code></a> and <a class="reference internal" href="../library/string.html#py:class:string.template"><code class="xref py class docutils literal">string.Template</code></a>. These newer formatting
+<a class="reference internal" href="../library/stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format</code></a> and <a class="reference internal" href="../library/string.html#py:class:string.Template"><code class="xref py class docutils literal">string.Template</code></a>. These newer formatting
 options <em>are</em> supported, but exploring them is outside the scope of this
 tutorial: see <a href="logging-cookbook.html#formatting-styles">Using particular formatting styles throughout your application</a> for more information.</p>
 <h3 id="changing-the-format-of-displayed-messages">Changing the format of displayed messages</h3>
@@ -625,8 +625,8 @@ to output.</p>
 </li>
 </ul>
 <p>Log event information is passed between loggers, handlers, filters and
-formatters in a <a class="reference internal" href="../library/logging.html#py:class:logging.logrecord"><code class="xref py class docutils literal">LogRecord</code></a> instance.</p>
-<p>Logging is performed by calling methods on instances of the <a class="reference internal" href="../library/logging.html#py:class:logging.logger"><code class="xref py class docutils literal">Logger</code></a>
+formatters in a <a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> instance.</p>
+<p>Logging is performed by calling methods on instances of the <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a>
 class (hereafter called :dfn:`loggers`). Each instance has a name, and they are
 conceptually arranged in a namespace hierarchy using dots (periods) as
 separators. For example, a logger named 'scan' is the parent of loggers
@@ -650,18 +650,18 @@ mechanisms such as syslog or the Windows NT event log. Destinations are served
 by :dfn:`handler` classes. You can create your own log destination class if
 you have special requirements not met by any of the built-in handler classes.</p>
 <p>By default, no destination is set for any logging messages. You can specify
-a destination (such as console or file) by using <a class="reference internal" href="../library/logging.html#py:function:logging.basicconfig"><code class="xref py function docutils literal">basicConfig</code></a> as in the
+a destination (such as console or file) by using <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig</code></a> as in the
 tutorial examples. If you call the functions  <a class="reference internal" href="../library/logging.html#py:function:logging.debug"><code class="xref py function docutils literal">debug</code></a>, <a class="reference internal" href="../library/logging.html#py:function:logging.info"><code class="xref py function docutils literal">info</code></a>,
 <a class="reference internal" href="../library/logging.html#py:function:logging.warning"><code class="xref py function docutils literal">warning</code></a>, <a class="reference internal" href="../library/logging.html#py:function:logging.error"><code class="xref py function docutils literal">error</code></a> and <a class="reference internal" href="../library/logging.html#py:function:logging.critical"><code class="xref py function docutils literal">critical</code></a>, they will check to see
 if no destination is set; and if one is not set, they will set a destination
 of the console (<code>sys.stderr</code>) and a default format for the displayed
 message before delegating to the root logger to do the actual message output.</p>
-<p>The default format set by <a class="reference internal" href="../library/logging.html#py:function:logging.basicconfig"><code class="xref py function docutils literal">basicConfig</code></a> for messages is:</p>
+<p>The default format set by <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig</code></a> for messages is:</p>
 <div class="highlight-none notranslate">
 <div class="highlight hl-code"><pre>
 severity:logger name:message</pre></div>
 </div>
-<p>You can change this by passing a format string to <a class="reference internal" href="../library/logging.html#py:function:logging.basicconfig"><code class="xref py function docutils literal">basicConfig</code></a> with the
+<p>You can change this by passing a format string to <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig</code></a> with the
 <em>format</em> keyword argument. For all options regarding how a format string is
 constructed, see <a href="../library/logging.html#formatter-objects">Formatter Objects</a>.</p>
 <h3 id="logging-flow">Logging Flow</h3>
@@ -721,7 +721,7 @@ following diagram.</p>
    &lt;/script&gt;</pre>
 </div>
 <h3 id="loggers">Loggers</h3>
-<p><a class="reference internal" href="../library/logging.html#py:class:logging.logger"><code class="xref py class docutils literal">Logger</code></a> objects have a threefold job.  First, they expose several
+<p><a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> objects have a threefold job.  First, they expose several
 methods to application code so that applications can log messages at runtime.
 Second, logger objects determine which log messages to act upon based upon
 severity (the default filtering facility) or filter objects.  Third, logger
@@ -730,17 +730,17 @@ objects pass along relevant log messages to all interested log handlers.</p>
 configuration and message sending.</p>
 <p>These are the most common configuration methods:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.logger.setlevel"><code class="xref py method docutils literal">Logger.setLevel</code></a> specifies the lowest-severity log message a logger
+<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.Logger.setLevel"><code class="xref py method docutils literal">Logger.setLevel</code></a> specifies the lowest-severity log message a logger
 will handle, where debug is the lowest built-in severity level and critical
 is the highest built-in severity.  For example, if the severity level is
 INFO, the logger will handle only INFO, WARNING, ERROR, and CRITICAL messages
 and will ignore DEBUG messages.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.logger.addhandler"><code class="xref py method docutils literal">Logger.addHandler</code></a> and <a class="reference internal" href="../library/logging.html#py:method:logging.logger.removehandler"><code class="xref py method docutils literal">Logger.removeHandler</code></a> add and remove
+<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.Logger.addHandler"><code class="xref py method docutils literal">Logger.addHandler</code></a> and <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.removeHandler"><code class="xref py method docutils literal">Logger.removeHandler</code></a> add and remove
 handler objects from the logger object.  Handlers are covered in more detail
 in <a href="logging.html#handler-basic">Handlers</a>.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.logger.addfilter"><code class="xref py method docutils literal">Logger.addFilter</code></a> and <a class="reference internal" href="../library/logging.html#py:method:logging.logger.removefilter"><code class="xref py method docutils literal">Logger.removeFilter</code></a> add and remove filter
+<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.Logger.addFilter"><code class="xref py method docutils literal">Logger.addFilter</code></a> and <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.removeFilter"><code class="xref py method docutils literal">Logger.removeFilter</code></a> add and remove filter
 objects from the logger object.  Filters are covered in more detail in
 <a href="../library/logging.html#filter">Filter Objects</a>.</p>
 </li>
@@ -749,8 +749,8 @@ objects from the logger object.  Filters are covered in more detail in
 last two paragraphs in this section.</p>
 <p>With the logger object configured, the following methods create log messages:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.logger.debug"><code class="xref py method docutils literal">Logger.debug</code></a>, <a class="reference internal" href="../library/logging.html#py:method:logging.logger.info"><code class="xref py method docutils literal">Logger.info</code></a>, <a class="reference internal" href="../library/logging.html#py:method:logging.logger.warning"><code class="xref py method docutils literal">Logger.warning</code></a>,
-<a class="reference internal" href="../library/logging.html#py:method:logging.logger.error"><code class="xref py method docutils literal">Logger.error</code></a>, and <a class="reference internal" href="../library/logging.html#py:method:logging.logger.critical"><code class="xref py method docutils literal">Logger.critical</code></a> all create log records with
+<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.Logger.debug"><code class="xref py method docutils literal">Logger.debug</code></a>, <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.info"><code class="xref py method docutils literal">Logger.info</code></a>, <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.warning"><code class="xref py method docutils literal">Logger.warning</code></a>,
+<a class="reference internal" href="../library/logging.html#py:method:logging.Logger.error"><code class="xref py method docutils literal">Logger.error</code></a>, and <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.critical"><code class="xref py method docutils literal">Logger.critical</code></a> all create log records with
 a message and a level that corresponds to their respective method names. The
 message is actually a format string, which may contain the standard string
 substitution syntax of <code>%s</code>, <code>%d</code>, <code>%f</code>, and so on.  The
@@ -759,18 +759,18 @@ substitution fields in the message.  With regard to <code>**kwargs</code>, the
 logging methods care only about a keyword of <code>exc_info</code> and use it to
 determine whether to log exception information.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.logger.exception"><code class="xref py method docutils literal">Logger.exception</code></a> creates a log message similar to
-<a class="reference internal" href="../library/logging.html#py:method:logging.logger.error"><code class="xref py method docutils literal">Logger.error</code></a>.  The difference is that <a class="reference internal" href="../library/logging.html#py:method:logging.logger.exception"><code class="xref py method docutils literal">Logger.exception</code></a> dumps a
+<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.Logger.exception"><code class="xref py method docutils literal">Logger.exception</code></a> creates a log message similar to
+<a class="reference internal" href="../library/logging.html#py:method:logging.Logger.error"><code class="xref py method docutils literal">Logger.error</code></a>.  The difference is that <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.exception"><code class="xref py method docutils literal">Logger.exception</code></a> dumps a
 stack trace along with it.  Call this method only from an exception handler.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.logger.log"><code class="xref py method docutils literal">Logger.log</code></a> takes a log level as an explicit argument.  This is a
+<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.Logger.log"><code class="xref py method docutils literal">Logger.log</code></a> takes a log level as an explicit argument.  This is a
 little more verbose for logging messages than using the log level convenience
 methods listed above, but this is how to log at custom log levels.</p>
 </li>
 </ul>
-<p><a class="reference internal" href="../library/logging.html#py:function:logging.getlogger"><code class="xref py function docutils literal">getLogger</code></a> returns a reference to a logger instance with the specified
+<p><a class="reference internal" href="../library/logging.html#py:function:logging.getLogger"><code class="xref py function docutils literal">getLogger</code></a> returns a reference to a logger instance with the specified
 name if it is provided, or <code>root</code> if not.  The names are period-separated
-hierarchical structures.  Multiple calls to <a class="reference internal" href="../library/logging.html#py:function:logging.getlogger"><code class="xref py function docutils literal">getLogger</code></a> with the same name
+hierarchical structures.  Multiple calls to <a class="reference internal" href="../library/logging.html#py:function:logging.getLogger"><code class="xref py function docutils literal">getLogger</code></a> with the same name
 will return a reference to the same logger object.  Loggers that are further
 down in the hierarchical list are children of loggers higher up in the list.
 For example, given a logger with a name of <code>foo</code>, loggers with names of
@@ -790,49 +790,49 @@ configure handlers for a top-level logger and create child loggers as needed.
 attribute of a logger to <code>False</code>.)</p>
 <a id="handler-basic"></a>
 <h3 id="handlers">Handlers</h3>
-<p><a class="reference internal" href="../library/logging.html#py:class:logging.handler"><code class="xref py class docutils literal">Handler</code></a> objects are responsible for dispatching the
+<p><a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> objects are responsible for dispatching the
 appropriate log messages (based on the log messages' severity) to the handler's
-specified destination.  <a class="reference internal" href="../library/logging.html#py:class:logging.logger"><code class="xref py class docutils literal">Logger</code></a> objects can add zero or more handler
-objects to themselves with an <a class="reference internal" href="../library/logging.html#py:method:logging.logger.addhandler"><code class="xref py method docutils literal">addHandler</code></a> method.  As an example
+specified destination.  <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> objects can add zero or more handler
+objects to themselves with an <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.addHandler"><code class="xref py method docutils literal">addHandler</code></a> method.  As an example
 scenario, an application may want to send all log messages to a log file, all
 log messages of error or higher to stdout, and all messages of critical to an
 email address. This scenario requires three individual handlers where each
 handler is responsible for sending messages of a specific severity to a specific
 location.</p>
 <p>The standard library includes quite a few handler types (see
-<a href="logging.html#useful-handlers">Useful Handlers</a>); the tutorials use mainly <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.streamhandler"><code class="xref py class docutils literal">StreamHandler</code></a> and
-<a class="reference internal" href="../library/logging.handlers.html#py:class:logging.filehandler"><code class="xref py class docutils literal">FileHandler</code></a> in its examples.</p>
+<a href="logging.html#useful-handlers">Useful Handlers</a>); the tutorials use mainly <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a> and
+<a class="reference internal" href="../library/logging.handlers.html#py:class:logging.FileHandler"><code class="xref py class docutils literal">FileHandler</code></a> in its examples.</p>
 <p>There are very few methods in a handler for application developers to concern
 themselves with.  The only handler methods that seem relevant for application
 developers who are using the built-in handler objects (that is, not creating
 custom handlers) are the following configuration methods:</p>
 <ul>
-<li><p>The <a class="reference internal" href="../library/logging.html#py:method:logging.handler.setlevel"><code class="xref py method docutils literal">setLevel</code></a> method, just as in logger objects, specifies the
+<li><p>The <a class="reference internal" href="../library/logging.html#py:method:logging.Handler.setLevel"><code class="xref py method docutils literal">setLevel</code></a> method, just as in logger objects, specifies the
 lowest severity that will be dispatched to the appropriate destination.  Why
-are there two <a class="reference internal" href="../library/logging.html#py:method:logging.handler.setlevel"><code class="xref py method docutils literal">setLevel</code></a> methods?  The level set in the logger
+are there two <a class="reference internal" href="../library/logging.html#py:method:logging.Handler.setLevel"><code class="xref py method docutils literal">setLevel</code></a> methods?  The level set in the logger
 determines which severity of messages it will pass to its handlers.  The level
 set in each handler determines which messages that handler will send on.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.handler.setformatter"><code class="xref py method docutils literal">setFormatter</code></a> selects a Formatter object for this handler to
+<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.Handler.setFormatter"><code class="xref py method docutils literal">setFormatter</code></a> selects a Formatter object for this handler to
 use.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.handler.addfilter"><code class="xref py method docutils literal">addFilter</code></a> and <a class="reference internal" href="../library/logging.html#py:method:logging.handler.removefilter"><code class="xref py method docutils literal">removeFilter</code></a> respectively
+<li><p><a class="reference internal" href="../library/logging.html#py:method:logging.Handler.addFilter"><code class="xref py method docutils literal">addFilter</code></a> and <a class="reference internal" href="../library/logging.html#py:method:logging.Handler.removeFilter"><code class="xref py method docutils literal">removeFilter</code></a> respectively
 configure and deconfigure filter objects on handlers.</p>
 </li>
 </ul>
 <p>Application code should not directly instantiate and use instances of
-<a class="reference internal" href="../library/logging.html#py:class:logging.handler"><code class="xref py class docutils literal">Handler</code></a>.  Instead, the <a class="reference internal" href="../library/logging.html#py:class:logging.handler"><code class="xref py class docutils literal">Handler</code></a> class is a base class that
+<a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a>.  Instead, the <a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> class is a base class that
 defines the interface that all handlers should have and establishes some
 default behavior that child classes can use (or override).</p>
 <h3 id="formatters">Formatters</h3>
 <p>Formatter objects configure the final order, structure, and contents of the log
-message.  Unlike the base <a class="reference internal" href="../library/logging.html#py:class:logging.handler"><code class="xref py class docutils literal">logging.Handler</code></a> class, application code may
+message.  Unlike the base <a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">logging.Handler</code></a> class, application code may
 instantiate formatter classes, although you could likely subclass the formatter
 if your application needs special behavior.  The constructor takes three
 optional arguments – a message format string, a date format string and a style
 indicator.</p>
 <dl class="py method">
-  <dt id="py:method:logging.logging.formatter.__init__"><code class="sig-name">logging.Formatter.__init__(fmt=None, datefmt=None, style='%')</code></dt>
+  <dt id="py:method:logging.logging.Formatter.__init__"><code class="sig-name">logging.Formatter.__init__(fmt=None, datefmt=None, style='%')</code></dt>
   <dd></dd>
 </dl>
 <p>If there is no message format string, the default is to use the
@@ -848,7 +848,7 @@ raw message.  If there is no date format string, the default date format is:</p>
 documented in <a href="../library/logging.html#logrecord-attributes">LogRecord attributes</a>. If the style is <code>'{'</code>, the message
 format string is assumed to be compatible with <a class="reference internal" href="../library/stdtypes.html#py:method:str.format"><code class="xref py method docutils literal">str.format</code></a> (using
 keyword arguments), while if the style is <code>'$'</code> then the message format string
-should conform to what is expected by <a class="reference internal" href="../library/string.html#py:method:string.template.substitute"><code class="xref py method docutils literal">string.Template.substitute</code></a>.</p>
+should conform to what is expected by <a class="reference internal" href="../library/string.html#py:method:string.Template.substitute"><code class="xref py method docutils literal">string.Template.substitute</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
 <p>Added the <code>style</code> parameter.</p>
@@ -871,11 +871,11 @@ Formatter class (to <code>time.gmtime</code> for GMT display).</p>
 <li><p>Creating loggers, handlers, and formatters explicitly using Python
 code that calls the configuration methods listed above.</p>
 </li>
-<li><p>Creating a logging config file and reading it using the <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.fileconfig"><code class="xref py function docutils literal">fileConfig</code></a>
+<li><p>Creating a logging config file and reading it using the <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a>
 function.</p>
 </li>
 <li><p>Creating a dictionary of configuration information and passing it
-to the <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.dictconfig"><code class="xref py function docutils literal">dictConfig</code></a> function.</p>
+to the <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> function.</p>
 </li>
 </ol>
 <p>For the reference documentation on the last two options, see
@@ -1015,14 +1015,14 @@ code approach, mainly separation of configuration and code and the ability of
 noncoders to easily modify the logging properties.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
-<p>The <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.fileconfig"><code class="xref py function docutils literal">fileConfig</code></a> function takes a default parameter,
+<p>The <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a> function takes a default parameter,
 <code>disable_existing_loggers</code>, which defaults to <code>True</code> for reasons of
 backward compatibility. This may or may not be what you want, since it
-will cause any non-root loggers existing before the <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.fileconfig"><code class="xref py function docutils literal">fileConfig</code></a>
+will cause any non-root loggers existing before the <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a>
 call to be disabled unless they (or an ancestor) are explicitly named in
 the configuration. Please refer to the reference documentation for more
 information, and specify <code>False</code> for this parameter if you wish.</p>
-<p>The dictionary passed to <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.dictconfig"><code class="xref py function docutils literal">dictConfig</code></a> can also specify a Boolean
+<p>The dictionary passed to <a class="reference internal" href="../library/logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> can also specify a Boolean
 value with key <code>disable_existing_loggers</code>, which if not specified
 explicitly in the dictionary also defaults to being interpreted as
 <code>True</code>. This leads to the logger-disabling behaviour described above,
@@ -1032,7 +1032,7 @@ explicitly with a value of <code>False</code>.</p>
 <p>Note that the class names referenced in config files need to be either relative
 to the logging module, or absolute values which can be resolved using normal
 import mechanisms. Thus, you could use either
-<a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.watchedfilehandler"><code class="xref py class docutils literal">WatchedFileHandler</code></a> (relative to the logging module) or
+<a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.WatchedFileHandler"><code class="xref py class docutils literal">WatchedFileHandler</code></a> (relative to the logging module) or
 <code>mypackage.mymodule.MyHandler</code> (for a class defined in package <code>mypackage</code>
 and module <code>mymodule</code>, where <code>mypackage</code> is available on the Python import
 path).</p>
@@ -1077,8 +1077,8 @@ the new dictionary-based approach:</p>
 where a logging event needs to be output, but no handlers can be found to
 output the event.</p>
 <p>The event is output using a 'handler of last resort', stored in
-<a class="reference internal" href="../library/logging.html#py:data:logging.lastresort"><code class="xref py data docutils literal">lastResort</code></a>. This internal handler is not associated with any
-logger, and acts like a <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.streamhandler"><code class="xref py class docutils literal">StreamHandler</code></a> which writes the
+<a class="reference internal" href="../library/logging.html#py:data:logging.lastResort"><code class="xref py data docutils literal">lastResort</code></a>. This internal handler is not associated with any
+logger, and acts like a <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a> which writes the
 event description message to the current value of <code>sys.stderr</code> (therefore
 respecting any redirections which may be in effect). No formatting is
 done on the message - just the bare event description message is printed.
@@ -1088,15 +1088,15 @@ greater severities will be output.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
 <p>For versions of Python prior to 3.2, the behaviour is as follows:</p>
 <ul>
-<li><p>If <a class="reference internal" href="../library/logging.html#py:data:logging.raiseexceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> is <code>False</code> (production mode), the event is
+<li><p>If <a class="reference internal" href="../library/logging.html#py:data:logging.raiseExceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> is <code>False</code> (production mode), the event is
 silently dropped.</p>
 </li>
-<li><p>If <a class="reference internal" href="../library/logging.html#py:data:logging.raiseexceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> is <code>True</code> (development mode), a message
+<li><p>If <a class="reference internal" href="../library/logging.html#py:data:logging.raiseExceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> is <code>True</code> (development mode), a message
 'No handlers could be found for logger X.Y.Z' is printed once.</p>
 </li>
 </ul>
 <p>To obtain the pre-3.2 behaviour,
-<a class="reference internal" href="../library/logging.html#py:data:logging.lastresort"><code class="xref py data docutils literal">lastResort</code></a> can be set to <code>None</code>.</p>
+<a class="reference internal" href="../library/logging.html#py:data:logging.lastResort"><code class="xref py data docutils literal">lastResort</code></a> can be set to <code>None</code>.</p>
 </div>
 <a id="library-config"></a>
 <h3 id="configuring-logging-for-a-library">Configuring Logging for a Library</h3>
@@ -1116,7 +1116,7 @@ that configuration will add some handlers, and if levels are suitably
 configured then logging calls made in library code will send output to those
 handlers, as normal.</p>
 <p>A do-nothing handler is included in the logging package:
-<a class="reference internal" href="../library/logging.handlers.html#py:class:logging.nullhandler"><code class="xref py class docutils literal">NullHandler</code></a> (since Python 3.1). An instance of this handler
+<a class="reference internal" href="../library/logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> (since Python 3.1). An instance of this handler
 could be added to the top-level logger of the logging namespace used by the
 library (<em>if</em> you want to prevent your library's logged events being output to
 <code>sys.stderr</code> in the absence of logging configuration). If all logging by a
@@ -1140,7 +1140,7 @@ your library as they wish.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>It is strongly advised that you <em>do not add any handlers other
-than</em> <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.nullhandler"><code class="xref py class docutils literal">NullHandler</code></a> <em>to your library's loggers</em>. This is
+than</em> <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> <em>to your library's loggers</em>. This is
 because the configuration of handlers is the prerogative of the application
 developer who uses your library. The application developer knows their
 target audience and what handlers are most appropriate for their
@@ -1208,27 +1208,27 @@ on a logger, the logger compares its own level with the level associated with
 the method call. If the logger's level is higher than the method call's, no
 logging message is actually generated. This is the basic mechanism controlling
 the verbosity of logging output.</p>
-<p>Logging messages are encoded as instances of the <a class="reference internal" href="../library/logging.html#py:class:logging.logrecord"><code class="xref py class docutils literal">LogRecord</code></a>
+<p>Logging messages are encoded as instances of the <a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a>
 class. When a logger decides to actually log an event, a
-<a class="reference internal" href="../library/logging.html#py:class:logging.logrecord"><code class="xref py class docutils literal">LogRecord</code></a> instance is created from the logging message.</p>
+<a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> instance is created from the logging message.</p>
 <p>Logging messages are subjected to a dispatch mechanism through the use of
-:dfn:`handlers`, which are instances of subclasses of the <a class="reference internal" href="../library/logging.html#py:class:logging.handler"><code class="xref py class docutils literal">Handler</code></a>
+:dfn:`handlers`, which are instances of subclasses of the <a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a>
 class. Handlers are responsible for ensuring that a logged message (in the form
-of a <a class="reference internal" href="../library/logging.html#py:class:logging.logrecord"><code class="xref py class docutils literal">LogRecord</code></a>) ends up in a particular location (or set of locations)
+of a <a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a>) ends up in a particular location (or set of locations)
 which is useful for the target audience for that message (such as end users,
 support desk staff, system administrators, developers). Handlers are passed
-<a class="reference internal" href="../library/logging.html#py:class:logging.logrecord"><code class="xref py class docutils literal">LogRecord</code></a> instances intended for particular destinations. Each logger
+<a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> instances intended for particular destinations. Each logger
 can have zero, one or more handlers associated with it (via the
-<a class="reference internal" href="../library/logging.html#py:method:logging.logger.addhandler"><code class="xref py method docutils literal">addHandler</code></a> method of <a class="reference internal" href="../library/logging.html#py:class:logging.logger"><code class="xref py class docutils literal">Logger</code></a>). In addition to any
+<a class="reference internal" href="../library/logging.html#py:method:logging.Logger.addHandler"><code class="xref py method docutils literal">addHandler</code></a> method of <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a>). In addition to any
 handlers directly associated with a logger, <em>all handlers associated with all
 ancestors of the logger</em> are called to dispatch the message (unless the
 <em>propagate</em> flag for a logger is set to a false value, at which point the
 passing to ancestor handlers stops).</p>
 <p>Just as for loggers, handlers can have levels associated with them. A handler's
 level acts as a filter in the same way as a logger's level does. If a handler
-decides to actually dispatch an event, the <a class="reference internal" href="../library/logging.html#py:method:logging.handler.emit"><code class="xref py method docutils literal">emit</code></a> method is used
+decides to actually dispatch an event, the <a class="reference internal" href="../library/logging.html#py:method:logging.Handler.emit"><code class="xref py method docutils literal">emit</code></a> method is used
 to send the message to its destination. Most user-defined subclasses of
-<a class="reference internal" href="../library/logging.html#py:class:logging.handler"><code class="xref py class docutils literal">Handler</code></a> will need to override this <a class="reference internal" href="../library/logging.html#py:method:logging.handler.emit"><code class="xref py method docutils literal">emit</code></a>.</p>
+<a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> will need to override this <a class="reference internal" href="../library/logging.html#py:method:logging.Handler.emit"><code class="xref py method docutils literal">emit</code></a>.</p>
 <a id="custom-levels"></a>
 <h3 id="custom-levels">Custom Levels</h3>
 <p>Defining your own levels is possible, but should not be necessary, as the
@@ -1242,55 +1242,55 @@ difficult for the using developer to control and/or interpret, because a
 given numeric value might mean different things for different libraries.</p>
 <a id="useful-handlers"></a>
 <h2 id="useful-handlers">Useful Handlers</h2>
-<p>In addition to the base <a class="reference internal" href="../library/logging.html#py:class:logging.handler"><code class="xref py class docutils literal">Handler</code></a> class, many useful subclasses are
+<p>In addition to the base <a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> class, many useful subclasses are
 provided:</p>
 <ol class="arabic period">
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.streamhandler"><code class="xref py class docutils literal">StreamHandler</code></a> instances send messages to streams (file-like
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a> instances send messages to streams (file-like
 objects).</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.filehandler"><code class="xref py class docutils literal">FileHandler</code></a> instances send messages to disk files.</p>
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.FileHandler"><code class="xref py class docutils literal">FileHandler</code></a> instances send messages to disk files.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.baserotatinghandler"><code class="xref py class docutils literal">BaseRotatingHandler</code></a> is the base class for handlers that
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.BaseRotatingHandler"><code class="xref py class docutils literal">BaseRotatingHandler</code></a> is the base class for handlers that
 rotate log files at a certain point. It is not meant to be  instantiated
-directly. Instead, use <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.rotatingfilehandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> or
-<a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.timedrotatingfilehandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a>.</p>
+directly. Instead, use <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.RotatingFileHandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> or
+<a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.TimedRotatingFileHandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a>.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.rotatingfilehandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> instances send messages to disk
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.RotatingFileHandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> instances send messages to disk
 files, with support for maximum log file sizes and log file rotation.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.timedrotatingfilehandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a> instances send messages to
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.TimedRotatingFileHandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a> instances send messages to
 disk files, rotating the log file at certain timed intervals.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.sockethandler"><code class="xref py class docutils literal">SocketHandler</code></a> instances send messages to TCP/IP
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.SocketHandler"><code class="xref py class docutils literal">SocketHandler</code></a> instances send messages to TCP/IP
 sockets. Since 3.4, Unix domain sockets are also supported.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.datagramhandler"><code class="xref py class docutils literal">DatagramHandler</code></a> instances send messages to UDP
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.DatagramHandler"><code class="xref py class docutils literal">DatagramHandler</code></a> instances send messages to UDP
 sockets. Since 3.4, Unix domain sockets are also supported.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.smtphandler"><code class="xref py class docutils literal">SMTPHandler</code></a> instances send messages to a designated
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.SMTPHandler"><code class="xref py class docutils literal">SMTPHandler</code></a> instances send messages to a designated
 email address.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.sysloghandler"><code class="xref py class docutils literal">SysLogHandler</code></a> instances send messages to a Unix
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.SysLogHandler"><code class="xref py class docutils literal">SysLogHandler</code></a> instances send messages to a Unix
 syslog daemon, possibly on a remote machine.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.nteventloghandler"><code class="xref py class docutils literal">NTEventLogHandler</code></a> instances send messages to a
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.NTEventLogHandler"><code class="xref py class docutils literal">NTEventLogHandler</code></a> instances send messages to a
 Windows NT/2000/XP event log.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.memoryhandler"><code class="xref py class docutils literal">MemoryHandler</code></a> instances send messages to a buffer
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.MemoryHandler"><code class="xref py class docutils literal">MemoryHandler</code></a> instances send messages to a buffer
 in memory, which is flushed whenever specific criteria are met.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.httphandler"><code class="xref py class docutils literal">HTTPHandler</code></a> instances send messages to an HTTP
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.HTTPHandler"><code class="xref py class docutils literal">HTTPHandler</code></a> instances send messages to an HTTP
 server using either <code>GET</code> or <code>POST</code> semantics.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.watchedfilehandler"><code class="xref py class docutils literal">WatchedFileHandler</code></a> instances watch the file they are
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.WatchedFileHandler"><code class="xref py class docutils literal">WatchedFileHandler</code></a> instances watch the file they are
 logging to. If the file changes, it is closed and reopened using the file
 name. This handler is only useful on Unix-like systems; Windows does not
 support the underlying mechanism used.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.queuehandler"><code class="xref py class docutils literal">QueueHandler</code></a> instances send messages to a queue, such as
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.QueueHandler"><code class="xref py class docutils literal">QueueHandler</code></a> instances send messages to a queue, such as
 those implemented in the <a class="reference internal" href="../library/queue.html#py:module:queue" title="queue: A synchronized queue class."><code class="xref py module docutils literal">queue</code></a> or <a class="reference internal" href="../library/multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> modules.</p>
 </li>
-<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.nullhandler"><code class="xref py class docutils literal">NullHandler</code></a> instances do nothing with error messages. They are used
+<li><p><a class="reference internal" href="../library/logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> instances do nothing with error messages. They are used
 by library developers who want to use logging, but want to avoid the 'No
 handlers could be found for logger <em>XXX</em>' message which can be displayed if
 the library user has not configured logging. See <a href="logging.html#library-config">Configuring Logging for a Library</a> for
@@ -1299,30 +1299,30 @@ more information.</p>
 </ol>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
-<p>The <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.nullhandler"><code class="xref py class docutils literal">NullHandler</code></a> class.</p>
+<p>The <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> class.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
-<p>The <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.queuehandler"><code class="xref py class docutils literal">QueueHandler</code></a> class.</p>
+<p>The <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.QueueHandler"><code class="xref py class docutils literal">QueueHandler</code></a> class.</p>
 </div>
-<p>The <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.nullhandler"><code class="xref py class docutils literal">NullHandler</code></a>, <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.streamhandler"><code class="xref py class docutils literal">StreamHandler</code></a> and <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.filehandler"><code class="xref py class docutils literal">FileHandler</code></a>
+<p>The <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a>, <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a> and <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.FileHandler"><code class="xref py class docutils literal">FileHandler</code></a>
 classes are defined in the core logging package. The other handlers are
 defined in a sub-module, <a class="reference internal" href="../library/logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>. (There is also another
 sub-module, <a class="reference internal" href="../library/logging.config.html#py:module:logging.config" title="logging.config: Configuration of the logging module."><code class="xref py module docutils literal">logging.config</code></a>, for configuration functionality.)</p>
 <p>Logged messages are formatted for presentation through instances of the
-<a class="reference internal" href="../library/logging.html#py:class:logging.formatter"><code class="xref py class docutils literal">Formatter</code></a> class. They are initialized with a format string suitable for
+<a class="reference internal" href="../library/logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a> class. They are initialized with a format string suitable for
 use with the % operator and a dictionary.</p>
 <p>For formatting multiple messages in a batch, instances of
-<a class="reference internal" href="../library/logging.html#py:class:logging.bufferingformatter"><code class="xref py class docutils literal">BufferingFormatter</code></a> can be used. In addition to the format
+<a class="reference internal" href="../library/logging.html#py:class:logging.BufferingFormatter"><code class="xref py class docutils literal">BufferingFormatter</code></a> can be used. In addition to the format
 string (which is applied to each message in the batch), there is provision for
 header and trailer format strings.</p>
 <p>When filtering based on logger level and/or handler level is not enough,
-instances of <a class="reference internal" href="../library/logging.html#py:class:logging.filter"><code class="xref py class docutils literal">Filter</code></a> can be added to both <a class="reference internal" href="../library/logging.html#py:class:logging.logger"><code class="xref py class docutils literal">Logger</code></a> and
-<a class="reference internal" href="../library/logging.html#py:class:logging.handler"><code class="xref py class docutils literal">Handler</code></a> instances (through their <a class="reference internal" href="../library/logging.html#py:method:logging.handler.addfilter"><code class="xref py method docutils literal">addFilter</code></a> method).
+instances of <a class="reference internal" href="../library/logging.html#py:class:logging.Filter"><code class="xref py class docutils literal">Filter</code></a> can be added to both <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> and
+<a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> instances (through their <a class="reference internal" href="../library/logging.html#py:method:logging.Handler.addFilter"><code class="xref py method docutils literal">addFilter</code></a> method).
 Before deciding to process a message further, both loggers and handlers consult
 all their filters for permission. If any filter returns a false value, the
 message is not processed further.</p>
-<p>The basic <a class="reference internal" href="../library/logging.html#py:class:logging.filter"><code class="xref py class docutils literal">Filter</code></a> functionality allows filtering by specific logger
+<p>The basic <a class="reference internal" href="../library/logging.html#py:class:logging.Filter"><code class="xref py class docutils literal">Filter</code></a> functionality allows filtering by specific logger
 name. If this feature is used, messages sent to the named logger and its
 children are allowed through the filter, and all others dropped.</p>
 <a id="logging-exceptions"></a>
@@ -1331,19 +1331,19 @@ children are allowed through the filter, and all others dropped.</p>
 in production. This is so that errors which occur while handling logging events
 - such as logging misconfiguration, network or other similar errors - do not
 cause the application using logging to terminate prematurely.</p>
-<p><a class="reference internal" href="../library/exceptions.html#py:exception:systemexit"><code class="xref py class docutils literal">SystemExit</code></a> and <a class="reference internal" href="../library/exceptions.html#py:exception:keyboardinterrupt"><code class="xref py class docutils literal">KeyboardInterrupt</code></a> exceptions are never
-swallowed. Other exceptions which occur during the <a class="reference internal" href="../library/logging.html#py:method:logging.handler.emit"><code class="xref py method docutils literal">emit</code></a> method
-of a <a class="reference internal" href="../library/logging.html#py:class:logging.handler"><code class="xref py class docutils literal">Handler</code></a> subclass are passed to its <a class="reference internal" href="../library/logging.html#py:method:logging.handler.handleerror"><code class="xref py method docutils literal">handleError</code></a>
+<p><a class="reference internal" href="../library/exceptions.html#py:exception:SystemExit"><code class="xref py class docutils literal">SystemExit</code></a> and <a class="reference internal" href="../library/exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py class docutils literal">KeyboardInterrupt</code></a> exceptions are never
+swallowed. Other exceptions which occur during the <a class="reference internal" href="../library/logging.html#py:method:logging.Handler.emit"><code class="xref py method docutils literal">emit</code></a> method
+of a <a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> subclass are passed to its <a class="reference internal" href="../library/logging.html#py:method:logging.Handler.handleError"><code class="xref py method docutils literal">handleError</code></a>
 method.</p>
-<p>The default implementation of <a class="reference internal" href="../library/logging.html#py:method:logging.handler.handleerror"><code class="xref py method docutils literal">handleError</code></a> in <a class="reference internal" href="../library/logging.html#py:class:logging.handler"><code class="xref py class docutils literal">Handler</code></a>
-checks to see if a module-level variable, <a class="reference internal" href="../library/logging.html#py:data:logging.raiseexceptions"><code class="xref py data docutils literal">raiseExceptions</code></a>, is set. If
+<p>The default implementation of <a class="reference internal" href="../library/logging.html#py:method:logging.Handler.handleError"><code class="xref py method docutils literal">handleError</code></a> in <a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a>
+checks to see if a module-level variable, <a class="reference internal" href="../library/logging.html#py:data:logging.raiseExceptions"><code class="xref py data docutils literal">raiseExceptions</code></a>, is set. If
 set, a traceback is printed to <a class="reference internal" href="../library/sys.html#py:data:sys.stderr"><code class="xref py data docutils literal">sys.stderr</code></a>. If not set, the exception is
 swallowed.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The default value of <a class="reference internal" href="../library/logging.html#py:data:logging.raiseexceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> is <code>True</code>. This is
+<p>The default value of <a class="reference internal" href="../library/logging.html#py:data:logging.raiseExceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> is <code>True</code>. This is
 because during development, you typically want to be notified of any
-exceptions that occur. It's advised that you set <a class="reference internal" href="../library/logging.html#py:data:logging.raiseexceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> to
+exceptions that occur. It's advised that you set <a class="reference internal" href="../library/logging.html#py:data:logging.raiseExceptions"><code class="xref py data docutils literal">raiseExceptions</code></a> to
 <code>False</code> for production usage.</p>
 </div>
 <a id="arbitrary-object-messages"></a>
@@ -1354,14 +1354,14 @@ possibility. You can pass an arbitrary object as a message, and its
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__</code></a> method will be called when the logging system needs to
 convert it to a string representation. In fact, if you want to, you can avoid
 computing a string representation altogether - for example, the
-<a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.sockethandler"><code class="xref py class docutils literal">SocketHandler</code></a> emits an event by pickling it and sending it
+<a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.SocketHandler"><code class="xref py class docutils literal">SocketHandler</code></a> emits an event by pickling it and sending it
 over the wire.</p>
 <h2 id="optimization">Optimization</h2>
 <p>Formatting of message arguments is deferred until it cannot be avoided.
 However, computing the arguments passed to the logging method can also be
 expensive, and you may want to avoid doing it if the logger will just throw
 away your event. To decide what to do, you can call the
-<a class="reference internal" href="../library/logging.html#py:method:logging.logger.isenabledfor"><code class="xref py method docutils literal">isEnabledFor</code></a> method which takes a level argument and returns
+<a class="reference internal" href="../library/logging.html#py:method:logging.Logger.isEnabledFor"><code class="xref py method docutils literal">isEnabledFor</code></a> method which takes a level argument and returns
 true if the event would be created by the Logger for that level of call.
 You can write code like this:</p>
 <div class="highlight hl-code"><pre>
@@ -1372,11 +1372,11 @@ You can write code like this:</p>
 <code>expensive_func1</code> and <code>expensive_func2</code> are never made.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>In some cases, <a class="reference internal" href="../library/logging.html#py:method:logging.logger.isenabledfor"><code class="xref py method docutils literal">isEnabledFor</code></a> can itself be more
+<p>In some cases, <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.isEnabledFor"><code class="xref py method docutils literal">isEnabledFor</code></a> can itself be more
 expensive than you'd like (e.g. for deeply nested loggers where an explicit
 level is only set high up in the logger hierarchy). In such cases (or if you
 want to avoid calling a method in tight loops), you can cache the result of a
-call to <a class="reference internal" href="../library/logging.html#py:method:logging.logger.isenabledfor"><code class="xref py method docutils literal">isEnabledFor</code></a> in a local or instance variable, and use
+call to <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.isEnabledFor"><code class="xref py method docutils literal">isEnabledFor</code></a> in a local or instance variable, and use
 that instead of calling the method each time. Such a cached value would only
 need to be recomputed when the logging configuration changes dynamically
 while the application is running (which is not all that common).</p>
@@ -1425,7 +1425,7 @@ to manage multiple processes.</p>
 </td>
 </tr>
 <tr>
-<td><p>Current <a class="reference internal" href="../library/asyncio-task.html#py:class:asyncio.task"><code class="xref py class docutils literal">asyncio.Task</code></a> name when using
+<td><p>Current <a class="reference internal" href="../library/asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">asyncio.Task</code></a> name when using
 <code>asyncio</code>.</p>
 </td>
 <td><p>Set <code>logging.logAsyncioTasks</code> to <code>False</code>.</p>

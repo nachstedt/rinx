@@ -395,7 +395,7 @@ It should be understood that these are supported only if the values contained
 therein are themselves supported.
 Recursive containers are supported since <a class="reference internal" href="marshal.html#py:data:marshal.version"><code class="xref py data docutils literal">version</code></a> 3.</p>
 </li>
-<li><p>The singletons <a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a>, <a class="reference internal" href="constants.html#py:data:ellipsis"><code class="xref py data docutils literal">Ellipsis</code></a> and <a class="reference internal" href="exceptions.html#py:exception:stopiteration"><code class="xref py exception docutils literal">StopIteration</code></a>.</p>
+<li><p>The singletons <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, <a class="reference internal" href="constants.html#py:data:Ellipsis"><code class="xref py data docutils literal">Ellipsis</code></a> and <a class="reference internal" href="exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a>.</p>
 </li>
 <li><p><a href="#" class="broken-link"><code class="xref py class docutils literal">code</code></a> objects, if <em>allow_code</em> is true. See note above about
 version dependence.</p>
@@ -422,7 +422,7 @@ of short strings.</p>
   <dd><p>Write the value on the open file.  The value must be a supported type.  The
 file must be a writeable <a class="reference internal" href="../glossary.html#term-binary-file"><span class="xref std std-term">binary file</span></a>.</p>
 <p>If the value has (or contains an object that has) an unsupported type, a
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> exception is raised — but garbage data will also be written
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> exception is raised — but garbage data will also be written
 to the file.  The object will not be properly read back by <a class="reference internal" href="marshal.html#py:function:marshal.load"><code class="xref py function docutils literal">load</code></a>.
 <a href="../reference/datamodel.html#code-objects">Code objects</a> are only supported if <em>allow_code</em> is true.</p>
 <p>The <em>version</em> argument indicates the data format that <code>dump</code> should use
@@ -441,7 +441,7 @@ to the file.  The object will not be properly read back by <a class="reference i
   <dt id="py:function:marshal.load"><code class="sig-name">load(file, /, *, allow_code=True)</code></dt>
   <dd><p>Read one value from the open file and return it.  If no valid value is read
 (e.g. because the data has a different Python version's incompatible marshal
-format), raise <a class="reference internal" href="exceptions.html#py:exception:eoferror"><code class="xref py exception docutils literal">EOFError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.
+format), raise <a class="reference internal" href="exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.
 <a href="../reference/datamodel.html#code-objects">Code objects</a> are only supported if <em>allow_code</em> is true.
 The file must be a readable <a class="reference internal" href="../glossary.html#term-binary-file"><span class="xref std std-term">binary file</span></a>.</p>
 <div class="directive-error">
@@ -467,7 +467,7 @@ it raises a single <code>marshal.load</code> event for the entire load operation
 <dl class="py function">
   <dt id="py:function:marshal.dumps"><code class="sig-name">dumps(value, version=version, /, *, allow_code=True)</code></dt>
   <dd><p>Return the bytes object that would be written to a file by <code>dump(value, file)</code>.  The
-value must be a supported type.  Raise a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> exception if value
+value must be a supported type.  Raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> exception if value
 has (or contains an object that has) an unsupported type.
 <a href="../reference/datamodel.html#code-objects">Code objects</a> are only supported if <em>allow_code</em> is true.</p>
 <p>The <em>version</em> argument indicates the data format that <code>dumps</code> should use
@@ -485,7 +485,7 @@ has (or contains an object that has) an unsupported type.
 <dl class="py function">
   <dt id="py:function:marshal.loads"><code class="sig-name">loads(bytes, /, *, allow_code=True)</code></dt>
   <dd><p>Convert the <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> to a value.  If no valid value is found, raise
-<a class="reference internal" href="exceptions.html#py:exception:eoferror"><code class="xref py exception docutils literal">EOFError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.
+<a class="reference internal" href="exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.
 <a href="../reference/datamodel.html#code-objects">Code objects</a> are only supported if <em>allow_code</em> is true.
 Extra bytes in the input are ignored.</p>
 <div class="directive-error">

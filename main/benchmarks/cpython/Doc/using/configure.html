@@ -434,7 +434,7 @@ and <a href="https://www.freedesktop.org/wiki/Software/pkg-config/">pkg-config</
   <dt id="std:cmdoption:--enable-loadable-sqlite-extensions"><code class="sig-name">--enable-loadable-sqlite-extensions</code></dt>
   <dd><p>Support loadable extensions in the <code class="xref py module docutils literal">_sqlite</code> extension module (default
 is no) of the <a class="reference internal" href="../library/sqlite3.html#py:module:sqlite3" title="sqlite3: A DB-API 2.0 implementation using SQLite 3.x."><code class="xref py module docutils literal">sqlite3</code></a> module.</p>
-<p>See the <a class="reference internal" href="../library/sqlite3.html#py:method:sqlite3.connection.enable_load_extension"><code class="xref py method docutils literal">sqlite3.Connection.enable_load_extension</code></a> method of the
+<p>See the <a class="reference internal" href="../library/sqlite3.html#py:method:sqlite3.Connection.enable_load_extension"><code class="xref py method docutils literal">sqlite3.Connection.enable_load_extension</code></a> method of the
 <a class="reference internal" href="../library/sqlite3.html#py:module:sqlite3" title="sqlite3: A DB-API 2.0 implementation using SQLite 3.x."><code class="xref py module docutils literal">sqlite3</code></a> module.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
@@ -471,7 +471,7 @@ or <code>.wasm</code>.</p>
 </dl>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:--with-tzpath"><code class="sig-name">--with-tzpath=&lt;list of absolute paths separated by pathsep&gt;</code></dt>
-  <dd><p>Select the default time zone search path for <a class="reference internal" href="../library/zoneinfo.html#py:data:zoneinfo.tzpath"><code class="xref py data docutils literal">zoneinfo.TZPATH</code></a>.
+  <dd><p>Select the default time zone search path for <a class="reference internal" href="../library/zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">zoneinfo.TZPATH</code></a>.
 See the <a href="../library/zoneinfo.html#zoneinfo_data_compile_time_config">Compile-time configuration</a> of the <a class="reference internal" href="../library/zoneinfo.html#py:module:zoneinfo" title="zoneinfo: IANA time zone support"><code class="xref py module docutils literal">zoneinfo</code></a> module.</p>
 <p>Default: <code>/usr/share/zoneinfo:/usr/lib/zoneinfo:/usr/share/lib/zoneinfo:/etc/zoneinfo</code>.</p>
 <p>See <a class="reference internal" href="../library/os.html#py:data:os.pathsep"><code class="xref py data docutils literal">os.pathsep</code></a> path separator.</p>
@@ -484,7 +484,7 @@ See the <a href="../library/zoneinfo.html#zoneinfo_data_compile_time_config">Com
   <dt id="std:cmdoption:--without-decimal-contextvar"><code class="sig-name">--without-decimal-contextvar</code></dt>
   <dd><p>Build the <code>_decimal</code> extension module using a thread-local context rather
 than a coroutine-local context (default), see the <a class="reference internal" href="../library/decimal.html#py:module:decimal" title="decimal: Implementation of the General Decimal Arithmetic Specification."><code class="xref py module docutils literal">decimal</code></a> module.</p>
-<p>See <a class="reference internal" href="../library/decimal.html#py:data:decimal.have_contextvar"><code class="xref py data docutils literal">decimal.HAVE_CONTEXTVAR</code></a> and the <a class="reference internal" href="../library/contextvars.html#py:module:contextvars" title="contextvars: Context Variables"><code class="xref py module docutils literal">contextvars</code></a> module.</p>
+<p>See <a class="reference internal" href="../library/decimal.html#py:data:decimal.HAVE_CONTEXTVAR"><code class="xref py data docutils literal">decimal.HAVE_CONTEXTVAR</code></a> and the <a class="reference internal" href="../library/contextvars.html#py:module:contextvars" title="contextvars: Context Variables"><code class="xref py module docutils literal">contextvars</code></a> module.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
 </div>
@@ -561,7 +561,7 @@ gathering at Python startup.</p>
 cleared.</p>
 <p>Effects:</p>
 <ul>
-<li><p>Add <a class="reference internal" href="cmdline.html#std:cmdoption:-x"><code class="xref std cmdoption docutils literal">-X pystats</code></a> command line option.</p>
+<li><p>Add <a class="reference internal" href="cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X pystats</code></a> command line option.</p>
 </li>
 <li><p>Add :envvar:`!PYTHONSTATS` environment variable.</p>
 </li>
@@ -695,53 +695,53 @@ information, including how to install the necessary build-time dependencies.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:pkg_config"><code class="sig-name">PKG_CONFIG</code></dt>
+  <dt id="std:cmdoption:PKG_CONFIG"><code class="sig-name">PKG_CONFIG</code></dt>
   <dd><p>Path to <code>pkg-config</code> utility.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:pkg_config_libdir"><code class="sig-name">PKG_CONFIG_LIBDIR</code></dt>
+  <dt id="std:cmdoption:PKG_CONFIG_LIBDIR"><code class="sig-name">PKG_CONFIG_LIBDIR</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:pkg_config_path"><code class="sig-name">PKG_CONFIG_PATH</code></dt>
+  <dt id="std:cmdoption:PKG_CONFIG_PATH"><code class="sig-name">PKG_CONFIG_PATH</code></dt>
   <dd><p><code>pkg-config</code> options.</p>
 </dd>
 </dl>
 <h3 id="c-compiler-options"><span class="section-number">3.3.2. </span>C compiler options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:cc"><code class="sig-name">CC</code></dt>
+  <dt id="std:cmdoption:CC"><code class="sig-name">CC</code></dt>
   <dd><p>C compiler command.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:cflags"><code class="sig-name">CFLAGS</code></dt>
+  <dt id="std:cmdoption:CFLAGS"><code class="sig-name">CFLAGS</code></dt>
   <dd><p>C compiler flags.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:cpp"><code class="sig-name">CPP</code></dt>
+  <dt id="std:cmdoption:CPP"><code class="sig-name">CPP</code></dt>
   <dd><p>C preprocessor command.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:cppflags"><code class="sig-name">CPPFLAGS</code></dt>
+  <dt id="std:cmdoption:CPPFLAGS"><code class="sig-name">CPPFLAGS</code></dt>
   <dd><p>C preprocessor flags, e.g. :samp:`-I{include_dir}`.</p>
 </dd>
 </dl>
 <h3 id="linker-options"><span class="section-number">3.3.3. </span>Linker options</h3>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:ldflags"><code class="sig-name">LDFLAGS</code></dt>
+  <dt id="std:cmdoption:LDFLAGS"><code class="sig-name">LDFLAGS</code></dt>
   <dd><p>Linker flags, e.g. :samp:`-L{library_directory}`.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libs"><code class="sig-name">LIBS</code></dt>
+  <dt id="std:cmdoption:LIBS"><code class="sig-name">LIBS</code></dt>
   <dd><p>Libraries to pass to the linker, e.g. :samp:`-l{library}`.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:machdep"><code class="sig-name">MACHDEP</code></dt>
+  <dt id="std:cmdoption:MACHDEP"><code class="sig-name">MACHDEP</code></dt>
   <dd><p>Name for machine-dependent library files.</p>
 </dd>
 </dl>
@@ -751,60 +751,60 @@ information, including how to install the necessary build-time dependencies.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:bzip2_cflags"><code class="sig-name">BZIP2_CFLAGS</code></dt>
+  <dt id="std:cmdoption:BZIP2_CFLAGS"><code class="sig-name">BZIP2_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:bzip2_libs"><code class="sig-name">BZIP2_LIBS</code></dt>
+  <dt id="std:cmdoption:BZIP2_LIBS"><code class="sig-name">BZIP2_LIBS</code></dt>
   <dd><p>C compiler and linker flags to link Python to <code>libbz2</code>, used by <a class="reference internal" href="../library/bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a>
 module, overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:curses_cflags"><code class="sig-name">CURSES_CFLAGS</code></dt>
+  <dt id="std:cmdoption:CURSES_CFLAGS"><code class="sig-name">CURSES_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:curses_libs"><code class="sig-name">CURSES_LIBS</code></dt>
+  <dt id="std:cmdoption:CURSES_LIBS"><code class="sig-name">CURSES_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libncurses</code> or <code>libncursesw</code>, used by
 <a class="reference internal" href="../library/curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> module, overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:gdbm_cflags"><code class="sig-name">GDBM_CFLAGS</code></dt>
+  <dt id="std:cmdoption:GDBM_CFLAGS"><code class="sig-name">GDBM_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:gdbm_libs"><code class="sig-name">GDBM_LIBS</code></dt>
+  <dt id="std:cmdoption:GDBM_LIBS"><code class="sig-name">GDBM_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>gdbm</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libedit_cflags"><code class="sig-name">LIBEDIT_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBEDIT_CFLAGS"><code class="sig-name">LIBEDIT_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libedit_libs"><code class="sig-name">LIBEDIT_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBEDIT_LIBS"><code class="sig-name">LIBEDIT_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libedit</code>, used by <a class="reference internal" href="../library/readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> module,
 overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libffi_cflags"><code class="sig-name">LIBFFI_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBFFI_CFLAGS"><code class="sig-name">LIBFFI_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libffi_libs"><code class="sig-name">LIBFFI_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBFFI_LIBS"><code class="sig-name">LIBFFI_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libffi</code>, used by <a class="reference internal" href="../library/ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> module,
 overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libmpdec_cflags"><code class="sig-name">LIBMPDEC_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBMPDEC_CFLAGS"><code class="sig-name">LIBMPDEC_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libmpdec_libs"><code class="sig-name">LIBMPDEC_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBMPDEC_LIBS"><code class="sig-name">LIBMPDEC_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libmpdec</code>, used by <a class="reference internal" href="../library/decimal.html#py:module:decimal" title="decimal: Implementation of the General Decimal Arithmetic Specification."><code class="xref py module docutils literal">decimal</code></a> module,
 overriding <code>pkg-config</code>.</p>
 <div class="admonition note">
@@ -815,51 +815,51 @@ overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:liblzma_cflags"><code class="sig-name">LIBLZMA_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBLZMA_CFLAGS"><code class="sig-name">LIBLZMA_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:liblzma_libs"><code class="sig-name">LIBLZMA_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBLZMA_LIBS"><code class="sig-name">LIBLZMA_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>liblzma</code>, used by <a class="reference internal" href="../library/lzma.html#py:module:lzma" title="lzma: A Python wrapper for the liblzma compression library."><code class="xref py module docutils literal">lzma</code></a> module,
 overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libreadline_cflags"><code class="sig-name">LIBREADLINE_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBREADLINE_CFLAGS"><code class="sig-name">LIBREADLINE_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libreadline_libs"><code class="sig-name">LIBREADLINE_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBREADLINE_LIBS"><code class="sig-name">LIBREADLINE_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libreadline</code>, used by <a class="reference internal" href="../library/readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a>
 module, overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libsqlite3_cflags"><code class="sig-name">LIBSQLITE3_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBSQLITE3_CFLAGS"><code class="sig-name">LIBSQLITE3_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libsqlite3_libs"><code class="sig-name">LIBSQLITE3_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBSQLITE3_LIBS"><code class="sig-name">LIBSQLITE3_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libsqlite3</code>, used by <a class="reference internal" href="../library/sqlite3.html#py:module:sqlite3" title="sqlite3: A DB-API 2.0 implementation using SQLite 3.x."><code class="xref py module docutils literal">sqlite3</code></a>
 module, overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libuuid_cflags"><code class="sig-name">LIBUUID_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBUUID_CFLAGS"><code class="sig-name">LIBUUID_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libuuid_libs"><code class="sig-name">LIBUUID_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBUUID_LIBS"><code class="sig-name">LIBUUID_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libuuid</code>, used by <a class="reference internal" href="../library/uuid.html#py:module:uuid" title="uuid: UUID objects (universally unique identifiers) according to RFC 9562"><code class="xref py module docutils literal">uuid</code></a> module,
 overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libzstd_cflags"><code class="sig-name">LIBZSTD_CFLAGS</code></dt>
+  <dt id="std:cmdoption:LIBZSTD_CFLAGS"><code class="sig-name">LIBZSTD_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:libzstd_libs"><code class="sig-name">LIBZSTD_LIBS</code></dt>
+  <dt id="std:cmdoption:LIBZSTD_LIBS"><code class="sig-name">LIBZSTD_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libzstd</code>, used by <a class="reference internal" href="../library/compression.zstd.html#py:module:compression.zstd" title="compression.zstd: Low-level interface to compression and decompression routines in the zstd library."><code class="xref py module docutils literal">compression.zstd</code></a> module,
 overriding <code>pkg-config</code>.</p>
 <div class="versionadded">
@@ -868,31 +868,31 @@ overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:panel_cflags"><code class="sig-name">PANEL_CFLAGS</code></dt>
+  <dt id="std:cmdoption:PANEL_CFLAGS"><code class="sig-name">PANEL_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:panel_libs"><code class="sig-name">PANEL_LIBS</code></dt>
+  <dt id="std:cmdoption:PANEL_LIBS"><code class="sig-name">PANEL_LIBS</code></dt>
   <dd><p>C compiler and linker flags for PANEL, overriding <code>pkg-config</code>.</p>
 <p>C compiler and linker flags for <code>libpanel</code> or <code>libpanelw</code>, used by
 <a class="reference internal" href="../library/curses.panel.html#py:module:curses.panel" title="curses.panel: A panel stack extension that adds depth to  curses windows."><code class="xref py module docutils literal">curses.panel</code></a> module, overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:tcltk_cflags"><code class="sig-name">TCLTK_CFLAGS</code></dt>
+  <dt id="std:cmdoption:TCLTK_CFLAGS"><code class="sig-name">TCLTK_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:tcltk_libs"><code class="sig-name">TCLTK_LIBS</code></dt>
+  <dt id="std:cmdoption:TCLTK_LIBS"><code class="sig-name">TCLTK_LIBS</code></dt>
   <dd><p>C compiler and linker flags for TCLTK, overriding <code>pkg-config</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:zlib_cflags"><code class="sig-name">ZLIB_CFLAGS</code></dt>
+  <dt id="std:cmdoption:ZLIB_CFLAGS"><code class="sig-name">ZLIB_CFLAGS</code></dt>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:zlib_libs"><code class="sig-name">ZLIB_LIBS</code></dt>
+  <dt id="std:cmdoption:ZLIB_LIBS"><code class="sig-name">ZLIB_LIBS</code></dt>
   <dd><p>C compiler and linker flags for <code>libzlib</code>, used by <a class="reference internal" href="../library/gzip.html#py:module:gzip" title="gzip: Interfaces for gzip compression and decompression using file objects."><code class="xref py module docutils literal">gzip</code></a> module,
 overriding <code>pkg-config</code>.</p>
 </dd>
@@ -1045,7 +1045,7 @@ binaries, respectively.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:bolt_apply_flags"><code class="sig-name">BOLT_APPLY_FLAGS</code></dt>
+  <dt id="std:cmdoption:BOLT_APPLY_FLAGS"><code class="sig-name">BOLT_APPLY_FLAGS</code></dt>
   <dd><p>Arguments to <code>llvm-bolt</code> when creating a <a href="https://github.com/facebookarchive/BOLT">BOLT optimized binary</a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -1053,7 +1053,7 @@ binaries, respectively.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:bolt_instrument_flags"><code class="sig-name">BOLT_INSTRUMENT_FLAGS</code></dt>
+  <dt id="std:cmdoption:BOLT_INSTRUMENT_FLAGS"><code class="sig-name">BOLT_INSTRUMENT_FLAGS</code></dt>
   <dd><p>Arguments to <code>llvm-bolt</code> when instrumenting binaries.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -1119,7 +1119,7 @@ execution of a Python file in a separate process as described in <span class="ta
 not compiled. This includes both the functionality to schedule code to be executed
 and the functionality to receive code to be executed.</p>
 <dl class="c macro">
-  <dt id="c:macro:py_remote_debug"><code class="sig-name">Py_REMOTE_DEBUG</code></dt>
+  <dt id="c:macro:Py_REMOTE_DEBUG"><code class="sig-name">Py_REMOTE_DEBUG</code></dt>
   <dd><p>This macro is defined by default, unless Python is configured with
 <a class="reference internal" href="configure.html#std:cmdoption:--without-remote-debug"><code class="xref std cmdoption docutils literal">--without-remote-debug</code></a>.</p>
 <p>Note that even if the macro is defined, remote debugging may not be
@@ -1144,7 +1144,7 @@ in the <a class="reference internal" href="../library/warnings.html#py:module:wa
 </li>
 <li><p>Add <code class="xref py function docutils literal">sys.gettotalrefcount</code> function.</p>
 </li>
-<li><p>Add <a class="reference internal" href="cmdline.html#std:cmdoption:-x"><code class="xref std cmdoption docutils literal">-X showrefcount</code></a> command line option.</p>
+<li><p>Add <a class="reference internal" href="cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X showrefcount</code></a> command line option.</p>
 </li>
 <li><p>Add <a class="reference internal" href="cmdline.html#std:cmdoption:-d"><code class="xref std cmdoption docutils literal">-d</code></a> command line option and :envvar:`PYTHONDEBUG` environment
 variable to debug the parser.</p>
@@ -1336,7 +1336,7 @@ In Python 3.15 only, it can still be selected explicitly using
 </div>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="configure.html#std:cmdoption:libmpdec_cflags"><code class="xref std cmdoption docutils literal">LIBMPDEC_CFLAGS</code></a> and <a class="reference internal" href="configure.html#std:cmdoption:libmpdec_libs"><code class="xref std cmdoption docutils literal">LIBMPDEC_LIBS</code></a>.</p>
+<p><a class="reference internal" href="configure.html#std:cmdoption:LIBMPDEC_CFLAGS"><code class="xref std cmdoption docutils literal">LIBMPDEC_CFLAGS</code></a> and <a class="reference internal" href="configure.html#std:cmdoption:LIBMPDEC_LIBS"><code class="xref std cmdoption docutils literal">LIBMPDEC_LIBS</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -1605,7 +1605,7 @@ the version of the cross compiled host Python.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:config_site=file"><code class="sig-name">CONFIG_SITE=file</code></dt>
+  <dt id="std:cmdoption:CONFIG_SITE=file"><code class="sig-name">CONFIG_SITE=file</code></dt>
   <dd><p>An environment variable that points to a file with configure overrides.</p>
 <p>Example <em>config.site</em> file:</p>
 <div class="highlight-ini notranslate">
@@ -1621,7 +1621,7 @@ the version of the cross compiled host Python.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:hostrunner"><code class="sig-name">HOSTRUNNER</code></dt>
+  <dt id="std:cmdoption:HOSTRUNNER"><code class="sig-name">HOSTRUNNER</code></dt>
   <dd><p>Program to run CPython for the host platform for cross-compilation.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -1762,7 +1762,7 @@ Example on Linux x86-64:</p>
 At the beginning of the files, C extensions are built as built-in modules.
 Extensions defined after the <code>*shared*</code> marker are built as dynamic libraries.</p>
 <p>The <code class="xref c macro docutils literal">PyAPI_FUNC()</code>, <code class="xref c macro docutils literal">PyAPI_DATA()</code> and
-<a class="reference internal" href="../c-api/extension-modules.html#c:macro:pymodinit_func"><code class="xref c macro docutils literal">PyMODINIT_FUNC</code></a> macros of :file:`Include/exports.h` are defined
+<a class="reference internal" href="../c-api/extension-modules.html#c:macro:PyMODINIT_FUNC"><code class="xref c macro docutils literal">PyMODINIT_FUNC</code></a> macros of :file:`Include/exports.h` are defined
 differently depending if the <code>Py_BUILD_CORE_MODULE</code> macro is defined:</p>
 <ul>
 <li><p>Use <code>Py_EXPORTED_SYMBOL</code> if the <code>Py_BUILD_CORE_MODULE</code> is defined</p>
@@ -1772,7 +1772,7 @@ differently depending if the <code>Py_BUILD_CORE_MODULE</code> macro is defined:
 </ul>
 <p>If the <code>Py_BUILD_CORE_BUILTIN</code> macro is used by mistake on a C extension
 built as a shared library, its :samp:`PyInit_{xxx}()` function is not exported,
-causing an <a class="reference internal" href="../library/exceptions.html#py:exception:importerror"><code class="xref py exception docutils literal">ImportError</code></a> on import.</p>
+causing an <a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> on import.</p>
 <h2 id="compiler-and-linker-flags"><span class="section-number">3.5. </span>Compiler and linker flags</h2>
 <p>Options set by the <code>./configure</code> script and environment variables and used by
 <code>Makefile</code>.</p>

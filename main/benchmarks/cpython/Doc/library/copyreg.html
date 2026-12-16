@@ -372,19 +372,19 @@ Such constructors may be factory functions or class instances.</p>
 <dl class="py function">
   <dt id="py:function:copyreg.constructor"><code class="sig-name">constructor(object)</code></dt>
   <dd><p>Declares <em>object</em> to be a valid constructor.  If <em>object</em> is not callable (and
-hence not valid as a constructor), raises <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
+hence not valid as a constructor), raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:copyreg.pickle"><code class="sig-name">pickle(type, function, constructor_ob=None)</code></dt>
   <dd><p>Declares that <em>function</em> should be used as a "reduction" function for objects
 of type <em>type</em>.  <em>function</em> must return either a string or a tuple
-containing between two and six elements. See the <a class="reference internal" href="pickle.html#py:attribute:pickle.pickler.dispatch_table"><code class="xref py attribute docutils literal">dispatch_table</code></a>
+containing between two and six elements. See the <a class="reference internal" href="pickle.html#py:attribute:pickle.Pickler.dispatch_table"><code class="xref py attribute docutils literal">dispatch_table</code></a>
 for more details on the interface of <em>function</em>.</p>
 <p>The <em>constructor_ob</em> parameter is a legacy feature and is now ignored, but if
 passed it must be a callable.</p>
-<p>Note that the <a class="reference internal" href="pickle.html#py:attribute:pickle.pickler.dispatch_table"><code class="xref py attribute docutils literal">dispatch_table</code></a> attribute of a pickler
-object or subclass of <a class="reference internal" href="pickle.html#py:class:pickle.pickler"><code class="xref py class docutils literal">pickle.Pickler</code></a> can also be used for
+<p>Note that the <a class="reference internal" href="pickle.html#py:attribute:pickle.Pickler.dispatch_table"><code class="xref py attribute docutils literal">dispatch_table</code></a> attribute of a pickler
+object or subclass of <a class="reference internal" href="pickle.html#py:class:pickle.Pickler"><code class="xref py class docutils literal">pickle.Pickler</code></a> can also be used for
 declaring reduction functions.</p>
 </dd>
 </dl>

@@ -546,8 +546,8 @@ trailing newline.</p>
 <dl class="py function">
   <dt id="py:function:time.pthread_getcpuclockid"><code class="sig-name">pthread_getcpuclockid(thread_id)</code></dt>
   <dd><p>Return the <em>clk_id</em> of the thread-specific CPU-time clock for the specified <em>thread_id</em>.</p>
-<p>Use <a class="reference internal" href="threading.html#py:function:threading.get_ident"><code class="xref py function docutils literal">threading.get_ident</code></a> or the <a class="reference internal" href="threading.html#py:attribute:threading.thread.ident"><code class="xref py attribute docutils literal">ident</code></a>
-attribute of <a class="reference internal" href="threading.html#py:class:threading.thread"><code class="xref py class docutils literal">threading.Thread</code></a> objects to get a suitable value
+<p>Use <a class="reference internal" href="threading.html#py:function:threading.get_ident"><code class="xref py function docutils literal">threading.get_ident</code></a> or the <a class="reference internal" href="threading.html#py:attribute:threading.Thread.ident"><code class="xref py attribute docutils literal">ident</code></a>
+attribute of <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">threading.Thread</code></a> objects to get a suitable value
 for <em>thread_id</em>.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
@@ -609,7 +609,7 @@ undefined behavior, such as segmentation fault.</p>
 <dl class="py function">
   <dt id="py:function:time.clock_settime"><code class="sig-name">clock_settime(clk_id, time: float)</code></dt>
   <dd><p>Set the time of the specified clock <em>clk_id</em>.  Currently,
-<a class="reference internal" href="time.html#py:data:time.clock_realtime"><code class="xref py data docutils literal">CLOCK_REALTIME</code></a> is the only accepted value for <em>clk_id</em>.</p>
+<a class="reference internal" href="time.html#py:data:time.CLOCK_REALTIME"><code class="xref py data docutils literal">CLOCK_REALTIME</code></a> is the only accepted value for <em>clk_id</em>.</p>
 <p>Use <a class="reference internal" href="time.html#py:function:time.clock_settime_ns"><code class="xref py function docutils literal">clock_settime_ns</code></a> to avoid the precision loss caused by the
 <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> type.</p>
 <div class="directive-error">
@@ -639,7 +639,7 @@ undefined behavior, such as segmentation fault.</p>
 <code>'Sun Jun 20 23:21:05 1993'</code> representing local time. The day field
 is two characters long and is space padded if the day is a single digit,
 e.g.: <code>'Wed Jun  9 04:26:40 1993'</code>.</p>
-<p>If <em>secs</em> is not provided or <a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a>, the current time as
+<p>If <em>secs</em> is not provided or <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the current time as
 returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a> is used. <code>ctime(secs)</code> is equivalent to
 <code>asctime(localtime(secs))</code>. Locale information is not used by
 <a class="reference internal" href="time.html#py:function:time.ctime"><code class="xref py function docutils literal">ctime</code></a>.</p>
@@ -685,7 +685,7 @@ the clock value.  Refer to <a href="time.html#time-clock-id-constants">Clock ID 
   <dt id="py:function:time.gmtime"><code class="sig-name">gmtime([secs])</code></dt>
   <dd><p>Convert a time expressed in seconds since the <a href="#epoch">epoch</a> to a <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> in
 UTC in which the dst flag is always zero.  If <em>secs</em> is not provided or
-<a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a>, the current time as returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a> is used.  Fractions
+<a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the current time as returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a> is used.  Fractions
 of a second are ignored.  See above for a description of the
 <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> object. See <a class="reference internal" href="calendar.html#py:function:calendar.timegm"><code class="xref py function docutils literal">calendar.timegm</code></a> for the inverse of this
 function.</p>
@@ -694,11 +694,11 @@ function.</p>
 <dl class="py function">
   <dt id="py:function:time.localtime"><code class="sig-name">localtime([secs])</code></dt>
   <dd><p>Like <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime</code></a> but converts to local time.  If <em>secs</em> is not provided or
-<a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a>, the current time as returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a> is used.  The dst
+<a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the current time as returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a> is used.  The dst
 flag is set to <code>1</code> when DST applies to the given time.</p>
-<p><a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a> may raise <a class="reference internal" href="exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a>, if the timestamp is
+<p><a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a> may raise <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>, if the timestamp is
 outside the range of values supported by the platform C <a href="#" class="broken-link"><code class="xref c function docutils literal">localtime</code></a>
-or <a href="#" class="broken-link"><code class="xref c function docutils literal">gmtime</code></a> functions, and <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> on <a href="#" class="broken-link"><code class="xref c function docutils literal">localtime</code></a> or
+or <a href="#" class="broken-link"><code class="xref c function docutils literal">gmtime</code></a> functions, and <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> on <a href="#" class="broken-link"><code class="xref c function docutils literal">localtime</code></a> or
 <a href="#" class="broken-link"><code class="xref c function docutils literal">gmtime</code></a> failure. It's common for this to be restricted to years
 between 1970 and 2038.</p>
 </dd>
@@ -710,7 +710,7 @@ between 1970 and 2038.</p>
 as the dst flag if it is unknown) which expresses the time in <em>local</em> time, not
 UTC.  It returns a floating-point number, for compatibility with <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a>.
 If the input value cannot be represented as a valid time, either
-<a class="reference internal" href="exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> will be raised (which depends on
+<a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> will be raised (which depends on
 whether the invalid value is caught by Python or the underlying C libraries).
 The earliest date for which it can generate a time is platform-dependent.</p>
 </dd>
@@ -885,7 +885,7 @@ used if available. On Windows, a waitable timer is now used.</p>
   <dd><p>Convert a tuple or <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> representing a time as returned by
 <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime</code></a> or <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a> to a string as specified by the <em>format</em>
 argument.  If <em>t</em> is not provided, the current time as returned by
-<a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a> is used.  <em>format</em> must be a string.  <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is
+<a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a> is used.  <em>format</em> must be a string.  <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is
 raised if any field in <em>t</em> is outside of the allowed range.</p>
 <p>0 is a legal argument for any position in the time tuple; if it is normally
 illegal the value is forced to a correct one.</p>
@@ -1172,7 +1172,7 @@ is a <a class="reference internal" href="time.html#py:class:time.struct_time"><c
 <p>The <em>format</em> parameter uses the same directives as those used by
 <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">strftime</code></a>; it defaults to <code>"%a %b %d %H:%M:%S %Y"</code> which matches the
 formatting returned by <a class="reference internal" href="time.html#py:function:time.ctime"><code class="xref py function docutils literal">ctime</code></a>. If <em>string</em> cannot be parsed according
-to <em>format</em>, or if it has excess data after parsing, <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is
+to <em>format</em>, or if it has excess data after parsing, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is
 raised. The default values used to fill in any missing data when more
 accurate values cannot be inferred are <code>(1900, 1, 1, 0, 0, 0, 0, 1, -1)</code>.
 Both <em>string</em> and <em>format</em> must be strings.</p>
@@ -1341,7 +1341,7 @@ savings time is in effect, and 0 when it is not.  A value of -1 indicates that
 this is not known, and will usually result in the correct state being filled in.</p>
 <p>When a tuple with an incorrect length is passed to a function expecting a
 <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a>, or having elements of the wrong type, a
-<a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> is raised.</p>
+<a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1510,11 +1510,11 @@ the systems 'zoneinfo' timezone database, usually located at
 <p>These constants are used as parameters for <a class="reference internal" href="time.html#py:function:time.clock_getres"><code class="xref py function docutils literal">clock_getres</code></a> and
 <a class="reference internal" href="time.html#py:function:time.clock_gettime"><code class="xref py function docutils literal">clock_gettime</code></a>.</p>
 <dl class="py data">
-  <dt id="py:data:time.clock_boottime"><code class="sig-name">CLOCK_BOOTTIME</code></dt>
-  <dd><p>Identical to <a class="reference internal" href="time.html#py:data:time.clock_monotonic"><code class="xref py data docutils literal">CLOCK_MONOTONIC</code></a>, except it also includes any time that
+  <dt id="py:data:time.CLOCK_BOOTTIME"><code class="sig-name">CLOCK_BOOTTIME</code></dt>
+  <dd><p>Identical to <a class="reference internal" href="time.html#py:data:time.CLOCK_MONOTONIC"><code class="xref py data docutils literal">CLOCK_MONOTONIC</code></a>, except it also includes any time that
 the system is suspended.</p>
 <p>This allows applications to get a suspend-aware monotonic  clock  without
-having to deal with the complications of <a class="reference internal" href="time.html#py:data:time.clock_realtime"><code class="xref py data docutils literal">CLOCK_REALTIME</code></a>, which may
+having to deal with the complications of <a class="reference internal" href="time.html#py:data:time.CLOCK_REALTIME"><code class="xref py data docutils literal">CLOCK_REALTIME</code></a>, which may
 have  discontinuities if the time is changed using <code>settimeofday()</code> or
 similar.</p>
 <div class="directive-error">
@@ -1527,7 +1527,7 @@ similar.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:time.clock_highres"><code class="sig-name">CLOCK_HIGHRES</code></dt>
+  <dt id="py:data:time.CLOCK_HIGHRES"><code class="sig-name">CLOCK_HIGHRES</code></dt>
   <dd><p>The Solaris OS has a <code>CLOCK_HIGHRES</code> timer that attempts to use an optimal
 hardware source, and may give close to nanosecond resolution.
 <code>CLOCK_HIGHRES</code> is the nonadjustable, high-resolution clock.</p>
@@ -1541,7 +1541,7 @@ hardware source, and may give close to nanosecond resolution.
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:time.clock_monotonic"><code class="sig-name">CLOCK_MONOTONIC</code></dt>
+  <dt id="py:data:time.CLOCK_MONOTONIC"><code class="sig-name">CLOCK_MONOTONIC</code></dt>
   <dd><p>Clock that cannot be set and represents monotonic time since some unspecified
 starting point.</p>
 <div class="directive-error">
@@ -1554,8 +1554,8 @@ starting point.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:time.clock_monotonic_raw"><code class="sig-name">CLOCK_MONOTONIC_RAW</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="time.html#py:data:time.clock_monotonic"><code class="xref py data docutils literal">CLOCK_MONOTONIC</code></a>, but provides access to a raw
+  <dt id="py:data:time.CLOCK_MONOTONIC_RAW"><code class="sig-name">CLOCK_MONOTONIC_RAW</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="time.html#py:data:time.CLOCK_MONOTONIC"><code class="xref py data docutils literal">CLOCK_MONOTONIC</code></a>, but provides access to a raw
 hardware-based time that is not subject to NTP adjustments.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1567,8 +1567,8 @@ hardware-based time that is not subject to NTP adjustments.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:time.clock_monotonic_raw_approx"><code class="sig-name">CLOCK_MONOTONIC_RAW_APPROX</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="time.html#py:data:time.clock_monotonic_raw"><code class="xref py data docutils literal">CLOCK_MONOTONIC_RAW</code></a>, but reads a value cached by
+  <dt id="py:data:time.CLOCK_MONOTONIC_RAW_APPROX"><code class="sig-name">CLOCK_MONOTONIC_RAW_APPROX</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="time.html#py:data:time.CLOCK_MONOTONIC_RAW"><code class="xref py data docutils literal">CLOCK_MONOTONIC_RAW</code></a>, but reads a value cached by
 the system at context switch and hence has less accuracy.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1580,7 +1580,7 @@ the system at context switch and hence has less accuracy.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:time.clock_process_cputime_id"><code class="sig-name">CLOCK_PROCESS_CPUTIME_ID</code></dt>
+  <dt id="py:data:time.CLOCK_PROCESS_CPUTIME_ID"><code class="sig-name">CLOCK_PROCESS_CPUTIME_ID</code></dt>
   <dd><p>High-resolution per-process timer from the CPU.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1592,7 +1592,7 @@ the system at context switch and hence has less accuracy.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:time.clock_prof"><code class="sig-name">CLOCK_PROF</code></dt>
+  <dt id="py:data:time.CLOCK_PROF"><code class="sig-name">CLOCK_PROF</code></dt>
   <dd><p>High-resolution per-process timer from the CPU.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1604,7 +1604,7 @@ the system at context switch and hence has less accuracy.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:time.clock_tai"><code class="sig-name">CLOCK_TAI</code></dt>
+  <dt id="py:data:time.CLOCK_TAI"><code class="sig-name">CLOCK_TAI</code></dt>
   <dd><p><a href="https://www.nist.gov/pml/time-and-frequency-division/how-utcnist-related-coordinated-universal-time-utc-international">International Atomic Time</a></p>
 <p>The system must have a current leap second table in order for this to give
 the correct answer.  PTP or NTP software can maintain a leap second table.</p>
@@ -1618,7 +1618,7 @@ the correct answer.  PTP or NTP software can maintain a leap second table.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:time.clock_thread_cputime_id"><code class="sig-name">CLOCK_THREAD_CPUTIME_ID</code></dt>
+  <dt id="py:data:time.CLOCK_THREAD_CPUTIME_ID"><code class="sig-name">CLOCK_THREAD_CPUTIME_ID</code></dt>
   <dd><p>Thread-specific CPU-time clock.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1630,7 +1630,7 @@ the correct answer.  PTP or NTP software can maintain a leap second table.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:time.clock_uptime"><code class="sig-name">CLOCK_UPTIME</code></dt>
+  <dt id="py:data:time.CLOCK_UPTIME"><code class="sig-name">CLOCK_UPTIME</code></dt>
   <dd><p>Time whose absolute value is the time the system has been running and not
 suspended, providing accurate uptime measurement, both absolute and
 interval.</p>
@@ -1644,7 +1644,7 @@ interval.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:time.clock_uptime_raw"><code class="sig-name">CLOCK_UPTIME_RAW</code></dt>
+  <dt id="py:data:time.CLOCK_UPTIME_RAW"><code class="sig-name">CLOCK_UPTIME_RAW</code></dt>
   <dd><p>Clock that increments monotonically, tracking the time since an arbitrary
 point, unaffected by frequency or time adjustments and not incremented while
 the system is asleep.</p>
@@ -1658,8 +1658,8 @@ the system is asleep.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:time.clock_uptime_raw_approx"><code class="sig-name">CLOCK_UPTIME_RAW_APPROX</code></dt>
-  <dd><p>Like <a class="reference internal" href="time.html#py:data:time.clock_uptime_raw"><code class="xref py data docutils literal">CLOCK_UPTIME_RAW</code></a>, but the value is cached by the system
+  <dt id="py:data:time.CLOCK_UPTIME_RAW_APPROX"><code class="sig-name">CLOCK_UPTIME_RAW_APPROX</code></dt>
+  <dd><p>Like <a class="reference internal" href="time.html#py:data:time.CLOCK_UPTIME_RAW"><code class="xref py data docutils literal">CLOCK_UPTIME_RAW</code></a>, but the value is cached by the system
 at context switches and therefore has less accuracy.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1673,7 +1673,7 @@ at context switches and therefore has less accuracy.</p>
 <p>The following constant is the only parameter that can be sent to
 <a class="reference internal" href="time.html#py:function:time.clock_settime"><code class="xref py function docutils literal">clock_settime</code></a>.</p>
 <dl class="py data">
-  <dt id="py:data:time.clock_realtime"><code class="sig-name">CLOCK_REALTIME</code></dt>
+  <dt id="py:data:time.CLOCK_REALTIME"><code class="sig-name">CLOCK_REALTIME</code></dt>
   <dd><p>Real-time clock.  Setting this clock requires appropriate privileges.
 The clock is the same for all processes.</p>
 <div class="directive-error">

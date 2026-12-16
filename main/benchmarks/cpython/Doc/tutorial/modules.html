@@ -420,7 +420,7 @@ compiled module must be in the source directory, and there must not be a source
 module.</p>
 <p>Some tips for experts:</p>
 <ul>
-<li><p>You can use the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-o"><code class="xref std cmdoption docutils literal">-O</code></a> or <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-oo"><code class="xref std cmdoption docutils literal">-OO</code></a> switches on the Python command
+<li><p>You can use the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-O"><code class="xref std cmdoption docutils literal">-O</code></a> or <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-OO"><code class="xref std cmdoption docutils literal">-OO</code></a> switches on the Python command
 to reduce the size of a compiled module.  The <code>-O</code> switch removes assert
 statements, the <code>-OO</code> switch removes both assert statements and <a href="#" class="broken-link">__doc</a>
 strings.  Since some programs may rely on having these available, you should
@@ -628,7 +628,7 @@ package prefix, so it can be used as follows:</p>
 submodule (or subpackage) of the package, or some  other name defined in the
 package, like a function, class or variable.  The <code>import</code> statement first
 tests whether the item is defined in the package; if not, it assumes it is a
-module and attempts to load it.  If it fails to find it, an <a class="reference internal" href="../library/exceptions.html#py:exception:importerror"><code class="xref py exception docutils literal">ImportError</code></a>
+module and attempts to load it.  If it fails to find it, an <a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>
 exception is raised.</p>
 <p>Contrarily, when using syntax like <code>import item.subitem.subsubitem</code>, each item
 except for the last must be a package; the last item can be a module or a

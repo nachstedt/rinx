@@ -400,9 +400,9 @@ Return a <a class="reference internal" href="stdtypes.html#py:class:dict"><code 
 <p><em>parse_float</em> will be called with the string of every TOML
 float to be decoded.  By default, this is equivalent to <code>float(num_str)</code>.
 This can be used to use another datatype or parser for TOML floats
-(e.g. <a class="reference internal" href="decimal.html#py:class:decimal.decimal"><code class="xref py class docutils literal">decimal.Decimal</code></a>). The callable must not return a
-<a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> or a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a>, else a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
-<p>A <a class="reference internal" href="tomllib.html#py:exception:tomllib.tomldecodeerror"><code class="xref py exception docutils literal">TOMLDecodeError</code></a> will be raised on an invalid TOML document.</p>
+(e.g. <a class="reference internal" href="decimal.html#py:class:decimal.Decimal"><code class="xref py class docutils literal">decimal.Decimal</code></a>). The callable must not return a
+<a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> or a <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a>, else a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
+<p>A <a class="reference internal" href="tomllib.html#py:exception:tomllib.TOMLDecodeError"><code class="xref py exception docutils literal">TOMLDecodeError</code></a> will be raised on an invalid TOML document.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -410,42 +410,42 @@ This can be used to use another datatype or parser for TOML floats
   <dd><p>Load TOML from a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> object. Return a <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>. Convert TOML
 types to Python using this <a href="tomllib.html#toml-to-py-table">conversion table</a>. The
 <em>parse_float</em> argument has the same meaning as in <a class="reference internal" href="tomllib.html#py:function:tomllib.load"><code class="xref py function docutils literal">load</code></a>.</p>
-<p>A <a class="reference internal" href="tomllib.html#py:exception:tomllib.tomldecodeerror"><code class="xref py exception docutils literal">TOMLDecodeError</code></a> will be raised on an invalid TOML document.</p>
+<p>A <a class="reference internal" href="tomllib.html#py:exception:tomllib.TOMLDecodeError"><code class="xref py exception docutils literal">TOMLDecodeError</code></a> will be raised on an invalid TOML document.</p>
 </dd>
 </dl>
 <p>The following exceptions are available:</p>
 <dl class="py exception">
-  <dt id="py:exception:tomllib.tomldecodeerror"><em class="property">exception</em> <code class="sig-name">TOMLDecodeError(msg, doc, pos)</code></dt>
-  <dd><p>Subclass of <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> with the following additional attributes:</p>
+  <dt id="py:exception:tomllib.TOMLDecodeError"><em class="property">exception</em> <code class="sig-name">TOMLDecodeError(msg, doc, pos)</code></dt>
+  <dd><p>Subclass of <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> with the following additional attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:tomllib.tomldecodeerror.msg"><code class="sig-name">msg</code></dt>
+  <dt id="py:attribute:tomllib.TOMLDecodeError.msg"><code class="sig-name">msg</code></dt>
   <dd><p>The unformatted error message.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tomllib.tomldecodeerror.doc"><code class="sig-name">doc</code></dt>
+  <dt id="py:attribute:tomllib.TOMLDecodeError.doc"><code class="sig-name">doc</code></dt>
   <dd><p>The TOML document being parsed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tomllib.tomldecodeerror.pos"><code class="sig-name">pos</code></dt>
+  <dt id="py:attribute:tomllib.TOMLDecodeError.pos"><code class="sig-name">pos</code></dt>
   <dd><p>The index of <em>doc</em> where parsing failed.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tomllib.tomldecodeerror.lineno"><code class="sig-name">lineno</code></dt>
+  <dt id="py:attribute:tomllib.TOMLDecodeError.lineno"><code class="sig-name">lineno</code></dt>
   <dd><p>The line corresponding to <em>pos</em>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tomllib.tomldecodeerror.colno"><code class="sig-name">colno</code></dt>
+  <dt id="py:attribute:tomllib.TOMLDecodeError.colno"><code class="sig-name">colno</code></dt>
   <dd><p>The column corresponding to <em>pos</em>.</p>
 </dd>
 </dl>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
 <p>Added the <em>msg</em>, <em>doc</em> and <em>pos</em> parameters.
-Added the <a class="reference internal" href="tomllib.html#py:attribute:tomllib.tomldecodeerror.msg"><code class="xref py attribute docutils literal">msg</code></a>, <a class="reference internal" href="tomllib.html#py:attribute:tomllib.tomldecodeerror.doc"><code class="xref py attribute docutils literal">doc</code></a>, <a class="reference internal" href="tomllib.html#py:attribute:tomllib.tomldecodeerror.pos"><code class="xref py attribute docutils literal">pos</code></a>, <a class="reference internal" href="tomllib.html#py:attribute:tomllib.tomldecodeerror.lineno"><code class="xref py attribute docutils literal">lineno</code></a> and <a class="reference internal" href="tomllib.html#py:attribute:tomllib.tomldecodeerror.colno"><code class="xref py attribute docutils literal">colno</code></a> attributes.</p>
+Added the <a class="reference internal" href="tomllib.html#py:attribute:tomllib.TOMLDecodeError.msg"><code class="xref py attribute docutils literal">msg</code></a>, <a class="reference internal" href="tomllib.html#py:attribute:tomllib.TOMLDecodeError.doc"><code class="xref py attribute docutils literal">doc</code></a>, <a class="reference internal" href="tomllib.html#py:attribute:tomllib.TOMLDecodeError.pos"><code class="xref py attribute docutils literal">pos</code></a>, <a class="reference internal" href="tomllib.html#py:attribute:tomllib.TOMLDecodeError.lineno"><code class="xref py attribute docutils literal">lineno</code></a> and <a class="reference internal" href="tomllib.html#py:attribute:tomllib.TOMLDecodeError.colno"><code class="xref py attribute docutils literal">colno</code></a> attributes.</p>
 </div>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.14:</span></p>

@@ -395,7 +395,7 @@
 <hr />
 <p>The <a class="reference internal" href="queue.html#py:module:queue" title="queue: A synchronized queue class."><code class="xref py module docutils literal">queue</code></a> module implements multi-producer, multi-consumer queues.
 It is especially useful in threaded programming when information must be
-exchanged safely between multiple threads.  The <a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">Queue</code></a> class in this
+exchanged safely between multiple threads.  The <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">Queue</code></a> class in this
 module implements all the required locking semantics.</p>
 <p>The module implements three types of queue, which differ only in the order in
 which the entries are retrieved.  In a :abbr:`FIFO (first-in, first-out)`
@@ -408,12 +408,12 @@ lowest valued entry is retrieved first.</p>
 competing threads; however, they are not designed to handle reentrancy
 within a thread.</p>
 <p>In addition, the module implements a "simple"
-:abbr:`FIFO (first-in, first-out)` queue type, <a class="reference internal" href="queue.html#py:class:queue.simplequeue"><code class="xref py class docutils literal">SimpleQueue</code></a>, whose
+:abbr:`FIFO (first-in, first-out)` queue type, <a class="reference internal" href="queue.html#py:class:queue.SimpleQueue"><code class="xref py class docutils literal">SimpleQueue</code></a>, whose
 specific implementation provides additional guarantees
 in exchange for the smaller functionality.</p>
 <p>The <a class="reference internal" href="queue.html#py:module:queue" title="queue: A synchronized queue class."><code class="xref py module docutils literal">queue</code></a> module defines the following classes and exceptions:</p>
 <dl class="py class">
-  <dt id="py:class:queue.queue"><em class="property">class</em> <code class="sig-name">Queue(maxsize=0)</code></dt>
+  <dt id="py:class:queue.Queue"><em class="property">class</em> <code class="sig-name">Queue(maxsize=0)</code></dt>
   <dd><p>Constructor for a :abbr:`FIFO (first-in, first-out)` queue.  <em>maxsize</em> is
 an integer that sets the upperbound
 limit on the number of items that can be placed in the queue.  Insertion will
@@ -422,7 +422,7 @@ block once this size has been reached, until queue items are consumed.  If
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:queue.lifoqueue"><em class="property">class</em> <code class="sig-name">LifoQueue(maxsize=0)</code></dt>
+  <dt id="py:class:queue.LifoQueue"><em class="property">class</em> <code class="sig-name">LifoQueue(maxsize=0)</code></dt>
   <dd><p>Constructor for a :abbr:`LIFO (last-in, first-out)` queue.  <em>maxsize</em> is
 an integer that sets the upperbound
 limit on the number of items that can be placed in the queue.  Insertion will
@@ -431,7 +431,7 @@ block once this size has been reached, until queue items are consumed.  If
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:queue.priorityqueue"><em class="property">class</em> <code class="sig-name">PriorityQueue(maxsize=0)</code></dt>
+  <dt id="py:class:queue.PriorityQueue"><em class="property">class</em> <code class="sig-name">PriorityQueue(maxsize=0)</code></dt>
   <dd><p>Constructor for a priority queue.  <em>maxsize</em> is an integer that sets the upperbound
 limit on the number of items that can be placed in the queue.  Insertion will
 block once this size has been reached, until queue items are consumed.  If
@@ -452,7 +452,7 @@ that ignores the data item and only compares the priority number:</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:queue.simplequeue"><em class="property">class</em> <code class="sig-name">SimpleQueue()</code></dt>
+  <dt id="py:class:queue.SimpleQueue"><em class="property">class</em> <code class="sig-name">SimpleQueue()</code></dt>
   <dd><p>Constructor for an unbounded :abbr:`FIFO (first-in, first-out)` queue.
 Simple queues lack advanced functionality such as task tracking.</p>
 <div class="versionadded">
@@ -461,23 +461,23 @@ Simple queues lack advanced functionality such as task tracking.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:queue.empty"><em class="property">exception</em> <code class="sig-name">Empty</code></dt>
-  <dd><p>Exception raised when non-blocking <a class="reference internal" href="queue.html#py:method:queue.queue.get"><code class="xref py method docutils literal">get</code></a> (or
-<a class="reference internal" href="queue.html#py:method:queue.queue.get_nowait"><code class="xref py method docutils literal">get_nowait</code></a>) is called
-on a <a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">Queue</code></a> object which is empty.</p>
+  <dt id="py:exception:queue.Empty"><em class="property">exception</em> <code class="sig-name">Empty</code></dt>
+  <dd><p>Exception raised when non-blocking <a class="reference internal" href="queue.html#py:method:queue.Queue.get"><code class="xref py method docutils literal">get</code></a> (or
+<a class="reference internal" href="queue.html#py:method:queue.Queue.get_nowait"><code class="xref py method docutils literal">get_nowait</code></a>) is called
+on a <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">Queue</code></a> object which is empty.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:queue.full"><em class="property">exception</em> <code class="sig-name">Full</code></dt>
-  <dd><p>Exception raised when non-blocking <a class="reference internal" href="queue.html#py:method:queue.queue.put"><code class="xref py method docutils literal">put</code></a> (or
-<a class="reference internal" href="queue.html#py:method:queue.queue.put_nowait"><code class="xref py method docutils literal">put_nowait</code></a>) is called
-on a <a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">Queue</code></a> object which is full.</p>
+  <dt id="py:exception:queue.Full"><em class="property">exception</em> <code class="sig-name">Full</code></dt>
+  <dd><p>Exception raised when non-blocking <a class="reference internal" href="queue.html#py:method:queue.Queue.put"><code class="xref py method docutils literal">put</code></a> (or
+<a class="reference internal" href="queue.html#py:method:queue.Queue.put_nowait"><code class="xref py method docutils literal">put_nowait</code></a>) is called
+on a <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">Queue</code></a> object which is full.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:queue.shutdown"><em class="property">exception</em> <code class="sig-name">ShutDown</code></dt>
-  <dd><p>Exception raised when <a class="reference internal" href="queue.html#py:method:queue.queue.put"><code class="xref py method docutils literal">put</code></a> or <a class="reference internal" href="queue.html#py:method:queue.queue.get"><code class="xref py method docutils literal">get</code></a> is called on
-a <a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">Queue</code></a> object which has been shut down.</p>
+  <dt id="py:exception:queue.ShutDown"><em class="property">exception</em> <code class="sig-name">ShutDown</code></dt>
+  <dd><p>Exception raised when <a class="reference internal" href="queue.html#py:method:queue.Queue.put"><code class="xref py method docutils literal">put</code></a> or <a class="reference internal" href="queue.html#py:method:queue.Queue.get"><code class="xref py method docutils literal">get</code></a> is called on
+a <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">Queue</code></a> object which has been shut down.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
@@ -485,17 +485,17 @@ a <a class="reference internal" href="queue.html#py:class:queue.queue"><code cla
 </dl>
 <a id="queueobjects"></a>
 <h2 id="queue-objects">Queue Objects</h2>
-<p>Queue objects (<a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">Queue</code></a>, <a class="reference internal" href="queue.html#py:class:queue.lifoqueue"><code class="xref py class docutils literal">LifoQueue</code></a>, or <a class="reference internal" href="queue.html#py:class:queue.priorityqueue"><code class="xref py class docutils literal">PriorityQueue</code></a>)
+<p>Queue objects (<a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">Queue</code></a>, <a class="reference internal" href="queue.html#py:class:queue.LifoQueue"><code class="xref py class docutils literal">LifoQueue</code></a>, or <a class="reference internal" href="queue.html#py:class:queue.PriorityQueue"><code class="xref py class docutils literal">PriorityQueue</code></a>)
 provide the public methods described below.</p>
 <dl class="py method">
-  <dt id="py:method:queue.queue.qsize"><code class="sig-name">Queue.qsize()</code></dt>
+  <dt id="py:method:queue.Queue.qsize"><code class="sig-name">Queue.qsize()</code></dt>
   <dd><p>Return the approximate size of the queue.  Note, qsize() &gt; 0 doesn't
 guarantee that a subsequent get() will not block, nor will qsize() &lt; maxsize
 guarantee that put() will not block.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:queue.queue.empty"><code class="sig-name">Queue.empty()</code></dt>
+  <dt id="py:method:queue.Queue.empty"><code class="sig-name">Queue.empty()</code></dt>
   <dd><p>Return <code>True</code> if the queue is empty, <code>False</code> otherwise.  If empty()
 returns <code>True</code> it doesn't guarantee that a subsequent call to put()
 will not block.  Similarly, if empty() returns <code>False</code> it doesn't
@@ -503,7 +503,7 @@ guarantee that a subsequent call to get() will not block.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:queue.queue.full"><code class="sig-name">Queue.full()</code></dt>
+  <dt id="py:method:queue.Queue.full"><code class="sig-name">Queue.full()</code></dt>
   <dd><p>Return <code>True</code> if the queue is full, <code>False</code> otherwise.  If full()
 returns <code>True</code> it doesn't guarantee that a subsequent call to get()
 will not block.  Similarly, if full() returns <code>False</code> it doesn't
@@ -511,64 +511,64 @@ guarantee that a subsequent call to put() will not block.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:queue.queue.put"><code class="sig-name">Queue.put(item, block=True, timeout=None)</code></dt>
+  <dt id="py:method:queue.Queue.put"><code class="sig-name">Queue.put(item, block=True, timeout=None)</code></dt>
   <dd><p>Put <em>item</em> into the queue.  If optional args <em>block</em> is true and <em>timeout</em> is
 <code>None</code> (the default), block if necessary until a free slot is available.  If
 <em>timeout</em> is a positive number, it blocks at most <em>timeout</em> seconds and raises
-the <a class="reference internal" href="queue.html#py:exception:queue.full"><code class="xref py exception docutils literal">Full</code></a> exception if no free slot was available within that time.
+the <a class="reference internal" href="queue.html#py:exception:queue.Full"><code class="xref py exception docutils literal">Full</code></a> exception if no free slot was available within that time.
 Otherwise (<em>block</em> is false), put an item on the queue if a free slot is
-immediately available, else raise the <a class="reference internal" href="queue.html#py:exception:queue.full"><code class="xref py exception docutils literal">Full</code></a> exception (<em>timeout</em> is
+immediately available, else raise the <a class="reference internal" href="queue.html#py:exception:queue.Full"><code class="xref py exception docutils literal">Full</code></a> exception (<em>timeout</em> is
 ignored in that case).</p>
-<p>Raises <a class="reference internal" href="queue.html#py:exception:queue.shutdown"><code class="xref py exception docutils literal">ShutDown</code></a> if the queue has been shut down.</p>
+<p>Raises <a class="reference internal" href="queue.html#py:exception:queue.ShutDown"><code class="xref py exception docutils literal">ShutDown</code></a> if the queue has been shut down.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:queue.queue.put_nowait"><code class="sig-name">Queue.put_nowait(item)</code></dt>
+  <dt id="py:method:queue.Queue.put_nowait"><code class="sig-name">Queue.put_nowait(item)</code></dt>
   <dd><p>Equivalent to <code>put(item, block=False)</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:queue.queue.get"><code class="sig-name">Queue.get(block=True, timeout=None)</code></dt>
+  <dt id="py:method:queue.Queue.get"><code class="sig-name">Queue.get(block=True, timeout=None)</code></dt>
   <dd><p>Remove and return an item from the queue.  If optional args <em>block</em> is true and
 <em>timeout</em> is <code>None</code> (the default), block if necessary until an item is available.
 If <em>timeout</em> is a positive number, it blocks at most <em>timeout</em> seconds and
-raises the <a class="reference internal" href="queue.html#py:exception:queue.empty"><code class="xref py exception docutils literal">Empty</code></a> exception if no item was available within that time.
+raises the <a class="reference internal" href="queue.html#py:exception:queue.Empty"><code class="xref py exception docutils literal">Empty</code></a> exception if no item was available within that time.
 Otherwise (<em>block</em> is false), return an item if one is immediately available,
-else raise the <a class="reference internal" href="queue.html#py:exception:queue.empty"><code class="xref py exception docutils literal">Empty</code></a> exception (<em>timeout</em> is ignored in that case).</p>
+else raise the <a class="reference internal" href="queue.html#py:exception:queue.Empty"><code class="xref py exception docutils literal">Empty</code></a> exception (<em>timeout</em> is ignored in that case).</p>
 <p>Prior to 3.0 on POSIX systems, and for all versions on Windows, if
 <em>block</em> is true and <em>timeout</em> is <code>None</code>, this operation goes into
 an uninterruptible wait on an underlying lock.  This means that no exceptions
-can occur, and in particular a SIGINT will not trigger a <a class="reference internal" href="exceptions.html#py:exception:keyboardinterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>.</p>
-<p>Raises <a class="reference internal" href="queue.html#py:exception:queue.shutdown"><code class="xref py exception docutils literal">ShutDown</code></a> if the queue has been shut down and is empty, or if
+can occur, and in particular a SIGINT will not trigger a <a class="reference internal" href="exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>.</p>
+<p>Raises <a class="reference internal" href="queue.html#py:exception:queue.ShutDown"><code class="xref py exception docutils literal">ShutDown</code></a> if the queue has been shut down and is empty, or if
 the queue has been shut down immediately.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:queue.queue.get_nowait"><code class="sig-name">Queue.get_nowait()</code></dt>
+  <dt id="py:method:queue.Queue.get_nowait"><code class="sig-name">Queue.get_nowait()</code></dt>
   <dd><p>Equivalent to <code>get(False)</code>.</p>
 </dd>
 </dl>
 <p>Two methods are offered to support tracking whether enqueued tasks have been
 fully processed by daemon consumer threads.</p>
 <dl class="py method">
-  <dt id="py:method:queue.queue.task_done"><code class="sig-name">Queue.task_done()</code></dt>
+  <dt id="py:method:queue.Queue.task_done"><code class="sig-name">Queue.task_done()</code></dt>
   <dd><p>Indicate that a formerly enqueued task is complete.  Used by queue consumer
-threads.  For each <a class="reference internal" href="queue.html#py:method:queue.queue.get"><code class="xref py method docutils literal">get</code></a> used to fetch a task, a subsequent call to
-<a class="reference internal" href="queue.html#py:method:queue.queue.task_done"><code class="xref py method docutils literal">task_done</code></a> tells the queue that the processing on the task is complete.</p>
-<p>If a <a class="reference internal" href="queue.html#py:method:queue.queue.join"><code class="xref py method docutils literal">join</code></a> is currently blocking, it will resume when all items have been
-processed (meaning that a <a class="reference internal" href="queue.html#py:method:queue.queue.task_done"><code class="xref py method docutils literal">task_done</code></a> call was received for every item
-that had been <a class="reference internal" href="queue.html#py:method:queue.queue.put"><code class="xref py method docutils literal">put</code></a> into the queue).</p>
-<p>Raises a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if called more times than there were items placed in
+threads.  For each <a class="reference internal" href="queue.html#py:method:queue.Queue.get"><code class="xref py method docutils literal">get</code></a> used to fetch a task, a subsequent call to
+<a class="reference internal" href="queue.html#py:method:queue.Queue.task_done"><code class="xref py method docutils literal">task_done</code></a> tells the queue that the processing on the task is complete.</p>
+<p>If a <a class="reference internal" href="queue.html#py:method:queue.Queue.join"><code class="xref py method docutils literal">join</code></a> is currently blocking, it will resume when all items have been
+processed (meaning that a <a class="reference internal" href="queue.html#py:method:queue.Queue.task_done"><code class="xref py method docutils literal">task_done</code></a> call was received for every item
+that had been <a class="reference internal" href="queue.html#py:method:queue.Queue.put"><code class="xref py method docutils literal">put</code></a> into the queue).</p>
+<p>Raises a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if called more times than there were items placed in
 the queue.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:queue.queue.join"><code class="sig-name">Queue.join()</code></dt>
+  <dt id="py:method:queue.Queue.join"><code class="sig-name">Queue.join()</code></dt>
   <dd><p>Blocks until all items in the queue have been gotten and processed.</p>
 <p>The count of unfinished tasks goes up whenever an item is added to the queue.
-The count goes down whenever a consumer thread calls <a class="reference internal" href="queue.html#py:method:queue.queue.task_done"><code class="xref py method docutils literal">task_done</code></a> to
+The count goes down whenever a consumer thread calls <a class="reference internal" href="queue.html#py:method:queue.Queue.task_done"><code class="xref py method docutils literal">task_done</code></a> to
 indicate that the item was retrieved and all work on it is complete.  When the
-count of unfinished tasks drops to zero, <a class="reference internal" href="queue.html#py:method:queue.queue.join"><code class="xref py method docutils literal">join</code></a> unblocks.</p>
+count of unfinished tasks drops to zero, <a class="reference internal" href="queue.html#py:method:queue.Queue.join"><code class="xref py method docutils literal">join</code></a> unblocks.</p>
 </dd>
 </dl>
 <h3 id="waiting-for-task-completion">Waiting for task completion</h3>
@@ -600,30 +600,30 @@ count of unfinished tasks drops to zero, <a class="reference internal" href="que
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">q</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">join</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">All work completed<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="terminating-queues">Terminating queues</h3>
-<p>When no longer needed, <a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">Queue</code></a> objects can be wound down
+<p>When no longer needed, <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">Queue</code></a> objects can be wound down
 until empty or terminated immediately with a hard shutdown.</p>
 <dl class="py method">
-  <dt id="py:method:queue.queue.shutdown"><code class="sig-name">Queue.shutdown(immediate=False)</code></dt>
-  <dd><p>Put a <a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">Queue</code></a> instance into a shutdown mode.</p>
+  <dt id="py:method:queue.Queue.shutdown"><code class="sig-name">Queue.shutdown(immediate=False)</code></dt>
+  <dd><p>Put a <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">Queue</code></a> instance into a shutdown mode.</p>
 <p>The queue can no longer grow.
-Future calls to <a class="reference internal" href="queue.html#py:method:queue.queue.put"><code class="xref py method docutils literal">put</code></a> raise <a class="reference internal" href="queue.html#py:exception:queue.shutdown"><code class="xref py exception docutils literal">ShutDown</code></a>.
-Currently blocked callers of <a class="reference internal" href="queue.html#py:method:queue.queue.put"><code class="xref py method docutils literal">put</code></a> will be unblocked
-and will raise <a class="reference internal" href="queue.html#py:exception:queue.shutdown"><code class="xref py exception docutils literal">ShutDown</code></a> in the formerly blocked thread.</p>
+Future calls to <a class="reference internal" href="queue.html#py:method:queue.Queue.put"><code class="xref py method docutils literal">put</code></a> raise <a class="reference internal" href="queue.html#py:exception:queue.ShutDown"><code class="xref py exception docutils literal">ShutDown</code></a>.
+Currently blocked callers of <a class="reference internal" href="queue.html#py:method:queue.Queue.put"><code class="xref py method docutils literal">put</code></a> will be unblocked
+and will raise <a class="reference internal" href="queue.html#py:exception:queue.ShutDown"><code class="xref py exception docutils literal">ShutDown</code></a> in the formerly blocked thread.</p>
 <p>If <em>immediate</em> is false (the default), the queue can be wound
-down normally with <a class="reference internal" href="queue.html#py:method:queue.queue.get"><code class="xref py method docutils literal">get</code></a> calls to extract tasks
+down normally with <a class="reference internal" href="queue.html#py:method:queue.Queue.get"><code class="xref py method docutils literal">get</code></a> calls to extract tasks
 that have already been loaded.</p>
-<p>And if <a class="reference internal" href="queue.html#py:method:queue.queue.task_done"><code class="xref py method docutils literal">task_done</code></a> is called for each remaining task, a
-pending <a class="reference internal" href="queue.html#py:method:queue.queue.join"><code class="xref py method docutils literal">join</code></a> will be unblocked normally.</p>
-<p>Once the queue is empty, future calls to <a class="reference internal" href="queue.html#py:method:queue.queue.get"><code class="xref py method docutils literal">get</code></a> will
-raise <a class="reference internal" href="queue.html#py:exception:queue.shutdown"><code class="xref py exception docutils literal">ShutDown</code></a>.</p>
+<p>And if <a class="reference internal" href="queue.html#py:method:queue.Queue.task_done"><code class="xref py method docutils literal">task_done</code></a> is called for each remaining task, a
+pending <a class="reference internal" href="queue.html#py:method:queue.Queue.join"><code class="xref py method docutils literal">join</code></a> will be unblocked normally.</p>
+<p>Once the queue is empty, future calls to <a class="reference internal" href="queue.html#py:method:queue.Queue.get"><code class="xref py method docutils literal">get</code></a> will
+raise <a class="reference internal" href="queue.html#py:exception:queue.ShutDown"><code class="xref py exception docutils literal">ShutDown</code></a>.</p>
 <p>If <em>immediate</em> is true, the queue is terminated immediately.
 The queue is drained to be completely empty and the count
 of unfinished tasks is reduced by the number of tasks drained.
-If unfinished tasks is zero, callers of <a class="reference internal" href="queue.html#py:method:queue.queue.join"><code class="xref py method docutils literal">join</code></a>
-are unblocked.  Also, blocked callers of <a class="reference internal" href="queue.html#py:method:queue.queue.get"><code class="xref py method docutils literal">get</code></a>
-are unblocked and will raise <a class="reference internal" href="queue.html#py:exception:queue.shutdown"><code class="xref py exception docutils literal">ShutDown</code></a> because the
+If unfinished tasks is zero, callers of <a class="reference internal" href="queue.html#py:method:queue.Queue.join"><code class="xref py method docutils literal">join</code></a>
+are unblocked.  Also, blocked callers of <a class="reference internal" href="queue.html#py:method:queue.Queue.get"><code class="xref py method docutils literal">get</code></a>
+are unblocked and will raise <a class="reference internal" href="queue.html#py:exception:queue.ShutDown"><code class="xref py exception docutils literal">ShutDown</code></a> because the
 queue is empty.</p>
-<p>Use caution when using <a class="reference internal" href="queue.html#py:method:queue.queue.join"><code class="xref py method docutils literal">join</code></a> with <em>immediate</em> set
+<p>Use caution when using <a class="reference internal" href="queue.html#py:method:queue.Queue.join"><code class="xref py method docutils literal">join</code></a> with <em>immediate</em> set
 to true. This unblocks the join even when no work has been done
 on the tasks, violating the usual invariant for joining a queue.</p>
 <div class="versionadded">
@@ -632,26 +632,26 @@ on the tasks, violating the usual invariant for joining a queue.</p>
 </dd>
 </dl>
 <h2 id="simplequeue-objects">SimpleQueue Objects</h2>
-<p><a class="reference internal" href="queue.html#py:class:queue.simplequeue"><code class="xref py class docutils literal">SimpleQueue</code></a> objects provide the public methods described below.</p>
+<p><a class="reference internal" href="queue.html#py:class:queue.SimpleQueue"><code class="xref py class docutils literal">SimpleQueue</code></a> objects provide the public methods described below.</p>
 <dl class="py method">
-  <dt id="py:method:queue.simplequeue.qsize"><code class="sig-name">SimpleQueue.qsize()</code></dt>
+  <dt id="py:method:queue.SimpleQueue.qsize"><code class="sig-name">SimpleQueue.qsize()</code></dt>
   <dd><p>Return the approximate size of the queue.  Note, qsize() &gt; 0 doesn't
 guarantee that a subsequent get() will not block.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:queue.simplequeue.empty"><code class="sig-name">SimpleQueue.empty()</code></dt>
+  <dt id="py:method:queue.SimpleQueue.empty"><code class="sig-name">SimpleQueue.empty()</code></dt>
   <dd><p>Return <code>True</code> if the queue is empty, <code>False</code> otherwise.  If empty()
 returns <code>False</code> it doesn't guarantee that a subsequent call to get()
 will not block.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:queue.simplequeue.put"><code class="sig-name">SimpleQueue.put(item, block=True, timeout=None)</code></dt>
+  <dt id="py:method:queue.SimpleQueue.put"><code class="sig-name">SimpleQueue.put(item, block=True, timeout=None)</code></dt>
   <dd><p>Put <em>item</em> into the queue.  The method never blocks and always succeeds
 (except for potential low-level errors such as failure to allocate memory).
 The optional args <em>block</em> and <em>timeout</em> are ignored and only provided
-for compatibility with <a class="reference internal" href="queue.html#py:method:queue.queue.put"><code class="xref py method docutils literal">Queue.put</code></a>.</p>
+for compatibility with <a class="reference internal" href="queue.html#py:method:queue.Queue.put"><code class="xref py method docutils literal">Queue.put</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'impl-detail'</p>
 <pre class="directive-error-source">.. impl-detail::
@@ -664,30 +664,30 @@ for compatibility with <a class="reference internal" href="queue.html#py:method:
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:queue.simplequeue.put_nowait"><code class="sig-name">SimpleQueue.put_nowait(item)</code></dt>
+  <dt id="py:method:queue.SimpleQueue.put_nowait"><code class="sig-name">SimpleQueue.put_nowait(item)</code></dt>
   <dd><p>Equivalent to <code>put(item, block=False)</code>, provided for compatibility with
-<a class="reference internal" href="queue.html#py:method:queue.queue.put_nowait"><code class="xref py method docutils literal">Queue.put_nowait</code></a>.</p>
+<a class="reference internal" href="queue.html#py:method:queue.Queue.put_nowait"><code class="xref py method docutils literal">Queue.put_nowait</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:queue.simplequeue.get"><code class="sig-name">SimpleQueue.get(block=True, timeout=None)</code></dt>
+  <dt id="py:method:queue.SimpleQueue.get"><code class="sig-name">SimpleQueue.get(block=True, timeout=None)</code></dt>
   <dd><p>Remove and return an item from the queue.  If optional args <em>block</em> is true and
 <em>timeout</em> is <code>None</code> (the default), block if necessary until an item is available.
 If <em>timeout</em> is a positive number, it blocks at most <em>timeout</em> seconds and
-raises the <a class="reference internal" href="queue.html#py:exception:queue.empty"><code class="xref py exception docutils literal">Empty</code></a> exception if no item was available within that time.
+raises the <a class="reference internal" href="queue.html#py:exception:queue.Empty"><code class="xref py exception docutils literal">Empty</code></a> exception if no item was available within that time.
 Otherwise (<em>block</em> is false), return an item if one is immediately available,
-else raise the <a class="reference internal" href="queue.html#py:exception:queue.empty"><code class="xref py exception docutils literal">Empty</code></a> exception (<em>timeout</em> is ignored in that case).</p>
+else raise the <a class="reference internal" href="queue.html#py:exception:queue.Empty"><code class="xref py exception docutils literal">Empty</code></a> exception (<em>timeout</em> is ignored in that case).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:queue.simplequeue.get_nowait"><code class="sig-name">SimpleQueue.get_nowait()</code></dt>
+  <dt id="py:method:queue.SimpleQueue.get_nowait"><code class="sig-name">SimpleQueue.get_nowait()</code></dt>
   <dd><p>Equivalent to <code>get(False)</code>.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt>Class <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.queue"><code class="xref py class docutils literal">multiprocessing.Queue</code></a></dt>
+<dt>Class <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Queue"><code class="xref py class docutils literal">multiprocessing.Queue</code></a></dt>
 <dd><p>A queue class for use in a multi-processing (rather than multi-threading)
 context.</p>
 </dd>

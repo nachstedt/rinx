@@ -408,7 +408,7 @@
 <p><a class="reference internal" href="unittest.mock.html#py:module:unittest.mock" title="unittest.mock: Mock object library."><code class="xref py module docutils literal">unittest.mock</code></a> is a library for testing in Python. It allows you to
 replace parts of your system under test with mock objects and make assertions
 about how they have been used.</p>
-<p><a class="reference internal" href="unittest.mock.html#py:module:unittest.mock" title="unittest.mock: Mock object library."><code class="xref py module docutils literal">unittest.mock</code></a> provides a core <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> class removing the need to
+<p><a class="reference internal" href="unittest.mock.html#py:module:unittest.mock" title="unittest.mock: Mock object library."><code class="xref py module docutils literal">unittest.mock</code></a> provides a core <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> class removing the need to
 create a host of stubs throughout your test suite. After performing an
 action, you can make assertions about which methods / attributes were used
 and arguments they were called with. You can also specify return values and
@@ -416,7 +416,7 @@ set needed attributes in the normal way.</p>
 <p>Additionally, mock provides a <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> decorator that handles patching
 module and class level attributes within the scope of a test, along with
 <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.sentinel"><code class="xref py data docutils literal">sentinel</code></a> for creating unique objects. See the <a href="#quick-guide">quick guide</a> for
-some examples of how to use <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a>, <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> and
+some examples of how to use <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a>, <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> and
 <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a>.</p>
 <p>Mock is designed for use with <a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a> and
 is based on the 'action -&gt; assertion' pattern instead of 'record -&gt; replay'
@@ -424,7 +424,7 @@ used by many mocking frameworks.</p>
 <p>There is a backport of <a class="reference internal" href="unittest.mock.html#py:module:unittest.mock" title="unittest.mock: Mock object library."><code class="xref py module docutils literal">unittest.mock</code></a> for earlier versions of Python,
 available as :pypi:`mock` on PyPI.</p>
 <h2 id="quick-guide">Quick Guide</h2>
-<p><a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> and <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> objects create all attributes and
+<p><a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> and <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> objects create all attributes and
 methods as you access them and store details of how they have been used. You
 can configure them, to specify return values or limit what attributes are
 available, and then make assertions about how they have been used:</p>
@@ -437,7 +437,7 @@ available, and then make assertions about how they have been used:</p>
 3
 &gt;&gt;&gt; thing.method.assert_called_with(3, 4, 5, key='value')</pre></div>
 </blockquote>
-<p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> allows you to perform side effects, including raising an
+<p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> allows you to perform side effects, including raising an
 exception when a mock is called:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -462,7 +462,7 @@ KeyError: 'foo'</pre></div>
 <p>Mock has many other ways you can configure it and control its behaviour. For
 example the <em>spec</em> argument configures the mock to take its specification
 from another object. Attempting to access attributes or methods on the mock
-that don't exist on the spec will fail with an <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
+that don't exist on the spec will fail with an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
 <p>The <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> decorator / context manager makes it easy to mock classes or
 objects in a module under test. The object you specify will be replaced with a
 mock (or other object) during the test and restored when the test ends:</p>
@@ -512,7 +512,7 @@ ends:</p>
 &gt;&gt;&gt; assert foo == original</pre></div>
 </blockquote>
 <p>Mock supports the mocking of Python <a href="unittest.mock.html#magic-methods">magic methods</a>. The
-easiest way of using magic methods is with the <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> class. It
+easiest way of using magic methods is with the <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> class. It
 allows you to do things like:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -523,7 +523,7 @@ allows you to do things like:</p>
 &gt;&gt;&gt; mock.__str__.assert_called_with()</pre></div>
 </blockquote>
 <p>Mock allows you to assign functions (or other Mock instances) to magic methods
-and they will be called appropriately. The <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> class is just a Mock
+and they will be called appropriately. The <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> class is just a Mock
 variant that has all of the magic methods pre-created for you (well, all the
 useful ones anyway).</p>
 <p>The following is an example of using magic methods with the ordinary Mock
@@ -563,41 +563,41 @@ TypeError: missing a required argument: 'b'</pre></div>
 the <code>__init__</code> method, and on callable objects where it copies the signature of
 the <code>__call__</code> method.</p>
 <h2 id="the-mock-class">The Mock Class</h2>
-<p><a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> is a flexible mock object intended to replace the use of stubs and
+<p><a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> is a flexible mock object intended to replace the use of stubs and
 test doubles throughout your code. Mocks are callable and create attributes as
 new mocks when you access them [#]_. Accessing the same attribute will always
 return the same mock. Mocks record how you use them, allowing you to make
 assertions about what your code has done to them.</p>
-<p><a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> is a subclass of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> with all the magic methods
+<p><a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> is a subclass of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> with all the magic methods
 pre-created and ready to use. There are also non-callable variants, useful
 when you are mocking out objects that aren't callable:
-<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.noncallablemock"><code class="xref py class docutils literal">NonCallableMock</code></a> and <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.noncallablemagicmock"><code class="xref py class docutils literal">NonCallableMagicMock</code></a></p>
+<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.NonCallableMock"><code class="xref py class docutils literal">NonCallableMock</code></a> and <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.NonCallableMagicMock"><code class="xref py class docutils literal">NonCallableMagicMock</code></a></p>
 <p>The <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> decorators makes it easy to temporarily replace classes
-in a particular module with a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> object. By default <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> will create
-a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> for you. You can specify an alternative class of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> using
+in a particular module with a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> object. By default <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> will create
+a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> for you. You can specify an alternative class of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> using
 the <em>new_callable</em> argument to <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.mock"><em class="property">class</em> <code class="sig-name">Mock(spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, unsafe=False, **kwargs)</code></dt>
-  <dd><p>Create a new <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> object. <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> takes several optional arguments
+  <dt id="py:class:unittest.mock.Mock"><em class="property">class</em> <code class="sig-name">Mock(spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, unsafe=False, **kwargs)</code></dt>
+  <dd><p>Create a new <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> object. <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> takes several optional arguments
 that specify the behaviour of the Mock object:</p>
 <ul>
 <li><p><em>spec</em>: This can be either a list of strings or an existing object (a
 class or instance) that acts as the specification for the mock object. If
 you pass in an object then a list of strings is formed by calling dir on
 the object (excluding unsupported magic attributes and methods).
-Accessing any attribute not in this list will raise an <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
+Accessing any attribute not in this list will raise an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
 <p>If <em>spec</em> is an object (rather than a list of strings) then
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__class__"><code class="xref py attribute docutils literal">__class__</code></a> returns the class of the spec object. This
 allows mocks to pass <a class="reference internal" href="functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance</code></a> tests.</p>
 </li>
 <li><p><em>spec_set</em>: A stricter variant of <em>spec</em>. If used, attempting to <em>set</em>
 or get an attribute on the mock that isn't on the object passed as
-<em>spec_set</em> will raise an <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
+<em>spec_set</em> will raise an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
 </li>
 <li><p><em>side_effect</em>: A function to be called whenever the Mock is called. See
-the <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> attribute. Useful for raising exceptions or
+the <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> attribute. Useful for raising exceptions or
 dynamically changing return values. The function is called with the same
-arguments as the mock, and unless it returns <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.default"><code class="xref py data docutils literal">DEFAULT</code></a>, the return
+arguments as the mock, and unless it returns <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.DEFAULT"><code class="xref py data docutils literal">DEFAULT</code></a>, the return
 value of this function is used as the return value.</p>
 <p>Alternatively <em>side_effect</em> can be an exception class or instance. In
 this case the exception will be raised when the mock is called.</p>
@@ -607,11 +607,11 @@ the next value from the iterable.</p>
 </li>
 <li><p><em>return_value</em>: The value returned when the mock is called. By default
 this is a new Mock (created on first access). See the
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> attribute.</p>
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> attribute.</p>
 </li>
 <li><p><em>unsafe</em>: By default, accessing any attribute whose name starts with
 <em>assert</em>, <em>assret</em>, <em>asert</em>, <em>aseert</em> or <em>assrt</em> will raise an
-<a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>. Passing <code>unsafe=True</code> will allow access to
+<a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>. Passing <code>unsafe=True</code> will allow access to
 these attributes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -622,7 +622,7 @@ calling the Mock will pass the call through to the wrapped object
 (returning the real result). Attribute access on the mock will return a
 Mock object that wraps the corresponding attribute of the wrapped
 object (so attempting to access an attribute that doesn't exist will
-raise an <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>).</p>
+raise an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>).</p>
 <p>If the mock has an explicit <em>return_value</em> set then calls are not passed
 to the wrapped object and the <em>return_value</em> is returned instead.</p>
 </li>
@@ -633,9 +633,9 @@ mocks.</p>
 </ul>
 <p>Mocks can also be called with arbitrary keyword arguments. These will be
 used to set attributes on the mock after it is created. See the
-<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.configure_mock"><code class="xref py method docutils literal">configure_mock</code></a> method for details.</p>
+<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.configure_mock"><code class="xref py method docutils literal">configure_mock</code></a> method for details.</p>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.mock.assert_called"><code class="sig-name">assert_called()</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_called"><code class="sig-name">assert_called()</code></dt>
   <dd><p>Assert that the mock was called at least once.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -650,7 +650,7 @@ used to set attributes on the mock after it is created. See the
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.mock.assert_called_once"><code class="sig-name">assert_called_once()</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_called_once"><code class="sig-name">assert_called_once()</code></dt>
   <dd><p>Assert that the mock was called exactly once.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -672,7 +672,7 @@ Calls: [call(), call()].</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.mock.assert_called_with"><code class="sig-name">assert_called_with(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_called_with"><code class="sig-name">assert_called_with(*args, **kwargs)</code></dt>
   <dd><p>This method is a convenient way of asserting that the last call has been
 made in a particular way:</p>
 <blockquote>
@@ -685,7 +685,7 @@ made in a particular way:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.mock.assert_called_once_with"><code class="sig-name">assert_called_once_with(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_called_once_with"><code class="sig-name">assert_called_once_with(*args, **kwargs)</code></dt>
   <dd><p>Assert that the mock was called exactly once and that call was with the
 specified arguments.</p>
 <blockquote>
@@ -703,12 +703,12 @@ Calls: [call('foo', bar='baz'), call('other', bar='values')].</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.mock.assert_any_call"><code class="sig-name">assert_any_call(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_any_call"><code class="sig-name">assert_any_call(*args, **kwargs)</code></dt>
   <dd><p>assert the mock has been called with the specified arguments.</p>
 <p>The assert passes if the mock has <em>ever</em> been called, unlike
-<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.assert_called_with"><code class="xref py method docutils literal">assert_called_with</code></a> and <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.assert_called_once_with"><code class="xref py method docutils literal">assert_called_once_with</code></a> that
+<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_with"><code class="xref py method docutils literal">assert_called_with</code></a> and <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_once_with"><code class="xref py method docutils literal">assert_called_once_with</code></a> that
 only pass if the call is the most recent one, and in the case of
-<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.assert_called_once_with"><code class="xref py method docutils literal">assert_called_once_with</code></a> it must also be the only call.</p>
+<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_once_with"><code class="xref py method docutils literal">assert_called_once_with</code></a> it must also be the only call.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = Mock(return_value=None)
@@ -719,14 +719,14 @@ only pass if the call is the most recent one, and in the case of
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.mock.assert_has_calls"><code class="sig-name">assert_has_calls(calls, any_order=False)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_has_calls"><code class="sig-name">assert_has_calls(calls, any_order=False)</code></dt>
   <dd><p>assert the mock has been called with the specified calls.
-The <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> list is checked for the calls.</p>
+The <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> list is checked for the calls.</p>
 <p>If <em>any_order</em> is false then the calls must be
 sequential. There can be extra calls before or after the
 specified calls.</p>
 <p>If <em>any_order</em> is true then the calls can be in any order, but
-they must all appear in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a>.</p>
+they must all appear in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a>.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = Mock(return_value=None)
@@ -742,7 +742,7 @@ they must all appear in <a class="reference internal" href="unittest.mock.html#p
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.mock.assert_not_called"><code class="sig-name">assert_not_called()</code></dt>
+  <dt id="py:method:unittest.mock.Mock.assert_not_called"><code class="sig-name">assert_not_called()</code></dt>
   <dd><p>Assert the mock was never called.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -761,7 +761,7 @@ Calls: [call()].</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.mock.reset_mock"><code class="sig-name">reset_mock(*, return_value=False, side_effect=False)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.reset_mock"><code class="sig-name">reset_mock(*, return_value=False, side_effect=False)</code></dt>
   <dd><p>The reset_mock method resets all the call attributes on a mock object:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = Mock(return_value=None)
@@ -773,7 +773,7 @@ True
 False</pre></div>
 <p>This can be useful where you want to make a series of assertions that
 reuse the same object.</p>
-<p><em>return_value</em> parameter when set to <code>True</code> resets <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a>:</p>
+<p><em>return_value</em> parameter when set to <code>True</code> resets <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a>:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = Mock(return_value=5)
 &gt;&gt;&gt; mock('hello')
@@ -781,7 +781,7 @@ reuse the same object.</p>
 &gt;&gt;&gt; mock.reset_mock(return_value=True)
 &gt;&gt;&gt; mock('hello')
 &lt;Mock name='mock()' id='...'&gt;</pre></div>
-<p><em>side_effect</em> parameter when set to <code>True</code> resets <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>:</p>
+<p><em>side_effect</em> parameter when set to <code>True</code> resets <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = Mock(side_effect=ValueError)
 &gt;&gt;&gt; mock('hello')
@@ -791,8 +791,8 @@ ValueError
 &gt;&gt;&gt; mock.reset_mock(side_effect=True)
 &gt;&gt;&gt; mock('hello')
 &lt;Mock name='mock()' id='...'&gt;</pre></div>
-<p>Note that <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.reset_mock"><code class="xref py method docutils literal">reset_mock</code></a> <em>doesn't</em> clear the
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a>, <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> or any child attributes you have
+<p>Note that <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.reset_mock"><code class="xref py method docutils literal">reset_mock</code></a> <em>doesn't</em> clear the
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a>, <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> or any child attributes you have
 set using normal assignment by default.</p>
 <p>Child mocks are reset as well.</p>
 <div class="versionchanged">
@@ -802,7 +802,7 @@ set using normal assignment by default.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.mock.mock_add_spec"><code class="sig-name">mock_add_spec(spec, spec_set=False)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.mock_add_spec"><code class="sig-name">mock_add_spec(spec, spec_set=False)</code></dt>
   <dd><p>Add a spec to a mock. <em>spec</em> can either be an object or a
 list of strings. Only attributes on the <em>spec</em> can be fetched as
 attributes from the mock.</p>
@@ -810,14 +810,14 @@ attributes from the mock.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.mock.attach_mock"><code class="sig-name">attach_mock(mock, attribute)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.attach_mock"><code class="sig-name">attach_mock(mock, attribute)</code></dt>
   <dd><p>Attach a mock as an attribute of this one, replacing its name and
 parent. Calls to the attached mock will be recorded in the
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> attributes of this one.</p>
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> attributes of this one.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.mock.configure_mock"><code class="sig-name">configure_mock(**kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.Mock.configure_mock"><code class="sig-name">configure_mock(**kwargs)</code></dt>
   <dd><p>Set attributes on the mock through keyword arguments.</p>
 <p>Attributes plus return values and side effects can be set on child
 mocks using standard dot notation and unpacking a dictionary in the
@@ -848,21 +848,21 @@ Traceback (most recent call last):
   ...
 KeyError</pre></div>
 </blockquote>
-<p><a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.configure_mock"><code class="xref py method docutils literal">configure_mock</code></a> exists to make it easier to do configuration
+<p><a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.configure_mock"><code class="xref py method docutils literal">configure_mock</code></a> exists to make it easier to do configuration
 after the mock has been created.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.mock.__dir__"><code class="sig-name">__dir__()</code></dt>
-  <dd><p><a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> objects limit the results of <code>dir(some_mock)</code> to useful results.
+  <dt id="py:method:unittest.mock.Mock.__dir__"><code class="sig-name">__dir__()</code></dt>
+  <dd><p><a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> objects limit the results of <code>dir(some_mock)</code> to useful results.
 For mocks with a <em>spec</em> this includes all the permitted attributes
 for the mock.</p>
-<p>See <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.filter_dir"><code class="xref py data docutils literal">FILTER_DIR</code></a> for what this filtering does, and how to
+<p>See <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.FILTER_DIR"><code class="xref py data docutils literal">FILTER_DIR</code></a> for what this filtering does, and how to
 switch it off.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.mock._get_child_mock"><code class="sig-name">_get_child_mock(**kw)</code></dt>
+  <dt id="py:method:unittest.mock.Mock._get_child_mock"><code class="sig-name">_get_child_mock(**kw)</code></dt>
   <dd><p>Create the child mocks for attributes and return value.
 By default child mocks will be the same type as the parent.
 Subclasses of Mock may want to override this to customize the way
@@ -872,7 +872,7 @@ any custom subclass).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.mock.called"><code class="sig-name">called</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.called"><code class="sig-name">called</code></dt>
   <dd><p>A boolean representing whether or not the mock object has been called:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -886,7 +886,7 @@ True</pre></div>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.mock.call_count"><code class="sig-name">call_count</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.call_count"><code class="sig-name">call_count</code></dt>
   <dd><p>An integer telling you how many times the mock object has been called:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -901,7 +901,7 @@ True</pre></div>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.mock.return_value"><code class="sig-name">return_value</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.return_value"><code class="sig-name">return_value</code></dt>
   <dd><p>Set this to configure the value returned by calling the mock:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -920,7 +920,7 @@ the normal way:</p>
 &lt;Mock name='mock()()' id='...'&gt;
 &gt;&gt;&gt; mock.return_value.assert_called_with()</pre></div>
 </blockquote>
-<p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> can also be set in the constructor:</p>
+<p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> can also be set in the constructor:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = Mock(return_value=3)
@@ -932,18 +932,18 @@ the normal way:</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.mock.side_effect"><code class="sig-name">side_effect</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.side_effect"><code class="sig-name">side_effect</code></dt>
   <dd><p>This can either be a function to be called when the mock is called,
 an iterable or an exception (class or instance) to be raised.</p>
 <p>If you pass in a function it will be called with same arguments as the
-mock and unless the function returns the <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.default"><code class="xref py data docutils literal">DEFAULT</code></a> singleton the
+mock and unless the function returns the <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.DEFAULT"><code class="xref py data docutils literal">DEFAULT</code></a> singleton the
 call to the mock will then return whatever the function returns. If the
-function returns <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.default"><code class="xref py data docutils literal">DEFAULT</code></a> then the mock will return its normal
-value (from the <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a>).</p>
+function returns <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.DEFAULT"><code class="xref py data docutils literal">DEFAULT</code></a> then the mock will return its normal
+value (from the <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a>).</p>
 <p>If you pass in an iterable, it is used to retrieve an iterator which
 must yield a value on every call.  This value can either be an exception
 instance to be raised, or a value to be returned from the call to the
-mock (<a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.default"><code class="xref py data docutils literal">DEFAULT</code></a> handling is identical to the function case).</p>
+mock (<a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.DEFAULT"><code class="xref py data docutils literal">DEFAULT</code></a> handling is identical to the function case).</p>
 <p>An example of a mock that raises an exception (to test exception
 handling of an API):</p>
 <blockquote>
@@ -955,7 +955,7 @@ Traceback (most recent call last):
   ...
 Exception: Boom!</pre></div>
 </blockquote>
-<p>Using <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> to return a sequence of values:</p>
+<p>Using <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> to return a sequence of values:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = Mock()
@@ -974,7 +974,7 @@ Exception: Boom!</pre></div>
 &gt;&gt;&gt; mock()
 3</pre></div>
 </blockquote>
-<p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> can be set in the constructor. Here's an example that
+<p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> can be set in the constructor. Here's an example that
 adds one to the value the mock is called with and returns it:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -985,7 +985,7 @@ adds one to the value the mock is called with and returns it:</p>
 &gt;&gt;&gt; mock(-8)
 -7</pre></div>
 </blockquote>
-<p>Setting <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> to <code>None</code> clears it:</p>
+<p>Setting <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> to <code>None</code> clears it:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; m = Mock(side_effect=KeyError, return_value=3)
@@ -1000,7 +1000,7 @@ KeyError
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.mock.call_args"><code class="sig-name">call_args</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.call_args"><code class="sig-name">call_args</code></dt>
   <dd><p>This is either <code>None</code> (if the mock hasn't been called), or the
 arguments that the mock was last called with. This will be in the
 form of a tuple: the first member, which can also be accessed through
@@ -1035,8 +1035,8 @@ call(3, 4, 5, key='fish', next='w00t!')
 &gt;&gt;&gt; mock.call_args.kwargs
 {'key': 'fish', 'next': 'w00t!'}</pre></div>
 </blockquote>
-<p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args"><code class="xref py attribute docutils literal">call_args</code></a>, along with members of the lists <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args_list"><code class="xref py attribute docutils literal">call_args_list</code></a>,
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> are <a href="#" class="broken-link"><code class="xref py data docutils literal">call</code></a> objects.
+<p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args"><code class="xref py attribute docutils literal">call_args</code></a>, along with members of the lists <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args_list"><code class="xref py attribute docutils literal">call_args_list</code></a>,
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> are <a href="#" class="broken-link"><code class="xref py data docutils literal">call</code></a> objects.
 These are tuples, so they can be unpacked to get at the individual
 arguments and make more complex assertions. See
 <a href="unittest.mock.html#calls-as-tuples">calls as tuples</a>.</p>
@@ -1047,12 +1047,12 @@ arguments and make more complex assertions. See
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.mock.call_args_list"><code class="sig-name">call_args_list</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.call_args_list"><code class="sig-name">call_args_list</code></dt>
   <dd><p>This is a list of all the calls made to the mock object in sequence
 (so the length of the list is the number of times it has been
 called). Before any calls have been made it is an empty list. The
 <a href="#" class="broken-link"><code class="xref py data docutils literal">call</code></a> object can be used for conveniently constructing lists of
-calls to compare with <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args_list"><code class="xref py attribute docutils literal">call_args_list</code></a>.</p>
+calls to compare with <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args_list"><code class="xref py attribute docutils literal">call_args_list</code></a>.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = Mock(return_value=None)
@@ -1065,13 +1065,13 @@ calls to compare with <a class="reference internal" href="unittest.mock.html#py:
 &gt;&gt;&gt; mock.call_args_list == expected
 True</pre></div>
 </blockquote>
-<p>Members of <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args_list"><code class="xref py attribute docutils literal">call_args_list</code></a> are <a href="#" class="broken-link"><code class="xref py data docutils literal">call</code></a> objects. These can be
+<p>Members of <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args_list"><code class="xref py attribute docutils literal">call_args_list</code></a> are <a href="#" class="broken-link"><code class="xref py data docutils literal">call</code></a> objects. These can be
 unpacked as tuples to get at the individual arguments. See
 <a href="unittest.mock.html#calls-as-tuples">calls as tuples</a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.mock.method_calls"><code class="sig-name">method_calls</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.method_calls"><code class="sig-name">method_calls</code></dt>
   <dd><p>As well as tracking calls to themselves, mocks also track calls to
 methods and attributes, and <em>their</em> methods and attributes:</p>
 <blockquote>
@@ -1084,14 +1084,14 @@ methods and attributes, and <em>their</em> methods and attributes:</p>
 &gt;&gt;&gt; mock.method_calls
 [call.method(), call.property.method.attribute()]</pre></div>
 </blockquote>
-<p>Members of <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a> are <a href="#" class="broken-link"><code class="xref py data docutils literal">call</code></a> objects. These can be
+<p>Members of <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a> are <a href="#" class="broken-link"><code class="xref py data docutils literal">call</code></a> objects. These can be
 unpacked as tuples to get at the individual arguments. See
 <a href="unittest.mock.html#calls-as-tuples">calls as tuples</a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.mock.mock_calls"><code class="sig-name">mock_calls</code></dt>
-  <dd><p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> records <em>all</em> calls to the mock object, its methods,
+  <dt id="py:attribute:unittest.mock.Mock.mock_calls"><code class="sig-name">mock_calls</code></dt>
+  <dd><p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> records <em>all</em> calls to the mock object, its methods,
 magic methods <em>and</em> return value mocks.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1110,12 +1110,12 @@ magic methods <em>and</em> return value mocks.</p>
 &gt;&gt;&gt; mock.mock_calls == expected
 True</pre></div>
 </blockquote>
-<p>Members of <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> are <a href="#" class="broken-link"><code class="xref py data docutils literal">call</code></a> objects. These can be
+<p>Members of <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> are <a href="#" class="broken-link"><code class="xref py data docutils literal">call</code></a> objects. These can be
 unpacked as tuples to get at the individual arguments. See
 <a href="unittest.mock.html#calls-as-tuples">calls as tuples</a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The way <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> are recorded means that where nested
+<p>The way <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> are recorded means that where nested
 calls are made, the parameters of ancestor calls are not recorded
 and so will always compare equal:</p>
 <blockquote>
@@ -1132,7 +1132,7 @@ True</pre></div>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.mock.__class__"><code class="sig-name">__class__</code></dt>
+  <dt id="py:attribute:unittest.mock.Mock.__class__"><code class="sig-name">__class__</code></dt>
   <dd><p>Normally the <code class="xref py attribute docutils literal">__class__</code> attribute of an object will return its type.
 For a mock object with a <code class="xref py attribute docutils literal">spec</code>, <code class="xref py attribute docutils literal">__class__</code> returns the spec class
 instead. This allows mock objects to pass <a class="reference internal" href="functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance</code></a> tests for the
@@ -1157,9 +1157,9 @@ True</pre></div>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.noncallablemock"><em class="property">class</em> <code class="sig-name">NonCallableMock(spec=None, wraps=None, name=None, spec_set=None, **kwargs)</code></dt>
-  <dd><p>A non-callable version of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a>. The constructor parameters have the same
-meaning of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a>, with the exception of <em>return_value</em> and <em>side_effect</em>
+  <dt id="py:class:unittest.mock.NonCallableMock"><em class="property">class</em> <code class="sig-name">NonCallableMock(spec=None, wraps=None, name=None, spec_set=None, **kwargs)</code></dt>
+  <dd><p>A non-callable version of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a>. The constructor parameters have the same
+meaning of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a>, with the exception of <em>return_value</em> and <em>side_effect</em>
 which have no meaning on a non-callable mock.</p>
 </dd>
 </dl>
@@ -1174,7 +1174,7 @@ True
 &gt;&gt;&gt; isinstance(mock, SomeClass)
 True</pre></div>
 </blockquote>
-<p>The <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> classes have support for mocking magic methods. See <a href="unittest.mock.html#magic-methods">magic
+<p>The <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> classes have support for mocking magic methods. See <a href="unittest.mock.html#magic-methods">magic
 methods</a> for the full details.</p>
 <p>The mock classes and the <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> decorators all take arbitrary keyword
 arguments for configuration. For the <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> decorators the keywords are
@@ -1216,21 +1216,21 @@ of whether they were passed positionally or by name:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Mock</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">mock()<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">id</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">140161580456576<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mock</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assert_called_with</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mock</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assert_called_with</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">a</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">b</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">c</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>This applies to <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.assert_called_with"><code class="xref py method docutils literal">assert_called_with</code></a>,
-<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.assert_called_once_with"><code class="xref py method docutils literal">assert_called_once_with</code></a>, <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.assert_has_calls"><code class="xref py method docutils literal">assert_has_calls</code></a> and
-<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.assert_any_call"><code class="xref py method docutils literal">assert_any_call</code></a>.  When <a href="unittest.mock.html#auto-speccing">Autospeccing</a>, it will also
+<p>This applies to <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_with"><code class="xref py method docutils literal">assert_called_with</code></a>,
+<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_once_with"><code class="xref py method docutils literal">assert_called_once_with</code></a>, <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_has_calls"><code class="xref py method docutils literal">assert_has_calls</code></a> and
+<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_any_call"><code class="xref py method docutils literal">assert_any_call</code></a>.  When <a href="unittest.mock.html#auto-speccing">Autospeccing</a>, it will also
 apply to method calls on the mock object.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>Added signature introspection on specced and autospecced mock objects.</p>
 </div>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.propertymock"><em class="property">class</em> <code class="sig-name">PropertyMock(*args, **kwargs)</code></dt>
+  <dt id="py:class:unittest.mock.PropertyMock"><em class="property">class</em> <code class="sig-name">PropertyMock(*args, **kwargs)</code></dt>
   <dd><p>A mock intended to be used as a <a class="reference internal" href="functions.html#py:class:property"><code class="xref py class docutils literal">property</code></a>, or other
-<a class="reference internal" href="../glossary.html#term-descriptor"><span class="xref std std-term">descriptor</span></a>, on a class. <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.propertymock"><code class="xref py class docutils literal">PropertyMock</code></a> provides
+<a class="reference internal" href="../glossary.html#term-descriptor"><span class="xref std std-term">descriptor</span></a>, on a class. <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.PropertyMock"><code class="xref py class docutils literal">PropertyMock</code></a> provides
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__get__"><code class="xref py method docutils literal">__get__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__set__"><code class="xref py method docutils literal">__set__</code></a> methods
 so you can specify a return value when it is fetched.</p>
-<p>Fetching a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.propertymock"><code class="xref py class docutils literal">PropertyMock</code></a> instance from an object calls the mock, with
+<p>Fetching a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.PropertyMock"><code class="xref py class docutils literal">PropertyMock</code></a> instance from an object calls the mock, with
 no args. Setting it calls the mock with the value being set. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Foo</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -1253,7 +1253,7 @@ no args. Setting it calls the mock with the value being set. :</p>
 </dd>
 </dl>
 <p>Because of the way mock attributes are stored you can't directly attach a
-<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.propertymock"><code class="xref py class docutils literal">PropertyMock</code></a> to a mock object. Instead you can attach it to the mock type
+<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.PropertyMock"><code class="xref py class docutils literal">PropertyMock</code></a> to a mock object. Instead you can attach it to the mock type
 object:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">MagicMock</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1264,7 +1264,7 @@ object:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assert_called_once_with</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="admonition caution">
   <p class="admonition-title">Caution</p>
-<p>If an <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a> is raised by <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.propertymock"><code class="xref py class docutils literal">PropertyMock</code></a>,
+<p>If an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> is raised by <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.PropertyMock"><code class="xref py class docutils literal">PropertyMock</code></a>,
 it will be interpreted as a missing descriptor and
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__</code></a> will be called on the parent mock:</p>
 <div class="highlight hl-code"><pre>
@@ -1276,8 +1276,8 @@ it will be interpreted as a missing descriptor and
 <p>See <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__</code></a> for details.</p>
 </div>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.asyncmock"><em class="property">class</em> <code class="sig-name">AsyncMock(spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, unsafe=False, **kwargs)</code></dt>
-  <dd><p>An asynchronous version of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a>. The <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.asyncmock"><code class="xref py class docutils literal">AsyncMock</code></a> object will
+  <dt id="py:class:unittest.mock.AsyncMock"><em class="property">class</em> <code class="sig-name">AsyncMock(spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, unsafe=False, **kwargs)</code></dt>
+  <dd><p>An asynchronous version of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a>. The <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.AsyncMock"><code class="xref py class docutils literal">AsyncMock</code></a> object will
 behave so the object is recognized as an async function, and the result of a
 call is an awaitable.</p>
 <blockquote>
@@ -1303,10 +1303,10 @@ exhausted, <code>StopAsyncIteration</code> is raised immediately,</p>
 </li>
 <li><p>if <code>side_effect</code> is not defined, the async function will return the
 value defined by <code>return_value</code>, hence, by default, the async function
-returns a new <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.asyncmock"><code class="xref py class docutils literal">AsyncMock</code></a> object.</p>
+returns a new <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.AsyncMock"><code class="xref py class docutils literal">AsyncMock</code></a> object.</p>
 </li>
 </ul>
-<p>Setting the <em>spec</em> of a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> or <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> to an async function
+<p>Setting the <em>spec</em> of a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> or <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> to an async function
 will result in a coroutine object being returned after calling.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1318,12 +1318,12 @@ will result in a coroutine object being returned after calling.</p>
 &gt;&gt;&gt; mock()
 &lt;coroutine object AsyncMockMixin._mock_call at ...&gt;</pre></div>
 </blockquote>
-<p>Setting the <em>spec</em> of a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a>, <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a>, or <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.asyncmock"><code class="xref py class docutils literal">AsyncMock</code></a>
+<p>Setting the <em>spec</em> of a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a>, <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a>, or <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.AsyncMock"><code class="xref py class docutils literal">AsyncMock</code></a>
 to a class with asynchronous and synchronous functions will automatically
-detect the synchronous functions and set them as <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> (if the
-parent mock is <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.asyncmock"><code class="xref py class docutils literal">AsyncMock</code></a> or <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a>) or <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> (if
-the parent mock is <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a>). All asynchronous functions will be
-<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.asyncmock"><code class="xref py class docutils literal">AsyncMock</code></a>.</p>
+detect the synchronous functions and set them as <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> (if the
+parent mock is <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.AsyncMock"><code class="xref py class docutils literal">AsyncMock</code></a> or <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a>) or <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> (if
+the parent mock is <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a>). All asynchronous functions will be
+<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.AsyncMock"><code class="xref py class docutils literal">AsyncMock</code></a>.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; class ExampleClass:
 ...     def sync_foo():
@@ -1345,7 +1345,7 @@ the parent mock is <a class="reference internal" href="unittest.mock.html#py:cla
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.asyncmock.assert_awaited"><code class="sig-name">assert_awaited()</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_awaited"><code class="sig-name">assert_awaited()</code></dt>
   <dd><p>Assert that the mock was awaited at least once. Note that this is separate
 from the object having been called, the <code>await</code> keyword must be used:</p>
 <blockquote>
@@ -1367,7 +1367,7 @@ AssertionError: Expected mock to have been awaited.
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.asyncmock.assert_awaited_once"><code class="sig-name">assert_awaited_once()</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_awaited_once"><code class="sig-name">assert_awaited_once()</code></dt>
   <dd><p>Assert that the mock was awaited exactly once.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1386,7 +1386,7 @@ AssertionError: Expected mock to have been awaited once. Awaited 2 times.</pre><
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.asyncmock.assert_awaited_with"><code class="sig-name">assert_awaited_with(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_awaited_with"><code class="sig-name">assert_awaited_with(*args, **kwargs)</code></dt>
   <dd><p>Assert that the last await was with the specified arguments.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1406,7 +1406,7 @@ Actual: mock('foo', bar='bar')</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.asyncmock.assert_awaited_once_with"><code class="sig-name">assert_awaited_once_with(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_awaited_once_with"><code class="sig-name">assert_awaited_once_with(*args, **kwargs)</code></dt>
   <dd><p>Assert that the mock was awaited exactly once and with the specified
 arguments.</p>
 <blockquote>
@@ -1426,7 +1426,7 @@ AssertionError: Expected mock to have been awaited once. Awaited 2 times.</pre><
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.asyncmock.assert_any_await"><code class="sig-name">assert_any_await(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_any_await"><code class="sig-name">assert_any_await(*args, **kwargs)</code></dt>
   <dd><p>Assert the mock has ever been awaited with the specified arguments.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1445,14 +1445,14 @@ AssertionError: mock('other') await not found</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.asyncmock.assert_has_awaits"><code class="sig-name">assert_has_awaits(calls, any_order=False)</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_has_awaits"><code class="sig-name">assert_has_awaits(calls, any_order=False)</code></dt>
   <dd><p>Assert the mock has been awaited with the specified calls.
-The <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.asyncmock.await_args_list"><code class="xref py attribute docutils literal">await_args_list</code></a> list is checked for the awaits.</p>
+The <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.AsyncMock.await_args_list"><code class="xref py attribute docutils literal">await_args_list</code></a> list is checked for the awaits.</p>
 <p>If <em>any_order</em> is false then the awaits must be
 sequential. There can be extra calls before or after the
 specified awaits.</p>
 <p>If <em>any_order</em> is true then the awaits can be in any order, but
-they must all appear in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.asyncmock.await_args_list"><code class="xref py attribute docutils literal">await_args_list</code></a>.</p>
+they must all appear in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.AsyncMock.await_args_list"><code class="xref py attribute docutils literal">await_args_list</code></a>.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = AsyncMock()
@@ -1473,7 +1473,7 @@ Actual: []
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.asyncmock.assert_not_awaited"><code class="sig-name">assert_not_awaited()</code></dt>
+  <dt id="py:method:unittest.mock.AsyncMock.assert_not_awaited"><code class="sig-name">assert_not_awaited()</code></dt>
   <dd><p>Assert that the mock was never awaited.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1483,13 +1483,13 @@ Actual: []
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.asyncmock.reset_mock"><code class="sig-name">reset_mock(*args, **kwargs)</code></dt>
-  <dd><p>See <a href="#" class="broken-link"><code class="xref py function docutils literal">Mock.reset_mock</code></a>. Also sets <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.asyncmock.await_count"><code class="xref py attribute docutils literal">await_count</code></a> to 0,
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.asyncmock.await_args"><code class="xref py attribute docutils literal">await_args</code></a> to None, and clears the <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.asyncmock.await_args_list"><code class="xref py attribute docutils literal">await_args_list</code></a>.</p>
+  <dt id="py:method:unittest.mock.AsyncMock.reset_mock"><code class="sig-name">reset_mock(*args, **kwargs)</code></dt>
+  <dd><p>See <a href="#" class="broken-link"><code class="xref py function docutils literal">Mock.reset_mock</code></a>. Also sets <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.AsyncMock.await_count"><code class="xref py attribute docutils literal">await_count</code></a> to 0,
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.AsyncMock.await_args"><code class="xref py attribute docutils literal">await_args</code></a> to None, and clears the <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.AsyncMock.await_args_list"><code class="xref py attribute docutils literal">await_args_list</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.asyncmock.await_count"><code class="sig-name">await_count</code></dt>
+  <dt id="py:attribute:unittest.mock.AsyncMock.await_count"><code class="sig-name">await_count</code></dt>
   <dd><p>An integer keeping track of how many times the mock object has been awaited.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1507,9 +1507,9 @@ Actual: []
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.asyncmock.await_args"><code class="sig-name">await_args</code></dt>
+  <dt id="py:attribute:unittest.mock.AsyncMock.await_args"><code class="sig-name">await_args</code></dt>
   <dd><p>This is either <code>None</code> (if the mock hasn’t been awaited), or the arguments that
-the mock was last awaited with. Functions the same as <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args"><code class="xref py attribute docutils literal">Mock.call_args</code></a>.</p>
+the mock was last awaited with. Functions the same as <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args"><code class="xref py attribute docutils literal">Mock.call_args</code></a>.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = AsyncMock()
@@ -1527,7 +1527,7 @@ call('bar')</pre></div>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.asyncmock.await_args_list"><code class="sig-name">await_args_list</code></dt>
+  <dt id="py:attribute:unittest.mock.AsyncMock.await_args_list"><code class="sig-name">await_args_list</code></dt>
   <dd><p>This is a list of all the awaits made to the mock object in sequence (so the
 length of the list is the number of times it has been awaited). Before any
 awaits have been made it is an empty list.</p>
@@ -1551,19 +1551,19 @@ awaits have been made it is an empty list.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.threadingmock"><em class="property">class</em> <code class="sig-name">ThreadingMock(spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, unsafe=False, *, timeout=UNSET, **kwargs)</code></dt>
-  <dd><p>A version of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> for multithreading tests. The
-<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.threadingmock"><code class="xref py class docutils literal">ThreadingMock</code></a> object provides extra methods to wait for a call to
+  <dt id="py:class:unittest.mock.ThreadingMock"><em class="property">class</em> <code class="sig-name">ThreadingMock(spec=None, side_effect=None, return_value=DEFAULT, wraps=None, name=None, spec_set=None, unsafe=False, *, timeout=UNSET, **kwargs)</code></dt>
+  <dd><p>A version of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> for multithreading tests. The
+<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.ThreadingMock"><code class="xref py class docutils literal">ThreadingMock</code></a> object provides extra methods to wait for a call to
 be invoked, rather than assert on it immediately.</p>
 <p>The default timeout is specified by the <code>timeout</code> argument, or if unset by the
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.threadingmock.default_timeout"><code class="xref py attribute docutils literal">ThreadingMock.DEFAULT_TIMEOUT</code></a> attribute, which defaults to blocking (<code>None</code>).</p>
-<p>You can configure the global default timeout by setting <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.threadingmock.default_timeout"><code class="xref py attribute docutils literal">ThreadingMock.DEFAULT_TIMEOUT</code></a>.</p>
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.ThreadingMock.DEFAULT_TIMEOUT"><code class="xref py attribute docutils literal">ThreadingMock.DEFAULT_TIMEOUT</code></a> attribute, which defaults to blocking (<code>None</code>).</p>
+<p>You can configure the global default timeout by setting <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.ThreadingMock.DEFAULT_TIMEOUT"><code class="xref py attribute docutils literal">ThreadingMock.DEFAULT_TIMEOUT</code></a>.</p>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.threadingmock.wait_until_called"><code class="sig-name">wait_until_called(*, timeout=UNSET)</code></dt>
+  <dt id="py:method:unittest.mock.ThreadingMock.wait_until_called"><code class="sig-name">wait_until_called(*, timeout=UNSET)</code></dt>
   <dd><p>Waits until the mock is called.</p>
 <p>If a timeout was passed at the creation of the mock or if a timeout
 argument is passed to this function, the function raises an
-<a class="reference internal" href="exceptions.html#py:exception:assertionerror"><code class="xref py exception docutils literal">AssertionError</code></a> if the call is not performed in time.</p>
+<a class="reference internal" href="exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a> if the call is not performed in time.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = ThreadingMock()
@@ -1575,10 +1575,10 @@ argument is passed to this function, the function raises an
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:unittest.mock.threadingmock.wait_until_any_call_with"><code class="sig-name">wait_until_any_call_with(*args, **kwargs)</code></dt>
+  <dt id="py:method:unittest.mock.ThreadingMock.wait_until_any_call_with"><code class="sig-name">wait_until_any_call_with(*args, **kwargs)</code></dt>
   <dd><p>Waits until the mock is called with the specified arguments.</p>
 <p>If a timeout was passed at the creation of the mock
-the function raises an <a class="reference internal" href="exceptions.html#py:exception:assertionerror"><code class="xref py exception docutils literal">AssertionError</code></a> if the call is not performed in time.</p>
+the function raises an <a class="reference internal" href="exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a> if the call is not performed in time.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = ThreadingMock()
@@ -1590,8 +1590,8 @@ the function raises an <a class="reference internal" href="exceptions.html#py:ex
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:unittest.mock.threadingmock.default_timeout"><code class="sig-name">DEFAULT_TIMEOUT</code></dt>
-  <dd><p>Global default timeout in seconds to create instances of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.threadingmock"><code class="xref py class docutils literal">ThreadingMock</code></a>.</p>
+  <dt id="py:attribute:unittest.mock.ThreadingMock.DEFAULT_TIMEOUT"><code class="sig-name">DEFAULT_TIMEOUT</code></dt>
+  <dd><p>Global default timeout in seconds to create instances of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.ThreadingMock"><code class="xref py class docutils literal">ThreadingMock</code></a>.</p>
 </dd>
 </dl>
 <div class="versionadded">
@@ -1601,17 +1601,17 @@ the function raises an <a class="reference internal" href="exceptions.html#py:ex
 </dl>
 <h3 id="calling">Calling</h3>
 <p>Mock objects are callable. The call will return the value set as the
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> attribute. The default return value is a new Mock
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> attribute. The default return value is a new Mock
 object; it is created the first time the return value is accessed (either
 explicitly or by calling the Mock) - but it is stored and the same one
 returned each time.</p>
 <p>Calls made to the object will be recorded in the attributes
-like <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args"><code class="xref py attribute docutils literal">call_args</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args_list"><code class="xref py attribute docutils literal">call_args_list</code></a>.</p>
-<p>If <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> is set then it will be called after the call has
+like <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args"><code class="xref py attribute docutils literal">call_args</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args_list"><code class="xref py attribute docutils literal">call_args_list</code></a>.</p>
+<p>If <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> is set then it will be called after the call has
 been recorded, so if <code class="xref py attribute docutils literal">side_effect</code> raises an exception the call is still
 recorded.</p>
 <p>The simplest way to make a mock raise an exception when called is to make
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> an exception class or instance:</p>
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> an exception class or instance:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; m = MagicMock(side_effect=IndexError)
@@ -1629,7 +1629,7 @@ KeyError: 'Bang!'
 &gt;&gt;&gt; m.mock_calls
 [call(1, 2, 3), call('two', 'three', 'four')]</pre></div>
 </blockquote>
-<p>If <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> is a function then whatever that function returns is what
+<p>If <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> is a function then whatever that function returns is what
 calls to the mock return. The <code class="xref py attribute docutils literal">side_effect</code> function is called with the
 same arguments as the mock. This allows you to vary the return value of the
 call dynamically, based on the input:</p>
@@ -1648,7 +1648,7 @@ call dynamically, based on the input:</p>
 </blockquote>
 <p>If you want the mock to still return the default return value (a new mock), or
 any set return value, then there are two ways of doing this. Either return
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> from inside <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>, or return <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.default"><code class="xref py data docutils literal">DEFAULT</code></a>:</p>
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> from inside <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>, or return <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.DEFAULT"><code class="xref py data docutils literal">DEFAULT</code></a>:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; m = MagicMock()
@@ -1666,7 +1666,7 @@ any set return value, then there are two ways of doing this. Either return
 &gt;&gt;&gt; m()
 3</pre></div>
 </blockquote>
-<p>To remove a <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>, and return to the default behaviour, set the
+<p>To remove a <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>, and return to the default behaviour, set the
 <code class="xref py attribute docutils literal">side_effect</code> to <code>None</code>:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1681,9 +1681,9 @@ any set return value, then there are two ways of doing this. Either return
 &gt;&gt;&gt; m()
 6</pre></div>
 </blockquote>
-<p>The <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> can also be any iterable object. Repeated calls to the mock
+<p>The <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> can also be any iterable object. Repeated calls to the mock
 will return values from the iterable (until the iterable is exhausted and
-a <a class="reference internal" href="exceptions.html#py:exception:stopiteration"><code class="xref py exception docutils literal">StopIteration</code></a> is raised):</p>
+a <a class="reference internal" href="exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a> is raised):</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; m = MagicMock(side_effect=[1, 2, 3])
@@ -1716,10 +1716,10 @@ returned:</p>
 <p>Mock objects create attributes on demand. This allows them to pretend to be
 objects of any type.</p>
 <p>You may want a mock object to return <code>False</code> to a <a class="reference internal" href="functions.html#py:function:hasattr"><code class="xref py function docutils literal">hasattr</code></a> call, or raise an
-<a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a> when an attribute is fetched. You can do this by providing
+<a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> when an attribute is fetched. You can do this by providing
 an object as a <code class="xref py attribute docutils literal">spec</code> for a mock, but that isn't always convenient.</p>
 <p>You "block" attributes by deleting them. Once deleted, accessing an attribute
-will raise an <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
+will raise an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; mock = MagicMock()
@@ -1735,10 +1735,10 @@ Traceback (most recent call last):
 AttributeError: f</pre></div>
 </blockquote>
 <h3 id="mock-names-and-the-name-attribute">Mock names and the name attribute</h3>
-<p>Since "name" is an argument to the <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> constructor, if you want your
+<p>Since "name" is an argument to the <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> constructor, if you want your
 mock object to have a "name" attribute you can't just pass it in at creation
 time. There are two alternatives. One option is to use
-<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.configure_mock"><code class="xref py method docutils literal">configure_mock</code></a>:</p>
+<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.configure_mock"><code class="xref py method docutils literal">configure_mock</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mock</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">MagicMock</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mock</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">configure_mock</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">name</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">my_name<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1751,7 +1751,7 @@ time. There are two alternatives. One option is to use
 <h3 id="attaching-mocks-as-attributes">Attaching Mocks as Attributes</h3>
 <p>When you attach a mock as an attribute of another mock (or as the return
 value) it becomes a "child" of that mock. Calls to the child are recorded in
-the <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> attributes of the
+the <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> attributes of the
 parent. This is useful for configuring child mocks and then attaching them to
 the parent, or for attaching mocks to a parent that records all calls to the
 children and allows you to make assertions about the order of calls between
@@ -1781,7 +1781,7 @@ the "parenting" if for some reason you don't want it to happen.</p>
 []</pre></div>
 </blockquote>
 <p>Mocks created for you by <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> are automatically given names. To
-attach mocks that have names to a parent you use the <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.attach_mock"><code class="xref py method docutils literal">attach_mock</code></a>
+attach mocks that have names to a parent you use the <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.attach_mock"><code class="xref py method docutils literal">attach_mock</code></a>
 method:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">thing1</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">object</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1813,8 +1813,8 @@ manager. Inside the body of the function or with statement, the <em>target</em>
 is patched with a <em>new</em> object. When the function/with statement exits
 the patch is undone.</p>
 <p>If <em>new</em> is omitted, then the target is replaced with an
-<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.asyncmock"><code class="xref py class docutils literal">AsyncMock</code></a> if the patched object is an async function or
-a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> otherwise.
+<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.AsyncMock"><code class="xref py class docutils literal">AsyncMock</code></a> if the patched object is an async function or
+a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> otherwise.
 If <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> is used as a decorator and <em>new</em> is
 omitted, the created mock is passed in as an extra argument to the
 decorated function. If <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> is used as a context manager the created
@@ -1824,18 +1824,18 @@ mock is returned by the context manager.</p>
 object, so the <em>target</em> must be importable from the environment you are
 calling <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> from. The target is imported when the decorated function
 is executed, not at decoration time.</p>
-<p>The <em>spec</em> and <em>spec_set</em> keyword arguments are passed to the <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a>
+<p>The <em>spec</em> and <em>spec_set</em> keyword arguments are passed to the <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a>
 if patch is creating one for you.</p>
 <p>In addition you can pass <code>spec=True</code> or <code>spec_set=True</code>, which causes
 patch to pass in the object being mocked as the spec/spec_set object.</p>
 <p><em>new_callable</em> allows you to specify a different class, or callable object,
-that will be called to create the <em>new</em> object. By default <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.asyncmock"><code class="xref py class docutils literal">AsyncMock</code></a>
-is used for async functions and <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> for the rest.</p>
+that will be called to create the <em>new</em> object. By default <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.AsyncMock"><code class="xref py class docutils literal">AsyncMock</code></a>
+is used for async functions and <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> for the rest.</p>
 <p>A more powerful form of <em>spec</em> is <em>autospec</em>. If you set <code>autospec=True</code>
 then the mock will be created with a spec from the object being replaced.
 All attributes of the mock will also have the spec of the corresponding
 attribute of the object being replaced. Methods and functions being mocked
-will have their arguments checked and will raise a <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> if they are
+will have their arguments checked and will raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if they are
 called with the wrong signature. For mocks
 replacing a class, their return value (the 'instance') will have the same
 spec as the class. See the <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.create_autospec"><code class="xref py function docutils literal">create_autospec</code></a> function and
@@ -1857,7 +1857,7 @@ write passing tests against APIs that don't actually exist!</p>
 need to pass <code>create=True</code>, it will be added by default.</p>
 </div>
 </div>
-<p>Patch can be used as a <a class="reference internal" href="unittest.html#py:class:unittest.testcase"><code class="xref py class docutils literal">TestCase</code></a> class decorator. It works by
+<p>Patch can be used as a <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">TestCase</code></a> class decorator. It works by
 decorating each test method in the class. This reduces the boilerplate
 code when your test methods share a common patchings set. <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> finds
 tests by looking for method names that start with <code>patch.TEST_PREFIX</code>.
@@ -1868,8 +1868,8 @@ patching applies to the indented block after the with statement. If you
 use "as" then the patched object will be bound to the name after the
 "as"; very useful if <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> is creating a mock object for you.</p>
 <p><a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> takes arbitrary keyword arguments. These will be passed to
-<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.asyncmock"><code class="xref py class docutils literal">AsyncMock</code></a> if the patched object is asynchronous, to
-<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> otherwise or to <em>new_callable</em> if specified.</p>
+<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.AsyncMock"><code class="xref py class docutils literal">AsyncMock</code></a> if the patched object is asynchronous, to
+<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> otherwise or to <em>new_callable</em> if specified.</p>
 <p><code>patch.dict(...)</code>, <code>patch.multiple(...)</code> and <code>patch.object(...)</code> are
 available for alternate use-cases.</p>
 </dd>
@@ -1883,14 +1883,14 @@ the decorated function:</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">function</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">True</span></span></pre></div>
-<p>Patching a class replaces the class with a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> <em>instance</em>. If the
+<p>Patching a class replaces the class with a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> <em>instance</em>. If the
 class is instantiated in the code under test then it will be the
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> of the mock that will be used.</p>
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> of the mock that will be used.</p>
 <p>If the class is instantiated multiple times you could use
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> to return a new mock each time. Alternatively you
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> to return a new mock each time. Alternatively you
 can set the <em>return_value</em> to be anything you want.</p>
 <p>To configure return values on methods of <em>instances</em> on the patched class
-you must do this on the <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a>. For example:</p>
+you must do this on the <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a>. For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Class</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">def</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">method</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -1912,8 +1912,8 @@ return value of the created mock will have the same spec. :</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-keyword hl-control hl-flow hl-assert hl-python">assert</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">isinstance</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">instance</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Original</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">patcher</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">stop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>The <em>new_callable</em> argument is useful where you want to use an alternative
-class to the default <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> for the created mock. For example, if
-you wanted a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.noncallablemock"><code class="xref py class docutils literal">NonCallableMock</code></a> to be used:</p>
+class to the default <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> for the created mock. For example, if
+you wanted a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.NonCallableMock"><code class="xref py class docutils literal">NonCallableMock</code></a> to be used:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">thing</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">object</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">patch</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">__main__.thing<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">new_callable</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">NonCallableMock</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">mock_thing</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
@@ -1923,7 +1923,7 @@ you wanted a <a class="reference internal" href="unittest.mock.html#py:class:uni
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Traceback</span></span></span> </span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">most</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">recent</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">call</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">last</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python">  <span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">TypeError</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">NonCallableMock<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">object</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">callable</span></span></span></pre></div>
-<p>Another use case might be to replace an object with an <a class="reference internal" href="io.html#py:class:io.stringio"><code class="xref py class docutils literal">io.StringIO</code></a> instance:</p>
+<p>Another use case might be to replace an object with an <a class="reference internal" href="io.html#py:class:io.StringIO"><code class="xref py class docutils literal">io.StringIO</code></a> instance:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">io</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">StringIO</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">def</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">foo</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -1947,7 +1947,7 @@ used to set attributes on the created mock:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mock_thing</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">second</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">two<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p>As well as attributes on the created mock attributes, like the
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>, of child mocks can
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>, of child mocks can
 also be configured. These aren't syntactically valid to pass in directly as
 keyword arguments, but a dictionary with these as keys can still be expanded
 into a <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> call using <code>**</code>:</p>
@@ -1962,7 +1962,7 @@ into a <a class="reference internal" href="unittest.mock.html#py:function:unitte
 <span class="hl-source hl-python">  <span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">KeyError</span></span></span></pre></div>
 <p>By default, attempting to patch a function in a module (or a method or an
-attribute in a class) that does not exist will fail with <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>:</p>
+attribute in a class) that does not exist will fail with <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-keyword hl-operator hl-matrix hl-python">@</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">patch</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">sys.non_existing_attribute<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">42</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">def</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">test</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -1982,7 +1982,7 @@ work as expected:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">test</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p><a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> now returns an <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.asyncmock"><code class="xref py class docutils literal">AsyncMock</code></a> if the target is an async function.</p>
+<p><a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a> now returns an <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.AsyncMock"><code class="xref py class docutils literal">AsyncMock</code></a> if the target is an async function.</p>
 </div>
 <h3 id="patch-object">patch.object</h3>
 <dl class="py function">
@@ -2137,7 +2137,7 @@ and keyword arguments for the patches:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">patch</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">multiple</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">settings</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">FIRST_PATCH</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">one<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">SECOND_PATCH</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">two<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-constant hl-language hl-python">...</span></span></pre></div>
-<p>Use <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.default"><code class="xref py data docutils literal">DEFAULT</code></a> as the value if you want <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.multiple"><code class="xref py function docutils literal">patch.multiple</code></a> to create
+<p>Use <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.DEFAULT"><code class="xref py data docutils literal">DEFAULT</code></a> as the value if you want <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.multiple"><code class="xref py function docutils literal">patch.multiple</code></a> to create
 mocks for you. In this case the created mocks are passed into a decorated
 function by keyword, and a dictionary is returned when <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.multiple"><code class="xref py function docutils literal">patch.multiple</code></a> is
 used as a context manager.</p>
@@ -2150,7 +2150,7 @@ for choosing which methods to wrap.</p>
 </dd>
 </dl>
 <p>If you want <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.multiple"><code class="xref py function docutils literal">patch.multiple</code></a> to create mocks for you, then you can use
-<a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.default"><code class="xref py data docutils literal">DEFAULT</code></a> as the value. If you use <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.multiple"><code class="xref py function docutils literal">patch.multiple</code></a> as a decorator
+<a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.DEFAULT"><code class="xref py data docutils literal">DEFAULT</code></a> as the value. If you use <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch.multiple"><code class="xref py function docutils literal">patch.multiple</code></a> as a decorator
 then the created mocks are passed into the decorated function by keyword. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">thing</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">object</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -2203,7 +2203,7 @@ the call to <code>patcher.start</code>. :</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-keyword hl-control hl-flow hl-assert hl-python">assert</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">ClassName</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">original</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-keyword hl-control hl-flow hl-assert hl-python">assert</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">ClassName</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">new_mock</span></span></span></pre></div>
 <p>A typical use case for this might be for doing multiple patches in the <code>setUp</code>
-method of a <a class="reference internal" href="unittest.html#py:class:unittest.testcase"><code class="xref py class docutils literal">TestCase</code></a>:</p>
+method of a <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">TestCase</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">MyTest</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">unittest</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">TestCase</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">def</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setUp</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -2226,7 +2226,7 @@ method of a <a class="reference internal" href="unittest.html#py:class:unittest.
 <p>If you use this technique you must ensure that the patching is "undone" by
 calling <code>stop</code>. This can be fiddlier than you might think, because if an
 exception is raised in the <code>setUp</code> then <code>tearDown</code> is not called.
-<a class="reference internal" href="unittest.html#py:method:unittest.testcase.addcleanup"><code class="xref py method docutils literal">unittest.TestCase.addCleanup</code></a> makes this easier:</p>
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addCleanup"><code class="xref py method docutils literal">unittest.TestCase.addCleanup</code></a> makes this easier:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">MyTest</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">unittest</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">TestCase</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">def</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setUp</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -2264,7 +2264,7 @@ builtin <a class="reference internal" href="functions.html#py:function:ord"><cod
 <p>All of the patchers can be used as class decorators. When used in this way
 they wrap every test method on the class. The patchers recognise methods that
 start with <code>'test'</code> as being test methods. This is the same way that the
-<a class="reference internal" href="unittest.html#py:class:unittest.testloader"><code class="xref py class docutils literal">unittest.TestLoader</code></a> finds test methods by default.</p>
+<a class="reference internal" href="unittest.html#py:class:unittest.TestLoader"><code class="xref py class docutils literal">unittest.TestLoader</code></a> finds test methods by default.</p>
 <p>It is possible that you want to use a different prefix for your tests. You can
 inform the patchers of the different prefix by setting <code>patch.TEST_PREFIX</code>:</p>
 <div class="highlight hl-code"><pre>
@@ -2349,7 +2349,7 @@ that proxy attribute access, like the <a href="https://web.archive.org/web/20200
 <h2 id="magicmock-and-magic-method-support">MagicMock and magic method support</h2>
 <a id="magic-methods"></a>
 <h3 id="mocking-magic-methods">Mocking Magic Methods</h3>
-<p><a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> supports mocking the Python protocol methods, also known as
+<p><a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> supports mocking the Python protocol methods, also known as
 <a class="reference internal" href="../glossary.html#term-magic-method"><span class="xref std std-term">"magic methods"</span></a>. This allows mock objects to replace
 containers or other objects that implement Python protocols.</p>
 <p>Because magic methods are looked up differently from normal methods [#]_, this
@@ -2393,12 +2393,12 @@ the first argument [#]_.</p>
 &gt;&gt;&gt; mock.__enter__.assert_called_with()
 &gt;&gt;&gt; mock.__exit__.assert_called_with(None, None, None)</pre></div>
 </blockquote>
-<p>Calls to magic methods do not appear in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a>, but they
-are recorded in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a>.</p>
+<p>Calls to magic methods do not appear in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a>, but they
+are recorded in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If you use the <em>spec</em> keyword argument to create a mock then attempting to
-set a magic method that isn't in the spec will raise an <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
+set a magic method that isn't in the spec will raise an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
 </div>
 <p>The full list of supported magic methods is:</p>
 <ul>
@@ -2454,26 +2454,26 @@ by mock, can't be set dynamically, or can cause problems:</p>
 </li>
 </ul>
 <h3 id="magic-mock">Magic Mock</h3>
-<p>There are two <code>MagicMock</code> variants: <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> and <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.noncallablemagicmock"><code class="xref py class docutils literal">NonCallableMagicMock</code></a>.</p>
+<p>There are two <code>MagicMock</code> variants: <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> and <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.NonCallableMagicMock"><code class="xref py class docutils literal">NonCallableMagicMock</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.magicmock"><em class="property">class</em> <code class="sig-name">MagicMock(*args, **kw)</code></dt>
-  <dd><p><code>MagicMock</code> is a subclass of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> with default implementations
+  <dt id="py:class:unittest.mock.MagicMock"><em class="property">class</em> <code class="sig-name">MagicMock(*args, **kw)</code></dt>
+  <dd><p><code>MagicMock</code> is a subclass of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> with default implementations
 of most of the <a class="reference internal" href="../glossary.html#term-magic-method"><span class="xref std std-term">magic methods</span></a>. You can use
 <code>MagicMock</code> without having to configure the magic methods yourself.</p>
-<p>The constructor parameters have the same meaning as for <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a>.</p>
+<p>The constructor parameters have the same meaning as for <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a>.</p>
 <p>If you use the <em>spec</em> or <em>spec_set</em> arguments then <em>only</em> magic methods
 that exist in the spec will be created.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:unittest.mock.noncallablemagicmock"><em class="property">class</em> <code class="sig-name">NonCallableMagicMock(*args, **kw)</code></dt>
-  <dd><p>A non-callable version of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a>.</p>
+  <dt id="py:class:unittest.mock.NonCallableMagicMock"><em class="property">class</em> <code class="sig-name">NonCallableMagicMock(*args, **kw)</code></dt>
+  <dd><p>A non-callable version of <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a>.</p>
 <p>The constructor parameters have the same meaning as for
-<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a>, with the exception of <em>return_value</em> and
+<a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a>, with the exception of <em>return_value</em> and
 <em>side_effect</em> which have no meaning on a non-callable mock.</p>
 </dd>
 </dl>
-<p>The magic methods are setup with <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> objects, so you can configure them
+<p>The magic methods are setup with <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> objects, so you can configure them
 and use them in the usual way:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -2491,7 +2491,7 @@ in the return value. You can still <em>set</em> the return value manually if you
 to change the default.</p>
 <p>Methods and their defaults:</p>
 <ul>
-<li><p><code>__lt__</code>: <a class="reference internal" href="constants.html#py:data:notimplemented"><code class="xref py data docutils literal">NotImplemented</code></a></p>
+<li><p><code>__lt__</code>: <a class="reference internal" href="constants.html#py:data:NotImplemented"><code class="xref py data docutils literal">NotImplemented</code></a></p>
 </li>
 <li><p><code>__gt__</code>: <code class="xref py data docutils literal">NotImplemented</code></p>
 </li>
@@ -2541,7 +2541,7 @@ False</pre></div>
 </blockquote>
 <p>The two equality methods, <code class="xref py method docutils literal">__eq__</code> and <code class="xref py method docutils literal">__ne__</code>, are special.
 They do the default equality comparison on identity, using the
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> attribute, unless you change their return value to
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> attribute, unless you change their return value to
 return something else:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">MagicMock</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span></span>
@@ -2626,9 +2626,9 @@ sentinel.some_object</pre></div>
 </blockquote>
 <h3 id="default">DEFAULT</h3>
 <dl class="py data">
-  <dt id="py:data:unittest.mock.default"><code class="sig-name">DEFAULT</code></dt>
-  <dd><p>The <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.default"><code class="xref py data docutils literal">DEFAULT</code></a> object is a pre-created sentinel (actually
-<code>sentinel.DEFAULT</code>). It can be used by <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>
+  <dt id="py:data:unittest.mock.DEFAULT"><code class="sig-name">DEFAULT</code></dt>
+  <dd><p>The <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.DEFAULT"><code class="xref py data docutils literal">DEFAULT</code></a> object is a pre-created sentinel (actually
+<code>sentinel.DEFAULT</code>). It can be used by <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>
 functions to indicate that the normal return value should be used.</p>
 </dd>
 </dl>
@@ -2636,9 +2636,9 @@ functions to indicate that the normal return value should be used.</p>
 <dl class="py function">
   <dt id="py:function:unittest.mock.call"><code class="sig-name">call(*args, **kwargs)</code></dt>
   <dd><p><a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.call"><code class="xref py function docutils literal">call</code></a> is a helper object for making simpler assertions, for comparing with
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args"><code class="xref py attribute docutils literal">call_args</code></a>, <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args_list"><code class="xref py attribute docutils literal">call_args_list</code></a>,
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a>. <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.call"><code class="xref py function docutils literal">call</code></a> can also be
-used with <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.assert_has_calls"><code class="xref py method docutils literal">assert_has_calls</code></a>.</p>
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args"><code class="xref py attribute docutils literal">call_args</code></a>, <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args_list"><code class="xref py attribute docutils literal">call_args_list</code></a>,
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.method_calls"><code class="xref py attribute docutils literal">method_calls</code></a>. <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.call"><code class="xref py function docutils literal">call</code></a> can also be
+used with <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_has_calls"><code class="xref py method docutils literal">assert_has_calls</code></a>.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; m = MagicMock(return_value=None)
@@ -2658,7 +2658,7 @@ final call.</p>
 </dl>
 <p><code>call_list</code> is particularly useful for making assertions on "chained calls". A
 chained call is multiple calls on a single line of code. This results in
-multiple entries in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> on a mock. Manually constructing
+multiple entries in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a> on a mock. Manually constructing
 the sequence of calls can be tedious.</p>
 <p><a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.call.call_list"><code class="xref py method docutils literal">call_list</code></a> can construct the sequence of calls from the same
 chained call:</p>
@@ -2680,12 +2680,12 @@ True</pre></div>
 <p>A <code>call</code> object is either a tuple of (positional args, keyword args) or
 (name, positional args, keyword args) depending on how it was constructed. When
 you construct them yourself this isn't particularly interesting, but the <code>call</code>
-objects that are in the <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args"><code class="xref py attribute docutils literal">Mock.call_args</code></a>, <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args_list"><code class="xref py attribute docutils literal">Mock.call_args_list</code></a> and
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">Mock.mock_calls</code></a> attributes can be introspected to get at the individual
+objects that are in the <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args"><code class="xref py attribute docutils literal">Mock.call_args</code></a>, <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args_list"><code class="xref py attribute docutils literal">Mock.call_args_list</code></a> and
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">Mock.mock_calls</code></a> attributes can be introspected to get at the individual
 arguments they contain.</p>
-<p>The <code>call</code> objects in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args"><code class="xref py attribute docutils literal">Mock.call_args</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args_list"><code class="xref py attribute docutils literal">Mock.call_args_list</code></a>
+<p>The <code>call</code> objects in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args"><code class="xref py attribute docutils literal">Mock.call_args</code></a> and <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args_list"><code class="xref py attribute docutils literal">Mock.call_args_list</code></a>
 are two-tuples of (positional args, keyword args) whereas the <code>call</code> objects
-in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">Mock.mock_calls</code></a>, along with ones you construct yourself, are
+in <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">Mock.mock_calls</code></a>, along with ones you construct yourself, are
 three-tuples of (name, positional args, keyword args).</p>
 <p>You can use their "tupleness" to pull out the individual arguments for more
 complex introspection and assertions. The positional arguments are a tuple
@@ -2728,7 +2728,7 @@ spec.</p>
 <p>Functions or methods being mocked will have their arguments checked to
 ensure that they are called with the correct signature.</p>
 <p>If <em>spec_set</em> is <code>True</code> then attempting to set attributes that don't exist
-on the spec object will raise an <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
+on the spec object will raise an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
 <p>If a class is used as a spec then the return value of the mock (the
 instance of the class) will have the same spec. You can use a class as the
 spec for an instance object by passing <code>instance=True</code>. The returned mock
@@ -2741,21 +2741,21 @@ the constructor of the created mock.</p>
 <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.create_autospec"><code class="xref py function docutils literal">create_autospec</code></a> and the <em>autospec</em> argument to <a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.patch"><code class="xref py function docutils literal">patch</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p><a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.create_autospec"><code class="xref py function docutils literal">create_autospec</code></a> now returns an <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.asyncmock"><code class="xref py class docutils literal">AsyncMock</code></a> if the target is
+<p><a class="reference internal" href="unittest.mock.html#py:function:unittest.mock.create_autospec"><code class="xref py function docutils literal">create_autospec</code></a> now returns an <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.AsyncMock"><code class="xref py class docutils literal">AsyncMock</code></a> if the target is
 an async function.</p>
 </div>
 <h3 id="any">ANY</h3>
 <dl class="py data">
-  <dt id="py:data:unittest.mock.any"><code class="sig-name">ANY</code></dt>
+  <dt id="py:data:unittest.mock.ANY"><code class="sig-name">ANY</code></dt>
   <dd></dd>
 </dl>
 <p>Sometimes you may need to make assertions about <em>some</em> of the arguments in a
 call to mock, but either not care about some of the arguments or want to pull
-them individually out of <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.call_args"><code class="xref py attribute docutils literal">call_args</code></a> and make more complex
+them individually out of <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.call_args"><code class="xref py attribute docutils literal">call_args</code></a> and make more complex
 assertions on them.</p>
 <p>To ignore certain arguments you can pass in objects that compare equal to
-<em>everything</em>. Calls to <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.assert_called_with"><code class="xref py method docutils literal">assert_called_with</code></a> and
-<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.mock.assert_called_once_with"><code class="xref py method docutils literal">assert_called_once_with</code></a> will then succeed no matter what was
+<em>everything</em>. Calls to <a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_with"><code class="xref py method docutils literal">assert_called_with</code></a> and
+<a class="reference internal" href="unittest.mock.html#py:method:unittest.mock.Mock.assert_called_once_with"><code class="xref py method docutils literal">assert_called_once_with</code></a> will then succeed no matter what was
 passed in.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -2763,8 +2763,8 @@ passed in.</p>
 &gt;&gt;&gt; mock('foo', bar=object())
 &gt;&gt;&gt; mock.assert_called_once_with('foo', bar=ANY)</pre></div>
 </blockquote>
-<p><a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.any"><code class="xref py data docutils literal">ANY</code></a> can also be used in comparisons with call lists like
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a>:</p>
+<p><a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.ANY"><code class="xref py data docutils literal">ANY</code></a> can also be used in comparisons with call lists like
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.mock_calls"><code class="xref py attribute docutils literal">mock_calls</code></a>:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; m = MagicMock(return_value=None)
@@ -2774,7 +2774,7 @@ passed in.</p>
 &gt;&gt;&gt; m.mock_calls == [call(1), call(1, 2), ANY]
 True</pre></div>
 </blockquote>
-<p><a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.any"><code class="xref py data docutils literal">ANY</code></a> is not limited to comparisons with call objects and so
+<p><a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.ANY"><code class="xref py data docutils literal">ANY</code></a> is not limited to comparisons with call objects and so
 can also be used in test assertions:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">TestStringMethods</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">unittest<span class="hl-punctuation hl-accessor hl-dot hl-python">.</span>TestCase</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
@@ -2784,10 +2784,10 @@ can also be used in test assertions:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assertEqual</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">split</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">hello<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">ANY</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="filter-dir">FILTER_DIR</h3>
 <dl class="py data">
-  <dt id="py:data:unittest.mock.filter_dir"><code class="sig-name">FILTER_DIR</code></dt>
+  <dt id="py:data:unittest.mock.FILTER_DIR"><code class="sig-name">FILTER_DIR</code></dt>
   <dd></dd>
 </dl>
-<p><a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.filter_dir"><code class="xref py data docutils literal">FILTER_DIR</code></a> is a module level variable that controls the way mock objects
+<p><a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.FILTER_DIR"><code class="xref py data docutils literal">FILTER_DIR</code></a> is a module level variable that controls the way mock objects
 respond to <a class="reference internal" href="functions.html#py:function:dir"><code class="xref py function docutils literal">dir</code></a>. The default is <code>True</code>,
 which uses the filtering described below, to only show useful members. If you
 dislike this filtering, or need to switch it off for diagnostic purposes, then
@@ -2815,11 +2815,11 @@ yet:</p>
  'AbstractHTTPHandler',
  'BaseHandler',
  ...</pre></div>
-<p>Many of the not-very-useful (private to <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> rather than the thing being
+<p>Many of the not-very-useful (private to <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> rather than the thing being
 mocked) underscore and double underscore prefixed attributes have been
-filtered from the result of calling <a class="reference internal" href="functions.html#py:function:dir"><code class="xref py function docutils literal">dir</code></a> on a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a>. If you dislike this
+filtered from the result of calling <a class="reference internal" href="functions.html#py:function:dir"><code class="xref py function docutils literal">dir</code></a> on a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a>. If you dislike this
 behaviour you can switch it off by setting the module level switch
-<a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.filter_dir"><code class="xref py data docutils literal">FILTER_DIR</code></a>:</p>
+<a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.FILTER_DIR"><code class="xref py data docutils literal">FILTER_DIR</code></a>:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from unittest import mock
 &gt;&gt;&gt; mock.FILTER_DIR = False
@@ -2834,17 +2834,17 @@ behaviour you can switch it off by setting the module level switch
  ...</pre></div>
 <p>Alternatively you can just use <code>vars(my_mock)</code> (instance members) and
 <code>dir(type(my_mock))</code> (type members) to bypass the filtering irrespective of
-<a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.filter_dir"><code class="xref py data docutils literal">FILTER_DIR</code></a>.</p>
+<a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.FILTER_DIR"><code class="xref py data docutils literal">FILTER_DIR</code></a>.</p>
 <h3 id="mock-open">mock_open</h3>
 <dl class="py function">
   <dt id="py:function:unittest.mock.mock_open"><code class="sig-name">mock_open(mock=None, read_data=None)</code></dt>
   <dd><p>A helper function to create a mock to replace the use of <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>. It works
 for <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> called directly or used as a context manager.</p>
 <p>The <em>mock</em> argument is the mock object to configure. If <code>None</code> (the
-default) then a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> will be created for you, with the API limited
+default) then a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> will be created for you, with the API limited
 to methods or attributes available on standard file handles.</p>
-<p><em>read_data</em> is a string for the <a class="reference internal" href="io.html#py:method:io.rawiobase.read"><code class="xref py method docutils literal">read</code></a>,
-<a class="reference internal" href="io.html#py:method:io.iobase.readline"><code class="xref py method docutils literal">readline</code></a>, and <a class="reference internal" href="io.html#py:method:io.iobase.readlines"><code class="xref py method docutils literal">readlines</code></a> methods
+<p><em>read_data</em> is a string for the <a class="reference internal" href="io.html#py:method:io.RawIOBase.read"><code class="xref py method docutils literal">read</code></a>,
+<a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline</code></a>, and <a class="reference internal" href="io.html#py:method:io.IOBase.readlines"><code class="xref py method docutils literal">readlines</code></a> methods
 of the file handle to return.  Calls to those methods will take data from
 <em>read_data</em> until it is depleted.  The mock of these methods is pretty
 simplistic: every time the <em>mock</em> is called, the <em>read_data</em> is rewound to
@@ -2853,8 +2853,8 @@ the tested code you will need to customize this mock for yourself.  When that
 is insufficient, one of the in-memory filesystem packages on <a href="https://pypi.org">PyPI</a> can offer a realistic filesystem for testing.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<p>Added <a class="reference internal" href="io.html#py:method:io.iobase.readline"><code class="xref py method docutils literal">readline</code></a> and <a class="reference internal" href="io.html#py:method:io.iobase.readlines"><code class="xref py method docutils literal">readlines</code></a> support.
-The mock of <a class="reference internal" href="io.html#py:method:io.rawiobase.read"><code class="xref py method docutils literal">read</code></a> changed to consume <em>read_data</em> rather
+<p>Added <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline</code></a> and <a class="reference internal" href="io.html#py:method:io.IOBase.readlines"><code class="xref py method docutils literal">readlines</code></a> support.
+The mock of <a class="reference internal" href="io.html#py:method:io.RawIOBase.read"><code class="xref py method docutils literal">read</code></a> changed to consume <em>read_data</em> rather
 than returning it on each call.</p>
 </div>
 <div class="versionchanged">
@@ -2876,7 +2876,7 @@ are closed properly and is becoming common:</p>
 <p>The issue is that even if you mock out the call to <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> it is the
 <em>returned object</em> that is used as a context manager (and has <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> and
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> called).</p>
-<p>Mocking context managers with a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.magicmock"><code class="xref py class docutils literal">MagicMock</code></a> is common enough and fiddly
+<p>Mocking context managers with a <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.MagicMock"><code class="xref py class docutils literal">MagicMock</code></a> is common enough and fiddly
 enough that a helper function is useful. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">mock_open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -2906,10 +2906,10 @@ enough that a helper function is useful. :</p>
 api of mocks to the api of an original object (the spec), but it is recursive
 (implemented lazily) so that attributes of mocks only have the same api as
 the attributes of the spec. In addition mocked functions / methods have the
-same call signature as the original so they raise a <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> if they are
+same call signature as the original so they raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if they are
 called incorrectly.</p>
 <p>Before I explain how auto-speccing works, here's why it is needed.</p>
-<p><a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> is a very powerful and flexible object, but it suffers from a flaw which
+<p><a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> is a very powerful and flexible object, but it suffers from a flaw which
 is general to mocking. If you refactor some of your code, rename members and so on, any
 tests for code that is still using the <em>old api</em> but uses mocks instead of the real
 objects will still pass. This means your tests can all pass even though your code is
@@ -3117,15 +3117,15 @@ fixing part of the mock object. :</p>
 <h2 id="order-of-precedence-of-side-effect-return-value-and-wraps">Order of precedence of <code class="xref py attribute docutils literal">side_effect</code>, <code class="xref py attribute docutils literal">return_value</code> and <em>wraps</em></h2>
 <p>The order of their precedence is:</p>
 <ol class="arabic period">
-<li><p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a></p>
+<li><p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a></p>
 </li>
-<li><p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a></p>
+<li><p><a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a></p>
 </li>
 <li><p><em>wraps</em></p>
 </li>
 </ol>
-<p>If all three are set, mock will return the value from <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>,
-ignoring <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> and the wrapped object altogether. If any
+<p>If all three are set, mock will return the value from <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>,
+ignoring <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> and the wrapped object altogether. If any
 two are set, the one with the higher precedence will return the value.
 Regardless of the order of which was set first, the order of precedence
 remains unchanged.</p>
@@ -3143,17 +3143,17 @@ remains unchanged.</p>
 &gt;&gt;&gt; order_mock.get_value()
 'first'</pre></div>
 </blockquote>
-<p>As <code>None</code> is the default value of <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>, if you reassign
+<p>As <code>None</code> is the default value of <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>, if you reassign
 its value back to <code>None</code>, the order of precedence will be checked between
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> and the wrapped object, ignoring
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>.</p>
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> and the wrapped object, ignoring
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a>.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; order_mock.get_value.side_effect = None
 &gt;&gt;&gt; order_mock.get_value()
 'second'</pre></div>
 </blockquote>
-<p>If the value being returned by <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> is <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.default"><code class="xref py data docutils literal">DEFAULT</code></a>,
+<p>If the value being returned by <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> is <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.DEFAULT"><code class="xref py data docutils literal">DEFAULT</code></a>,
 it is ignored and the order of precedence moves to the successor to obtain the
 value to return.</p>
 <blockquote>
@@ -3163,8 +3163,8 @@ value to return.</p>
 &gt;&gt;&gt; order_mock.get_value()
 'second'</pre></div>
 </blockquote>
-<p>When <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.mock"><code class="xref py class docutils literal">Mock</code></a> wraps an object, the default value of
-<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> will be <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.default"><code class="xref py data docutils literal">DEFAULT</code></a>.</p>
+<p>When <a class="reference internal" href="unittest.mock.html#py:class:unittest.mock.Mock"><code class="xref py class docutils literal">Mock</code></a> wraps an object, the default value of
+<a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.return_value"><code class="xref py attribute docutils literal">return_value</code></a> will be <a class="reference internal" href="unittest.mock.html#py:data:unittest.mock.DEFAULT"><code class="xref py data docutils literal">DEFAULT</code></a>.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; order_mock = Mock(spec=Order, wraps=Order)
@@ -3221,7 +3221,7 @@ precedence remains the same:</p>
 &gt;&gt;&gt; order_mock.get_value()
 'third'</pre></div>
 </blockquote>
-<p>If <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> is exhausted, the order of precedence will not
+<p>If <a class="reference internal" href="unittest.mock.html#py:attribute:unittest.mock.Mock.side_effect"><code class="xref py attribute docutils literal">side_effect</code></a> is exhausted, the order of precedence will not
 cause a value to be obtained from the successors. Instead, <code>StopIteration</code>
 exception is raised.</p>
 <blockquote>

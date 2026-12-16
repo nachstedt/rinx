@@ -436,51 +436,51 @@
 <p><strong>Source code:</strong> :source:`Lib/urllib/robotparser.py`</p>
 <span id="index-0"></span>
 <hr />
-<p>This module provides a single class, <a class="reference internal" href="urllib.robotparser.html#py:class:urllib.robotparser.robotfileparser"><code class="xref py class docutils literal">RobotFileParser</code></a>, which answers
+<p>This module provides a single class, <a class="reference internal" href="urllib.robotparser.html#py:class:urllib.robotparser.RobotFileParser"><code class="xref py class docutils literal">RobotFileParser</code></a>, which answers
 questions about whether or not a particular user agent can fetch a URL on the
 website that published the :file:`robots.txt` file.  For more details on the
 structure of :file:`robots.txt` files, see http://www.robotstxt.org/orig.html.</p>
 <dl class="py class">
-  <dt id="py:class:urllib.robotparser.robotfileparser"><em class="property">class</em> <code class="sig-name">RobotFileParser(url='')</code></dt>
+  <dt id="py:class:urllib.robotparser.RobotFileParser"><em class="property">class</em> <code class="sig-name">RobotFileParser(url='')</code></dt>
   <dd><p>This class provides methods to read, parse and answer questions about the
 :file:`robots.txt` file at <em>url</em>.</p>
 <dl class="py method">
-  <dt id="py:method:urllib.robotparser.robotfileparser.set_url"><code class="sig-name">set_url(url)</code></dt>
+  <dt id="py:method:urllib.robotparser.RobotFileParser.set_url"><code class="sig-name">set_url(url)</code></dt>
   <dd><p>Sets the URL referring to a :file:`robots.txt` file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.robotparser.robotfileparser.read"><code class="sig-name">read()</code></dt>
+  <dt id="py:method:urllib.robotparser.RobotFileParser.read"><code class="sig-name">read()</code></dt>
   <dd><p>Reads the :file:`robots.txt` URL and feeds it to the parser.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.robotparser.robotfileparser.parse"><code class="sig-name">parse(lines)</code></dt>
+  <dt id="py:method:urllib.robotparser.RobotFileParser.parse"><code class="sig-name">parse(lines)</code></dt>
   <dd><p>Parses the lines argument.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.robotparser.robotfileparser.can_fetch"><code class="sig-name">can_fetch(useragent, url)</code></dt>
+  <dt id="py:method:urllib.robotparser.RobotFileParser.can_fetch"><code class="sig-name">can_fetch(useragent, url)</code></dt>
   <dd><p>Returns <code>True</code> if the <em>useragent</em> is allowed to fetch the <em>url</em>
 according to the rules contained in the parsed :file:`robots.txt`
 file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.robotparser.robotfileparser.mtime"><code class="sig-name">mtime()</code></dt>
+  <dt id="py:method:urllib.robotparser.RobotFileParser.mtime"><code class="sig-name">mtime()</code></dt>
   <dd><p>Returns the time the <code>robots.txt</code> file was last fetched.  This is
 useful for long-running web spiders that need to check for new
 <code>robots.txt</code> files periodically.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.robotparser.robotfileparser.modified"><code class="sig-name">modified()</code></dt>
+  <dt id="py:method:urllib.robotparser.RobotFileParser.modified"><code class="sig-name">modified()</code></dt>
   <dd><p>Sets the time the <code>robots.txt</code> file was last fetched to the current
 time.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.robotparser.robotfileparser.crawl_delay"><code class="sig-name">crawl_delay(useragent)</code></dt>
+  <dt id="py:method:urllib.robotparser.RobotFileParser.crawl_delay"><code class="sig-name">crawl_delay(useragent)</code></dt>
   <dd><p>Returns the value of the <code>Crawl-delay</code> parameter from <code>robots.txt</code>
 for the <em>useragent</em> in question.  If there is no such parameter or it
 doesn't apply to the <em>useragent</em> specified or the <code>robots.txt</code> entry
@@ -491,7 +491,7 @@ for this parameter has invalid syntax, return <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.robotparser.robotfileparser.request_rate"><code class="sig-name">request_rate(useragent)</code></dt>
+  <dt id="py:method:urllib.robotparser.RobotFileParser.request_rate"><code class="sig-name">request_rate(useragent)</code></dt>
   <dd><p>Returns the contents of the <code>Request-rate</code> parameter from
 <code>robots.txt</code> as a <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> <code>RequestRate(requests, seconds)</code>.
 If there is no such parameter or it doesn't apply to the <em>useragent</em>
@@ -503,7 +503,7 @@ syntax, return <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:urllib.robotparser.robotfileparser.site_maps"><code class="sig-name">site_maps()</code></dt>
+  <dt id="py:method:urllib.robotparser.RobotFileParser.site_maps"><code class="sig-name">site_maps()</code></dt>
   <dd><p>Returns the contents of the <code>Sitemap</code> parameter from
 <code>robots.txt</code> in the form of a <a href="#" class="broken-link"><code class="xref py function docutils literal">list</code></a>. If there is no such
 parameter or the <code>robots.txt</code> entry for this parameter has
@@ -515,7 +515,7 @@ invalid syntax, return <code>None</code>.</p>
 </dl>
 </dd>
 </dl>
-<p>The following example demonstrates basic use of the <a class="reference internal" href="urllib.robotparser.html#py:class:urllib.robotparser.robotfileparser"><code class="xref py class docutils literal">RobotFileParser</code></a>
+<p>The following example demonstrates basic use of the <a class="reference internal" href="urllib.robotparser.html#py:class:urllib.robotparser.RobotFileParser"><code class="xref py class docutils literal">RobotFileParser</code></a>
 class:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">urllib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">robotparser</span></span></span></span>

@@ -850,8 +850,8 @@ to zero when <code>k &gt; n</code>.</p>
 <p>Also called the binomial coefficient because it is equivalent
 to the coefficient of k-th term in polynomial expansion of
 <code>(1 + x)ⁿ</code>.</p>
-<p>Raises <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> if either of the arguments are not integers.
-Raises <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if either of the arguments are negative.</p>
+<p>Raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if either of the arguments are not integers.
+Raises <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if either of the arguments are negative.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>
@@ -917,8 +917,8 @@ without repetition and with order.</p>
 to zero when <code>k &gt; n</code>.</p>
 <p>If <em>k</em> is not specified or is <code>None</code>, then <em>k</em> defaults to <em>n</em>
 and the function returns <code>n!</code>.</p>
-<p>Raises <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> if either of the arguments are not integers.
-Raises <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if either of the arguments are negative.</p>
+<p>Raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if either of the arguments are not integers.
+Raises <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if either of the arguments are negative.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>
@@ -929,7 +929,7 @@ Raises <a class="reference internal" href="exceptions.html#py:exception:valueerr
   <dt id="py:function:math.ceil"><code class="sig-name">ceil(x)</code></dt>
   <dd><p>Return the ceiling of <em>x</em>, the smallest integer greater than or equal to <em>x</em>.
 If <em>x</em> is not a float, delegates to <a class="reference internal" href="../reference/datamodel.html#py:method:object.__ceil__"><code class="xref py method docutils literal">x.__ceil__</code></a>,
-which should return an <a class="reference internal" href="numbers.html#py:class:numbers.integral"><code class="xref py class docutils literal">Integral</code></a> value.</p>
+which should return an <a class="reference internal" href="numbers.html#py:class:numbers.Integral"><code class="xref py class docutils literal">Integral</code></a> value.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -941,7 +941,7 @@ which should return an <a class="reference internal" href="numbers.html#py:class
   <dt id="py:function:math.floor"><code class="sig-name">floor(x)</code></dt>
   <dd><p>Return the floor of <em>x</em>, the largest integer less than or equal to <em>x</em>.  If
 <em>x</em> is not a float, delegates to <a class="reference internal" href="../reference/datamodel.html#py:method:object.__floor__"><code class="xref py method docutils literal">x.__floor__</code></a>, which
-should return an <a class="reference internal" href="numbers.html#py:class:numbers.integral"><code class="xref py class docutils literal">Integral</code></a> value.</p>
+should return an <a class="reference internal" href="numbers.html#py:class:numbers.Integral"><code class="xref py class docutils literal">Integral</code></a> value.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -996,7 +996,7 @@ nearest <em>even</em> integer is used for <code>n</code>.  The remainder <code>r
 y)</code> thus always satisfies <code>abs(r) &lt;= 0.5 * abs(y)</code>.</p>
 <p>Special cases follow IEEE 754: in particular, <code>remainder(x, math.inf)</code> is
 <em>x</em> for any finite <em>x</em>, and <code>remainder(x, 0)</code> and
-<code>remainder(math.inf, x)</code> raise <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> for any non-NaN <em>x</em>.
+<code>remainder(math.inf, x)</code> raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> for any non-NaN <em>x</em>.
 If the result of the remainder operation is zero, that zero will have
 the same sign as <em>x</em>.</p>
 <p>On platforms using IEEE 754 binary floating point, the result of this
@@ -1011,7 +1011,7 @@ operation is always exactly representable: no rounding error is introduced.</p>
   <dd><p>Return <em>x</em> with the fractional part
 removed, leaving the integer part.  This rounds toward 0: <code>trunc()</code> is
 equivalent to <a class="reference internal" href="math.html#py:function:math.floor"><code class="xref py function docutils literal">floor</code></a> for positive <em>x</em>, and equivalent to <a class="reference internal" href="math.html#py:function:math.ceil"><code class="xref py function docutils literal">ceil</code></a>
-for negative <em>x</em>. If <em>x</em> is not a float, delegates to <a class="reference internal" href="../reference/datamodel.html#py:method:object.__trunc__"><code class="xref py method docutils literal">x.__trunc__</code></a>, which should return an <a class="reference internal" href="numbers.html#py:class:numbers.integral"><code class="xref py class docutils literal">Integral</code></a> value.</p>
+for negative <em>x</em>. If <em>x</em> is not a float, delegates to <a class="reference internal" href="../reference/datamodel.html#py:method:object.__trunc__"><code class="xref py method docutils literal">x.__trunc__</code></a>, which should return an <a class="reference internal" href="numbers.html#py:class:numbers.Integral"><code class="xref py class docutils literal">Integral</code></a> value.</p>
 </dd>
 </dl>
 <p>For the <a class="reference internal" href="math.html#py:function:math.ceil"><code class="xref py function docutils literal">ceil</code></a>, <a class="reference internal" href="math.html#py:function:math.floor"><code class="xref py function docutils literal">floor</code></a>, and <a class="reference internal" href="math.html#py:function:math.modf"><code class="xref py function docutils literal">modf</code></a> functions, note that <em>all</em>
@@ -1234,14 +1234,14 @@ the IEEE 754 standard as far as possible.  In particular,
 <code>pow(1.0, x)</code> and <code>pow(x, 0.0)</code> always return <code>1.0</code>, even
 when <em>x</em> is a zero or a NaN.  If both <em>x</em> and <em>y</em> are finite,
 <em>x</em> is negative, and <em>y</em> is not an integer then <code>pow(x, y)</code>
-is undefined, and raises <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
+is undefined, and raises <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 <p>Unlike the built-in <code>**</code> operator, <a class="reference internal" href="math.html#py:function:math.pow"><code class="xref py function docutils literal">math.pow</code></a> converts both
 its arguments to type <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>.  Use <code>**</code> or the built-in
 <a class="reference internal" href="functions.html#py:function:pow"><code class="xref py function docutils literal">pow</code></a> function for computing exact integer powers.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
 <p>The special cases <code>pow(0.0, -inf)</code> and <code>pow(-0.0, -inf)</code> were
-changed to return <code>inf</code> instead of raising <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>,
+changed to return <code>inf</code> instead of raising <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>,
 for consistency with IEEE 754.</p>
 </div>
 </dd>
@@ -1314,7 +1314,7 @@ non-numeric types.</p>
 <dl class="py function">
   <dt id="py:function:math.sumprod"><code class="sig-name">sumprod(p, q)</code></dt>
   <dd><p>Return the sum of products of values from two iterables <em>p</em> and <em>q</em>.</p>
-<p>Raises <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if the inputs do not have the same length.</p>
+<p>Raises <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if the inputs do not have the same length.</p>
 <p>Roughly equivalent to:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">sum</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">map</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">operator</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">mul</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">q</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">strict</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>

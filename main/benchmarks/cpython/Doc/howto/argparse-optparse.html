@@ -437,17 +437,17 @@ before deciding whether or not migration is desirable.</p>
 <p>For applications that do choose to migrate from <a class="reference internal" href="../library/optparse.html#py:module:optparse" title="optparse: Command-line option parsing library."><code class="xref py module docutils literal">optparse</code></a> to <a class="reference internal" href="../library/argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a>,
 the following suggestions should be helpful:</p>
 <ul>
-<li><p>Replace all <a class="reference internal" href="../library/optparse.html#py:method:optparse.optionparser.add_option"><code class="xref py method docutils literal">optparse.OptionParser.add_option</code></a> calls with
-<a class="reference internal" href="../library/argparse.html#py:method:argparse.argumentparser.add_argument"><code class="xref py method docutils literal">ArgumentParser.add_argument</code></a> calls.</p>
+<li><p>Replace all <a class="reference internal" href="../library/optparse.html#py:method:optparse.OptionParser.add_option"><code class="xref py method docutils literal">optparse.OptionParser.add_option</code></a> calls with
+<a class="reference internal" href="../library/argparse.html#py:method:argparse.ArgumentParser.add_argument"><code class="xref py method docutils literal">ArgumentParser.add_argument</code></a> calls.</p>
 </li>
 <li><p>Replace <code>(options, args) = parser.parse_args()</code> with <code>args =
-parser.parse_args()</code> and add additional <a class="reference internal" href="../library/argparse.html#py:method:argparse.argumentparser.add_argument"><code class="xref py method docutils literal">ArgumentParser.add_argument</code></a>
+parser.parse_args()</code> and add additional <a class="reference internal" href="../library/argparse.html#py:method:argparse.ArgumentParser.add_argument"><code class="xref py method docutils literal">ArgumentParser.add_argument</code></a>
 calls for the positional arguments. Keep in mind that what was previously
 called <code>options</code>, now in the <a class="reference internal" href="../library/argparse.html#py:module:argparse" title="argparse: Command-line option and argument parsing library."><code class="xref py module docutils literal">argparse</code></a> context is called <code>args</code>.</p>
 </li>
-<li><p>Replace <a class="reference internal" href="../library/optparse.html#py:method:optparse.optionparser.disable_interspersed_args"><code class="xref py method docutils literal">optparse.OptionParser.disable_interspersed_args</code></a>
-by using <a class="reference internal" href="../library/argparse.html#py:method:argparse.argumentparser.parse_intermixed_args"><code class="xref py method docutils literal">parse_intermixed_args</code></a> instead of
-<a class="reference internal" href="../library/argparse.html#py:method:argparse.argumentparser.parse_args"><code class="xref py method docutils literal">parse_args</code></a>.</p>
+<li><p>Replace <a class="reference internal" href="../library/optparse.html#py:method:optparse.OptionParser.disable_interspersed_args"><code class="xref py method docutils literal">optparse.OptionParser.disable_interspersed_args</code></a>
+by using <a class="reference internal" href="../library/argparse.html#py:method:argparse.ArgumentParser.parse_intermixed_args"><code class="xref py method docutils literal">parse_intermixed_args</code></a> instead of
+<a class="reference internal" href="../library/argparse.html#py:method:argparse.ArgumentParser.parse_args"><code class="xref py method docutils literal">parse_args</code></a>.</p>
 </li>
 <li><p>Replace callback actions and the <code>callback_*</code> keyword arguments with
 <code>type</code> or <code>action</code> arguments.</p>
@@ -455,9 +455,9 @@ by using <a class="reference internal" href="../library/argparse.html#py:method:
 <li><p>Replace string names for <code>type</code> keyword arguments with the corresponding
 type objects (e.g. int, float, complex, etc).</p>
 </li>
-<li><p>Replace <a class="reference internal" href="../library/optparse.html#py:class:optparse.values"><code class="xref py class docutils literal">optparse.Values</code></a> with <a class="reference internal" href="../library/argparse.html#py:class:argparse.namespace"><code class="xref py class docutils literal">Namespace</code></a> and
-<a class="reference internal" href="../library/optparse.html#py:exception:optparse.optionerror"><code class="xref py exception docutils literal">optparse.OptionError</code></a> and <a class="reference internal" href="../library/optparse.html#py:exception:optparse.optionvalueerror"><code class="xref py exception docutils literal">optparse.OptionValueError</code></a> with
-<a class="reference internal" href="../library/argparse.html#py:exception:argparse.argumenterror"><code class="xref py exception docutils literal">ArgumentError</code></a>.</p>
+<li><p>Replace <a class="reference internal" href="../library/optparse.html#py:class:optparse.Values"><code class="xref py class docutils literal">optparse.Values</code></a> with <a class="reference internal" href="../library/argparse.html#py:class:argparse.Namespace"><code class="xref py class docutils literal">Namespace</code></a> and
+<a class="reference internal" href="../library/optparse.html#py:exception:optparse.OptionError"><code class="xref py exception docutils literal">optparse.OptionError</code></a> and <a class="reference internal" href="../library/optparse.html#py:exception:optparse.OptionValueError"><code class="xref py exception docutils literal">optparse.OptionValueError</code></a> with
+<a class="reference internal" href="../library/argparse.html#py:exception:argparse.ArgumentError"><code class="xref py exception docutils literal">ArgumentError</code></a>.</p>
 </li>
 <li><p>Replace strings with implicit arguments such as <code>%default</code> or <code>%prog</code> with
 the standard Python syntax to use dictionaries to format strings, that is,

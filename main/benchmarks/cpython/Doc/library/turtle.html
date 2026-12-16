@@ -655,7 +655,7 @@ but it would be more typical in a Python script.</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fd</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">steps</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">screen</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">mainloop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Note the last line. <code>t.screen</code> is an instance of the <a class="reference internal" href="turtle.html#py:class:turtle.screen"><code class="xref py class docutils literal">Screen</code></a>
+<p>Note the last line. <code>t.screen</code> is an instance of the <a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a>
 that a Turtle instance exists on; it's created automatically along with
 the turtle.</p>
 <p>The turtle's screen can be customised, for example:</p>
@@ -921,7 +921,7 @@ orientation depends on the turtle mode, see <a class="reference internal" href="
   <dt id="py:function:turtle.setposition"><code class="sig-name">setposition(x, y=None)</code></dt>
   <dd><p>:param x: a number or a pair/vector of numbers
 :param y: a number or <code>None</code></p>
-<p>If <em>y</em> is <code>None</code>, <em>x</em> must be a pair of coordinates or a <a class="reference internal" href="turtle.html#py:class:turtle.vec2d"><code class="xref py class docutils literal">Vec2D</code></a>
+<p>If <em>y</em> is <code>None</code>, <em>x</em> must be a pair of coordinates or a <a class="reference internal" href="turtle.html#py:class:turtle.Vec2D"><code class="xref py class docutils literal">Vec2D</code></a>
 (e.g. as returned by <a class="reference internal" href="turtle.html#py:function:turtle.pos"><code class="xref py function docutils literal">pos</code></a>).</p>
 <p>Move turtle to an absolute position.  If the pen is down, draw line.  Do
 not change the turtle's orientation.</p>
@@ -1209,7 +1209,7 @@ turtle turn instantly.</p>
 <dl class="py function">
   <dt id="py:function:turtle.position"><code class="sig-name">position()</code></dt>
   <dt id="py:function:turtle.pos"><code class="sig-name">pos()</code></dt>
-  <dd><p>Return the turtle's current location (x,y) (as a <a class="reference internal" href="turtle.html#py:class:turtle.vec2d"><code class="xref py class docutils literal">Vec2D</code></a> vector).</p>
+  <dd><p>Return the turtle's current location (x,y) (as a <a class="reference internal" href="turtle.html#py:class:turtle.Vec2D"><code class="xref py class docutils literal">Vec2D</code></a> vector).</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.pos()
 (440.00,-0.00)</pre></div>
@@ -1941,7 +1941,7 @@ return the "anonymous turtle":</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.getscreen"><code class="sig-name">getscreen()</code></dt>
-  <dd><p>Return the <a class="reference internal" href="turtle.html#py:class:turtle.turtlescreen"><code class="xref py class docutils literal">TurtleScreen</code></a> object the turtle is drawing on.
+  <dd><p>Return the <a class="reference internal" href="turtle.html#py:class:turtle.TurtleScreen"><code class="xref py class docutils literal">TurtleScreen</code></a> object the turtle is drawing on.
 TurtleScreen methods can then be called for that object.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; ts = turtle.getscreen()
@@ -1972,13 +1972,13 @@ that can be undone by the <a class="reference internal" href="turtle.html#py:fun
 <a id="compoundshapes"></a>
 <h3 id="compound-shapes">Compound shapes</h3>
 <p>To use compound turtle shapes, which consist of several polygons of different
-color, you must use the helper class <a class="reference internal" href="turtle.html#py:class:turtle.shape"><code class="xref py class docutils literal">Shape</code></a> explicitly as described
+color, you must use the helper class <a class="reference internal" href="turtle.html#py:class:turtle.Shape"><code class="xref py class docutils literal">Shape</code></a> explicitly as described
 below:</p>
 <ol class="arabic period">
 <li><p>Create an empty Shape object of type "compound".</p>
 </li>
 <li><p>Add as many components to this object as desired, using the
-<a class="reference internal" href="turtle.html#py:method:turtle.shape.addcomponent"><code class="xref py method docutils literal">addcomponent</code></a> method.</p>
+<a class="reference internal" href="turtle.html#py:method:turtle.Shape.addcomponent"><code class="xref py method docutils literal">addcomponent</code></a> method.</p>
 <p>For example:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; s = Shape("compound")
@@ -1995,7 +1995,7 @@ below:</p>
 </ol>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The <a class="reference internal" href="turtle.html#py:class:turtle.shape"><code class="xref py class docutils literal">Shape</code></a> class is used internally by the <a class="reference internal" href="turtle.html#py:function:turtle.register_shape"><code class="xref py function docutils literal">register_shape</code></a>
+<p>The <a class="reference internal" href="turtle.html#py:class:turtle.Shape"><code class="xref py class docutils literal">Shape</code></a> class is used internally by the <a class="reference internal" href="turtle.html#py:function:turtle.register_shape"><code class="xref py function docutils literal">register_shape</code></a>
 method in different ways.  The application programmer has to deal with the
 Shape class <em>only</em> when using compound shapes like shown above!</p>
 </div>
@@ -2430,7 +2430,7 @@ coordinates: Install the corresponding polygon shape.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; screen.register_shape("triangle", ((5,-3), (0,5), (-5,-3)))</pre></div>
 </li>
-<li><p><em>name</em> is an arbitrary string and <em>shape</em> is a (compound) <a class="reference internal" href="turtle.html#py:class:turtle.shape"><code class="xref py class docutils literal">Shape</code></a>
+<li><p><em>name</em> is an arbitrary string and <em>shape</em> is a (compound) <a class="reference internal" href="turtle.html#py:class:turtle.Shape"><code class="xref py class docutils literal">Shape</code></a>
 object: Install the corresponding compound shape.</p>
 </li>
 </ol>
@@ -2545,11 +2545,11 @@ center window vertically</p>
 </dl>
 <h2 id="public-classes">Public classes</h2>
 <dl class="py class">
-  <dt id="py:class:turtle.rawturtle"><em class="property">class</em> <code class="sig-name">RawTurtle(canvas)</code></dt>
-  <dt id="py:class:turtle.rawpen"><em class="property">class</em> <code class="sig-name">RawPen(canvas)</code></dt>
+  <dt id="py:class:turtle.RawTurtle"><em class="property">class</em> <code class="sig-name">RawTurtle(canvas)</code></dt>
+  <dt id="py:class:turtle.RawPen"><em class="property">class</em> <code class="sig-name">RawPen(canvas)</code></dt>
   <dd><dl>
-<dt>:param canvas: a <code class="xref py class docutils literal">tkinter.Canvas</code>, a <a class="reference internal" href="turtle.html#py:class:turtle.scrolledcanvas"><code class="xref py class docutils literal">ScrolledCanvas</code></a> or a</dt>
-<dd><p><a class="reference internal" href="turtle.html#py:class:turtle.turtlescreen"><code class="xref py class docutils literal">TurtleScreen</code></a></p>
+<dt>:param canvas: a <code class="xref py class docutils literal">tkinter.Canvas</code>, a <a class="reference internal" href="turtle.html#py:class:turtle.ScrolledCanvas"><code class="xref py class docutils literal">ScrolledCanvas</code></a> or a</dt>
+<dd><p><a class="reference internal" href="turtle.html#py:class:turtle.TurtleScreen"><code class="xref py class docutils literal">TurtleScreen</code></a></p>
 </dd>
 </dl>
 <p>Create a turtle.  The turtle has all methods described above as "methods of
@@ -2557,25 +2557,25 @@ Turtle/RawTurtle".</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:turtle.turtle"><em class="property">class</em> <code class="sig-name">Turtle()</code></dt>
+  <dt id="py:class:turtle.Turtle"><em class="property">class</em> <code class="sig-name">Turtle()</code></dt>
   <dd><p>Subclass of RawTurtle, has the same interface but draws on a default
-<a class="reference internal" href="turtle.html#py:class:turtle.screen"><code class="xref py class docutils literal">Screen</code></a> object created automatically when needed for the first time.</p>
+<a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a> object created automatically when needed for the first time.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:turtle.turtlescreen"><em class="property">class</em> <code class="sig-name">TurtleScreen(cv)</code></dt>
+  <dt id="py:class:turtle.TurtleScreen"><em class="property">class</em> <code class="sig-name">TurtleScreen(cv)</code></dt>
   <dd><p>:param cv: a <code class="xref py class docutils literal">tkinter.Canvas</code></p>
 <p>Provides screen oriented methods like <a class="reference internal" href="turtle.html#py:function:turtle.bgcolor"><code class="xref py function docutils literal">bgcolor</code></a> etc. that are described
 above.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:turtle.screen"><em class="property">class</em> <code class="sig-name">Screen()</code></dt>
+  <dt id="py:class:turtle.Screen"><em class="property">class</em> <code class="sig-name">Screen()</code></dt>
   <dd><p>Subclass of TurtleScreen, with <a href="turtle.html#screenspecific">four methods added</a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:turtle.scrolledcanvas"><em class="property">class</em> <code class="sig-name">ScrolledCanvas(master)</code></dt>
+  <dt id="py:class:turtle.ScrolledCanvas"><em class="property">class</em> <code class="sig-name">ScrolledCanvas(master)</code></dt>
   <dd><dl>
 <dt>:param master: some Tkinter widget to contain the ScrolledCanvas, i.e.</dt>
 <dd><p>a Tkinter-canvas with scrollbars added</p>
@@ -2586,7 +2586,7 @@ playground for the turtles.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:turtle.shape"><em class="property">class</em> <code class="sig-name">Shape(type_, data)</code></dt>
+  <dt id="py:class:turtle.Shape"><em class="property">class</em> <code class="sig-name">Shape(type_, data)</code></dt>
   <dd><p>:param type_: one of the strings "polygon", "image", "compound"</p>
 <p>Data structure modeling shapes.  The pair <code>(type_, data)</code> must follow this
 specification:</p>
@@ -2616,13 +2616,13 @@ specification:</p>
 <td><p>"compound"</p>
 </td>
 <td><p><code>None</code> (a compound shape has to be constructed using the
-<a class="reference internal" href="turtle.html#py:method:turtle.shape.addcomponent"><code class="xref py method docutils literal">addcomponent</code></a> method)</p>
+<a class="reference internal" href="turtle.html#py:method:turtle.Shape.addcomponent"><code class="xref py method docutils literal">addcomponent</code></a> method)</p>
 </td>
 </tr>
 </tbody>
 </table>
 <dl class="py method">
-  <dt id="py:method:turtle.shape.addcomponent"><code class="sig-name">addcomponent(poly, fill, outline=None)</code></dt>
+  <dt id="py:method:turtle.Shape.addcomponent"><code class="sig-name">addcomponent(poly, fill, outline=None)</code></dt>
   <dd><p>:param poly: a polygon, i.e. a tuple of pairs of numbers
 :param fill: a color the <em>poly</em> will be filled with
 :param outline: a color for the poly's outline (if given)</p>
@@ -2638,7 +2638,7 @@ specification:</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:turtle.vec2d"><em class="property">class</em> <code class="sig-name">Vec2D(x, y)</code></dt>
+  <dt id="py:class:turtle.Vec2D"><em class="property">class</em> <code class="sig-name">Vec2D(x, y)</code></dt>
   <dd><p>A two-dimensional vector class, used as a helper class for implementing
 turtle graphics.  May be useful for turtle graphics programs too.  Derived
 from tuple, so a vector is a tuple!</p>
@@ -2664,18 +2664,18 @@ from tuple, so a vector is a tuple!</p>
 <p>A turtle object draws on a screen object, and there a number of key classes in
 the turtle object-oriented interface that can be used to create them and relate
 them to each other.</p>
-<p>A <a class="reference internal" href="turtle.html#py:class:turtle.turtle"><code class="xref py class docutils literal">Turtle</code></a> instance will automatically create a <a class="reference internal" href="turtle.html#py:class:turtle.screen"><code class="xref py class docutils literal">Screen</code></a>
+<p>A <a class="reference internal" href="turtle.html#py:class:turtle.Turtle"><code class="xref py class docutils literal">Turtle</code></a> instance will automatically create a <a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a>
 instance if one is not already present.</p>
-<p><code>Turtle</code> is a subclass of <a class="reference internal" href="turtle.html#py:class:turtle.rawturtle"><code class="xref py class docutils literal">RawTurtle</code></a>, which <em>doesn't</em> automatically
+<p><code>Turtle</code> is a subclass of <a class="reference internal" href="turtle.html#py:class:turtle.RawTurtle"><code class="xref py class docutils literal">RawTurtle</code></a>, which <em>doesn't</em> automatically
 create a drawing surface - a <em>canvas</em> will need to be provided or created for
-it. The <em>canvas</em> can be a <code class="xref py class docutils literal">tkinter.Canvas</code>, <a class="reference internal" href="turtle.html#py:class:turtle.scrolledcanvas"><code class="xref py class docutils literal">ScrolledCanvas</code></a>
-or <a class="reference internal" href="turtle.html#py:class:turtle.turtlescreen"><code class="xref py class docutils literal">TurtleScreen</code></a>.</p>
-<p><a class="reference internal" href="turtle.html#py:class:turtle.turtlescreen"><code class="xref py class docutils literal">TurtleScreen</code></a> is the basic drawing surface for a
-turtle. <a class="reference internal" href="turtle.html#py:class:turtle.screen"><code class="xref py class docutils literal">Screen</code></a> is a subclass of <code>TurtleScreen</code>, and
+it. The <em>canvas</em> can be a <code class="xref py class docutils literal">tkinter.Canvas</code>, <a class="reference internal" href="turtle.html#py:class:turtle.ScrolledCanvas"><code class="xref py class docutils literal">ScrolledCanvas</code></a>
+or <a class="reference internal" href="turtle.html#py:class:turtle.TurtleScreen"><code class="xref py class docutils literal">TurtleScreen</code></a>.</p>
+<p><a class="reference internal" href="turtle.html#py:class:turtle.TurtleScreen"><code class="xref py class docutils literal">TurtleScreen</code></a> is the basic drawing surface for a
+turtle. <a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a> is a subclass of <code>TurtleScreen</code>, and
 includes <a href="turtle.html#screenspecific">some additional methods</a> for managing its
 appearance (including size and title) and behaviour. <code>TurtleScreen</code>'s
 constructor needs a <code class="xref py class docutils literal">tkinter.Canvas</code> or a
-<a class="reference internal" href="turtle.html#py:class:turtle.scrolledcanvas"><code class="xref py class docutils literal">ScrolledCanvas</code></a> as an argument.</p>
+<a class="reference internal" href="turtle.html#py:class:turtle.ScrolledCanvas"><code class="xref py class docutils literal">ScrolledCanvas</code></a> as an argument.</p>
 <p>The functional interface for turtle graphics uses the various methods of
 <code>Turtle</code> and <code>TurtleScreen</code>/<code>Screen</code>. Behind the scenes, a screen
 object is automatically created whenever a function derived from a <code>Screen</code>
@@ -3032,7 +3032,7 @@ kites and darts</p>
 gravitational system</p>
 </td>
 <td><p>compound shapes,
-<a class="reference internal" href="turtle.html#py:class:turtle.vec2d"><code class="xref py class docutils literal">Vec2D</code></a></p>
+<a class="reference internal" href="turtle.html#py:class:turtle.Vec2D"><code class="xref py class docutils literal">Vec2D</code></a></p>
 </td>
 </tr>
 <tr>
@@ -3101,10 +3101,10 @@ canvases</p>
 <li><p>The methods <a class="reference internal" href="turtle.html#py:function:turtle.tracer"><code class="xref py function docutils literal">Turtle.tracer</code></a>, <a class="reference internal" href="turtle.html#py:function:turtle.window_width"><code class="xref py function docutils literal">Turtle.window_width</code></a> and
 <a class="reference internal" href="turtle.html#py:function:turtle.window_height"><code class="xref py function docutils literal">Turtle.window_height</code></a> have been eliminated.
 Methods with these names and functionality are now available only
-as methods of <a class="reference internal" href="turtle.html#py:class:turtle.screen"><code class="xref py class docutils literal">Screen</code></a>. The functions derived from these remain
+as methods of <a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a>. The functions derived from these remain
 available. (In fact already in Python 2.6 these methods were merely
 duplications of the corresponding
-<a class="reference internal" href="turtle.html#py:class:turtle.turtlescreen"><code class="xref py class docutils literal">TurtleScreen</code></a>/<a class="reference internal" href="turtle.html#py:class:turtle.screen"><code class="xref py class docutils literal">Screen</code></a> methods.)</p>
+<a class="reference internal" href="turtle.html#py:class:turtle.TurtleScreen"><code class="xref py class docutils literal">TurtleScreen</code></a>/<a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a> methods.)</p>
 </li>
 <li><p>The method <code class="xref py function docutils literal">Turtle.fill</code> has been eliminated.
 The behaviour of <a class="reference internal" href="turtle.html#py:function:turtle.begin_fill"><code class="xref py function docutils literal">begin_fill</code></a> and <a class="reference internal" href="turtle.html#py:function:turtle.end_fill"><code class="xref py function docutils literal">end_fill</code></a>
@@ -3119,19 +3119,19 @@ Python 2.6.</p>
 </ul>
 <h2 id="changes-since-python-3-0">Changes since Python 3.0</h2>
 <ul>
-<li><p>The <a class="reference internal" href="turtle.html#py:class:turtle.turtle"><code class="xref py class docutils literal">Turtle</code></a> methods <a class="reference internal" href="turtle.html#py:function:turtle.shearfactor"><code class="xref py function docutils literal">shearfactor</code></a>, <a class="reference internal" href="turtle.html#py:function:turtle.shapetransform"><code class="xref py function docutils literal">shapetransform</code></a> and
+<li><p>The <a class="reference internal" href="turtle.html#py:class:turtle.Turtle"><code class="xref py class docutils literal">Turtle</code></a> methods <a class="reference internal" href="turtle.html#py:function:turtle.shearfactor"><code class="xref py function docutils literal">shearfactor</code></a>, <a class="reference internal" href="turtle.html#py:function:turtle.shapetransform"><code class="xref py function docutils literal">shapetransform</code></a> and
 <a class="reference internal" href="turtle.html#py:function:turtle.get_shapepoly"><code class="xref py function docutils literal">get_shapepoly</code></a> have been added. Thus the full range of
 regular linear transforms is now available for transforming turtle shapes.
 <a class="reference internal" href="turtle.html#py:function:turtle.tiltangle"><code class="xref py function docutils literal">tiltangle</code></a> has been enhanced in functionality: it now can
 be used to get or set the tilt angle.</p>
 </li>
-<li><p>The <a class="reference internal" href="turtle.html#py:class:turtle.screen"><code class="xref py class docutils literal">Screen</code></a> method <a class="reference internal" href="turtle.html#py:function:turtle.onkeypress"><code class="xref py function docutils literal">onkeypress</code></a> has been added as a complement to
+<li><p>The <a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a> method <a class="reference internal" href="turtle.html#py:function:turtle.onkeypress"><code class="xref py function docutils literal">onkeypress</code></a> has been added as a complement to
 <a class="reference internal" href="turtle.html#py:function:turtle.onkey"><code class="xref py function docutils literal">onkey</code></a>. As the latter binds actions to the key release event,
 an alias: <a class="reference internal" href="turtle.html#py:function:turtle.onkeyrelease"><code class="xref py function docutils literal">onkeyrelease</code></a> was also added for it.</p>
 </li>
 <li><p>The method <a class="reference internal" href="turtle.html#py:function:turtle.mainloop"><code class="xref py function docutils literal">Screen.mainloop</code></a> has been added,
 so there is no longer a need to use the standalone <a class="reference internal" href="turtle.html#py:function:turtle.mainloop"><code class="xref py function docutils literal">mainloop</code></a> function
-when working with <a class="reference internal" href="turtle.html#py:class:turtle.screen"><code class="xref py class docutils literal">Screen</code></a> and <a class="reference internal" href="turtle.html#py:class:turtle.turtle"><code class="xref py class docutils literal">Turtle</code></a> objects.</p>
+when working with <a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a> and <a class="reference internal" href="turtle.html#py:class:turtle.Turtle"><code class="xref py class docutils literal">Turtle</code></a> objects.</p>
 </li>
 <li><p>Two input methods have been added: <a class="reference internal" href="turtle.html#py:function:turtle.textinput"><code class="xref py function docutils literal">Screen.textinput</code></a> and
 <a class="reference internal" href="turtle.html#py:function:turtle.numinput"><code class="xref py function docutils literal">Screen.numinput</code></a>. These pop up input dialogs and return

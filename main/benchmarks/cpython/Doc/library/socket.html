@@ -428,7 +428,7 @@ are supported by this module.</p>
 selected based on the address family specified when the socket object was
 created.  Socket addresses are represented as follows:</p>
 <ul>
-<li><p>The address of an <a class="reference internal" href="socket.html#py:data:socket.af_unix"><code class="xref py data docutils literal">AF_UNIX</code></a> socket bound to a file system node
+<li><p>The address of an <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a> socket bound to a file system node
 is represented as a string, using the file system encoding and the
 <code>'surrogateescape'</code> error handler (see <span class="target" id="index-3"></span><a class="pep reference external" href="https://peps.python.org/pep-0383/"><strong>PEP 383</strong></a>).  An address in
 Linux's abstract namespace is returned as a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> with
@@ -439,7 +439,7 @@ bytes-like object can be used for either type of address when
 passing it as an argument.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>Previously, <a class="reference internal" href="socket.html#py:data:socket.af_unix"><code class="xref py data docutils literal">AF_UNIX</code></a> socket paths were assumed to use UTF-8
+<p>Previously, <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a> socket paths were assumed to use UTF-8
 encoding.</p>
 </div>
 <div class="versionchanged">
@@ -450,7 +450,7 @@ encoding.</p>
 </ul>
 <a id="host_port"></a>
 <ul>
-<li><p>A pair <code>(host, port)</code> is used for the <a class="reference internal" href="socket.html#py:data:socket.af_inet"><code class="xref py data docutils literal">AF_INET</code></a> address family,
+<li><p>A pair <code>(host, port)</code> is used for the <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a> address family,
 where <em>host</em> is a string representing either a hostname in internet domain
 notation like <code>'daring.cwi.nl'</code> or an IPv4 address like <code>'100.50.200.5'</code>,
 and <em>port</em> is an integer.</p>
@@ -464,7 +464,7 @@ Python programs.</p>
 </li>
 </ul>
 </li>
-<li><p>For <a class="reference internal" href="socket.html#py:data:socket.af_inet6"><code class="xref py data docutils literal">AF_INET6</code></a> address family, a four-tuple <code>(host, port, flowinfo,
+<li><p>For <a class="reference internal" href="socket.html#py:data:socket.AF_INET6"><code class="xref py data docutils literal">AF_INET6</code></a> address family, a four-tuple <code>(host, port, flowinfo,
 scope_id)</code> is used, where <em>flowinfo</em> and <em>scope_id</em> represent the <code>sin6_flowinfo</code>
 and <code>sin6_scope_id</code> members in <a href="#" class="broken-link"><code class="xref py data docutils literal">struct sockaddr_in6</code></a> in C.  For
 <a class="reference internal" href="socket.html#py:module:socket" title="socket: Low-level networking interface."><code class="xref py module docutils literal">socket</code></a> module methods, <em>flowinfo</em> and <em>scope_id</em> can be omitted just for
@@ -500,16 +500,16 @@ reference, and <em>v3</em> should be set to 0.</p>
 </li>
 </ul>
 </li>
-<li><p>A tuple <code>(interface, )</code> is used for the <a class="reference internal" href="socket.html#py:data:socket.af_can"><code class="xref py data docutils literal">AF_CAN</code></a> address family,
+<li><p>A tuple <code>(interface, )</code> is used for the <a class="reference internal" href="socket.html#py:data:socket.AF_CAN"><code class="xref py data docutils literal">AF_CAN</code></a> address family,
 where <em>interface</em> is a string representing a network interface name like
 <code>'can0'</code>. The network interface name <code>''</code> can be used to receive packets
 from all network interfaces of this family.</p>
 <ul>
-<li><p><a class="reference internal" href="socket.html#py:data:socket.can_isotp"><code class="xref py data docutils literal">CAN_ISOTP</code></a> protocol require a tuple <code>(interface, rx_addr, tx_addr)</code>
+<li><p><a class="reference internal" href="socket.html#py:data:socket.CAN_ISOTP"><code class="xref py data docutils literal">CAN_ISOTP</code></a> protocol require a tuple <code>(interface, rx_addr, tx_addr)</code>
 where both additional parameters are unsigned long integer that represent a
 CAN identifier (standard or extended).</p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:data:socket.can_j1939"><code class="xref py data docutils literal">CAN_J1939</code></a> protocol require a tuple <code>(interface, name, pgn, addr)</code>
+<li><p><a class="reference internal" href="socket.html#py:data:socket.CAN_J1939"><code class="xref py data docutils literal">CAN_J1939</code></a> protocol require a tuple <code>(interface, name, pgn, addr)</code>
 where additional parameters are 64-bit unsigned integer representing the
 ECU name, a 32-bit unsigned integer representing the Parameter Group Number
 (PGN), and an 8-bit integer representing the address.</p>
@@ -525,10 +525,10 @@ used.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:data:socket.af_bluetooth"><code class="xref py data docutils literal">AF_BLUETOOTH</code></a> supports the following protocols and address
+<li><p><a class="reference internal" href="socket.html#py:data:socket.AF_BLUETOOTH"><code class="xref py data docutils literal">AF_BLUETOOTH</code></a> supports the following protocols and address
 formats:</p>
 <ul>
-<li><p><a class="reference internal" href="socket.html#py:data:socket.btproto_l2cap"><code class="xref py data docutils literal">BTPROTO_L2CAP</code></a> accepts a tuple
+<li><p><a class="reference internal" href="socket.html#py:data:socket.BTPROTO_L2CAP"><code class="xref py data docutils literal">BTPROTO_L2CAP</code></a> accepts a tuple
 <code>(bdaddr, psm[, cid[, bdaddr_type]])</code> where:</p>
 <ul>
 <li><p><code>bdaddr</code> is a string specifying the Bluetooth address.</p>
@@ -539,8 +539,8 @@ formats:</p>
 If not given, defaults to zero.</p>
 </li>
 <li><p><code>bdaddr_type</code> is an optional integer specifying the address type;
-one of <a class="reference internal" href="socket.html#py:data:socket.bdaddr_bredr"><code class="xref py data docutils literal">BDADDR_BREDR</code></a> (default), <a class="reference internal" href="socket.html#py:data:socket.bdaddr_le_public"><code class="xref py data docutils literal">BDADDR_LE_PUBLIC</code></a>,
-<a class="reference internal" href="socket.html#py:data:socket.bdaddr_le_random"><code class="xref py data docutils literal">BDADDR_LE_RANDOM</code></a>.</p>
+one of <a class="reference internal" href="socket.html#py:data:socket.BDADDR_BREDR"><code class="xref py data docutils literal">BDADDR_BREDR</code></a> (default), <a class="reference internal" href="socket.html#py:data:socket.BDADDR_LE_PUBLIC"><code class="xref py data docutils literal">BDADDR_LE_PUBLIC</code></a>,
+<a class="reference internal" href="socket.html#py:data:socket.BDADDR_LE_RANDOM"><code class="xref py data docutils literal">BDADDR_LE_RANDOM</code></a>.</p>
 </li>
 </ul>
 <div class="versionchanged">
@@ -548,16 +548,16 @@ one of <a class="reference internal" href="socket.html#py:data:socket.bdaddr_bre
 <p>Added <code>cid</code> and <code>bdaddr_type</code> fields.</p>
 </div>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:data:socket.btproto_rfcomm"><code class="xref py data docutils literal">BTPROTO_RFCOMM</code></a> accepts <code>(bdaddr, channel)</code> where <code>bdaddr</code>
+<li><p><a class="reference internal" href="socket.html#py:data:socket.BTPROTO_RFCOMM"><code class="xref py data docutils literal">BTPROTO_RFCOMM</code></a> accepts <code>(bdaddr, channel)</code> where <code>bdaddr</code>
 is the Bluetooth address as a string and <code>channel</code> is an integer.</p>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:data:socket.btproto_hci"><code class="xref py data docutils literal">BTPROTO_HCI</code></a> accepts a format that depends on your OS.</p>
+<li><p><a class="reference internal" href="socket.html#py:data:socket.BTPROTO_HCI"><code class="xref py data docutils literal">BTPROTO_HCI</code></a> accepts a format that depends on your OS.</p>
 <ul>
 <li><p>On Linux it accepts an integer <code>device_id</code> or a tuple
 <code>(device_id, [channel])</code> where <code>device_id</code>
 specifies the number of the Bluetooth device,
 and <code>channel</code> is an optional integer specifying the HCI channel
-(<a class="reference internal" href="socket.html#py:data:socket.hci_channel_raw"><code class="xref py data docutils literal">HCI_CHANNEL_RAW</code></a> by default).</p>
+(<a class="reference internal" href="socket.html#py:data:socket.HCI_CHANNEL_RAW"><code class="xref py data docutils literal">HCI_CHANNEL_RAW</code></a> by default).</p>
 </li>
 <li><p>On FreeBSD, NetBSD and DragonFly BSD it accepts <code>bdaddr</code>
 where <code>bdaddr</code> is the Bluetooth address as a string.</p>
@@ -577,7 +577,7 @@ where <code>bdaddr</code> is the Bluetooth address as a string.</p>
 <code>device_id</code> not packed in a tuple is now accepted.</p>
 </div>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:data:socket.btproto_sco"><code class="xref py data docutils literal">BTPROTO_SCO</code></a> accepts <code>bdaddr</code> where <code>bdaddr</code> is
+<li><p><a class="reference internal" href="socket.html#py:data:socket.BTPROTO_SCO"><code class="xref py data docutils literal">BTPROTO_SCO</code></a> accepts <code>bdaddr</code> where <code>bdaddr</code> is
 the Bluetooth address as a string or a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.
 (ex. <code>'12:23:34:45:56:67'</code> or <code>b'12:23:34:45:56:67'</code>)</p>
 <div class="versionchanged">
@@ -587,7 +587,7 @@ the Bluetooth address as a string or a <a class="reference internal" href="stdty
 </li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:data:socket.af_alg"><code class="xref py data docutils literal">AF_ALG</code></a> is a Linux-only socket based interface to Kernel
+<li><p><a class="reference internal" href="socket.html#py:data:socket.AF_ALG"><code class="xref py data docutils literal">AF_ALG</code></a> is a Linux-only socket based interface to Kernel
 cryptography. An algorithm socket is configured with a tuple of two to four
 elements <code>(type, name [, feat [, mask]])</code>, where:</p>
 <ul>
@@ -610,7 +610,7 @@ elements <code>(type, name [, feat [, mask]])</code>, where:</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
 </div>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:data:socket.af_vsock"><code class="xref py data docutils literal">AF_VSOCK</code></a> allows communication between virtual machines and
+<li><p><a class="reference internal" href="socket.html#py:data:socket.AF_VSOCK"><code class="xref py data docutils literal">AF_VSOCK</code></a> allows communication between virtual machines and
 their hosts. The sockets are represented as a <code>(CID, port)</code> tuple
 where the context ID or CID and port are integers.</p>
 <div class="directive-error">
@@ -623,14 +623,14 @@ where the context ID or CID and port are integers.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
 </div>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:data:socket.af_packet"><code class="xref py data docutils literal">AF_PACKET</code></a> is a low-level interface directly to network devices.
+<li><p><a class="reference internal" href="socket.html#py:data:socket.AF_PACKET"><code class="xref py data docutils literal">AF_PACKET</code></a> is a low-level interface directly to network devices.
 The addresses are represented by the tuple
 <code>(ifname, proto[, pkttype[, hatype[, addr]]])</code> where:</p>
 <ul>
 <li><p><em>ifname</em> - String specifying the device name.</p>
 </li>
 <li><p><em>proto</em> - The Ethernet protocol number.
-May be <a class="reference internal" href="socket.html#py:data:socket.eth_p_all"><code class="xref py data docutils literal">ETH_P_ALL</code></a> to capture all protocols,
+May be <a class="reference internal" href="socket.html#py:data:socket.ETH_P_ALL"><code class="xref py data docutils literal">ETH_P_ALL</code></a> to capture all protocols,
 one of the <a href="socket.html#socket-ethernet-types">ETHERTYPE_* constants</a>
 or any other Ethernet protocol number.</p>
 </li>
@@ -661,7 +661,7 @@ address, whose interpretation depends on the device.</p>
 <pre class="directive-error-source">.. availability:: Linux &gt;= 2.2.</pre>
 </div>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:data:socket.af_qipcrtr"><code class="xref py data docutils literal">AF_QIPCRTR</code></a> is a Linux-only socket based interface for communicating
+<li><p><a class="reference internal" href="socket.html#py:data:socket.AF_QIPCRTR"><code class="xref py data docutils literal">AF_QIPCRTR</code></a> is a Linux-only socket based interface for communicating
 with services running on co-processors in Qualcomm platforms. The address
 family is represented as a <code>(node, port)</code> tuple where the <em>node</em> and <em>port</em>
 are non-negative integers.</p>
@@ -692,7 +692,7 @@ filter out packets which cover too little of their data. In both cases
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
 </div>
 </li>
-<li><p><a class="reference internal" href="socket.html#py:data:socket.af_hyperv"><code class="xref py data docutils literal">AF_HYPERV</code></a> is a Windows-only socket based interface for communicating
+<li><p><a class="reference internal" href="socket.html#py:data:socket.AF_HYPERV"><code class="xref py data docutils literal">AF_HYPERV</code></a> is a Windows-only socket based interface for communicating
 with Hyper-V hosts and guests. The address family is represented as a
 <code>(vm_id, service_id)</code> tuple where the <code>vm_id</code> and <code>service_id</code> are
 UUID strings.</p>
@@ -730,7 +730,7 @@ resolution and/or the host configuration.  For deterministic behavior use a
 numeric address in <em>host</em> portion.</p>
 <p>All errors raise exceptions.  The normal exceptions for invalid argument types
 and out-of-memory conditions can be raised. Errors
-related to socket or address semantics raise <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> or one of its
+related to socket or address semantics raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> or one of its
 subclasses.</p>
 <p>Non-blocking mode is supported through <a class="reference internal" href="socket.html#py:method:socket.socket.setblocking"><code class="xref py method docutils literal">setblocking</code></a>.  A
 generalization of this based on timeouts is supported through
@@ -740,16 +740,16 @@ generalization of this based on timeouts is supported through
 <h3 id="exceptions">Exceptions</h3>
 <dl class="py exception">
   <dt id="py:exception:socket.error"><em class="property">exception</em> <code class="sig-name">error</code></dt>
-  <dd><p>A deprecated alias of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+  <dd><p>A deprecated alias of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>Following <span class="target" id="index-4"></span><a class="pep reference external" href="https://peps.python.org/pep-3151/"><strong>PEP 3151</strong></a>, this class was made an alias of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+<p>Following <span class="target" id="index-4"></span><a class="pep reference external" href="https://peps.python.org/pep-3151/"><strong>PEP 3151</strong></a>, this class was made an alias of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="py exception">
   <dt id="py:exception:socket.herror"><em class="property">exception</em> <code class="sig-name">herror</code></dt>
-  <dd><p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>, this exception is raised for
+  <dd><p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>, this exception is raised for
 address-related errors, i.e. for functions that use <em>h_errno</em> in the POSIX
 C API, including <a class="reference internal" href="socket.html#py:function:socket.gethostbyname_ex"><code class="xref py function docutils literal">gethostbyname_ex</code></a> and <a class="reference internal" href="socket.html#py:function:socket.gethostbyaddr"><code class="xref py function docutils literal">gethostbyaddr</code></a>.
 The accompanying value is a pair <code>(h_errno, string)</code> representing an
@@ -758,13 +758,13 @@ error returned by a library call.  <em>h_errno</em> is a numeric value, while
 <a href="#" class="broken-link"><code class="xref c function docutils literal">hstrerror</code></a> C function.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>This class was made a subclass of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+<p>This class was made a subclass of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="py exception">
   <dt id="py:exception:socket.gaierror"><em class="property">exception</em> <code class="sig-name">gaierror</code></dt>
-  <dd><p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>, this exception is raised for
+  <dd><p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>, this exception is raised for
 address-related errors by <a class="reference internal" href="socket.html#py:function:socket.getaddrinfo"><code class="xref py function docutils literal">getaddrinfo</code></a> and <a class="reference internal" href="socket.html#py:function:socket.getnameinfo"><code class="xref py function docutils literal">getnameinfo</code></a>.
 The accompanying value is a pair <code>(error, string)</code> representing an error
 returned by a library call.  <em>string</em> represents the description of
@@ -773,66 +773,66 @@ numeric <em>error</em> value will match one of the <code class="xref py data doc
 defined in this module.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>This class was made a subclass of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+<p>This class was made a subclass of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="py exception">
   <dt id="py:exception:socket.timeout"><em class="property">exception</em> <code class="sig-name">timeout</code></dt>
-  <dd><p>A deprecated alias of <a class="reference internal" href="exceptions.html#py:exception:timeouterror"><code class="xref py exception docutils literal">TimeoutError</code></a>.</p>
-<p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>, this exception is raised when a timeout
+  <dd><p>A deprecated alias of <a class="reference internal" href="exceptions.html#py:exception:TimeoutError"><code class="xref py exception docutils literal">TimeoutError</code></a>.</p>
+<p>A subclass of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>, this exception is raised when a timeout
 occurs on a socket which has had timeouts enabled via a prior call to
 <a class="reference internal" href="socket.html#py:method:socket.socket.settimeout"><code class="xref py method docutils literal">settimeout</code></a> (or implicitly through
 <a class="reference internal" href="socket.html#py:function:socket.setdefaulttimeout"><code class="xref py function docutils literal">setdefaulttimeout</code></a>).  The accompanying value is a string
 whose value is currently always "timed out".</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>This class was made a subclass of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+<p>This class was made a subclass of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<p>This class was made an alias of <a class="reference internal" href="exceptions.html#py:exception:timeouterror"><code class="xref py exception docutils literal">TimeoutError</code></a>.</p>
+<p>This class was made an alias of <a class="reference internal" href="exceptions.html#py:exception:TimeoutError"><code class="xref py exception docutils literal">TimeoutError</code></a>.</p>
 </div>
 </dd>
 </dl>
 <h3 id="constants">Constants</h3>
 <p>The <a href="#" class="broken-link">AF</a>* and <a href="#" class="broken-link">SOCK</a>* constants are now <a href="#" class="broken-link"><code class="xref py class docutils literal">AddressFamily</code></a> and
-<a href="#" class="broken-link"><code class="xref py class docutils literal">SocketKind</code></a> <a class="reference internal" href="enum.html#py:class:enum.intenum"><code class="xref py class docutils literal">IntEnum</code></a> collections.</p>
+<a href="#" class="broken-link"><code class="xref py class docutils literal">SocketKind</code></a> <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">IntEnum</code></a> collections.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
 <dl class="py data">
-  <dt id="py:data:socket.af_unix"><code class="sig-name">AF_UNIX</code></dt>
-  <dt id="py:data:socket.af_inet"><code class="sig-name">AF_INET</code></dt>
-  <dt id="py:data:socket.af_inet6"><code class="sig-name">AF_INET6</code></dt>
+  <dt id="py:data:socket.AF_UNIX"><code class="sig-name">AF_UNIX</code></dt>
+  <dt id="py:data:socket.AF_INET"><code class="sig-name">AF_INET</code></dt>
+  <dt id="py:data:socket.AF_INET6"><code class="sig-name">AF_INET6</code></dt>
   <dd><p>These constants represent the address (and protocol) families, used for the
-first argument to <a href="#" class="broken-link"><code class="xref py function docutils literal">socket</code></a>.  If the <a class="reference internal" href="socket.html#py:data:socket.af_unix"><code class="xref py data docutils literal">AF_UNIX</code></a> constant is not
+first argument to <a href="#" class="broken-link"><code class="xref py function docutils literal">socket</code></a>.  If the <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a> constant is not
 defined then this protocol is unsupported.  More constants may be available
 depending on the system.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.af_unspec"><code class="sig-name">AF_UNSPEC</code></dt>
-  <dd><p><a class="reference internal" href="socket.html#py:data:socket.af_unspec"><code class="xref py data docutils literal">AF_UNSPEC</code></a> means that
+  <dt id="py:data:socket.AF_UNSPEC"><code class="sig-name">AF_UNSPEC</code></dt>
+  <dd><p><a class="reference internal" href="socket.html#py:data:socket.AF_UNSPEC"><code class="xref py data docutils literal">AF_UNSPEC</code></a> means that
 <a class="reference internal" href="socket.html#py:function:socket.getaddrinfo"><code class="xref py function docutils literal">getaddrinfo</code></a> should return socket addresses for any
 address family (either IPv4, IPv6, or any other) that can be used.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.sock_stream"><code class="sig-name">SOCK_STREAM</code></dt>
-  <dt id="py:data:socket.sock_dgram"><code class="sig-name">SOCK_DGRAM</code></dt>
-  <dt id="py:data:socket.sock_raw"><code class="sig-name">SOCK_RAW</code></dt>
-  <dt id="py:data:socket.sock_rdm"><code class="sig-name">SOCK_RDM</code></dt>
-  <dt id="py:data:socket.sock_seqpacket"><code class="sig-name">SOCK_SEQPACKET</code></dt>
+  <dt id="py:data:socket.SOCK_STREAM"><code class="sig-name">SOCK_STREAM</code></dt>
+  <dt id="py:data:socket.SOCK_DGRAM"><code class="sig-name">SOCK_DGRAM</code></dt>
+  <dt id="py:data:socket.SOCK_RAW"><code class="sig-name">SOCK_RAW</code></dt>
+  <dt id="py:data:socket.SOCK_RDM"><code class="sig-name">SOCK_RDM</code></dt>
+  <dt id="py:data:socket.SOCK_SEQPACKET"><code class="sig-name">SOCK_SEQPACKET</code></dt>
   <dd><p>These constants represent the socket types, used for the second argument to
 <a href="#" class="broken-link"><code class="xref py function docutils literal">socket</code></a>.  More constants may be available depending on the system.
-(Only <a class="reference internal" href="socket.html#py:data:socket.sock_stream"><code class="xref py data docutils literal">SOCK_STREAM</code></a> and <a class="reference internal" href="socket.html#py:data:socket.sock_dgram"><code class="xref py data docutils literal">SOCK_DGRAM</code></a> appear to be generally
+(Only <a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">SOCK_STREAM</code></a> and <a class="reference internal" href="socket.html#py:data:socket.SOCK_DGRAM"><code class="xref py data docutils literal">SOCK_DGRAM</code></a> appear to be generally
 useful.)</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.sock_cloexec"><code class="sig-name">SOCK_CLOEXEC</code></dt>
-  <dt id="py:data:socket.sock_nonblock"><code class="sig-name">SOCK_NONBLOCK</code></dt>
+  <dt id="py:data:socket.SOCK_CLOEXEC"><code class="sig-name">SOCK_CLOEXEC</code></dt>
+  <dt id="py:data:socket.SOCK_NONBLOCK"><code class="sig-name">SOCK_NONBLOCK</code></dt>
   <dd><p>These two constants, if defined, can be combined with the socket types and
 allow you to set some flags atomically (thus avoiding possible race
 conditions and the need for separate calls).</p>
@@ -852,20 +852,20 @@ for a more thorough explanation.</p>
 </dl>
 <a id="socket-unix-constants"></a>
 <dl class="py data">
-  <dt id="py:data:socket.so_*"><code class="sig-name">SO_*</code></dt>
-  <dt id="py:data:socket.somaxconn"><code class="sig-name">SOMAXCONN</code></dt>
-  <dt id="py:data:socket.msg_*"><code class="sig-name">MSG_*</code></dt>
-  <dt id="py:data:socket.sol_*"><code class="sig-name">SOL_*</code></dt>
-  <dt id="py:data:socket.scm_*"><code class="sig-name">SCM_*</code></dt>
-  <dt id="py:data:socket.ipproto_*"><code class="sig-name">IPPROTO_*</code></dt>
-  <dt id="py:data:socket.ipport_*"><code class="sig-name">IPPORT_*</code></dt>
-  <dt id="py:data:socket.inaddr_*"><code class="sig-name">INADDR_*</code></dt>
-  <dt id="py:data:socket.ip_*"><code class="sig-name">IP_*</code></dt>
-  <dt id="py:data:socket.ipv6_*"><code class="sig-name">IPV6_*</code></dt>
-  <dt id="py:data:socket.eai_*"><code class="sig-name">EAI_*</code></dt>
-  <dt id="py:data:socket.ai_*"><code class="sig-name">AI_*</code></dt>
-  <dt id="py:data:socket.ni_*"><code class="sig-name">NI_*</code></dt>
-  <dt id="py:data:socket.tcp_*"><code class="sig-name">TCP_*</code></dt>
+  <dt id="py:data:socket.SO_*"><code class="sig-name">SO_*</code></dt>
+  <dt id="py:data:socket.SOMAXCONN"><code class="sig-name">SOMAXCONN</code></dt>
+  <dt id="py:data:socket.MSG_*"><code class="sig-name">MSG_*</code></dt>
+  <dt id="py:data:socket.SOL_*"><code class="sig-name">SOL_*</code></dt>
+  <dt id="py:data:socket.SCM_*"><code class="sig-name">SCM_*</code></dt>
+  <dt id="py:data:socket.IPPROTO_*"><code class="sig-name">IPPROTO_*</code></dt>
+  <dt id="py:data:socket.IPPORT_*"><code class="sig-name">IPPORT_*</code></dt>
+  <dt id="py:data:socket.INADDR_*"><code class="sig-name">INADDR_*</code></dt>
+  <dt id="py:data:socket.IP_*"><code class="sig-name">IP_*</code></dt>
+  <dt id="py:data:socket.IPV6_*"><code class="sig-name">IPV6_*</code></dt>
+  <dt id="py:data:socket.EAI_*"><code class="sig-name">EAI_*</code></dt>
+  <dt id="py:data:socket.AI_*"><code class="sig-name">AI_*</code></dt>
+  <dt id="py:data:socket.NI_*"><code class="sig-name">NI_*</code></dt>
+  <dt id="py:data:socket.TCP_*"><code class="sig-name">TCP_*</code></dt>
   <dd><p>Many constants of these forms, documented in the Unix documentation on sockets
 and/or the IP protocol, are also defined in the socket module. They are
 generally used in arguments to the <a class="reference internal" href="socket.html#py:method:socket.socket.setsockopt"><code class="xref py method docutils literal">setsockopt</code></a> and <a class="reference internal" href="socket.html#py:method:socket.socket.getsockopt"><code class="xref py method docutils literal">getsockopt</code></a>
@@ -935,10 +935,10 @@ network interface instead of its name.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.af_can"><code class="sig-name">AF_CAN</code></dt>
-  <dt id="py:data:socket.pf_can"><code class="sig-name">PF_CAN</code></dt>
-  <dt id="py:data:socket.sol_can_*"><code class="sig-name">SOL_CAN_*</code></dt>
-  <dt id="py:data:socket.can_*"><code class="sig-name">CAN_*</code></dt>
+  <dt id="py:data:socket.AF_CAN"><code class="sig-name">AF_CAN</code></dt>
+  <dt id="py:data:socket.PF_CAN"><code class="sig-name">PF_CAN</code></dt>
+  <dt id="py:data:socket.SOL_CAN_*"><code class="sig-name">SOL_CAN_*</code></dt>
+  <dt id="py:data:socket.CAN_*"><code class="sig-name">CAN_*</code></dt>
   <dd><p>Many constants of these forms, documented in the Linux documentation, are
 also defined in the socket module.</p>
 <div class="directive-error">
@@ -959,8 +959,8 @@ also defined in the socket module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.can_bcm"><code class="sig-name">CAN_BCM</code></dt>
-  <dt id="py:data:socket.can_bcm_*"><code class="sig-name">CAN_BCM_*</code></dt>
+  <dt id="py:data:socket.CAN_BCM"><code class="sig-name">CAN_BCM</code></dt>
+  <dt id="py:data:socket.CAN_BCM_*"><code class="sig-name">CAN_BCM_*</code></dt>
   <dd><p>CAN_BCM, in the CAN protocol family, is the broadcast manager (BCM) protocol.
 Broadcast manager constants, documented in the Linux documentation, are also
 defined in the socket module.</p>
@@ -978,7 +978,7 @@ defined in the socket module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.can_raw_fd_frames"><code class="sig-name">CAN_RAW_FD_FRAMES</code></dt>
+  <dt id="py:data:socket.CAN_RAW_FD_FRAMES"><code class="sig-name">CAN_RAW_FD_FRAMES</code></dt>
   <dd><p>Enables CAN FD support in a CAN_RAW socket. This is disabled by default.
 This allows your application to send both CAN and CAN FD frames; however,
 you must accept both CAN and CAN FD frames when reading from the socket.</p>
@@ -993,7 +993,7 @@ you must accept both CAN and CAN FD frames when reading from the socket.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.can_raw_join_filters"><code class="sig-name">CAN_RAW_JOIN_FILTERS</code></dt>
+  <dt id="py:data:socket.CAN_RAW_JOIN_FILTERS"><code class="sig-name">CAN_RAW_JOIN_FILTERS</code></dt>
   <dd><p>Joins the applied CAN filters such that only CAN frames that match all
 given CAN filters are passed to user space.</p>
 <p>This constant is documented in the Linux documentation.</p>
@@ -1007,7 +1007,7 @@ given CAN filters are passed to user space.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.can_isotp"><code class="sig-name">CAN_ISOTP</code></dt>
+  <dt id="py:data:socket.CAN_ISOTP"><code class="sig-name">CAN_ISOTP</code></dt>
   <dd><p>CAN_ISOTP, in the CAN protocol family, is the ISO-TP (ISO 15765-2) protocol.
 ISO-TP constants, documented in the Linux documentation.</p>
 <div class="directive-error">
@@ -1020,7 +1020,7 @@ ISO-TP constants, documented in the Linux documentation.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.can_j1939"><code class="sig-name">CAN_J1939</code></dt>
+  <dt id="py:data:socket.CAN_J1939"><code class="sig-name">CAN_J1939</code></dt>
   <dd><p>CAN_J1939, in the CAN protocol family, is the SAE J1939 protocol.
 J1939 constants, documented in the Linux documentation.</p>
 <div class="directive-error">
@@ -1033,8 +1033,8 @@ J1939 constants, documented in the Linux documentation.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.af_divert"><code class="sig-name">AF_DIVERT</code></dt>
-  <dt id="py:data:socket.pf_divert"><code class="sig-name">PF_DIVERT</code></dt>
+  <dt id="py:data:socket.AF_DIVERT"><code class="sig-name">AF_DIVERT</code></dt>
+  <dt id="py:data:socket.PF_DIVERT"><code class="sig-name">PF_DIVERT</code></dt>
   <dd><p>These two constants, documented in the FreeBSD divert(4) manual page, are
 also defined in the socket module.</p>
 <div class="directive-error">
@@ -1047,9 +1047,9 @@ also defined in the socket module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.af_packet"><code class="sig-name">AF_PACKET</code></dt>
-  <dt id="py:data:socket.pf_packet"><code class="sig-name">PF_PACKET</code></dt>
-  <dt id="py:data:socket.packet_*"><code class="sig-name">PACKET_*</code></dt>
+  <dt id="py:data:socket.AF_PACKET"><code class="sig-name">AF_PACKET</code></dt>
+  <dt id="py:data:socket.PF_PACKET"><code class="sig-name">PF_PACKET</code></dt>
+  <dt id="py:data:socket.PACKET_*"><code class="sig-name">PACKET_*</code></dt>
   <dd><p>Many constants of these forms, documented in the Linux documentation, are
 also defined in the socket module.</p>
 <div class="directive-error">
@@ -1059,9 +1059,9 @@ also defined in the socket module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.eth_p_all"><code class="sig-name">ETH_P_ALL</code></dt>
+  <dt id="py:data:socket.ETH_P_ALL"><code class="sig-name">ETH_P_ALL</code></dt>
   <dd><p><code class="xref py data docutils literal">ETH_P_ALL</code> can be used in the <a class="reference internal" href="socket.html#py:class:socket.socket"><code class="xref py class docutils literal">socket</code></a>
-constructor as <em>proto</em> for the <a class="reference internal" href="socket.html#py:data:socket.af_packet"><code class="xref py data docutils literal">AF_PACKET</code></a> family in order to
+constructor as <em>proto</em> for the <a class="reference internal" href="socket.html#py:data:socket.AF_PACKET"><code class="xref py data docutils literal">AF_PACKET</code></a> family in order to
 capture every packet, regardless of protocol.</p>
 <p>For more information, see the :manpage:`packet(7)` manpage.</p>
 <div class="directive-error">
@@ -1074,10 +1074,10 @@ capture every packet, regardless of protocol.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.af_rds"><code class="sig-name">AF_RDS</code></dt>
-  <dt id="py:data:socket.pf_rds"><code class="sig-name">PF_RDS</code></dt>
-  <dt id="py:data:socket.sol_rds"><code class="sig-name">SOL_RDS</code></dt>
-  <dt id="py:data:socket.rds_*"><code class="sig-name">RDS_*</code></dt>
+  <dt id="py:data:socket.AF_RDS"><code class="sig-name">AF_RDS</code></dt>
+  <dt id="py:data:socket.PF_RDS"><code class="sig-name">PF_RDS</code></dt>
+  <dt id="py:data:socket.SOL_RDS"><code class="sig-name">SOL_RDS</code></dt>
+  <dt id="py:data:socket.RDS_*"><code class="sig-name">RDS_*</code></dt>
   <dd><p>Many constants of these forms, documented in the Linux documentation, are
 also defined in the socket module.</p>
 <div class="directive-error">
@@ -1090,10 +1090,10 @@ also defined in the socket module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.sio_rcvall"><code class="sig-name">SIO_RCVALL</code></dt>
-  <dt id="py:data:socket.sio_keepalive_vals"><code class="sig-name">SIO_KEEPALIVE_VALS</code></dt>
-  <dt id="py:data:socket.sio_loopback_fast_path"><code class="sig-name">SIO_LOOPBACK_FAST_PATH</code></dt>
-  <dt id="py:data:socket.rcvall_*"><code class="sig-name">RCVALL_*</code></dt>
+  <dt id="py:data:socket.SIO_RCVALL"><code class="sig-name">SIO_RCVALL</code></dt>
+  <dt id="py:data:socket.SIO_KEEPALIVE_VALS"><code class="sig-name">SIO_KEEPALIVE_VALS</code></dt>
+  <dt id="py:data:socket.SIO_LOOPBACK_FAST_PATH"><code class="sig-name">SIO_LOOPBACK_FAST_PATH</code></dt>
+  <dt id="py:data:socket.RCVALL_*"><code class="sig-name">RCVALL_*</code></dt>
   <dd><p>Constants for Windows' WSAIoctl(). The constants are used as arguments to the
 <a class="reference internal" href="socket.html#py:method:socket.socket.ioctl"><code class="xref py method docutils literal">ioctl</code></a> method of socket objects.</p>
 <div class="versionchanged">
@@ -1103,15 +1103,15 @@ also defined in the socket module.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.tipc_*"><code class="sig-name">TIPC_*</code></dt>
+  <dt id="py:data:socket.TIPC_*"><code class="sig-name">TIPC_*</code></dt>
   <dd><p>TIPC related constants, matching the ones exported by the C socket API. See
 the TIPC documentation for more information.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.af_alg"><code class="sig-name">AF_ALG</code></dt>
-  <dt id="py:data:socket.sol_alg"><code class="sig-name">SOL_ALG</code></dt>
-  <dt id="py:data:socket.alg_*"><code class="sig-name">ALG_*</code></dt>
+  <dt id="py:data:socket.AF_ALG"><code class="sig-name">AF_ALG</code></dt>
+  <dt id="py:data:socket.SOL_ALG"><code class="sig-name">SOL_ALG</code></dt>
+  <dt id="py:data:socket.ALG_*"><code class="sig-name">ALG_*</code></dt>
   <dd><p>Constants for Linux Kernel cryptography.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1123,10 +1123,10 @@ the TIPC documentation for more information.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.af_vsock"><code class="sig-name">AF_VSOCK</code></dt>
-  <dt id="py:data:socket.ioctl_vm_sockets_get_local_cid"><code class="sig-name">IOCTL_VM_SOCKETS_GET_LOCAL_CID</code></dt>
-  <dt id="py:data:socket.vmaddr*"><code class="sig-name">VMADDR*</code></dt>
-  <dt id="py:data:socket.so_vm*"><code class="sig-name">SO_VM*</code></dt>
+  <dt id="py:data:socket.AF_VSOCK"><code class="sig-name">AF_VSOCK</code></dt>
+  <dt id="py:data:socket.IOCTL_VM_SOCKETS_GET_LOCAL_CID"><code class="sig-name">IOCTL_VM_SOCKETS_GET_LOCAL_CID</code></dt>
+  <dt id="py:data:socket.VMADDR*"><code class="sig-name">VMADDR*</code></dt>
+  <dt id="py:data:socket.SO_VM*"><code class="sig-name">SO_VM*</code></dt>
   <dd><p>Constants for Linux host/guest communication.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1138,7 +1138,7 @@ the TIPC documentation for more information.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.af_link"><code class="sig-name">AF_LINK</code></dt>
+  <dt id="py:data:socket.AF_LINK"><code class="sig-name">AF_LINK</code></dt>
   <dd><div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: BSD, macOS.</pre>
@@ -1155,29 +1155,29 @@ this platform.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.af_bluetooth"><code class="sig-name">AF_BLUETOOTH</code></dt>
-  <dt id="py:data:socket.btproto_l2cap"><code class="sig-name">BTPROTO_L2CAP</code></dt>
-  <dt id="py:data:socket.btproto_rfcomm"><code class="sig-name">BTPROTO_RFCOMM</code></dt>
-  <dt id="py:data:socket.btproto_hci"><code class="sig-name">BTPROTO_HCI</code></dt>
-  <dt id="py:data:socket.btproto_sco"><code class="sig-name">BTPROTO_SCO</code></dt>
+  <dt id="py:data:socket.AF_BLUETOOTH"><code class="sig-name">AF_BLUETOOTH</code></dt>
+  <dt id="py:data:socket.BTPROTO_L2CAP"><code class="sig-name">BTPROTO_L2CAP</code></dt>
+  <dt id="py:data:socket.BTPROTO_RFCOMM"><code class="sig-name">BTPROTO_RFCOMM</code></dt>
+  <dt id="py:data:socket.BTPROTO_HCI"><code class="sig-name">BTPROTO_HCI</code></dt>
+  <dt id="py:data:socket.BTPROTO_SCO"><code class="sig-name">BTPROTO_SCO</code></dt>
   <dd><p>Integer constants for use with Bluetooth addresses.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.bdaddr_any"><code class="sig-name">BDADDR_ANY</code></dt>
-  <dt id="py:data:socket.bdaddr_local"><code class="sig-name">BDADDR_LOCAL</code></dt>
+  <dt id="py:data:socket.BDADDR_ANY"><code class="sig-name">BDADDR_ANY</code></dt>
+  <dt id="py:data:socket.BDADDR_LOCAL"><code class="sig-name">BDADDR_LOCAL</code></dt>
   <dd><p>These are string constants containing Bluetooth addresses with special
-meanings. For example, <a class="reference internal" href="socket.html#py:data:socket.bdaddr_any"><code class="xref py data docutils literal">BDADDR_ANY</code></a> can be used to indicate
+meanings. For example, <a class="reference internal" href="socket.html#py:data:socket.BDADDR_ANY"><code class="xref py data docutils literal">BDADDR_ANY</code></a> can be used to indicate
 any address when specifying the binding socket with
-<a class="reference internal" href="socket.html#py:data:socket.btproto_rfcomm"><code class="xref py data docutils literal">BTPROTO_RFCOMM</code></a>.</p>
+<a class="reference internal" href="socket.html#py:data:socket.BTPROTO_RFCOMM"><code class="xref py data docutils literal">BTPROTO_RFCOMM</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.bdaddr_bredr"><code class="sig-name">BDADDR_BREDR</code></dt>
-  <dt id="py:data:socket.bdaddr_le_public"><code class="sig-name">BDADDR_LE_PUBLIC</code></dt>
-  <dt id="py:data:socket.bdaddr_le_random"><code class="sig-name">BDADDR_LE_RANDOM</code></dt>
+  <dt id="py:data:socket.BDADDR_BREDR"><code class="sig-name">BDADDR_BREDR</code></dt>
+  <dt id="py:data:socket.BDADDR_LE_PUBLIC"><code class="sig-name">BDADDR_LE_PUBLIC</code></dt>
+  <dt id="py:data:socket.BDADDR_LE_RANDOM"><code class="sig-name">BDADDR_LE_RANDOM</code></dt>
   <dd><p>These constants describe the Bluetooth address type when binding or
-connecting a <a class="reference internal" href="socket.html#py:data:socket.btproto_l2cap"><code class="xref py data docutils literal">BTPROTO_L2CAP</code></a> socket.</p>
+connecting a <a class="reference internal" href="socket.html#py:data:socket.BTPROTO_L2CAP"><code class="xref py data docutils literal">BTPROTO_L2CAP</code></a> socket.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Linux, FreeBSD</pre>
@@ -1188,29 +1188,29 @@ connecting a <a class="reference internal" href="socket.html#py:data:socket.btpr
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.sol_rfcomm"><code class="sig-name">SOL_RFCOMM</code></dt>
-  <dt id="py:data:socket.sol_l2cap"><code class="sig-name">SOL_L2CAP</code></dt>
-  <dt id="py:data:socket.sol_hci"><code class="sig-name">SOL_HCI</code></dt>
-  <dt id="py:data:socket.sol_sco"><code class="sig-name">SOL_SCO</code></dt>
-  <dt id="py:data:socket.sol_bluetooth"><code class="sig-name">SOL_BLUETOOTH</code></dt>
+  <dt id="py:data:socket.SOL_RFCOMM"><code class="sig-name">SOL_RFCOMM</code></dt>
+  <dt id="py:data:socket.SOL_L2CAP"><code class="sig-name">SOL_L2CAP</code></dt>
+  <dt id="py:data:socket.SOL_HCI"><code class="sig-name">SOL_HCI</code></dt>
+  <dt id="py:data:socket.SOL_SCO"><code class="sig-name">SOL_SCO</code></dt>
+  <dt id="py:data:socket.SOL_BLUETOOTH"><code class="sig-name">SOL_BLUETOOTH</code></dt>
   <dd><p>Used in the level argument to the <a class="reference internal" href="socket.html#py:method:socket.socket.setsockopt"><code class="xref py method docutils literal">setsockopt</code></a> and
 <a class="reference internal" href="socket.html#py:method:socket.socket.getsockopt"><code class="xref py method docutils literal">getsockopt</code></a> methods of Bluetooth socket objects.</p>
-<p><a class="reference internal" href="socket.html#py:data:socket.sol_bluetooth"><code class="xref py data docutils literal">SOL_BLUETOOTH</code></a> is only available on Linux. Other constants
+<p><a class="reference internal" href="socket.html#py:data:socket.SOL_BLUETOOTH"><code class="xref py data docutils literal">SOL_BLUETOOTH</code></a> is only available on Linux. Other constants
 are available if the corresponding protocol is supported.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.so_l2cap_*"><code class="sig-name">SO_L2CAP_*</code></dt>
-  <dt id="py:data:socket.l2cap_lm"><code class="sig-name">L2CAP_LM</code></dt>
-  <dt id="py:data:socket.l2cap_lm_*"><code class="sig-name">L2CAP_LM_*</code></dt>
-  <dt id="py:data:socket.so_rfcomm_*"><code class="sig-name">SO_RFCOMM_*</code></dt>
-  <dt id="py:data:socket.rfcomm_lm_*"><code class="sig-name">RFCOMM_LM_*</code></dt>
-  <dt id="py:data:socket.so_sco_*"><code class="sig-name">SO_SCO_*</code></dt>
-  <dt id="py:data:socket.so_bth_*"><code class="sig-name">SO_BTH_*</code></dt>
-  <dt id="py:data:socket.bt_*"><code class="sig-name">BT_*</code></dt>
+  <dt id="py:data:socket.SO_L2CAP_*"><code class="sig-name">SO_L2CAP_*</code></dt>
+  <dt id="py:data:socket.L2CAP_LM"><code class="sig-name">L2CAP_LM</code></dt>
+  <dt id="py:data:socket.L2CAP_LM_*"><code class="sig-name">L2CAP_LM_*</code></dt>
+  <dt id="py:data:socket.SO_RFCOMM_*"><code class="sig-name">SO_RFCOMM_*</code></dt>
+  <dt id="py:data:socket.RFCOMM_LM_*"><code class="sig-name">RFCOMM_LM_*</code></dt>
+  <dt id="py:data:socket.SO_SCO_*"><code class="sig-name">SO_SCO_*</code></dt>
+  <dt id="py:data:socket.SO_BTH_*"><code class="sig-name">SO_BTH_*</code></dt>
+  <dt id="py:data:socket.BT_*"><code class="sig-name">BT_*</code></dt>
   <dd><p>Used in the option name and value argument to the <a class="reference internal" href="socket.html#py:method:socket.socket.setsockopt"><code class="xref py method docutils literal">setsockopt</code></a>
 and <a class="reference internal" href="socket.html#py:method:socket.socket.getsockopt"><code class="xref py method docutils literal">getsockopt</code></a> methods of Bluetooth socket objects.</p>
-<p><code class="xref py data docutils literal">BT_*</code> and <a class="reference internal" href="socket.html#py:data:socket.l2cap_lm"><code class="xref py data docutils literal">L2CAP_LM</code></a> are only available on Linux.
+<p><code class="xref py data docutils literal">BT_*</code> and <a class="reference internal" href="socket.html#py:data:socket.L2CAP_LM"><code class="xref py data docutils literal">L2CAP_LM</code></a> are only available on Linux.
 <code class="xref py data docutils literal">SO_BTH_*</code> are only available on Windows.
 Other constants may be available on Linux and various BSD platforms.</p>
 <div class="versionadded">
@@ -1219,12 +1219,12 @@ Other constants may be available on Linux and various BSD platforms.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.hci_filter"><code class="sig-name">HCI_FILTER</code></dt>
-  <dt id="py:data:socket.hci_time_stamp"><code class="sig-name">HCI_TIME_STAMP</code></dt>
-  <dt id="py:data:socket.hci_data_dir"><code class="sig-name">HCI_DATA_DIR</code></dt>
-  <dt id="py:data:socket.so_hci_evt_filter"><code class="sig-name">SO_HCI_EVT_FILTER</code></dt>
-  <dt id="py:data:socket.so_hci_pkt_filter"><code class="sig-name">SO_HCI_PKT_FILTER</code></dt>
-  <dd><p>Option names for use with <a class="reference internal" href="socket.html#py:data:socket.btproto_hci"><code class="xref py data docutils literal">BTPROTO_HCI</code></a>.
+  <dt id="py:data:socket.HCI_FILTER"><code class="sig-name">HCI_FILTER</code></dt>
+  <dt id="py:data:socket.HCI_TIME_STAMP"><code class="sig-name">HCI_TIME_STAMP</code></dt>
+  <dt id="py:data:socket.HCI_DATA_DIR"><code class="sig-name">HCI_DATA_DIR</code></dt>
+  <dt id="py:data:socket.SO_HCI_EVT_FILTER"><code class="sig-name">SO_HCI_EVT_FILTER</code></dt>
+  <dt id="py:data:socket.SO_HCI_PKT_FILTER"><code class="sig-name">SO_HCI_PKT_FILTER</code></dt>
+  <dd><p>Option names for use with <a class="reference internal" href="socket.html#py:data:socket.BTPROTO_HCI"><code class="xref py data docutils literal">BTPROTO_HCI</code></a>.
 Availability and format of the option values depend on platform.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
@@ -1235,7 +1235,7 @@ Added <code class="xref py data docutils literal">HCI_DATA_DIR</code> on FreeBSD
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.hci_dev_none"><code class="sig-name">HCI_DEV_NONE</code></dt>
+  <dt id="py:data:socket.HCI_DEV_NONE"><code class="sig-name">HCI_DEV_NONE</code></dt>
   <dd><p>The <code>device_id</code> value used to create an HCI socket that isn't specific
 to a single Bluetooth adapter.</p>
 <div class="directive-error">
@@ -1248,12 +1248,12 @@ to a single Bluetooth adapter.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.hci_channel_raw"><code class="sig-name">HCI_CHANNEL_RAW</code></dt>
-  <dt id="py:data:socket.hci_channel_user"><code class="sig-name">HCI_CHANNEL_USER</code></dt>
-  <dt id="py:data:socket.hci_channel_monitor"><code class="sig-name">HCI_CHANNEL_MONITOR</code></dt>
-  <dt id="py:data:socket.hci_channel_control"><code class="sig-name">HCI_CHANNEL_CONTROL</code></dt>
-  <dt id="py:data:socket.hci_channel_logging"><code class="sig-name">HCI_CHANNEL_LOGGING</code></dt>
-  <dd><p>Possible values for <code>channel</code> field in the <a class="reference internal" href="socket.html#py:data:socket.btproto_hci"><code class="xref py data docutils literal">BTPROTO_HCI</code></a> address.</p>
+  <dt id="py:data:socket.HCI_CHANNEL_RAW"><code class="sig-name">HCI_CHANNEL_RAW</code></dt>
+  <dt id="py:data:socket.HCI_CHANNEL_USER"><code class="sig-name">HCI_CHANNEL_USER</code></dt>
+  <dt id="py:data:socket.HCI_CHANNEL_MONITOR"><code class="sig-name">HCI_CHANNEL_MONITOR</code></dt>
+  <dt id="py:data:socket.HCI_CHANNEL_CONTROL"><code class="sig-name">HCI_CHANNEL_CONTROL</code></dt>
+  <dt id="py:data:socket.HCI_CHANNEL_LOGGING"><code class="sig-name">HCI_CHANNEL_LOGGING</code></dt>
+  <dd><p>Possible values for <code>channel</code> field in the <a class="reference internal" href="socket.html#py:data:socket.BTPROTO_HCI"><code class="xref py data docutils literal">BTPROTO_HCI</code></a> address.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Linux</pre>
@@ -1264,7 +1264,7 @@ to a single Bluetooth adapter.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.af_qipcrtr"><code class="sig-name">AF_QIPCRTR</code></dt>
+  <dt id="py:data:socket.AF_QIPCRTR"><code class="sig-name">AF_QIPCRTR</code></dt>
   <dd><p>Constant for Qualcomm's IPC router protocol, used to communicate with
 service providing remote processors.</p>
 <div class="directive-error">
@@ -1274,9 +1274,9 @@ service providing remote processors.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.scm_creds2"><code class="sig-name">SCM_CREDS2</code></dt>
-  <dt id="py:data:socket.local_creds"><code class="sig-name">LOCAL_CREDS</code></dt>
-  <dt id="py:data:socket.local_creds_persistent"><code class="sig-name">LOCAL_CREDS_PERSISTENT</code></dt>
+  <dt id="py:data:socket.SCM_CREDS2"><code class="sig-name">SCM_CREDS2</code></dt>
+  <dt id="py:data:socket.LOCAL_CREDS"><code class="sig-name">LOCAL_CREDS</code></dt>
+  <dt id="py:data:socket.LOCAL_CREDS_PERSISTENT"><code class="sig-name">LOCAL_CREDS_PERSISTENT</code></dt>
   <dd><p>LOCAL_CREDS and LOCAL_CREDS_PERSISTENT can be used
 with SOCK_DGRAM, SOCK_STREAM sockets, equivalent to
 Linux/DragonFlyBSD SO_PASSCRED, while LOCAL_CREDS
@@ -1293,7 +1293,7 @@ the latter for the message type.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.so_incoming_cpu"><code class="sig-name">SO_INCOMING_CPU</code></dt>
+  <dt id="py:data:socket.SO_INCOMING_CPU"><code class="sig-name">SO_INCOMING_CPU</code></dt>
   <dd><p>Constant to optimize CPU locality, to be used in conjunction with
 <a href="#" class="broken-link"><code class="xref py data docutils literal">SO_REUSEPORT</code></a>.</p>
 <div class="versionadded">
@@ -1306,7 +1306,7 @@ the latter for the message type.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.so_reuseport_lb"><code class="sig-name">SO_REUSEPORT_LB</code></dt>
+  <dt id="py:data:socket.SO_REUSEPORT_LB"><code class="sig-name">SO_REUSEPORT_LB</code></dt>
   <dd><blockquote>
 <p>Constant to enable duplicate address and port bindings with load balancing.</p>
 </blockquote>
@@ -1320,18 +1320,18 @@ the latter for the message type.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.af_hyperv"><code class="sig-name">AF_HYPERV</code></dt>
-  <dt id="py:data:socket.hv_protocol_raw"><code class="sig-name">HV_PROTOCOL_RAW</code></dt>
-  <dt id="py:data:socket.hvsocket_connect_timeout"><code class="sig-name">HVSOCKET_CONNECT_TIMEOUT</code></dt>
-  <dt id="py:data:socket.hvsocket_connect_timeout_max"><code class="sig-name">HVSOCKET_CONNECT_TIMEOUT_MAX</code></dt>
-  <dt id="py:data:socket.hvsocket_connected_suspend"><code class="sig-name">HVSOCKET_CONNECTED_SUSPEND</code></dt>
-  <dt id="py:data:socket.hvsocket_address_flag_passthru"><code class="sig-name">HVSOCKET_ADDRESS_FLAG_PASSTHRU</code></dt>
-  <dt id="py:data:socket.hv_guid_zero"><code class="sig-name">HV_GUID_ZERO</code></dt>
-  <dt id="py:data:socket.hv_guid_wildcard"><code class="sig-name">HV_GUID_WILDCARD</code></dt>
-  <dt id="py:data:socket.hv_guid_broadcast"><code class="sig-name">HV_GUID_BROADCAST</code></dt>
-  <dt id="py:data:socket.hv_guid_children"><code class="sig-name">HV_GUID_CHILDREN</code></dt>
-  <dt id="py:data:socket.hv_guid_loopback"><code class="sig-name">HV_GUID_LOOPBACK</code></dt>
-  <dt id="py:data:socket.hv_guid_parent"><code class="sig-name">HV_GUID_PARENT</code></dt>
+  <dt id="py:data:socket.AF_HYPERV"><code class="sig-name">AF_HYPERV</code></dt>
+  <dt id="py:data:socket.HV_PROTOCOL_RAW"><code class="sig-name">HV_PROTOCOL_RAW</code></dt>
+  <dt id="py:data:socket.HVSOCKET_CONNECT_TIMEOUT"><code class="sig-name">HVSOCKET_CONNECT_TIMEOUT</code></dt>
+  <dt id="py:data:socket.HVSOCKET_CONNECT_TIMEOUT_MAX"><code class="sig-name">HVSOCKET_CONNECT_TIMEOUT_MAX</code></dt>
+  <dt id="py:data:socket.HVSOCKET_CONNECTED_SUSPEND"><code class="sig-name">HVSOCKET_CONNECTED_SUSPEND</code></dt>
+  <dt id="py:data:socket.HVSOCKET_ADDRESS_FLAG_PASSTHRU"><code class="sig-name">HVSOCKET_ADDRESS_FLAG_PASSTHRU</code></dt>
+  <dt id="py:data:socket.HV_GUID_ZERO"><code class="sig-name">HV_GUID_ZERO</code></dt>
+  <dt id="py:data:socket.HV_GUID_WILDCARD"><code class="sig-name">HV_GUID_WILDCARD</code></dt>
+  <dt id="py:data:socket.HV_GUID_BROADCAST"><code class="sig-name">HV_GUID_BROADCAST</code></dt>
+  <dt id="py:data:socket.HV_GUID_CHILDREN"><code class="sig-name">HV_GUID_CHILDREN</code></dt>
+  <dt id="py:data:socket.HV_GUID_LOOPBACK"><code class="sig-name">HV_GUID_LOOPBACK</code></dt>
+  <dt id="py:data:socket.HV_GUID_PARENT"><code class="sig-name">HV_GUID_PARENT</code></dt>
   <dd><p>Constants for Windows Hyper-V sockets for host/guest communications.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1344,10 +1344,10 @@ the latter for the message type.</p>
 </dl>
 <a id="socket-ethernet-types"></a>
 <dl class="py data">
-  <dt id="py:data:socket.ethertype_arp"><code class="sig-name">ETHERTYPE_ARP</code></dt>
-  <dt id="py:data:socket.ethertype_ip"><code class="sig-name">ETHERTYPE_IP</code></dt>
-  <dt id="py:data:socket.ethertype_ipv6"><code class="sig-name">ETHERTYPE_IPV6</code></dt>
-  <dt id="py:data:socket.ethertype_vlan"><code class="sig-name">ETHERTYPE_VLAN</code></dt>
+  <dt id="py:data:socket.ETHERTYPE_ARP"><code class="sig-name">ETHERTYPE_ARP</code></dt>
+  <dt id="py:data:socket.ETHERTYPE_IP"><code class="sig-name">ETHERTYPE_IP</code></dt>
+  <dt id="py:data:socket.ETHERTYPE_IPV6"><code class="sig-name">ETHERTYPE_IPV6</code></dt>
+  <dt id="py:data:socket.ETHERTYPE_VLAN"><code class="sig-name">ETHERTYPE_VLAN</code></dt>
   <dd><p><a href="https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.txt">IEEE 802.3 protocol number</a>.
 constants.</p>
 <div class="directive-error">
@@ -1360,9 +1360,9 @@ constants.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.shut_rd"><code class="sig-name">SHUT_RD</code></dt>
-  <dt id="py:data:socket.shut_wr"><code class="sig-name">SHUT_WR</code></dt>
-  <dt id="py:data:socket.shut_rdwr"><code class="sig-name">SHUT_RDWR</code></dt>
+  <dt id="py:data:socket.SHUT_RD"><code class="sig-name">SHUT_RD</code></dt>
+  <dt id="py:data:socket.SHUT_WR"><code class="sig-name">SHUT_WR</code></dt>
+  <dt id="py:data:socket.SHUT_RDWR"><code class="sig-name">SHUT_RDWR</code></dt>
   <dd><p>These constants are used by the <a class="reference internal" href="socket.html#py:method:socket.socket.shutdown"><code class="xref py method docutils literal">shutdown</code></a> method of socket objects.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1376,14 +1376,14 @@ constants.</p>
 <dl class="py class">
   <dt id="py:class:socket.socket"><em class="property">class</em> <code class="sig-name">socket(family=AF_INET, type=SOCK_STREAM, proto=0, fileno=None)</code></dt>
   <dd><p>Create a new socket using the given address family, socket type and protocol
-number.  The address family should be <a class="reference internal" href="socket.html#py:data:socket.af_inet"><code class="xref py data docutils literal">AF_INET</code></a> (the default),
-<a class="reference internal" href="socket.html#py:data:socket.af_inet6"><code class="xref py data docutils literal">AF_INET6</code></a>, <a class="reference internal" href="socket.html#py:data:socket.af_unix"><code class="xref py data docutils literal">AF_UNIX</code></a>, <a class="reference internal" href="socket.html#py:data:socket.af_can"><code class="xref py data docutils literal">AF_CAN</code></a>, <a class="reference internal" href="socket.html#py:data:socket.af_packet"><code class="xref py data docutils literal">AF_PACKET</code></a>,
-or <a class="reference internal" href="socket.html#py:data:socket.af_rds"><code class="xref py data docutils literal">AF_RDS</code></a>. The socket type should be <a class="reference internal" href="socket.html#py:data:socket.sock_stream"><code class="xref py data docutils literal">SOCK_STREAM</code></a> (the
-default), <a class="reference internal" href="socket.html#py:data:socket.sock_dgram"><code class="xref py data docutils literal">SOCK_DGRAM</code></a>, <a class="reference internal" href="socket.html#py:data:socket.sock_raw"><code class="xref py data docutils literal">SOCK_RAW</code></a> or perhaps one of the other
+number.  The address family should be <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a> (the default),
+<a class="reference internal" href="socket.html#py:data:socket.AF_INET6"><code class="xref py data docutils literal">AF_INET6</code></a>, <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a>, <a class="reference internal" href="socket.html#py:data:socket.AF_CAN"><code class="xref py data docutils literal">AF_CAN</code></a>, <a class="reference internal" href="socket.html#py:data:socket.AF_PACKET"><code class="xref py data docutils literal">AF_PACKET</code></a>,
+or <a class="reference internal" href="socket.html#py:data:socket.AF_RDS"><code class="xref py data docutils literal">AF_RDS</code></a>. The socket type should be <a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">SOCK_STREAM</code></a> (the
+default), <a class="reference internal" href="socket.html#py:data:socket.SOCK_DGRAM"><code class="xref py data docutils literal">SOCK_DGRAM</code></a>, <a class="reference internal" href="socket.html#py:data:socket.SOCK_RAW"><code class="xref py data docutils literal">SOCK_RAW</code></a> or perhaps one of the other
 <code>SOCK_</code> constants. The protocol number is usually zero and may be omitted
-or in the case where the address family is <a class="reference internal" href="socket.html#py:data:socket.af_can"><code class="xref py data docutils literal">AF_CAN</code></a> the protocol
-should be one of <a href="#" class="broken-link"><code class="xref py data docutils literal">CAN_RAW</code></a>, <a class="reference internal" href="socket.html#py:data:socket.can_bcm"><code class="xref py data docutils literal">CAN_BCM</code></a>, <a class="reference internal" href="socket.html#py:data:socket.can_isotp"><code class="xref py data docutils literal">CAN_ISOTP</code></a> or
-<a class="reference internal" href="socket.html#py:data:socket.can_j1939"><code class="xref py data docutils literal">CAN_J1939</code></a>.</p>
+or in the case where the address family is <a class="reference internal" href="socket.html#py:data:socket.AF_CAN"><code class="xref py data docutils literal">AF_CAN</code></a> the protocol
+should be one of <a href="#" class="broken-link"><code class="xref py data docutils literal">CAN_RAW</code></a>, <a class="reference internal" href="socket.html#py:data:socket.CAN_BCM"><code class="xref py data docutils literal">CAN_BCM</code></a>, <a class="reference internal" href="socket.html#py:data:socket.CAN_ISOTP"><code class="xref py data docutils literal">CAN_ISOTP</code></a> or
+<a class="reference internal" href="socket.html#py:data:socket.CAN_J1939"><code class="xref py data docutils literal">CAN_J1939</code></a>.</p>
 <p>If <em>fileno</em> is specified, the values for <em>family</em>, <em>type</em>, and <em>proto</em> are
 auto-detected from the specified file descriptor.  Auto-detection can be
 overruled by calling the function with explicit <em>family</em>, <em>type</em>, or <em>proto</em>
@@ -1416,7 +1416,7 @@ The AF_RDS family was added.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>When <a class="reference internal" href="socket.html#py:data:socket.sock_nonblock"><code class="xref py data docutils literal">SOCK_NONBLOCK</code></a> or <a class="reference internal" href="socket.html#py:data:socket.sock_cloexec"><code class="xref py data docutils literal">SOCK_CLOEXEC</code></a>
+<p>When <a class="reference internal" href="socket.html#py:data:socket.SOCK_NONBLOCK"><code class="xref py data docutils literal">SOCK_NONBLOCK</code></a> or <a class="reference internal" href="socket.html#py:data:socket.SOCK_CLOEXEC"><code class="xref py data docutils literal">SOCK_CLOEXEC</code></a>
 bit flags are applied to <em>type</em> they are cleared, and
 <a class="reference internal" href="socket.html#py:attribute:socket.socket.type"><code class="xref py attribute docutils literal">socket.type</code></a> will not reflect them.  They are still passed
 to the underlying system <code>socket()</code> call.  Therefore,</p>
@@ -1442,8 +1442,8 @@ to the underlying system <code>socket()</code> call.  Therefore,</p>
   <dt id="py:function:socket.socketpair"><code class="sig-name">socketpair([family[, type[, proto]]])</code></dt>
   <dd><p>Build a pair of connected socket objects using the given address family, socket
 type, and protocol number.  Address family, socket type, and protocol number are
-as for the <a href="#" class="broken-link"><code class="xref py function docutils literal">socket</code></a> function above. The default family is <a class="reference internal" href="socket.html#py:data:socket.af_unix"><code class="xref py data docutils literal">AF_UNIX</code></a>
-if defined on the platform; otherwise, the default is <a class="reference internal" href="socket.html#py:data:socket.af_inet"><code class="xref py data docutils literal">AF_INET</code></a>.</p>
+as for the <a href="#" class="broken-link"><code class="xref py function docutils literal">socket</code></a> function above. The default family is <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a>
+if defined on the platform; otherwise, the default is <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a>.</p>
 <p>The newly created sockets are <a href="os.html#fd_inheritance">non-inheritable</a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
@@ -1465,7 +1465,7 @@ than a subset.</p>
   <dd><p>Connect to a TCP service listening on the internet <em>address</em> (a 2-tuple
 <code>(host, port)</code>), and return the socket object.  This is a higher-level
 function than <a class="reference internal" href="socket.html#py:method:socket.socket.connect"><code class="xref py method docutils literal">socket.connect</code></a>: if <em>host</em> is a non-numeric hostname,
-it will try to resolve it for both <a class="reference internal" href="socket.html#py:data:socket.af_inet"><code class="xref py data docutils literal">AF_INET</code></a> and <a class="reference internal" href="socket.html#py:data:socket.af_inet6"><code class="xref py data docutils literal">AF_INET6</code></a>,
+it will try to resolve it for both <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a> and <a class="reference internal" href="socket.html#py:data:socket.AF_INET6"><code class="xref py data docutils literal">AF_INET6</code></a>,
 and then try to connect to all possible addresses in turn until a
 connection succeeds.  This makes it easy to write clients that are
 compatible to both IPv4 and IPv6.</p>
@@ -1478,7 +1478,7 @@ socket to bind to as its source address before connecting.  If host or port
 are '' or 0 respectively the OS default behavior will be used.</p>
 <p>When a connection cannot be created, an exception is raised. By default,
 it is the exception from the last address in the list. If <em>all_errors</em>
-is <code>True</code>, it is an <a class="reference internal" href="exceptions.html#py:exception:exceptiongroup"><code class="xref py exception docutils literal">ExceptionGroup</code></a> containing the errors of all
+is <code>True</code>, it is an <a class="reference internal" href="exceptions.html#py:exception:ExceptionGroup"><code class="xref py exception docutils literal">ExceptionGroup</code></a> containing the errors of all
 attempts.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
@@ -1494,13 +1494,13 @@ attempts.</p>
   <dt id="py:function:socket.create_server"><code class="sig-name">create_server(address, *, family=AF_INET, backlog=None, reuse_port=False, dualstack_ipv6=False)</code></dt>
   <dd><p>Convenience function which creates a TCP socket bound to <em>address</em> (a 2-tuple
 <code>(host, port)</code>) and returns the socket object.</p>
-<p><em>family</em> should be either <a class="reference internal" href="socket.html#py:data:socket.af_inet"><code class="xref py data docutils literal">AF_INET</code></a> or <a class="reference internal" href="socket.html#py:data:socket.af_inet6"><code class="xref py data docutils literal">AF_INET6</code></a>.
+<p><em>family</em> should be either <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a> or <a class="reference internal" href="socket.html#py:data:socket.AF_INET6"><code class="xref py data docutils literal">AF_INET6</code></a>.
 <em>backlog</em> is the queue size passed to <a class="reference internal" href="socket.html#py:method:socket.socket.listen"><code class="xref py method docutils literal">socket.listen</code></a>; if not specified
 , a default reasonable value is chosen.
 <em>reuse_port</em> dictates whether to set the <a href="#" class="broken-link"><code class="xref py data docutils literal">SO_REUSEPORT</code></a> socket option.</p>
-<p>If <em>dualstack_ipv6</em> is true, <em>family</em> is <a class="reference internal" href="socket.html#py:data:socket.af_inet6"><code class="xref py data docutils literal">AF_INET6</code></a> and the platform
+<p>If <em>dualstack_ipv6</em> is true, <em>family</em> is <a class="reference internal" href="socket.html#py:data:socket.AF_INET6"><code class="xref py data docutils literal">AF_INET6</code></a> and the platform
 supports it the socket will be able to accept both IPv4 and IPv6 connections,
-else it will raise <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>. Most POSIX platforms and Windows are
+else it will raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>. Most POSIX platforms and Windows are
 supposed to support this functionality.
 When this functionality is enabled the address returned by
 <a class="reference internal" href="socket.html#py:method:socket.socket.getpeername"><code class="xref py method docutils literal">socket.getpeername</code></a> when an IPv4 connection occurs will be an IPv6
@@ -1540,7 +1540,7 @@ handle both IPv4 and IPv6 connections.</p>
 <dl class="py function">
   <dt id="py:function:socket.fromfd"><code class="sig-name">fromfd(fd, family, type, proto=0)</code></dt>
   <dd><p>Duplicate the file descriptor <em>fd</em> (an integer as returned by a file object's
-<a class="reference internal" href="io.html#py:method:io.iobase.fileno"><code class="xref py method docutils literal">fileno</code></a> method) and build a socket object from the result.  Address
+<a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> method) and build a socket object from the result.  Address
 family, socket type and protocol number are as for the <a href="#" class="broken-link"><code class="xref py function docutils literal">socket</code></a> function
 above. The file descriptor should refer to a socket, but this is not checked —
 subsequent operations on the object may fail if the file descriptor is invalid.
@@ -1568,7 +1568,7 @@ method.  The socket is assumed to be in blocking mode.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:socket.sockettype"><code class="sig-name">SocketType</code></dt>
+  <dt id="py:data:socket.SocketType"><code class="sig-name">SocketType</code></dt>
   <dd><p>This is a Python type object that represents the socket object type. It is the
 same as <code>type(socket(...))</code>.</p>
 </dd>
@@ -1596,7 +1596,7 @@ port number or <code>None</code>.  By passing <code>None</code> as the value of 
 and <em>port</em>, you can pass <code>NULL</code> to the underlying C API.</p>
 <p>The <em>family</em>, <em>type</em> and <em>proto</em> arguments can be optionally specified
 in order to provide options and limit the list of addresses returned.
-Pass their default values (<a class="reference internal" href="socket.html#py:data:socket.af_unspec"><code class="xref py data docutils literal">AF_UNSPEC</code></a>, 0, and 0, respectively)
+Pass their default values (<a class="reference internal" href="socket.html#py:data:socket.AF_UNSPEC"><code class="xref py data docutils literal">AF_UNSPEC</code></a>, 0, and 0, respectively)
 to not limit the results. See the note below for details.</p>
 <p>The <em>flags</em> argument can be one or several of the <code>AI_*</code> constants,
 and will influence how results are computed and returned.
@@ -1610,15 +1610,15 @@ a string representing the canonical name of the <em>host</em> if
 <a href="#" class="broken-link"><code class="xref py data docutils literal">AI_CANONNAME</code></a> is part of the <em>flags</em> argument; else <em>canonname</em>
 will be empty.  <em>sockaddr</em> is a tuple describing a socket address, whose
 format depends on the returned <em>family</em> (a <code>(address, port)</code> 2-tuple for
-<a class="reference internal" href="socket.html#py:data:socket.af_inet"><code class="xref py data docutils literal">AF_INET</code></a>, a <code>(address, port, flowinfo, scope_id)</code> 4-tuple for
-<a class="reference internal" href="socket.html#py:data:socket.af_inet6"><code class="xref py data docutils literal">AF_INET6</code></a>), and is meant to be passed to the <a class="reference internal" href="socket.html#py:method:socket.socket.connect"><code class="xref py method docutils literal">socket.connect</code></a>
+<a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a>, a <code>(address, port, flowinfo, scope_id)</code> 4-tuple for
+<a class="reference internal" href="socket.html#py:data:socket.AF_INET6"><code class="xref py data docutils literal">AF_INET6</code></a>), and is meant to be passed to the <a class="reference internal" href="socket.html#py:method:socket.socket.connect"><code class="xref py method docutils literal">socket.connect</code></a>
 method.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If you intend to use results from <code class="xref py function docutils literal">getaddrinfo</code> to create a socket
 (rather than, for example, retrieve <em>canonname</em>),
-consider limiting the results by <em>type</em> (e.g. <a class="reference internal" href="socket.html#py:data:socket.sock_stream"><code class="xref py data docutils literal">SOCK_STREAM</code></a> or
-<a class="reference internal" href="socket.html#py:data:socket.sock_dgram"><code class="xref py data docutils literal">SOCK_DGRAM</code></a>) and/or <em>proto</em> (e.g. <a href="#" class="broken-link"><code class="xref py data docutils literal">IPPROTO_TCP</code></a> or
+consider limiting the results by <em>type</em> (e.g. <a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">SOCK_STREAM</code></a> or
+<a class="reference internal" href="socket.html#py:data:socket.SOCK_DGRAM"><code class="xref py data docutils literal">SOCK_DGRAM</code></a>) and/or <em>proto</em> (e.g. <a href="#" class="broken-link"><code class="xref py data docutils literal">IPPROTO_TCP</code></a> or
 <a href="#" class="broken-link"><code class="xref py data docutils literal">IPPROTO_UDP</code></a>) that your application can handle.</p>
 <p>The behavior with default values of <em>family</em>, <em>type</em>, <em>proto</em>
 and <em>flags</em> is system-specific.</p>
@@ -1764,7 +1764,7 @@ contains meaningful <em>scope_id</em>. Usually this happens for multicast addres
   <dd><p>Translate an internet protocol name (for example, <code>'icmp'</code>) to a constant
 suitable for passing as the (optional) third argument to the <a href="#" class="broken-link"><code class="xref py function docutils literal">socket</code></a>
 function.  This is usually only needed for sockets opened in "raw" mode
-(<a class="reference internal" href="socket.html#py:data:socket.sock_raw"><code class="xref py data docutils literal">SOCK_RAW</code></a>); for the normal socket modes, the correct protocol is chosen
+(<a class="reference internal" href="socket.html#py:data:socket.SOCK_RAW"><code class="xref py data docutils literal">SOCK_RAW</code></a>); for the normal socket modes, the correct protocol is chosen
 automatically if the protocol is omitted or zero.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1816,7 +1816,7 @@ where the host byte order is the same as network byte order, this is a no-op;
 otherwise, it performs a 2-byte swap operation.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<p>Raises <a class="reference internal" href="exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> if <em>x</em> does not fit in a 16-bit unsigned
+<p>Raises <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> if <em>x</em> does not fit in a 16-bit unsigned
 integer.</p>
 </div>
 </dd>
@@ -1835,7 +1835,7 @@ where the host byte order is the same as network byte order, this is a no-op;
 otherwise, it performs a 2-byte swap operation.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<p>Raises <a class="reference internal" href="exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> if <em>x</em> does not fit in a 16-bit unsigned
+<p>Raises <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> if <em>x</em> does not fit in a 16-bit unsigned
 integer.</p>
 </div>
 </dd>
@@ -1850,7 +1850,7 @@ for the 32-bit packed binary this function returns.</p>
 <p><a class="reference internal" href="socket.html#py:function:socket.inet_aton"><code class="xref py function docutils literal">inet_aton</code></a> also accepts strings with less than three dots; see the
 Unix manual page :manpage:`inet(3)` for details.</p>
 <p>If the IPv4 address string passed to this function is invalid,
-<a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> will be raised. Note that exactly what is valid depends on
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> will be raised. Note that exactly what is valid depends on
 the underlying C implementation of <a href="#" class="broken-link"><code class="xref c function docutils literal">inet_aton</code></a>.</p>
 <p><a class="reference internal" href="socket.html#py:function:socket.inet_aton"><code class="xref py function docutils literal">inet_aton</code></a> does not support IPv6, and <a class="reference internal" href="socket.html#py:function:socket.inet_pton"><code class="xref py function docutils literal">inet_pton</code></a> should be used
 instead for IPv4/v6 dual stack support.</p>
@@ -1865,7 +1865,7 @@ standard C library and needs objects of type <a href="#" class="broken-link"><co
 is the C type for the 32-bit packed binary data this function takes as an
 argument.</p>
 <p>If the byte sequence passed to this function is not exactly 4 bytes in
-length, <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> will be raised. <a class="reference internal" href="socket.html#py:function:socket.inet_ntoa"><code class="xref py function docutils literal">inet_ntoa</code></a> does not
+length, <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> will be raised. <a class="reference internal" href="socket.html#py:function:socket.inet_ntoa"><code class="xref py function docutils literal">inet_ntoa</code></a> does not
 support IPv6, and <a class="reference internal" href="socket.html#py:function:socket.inet_ntop"><code class="xref py function docutils literal">inet_ntop</code></a> should be used instead for IPv4/v6 dual
 stack support.</p>
 <div class="versionchanged">
@@ -1880,9 +1880,9 @@ stack support.</p>
 binary format. <a class="reference internal" href="socket.html#py:function:socket.inet_pton"><code class="xref py function docutils literal">inet_pton</code></a> is useful when a library or network protocol
 calls for an object of type <a href="#" class="broken-link"><code class="xref c struct docutils literal">in_addr</code></a> (similar to
 <a class="reference internal" href="socket.html#py:function:socket.inet_aton"><code class="xref py function docutils literal">inet_aton</code></a>) or <a href="#" class="broken-link"><code class="xref c struct docutils literal">in6_addr</code></a>.</p>
-<p>Supported values for <em>address_family</em> are currently <a class="reference internal" href="socket.html#py:data:socket.af_inet"><code class="xref py data docutils literal">AF_INET</code></a> and
-<a class="reference internal" href="socket.html#py:data:socket.af_inet6"><code class="xref py data docutils literal">AF_INET6</code></a>. If the IP address string <em>ip_string</em> is invalid,
-<a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> will be raised. Note that exactly what is valid depends on
+<p>Supported values for <em>address_family</em> are currently <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a> and
+<a class="reference internal" href="socket.html#py:data:socket.AF_INET6"><code class="xref py data docutils literal">AF_INET6</code></a>. If the IP address string <em>ip_string</em> is invalid,
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> will be raised. Note that exactly what is valid depends on
 both the value of <em>address_family</em> and the underlying implementation of
 <a href="#" class="broken-link"><code class="xref c function docutils literal">inet_pton</code></a>.</p>
 <div class="directive-error">
@@ -1903,10 +1903,10 @@ example, <code>'7.10.0.5'</code> or <code>'5aef:2b::8'</code>).
 <a class="reference internal" href="socket.html#py:function:socket.inet_ntop"><code class="xref py function docutils literal">inet_ntop</code></a> is useful when a library or network protocol returns an
 object of type <a href="#" class="broken-link"><code class="xref c struct docutils literal">in_addr</code></a> (similar to <a class="reference internal" href="socket.html#py:function:socket.inet_ntoa"><code class="xref py function docutils literal">inet_ntoa</code></a>) or
 <a href="#" class="broken-link"><code class="xref c struct docutils literal">in6_addr</code></a>.</p>
-<p>Supported values for <em>address_family</em> are currently <a class="reference internal" href="socket.html#py:data:socket.af_inet"><code class="xref py data docutils literal">AF_INET</code></a> and
-<a class="reference internal" href="socket.html#py:data:socket.af_inet6"><code class="xref py data docutils literal">AF_INET6</code></a>. If the bytes object <em>packed_ip</em> is not the correct
-length for the specified address family, <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> will be raised.
-<a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> is raised for errors from the call to <a class="reference internal" href="socket.html#py:function:socket.inet_ntop"><code class="xref py function docutils literal">inet_ntop</code></a>.</p>
+<p>Supported values for <em>address_family</em> are currently <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">AF_INET</code></a> and
+<a class="reference internal" href="socket.html#py:data:socket.AF_INET6"><code class="xref py data docutils literal">AF_INET6</code></a>. If the bytes object <em>packed_ip</em> is not the correct
+length for the specified address family, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> will be raised.
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is raised for errors from the call to <a class="reference internal" href="socket.html#py:function:socket.inet_ntop"><code class="xref py function docutils literal">inet_ntop</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Unix, Windows.</pre>
@@ -1922,14 +1922,14 @@ length for the specified address family, <a class="reference internal" href="exc
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.cmsg_len"><code class="sig-name">CMSG_LEN(length)</code></dt>
+  <dt id="py:function:socket.CMSG_LEN"><code class="sig-name">CMSG_LEN(length)</code></dt>
   <dd><p>Return the total length, without trailing padding, of an ancillary
 data item with associated data of the given <em>length</em>.  This value
 can often be used as the buffer size for <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg</code></a> to
 receive a single item of ancillary data, but <span class="target" id="index-5"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3542.html"><strong>RFC 3542</strong></a> requires
-portable applications to use <a class="reference internal" href="socket.html#py:function:socket.cmsg_space"><code class="xref py function docutils literal">CMSG_SPACE</code></a> and thus include
+portable applications to use <a class="reference internal" href="socket.html#py:function:socket.CMSG_SPACE"><code class="xref py function docutils literal">CMSG_SPACE</code></a> and thus include
 space for padding, even when the item will be the last in the
-buffer.  Raises <a class="reference internal" href="exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> if <em>length</em> is outside the
+buffer.  Raises <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> if <em>length</em> is outside the
 permissible range of values.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1943,13 +1943,13 @@ permissible range of values.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:socket.cmsg_space"><code class="sig-name">CMSG_SPACE(length)</code></dt>
+  <dt id="py:function:socket.CMSG_SPACE"><code class="sig-name">CMSG_SPACE(length)</code></dt>
   <dd><p>Return the buffer size needed for <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg</code></a> to
 receive an ancillary data item with associated data of the given
 <em>length</em>, along with any trailing padding.  The buffer space needed
-to receive multiple items is the sum of the <a class="reference internal" href="socket.html#py:function:socket.cmsg_space"><code class="xref py function docutils literal">CMSG_SPACE</code></a>
+to receive multiple items is the sum of the <a class="reference internal" href="socket.html#py:function:socket.CMSG_SPACE"><code class="xref py function docutils literal">CMSG_SPACE</code></a>
 values for their associated data lengths.  Raises
-<a class="reference internal" href="exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> if <em>length</em> is outside the permissible range
+<a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> if <em>length</em> is outside the permissible range
 of values.</p>
 <p>Note that some systems might support ancillary data without
 providing this function.  Also note that setting the buffer size
@@ -1985,7 +1985,7 @@ meanings.</p>
 <dl class="py function">
   <dt id="py:function:socket.sethostname"><code class="sig-name">sethostname(name)</code></dt>
   <dd><p>Set the machine's hostname to <em>name</em>.  This will raise an
-<a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> if you don't have enough rights.</p>
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if you don't have enough rights.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: socket.sethostname name socket.sethostname</pre>
@@ -2003,7 +2003,7 @@ meanings.</p>
   <dt id="py:function:socket.if_nameindex"><code class="sig-name">if_nameindex()</code></dt>
   <dd><p>Return a list of network interface information
 (index int, name string) tuples.
-<a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> if the system call fails.</p>
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the system call fails.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Unix, Windows, not WASI.</pre>
@@ -2038,7 +2038,7 @@ in this example case.</p>
   <dt id="py:function:socket.if_nametoindex"><code class="sig-name">if_nametoindex(if_name)</code></dt>
   <dd><p>Return a network interface index number corresponding to an
 interface name.
-<a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> if no interface with the given name exists.</p>
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if no interface with the given name exists.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Unix, Windows, not WASI.</pre>
@@ -2060,7 +2060,7 @@ interface name.
   <dt id="py:function:socket.if_indextoname"><code class="sig-name">if_indextoname(if_index)</code></dt>
   <dd><p>Return a network interface name corresponding to an
 interface index number.
-<a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> if no interface with the given index exists.</p>
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if no interface with the given index exists.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Unix, Windows, not WASI.</pre>
@@ -2080,7 +2080,7 @@ interface index number.
 </dl>
 <dl class="py function">
   <dt id="py:function:socket.send_fds"><code class="sig-name">send_fds(sock, buffers, fds[, flags[, address]])</code></dt>
-  <dd><p>Send the list of file descriptors <em>fds</em> over an <a class="reference internal" href="socket.html#py:data:socket.af_unix"><code class="xref py data docutils literal">AF_UNIX</code></a> socket <em>sock</em>.
+  <dd><p>Send the list of file descriptors <em>fds</em> over an <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a> socket <em>sock</em>.
 The <em>fds</em> parameter is a sequence of file descriptors.
 Consult <a class="reference internal" href="socket.html#py:method:socket.socket.sendmsg"><code class="xref py method docutils literal">sendmsg</code></a> for the documentation of these parameters.</p>
 <div class="directive-error">
@@ -2097,7 +2097,7 @@ Consult <a class="reference internal" href="socket.html#py:method:socket.socket.
 </dl>
 <dl class="py function">
   <dt id="py:function:socket.recv_fds"><code class="sig-name">recv_fds(sock, bufsize, maxfds[, flags])</code></dt>
-  <dd><p>Receive up to <em>maxfds</em> file descriptors from an <a class="reference internal" href="socket.html#py:data:socket.af_unix"><code class="xref py data docutils literal">AF_UNIX</code></a> socket <em>sock</em>.
+  <dd><p>Receive up to <em>maxfds</em> file descriptors from an <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a> socket <em>sock</em>.
 Return <code>(msg, list(fds), flags, addr)</code>.
 Consult <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg</code></a> for the documentation of these parameters.</p>
 <div class="directive-error">
@@ -2141,7 +2141,7 @@ connections. The return value is a pair <code>(conn, address)</code> where <em>c
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>If the system call is interrupted and the signal handler does not raise
 an exception, the method now retries the system call instead of raising
-an <a class="reference internal" href="exceptions.html#py:exception:interruptederror"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-6"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
+an <a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-6"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
 </div>
 </dd>
 </dl>
@@ -2171,7 +2171,7 @@ it is recommended to <a class="reference internal" href="socket.html#py:method:s
 :keyword:`with` statement around them.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p><a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> is now raised if an error occurs when the underlying
+<p><a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is now raised if an error occurs when the underlying
 <a href="#" class="broken-link"><code class="xref c function docutils literal">close</code></a> call is made.</p>
 </div>
 <div class="admonition note">
@@ -2188,10 +2188,10 @@ before <a class="reference internal" href="socket.html#py:method:socket.socket.c
   <dd><p>Connect to a remote socket at <em>address</em>. (The format of <em>address</em> depends on the
 address family — see above.)</p>
 <p>If the connection is interrupted by a signal, the method waits until the
-connection completes, or raise a <a class="reference internal" href="exceptions.html#py:exception:timeouterror"><code class="xref py exception docutils literal">TimeoutError</code></a> on timeout, if the
+connection completes, or raise a <a class="reference internal" href="exceptions.html#py:exception:TimeoutError"><code class="xref py exception docutils literal">TimeoutError</code></a> on timeout, if the
 signal handler doesn't raise an exception and the socket is blocking or has
 a timeout. For non-blocking sockets, the method raises an
-<a class="reference internal" href="exceptions.html#py:exception:interruptederror"><code class="xref py exception docutils literal">InterruptedError</code></a> exception if the connection is interrupted by a
+<a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a> exception if the connection is interrupted by a
 signal (or the exception raised by the signal handler).</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -2200,7 +2200,7 @@ signal (or the exception raised by the signal handler).</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>The method now waits until the connection completes instead of raising an
-<a class="reference internal" href="exceptions.html#py:exception:interruptederror"><code class="xref py exception docutils literal">InterruptedError</code></a> exception if the connection is interrupted by a
+<a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a> exception if the connection is interrupted by a
 signal, the signal handler doesn't raise an exception and the socket is
 blocking or has a timeout (see the <span class="target" id="index-7"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
 </div>
@@ -2387,7 +2387,7 @@ See the Unix manual page :manpage:`recv(2)` for the meaning of the optional argu
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>If the system call is interrupted and the signal handler does not raise
 an exception, the method now retries the system call instead of raising
-an <a class="reference internal" href="exceptions.html#py:exception:interruptederror"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-8"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
+an <a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-8"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
 </div>
 </dd>
 </dl>
@@ -2402,7 +2402,7 @@ to zero. (The format of <em>address</em> depends on the address family — see a
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>If the system call is interrupted and the signal handler does not raise
 an exception, the method now retries the system call instead of raising
-an <a class="reference internal" href="exceptions.html#py:exception:interruptederror"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-9"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
+an <a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-9"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
@@ -2419,7 +2419,7 @@ the socket.  The <em>ancbufsize</em> argument sets the size in bytes of
 the internal buffer used to receive the ancillary data; it defaults
 to 0, meaning that no ancillary data will be received.  Appropriate
 buffer sizes for ancillary data can be calculated using
-<a class="reference internal" href="socket.html#py:function:socket.cmsg_space"><code class="xref py function docutils literal">CMSG_SPACE</code></a> or <a class="reference internal" href="socket.html#py:function:socket.cmsg_len"><code class="xref py function docutils literal">CMSG_LEN</code></a>, and items which do not fit
+<a class="reference internal" href="socket.html#py:function:socket.CMSG_SPACE"><code class="xref py function docutils literal">CMSG_SPACE</code></a> or <a class="reference internal" href="socket.html#py:function:socket.CMSG_LEN"><code class="xref py function docutils literal">CMSG_LEN</code></a>, and items which do not fit
 into the buffer might be truncated or discarded.  The <em>flags</em>
 argument defaults to 0 and has the same meaning as for
 <a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">recv</code></a>.</p>
@@ -2437,9 +2437,9 @@ If the receiving socket is unconnected, <em>address</em> is the address of
 the sending socket, if available; otherwise, its value is
 unspecified.</p>
 <p>On some systems, <a class="reference internal" href="socket.html#py:method:socket.socket.sendmsg"><code class="xref py method docutils literal">sendmsg</code></a> and <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg</code></a> can be used to
-pass file descriptors between processes over an <a class="reference internal" href="socket.html#py:data:socket.af_unix"><code class="xref py data docutils literal">AF_UNIX</code></a>
+pass file descriptors between processes over an <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a>
 socket.  When this facility is used (it is often restricted to
-<a class="reference internal" href="socket.html#py:data:socket.sock_stream"><code class="xref py data docutils literal">SOCK_STREAM</code></a> sockets), <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg</code></a> will return, in its
+<a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">SOCK_STREAM</code></a> sockets), <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg</code></a> will return, in its
 ancillary data, items of the form <code>(socket.SOL_SOCKET,
 socket.SCM_RIGHTS, fds)</code>, where <em>fds</em> is a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object
 representing the new file descriptors as a binary array of the
@@ -2449,7 +2449,7 @@ close any file descriptors received via this mechanism.</p>
 <p>Some systems do not indicate the truncated length of ancillary data
 items which have been only partially received.  If an item appears
 to extend beyond the end of the buffer, <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg</code></a> will issue
-a <a class="reference internal" href="exceptions.html#py:exception:runtimewarning"><code class="xref py exception docutils literal">RuntimeWarning</code></a>, and will return the part of it which is
+a <a class="reference internal" href="exceptions.html#py:exception:RuntimeWarning"><code class="xref py exception docutils literal">RuntimeWarning</code></a>, and will return the part of it which is
 inside the buffer provided it has not been truncated before the
 start of its associated data.</p>
 <p>On systems which support the <a href="#" class="broken-link"><code class="xref py data docutils literal">SCM_RIGHTS</code></a> mechanism, the
@@ -2483,7 +2483,7 @@ messages being received).  See also <a class="reference internal" href="socket.h
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>If the system call is interrupted and the signal handler does not raise
 an exception, the method now retries the system call instead of raising
-an <a class="reference internal" href="exceptions.html#py:exception:interruptederror"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-10"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
+an <a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-10"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
 </div>
 </dd>
 </dl>
@@ -2558,7 +2558,7 @@ information on this topic, consult the <a href="../howto/sockets.html#socket-how
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>If the system call is interrupted and the signal handler does not raise
 an exception, the method now retries the system call instead of raising
-an <a class="reference internal" href="exceptions.html#py:exception:interruptederror"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-11"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
+an <a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-11"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
 </div>
 </dd>
 </dl>
@@ -2579,7 +2579,7 @@ The socket timeout is now the maximum total duration to send all data.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>If the system call is interrupted and the signal handler does not raise
 an exception, the method now retries the system call instead of raising
-an <a class="reference internal" href="exceptions.html#py:exception:interruptederror"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-12"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
+an <a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-12"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
 </div>
 </dd>
 </dl>
@@ -2599,7 +2599,7 @@ above.)</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>If the system call is interrupted and the signal handler does not raise
 an exception, the method now retries the system call instead of raising
-an <a class="reference internal" href="exceptions.html#py:exception:interruptederror"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-13"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
+an <a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-13"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
 </div>
 </dd>
 </dl>
@@ -2618,14 +2618,14 @@ data (control messages) as an iterable of zero or more tuples
 <em>cmsg_type</em> are integers specifying the protocol level and
 protocol-specific type respectively, and <em>cmsg_data</em> is a
 bytes-like object holding the associated data.  Note that
-some systems (in particular, systems without <a class="reference internal" href="socket.html#py:function:socket.cmsg_space"><code class="xref py function docutils literal">CMSG_SPACE</code></a>)
+some systems (in particular, systems without <a class="reference internal" href="socket.html#py:function:socket.CMSG_SPACE"><code class="xref py function docutils literal">CMSG_SPACE</code></a>)
 might support sending only one control message per call.  The
 <em>flags</em> argument defaults to 0 and has the same meaning as for
 <a class="reference internal" href="socket.html#py:method:socket.socket.send"><code class="xref py method docutils literal">send</code></a>.  If <em>address</em> is supplied and not <code>None</code>, it sets a
 destination address for the message.  The return value is the
 number of bytes of non-ancillary data sent.</p>
 <p>The following function sends the list of file descriptors <em>fds</em>
-over an <a class="reference internal" href="socket.html#py:data:socket.af_unix"><code class="xref py data docutils literal">AF_UNIX</code></a> socket, on systems which support the
+over an <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a> socket, on systems which support the
 <a href="#" class="broken-link"><code class="xref py data docutils literal">SCM_RIGHTS</code></a> mechanism.  See also <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg</code></a>. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span></span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">array</span></span></span></span>
@@ -2649,14 +2649,14 @@ over an <a class="reference internal" href="socket.html#py:data:socket.af_unix">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>If the system call is interrupted and the signal handler does not raise
 an exception, the method now retries the system call instead of raising
-an <a class="reference internal" href="exceptions.html#py:exception:interruptederror"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-14"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
+an <a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-14"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:socket.socket.sendmsg_afalg"><code class="sig-name">socket.sendmsg_afalg([msg], *, op[, iv[, assoclen[, flags]]])</code></dt>
-  <dd><p>Specialized version of <a class="reference internal" href="socket.html#py:method:socket.socket.sendmsg"><code class="xref py method docutils literal">sendmsg</code></a> for <a class="reference internal" href="socket.html#py:data:socket.af_alg"><code class="xref py data docutils literal">AF_ALG</code></a> socket.
-Set mode, IV, AEAD associated data length and flags for <a class="reference internal" href="socket.html#py:data:socket.af_alg"><code class="xref py data docutils literal">AF_ALG</code></a> socket.</p>
+  <dd><p>Specialized version of <a class="reference internal" href="socket.html#py:method:socket.socket.sendmsg"><code class="xref py method docutils literal">sendmsg</code></a> for <a class="reference internal" href="socket.html#py:data:socket.AF_ALG"><code class="xref py data docutils literal">AF_ALG</code></a> socket.
+Set mode, IV, AEAD associated data length and flags for <a class="reference internal" href="socket.html#py:data:socket.AF_ALG"><code class="xref py data docutils literal">AF_ALG</code></a> socket.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Linux &gt;= 2.6.38.</pre>
@@ -2676,8 +2676,8 @@ regular file <a class="reference internal" href="socket.html#py:method:socket.so
 start reading the file. If specified, <em>count</em> is the total number of bytes
 to transmit as opposed to sending the file until EOF is reached. File
 position is updated on return or also in case of error in which case
-<a class="reference internal" href="io.html#py:method:io.iobase.tell"><code class="xref py method docutils literal">file.tell()</code></a> can be used to figure out the number of
-bytes which were sent. The socket must be of <a class="reference internal" href="socket.html#py:data:socket.sock_stream"><code class="xref py data docutils literal">SOCK_STREAM</code></a> type.
+<a class="reference internal" href="io.html#py:method:io.IOBase.tell"><code class="xref py method docutils literal">file.tell()</code></a> can be used to figure out the number of
+bytes which were sent. The socket must be of <a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">SOCK_STREAM</code></a> type.
 Non-blocking sockets are not supported.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -2706,7 +2706,7 @@ socket is set to non-blocking, else to blocking mode.</p>
 </ul>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>The method no longer applies <a class="reference internal" href="socket.html#py:data:socket.sock_nonblock"><code class="xref py data docutils literal">SOCK_NONBLOCK</code></a> flag on
+<p>The method no longer applies <a class="reference internal" href="socket.html#py:data:socket.SOCK_NONBLOCK"><code class="xref py data docutils literal">SOCK_NONBLOCK</code></a> flag on
 <a class="reference internal" href="socket.html#py:attribute:socket.socket.type"><code class="xref py attribute docutils literal">socket.type</code></a>.</p>
 </div>
 </dd>
@@ -2722,7 +2722,7 @@ non-blocking mode. If <code>None</code> is given, the socket is put in blocking 
 <p>For further information, please consult the <a href="socket.html#socket-timeouts">notes on socket timeouts</a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>The method no longer toggles <a class="reference internal" href="socket.html#py:data:socket.sock_nonblock"><code class="xref py data docutils literal">SOCK_NONBLOCK</code></a> flag on
+<p>The method no longer toggles <a class="reference internal" href="socket.html#py:data:socket.SOCK_NONBLOCK"><code class="xref py data docutils literal">SOCK_NONBLOCK</code></a> flag on
 <a class="reference internal" href="socket.html#py:attribute:socket.socket.type"><code class="xref py attribute docutils literal">socket.type</code></a>.</p>
 </div>
 </dd>
@@ -2756,9 +2756,9 @@ function with <code>optval=NULL</code> and <code>optlen=optlen</code>.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:socket.socket.shutdown"><code class="sig-name">socket.shutdown(how)</code></dt>
-  <dd><p>Shut down one or both halves of the connection.  If <em>how</em> is <a class="reference internal" href="socket.html#py:data:socket.shut_rd"><code class="xref py data docutils literal">SHUT_RD</code></a>,
-further receives are disallowed.  If <em>how</em> is <a class="reference internal" href="socket.html#py:data:socket.shut_wr"><code class="xref py data docutils literal">SHUT_WR</code></a>, further sends
-are disallowed.  If <em>how</em> is <a class="reference internal" href="socket.html#py:data:socket.shut_rdwr"><code class="xref py data docutils literal">SHUT_RDWR</code></a>, further sends and receives are
+  <dd><p>Shut down one or both halves of the connection.  If <em>how</em> is <a class="reference internal" href="socket.html#py:data:socket.SHUT_RD"><code class="xref py data docutils literal">SHUT_RD</code></a>,
+further receives are disallowed.  If <em>how</em> is <a class="reference internal" href="socket.html#py:data:socket.SHUT_WR"><code class="xref py data docutils literal">SHUT_WR</code></a>, further sends
+are disallowed.  If <em>how</em> is <a class="reference internal" href="socket.html#py:data:socket.SHUT_RDWR"><code class="xref py data docutils literal">SHUT_RDWR</code></a>, further sends and receives are
 disallowed.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -2837,7 +2837,7 @@ before calling <a class="reference internal" href="socket.html#py:method:socket.
 return a connection timeout error of its own regardless of any Python socket
 timeout setting.</p>
 <h3 id="timeouts-and-the-accept-method">Timeouts and the <code>accept</code> method</h3>
-<p>If <a class="reference internal" href="socket.html#py:function:socket.getdefaulttimeout"><code class="xref py function docutils literal">getdefaulttimeout</code></a> is not <a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a>, sockets returned by
+<p>If <a class="reference internal" href="socket.html#py:function:socket.getdefaulttimeout"><code class="xref py function docutils literal">getdefaulttimeout</code></a> is not <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, sockets returned by
 the <a class="reference internal" href="socket.html#py:method:socket.socket.accept"><code class="xref py method docutils literal">accept</code></a> method inherit that timeout.  Otherwise, the
 behaviour depends on settings of the listening socket:</p>
 <ul>
@@ -3005,7 +3005,7 @@ network using the raw socket protocol. To use CAN with the broadcast
 manager protocol instead, open a socket with:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">AF_CAN</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">SOCK_DGRAM</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">CAN_BCM</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>After binding (<a href="#" class="broken-link"><code class="xref py data docutils literal">CAN_RAW</code></a>) or connecting (<a class="reference internal" href="socket.html#py:data:socket.can_bcm"><code class="xref py data docutils literal">CAN_BCM</code></a>) the socket, you
+<p>After binding (<a href="#" class="broken-link"><code class="xref py data docutils literal">CAN_RAW</code></a>) or connecting (<a class="reference internal" href="socket.html#py:data:socket.CAN_BCM"><code class="xref py data docutils literal">CAN_BCM</code></a>) the socket, you
 can use the <a class="reference internal" href="socket.html#py:method:socket.socket.send"><code class="xref py method docutils literal">socket.send</code></a> and <a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">socket.recv</code></a> operations (and
 their counterparts) on the socket object as usual.</p>
 <p>This last example might require special privileges:</p>

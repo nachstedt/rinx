@@ -413,12 +413,12 @@ loads libraries which export functions using the standard <code>cdecl</code> cal
 convention, while <em>windll</em> libraries call functions using the <code>stdcall</code>
 calling convention. <em>oledll</em> also uses the <code>stdcall</code> calling convention, and
 assumes the functions return a Windows <code class="xref c type docutils literal">HRESULT</code> error code. The error
-code is used to automatically raise an <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py class docutils literal">OSError</code></a> exception when the
+code is used to automatically raise an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py class docutils literal">OSError</code></a> exception when the
 function call fails.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>Windows errors used to raise <a class="reference internal" href="exceptions.html#py:exception:windowserror"><code class="xref py exception docutils literal">WindowsError</code></a>, which is now an alias
-of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+<p>Windows errors used to raise <a class="reference internal" href="exceptions.html#py:exception:WindowsError"><code class="xref py exception docutils literal">WindowsError</code></a>, which is now an alias
+of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </div>
 <p>Here are some examples for Windows. Note that <code>msvcrt</code> is the MS standard C
 library containing most standard C functions, and uses the <code>cdecl</code> calling
@@ -444,7 +444,7 @@ or else import and use the <code>msvcrt</code> module.</p>
 </div>
 <p>On Linux, it is required to specify the filename <em>including</em> the extension to
 load a library, so attribute access can not be used to load libraries. Either the
-<a class="reference internal" href="ctypes.html#py:method:ctypes.libraryloader.loadlibrary"><code class="xref py method docutils literal">LoadLibrary</code></a> method of the dll loaders should be used,
+<a class="reference internal" href="ctypes.html#py:method:ctypes.LibraryLoader.LoadLibrary"><code class="xref py method docutils literal">LoadLibrary</code></a> method of the dll loaders should be used,
 or you should load the library by creating an instance of CDLL by calling
 the constructor:</p>
 <div class="highlight hl-code"><pre>
@@ -526,7 +526,7 @@ handle (passing <code>None</code> as single argument to call it with a <code>NUL
 </span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-hexadecimal hl-python"><span class="hl-punctuation hl-definition hl-numeric hl-base hl-python">0x</span>1d000000</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
-<p><a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised when you call an <code>stdcall</code> function with the
+<p><a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised when you call an <code>stdcall</code> function with the
 <code>cdecl</code> calling convention, or vice versa:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cdll</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">kernel32</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">GetModuleHandleA</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> doctest: +WINDOWS
@@ -977,14 +977,14 @@ that they can be converted to the required C data type:</p>
 as calling functions with a fixed number of parameters. On some platforms, and in
 particular ARM64 for Apple Platforms, the calling convention for variadic functions
 is different than that for regular functions.</p>
-<p>On those platforms it is required to specify the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a>
+<p>On those platforms it is required to specify the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a>
 attribute for the regular, non-variadic, function arguments:</p>
 <div class="highlight-python3 notranslate">
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">libc</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">printf</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">argtypes</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ctypes</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">c_char_p</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
 </div>
 <p>Because specifying the attribute does not inhibit portability it is advised to always
-specify <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> for all variadic functions.</p>
+specify <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> for all variadic functions.</p>
 <a id="ctypes-calling-functions-with-own-custom-data-types"></a>
 <h3 id="calling-functions-with-your-own-custom-data-types">Calling functions with your own custom data types</h3>
 <p>You can also customize <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> argument conversion to allow instances of
@@ -1008,8 +1008,8 @@ attribute available on request.</p>
 <a id="ctypes-specifying-required-argument-types"></a>
 <h3 id="specifying-the-required-argument-types-function-prototypes">Specifying the required argument types (function prototypes)</h3>
 <p>It is possible to specify the required argument types of functions exported from
-DLLs by setting the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> attribute.</p>
-<p><a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> must be a sequence of C data types (the <code class="xref py function docutils literal">printf</code> function is
+DLLs by setting the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> attribute.</p>
+<p><a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> must be a sequence of C data types (the <code class="xref py function docutils literal">printf</code> function is
 probably not a good example here, because it takes a variable number and
 different types of parameters depending on the format string, on the other hand
 this is quite handy to experiment with this feature):</p>
@@ -1031,8 +1031,8 @@ prototype for a C function), and tries to convert the arguments to valid types:<
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">13</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <p>If you have defined your own classes which you pass to function calls, you have
-to implement a <a class="reference internal" href="ctypes.html#py:method:ctypes._cdata.from_param"><code class="xref py method docutils literal">from_param</code></a> class method for them to be able to use them
-in the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> sequence. The <a class="reference internal" href="ctypes.html#py:method:ctypes._cdata.from_param"><code class="xref py method docutils literal">from_param</code></a> class method receives
+to implement a <a class="reference internal" href="ctypes.html#py:method:ctypes._CData.from_param"><code class="xref py method docutils literal">from_param</code></a> class method for them to be able to use them
+in the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> sequence. The <a class="reference internal" href="ctypes.html#py:method:ctypes._CData.from_param"><code class="xref py method docutils literal">from_param</code></a> class method receives
 the Python object passed to the function call, it should do a typecheck or
 whatever is needed to make sure this object is acceptable, and then return the
 object itself, its <code class="xref py attribute docutils literal">_as_parameter_</code> attribute, or whatever you want to
@@ -1042,14 +1042,14 @@ integer, string, bytes, a <a class="reference internal" href="ctypes.html#py:mod
 <a id="ctypes-return-types"></a>
 <h3 id="return-types">Return types</h3>
 <p>By default functions are assumed to return the C :c:expr:`int` type.  Other
-return types can be specified by setting the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.restype"><code class="xref py attribute docutils literal">restype</code></a> attribute of the
+return types can be specified by setting the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.restype"><code class="xref py attribute docutils literal">restype</code></a> attribute of the
 function object.</p>
 <p>The C prototype of <a href="#" class="broken-link"><code class="xref c function docutils literal">time</code></a> is <code>time_t time(time_t *)</code>. Because <a href="#" class="broken-link"><code class="xref c type docutils literal">time_t</code></a>
 might be of a different type than the default return type :c:expr:`int`, you should
 specify the <code class="xref py attribute docutils literal">restype</code> attribute:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">libc</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">time</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">restype</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c_time_t</span></span></span></pre></div>
-<p>The argument types can be specified using <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a>:</p>
+<p>The argument types can be specified using <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">libc</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">time</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">argtypes</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">POINTER</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c_time_t</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-tuple hl-python">,</span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span></span></pre></div>
 <p>To call the function with a <code>NULL</code> pointer as first argument, use <code>None</code>:</p>
@@ -1072,7 +1072,7 @@ a string pointer and a char, and returns a pointer to a string:</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">None</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <p>If you want to avoid the <a class="reference internal" href="functions.html#py:function:ord"><code class="xref py function docutils literal">ord("x")</code></a> calls above, you can set the
-<a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> attribute, and the second argument will be converted from a
+<a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> attribute, and the second argument will be converted from a
 single character Python bytes object into a C char:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; strchr.restype = c_char_p
@@ -1088,7 +1088,7 @@ None
 b'def'
 &gt;&gt;&gt;</pre></div>
 <p>You can also use a callable Python object (a function or a class for example) as
-the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.restype"><code class="xref py attribute docutils literal">restype</code></a> attribute, if the foreign function returns an integer.  The
+the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.restype"><code class="xref py attribute docutils literal">restype</code></a> attribute, if the foreign function returns an integer.  The
 callable will be called with the <em>integer</em> the C function returns, and the
 result of this call will be used as the result of your function call. This is
 useful to check for error return values and automatically raise an exception:</p>
@@ -1116,9 +1116,9 @@ useful to check for error return values and automatically raise an exception:</p
 <p><code>WinError</code> is a function which will call Windows <code>FormatMessage()</code> api to
 get the string representation of an error code, and <em>returns</em> an exception.
 <code>WinError</code> takes an optional error code parameter, if no one is used, it calls
-<a class="reference internal" href="ctypes.html#py:function:ctypes.getlasterror"><code class="xref py function docutils literal">GetLastError</code></a> to retrieve it.</p>
+<a class="reference internal" href="ctypes.html#py:function:ctypes.GetLastError"><code class="xref py function docutils literal">GetLastError</code></a> to retrieve it.</p>
 <p>Please note that a much more powerful error checking mechanism is available
-through the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.errcheck"><code class="xref py attribute docutils literal">errcheck</code></a> attribute;
+through the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.errcheck"><code class="xref py attribute docutils literal">errcheck</code></a> attribute;
 see the reference manual for details.</p>
 <a id="ctypes-passing-pointers"></a>
 <h3 id="passing-pointers-or-passing-parameters-by-reference">Passing pointers (or: passing parameters by reference)</h3>
@@ -1144,9 +1144,9 @@ object in Python itself:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <a id="ctypes-structures-unions"></a>
 <h3 id="structures-and-unions">Structures and unions</h3>
-<p>Structures and unions must derive from the <a class="reference internal" href="ctypes.html#py:class:ctypes.structure"><code class="xref py class docutils literal">Structure</code></a> and <a class="reference internal" href="ctypes.html#py:class:ctypes.union"><code class="xref py class docutils literal">Union</code></a>
+<p>Structures and unions must derive from the <a class="reference internal" href="ctypes.html#py:class:ctypes.Structure"><code class="xref py class docutils literal">Structure</code></a> and <a class="reference internal" href="ctypes.html#py:class:ctypes.Union"><code class="xref py class docutils literal">Union</code></a>
 base classes which are defined in the <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> module. Each subclass must
-define a <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> attribute.  <code class="xref py attribute docutils literal">_fields_</code> must be a list of
+define a <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> attribute.  <code class="xref py attribute docutils literal">_fields_</code> must be a list of
 <em>2-tuples</em>, containing a <em>field name</em> and a <em>field type</em>.</p>
 <p>The field type must be a <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> type like <a class="reference internal" href="ctypes.html#py:class:ctypes.c_int"><code class="xref py class docutils literal">c_int</code></a>, or any other
 derived <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> type: structure, union, array, pointer.</p>
@@ -1190,7 +1190,7 @@ itself contain other structures by using a structure as a field type.</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">r</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">RECT</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Field <a class="reference internal" href="../glossary.html#term-descriptor"><span class="xref std std-term">descriptor</span></a>s can be retrieved from the <em>class</em>, they are useful
 for debugging because they can provide useful information.
-See <a class="reference internal" href="ctypes.html#py:class:ctypes.cfield"><code class="xref py class docutils literal">CField</code></a>:</p>
+See <a class="reference internal" href="ctypes.html#py:class:ctypes.CField"><code class="xref py class docutils literal">CField</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">POINT</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">x</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ctypes</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">CField</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">x<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">type</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c_int</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ofs</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">size</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span>
@@ -1208,22 +1208,22 @@ structures with bit-fields should always be passed to functions by pointer.</p>
 <h3 id="structure-union-layout-alignment-and-byte-order">Structure/union layout, alignment and byte order</h3>
 <p>By default, Structure and Union fields are laid out in the same way the C
 compiler does it.  It is possible to override this behavior entirely by specifying a
-<a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._layout_"><code class="xref py attribute docutils literal">_layout_</code></a> class attribute in the subclass definition; see
+<a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._layout_"><code class="xref py attribute docutils literal">_layout_</code></a> class attribute in the subclass definition; see
 the attribute documentation for details.</p>
 <p>It is possible to specify the maximum alignment for the fields and/or for the
-structure itself by setting the class attributes <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._pack_"><code class="xref py attribute docutils literal">_pack_</code></a>
-and/or <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._align_"><code class="xref py attribute docutils literal">_align_</code></a>, respectively.
+structure itself by setting the class attributes <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._pack_"><code class="xref py attribute docutils literal">_pack_</code></a>
+and/or <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._align_"><code class="xref py attribute docutils literal">_align_</code></a>, respectively.
 See the attribute documentation for details.</p>
 <p><a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> uses the native byte order for Structures and Unions.  To build
 structures with non-native byte order, you can use one of the
-<a class="reference internal" href="ctypes.html#py:class:ctypes.bigendianstructure"><code class="xref py class docutils literal">BigEndianStructure</code></a>, <a class="reference internal" href="ctypes.html#py:class:ctypes.littleendianstructure"><code class="xref py class docutils literal">LittleEndianStructure</code></a>,
-<a class="reference internal" href="ctypes.html#py:class:ctypes.bigendianunion"><code class="xref py class docutils literal">BigEndianUnion</code></a>, and <a class="reference internal" href="ctypes.html#py:class:ctypes.littleendianunion"><code class="xref py class docutils literal">LittleEndianUnion</code></a> base classes.  These
+<a class="reference internal" href="ctypes.html#py:class:ctypes.BigEndianStructure"><code class="xref py class docutils literal">BigEndianStructure</code></a>, <a class="reference internal" href="ctypes.html#py:class:ctypes.LittleEndianStructure"><code class="xref py class docutils literal">LittleEndianStructure</code></a>,
+<a class="reference internal" href="ctypes.html#py:class:ctypes.BigEndianUnion"><code class="xref py class docutils literal">BigEndianUnion</code></a>, and <a class="reference internal" href="ctypes.html#py:class:ctypes.LittleEndianUnion"><code class="xref py class docutils literal">LittleEndianUnion</code></a> base classes.  These
 classes cannot contain pointer fields.</p>
 <a id="ctypes-bit-fields-in-structures-unions"></a>
 <h3 id="bit-fields-in-structures-and-unions">Bit fields in structures and unions</h3>
 <p>It is possible to create structures and unions containing bit fields. Bit fields
 are only possible for integer fields, the bit width is specified as the third
-item in the <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> tuples:</p>
+item in the <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> tuples:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Int</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Structure</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">_fields_</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">first_16<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c_int</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">16</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span></span></span>
@@ -1237,7 +1237,7 @@ item in the <a class="reference internal" href="ctypes.html#py:attribute:ctypes.
 defined as a C standard; their implementation is compiler-specific.
 By default, Python will attempt to match the behavior of a "native" compiler
 for the current platform.
-See the <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._layout_"><code class="xref py attribute docutils literal">_layout_</code></a> attribute for details on the default
+See the <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._layout_"><code class="xref py attribute docutils literal">_layout_</code></a> attribute for details on the default
 behavior and how to change it.</p>
 <a id="ctypes-arrays"></a>
 <h3 id="arrays">Arrays</h3>
@@ -1288,7 +1288,7 @@ initialized to zeros.</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">c_int</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">42</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pi</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pointer</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
-<p>Pointer instances have a <a class="reference internal" href="ctypes.html#py:attribute:ctypes._pointer.contents"><code class="xref py attribute docutils literal">contents</code></a> attribute which
+<p>Pointer instances have a <a class="reference internal" href="ctypes.html#py:attribute:ctypes._Pointer.contents"><code class="xref py attribute docutils literal">contents</code></a> attribute which
 returns the object to which the pointer points, the <code>i</code> object above:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pi</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">contents</span></span></span>
@@ -1330,7 +1330,7 @@ and you <em>know</em> that the pointer actually points to an array instead of a 
 item.</p>
 <p>Behind the scenes, the <a class="reference internal" href="ctypes.html#py:function:ctypes.pointer"><code class="xref py function docutils literal">pointer</code></a> function does more than simply create
 pointer instances, it has to create pointer <em>types</em> first. This is done with the
-<a class="reference internal" href="ctypes.html#py:function:ctypes.pointer"><code class="xref py function docutils literal">POINTER</code></a> function, which accepts any <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> type, and returns a
+<a class="reference internal" href="ctypes.html#py:function:ctypes.POINTER"><code class="xref py function docutils literal">POINTER</code></a> function, which accepts any <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> type, and returns a
 new type:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">PI</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">POINTER</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c_int</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1378,7 +1378,7 @@ In ctypes, reads and writes to a single object concurrently is safe, but not acr
 </blockquote>
 <p>In the above, it's only safe for one object to read and write to the address at once if the GIL is disabled.
 So, <code>pointer_a</code> can be shared and written to across multiple threads, but only if <code>pointer_b</code>
-is not also attempting to do the same. If this is an issue, consider using a <a class="reference internal" href="threading.html#py:class:threading.lock"><code class="xref py class docutils literal">threading.Lock</code></a>
+is not also attempting to do the same. If this is an issue, consider using a <a class="reference internal" href="threading.html#py:class:threading.Lock"><code class="xref py class docutils literal">threading.Lock</code></a>
 to synchronize access to memory:</p>
 <blockquote>
 <div class="highlight-pycon notranslate">
@@ -1396,7 +1396,7 @@ to synchronize access to memory:</p>
 <a id="ctypes-type-conversions"></a>
 <h3 id="type-conversions">Type conversions</h3>
 <p>Usually, ctypes does strict type checking.  This means, if you have
-<code>POINTER(c_int)</code> in the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> list of a function or as the type of
+<code>POINTER(c_int)</code> in the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> list of a function or as the type of
 a member field in a structure definition, only instances of exactly the same
 type are accepted.  There are some exceptions to this rule, where ctypes accepts
 other objects.  For example, you can pass compatible array instances instead of
@@ -1416,7 +1416,7 @@ pointer types.  So, for <code>POINTER(c_int)</code>, ctypes accepts an array of 
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <p>In addition, if a function argument is explicitly declared to be a pointer type
-(such as <code>POINTER(c_int)</code>) in <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a>, an object of the pointed
+(such as <code>POINTER(c_int)</code>) in <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a>, an object of the pointed
 type (<code>c_int</code> in this case) can be passed to the function.  ctypes will apply
 the required <a class="reference internal" href="ctypes.html#py:function:ctypes.byref"><code class="xref py function docutils literal">byref</code></a> conversion in this case automatically.</p>
 <p>To set a POINTER type field to <code>NULL</code>, you can assign <code>None</code>:</p>
@@ -1479,7 +1479,7 @@ work:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <p>because the new <code>class cell</code> is not available in the class statement itself.
 In <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a>, we can define the <code>cell</code> class and set the
-<a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> attribute later, after the class statement:</p>
+<a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> attribute later, after the class statement:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">ctypes</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-constant hl-language hl-import-all hl-python">*</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">cell</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Structure</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -1511,8 +1511,8 @@ These are sometimes called <em>callback functions</em>.</p>
 <p>First, you must create a class for the callback function. The class knows the
 calling convention, the return type, and the number and types of arguments this
 function will receive.</p>
-<p>The <a class="reference internal" href="ctypes.html#py:function:ctypes.cfunctype"><code class="xref py function docutils literal">CFUNCTYPE</code></a> factory function creates types for callback functions
-using the <code>cdecl</code> calling convention. On Windows, the <a class="reference internal" href="ctypes.html#py:function:ctypes.winfunctype"><code class="xref py function docutils literal">WINFUNCTYPE</code></a>
+<p>The <a class="reference internal" href="ctypes.html#py:function:ctypes.CFUNCTYPE"><code class="xref py function docutils literal">CFUNCTYPE</code></a> factory function creates types for callback functions
+using the <code>cdecl</code> calling convention. On Windows, the <a class="reference internal" href="ctypes.html#py:function:ctypes.WINFUNCTYPE"><code class="xref py function docutils literal">WINFUNCTYPE</code></a>
 factory function creates types for callback functions using the <code>stdcall</code>
 calling convention.</p>
 <p>Both of these factory functions are called with the result type as first
@@ -1594,7 +1594,7 @@ write:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Make sure you keep references to <a class="reference internal" href="ctypes.html#py:function:ctypes.cfunctype"><code class="xref py function docutils literal">CFUNCTYPE</code></a> objects as long as they
+<p>Make sure you keep references to <a class="reference internal" href="ctypes.html#py:function:ctypes.CFUNCTYPE"><code class="xref py function docutils literal">CFUNCTYPE</code></a> objects as long as they
 are used from C code. <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> doesn't, and if you don't, they may be
 garbage collected, crashing your program when a callback is made.</p>
 <p>Also, note that if the callback function is called in a thread created
@@ -1607,9 +1607,9 @@ those calls are made from the same C thread.</p>
 <a id="ctypes-accessing-values-exported-from-dlls"></a>
 <h3 id="accessing-values-exported-from-dlls">Accessing values exported from dlls</h3>
 <p>Some shared libraries not only export functions, they also export variables. An
-example in the Python library itself is the <a class="reference internal" href="../c-api/apiabiversion.html#c:member:py_version"><code class="xref c member docutils literal">Py_Version</code></a>, Python
+example in the Python library itself is the <a class="reference internal" href="../c-api/apiabiversion.html#c:member:Py_Version"><code class="xref c member docutils literal">Py_Version</code></a>, Python
 runtime version number encoded in a single constant integer.</p>
-<p><a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> can access values like this with the <a class="reference internal" href="ctypes.html#py:method:ctypes._cdata.in_dll"><code class="xref py method docutils literal">in_dll</code></a> class methods of
+<p><a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> can access values like this with the <a class="reference internal" href="ctypes.html#py:method:ctypes._CData.in_dll"><code class="xref py method docutils literal">in_dll</code></a> class methods of
 the type.  <em>pythonapi</em> is a predefined symbol giving access to the Python C
 api:</p>
 <div class="highlight hl-code"><pre>
@@ -1617,7 +1617,7 @@ api:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">hex</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">version</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">value</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-hexadecimal hl-python"><span class="hl-punctuation hl-definition hl-numeric hl-base hl-python">0x</span>30c00a0</span></span></pre></div>
 <p>An extended example which also demonstrates the use of pointers accesses the
-<a class="reference internal" href="../c-api/import.html#c:member:pyimport_frozenmodules"><code class="xref c member docutils literal">PyImport_FrozenModules</code></a> pointer exported by Python.</p>
+<a class="reference internal" href="../c-api/import.html#c:member:PyImport_FrozenModules"><code class="xref c member docutils literal">PyImport_FrozenModules</code></a> pointer exported by Python.</p>
 <p>Quoting the docs for that value:</p>
 <blockquote>
 <p>This pointer is initialized to point to an array of <a class="reference internal" href="../c-api/import.html#c:struct:_frozen"><code class="xref c struct docutils literal">_frozen</code></a>
@@ -1728,7 +1728,7 @@ constructs a new Python object each time!</p>
 existing ctypes object.  The function takes the object as first argument, and
 the requested size in bytes as the second argument.  The memory block cannot be
 made smaller than the natural memory block specified by the objects type, a
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised if this is tried:</p>
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised if this is tried:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">short_array</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c_short</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">sizeof</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">short_array</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1838,13 +1838,13 @@ For example, on glibc-based Linux, the return may look like:</p>
 <p>There are several ways to load shared libraries into the Python process.  One
 way is to instantiate one of the following classes:</p>
 <dl class="py class">
-  <dt id="py:class:ctypes.cdll"><em class="property">class</em> <code class="sig-name">CDLL(name, mode=DEFAULT_MODE, handle=None, use_errno=False, use_last_error=False, winmode=None)</code></dt>
+  <dt id="py:class:ctypes.CDLL"><em class="property">class</em> <code class="sig-name">CDLL(name, mode=DEFAULT_MODE, handle=None, use_errno=False, use_last_error=False, winmode=None)</code></dt>
   <dd><p>Instances of this class represent loaded shared libraries. Functions in these
 libraries use the standard C calling convention, and are assumed to return
 :c:expr:`int`.</p>
-<p>On Windows creating a <a class="reference internal" href="ctypes.html#py:class:ctypes.cdll"><code class="xref py class docutils literal">CDLL</code></a> instance may fail even if the DLL name
+<p>On Windows creating a <a class="reference internal" href="ctypes.html#py:class:ctypes.CDLL"><code class="xref py class docutils literal">CDLL</code></a> instance may fail even if the DLL name
 exists. When a dependent DLL of the loaded DLL is not found, a
-<a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> error is raised with the message <em>"[WinError 126] The
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> error is raised with the message <em>"[WinError 126] The
 specified module could not be found".</em> This error message does not contain
 the name of the missing DLL because the Windows API does not return this
 information making this error hard to diagnose. To resolve this error and
@@ -1863,21 +1863,21 @@ tracing tools.</p>
 – A tool to find DLL dependents.</p>
 </div>
 <dl class="py class">
-  <dt id="py:class:ctypes.oledll"><em class="property">class</em> <code class="sig-name">OleDLL(name, mode=DEFAULT_MODE, handle=None, use_errno=False, use_last_error=False, winmode=None)</code></dt>
+  <dt id="py:class:ctypes.OleDLL"><em class="property">class</em> <code class="sig-name">OleDLL(name, mode=DEFAULT_MODE, handle=None, use_errno=False, use_last_error=False, winmode=None)</code></dt>
   <dd><p>Instances of this class represent loaded shared libraries,
 functions in these libraries use the <code>stdcall</code> calling convention, and are
-assumed to return the windows specific <a class="reference internal" href="ctypes.html#py:class:ctypes.hresult"><code class="xref py class docutils literal">HRESULT</code></a> code.  <a class="reference internal" href="ctypes.html#py:class:ctypes.hresult"><code class="xref py class docutils literal">HRESULT</code></a>
+assumed to return the windows specific <a class="reference internal" href="ctypes.html#py:class:ctypes.HRESULT"><code class="xref py class docutils literal">HRESULT</code></a> code.  <a class="reference internal" href="ctypes.html#py:class:ctypes.HRESULT"><code class="xref py class docutils literal">HRESULT</code></a>
 values contain information specifying whether the function call failed or
 succeeded, together with additional error code.  If the return value signals a
-failure, an <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py class docutils literal">OSError</code></a> is automatically raised.</p>
+failure, an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py class docutils literal">OSError</code></a> is automatically raised.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Windows</pre>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p><a class="reference internal" href="exceptions.html#py:exception:windowserror"><code class="xref py exception docutils literal">WindowsError</code></a> used to be raised,
-which is now an alias of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+<p><a class="reference internal" href="exceptions.html#py:exception:WindowsError"><code class="xref py exception docutils literal">WindowsError</code></a> used to be raised,
+which is now an alias of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
@@ -1886,7 +1886,7 @@ which is now an alias of <a class="reference internal" href="exceptions.html#py:
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.windll"><em class="property">class</em> <code class="sig-name">WinDLL(name, mode=DEFAULT_MODE, handle=None, use_errno=False, use_last_error=False, winmode=None)</code></dt>
+  <dt id="py:class:ctypes.WinDLL"><em class="property">class</em> <code class="sig-name">WinDLL(name, mode=DEFAULT_MODE, handle=None, use_errno=False, use_last_error=False, winmode=None)</code></dt>
   <dd><p>Instances of this class represent loaded shared libraries,
 functions in these libraries use the <code>stdcall</code> calling convention, and are
 assumed to return :c:expr:`int` by default.</p>
@@ -1903,8 +1903,8 @@ assumed to return :c:expr:`int` by default.</p>
 <p>The Python <a class="reference internal" href="../glossary.html#term-global-interpreter-lock"><span class="xref std std-term">global interpreter lock</span></a> is released before calling any
 function exported by these libraries, and reacquired afterwards.</p>
 <dl class="py class">
-  <dt id="py:class:ctypes.pydll"><em class="property">class</em> <code class="sig-name">PyDLL(name, mode=DEFAULT_MODE, handle=None)</code></dt>
-  <dd><p>Instances of this class behave like <a class="reference internal" href="ctypes.html#py:class:ctypes.cdll"><code class="xref py class docutils literal">CDLL</code></a> instances, except that the
+  <dt id="py:class:ctypes.PyDLL"><em class="property">class</em> <code class="sig-name">PyDLL(name, mode=DEFAULT_MODE, handle=None)</code></dt>
+  <dd><p>Instances of this class behave like <a class="reference internal" href="ctypes.html#py:class:ctypes.CDLL"><code class="xref py class docutils literal">CDLL</code></a> instances, except that the
 Python GIL is <em>not</em> released during the function call, and after the function
 execution the Python error flag is checked. If the error flag is set, a Python
 exception is raised.</p>
@@ -1935,7 +1935,7 @@ copy, the same happens immediately after the function call.</p>
 copy, and the function <a class="reference internal" href="ctypes.html#py:function:ctypes.set_errno"><code class="xref py function docutils literal">ctypes.set_errno</code></a> changes the ctypes private copy
 to a new value and returns the former value.</p>
 <p>The <em>use_last_error</em> parameter, when set to true, enables the same mechanism for
-the Windows error code which is managed by the <a class="reference internal" href="ctypes.html#py:function:ctypes.getlasterror"><code class="xref py function docutils literal">GetLastError</code></a> and
+the Windows error code which is managed by the <a class="reference internal" href="ctypes.html#py:function:ctypes.GetLastError"><code class="xref py function docutils literal">GetLastError</code></a> and
 <code class="xref py function docutils literal">SetLastError</code> Windows API functions; <a class="reference internal" href="ctypes.html#py:function:ctypes.get_last_error"><code class="xref py function docutils literal">ctypes.get_last_error</code></a> and
 <a class="reference internal" href="ctypes.html#py:function:ctypes.set_last_error"><code class="xref py function docutils literal">ctypes.set_last_error</code></a> are used to request and change the ctypes private
 copy of the windows error code.</p>
@@ -1983,28 +1983,28 @@ accessing it through an index returns a new object each time:</p>
 <p>The following public attributes are available, their name starts with an
 underscore to not clash with exported function names:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.pydll._handle"><code class="sig-name">PyDLL._handle</code></dt>
+  <dt id="py:attribute:ctypes.PyDLL._handle"><code class="sig-name">PyDLL._handle</code></dt>
   <dd><p>The system handle used to access the library.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.pydll._name"><code class="sig-name">PyDLL._name</code></dt>
+  <dt id="py:attribute:ctypes.PyDLL._name"><code class="sig-name">PyDLL._name</code></dt>
   <dd><p>The name of the library passed in the constructor.</p>
 </dd>
 </dl>
 <p>Shared libraries can also be loaded by using one of the prefabricated objects,
-which are instances of the <a class="reference internal" href="ctypes.html#py:class:ctypes.libraryloader"><code class="xref py class docutils literal">LibraryLoader</code></a> class, either by calling the
-<a class="reference internal" href="ctypes.html#py:method:ctypes.libraryloader.loadlibrary"><code class="xref py method docutils literal">LoadLibrary</code></a> method, or by retrieving the library as
+which are instances of the <a class="reference internal" href="ctypes.html#py:class:ctypes.LibraryLoader"><code class="xref py class docutils literal">LibraryLoader</code></a> class, either by calling the
+<a class="reference internal" href="ctypes.html#py:method:ctypes.LibraryLoader.LoadLibrary"><code class="xref py method docutils literal">LoadLibrary</code></a> method, or by retrieving the library as
 attribute of the loader instance.</p>
 <dl class="py class">
-  <dt id="py:class:ctypes.libraryloader"><em class="property">class</em> <code class="sig-name">LibraryLoader(dlltype)</code></dt>
+  <dt id="py:class:ctypes.LibraryLoader"><em class="property">class</em> <code class="sig-name">LibraryLoader(dlltype)</code></dt>
   <dd><p>Class which loads shared libraries.  <em>dlltype</em> should be one of the
-<a class="reference internal" href="ctypes.html#py:class:ctypes.cdll"><code class="xref py class docutils literal">CDLL</code></a>, <a class="reference internal" href="ctypes.html#py:class:ctypes.pydll"><code class="xref py class docutils literal">PyDLL</code></a>, <a class="reference internal" href="ctypes.html#py:class:ctypes.windll"><code class="xref py class docutils literal">WinDLL</code></a>, or <a class="reference internal" href="ctypes.html#py:class:ctypes.oledll"><code class="xref py class docutils literal">OleDLL</code></a> types.</p>
+<a class="reference internal" href="ctypes.html#py:class:ctypes.CDLL"><code class="xref py class docutils literal">CDLL</code></a>, <a class="reference internal" href="ctypes.html#py:class:ctypes.PyDLL"><code class="xref py class docutils literal">PyDLL</code></a>, <a class="reference internal" href="ctypes.html#py:class:ctypes.WinDLL"><code class="xref py class docutils literal">WinDLL</code></a>, or <a class="reference internal" href="ctypes.html#py:class:ctypes.OleDLL"><code class="xref py class docutils literal">OleDLL</code></a> types.</p>
 <p><code class="xref py method docutils literal">__getattr__</code> has special behavior: It allows loading a shared library by
 accessing it as attribute of a library loader instance.  The result is cached,
 so repeated attribute accesses return the same library each time.</p>
 <dl class="py method">
-  <dt id="py:method:ctypes.libraryloader.loadlibrary"><code class="sig-name">LoadLibrary(name)</code></dt>
+  <dt id="py:method:ctypes.LibraryLoader.LoadLibrary"><code class="sig-name">LoadLibrary(name)</code></dt>
   <dd><p>Load a shared library into the process and return it.  This method always
 returns a new instance of the library.</p>
 </dd>
@@ -2014,12 +2014,12 @@ returns a new instance of the library.</p>
 <p>These prefabricated library loaders are available:</p>
 <dl class="py data">
   <dt><code class="sig-name">cdll</code></dt>
-  <dd><p>Creates <a class="reference internal" href="ctypes.html#py:class:ctypes.cdll"><code class="xref py class docutils literal">CDLL</code></a> instances.</p>
+  <dd><p>Creates <a class="reference internal" href="ctypes.html#py:class:ctypes.CDLL"><code class="xref py class docutils literal">CDLL</code></a> instances.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt><code class="sig-name">windll</code></dt>
-  <dd><p>Creates <a class="reference internal" href="ctypes.html#py:class:ctypes.windll"><code class="xref py class docutils literal">WinDLL</code></a> instances.</p>
+  <dd><p>Creates <a class="reference internal" href="ctypes.html#py:class:ctypes.WinDLL"><code class="xref py class docutils literal">WinDLL</code></a> instances.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Windows</pre>
@@ -2028,7 +2028,7 @@ returns a new instance of the library.</p>
 </dl>
 <dl class="py data">
   <dt><code class="sig-name">oledll</code></dt>
-  <dd><p>Creates <a class="reference internal" href="ctypes.html#py:class:ctypes.oledll"><code class="xref py class docutils literal">OleDLL</code></a> instances.</p>
+  <dd><p>Creates <a class="reference internal" href="ctypes.html#py:class:ctypes.OleDLL"><code class="xref py class docutils literal">OleDLL</code></a> instances.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Windows</pre>
@@ -2037,14 +2037,14 @@ returns a new instance of the library.</p>
 </dl>
 <dl class="py data">
   <dt><code class="sig-name">pydll</code></dt>
-  <dd><p>Creates <a class="reference internal" href="ctypes.html#py:class:ctypes.pydll"><code class="xref py class docutils literal">PyDLL</code></a> instances.</p>
+  <dd><p>Creates <a class="reference internal" href="ctypes.html#py:class:ctypes.PyDLL"><code class="xref py class docutils literal">PyDLL</code></a> instances.</p>
 </dd>
 </dl>
 <p>For accessing the C Python api directly, a ready-to-use Python shared library
 object is available:</p>
 <dl class="py data">
   <dt><code class="sig-name">pythonapi</code></dt>
-  <dd><p>An instance of <a class="reference internal" href="ctypes.html#py:class:ctypes.pydll"><code class="xref py class docutils literal">PyDLL</code></a> that exposes Python C API functions as
+  <dd><p>An instance of <a class="reference internal" href="ctypes.html#py:class:ctypes.PyDLL"><code class="xref py class docutils literal">PyDLL</code></a> that exposes Python C API functions as
 attributes.  Note that all these functions are assumed to return C
 :c:expr:`int`, which is of course not always the truth, so you have to assign
 the correct <code class="xref py attribute docutils literal">restype</code> attribute to use these functions.</p>
@@ -2081,7 +2081,7 @@ attributes of loaded shared libraries.  The function objects created in this way
 by default accept any number of arguments, accept any ctypes data instances as
 arguments, and return the default result type specified by the library loader.</p>
 <p>They are instances of a private local class <code class="xref py class docutils literal">_FuncPtr</code> (not exposed
-in <code class="xref py module docutils literal">ctypes</code>) which inherits from the private <a class="reference internal" href="ctypes.html#py:class:ctypes._cfuncptr"><code class="xref py class docutils literal">_CFuncPtr</code></a> class:</p>
+in <code class="xref py module docutils literal">ctypes</code>) which inherits from the private <a class="reference internal" href="ctypes.html#py:class:ctypes._CFuncPtr"><code class="xref py class docutils literal">_CFuncPtr</code></a> class:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; import ctypes
 &gt;&gt;&gt; lib = ctypes.CDLL(None)
@@ -2090,14 +2090,14 @@ True
 &gt;&gt;&gt; lib._FuncPtr is ctypes._CFuncPtr
 False</pre></div>
 <dl class="py class">
-  <dt id="py:class:ctypes._cfuncptr"><em class="property">class</em> <code class="sig-name">_CFuncPtr</code></dt>
+  <dt id="py:class:ctypes._CFuncPtr"><em class="property">class</em> <code class="sig-name">_CFuncPtr</code></dt>
   <dd><p>Base class for C callable foreign functions.</p>
 <p>Instances of foreign functions are also C compatible data types; they
 represent C function pointers.</p>
 <p>This behavior can be customized by assigning to special attributes of the
 foreign function object.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._cfuncptr.restype"><code class="sig-name">restype</code></dt>
+  <dt id="py:attribute:ctypes._CFuncPtr.restype"><code class="sig-name">restype</code></dt>
   <dd><p>Assign a ctypes type to specify the result type of the foreign function.
 Use <code>None</code> for :c:expr:`void`, a function not returning anything.</p>
 <p>It is possible to assign a callable Python object that is not a ctypes
@@ -2105,30 +2105,30 @@ type, in this case the function is assumed to return a C :c:expr:`int`, and
 the callable will be called with this integer, allowing further
 processing or error checking.  Using this is deprecated, for more flexible
 post processing or error checking use a ctypes data type as
-<code class="xref py attribute docutils literal">restype</code> and assign a callable to the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.errcheck"><code class="xref py attribute docutils literal">errcheck</code></a> attribute.</p>
+<code class="xref py attribute docutils literal">restype</code> and assign a callable to the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.errcheck"><code class="xref py attribute docutils literal">errcheck</code></a> attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._cfuncptr.argtypes"><code class="sig-name">argtypes</code></dt>
+  <dt id="py:attribute:ctypes._CFuncPtr.argtypes"><code class="sig-name">argtypes</code></dt>
   <dd><p>Assign a tuple of ctypes types to specify the argument types that the
 function accepts.  Functions using the <code>stdcall</code> calling convention can
 only be called with the same number of arguments as the length of this
 tuple; functions using the C calling convention accept additional,
 unspecified arguments as well.</p>
 <p>When a foreign function is called, each actual argument is passed to the
-<a class="reference internal" href="ctypes.html#py:method:ctypes._cdata.from_param"><code class="xref py method docutils literal">from_param</code></a> class method of the items in the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a>
+<a class="reference internal" href="ctypes.html#py:method:ctypes._CData.from_param"><code class="xref py method docutils literal">from_param</code></a> class method of the items in the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a>
 tuple, this method allows adapting the actual argument to an object that
 the foreign function accepts.  For example, a <a class="reference internal" href="ctypes.html#py:class:ctypes.c_char_p"><code class="xref py class docutils literal">c_char_p</code></a> item in
-the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> tuple will convert a string passed as argument into
+the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> tuple will convert a string passed as argument into
 a bytes object using ctypes conversion rules.</p>
 <p>New: It is now possible to put items in argtypes which are not ctypes
-types, but each item must have a <a class="reference internal" href="ctypes.html#py:method:ctypes._cdata.from_param"><code class="xref py method docutils literal">from_param</code></a> method which returns a
+types, but each item must have a <a class="reference internal" href="ctypes.html#py:method:ctypes._CData.from_param"><code class="xref py method docutils literal">from_param</code></a> method which returns a
 value usable as argument (integer, string, ctypes instance).  This allows
 defining adapters that can adapt custom objects as function parameters.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._cfuncptr.errcheck"><code class="sig-name">errcheck</code></dt>
+  <dt id="py:attribute:ctypes._CFuncPtr.errcheck"><code class="sig-name">errcheck</code></dt>
   <dd><p>Assign a Python function or another callable to this attribute. The
 callable will be called with three or more arguments:</p>
 <dl class="py function">
@@ -2178,7 +2178,7 @@ type and the argument types of the function, and can be used as decorator
 factories, and as such, be applied to functions through the <code>@wrapper</code> syntax.
 See <a href="ctypes.html#ctypes-callback-functions">Callback functions</a> for examples.</p>
 <dl class="py function">
-  <dt id="py:function:ctypes.cfunctype"><code class="sig-name">CFUNCTYPE(restype, *argtypes, use_errno=False, use_last_error=False)</code></dt>
+  <dt id="py:function:ctypes.CFUNCTYPE"><code class="sig-name">CFUNCTYPE(restype, *argtypes, use_errno=False, use_last_error=False)</code></dt>
   <dd><p>The returned function prototype creates functions that use the standard C
 calling convention.  The function will release the GIL during the call.  If
 <em>use_errno</em> is set to true, the ctypes private copy of the system
@@ -2188,7 +2188,7 @@ code.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.winfunctype"><code class="sig-name">WINFUNCTYPE(restype, *argtypes, use_errno=False, use_last_error=False)</code></dt>
+  <dt id="py:function:ctypes.WINFUNCTYPE"><code class="sig-name">WINFUNCTYPE(restype, *argtypes, use_errno=False, use_last_error=False)</code></dt>
   <dd><p>The returned function prototype creates functions that use the
 <code>stdcall</code> calling convention.  The function will
 release the GIL during the call.  <em>use_errno</em> and <em>use_last_error</em> have the
@@ -2200,7 +2200,7 @@ same meaning as above.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.pyfunctype"><code class="sig-name">PYFUNCTYPE(restype, *argtypes)</code></dt>
+  <dt id="py:function:ctypes.PYFUNCTYPE"><code class="sig-name">PYFUNCTYPE(restype, *argtypes)</code></dt>
   <dd><p>The returned function prototype creates functions that use the Python calling
 convention.  The function will <em>not</em> release the GIL during the call.</p>
 </dd>
@@ -2231,8 +2231,8 @@ as small integer.  The second item is the shared library instance.</p>
 the index into the virtual function table, a small non-negative
 integer. <em>name</em> is name of the COM method. <em>iid</em> is an optional pointer to
 the interface identifier which is used in extended error reporting.</p>
-<p>If <em>iid</em> is not specified, an <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> is raised if the COM method
-call fails. If <em>iid</em> is specified, a <a class="reference internal" href="ctypes.html#py:exception:ctypes.comerror"><code class="xref py exception docutils literal">COMError</code></a> is raised
+<p>If <em>iid</em> is not specified, an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is raised if the COM method
+call fails. If <em>iid</em> is specified, a <a class="reference internal" href="ctypes.html#py:exception:ctypes.COMError"><code class="xref py exception docutils literal">COMError</code></a> is raised
 instead.</p>
 <p>COM methods use a special calling convention: They require a pointer to
 the COM interface as first argument, in addition to those parameters that
@@ -2245,7 +2245,7 @@ are specified in the <code class="xref py attribute docutils literal">argtypes</
 </dl>
 <p>The optional <em>paramflags</em> parameter creates foreign function wrappers with much
 more functionality than the features described above.</p>
-<p><em>paramflags</em> must be a tuple of the same length as <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a>.</p>
+<p><em>paramflags</em> must be a tuple of the same length as <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a>.</p>
 <p>Each item in this tuple contains further information about a parameter, it must
 be a tuple containing one, two, or three items.</p>
 <p>The first item is an integer containing a combination of direction
@@ -2308,7 +2308,7 @@ function retrieves the dimensions of a specified window by copying them into
 value if there is a single one, or a tuple containing the output parameter
 values when there are more than one, so the GetWindowRect function now returns a
 RECT instance, when called.</p>
-<p>Output parameters can be combined with the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.errcheck"><code class="xref py attribute docutils literal">errcheck</code></a> protocol to do
+<p>Output parameters can be combined with the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.errcheck"><code class="xref py attribute docutils literal">errcheck</code></a> protocol to do
 further output processing and error checking.  The win32 <code>GetWindowRect</code> api
 function returns a <code>BOOL</code> to signal success or failure, so this function could
 do the error checking, and raises an exception when the api call failed:</p>
@@ -2320,7 +2320,7 @@ do the error checking, and raises an exception when the api call failed:</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">GetWindowRect</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">errcheck</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">errcheck</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
-<p>If the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.errcheck"><code class="xref py attribute docutils literal">errcheck</code></a> function returns the argument tuple it receives
+<p>If the <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.errcheck"><code class="xref py attribute docutils literal">errcheck</code></a> function returns the argument tuple it receives
 unchanged, <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> continues the normal processing it does on the output
 parameters.  If you want to return a tuple of window coordinates instead of a
 <code>RECT</code> instance, you can retrieve the fields in the function and return them
@@ -2365,7 +2365,7 @@ It behaves similar to <code>pointer(obj)</code>, but the construction is a lot f
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.copycompointer"><code class="sig-name">CopyComPointer(src, dst)</code></dt>
+  <dt id="py:function:ctypes.CopyComPointer"><code class="sig-name">CopyComPointer(src, dst)</code></dt>
   <dd><p>Copies a COM pointer from <em>src</em> to <em>dst</em> and returns the Windows specific
 <code class="xref c type docutils literal">HRESULT</code> value.</p>
 <p>If <em>src</em> is not <code>NULL</code>, its <code>AddRef</code> method is called, incrementing the
@@ -2443,7 +2443,7 @@ a ctypes array of <a class="reference internal" href="ctypes.html#py:class:ctype
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.dllcanunloadnow"><code class="sig-name">DllCanUnloadNow()</code></dt>
+  <dt id="py:function:ctypes.DllCanUnloadNow"><code class="sig-name">DllCanUnloadNow()</code></dt>
   <dd><p>This function is a hook which allows implementing in-process
 COM servers with ctypes.  It is called from the DllCanUnloadNow function that
 the _ctypes extension dll exports.</p>
@@ -2454,7 +2454,7 @@ the _ctypes extension dll exports.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.dllgetclassobject"><code class="sig-name">DllGetClassObject()</code></dt>
+  <dt id="py:function:ctypes.DllGetClassObject"><code class="sig-name">DllGetClassObject()</code></dt>
   <dd><p>This function is a hook which allows implementing in-process
 COM servers with ctypes.  It is called from the DllGetClassObject function
 that the <code>_ctypes</code> extension dll exports.</p>
@@ -2491,7 +2491,7 @@ function in the same library that allocated the memory.</p>
   <dt id="py:function:ctypes.util.dllist"><code class="sig-name">dllist()</code></dt>
   <dd><p>Try to provide a list of paths of the shared libraries loaded into the current
 process.  These paths are not normalized or processed in any way.  The function
-can raise <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> if the underlying platform APIs fail.
+can raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the underlying platform APIs fail.
 The exact functionality is system dependent.</p>
 <p>On most platforms, the first element of the list represents the current
 executable file. It may be an empty string.</p>
@@ -2505,10 +2505,10 @@ executable file. It may be an empty string.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.formaterror"><code class="sig-name">FormatError([code])</code></dt>
+  <dt id="py:function:ctypes.FormatError"><code class="sig-name">FormatError([code])</code></dt>
   <dd><p>Returns a textual description of the error code <em>code</em>.  If no error code is
 specified, the last error code is used by calling the Windows API function
-<a class="reference internal" href="ctypes.html#py:function:ctypes.getlasterror"><code class="xref py function docutils literal">GetLastError</code></a>.</p>
+<a class="reference internal" href="ctypes.html#py:function:ctypes.GetLastError"><code class="xref py function docutils literal">GetLastError</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Windows</pre>
@@ -2516,7 +2516,7 @@ specified, the last error code is used by calling the Windows API function
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.getlasterror"><code class="sig-name">GetLastError()</code></dt>
+  <dt id="py:function:ctypes.GetLastError"><code class="sig-name">GetLastError()</code></dt>
   <dd><p>Returns the last error code set by Windows in the calling thread.
 This function calls the Windows <code>GetLastError()</code> function directly,
 it does not return the ctypes-private copy of the error code.</p>
@@ -2565,7 +2565,7 @@ specifying an address, or a ctypes instance.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.pointer"><code class="sig-name">POINTER(type, /)</code></dt>
+  <dt id="py:function:ctypes.POINTER"><code class="sig-name">POINTER(type, /)</code></dt>
   <dd><p>Create or return a ctypes pointer type. Pointer types are cached and
 reused internally, so calling this function repeatedly is cheap.
 <em>type</em> must be a ctypes type.</p>
@@ -2642,10 +2642,10 @@ to be zero-terminated.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.winerror"><code class="sig-name">WinError(code=None, descr=None)</code></dt>
-  <dd><p>Creates an instance of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.  If <em>code</em> is not specified,
-<a class="reference internal" href="ctypes.html#py:function:ctypes.getlasterror"><code class="xref py function docutils literal">GetLastError</code></a> is called to determine the error code. If <em>descr</em> is not
-specified, <a class="reference internal" href="ctypes.html#py:function:ctypes.formaterror"><code class="xref py function docutils literal">FormatError</code></a> is called to get a textual description of the
+  <dt id="py:function:ctypes.WinError"><code class="sig-name">WinError(code=None, descr=None)</code></dt>
+  <dd><p>Creates an instance of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.  If <em>code</em> is not specified,
+<a class="reference internal" href="ctypes.html#py:function:ctypes.GetLastError"><code class="xref py function docutils literal">GetLastError</code></a> is called to determine the error code. If <em>descr</em> is not
+specified, <a class="reference internal" href="ctypes.html#py:function:ctypes.FormatError"><code class="xref py function docutils literal">FormatError</code></a> is called to get a textual description of the
 error.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -2653,8 +2653,8 @@ error.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>An instance of <a class="reference internal" href="exceptions.html#py:exception:windowserror"><code class="xref py exception docutils literal">WindowsError</code></a> used to be created, which is now an
-alias of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+<p>An instance of <a class="reference internal" href="exceptions.html#py:exception:WindowsError"><code class="xref py exception docutils literal">WindowsError</code></a> used to be created, which is now an
+alias of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -2682,7 +2682,7 @@ object.)</p>
 difference of not making a copy of the specified memory.
 It is a semantically equivalent (but more efficient) alternative to
 <code>memoryview((c_byte * size).from_address(ptr))</code>.
-(While <a class="reference internal" href="ctypes.html#py:method:ctypes._cdata.from_address"><code class="xref py method docutils literal">from_address</code></a> only takes integers, <em>ptr</em> can also
+(While <a class="reference internal" href="ctypes.html#py:method:ctypes._CData.from_address"><code class="xref py method docutils literal">from_address</code></a> only takes integers, <em>ptr</em> can also
 be given as a <a href="#" class="broken-link"><code class="xref py class docutils literal">ctypes.POINTER</code></a> or a <a class="reference internal" href="ctypes.html#py:function:ctypes.byref"><code class="xref py function docutils literal">byref</code></a> object.)</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -2696,22 +2696,22 @@ be given as a <a href="#" class="broken-link"><code class="xref py class docutil
 <a id="ctypes-data-types"></a>
 <h3 id="data-types">Data types</h3>
 <dl class="py class">
-  <dt id="py:class:ctypes._cdata"><em class="property">class</em> <code class="sig-name">_CData</code></dt>
+  <dt id="py:class:ctypes._CData"><em class="property">class</em> <code class="sig-name">_CData</code></dt>
   <dd><p>This non-public class is the common base class of all ctypes data types.
 Among other things, all ctypes type instances contain a memory block that
 hold C compatible data; the address of the memory block is returned by the
 <a class="reference internal" href="ctypes.html#py:function:ctypes.addressof"><code class="xref py function docutils literal">addressof</code></a> helper function. Another instance variable is exposed as
-<a class="reference internal" href="ctypes.html#py:attribute:ctypes._cdata._objects"><code class="xref py attribute docutils literal">_objects</code></a>; this contains other Python objects that need to be kept
+<a class="reference internal" href="ctypes.html#py:attribute:ctypes._CData._objects"><code class="xref py attribute docutils literal">_objects</code></a>; this contains other Python objects that need to be kept
 alive in case the memory block contains pointers.</p>
 <p>Common methods of ctypes data types, these are all class methods (to be
 exact, they are methods of the <a class="reference internal" href="../glossary.html#term-metaclass"><span class="xref std std-term">metaclass</span></a>):</p>
 <dl class="py method">
-  <dt id="py:method:ctypes._cdata.from_buffer"><code class="sig-name">_CData.from_buffer(source[, offset])</code></dt>
+  <dt id="py:method:ctypes._CData.from_buffer"><code class="sig-name">_CData.from_buffer(source[, offset])</code></dt>
   <dd><p>This method returns a ctypes instance that shares the buffer of the
 <em>source</em> object.  The <em>source</em> object must support the writeable buffer
 interface.  The optional <em>offset</em> parameter specifies an offset into the
 source buffer in bytes; the default is zero.  If the source buffer is not
-large enough a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
+large enough a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: ctypes.cdata/buffer pointer,size,offset ctypes._CData.from_buffer</pre>
@@ -2719,11 +2719,11 @@ large enough a <a class="reference internal" href="exceptions.html#py:exception:
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ctypes._cdata.from_buffer_copy"><code class="sig-name">_CData.from_buffer_copy(source[, offset])</code></dt>
+  <dt id="py:method:ctypes._CData.from_buffer_copy"><code class="sig-name">_CData.from_buffer_copy(source[, offset])</code></dt>
   <dd><p>This method creates a ctypes instance, copying the buffer from the
 <em>source</em> object buffer which must be readable.  The optional <em>offset</em>
 parameter specifies an offset into the source buffer in bytes; the default
-is zero.  If the source buffer is not large enough a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is
+is zero.  If the source buffer is not large enough a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is
 raised.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -2732,7 +2732,7 @@ raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ctypes._cdata.from_address"><code class="sig-name">from_address(address)</code></dt>
+  <dt id="py:method:ctypes._CData.from_address"><code class="sig-name">from_address(address)</code></dt>
   <dd><p>This method returns a ctypes type instance using the memory specified by
 <em>address</em> which must be an integer.</p>
 <div class="directive-error">
@@ -2746,10 +2746,10 @@ raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ctypes._cdata.from_param"><code class="sig-name">from_param(obj)</code></dt>
+  <dt id="py:method:ctypes._CData.from_param"><code class="sig-name">from_param(obj)</code></dt>
   <dd><p>This method adapts <em>obj</em> to a ctypes type.  It is called with the actual
 object used in a foreign function call when the type is present in the
-foreign function's <a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> tuple;
+foreign function's <a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.argtypes"><code class="xref py attribute docutils literal">argtypes</code></a> tuple;
 it must return an object that can be used as a function call parameter.</p>
 <p>All ctypes data types have a default implementation of this classmethod
 that normally returns <em>obj</em> if that is an instance of the type.  Some
@@ -2757,7 +2757,7 @@ types accept other objects as well.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:ctypes._cdata.in_dll"><code class="sig-name">in_dll(library, name)</code></dt>
+  <dt id="py:method:ctypes._CData.in_dll"><code class="sig-name">in_dll(library, name)</code></dt>
   <dd><p>This method returns a ctypes type instance exported by a shared
 library. <em>name</em> is the name of the symbol that exports the data, <em>library</em>
 is the loaded shared library.</p>
@@ -2765,9 +2765,9 @@ is the loaded shared library.</p>
 </dl>
 <p>Common class variables of ctypes data types:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._cdata.__pointer_type__"><code class="sig-name">__pointer_type__</code></dt>
+  <dt id="py:attribute:ctypes._CData.__pointer_type__"><code class="sig-name">__pointer_type__</code></dt>
   <dd><p>The pointer type that was created by calling
-<a class="reference internal" href="ctypes.html#py:function:ctypes.pointer"><code class="xref py function docutils literal">POINTER</code></a> for corresponding ctypes data type. If a pointer type
+<a class="reference internal" href="ctypes.html#py:function:ctypes.POINTER"><code class="xref py function docutils literal">POINTER</code></a> for corresponding ctypes data type. If a pointer type
 was not yet created, the attribute is missing.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -2776,21 +2776,21 @@ was not yet created, the attribute is missing.</p>
 </dl>
 <p>Common instance variables of ctypes data types:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._cdata._b_base_"><code class="sig-name">_b_base_</code></dt>
+  <dt id="py:attribute:ctypes._CData._b_base_"><code class="sig-name">_b_base_</code></dt>
   <dd><p>Sometimes ctypes data instances do not own the memory block they contain,
 instead they share part of the memory block of a base object.  The
-<a class="reference internal" href="ctypes.html#py:attribute:ctypes._cdata._b_base_"><code class="xref py attribute docutils literal">_b_base_</code></a> read-only member is the root ctypes object that owns the
+<a class="reference internal" href="ctypes.html#py:attribute:ctypes._CData._b_base_"><code class="xref py attribute docutils literal">_b_base_</code></a> read-only member is the root ctypes object that owns the
 memory block.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._cdata._b_needsfree_"><code class="sig-name">_b_needsfree_</code></dt>
+  <dt id="py:attribute:ctypes._CData._b_needsfree_"><code class="sig-name">_b_needsfree_</code></dt>
   <dd><p>This read-only variable is true when the ctypes data instance has
 allocated the memory block itself, false otherwise.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._cdata._objects"><code class="sig-name">_objects</code></dt>
+  <dt id="py:attribute:ctypes._CData._objects"><code class="sig-name">_objects</code></dt>
   <dd><p>This member is either <code>None</code> or a dictionary containing Python objects
 that need to be kept alive so that the memory block contents is kept
 valid.  This object is only exposed for debugging; never modify the
@@ -2802,15 +2802,15 @@ contents of this dictionary.</p>
 <a id="ctypes-fundamental-data-types-2"></a>
 <h3 id="fundamental-data-types-1">Fundamental data types</h3>
 <dl class="py class">
-  <dt id="py:class:ctypes._simplecdata"><em class="property">class</em> <code class="sig-name">_SimpleCData</code></dt>
+  <dt id="py:class:ctypes._SimpleCData"><em class="property">class</em> <code class="sig-name">_SimpleCData</code></dt>
   <dd><p>This non-public class is the base class of all fundamental ctypes data
 types. It is mentioned here because it contains the common attributes of the
-fundamental ctypes data types.  <a class="reference internal" href="ctypes.html#py:class:ctypes._simplecdata"><code class="xref py class docutils literal">_SimpleCData</code></a> is a subclass of
-<a class="reference internal" href="ctypes.html#py:class:ctypes._cdata"><code class="xref py class docutils literal">_CData</code></a>, so it inherits their methods and attributes. ctypes data
+fundamental ctypes data types.  <a class="reference internal" href="ctypes.html#py:class:ctypes._SimpleCData"><code class="xref py class docutils literal">_SimpleCData</code></a> is a subclass of
+<a class="reference internal" href="ctypes.html#py:class:ctypes._CData"><code class="xref py class docutils literal">_CData</code></a>, so it inherits their methods and attributes. ctypes data
 types that are not and do not contain pointers can now be pickled.</p>
 <p>Instances have a single attribute:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._simplecdata.value"><code class="sig-name">value</code></dt>
+  <dt id="py:attribute:ctypes._SimpleCData.value"><code class="sig-name">value</code></dt>
   <dd><p>This attribute contains the actual value of the instance. For integer and
 pointer types, it is an integer, for character types, it is a single
 character bytes object or string, for character pointer types it is a
@@ -2826,7 +2826,7 @@ true for all other ctypes object instances.</p>
 <p>Fundamental data types, when returned as foreign function call results, or, for
 example, by retrieving structure field members or array items, are transparently
 converted to native Python types.  In other words, if a foreign function has a
-<a class="reference internal" href="ctypes.html#py:attribute:ctypes._cfuncptr.restype"><code class="xref py attribute docutils literal">restype</code></a> of <a class="reference internal" href="ctypes.html#py:class:ctypes.c_char_p"><code class="xref py class docutils literal">c_char_p</code></a>, you will always receive a Python bytes
+<a class="reference internal" href="ctypes.html#py:attribute:ctypes._CFuncPtr.restype"><code class="xref py attribute docutils literal">restype</code></a> of <a class="reference internal" href="ctypes.html#py:class:ctypes.c_char_p"><code class="xref py class docutils literal">c_char_p</code></a>, you will always receive a Python bytes
 object, <em>not</em> a <a class="reference internal" href="ctypes.html#py:class:ctypes.c_char_p"><code class="xref py class docutils literal">c_char_p</code></a> instance.</p>
 <p>Subclasses of fundamental data types do <em>not</em> inherit this behavior. So, if a
 foreign functions <code class="xref py attribute docutils literal">restype</code> is a subclass of <a class="reference internal" href="ctypes.html#py:class:ctypes.c_void_p"><code class="xref py class docutils literal">c_void_p</code></a>, you will
@@ -3055,7 +3055,7 @@ that has a truth value.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.hresult"><em class="property">class</em> <code class="sig-name">HRESULT</code></dt>
+  <dt id="py:class:ctypes.HRESULT"><em class="property">class</em> <code class="sig-name">HRESULT</code></dt>
   <dd><p>Represents a <code class="xref c type docutils literal">HRESULT</code> value, which contains success or
 error information for a function or method call.</p>
 <div class="directive-error">
@@ -3080,14 +3080,14 @@ Some useful structures like <code class="xref c type docutils literal">MSG</code
 <a id="ctypes-structured-data-types"></a>
 <h3 id="structured-data-types">Structured data types</h3>
 <dl class="py class">
-  <dt id="py:class:ctypes.union"><em class="property">class</em> <code class="sig-name">Union(*args, **kw)</code></dt>
+  <dt id="py:class:ctypes.Union"><em class="property">class</em> <code class="sig-name">Union(*args, **kw)</code></dt>
   <dd><p>Abstract base class for unions in native byte order.</p>
 <p>Unions share common attributes and behavior with structures;
-see <a class="reference internal" href="ctypes.html#py:class:ctypes.structure"><code class="xref py class docutils literal">Structure</code></a> documentation for details.</p>
+see <a class="reference internal" href="ctypes.html#py:class:ctypes.Structure"><code class="xref py class docutils literal">Structure</code></a> documentation for details.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.bigendianunion"><em class="property">class</em> <code class="sig-name">BigEndianUnion(*args, **kw)</code></dt>
+  <dt id="py:class:ctypes.BigEndianUnion"><em class="property">class</em> <code class="sig-name">BigEndianUnion(*args, **kw)</code></dt>
   <dd><p>Abstract base class for unions in <em>big endian</em> byte order.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -3095,7 +3095,7 @@ see <a class="reference internal" href="ctypes.html#py:class:ctypes.structure"><
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.littleendianunion"><em class="property">class</em> <code class="sig-name">LittleEndianUnion(*args, **kw)</code></dt>
+  <dt id="py:class:ctypes.LittleEndianUnion"><em class="property">class</em> <code class="sig-name">LittleEndianUnion(*args, **kw)</code></dt>
   <dd><p>Abstract base class for unions in <em>little endian</em> byte order.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -3103,26 +3103,26 @@ see <a class="reference internal" href="ctypes.html#py:class:ctypes.structure"><
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.bigendianstructure"><em class="property">class</em> <code class="sig-name">BigEndianStructure(*args, **kw)</code></dt>
+  <dt id="py:class:ctypes.BigEndianStructure"><em class="property">class</em> <code class="sig-name">BigEndianStructure(*args, **kw)</code></dt>
   <dd><p>Abstract base class for structures in <em>big endian</em> byte order.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.littleendianstructure"><em class="property">class</em> <code class="sig-name">LittleEndianStructure(*args, **kw)</code></dt>
+  <dt id="py:class:ctypes.LittleEndianStructure"><em class="property">class</em> <code class="sig-name">LittleEndianStructure(*args, **kw)</code></dt>
   <dd><p>Abstract base class for structures in <em>little endian</em> byte order.</p>
 </dd>
 </dl>
 <p>Structures and unions with non-native byte order cannot contain pointer type
 fields, or any other data types containing pointer type fields.</p>
 <dl class="py class">
-  <dt id="py:class:ctypes.structure"><em class="property">class</em> <code class="sig-name">Structure(*args, **kw)</code></dt>
+  <dt id="py:class:ctypes.Structure"><em class="property">class</em> <code class="sig-name">Structure(*args, **kw)</code></dt>
   <dd><p>Abstract base class for structures in <em>native</em> byte order.</p>
 <p>Concrete structure and union types must be created by subclassing one of these
-types, and at least define a <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> class variable. <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> will
+types, and at least define a <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> class variable. <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> will
 create <a class="reference internal" href="../glossary.html#term-descriptor"><span class="xref std std-term">descriptor</span></a>s which allow reading and writing the fields by direct
 attribute accesses.  These are the</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.structure._fields_"><code class="sig-name">_fields_</code></dt>
+  <dt id="py:attribute:ctypes.Structure._fields_"><code class="sig-name">_fields_</code></dt>
   <dd><p>A sequence defining the structure fields.  The items must be 2-tuples or
 3-tuples.  The first item is the name of the field, the second item
 specifies the type of the field; it can be any ctypes data type.</p>
@@ -3131,7 +3131,7 @@ given.  It must be a small positive integer defining the bit width of the
 field.</p>
 <p>Field names must be unique within one structure or union.  This is not
 checked, only one field can be accessed when names are repeated.</p>
-<p>It is possible to define the <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> class variable <em>after</em> the
+<p>It is possible to define the <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> class variable <em>after</em> the
 class statement that defines the Structure subclass, this allows creating
 data types that directly or indirectly reference themselves:</p>
 <div class="highlight hl-code"><pre>
@@ -3141,30 +3141,30 @@ data types that directly or indirectly reference themselves:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python">                 <span class="hl-constant hl-language hl-python">...</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python">                <span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
 <p>The <code class="xref py attribute docutils literal">_fields_</code> class variable can only be set once.
-Later assignments will raise an <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
+Later assignments will raise an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
 <p>Additionally, the <code class="xref py attribute docutils literal">_fields_</code> class variable must be defined before
 the structure or union type is first used: an instance or subclass is
 created, <a class="reference internal" href="ctypes.html#py:function:ctypes.sizeof"><code class="xref py function docutils literal">sizeof</code></a> is called on it, and so on.
-Later assignments to <code class="xref py attribute docutils literal">_fields_</code> will raise an <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>.
+Later assignments to <code class="xref py attribute docutils literal">_fields_</code> will raise an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>.
 If <code class="xref py attribute docutils literal">_fields_</code> has not been set before such use,
 the structure or union will have no own fields, as if <code class="xref py attribute docutils literal">_fields_</code>
 was empty.</p>
 <p>Sub-subclasses of structure types inherit the fields of the base class
-plus the <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> defined in the sub-subclass, if any.</p>
+plus the <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> defined in the sub-subclass, if any.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.structure._pack_"><code class="sig-name">_pack_</code></dt>
+  <dt id="py:attribute:ctypes.Structure._pack_"><code class="sig-name">_pack_</code></dt>
   <dd><p>An optional small integer that allows overriding the alignment of
 structure fields in the instance.</p>
 <p>This is only implemented for the MSVC-compatible memory layout
-(see <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._layout_"><code class="xref py attribute docutils literal">_layout_</code></a>).</p>
+(see <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._layout_"><code class="xref py attribute docutils literal">_layout_</code></a>).</p>
 <p>Setting <code class="xref py attribute docutils literal">_pack_</code> to 0 is the same as not setting it at all.
 Otherwise, the value must be a positive power of two.
 The effect is equivalent to <code>#pragma pack(N)</code> in C, except
 <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> may allow larger <em>n</em> than what the compiler accepts.</p>
 <p><code class="xref py attribute docutils literal">_pack_</code> must already be defined
-when <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> is assigned, otherwise it will have no effect.</p>
+when <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> is assigned, otherwise it will have no effect.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
 <pre class="directive-error-source">.. deprecated-removed:: 3.14 3.19
@@ -3179,7 +3179,7 @@ when <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structu
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.structure._align_"><code class="sig-name">_align_</code></dt>
+  <dt id="py:attribute:ctypes.Structure._align_"><code class="sig-name">_align_</code></dt>
   <dd><p>An optional small integer that allows increasing the alignment of
 the structure when being packed or unpacked to/from memory.</p>
 <p>The value must not be negative.
@@ -3191,14 +3191,14 @@ requirements. Setting it to 0 or 1 has no effect.</p>
 <p>Using values that are not powers of two is discouraged and may lead to
 surprising behavior.</p>
 <p><code class="xref py attribute docutils literal">_align_</code> must already be defined
-when <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> is assigned, otherwise it will have no effect.</p>
+when <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> is assigned, otherwise it will have no effect.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.structure._layout_"><code class="sig-name">_layout_</code></dt>
+  <dt id="py:attribute:ctypes.Structure._layout_"><code class="sig-name">_layout_</code></dt>
   <dd><p>An optional string naming the struct/union layout. It can currently
 be set to:</p>
 <ul>
@@ -3208,7 +3208,7 @@ On GCC and Clang, this layout can be selected with
 </li>
 <li><p><code>"gcc-sysv"</code>: the layout used by GCC with the System V or “SysV-like”
 data model, as used on Linux and macOS.
-With this layout, <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._pack_"><code class="xref py attribute docutils literal">_pack_</code></a> must be unset or zero.</p>
+With this layout, <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._pack_"><code class="xref py attribute docutils literal">_pack_</code></a> must be unset or zero.</p>
 </li>
 </ul>
 <p>If not set explicitly, <code>ctypes</code> will use a default that
@@ -3219,23 +3219,23 @@ Currently the default will be:</p>
 <ul>
 <li><p>On Windows: <code>"ms"</code></p>
 </li>
-<li><p>When <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._pack_"><code class="xref py attribute docutils literal">_pack_</code></a> is specified: <code>"ms"</code>.
-(This is deprecated; see <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._pack_"><code class="xref py attribute docutils literal">_pack_</code></a> documentation.)</p>
+<li><p>When <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._pack_"><code class="xref py attribute docutils literal">_pack_</code></a> is specified: <code>"ms"</code>.
+(This is deprecated; see <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._pack_"><code class="xref py attribute docutils literal">_pack_</code></a> documentation.)</p>
 </li>
 <li><p>Otherwise: <code>"gcc-sysv"</code></p>
 </li>
 </ul>
 <p><code class="xref py attribute docutils literal">_layout_</code> must already be defined when
-<a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> is assigned, otherwise it will have no effect.</p>
+<a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> is assigned, otherwise it will have no effect.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.structure._anonymous_"><code class="sig-name">_anonymous_</code></dt>
+  <dt id="py:attribute:ctypes.Structure._anonymous_"><code class="sig-name">_anonymous_</code></dt>
   <dd><p>An optional sequence that lists the names of unnamed (anonymous) fields.
-<a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._anonymous_"><code class="xref py attribute docutils literal">_anonymous_</code></a> must be already defined when <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> is
+<a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._anonymous_"><code class="xref py attribute docutils literal">_anonymous_</code></a> must be already defined when <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> is
 assigned, otherwise it will have no effect.</p>
 <p>The fields listed in this variable must be structure or union type fields.
 <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> will create descriptors in the structure type that allows
@@ -3267,19 +3267,19 @@ a temporary union instance:</p>
 </dl>
 <p>It is possible to define sub-subclasses of structures, they inherit the
 fields of the base class.  If the subclass definition has a separate
-<a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> variable, the fields specified in this are appended to the
+<a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> variable, the fields specified in this are appended to the
 fields of the base class.</p>
 <p>Structure and union constructors accept both positional and keyword
 arguments.  Positional arguments are used to initialize member fields in the
-same order as they are appear in <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a>.  Keyword arguments in the
+same order as they are appear in <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a>.  Keyword arguments in the
 constructor are interpreted as attribute assignments, so they will initialize
-<a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> with the same name, or create new attributes for names not
-present in <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a>.</p>
+<a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a> with the same name, or create new attributes for names not
+present in <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes.cfield"><em class="property">class</em> <code class="sig-name">CField(*args, **kw)</code></dt>
-  <dd><p>Descriptor for fields of a <a class="reference internal" href="ctypes.html#py:class:ctypes.structure"><code class="xref py class docutils literal">Structure</code></a> and <a class="reference internal" href="ctypes.html#py:class:ctypes.union"><code class="xref py class docutils literal">Union</code></a>.
+  <dt id="py:class:ctypes.CField"><em class="property">class</em> <code class="sig-name">CField(*args, **kw)</code></dt>
+  <dd><p>Descriptor for fields of a <a class="reference internal" href="ctypes.html#py:class:ctypes.Structure"><code class="xref py class docutils literal">Structure</code></a> and <a class="reference internal" href="ctypes.html#py:class:ctypes.Union"><code class="xref py class docutils literal">Union</code></a>.
 For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Structure</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -3302,7 +3302,7 @@ For example:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Color</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">blinking</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">bit_offset</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span></pre></div>
 <p>All attributes are read-only.</p>
-<p><code class="xref py class docutils literal">CField</code> objects are created via <a class="reference internal" href="ctypes.html#py:attribute:ctypes.structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a>;
+<p><code class="xref py class docutils literal">CField</code> objects are created via <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Structure._fields_"><code class="xref py attribute docutils literal">_fields_</code></a>;
 do not instantiate the class directly.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -3311,50 +3311,50 @@ and a readable string representation; the <code class="xref py class docutils li
 available directly.</p>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.cfield.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:ctypes.CField.name"><code class="sig-name">name</code></dt>
   <dd><p>Name of the field, as a string.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.cfield.type"><code class="sig-name">type</code></dt>
+  <dt id="py:attribute:ctypes.CField.type"><code class="sig-name">type</code></dt>
   <dd><p>Type of the field, as a <a href="ctypes.html#ctypes-data-types">ctypes class</a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.cfield.offset"><code class="sig-name">offset</code></dt>
-  <dt id="py:attribute:ctypes.cfield.byte_offset"><code class="sig-name">byte_offset</code></dt>
+  <dt id="py:attribute:ctypes.CField.offset"><code class="sig-name">offset</code></dt>
+  <dt id="py:attribute:ctypes.CField.byte_offset"><code class="sig-name">byte_offset</code></dt>
   <dd><p>Offset of the field, in bytes.</p>
 <p>For bitfields, this is the offset of the underlying byte-aligned
-<em>storage unit</em>; see <a class="reference internal" href="ctypes.html#py:attribute:ctypes.cfield.bit_offset"><code class="xref py attribute docutils literal">bit_offset</code></a>.</p>
+<em>storage unit</em>; see <a class="reference internal" href="ctypes.html#py:attribute:ctypes.CField.bit_offset"><code class="xref py attribute docutils literal">bit_offset</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.cfield.byte_size"><code class="sig-name">byte_size</code></dt>
+  <dt id="py:attribute:ctypes.CField.byte_size"><code class="sig-name">byte_size</code></dt>
   <dd><p>Size of the field, in bytes.</p>
 <p>For bitfields, this is the size of the underlying <em>storage unit</em>.
 Typically, it has the same size as the bitfield's type.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.cfield.size"><code class="sig-name">size</code></dt>
-  <dd><p>For non-bitfields, equivalent to <a class="reference internal" href="ctypes.html#py:attribute:ctypes.cfield.byte_size"><code class="xref py attribute docutils literal">byte_size</code></a>.</p>
+  <dt id="py:attribute:ctypes.CField.size"><code class="sig-name">size</code></dt>
+  <dd><p>For non-bitfields, equivalent to <a class="reference internal" href="ctypes.html#py:attribute:ctypes.CField.byte_size"><code class="xref py attribute docutils literal">byte_size</code></a>.</p>
 <p>For bitfields, this contains a backwards-compatible bit-packed
-value that combines <a class="reference internal" href="ctypes.html#py:attribute:ctypes.cfield.bit_size"><code class="xref py attribute docutils literal">bit_size</code></a> and
-<a class="reference internal" href="ctypes.html#py:attribute:ctypes.cfield.bit_offset"><code class="xref py attribute docutils literal">bit_offset</code></a>.
+value that combines <a class="reference internal" href="ctypes.html#py:attribute:ctypes.CField.bit_size"><code class="xref py attribute docutils literal">bit_size</code></a> and
+<a class="reference internal" href="ctypes.html#py:attribute:ctypes.CField.bit_offset"><code class="xref py attribute docutils literal">bit_offset</code></a>.
 Prefer using the explicit attributes instead.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.cfield.is_bitfield"><code class="sig-name">is_bitfield</code></dt>
+  <dt id="py:attribute:ctypes.CField.is_bitfield"><code class="sig-name">is_bitfield</code></dt>
   <dd><p>True if this is a bitfield.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.cfield.bit_offset"><code class="sig-name">bit_offset</code></dt>
-  <dt id="py:attribute:ctypes.cfield.bit_size"><code class="sig-name">bit_size</code></dt>
+  <dt id="py:attribute:ctypes.CField.bit_offset"><code class="sig-name">bit_offset</code></dt>
+  <dt id="py:attribute:ctypes.CField.bit_size"><code class="sig-name">bit_size</code></dt>
   <dd><p>The location of a bitfield within its <em>storage unit</em>, that is, within
-<a class="reference internal" href="ctypes.html#py:attribute:ctypes.cfield.byte_size"><code class="xref py attribute docutils literal">byte_size</code></a> bytes of memory starting at
-<a class="reference internal" href="ctypes.html#py:attribute:ctypes.cfield.byte_offset"><code class="xref py attribute docutils literal">byte_offset</code></a>.</p>
+<a class="reference internal" href="ctypes.html#py:attribute:ctypes.CField.byte_size"><code class="xref py attribute docutils literal">byte_size</code></a> bytes of memory starting at
+<a class="reference internal" href="ctypes.html#py:attribute:ctypes.CField.byte_offset"><code class="xref py attribute docutils literal">byte_offset</code></a>.</p>
 <p>To get the field's value, read the storage unit as an integer,
 <a href="../reference/expressions.html#shifting">shift left</a> by <code class="xref py attribute docutils literal">bit_offset</code> and
 take the <code class="xref py attribute docutils literal">bit_size</code> least significant bits.</p>
@@ -3363,7 +3363,7 @@ and <code class="xref py attribute docutils literal">bit_size</code> is equal to
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.cfield.is_anonymous"><code class="sig-name">is_anonymous</code></dt>
+  <dt id="py:attribute:ctypes.CField.is_anonymous"><code class="sig-name">is_anonymous</code></dt>
   <dd><p>True if this field is anonymous, that is, it contains nested sub-fields
 that should be merged into a containing structure or union.</p>
 </dd>
@@ -3373,23 +3373,23 @@ that should be merged into a containing structure or union.</p>
 <a id="ctypes-arrays-pointers"></a>
 <h3 id="arrays-and-pointers">Arrays and pointers</h3>
 <dl class="py class">
-  <dt id="py:class:ctypes.array"><em class="property">class</em> <code class="sig-name">Array(*args)</code></dt>
+  <dt id="py:class:ctypes.Array"><em class="property">class</em> <code class="sig-name">Array(*args)</code></dt>
   <dd><p>Abstract base class for arrays.</p>
 <p>The recommended way to create concrete array types is by multiplying any
 <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> data type with a non-negative integer.  Alternatively, you can subclass
-this type and define <a class="reference internal" href="ctypes.html#py:attribute:ctypes.array._length_"><code class="xref py attribute docutils literal">_length_</code></a> and <a class="reference internal" href="ctypes.html#py:attribute:ctypes.array._type_"><code class="xref py attribute docutils literal">_type_</code></a> class variables.
+this type and define <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Array._length_"><code class="xref py attribute docutils literal">_length_</code></a> and <a class="reference internal" href="ctypes.html#py:attribute:ctypes.Array._type_"><code class="xref py attribute docutils literal">_type_</code></a> class variables.
 Array elements can be read and written using standard
 subscript and slice accesses; for slice reads, the resulting object is
-<em>not</em> itself an <a class="reference internal" href="array.html#py:class:array.array"><code class="xref py class docutils literal">Array</code></a>.</p>
+<em>not</em> itself an <a class="reference internal" href="ctypes.html#py:class:ctypes.Array"><code class="xref py class docutils literal">Array</code></a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.array._length_"><code class="sig-name">_length_</code></dt>
+  <dt id="py:attribute:ctypes.Array._length_"><code class="sig-name">_length_</code></dt>
   <dd><p>A positive integer specifying the number of elements in the array.
-Out-of-range subscripts result in an <a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a>. Will be
+Out-of-range subscripts result in an <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a>. Will be
 returned by <a class="reference internal" href="functions.html#py:function:len"><code class="xref py function docutils literal">len</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.array._type_"><code class="sig-name">_type_</code></dt>
+  <dt id="py:attribute:ctypes.Array._type_"><code class="sig-name">_type_</code></dt>
   <dd><p>Specifies the type of each element in the array.</p>
 </dd>
 </dl>
@@ -3398,7 +3398,7 @@ initialize the elements in order.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:ctypes.array"><code class="sig-name">ARRAY(type, length)</code></dt>
+  <dt id="py:function:ctypes.ARRAY"><code class="sig-name">ARRAY(type, length)</code></dt>
   <dd><p>Create an array.
 Equivalent to <code>type * length</code>, where <em>type</em> is a
 <a class="reference internal" href="ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> data type and <em>length</em> an integer.</p>
@@ -3407,24 +3407,24 @@ There are no plans to remove it.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:ctypes._pointer"><em class="property">class</em> <code class="sig-name">_Pointer</code></dt>
+  <dt id="py:class:ctypes._Pointer"><em class="property">class</em> <code class="sig-name">_Pointer</code></dt>
   <dd><p>Private, abstract base class for pointers.</p>
-<p>Concrete pointer types are created by calling <a class="reference internal" href="ctypes.html#py:function:ctypes.pointer"><code class="xref py function docutils literal">POINTER</code></a> with the
+<p>Concrete pointer types are created by calling <a class="reference internal" href="ctypes.html#py:function:ctypes.POINTER"><code class="xref py function docutils literal">POINTER</code></a> with the
 type that will be pointed to; this is done automatically by
 <a class="reference internal" href="ctypes.html#py:function:ctypes.pointer"><code class="xref py function docutils literal">pointer</code></a>.</p>
 <p>If a pointer points to an array, its elements can be read and
 written using standard subscript and slice accesses.  Pointer objects
-have no size, so <a class="reference internal" href="functions.html#py:function:len"><code class="xref py function docutils literal">len</code></a> will raise <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.  Negative
+have no size, so <a class="reference internal" href="functions.html#py:function:len"><code class="xref py function docutils literal">len</code></a> will raise <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.  Negative
 subscripts will read from the memory <em>before</em> the pointer (as in C), and
 out-of-range subscripts will probably crash with an access violation (if
 you're lucky).</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._pointer._type_"><code class="sig-name">_type_</code></dt>
+  <dt id="py:attribute:ctypes._Pointer._type_"><code class="sig-name">_type_</code></dt>
   <dd><p>Specifies the type pointed to.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes._pointer.contents"><code class="sig-name">contents</code></dt>
+  <dt id="py:attribute:ctypes._Pointer.contents"><code class="sig-name">contents</code></dt>
   <dd><p>Returns the object to which to pointer points.  Assigning to this
 attribute changes the pointer to point to the assigned object.</p>
 </dd>
@@ -3434,26 +3434,26 @@ attribute changes the pointer to point to the assigned object.</p>
 <a id="ctypes-exceptions"></a>
 <h3 id="exceptions">Exceptions</h3>
 <dl class="py exception">
-  <dt id="py:exception:ctypes.argumenterror"><em class="property">exception</em> <code class="sig-name">ArgumentError</code></dt>
+  <dt id="py:exception:ctypes.ArgumentError"><em class="property">exception</em> <code class="sig-name">ArgumentError</code></dt>
   <dd><p>This exception is raised when a foreign function call cannot convert one of the
 passed arguments.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:ctypes.comerror"><em class="property">exception</em> <code class="sig-name">COMError(hresult, text, details)</code></dt>
+  <dt id="py:exception:ctypes.COMError"><em class="property">exception</em> <code class="sig-name">COMError(hresult, text, details)</code></dt>
   <dd><p>This exception is raised when a COM method call failed.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.comerror.hresult"><code class="sig-name">hresult</code></dt>
+  <dt id="py:attribute:ctypes.COMError.hresult"><code class="sig-name">hresult</code></dt>
   <dd><p>The integer value representing the error code.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.comerror.text"><code class="sig-name">text</code></dt>
+  <dt id="py:attribute:ctypes.COMError.text"><code class="sig-name">text</code></dt>
   <dd><p>The error message.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:ctypes.comerror.details"><code class="sig-name">details</code></dt>
+  <dt id="py:attribute:ctypes.COMError.details"><code class="sig-name">details</code></dt>
   <dd><p>The 5-tuple <code>(descr, source, helpfile, helpcontext, progid)</code>.</p>
 <p><em>descr</em> is the textual description.  <em>source</em> is the language-dependent
 <code>ProgID</code> for the class or application that raised the error.  <em>helpfile</em>

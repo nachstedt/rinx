@@ -474,19 +474,19 @@ Python's general purpose built-in containers, <a class="reference internal" href
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="collections.html#py:class:collections.chainmap"><code class="xref py class docutils literal">ChainMap</code></a></p>
+<td><p><a class="reference internal" href="collections.html#py:class:collections.ChainMap"><code class="xref py class docutils literal">ChainMap</code></a></p>
 </td>
 <td><p>dict-like class for creating a single view of multiple mappings</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="collections.html#py:class:collections.counter"><code class="xref py class docutils literal">Counter</code></a></p>
+<td><p><a class="reference internal" href="collections.html#py:class:collections.Counter"><code class="xref py class docutils literal">Counter</code></a></p>
 </td>
 <td><p>dict subclass for counting <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a> objects</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a></p>
+<td><p><a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a></p>
 </td>
 <td><p>dict subclass that remembers the order entries were added</p>
 </td>
@@ -498,50 +498,50 @@ Python's general purpose built-in containers, <a class="reference internal" href
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="collections.html#py:class:collections.userdict"><code class="xref py class docutils literal">UserDict</code></a></p>
+<td><p><a class="reference internal" href="collections.html#py:class:collections.UserDict"><code class="xref py class docutils literal">UserDict</code></a></p>
 </td>
 <td><p>wrapper around dictionary objects for easier dict subclassing</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="collections.html#py:class:collections.userlist"><code class="xref py class docutils literal">UserList</code></a></p>
+<td><p><a class="reference internal" href="collections.html#py:class:collections.UserList"><code class="xref py class docutils literal">UserList</code></a></p>
 </td>
 <td><p>wrapper around list objects for easier list subclassing</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="collections.html#py:class:collections.userstring"><code class="xref py class docutils literal">UserString</code></a></p>
+<td><p><a class="reference internal" href="collections.html#py:class:collections.UserString"><code class="xref py class docutils literal">UserString</code></a></p>
 </td>
 <td><p>wrapper around string objects for easier string subclassing</p>
 </td>
 </tr>
 </tbody>
 </table>
-<h2 id="chainmap-objects"><a class="reference internal" href="collections.html#py:class:collections.chainmap"><code class="xref py class docutils literal">ChainMap</code></a> objects</h2>
+<h2 id="chainmap-objects"><a class="reference internal" href="collections.html#py:class:collections.ChainMap"><code class="xref py class docutils literal">ChainMap</code></a> objects</h2>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
-<p>A <a class="reference internal" href="collections.html#py:class:collections.chainmap"><code class="xref py class docutils literal">ChainMap</code></a> class is provided for quickly linking a number of mappings
+<p>A <a class="reference internal" href="collections.html#py:class:collections.ChainMap"><code class="xref py class docutils literal">ChainMap</code></a> class is provided for quickly linking a number of mappings
 so they can be treated as a single unit.  It is often much faster than creating
 a new dictionary and running multiple <a class="reference internal" href="stdtypes.html#py:method:dict.update"><code class="xref py method docutils literal">update</code></a> calls.</p>
 <p>The class can be used to simulate nested scopes and is useful in templating.</p>
 <dl class="py class">
-  <dt id="py:class:collections.chainmap"><em class="property">class</em> <code class="sig-name">ChainMap(*maps)</code></dt>
-  <dd><p>A <a class="reference internal" href="collections.html#py:class:collections.chainmap"><code class="xref py class docutils literal">ChainMap</code></a> groups multiple dicts or other mappings together to
+  <dt id="py:class:collections.ChainMap"><em class="property">class</em> <code class="sig-name">ChainMap(*maps)</code></dt>
+  <dd><p>A <a class="reference internal" href="collections.html#py:class:collections.ChainMap"><code class="xref py class docutils literal">ChainMap</code></a> groups multiple dicts or other mappings together to
 create a single, updateable view.  If no <em>maps</em> are specified, a single empty
 dictionary is provided so that a new chain always has at least one mapping.</p>
 <p>The underlying mappings are stored in a list.  That list is public and can
 be accessed or updated using the <em>maps</em> attribute.  There is no other state.</p>
 <p>Lookups search the underlying mappings successively until a key is found.  In
 contrast, writes, updates, and deletions only operate on the first mapping.</p>
-<p>A <a class="reference internal" href="collections.html#py:class:collections.chainmap"><code class="xref py class docutils literal">ChainMap</code></a> incorporates the underlying mappings by reference.  So, if
+<p>A <a class="reference internal" href="collections.html#py:class:collections.ChainMap"><code class="xref py class docutils literal">ChainMap</code></a> incorporates the underlying mappings by reference.  So, if
 one of the underlying mappings gets updated, those changes will be reflected
-in <a class="reference internal" href="collections.html#py:class:collections.chainmap"><code class="xref py class docutils literal">ChainMap</code></a>.</p>
+in <a class="reference internal" href="collections.html#py:class:collections.ChainMap"><code class="xref py class docutils literal">ChainMap</code></a>.</p>
 <p>All of the usual dictionary methods are supported.  In addition, there is a
 <em>maps</em> attribute, a method for creating new subcontexts, and a property for
 accessing all but the first mapping:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:collections.chainmap.maps"><code class="sig-name">maps</code></dt>
+  <dt id="py:attribute:collections.ChainMap.maps"><code class="sig-name">maps</code></dt>
   <dd><p>A user updateable list of mappings.  The list is ordered from
 first-searched to last-searched.  It is the only stored state and can
 be modified to change which mappings are searched.  The list should
@@ -549,8 +549,8 @@ always contain at least one mapping.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:collections.chainmap.new_child"><code class="sig-name">new_child(m=None, **kwargs)</code></dt>
-  <dd><p>Returns a new <a class="reference internal" href="collections.html#py:class:collections.chainmap"><code class="xref py class docutils literal">ChainMap</code></a> containing a new map followed by
+  <dt id="py:method:collections.ChainMap.new_child"><code class="sig-name">new_child(m=None, **kwargs)</code></dt>
+  <dd><p>Returns a new <a class="reference internal" href="collections.html#py:class:collections.ChainMap"><code class="xref py class docutils literal">ChainMap</code></a> containing a new map followed by
 all of the maps in the current instance.  If <code>m</code> is specified,
 it becomes the new map at the front of the list of mappings; if not
 specified, an empty dict is used, so that a call to <code>d.new_child()</code>
@@ -569,8 +569,8 @@ values in any of the parent mappings.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:collections.chainmap.parents"><code class="sig-name">parents</code></dt>
-  <dd><p>Property returning a new <a class="reference internal" href="collections.html#py:class:collections.chainmap"><code class="xref py class docutils literal">ChainMap</code></a> containing all of the maps in
+  <dt id="py:attribute:collections.ChainMap.parents"><code class="sig-name">parents</code></dt>
+  <dd><p>Property returning a new <a class="reference internal" href="collections.html#py:class:collections.ChainMap"><code class="xref py class docutils literal">ChainMap</code></a> containing all of the maps in
 the current instance except the first one.  This is useful for skipping
 the first map in the search.  Use cases are similar to those for the
 :keyword:`nonlocal` keyword used in <a class="reference internal" href="../glossary.html#term-nested-scope"><span class="xref std std-term">nested scopes</span></a>.  The use cases also parallel those for the built-in
@@ -578,7 +578,7 @@ the first map in the search.  Use cases are similar to those for the
 <code>ChainMap(*d.maps[1:])</code>.</p>
 </dd>
 </dl>
-<p>Note, the iteration order of a <a class="reference internal" href="collections.html#py:class:collections.chainmap"><code class="xref py class docutils literal">ChainMap</code></a> is determined by
+<p>Note, the iteration order of a <a class="reference internal" href="collections.html#py:class:collections.ChainMap"><code class="xref py class docutils literal">ChainMap</code></a> is determined by
 scanning the mappings last to first:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">baseline</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">music<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">bach<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">art<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">rembrandt<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span>
@@ -608,8 +608,8 @@ writing to any mapping in the chain.</p>
 <li><p>Django's <a href="https://github.com/django/django/blob/main/django/template/context.py">Context class</a>
 for templating is a read-only chain of mappings.  It also features
 pushing and popping of contexts similar to the
-<a class="reference internal" href="collections.html#py:method:collections.chainmap.new_child"><code class="xref py method docutils literal">new_child</code></a> method and the
-<a class="reference internal" href="collections.html#py:attribute:collections.chainmap.parents"><code class="xref py attribute docutils literal">parents</code></a> property.</p>
+<a class="reference internal" href="collections.html#py:method:collections.ChainMap.new_child"><code class="xref py method docutils literal">new_child</code></a> method and the
+<a class="reference internal" href="collections.html#py:attribute:collections.ChainMap.parents"><code class="xref py attribute docutils literal">parents</code></a> property.</p>
 </li>
 <li><p>The <a href="https://code.activestate.com/recipes/577434-nested-contexts-a-chain-of-mapping-objects/">Nested Contexts recipe</a> has options to control
 whether writes and other mutations apply only to the first mapping or to
@@ -619,7 +619,7 @@ any mapping in the chain.</p>
 </li>
 </ul>
 </div>
-<h3 id="chainmap-examples-and-recipes"><a class="reference internal" href="collections.html#py:class:collections.chainmap"><code class="xref py class docutils literal">ChainMap</code></a> Examples and Recipes</h3>
+<h3 id="chainmap-examples-and-recipes"><a class="reference internal" href="collections.html#py:class:collections.ChainMap"><code class="xref py class docutils literal">ChainMap</code></a> Examples and Recipes</h3>
 <p>This section shows various approaches to working with chained maps.</p>
 <p>Example of simulating Python's internal lookup chain:</p>
 <div class="highlight hl-code"><pre>
@@ -641,7 +641,7 @@ environment variables which in turn take precedence over default values:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">combined</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ChainMap</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">command_line_args</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">environ</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">defaults</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">combined</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">color<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">combined</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">user<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Example patterns for using the <a class="reference internal" href="collections.html#py:class:collections.chainmap"><code class="xref py class docutils literal">ChainMap</code></a> class to simulate nested
+<p>Example patterns for using the <a class="reference internal" href="collections.html#py:class:collections.ChainMap"><code class="xref py class docutils literal">ChainMap</code></a> class to simulate nested
 contexts:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ChainMap</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create root context
@@ -672,7 +672,7 @@ contexts:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">d</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">items</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>             <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> All nested items
 </span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">dict</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">d</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>               <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Flatten into a regular dictionary</span></span></pre></div>
-<p>The <a class="reference internal" href="collections.html#py:class:collections.chainmap"><code class="xref py class docutils literal">ChainMap</code></a> class only makes updates (writes and deletions) to the
+<p>The <a class="reference internal" href="collections.html#py:class:collections.ChainMap"><code class="xref py class docutils literal">ChainMap</code></a> class only makes updates (writes and deletions) to the
 first mapping in the chain while lookups will search the full chain.  However,
 if deep writes and deletions are desired, it is easy to make a subclass that
 updates keys found deeper in the chain:</p>
@@ -704,7 +704,7 @@ updates keys found deeper in the chain:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">d</span></span>                            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> display result
 </span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">DeepChainMap</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">zebra<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">black<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">snake<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">red<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-mapping hl-empty hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">lion<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">orange<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<h2 id="counter-objects"><a class="reference internal" href="collections.html#py:class:collections.counter"><code class="xref py class docutils literal">Counter</code></a> objects</h2>
+<h2 id="counter-objects"><a class="reference internal" href="collections.html#py:class:collections.Counter"><code class="xref py class docutils literal">Counter</code></a> objects</h2>
 <p>A counter tool is provided to support convenient and rapid tallies.
 For example:</p>
 <div class="highlight hl-code"><pre>
@@ -725,11 +725,11 @@ For example:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">the<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1143</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">and<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">966</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">to<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">762</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">of<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">669</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">i<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">631</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">you<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">554</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span>  <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">a<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">546</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">my<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">514</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">hamlet<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">471</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">in<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">451</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
 <dl class="py class">
-  <dt id="py:class:collections.counter"><em class="property">class</em> <code class="sig-name">Counter([iterable-or-mapping])</code></dt>
-  <dd><p>A <a class="reference internal" href="collections.html#py:class:collections.counter"><code class="xref py class docutils literal">Counter</code></a> is a <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> subclass for counting <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a> objects.
+  <dt id="py:class:collections.Counter"><em class="property">class</em> <code class="sig-name">Counter([iterable-or-mapping])</code></dt>
+  <dd><p>A <a class="reference internal" href="collections.html#py:class:collections.Counter"><code class="xref py class docutils literal">Counter</code></a> is a <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> subclass for counting <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a> objects.
 It is a collection where elements are stored as dictionary keys
 and their counts are stored as dictionary values.  Counts are allowed to be
-any integer value including zero or negative counts.  The <a class="reference internal" href="collections.html#py:class:collections.counter"><code class="xref py class docutils literal">Counter</code></a>
+any integer value including zero or negative counts.  The <a class="reference internal" href="collections.html#py:class:collections.Counter"><code class="xref py class docutils literal">Counter</code></a>
 class is similar to bags or multisets in other languages.</p>
 <p>Elements are counted from an <em>iterable</em> or initialized from another
 <em>mapping</em> (or counter):</p>
@@ -741,7 +741,7 @@ class is similar to bags or multisets in other languages.</p>
 &gt;&gt;&gt; c = Counter(cats=4, dogs=8)             # a new counter from keyword args</pre></div>
 </blockquote>
 <p>Counter objects have a dictionary interface except that they return a zero
-count for missing items instead of raising a <a class="reference internal" href="exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a>:</p>
+count for missing items instead of raising a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; c = Counter(['eggs', 'ham'])
@@ -760,7 +760,7 @@ Use <code>del</code> to remove it entirely:</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>As a <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> subclass, <a class="reference internal" href="collections.html#py:class:collections.counter"><code class="xref py class docutils literal">Counter</code></a>
+<p>As a <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> subclass, <a class="reference internal" href="collections.html#py:class:collections.Counter"><code class="xref py class docutils literal">Counter</code></a>
 inherited the capability to remember insertion order.  Math operations
 on <em>Counter</em> objects also preserve order.  Results are ordered
 according to when an element is first encountered in the left operand
@@ -769,10 +769,10 @@ and then by the order encountered in the right operand.</p>
 <p>Counter objects support additional methods beyond those available for all
 dictionaries:</p>
 <dl class="py method">
-  <dt id="py:method:collections.counter.elements"><code class="sig-name">elements()</code></dt>
+  <dt id="py:method:collections.Counter.elements"><code class="sig-name">elements()</code></dt>
   <dd><p>Return an iterator over elements repeating each as many times as its
 count.  Elements are returned in the order first encountered. If an
-element's count is less than one, <a class="reference internal" href="collections.html#py:method:collections.counter.elements"><code class="xref py method docutils literal">elements</code></a> will ignore it.</p>
+element's count is less than one, <a class="reference internal" href="collections.html#py:method:collections.Counter.elements"><code class="xref py method docutils literal">elements</code></a> will ignore it.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; c = Counter(a=4, b=2, c=0, d=-2)
@@ -782,10 +782,10 @@ element's count is less than one, <a class="reference internal" href="collection
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:collections.counter.most_common"><code class="sig-name">most_common([n])</code></dt>
+  <dt id="py:method:collections.Counter.most_common"><code class="sig-name">most_common([n])</code></dt>
   <dd><p>Return a list of the <em>n</em> most common elements and their counts from the
 most common to the least.  If <em>n</em> is omitted or <code>None</code>,
-<a class="reference internal" href="collections.html#py:method:collections.counter.most_common"><code class="xref py method docutils literal">most_common</code></a> returns <em>all</em> elements in the counter.
+<a class="reference internal" href="collections.html#py:method:collections.Counter.most_common"><code class="xref py method docutils literal">most_common</code></a> returns <em>all</em> elements in the counter.
 Elements with equal counts are ordered in the order first encountered:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -795,7 +795,7 @@ Elements with equal counts are ordered in the order first encountered:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:collections.counter.subtract"><code class="sig-name">subtract([iterable-or-mapping])</code></dt>
+  <dt id="py:method:collections.Counter.subtract"><code class="sig-name">subtract([iterable-or-mapping])</code></dt>
   <dd><p>Elements are subtracted from an <em>iterable</em> or from another <em>mapping</em>
 (or counter).  Like <a class="reference internal" href="stdtypes.html#py:method:dict.update"><code class="xref py method docutils literal">dict.update</code></a> but subtracts counts instead
 of replacing them.  Both inputs and outputs may be zero or negative.</p>
@@ -813,7 +813,7 @@ Counter({'a': 3, 'b': 0, 'c': -3, 'd': -6})</pre></div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:collections.counter.total"><code class="sig-name">total()</code></dt>
+  <dt id="py:method:collections.Counter.total"><code class="sig-name">total()</code></dt>
   <dd><p>Compute the sum of the counts.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -826,15 +826,15 @@ Counter({'a': 3, 'b': 0, 'c': -3, 'd': -6})</pre></div>
 </div>
 </dd>
 </dl>
-<p>The usual dictionary methods are available for <a class="reference internal" href="collections.html#py:class:collections.counter"><code class="xref py class docutils literal">Counter</code></a> objects
+<p>The usual dictionary methods are available for <a class="reference internal" href="collections.html#py:class:collections.Counter"><code class="xref py class docutils literal">Counter</code></a> objects
 except for two which work differently for counters.</p>
 <dl class="py method">
-  <dt id="py:method:collections.counter.fromkeys"><code class="sig-name">fromkeys(iterable)</code></dt>
-  <dd><p>This class method is not implemented for <a class="reference internal" href="collections.html#py:class:collections.counter"><code class="xref py class docutils literal">Counter</code></a> objects.</p>
+  <dt id="py:method:collections.Counter.fromkeys"><code class="sig-name">fromkeys(iterable)</code></dt>
+  <dd><p>This class method is not implemented for <a class="reference internal" href="collections.html#py:class:collections.Counter"><code class="xref py class docutils literal">Counter</code></a> objects.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:collections.counter.update"><code class="sig-name">update([iterable-or-mapping])</code></dt>
+  <dt id="py:method:collections.Counter.update"><code class="sig-name">update([iterable-or-mapping])</code></dt>
   <dd><p>Elements are counted from an <em>iterable</em> or added-in from another
 <em>mapping</em> (or counter).  Like <a class="reference internal" href="stdtypes.html#py:method:dict.update"><code class="xref py method docutils literal">dict.update</code></a> but adds counts
 instead of replacing them.  Also, the <em>iterable</em> is expected to be a
@@ -857,7 +857,7 @@ All of those tests treat missing elements as having zero counts so that
 Formerly, <code>Counter(a=3)</code> and <code>Counter(a=3, b=0)</code> were considered
 distinct.</p>
 </div>
-<p>Common patterns for working with <a class="reference internal" href="collections.html#py:class:collections.counter"><code class="xref py class docutils literal">Counter</code></a> objects:</p>
+<p>Common patterns for working with <a class="reference internal" href="collections.html#py:class:collections.Counter"><code class="xref py class docutils literal">Counter</code></a> objects:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">total</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>                       <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> total of all counts
 </span></span>
@@ -876,7 +876,7 @@ distinct.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">most_common</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-punctuation hl-separator hl-slice hl-python">:</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-slice hl-python">:</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span>       <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> n least common elements
 </span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">c</span></span>                              <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> remove zero and negative counts</span></span></pre></div>
-<p>Several mathematical operations are provided for combining <a class="reference internal" href="collections.html#py:class:collections.counter"><code class="xref py class docutils literal">Counter</code></a>
+<p>Several mathematical operations are provided for combining <a class="reference internal" href="collections.html#py:class:collections.Counter"><code class="xref py class docutils literal">Counter</code></a>
 objects to produce multisets (counters that have counts greater than zero).
 Addition and subtraction combine counters by adding or subtracting the counts
 of corresponding elements.  Intersection and union return the minimum and
@@ -919,16 +919,16 @@ running counts; however, care was taken to not unnecessarily preclude use
 cases needing other types or negative values.  To help with those use cases,
 this section documents the minimum range and type restrictions.</p>
 <ul>
-<li><p>The <a class="reference internal" href="collections.html#py:class:collections.counter"><code class="xref py class docutils literal">Counter</code></a> class itself is a dictionary subclass with no
+<li><p>The <a class="reference internal" href="collections.html#py:class:collections.Counter"><code class="xref py class docutils literal">Counter</code></a> class itself is a dictionary subclass with no
 restrictions on its keys and values.  The values are intended to be numbers
 representing counts, but you <em>could</em> store anything in the value field.</p>
 </li>
-<li><p>The <a class="reference internal" href="collections.html#py:method:collections.counter.most_common"><code class="xref py method docutils literal">most_common</code></a> method requires only that the values be orderable.</p>
+<li><p>The <a class="reference internal" href="collections.html#py:method:collections.Counter.most_common"><code class="xref py method docutils literal">most_common</code></a> method requires only that the values be orderable.</p>
 </li>
 <li><p>For in-place operations such as <code>c[key] += 1</code>, the value type need only
 support addition and subtraction.  So fractions, floats, and decimals would
 work and negative values are supported.  The same is also true for
-<a class="reference internal" href="collections.html#py:method:collections.counter.update"><code class="xref py method docutils literal">update</code></a> and <a class="reference internal" href="collections.html#py:method:collections.counter.subtract"><code class="xref py method docutils literal">subtract</code></a> which allow negative and zero values
+<a class="reference internal" href="collections.html#py:method:collections.Counter.update"><code class="xref py method docutils literal">update</code></a> and <a class="reference internal" href="collections.html#py:method:collections.Counter.subtract"><code class="xref py method docutils literal">subtract</code></a> which allow negative and zero values
 for both inputs and outputs.</p>
 </li>
 <li><p>The multiset methods are designed only for use cases with positive values.
@@ -936,7 +936,7 @@ The inputs may be negative or zero, but only outputs with positive values
 are created.  There are no type restrictions, but the value type needs to
 support addition, subtraction, and comparison.</p>
 </li>
-<li><p>The <a class="reference internal" href="collections.html#py:method:collections.counter.elements"><code class="xref py method docutils literal">elements</code></a> method requires integer counts.  It ignores zero and
+<li><p>The <a class="reference internal" href="collections.html#py:method:collections.Counter.elements"><code class="xref py method docutils literal">elements</code></a> method requires integer counts.  It ignores zero and
 negative counts.</p>
 </li>
 </ul>
@@ -1032,7 +1032,7 @@ elements in the iterable argument.</p>
   <dt id="py:method:collections.deque.index"><code class="sig-name">index(x[, start[, stop]])</code></dt>
   <dd><p>Return the position of <em>x</em> in the deque (at or after index <em>start</em>
 and before index <em>stop</em>).  Returns the first match or raises
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if not found.</p>
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if not found.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
@@ -1042,7 +1042,7 @@ and before index <em>stop</em>).  Returns the first match or raises
   <dt id="py:method:collections.deque.insert"><code class="sig-name">insert(i, x)</code></dt>
   <dd><p>Insert <em>x</em> into the deque at position <em>i</em>.</p>
 <p>If the insertion would cause a bounded deque to grow beyond <em>maxlen</em>,
-an <a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a> is raised.</p>
+an <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> is raised.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
@@ -1051,19 +1051,19 @@ an <a class="reference internal" href="exceptions.html#py:exception:indexerror">
 <dl class="py method">
   <dt id="py:method:collections.deque.pop"><code class="sig-name">pop()</code></dt>
   <dd><p>Remove and return an element from the right side of the deque. If no
-elements are present, raises an <a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a>.</p>
+elements are present, raises an <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:collections.deque.popleft"><code class="sig-name">popleft()</code></dt>
   <dd><p>Remove and return an element from the left side of the deque. If no
-elements are present, raises an <a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a>.</p>
+elements are present, raises an <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:collections.deque.remove"><code class="sig-name">remove(value)</code></dt>
   <dd><p>Remove the first occurrence of <em>value</em>.  If not found, raises a
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1227,7 +1227,7 @@ standard <a class="reference internal" href="stdtypes.html#py:class:dict"><code 
 <dl class="py method">
   <dt id="py:method:collections.defaultdict.__missing__"><code class="sig-name">__missing__(key)</code></dt>
   <dd><p>If the <a class="reference internal" href="collections.html#py:attribute:collections.defaultdict.default_factory"><code class="xref py attribute docutils literal">default_factory</code></a> attribute is <code>None</code>, this raises a
-<a class="reference internal" href="exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a> exception with the <em>key</em> as argument.</p>
+<a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> exception with the <em>key</em> as argument.</p>
 <p>If <a class="reference internal" href="collections.html#py:attribute:collections.defaultdict.default_factory"><code class="xref py attribute docutils literal">default_factory</code></a> is not <code>None</code>, it is called without arguments
 to provide a default value for the given <em>key</em>, this value is inserted in
 the dictionary for the <em>key</em>, and returned.</p>
@@ -1438,13 +1438,13 @@ values:</p>
 {'x': 11, 'y': 22}</pre></div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.1:</span></p>
-<p>Returns an <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> instead of a regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>.</p>
+<p>Returns an <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> instead of a regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>Returns a regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> instead of an <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a>.
+<p>Returns a regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> instead of an <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a>.
 As of Python 3.7, regular dicts are guaranteed to be ordered.  If the
-extra features of <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> are required, the suggested
+extra features of <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> are required, the suggested
 remediation is to cast the result to the desired type:
 <code>OrderedDict(nt._asdict())</code>.</p>
 </div>
@@ -1464,7 +1464,7 @@ values:</p>
 <p>Named tuples are also supported by generic function <a class="reference internal" href="copy.html#py:function:copy.replace"><code class="xref py function docutils literal">copy.replace</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Raise <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> instead of <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> for invalid
+<p>Raise <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> instead of <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> for invalid
 keyword arguments.</p>
 </div>
 </dd>
@@ -1550,7 +1550,7 @@ fields:</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <ul>
-<li><p>See <a class="reference internal" href="typing.html#py:class:typing.namedtuple"><code class="xref py class docutils literal">typing.NamedTuple</code></a> for a way to add type hints for named
+<li><p>See <a class="reference internal" href="typing.html#py:class:typing.NamedTuple"><code class="xref py class docutils literal">typing.NamedTuple</code></a> for a way to add type hints for named
 tuples.  It also provides an elegant notation using the :keyword:`class`
 keyword:</p>
 <div class="highlight hl-code"><pre>
@@ -1567,7 +1567,7 @@ automatically adding generated special methods to user-defined classes.</p>
 </li>
 </ul>
 </div>
-<h2 id="ordereddict-objects"><a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> objects</h2>
+<h2 id="ordereddict-objects"><a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> objects</h2>
 <p>Ordered dictionaries are just like regular dictionaries but have some extra
 capabilities relating to ordering operations.  They have become less
 important now that the built-in <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> class gained the ability
@@ -1578,19 +1578,19 @@ Python 3.7).</p>
 <li><p>The regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> was designed to be very good at mapping
 operations.  Tracking insertion order was secondary.</p>
 </li>
-<li><p>The <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> was designed to be good at reordering operations.
+<li><p>The <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> was designed to be good at reordering operations.
 Space efficiency, iteration speed, and the performance of update
 operations were secondary.</p>
 </li>
-<li><p>The <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> algorithm can handle frequent reordering operations
+<li><p>The <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> algorithm can handle frequent reordering operations
 better than <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>.  As shown in the recipes below, this makes it
 suitable for implementing various kinds of LRU caches.</p>
 </li>
-<li><p>The equality operation for <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> checks for matching order.</p>
+<li><p>The equality operation for <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> checks for matching order.</p>
 <p>A regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> can emulate the order sensitive equality test with
 <code>p == q and all(k1 == k2 for k1, k2 in zip(p, q))</code>.</p>
 </li>
-<li><p>The <a class="reference internal" href="collections.html#py:method:collections.ordereddict.popitem"><code class="xref py method docutils literal">popitem</code></a> method of <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> has a different
+<li><p>The <a class="reference internal" href="collections.html#py:method:collections.OrderedDict.popitem"><code class="xref py method docutils literal">popitem</code></a> method of <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> has a different
 signature.  It accepts an optional argument to specify which item is popped.</p>
 <p>A regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> can emulate OrderedDict's <code>od.popitem(last=True)</code>
 with <code>d.popitem()</code> which is guaranteed to pop the rightmost (last) item.</p>
@@ -1598,7 +1598,7 @@ with <code>d.popitem()</code> which is guaranteed to pop the rightmost (last) it
 with <code>(k := next(iter(d)), d.pop(k))</code> which will return and remove the
 leftmost (first) item if it exists.</p>
 </li>
-<li><p><a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> has a <a class="reference internal" href="collections.html#py:method:collections.ordereddict.move_to_end"><code class="xref py method docutils literal">move_to_end</code></a> method to efficiently
+<li><p><a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> has a <a class="reference internal" href="collections.html#py:method:collections.OrderedDict.move_to_end"><code class="xref py method docutils literal">move_to_end</code></a> method to efficiently
 reposition an element to an endpoint.</p>
 <p>A regular <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> can emulate OrderedDict's <code>od.move_to_end(k,
 last=True)</code> with <code>d[k] = d.pop(k)</code> which will move the key and its
@@ -1611,25 +1611,25 @@ and its associated value to the leftmost (first) position.</p>
 </li>
 </ul>
 <dl class="py class">
-  <dt id="py:class:collections.ordereddict"><em class="property">class</em> <code class="sig-name">OrderedDict([items])</code></dt>
+  <dt id="py:class:collections.OrderedDict"><em class="property">class</em> <code class="sig-name">OrderedDict([items])</code></dt>
   <dd><p>Return an instance of a <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a> subclass that has methods
 specialized for rearranging dictionary order.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
 </div>
 <dl class="py method">
-  <dt id="py:method:collections.ordereddict.popitem"><code class="sig-name">popitem(last=True)</code></dt>
-  <dd><p>The <a class="reference internal" href="collections.html#py:method:collections.ordereddict.popitem"><code class="xref py method docutils literal">popitem</code></a> method for ordered dictionaries returns and removes a
+  <dt id="py:method:collections.OrderedDict.popitem"><code class="sig-name">popitem(last=True)</code></dt>
+  <dd><p>The <a class="reference internal" href="collections.html#py:method:collections.OrderedDict.popitem"><code class="xref py method docutils literal">popitem</code></a> method for ordered dictionaries returns and removes a
 (key, value) pair.  The pairs are returned in
 :abbr:`LIFO (last-in, first-out)` order if <em>last</em> is true
 or :abbr:`FIFO (first-in, first-out)` order if false.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:collections.ordereddict.move_to_end"><code class="sig-name">move_to_end(key, last=True)</code></dt>
+  <dt id="py:method:collections.OrderedDict.move_to_end"><code class="sig-name">move_to_end(key, last=True)</code></dt>
   <dd><p>Move an existing <em>key</em> to either end of an ordered dictionary.  The item
 is moved to the right end if <em>last</em> is true (the default) or to the
-beginning if <em>last</em> is false.  Raises <a class="reference internal" href="exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a> if the <em>key</em> does
+beginning if <em>last</em> is false.  Raises <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> if the <em>key</em> does
 not exist:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; d = OrderedDict.fromkeys('abcde')
@@ -1649,28 +1649,28 @@ not exist:</p>
 <p>In addition to the usual mapping methods, ordered dictionaries also support
 reverse iteration using <a class="reference internal" href="functions.html#py:function:reversed"><code class="xref py function docutils literal">reversed</code></a>.</p>
 <a id="collections_ordereddict__eq__"></a>
-<p>Equality tests between <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> objects are order-sensitive
+<p>Equality tests between <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> objects are order-sensitive
 and are roughly equivalent to <code>list(od1.items())==list(od2.items())</code>.</p>
-<p>Equality tests between <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> objects and other
-<a class="reference internal" href="collections.abc.html#py:class:collections.abc.mapping"><code class="xref py class docutils literal">Mapping</code></a> objects are order-insensitive like regular
-dictionaries.  This allows <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> objects to be substituted
+<p>Equality tests between <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> objects and other
+<a class="reference internal" href="collections.abc.html#py:class:collections.abc.Mapping"><code class="xref py class docutils literal">Mapping</code></a> objects are order-insensitive like regular
+dictionaries.  This allows <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> objects to be substituted
 anywhere a regular dictionary is used.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>The items, keys, and values <a class="reference internal" href="../glossary.html#term-dictionary-view"><span class="xref std std-term">views</span></a>
-of <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> now support reverse iteration using <a class="reference internal" href="functions.html#py:function:reversed"><code class="xref py function docutils literal">reversed</code></a>.</p>
+of <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> now support reverse iteration using <a class="reference internal" href="functions.html#py:function:reversed"><code class="xref py function docutils literal">reversed</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p>With the acceptance of <span class="target" id="index-2"></span><a class="pep reference external" href="https://peps.python.org/pep-0468/"><strong>PEP 468</strong></a>, order is retained for keyword arguments
-passed to the <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> constructor and its <a class="reference internal" href="stdtypes.html#py:method:dict.update"><code class="xref py method docutils literal">update</code></a>
+passed to the <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> constructor and its <a class="reference internal" href="stdtypes.html#py:method:dict.update"><code class="xref py method docutils literal">update</code></a>
 method.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
 <p>Added merge (<code>|</code>) and update (<code>|=</code>) operators, specified in <span class="target" id="index-3"></span><a class="pep reference external" href="https://peps.python.org/pep-0584/"><strong>PEP 584</strong></a>.</p>
 </div>
-<h3 id="ordereddict-examples-and-recipes"><a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> Examples and Recipes</h3>
+<h3 id="ordereddict-examples-and-recipes"><a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> Examples and Recipes</h3>
 <p>It is straightforward to create an ordered dictionary variant
 that remembers the order the keys were <em>last</em> inserted.
 If a new entry overwrites an existing entry, the
@@ -1682,7 +1682,7 @@ original insertion position is changed and moved to the end:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__setitem__</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">key</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">value</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">super</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__setitem__</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">key</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">move_to_end</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">key</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>An <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">OrderedDict</code></a> would also be useful for implementing
+<p>An <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">OrderedDict</code></a> would also be useful for implementing
 variants of <a class="reference internal" href="functools.html#py:function:functools.lru_cache"><code class="xref py function docutils literal">functools.lru_cache</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">collections</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">OrderedDict</span></span></span>
@@ -1747,30 +1747,30 @@ variants of <a class="reference internal" href="functools.html#py:function:funct
 <span class="hl-source hl-python">            <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">len</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">cache</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">maxsize</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">                <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">cache</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">popitem</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">last</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">False</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">result</span></span></span></pre></div>
-<h2 id="userdict-objects"><a class="reference internal" href="collections.html#py:class:collections.userdict"><code class="xref py class docutils literal">UserDict</code></a> objects</h2>
-<p>The class, <a class="reference internal" href="collections.html#py:class:collections.userdict"><code class="xref py class docutils literal">UserDict</code></a> acts as a wrapper around dictionary objects.
+<h2 id="userdict-objects"><a class="reference internal" href="collections.html#py:class:collections.UserDict"><code class="xref py class docutils literal">UserDict</code></a> objects</h2>
+<p>The class, <a class="reference internal" href="collections.html#py:class:collections.UserDict"><code class="xref py class docutils literal">UserDict</code></a> acts as a wrapper around dictionary objects.
 The need for this class has been partially supplanted by the ability to
 subclass directly from <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>; however, this class can be easier
 to work with because the underlying dictionary is accessible as an
 attribute.</p>
 <dl class="py class">
-  <dt id="py:class:collections.userdict"><em class="property">class</em> <code class="sig-name">UserDict([initialdata])</code></dt>
+  <dt id="py:class:collections.UserDict"><em class="property">class</em> <code class="sig-name">UserDict([initialdata])</code></dt>
   <dd><p>Class that simulates a dictionary.  The instance's contents are kept in a
-regular dictionary, which is accessible via the <a class="reference internal" href="collections.html#py:attribute:collections.userdict.data"><code class="xref py attribute docutils literal">data</code></a> attribute of
-<a class="reference internal" href="collections.html#py:class:collections.userdict"><code class="xref py class docutils literal">UserDict</code></a> instances.  If <em>initialdata</em> is provided, <a class="reference internal" href="collections.html#py:attribute:collections.userdict.data"><code class="xref py attribute docutils literal">data</code></a> is
+regular dictionary, which is accessible via the <a class="reference internal" href="collections.html#py:attribute:collections.UserDict.data"><code class="xref py attribute docutils literal">data</code></a> attribute of
+<a class="reference internal" href="collections.html#py:class:collections.UserDict"><code class="xref py class docutils literal">UserDict</code></a> instances.  If <em>initialdata</em> is provided, <a class="reference internal" href="collections.html#py:attribute:collections.UserDict.data"><code class="xref py attribute docutils literal">data</code></a> is
 initialized with its contents; note that a reference to <em>initialdata</em> will not
 be kept, allowing it to be used for other purposes.</p>
 <p>In addition to supporting the methods and operations of mappings,
-<a class="reference internal" href="collections.html#py:class:collections.userdict"><code class="xref py class docutils literal">UserDict</code></a> instances provide the following attribute:</p>
+<a class="reference internal" href="collections.html#py:class:collections.UserDict"><code class="xref py class docutils literal">UserDict</code></a> instances provide the following attribute:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:collections.userdict.data"><code class="sig-name">data</code></dt>
-  <dd><p>A real dictionary used to store the contents of the <a class="reference internal" href="collections.html#py:class:collections.userdict"><code class="xref py class docutils literal">UserDict</code></a>
+  <dt id="py:attribute:collections.UserDict.data"><code class="sig-name">data</code></dt>
+  <dd><p>A real dictionary used to store the contents of the <a class="reference internal" href="collections.html#py:class:collections.UserDict"><code class="xref py class docutils literal">UserDict</code></a>
 class.</p>
 </dd>
 </dl>
 </dd>
 </dl>
-<h2 id="userlist-objects"><a class="reference internal" href="collections.html#py:class:collections.userlist"><code class="xref py class docutils literal">UserList</code></a> objects</h2>
+<h2 id="userlist-objects"><a class="reference internal" href="collections.html#py:class:collections.UserList"><code class="xref py class docutils literal">UserList</code></a> objects</h2>
 <p>This class acts as a wrapper around list objects.  It is a useful base class
 for your own list-like classes which can inherit from them and override
 existing methods or add new ones.  In this way, one can add new behaviors to
@@ -1779,23 +1779,23 @@ lists.</p>
 subclass directly from <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a>; however, this class can be easier
 to work with because the underlying list is accessible as an attribute.</p>
 <dl class="py class">
-  <dt id="py:class:collections.userlist"><em class="property">class</em> <code class="sig-name">UserList([list])</code></dt>
+  <dt id="py:class:collections.UserList"><em class="property">class</em> <code class="sig-name">UserList([list])</code></dt>
   <dd><p>Class that simulates a list.  The instance's contents are kept in a regular
-list, which is accessible via the <a class="reference internal" href="collections.html#py:attribute:collections.userlist.data"><code class="xref py attribute docutils literal">data</code></a> attribute of <a class="reference internal" href="collections.html#py:class:collections.userlist"><code class="xref py class docutils literal">UserList</code></a>
+list, which is accessible via the <a class="reference internal" href="collections.html#py:attribute:collections.UserList.data"><code class="xref py attribute docutils literal">data</code></a> attribute of <a class="reference internal" href="collections.html#py:class:collections.UserList"><code class="xref py class docutils literal">UserList</code></a>
 instances.  The instance's contents are initially set to a copy of <em>list</em>,
 defaulting to the empty list <code>[]</code>.  <em>list</em> can be any iterable, for
-example a real Python list or a <a class="reference internal" href="collections.html#py:class:collections.userlist"><code class="xref py class docutils literal">UserList</code></a> object.</p>
+example a real Python list or a <a class="reference internal" href="collections.html#py:class:collections.UserList"><code class="xref py class docutils literal">UserList</code></a> object.</p>
 <p>In addition to supporting the methods and operations of mutable sequences,
-<a class="reference internal" href="collections.html#py:class:collections.userlist"><code class="xref py class docutils literal">UserList</code></a> instances provide the following attribute:</p>
+<a class="reference internal" href="collections.html#py:class:collections.UserList"><code class="xref py class docutils literal">UserList</code></a> instances provide the following attribute:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:collections.userlist.data"><code class="sig-name">data</code></dt>
+  <dt id="py:attribute:collections.UserList.data"><code class="sig-name">data</code></dt>
   <dd><p>A real <a class="reference internal" href="stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> object used to store the contents of the
-<a class="reference internal" href="collections.html#py:class:collections.userlist"><code class="xref py class docutils literal">UserList</code></a> class.</p>
+<a class="reference internal" href="collections.html#py:class:collections.UserList"><code class="xref py class docutils literal">UserList</code></a> class.</p>
 </dd>
 </dl>
 </dd>
 </dl>
-<p><strong>Subclassing requirements:</strong> Subclasses of <a class="reference internal" href="collections.html#py:class:collections.userlist"><code class="xref py class docutils literal">UserList</code></a> are expected to
+<p><strong>Subclassing requirements:</strong> Subclasses of <a class="reference internal" href="collections.html#py:class:collections.UserList"><code class="xref py class docutils literal">UserList</code></a> are expected to
 offer a constructor which can be called with either no arguments or one
 argument.  List operations which return a new sequence attempt to create an
 instance of the actual implementation class.  To do so, it assumes that the
@@ -1805,26 +1805,26 @@ used as a data source.</p>
 special methods supported by this class will need to be overridden; please
 consult the sources for information about the methods which need to be provided
 in that case.</p>
-<h2 id="userstring-objects"><a class="reference internal" href="collections.html#py:class:collections.userstring"><code class="xref py class docutils literal">UserString</code></a> objects</h2>
-<p>The class, <a class="reference internal" href="collections.html#py:class:collections.userstring"><code class="xref py class docutils literal">UserString</code></a> acts as a wrapper around string objects.
+<h2 id="userstring-objects"><a class="reference internal" href="collections.html#py:class:collections.UserString"><code class="xref py class docutils literal">UserString</code></a> objects</h2>
+<p>The class, <a class="reference internal" href="collections.html#py:class:collections.UserString"><code class="xref py class docutils literal">UserString</code></a> acts as a wrapper around string objects.
 The need for this class has been partially supplanted by the ability to
 subclass directly from <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>; however, this class can be easier
 to work with because the underlying string is accessible as an
 attribute.</p>
 <dl class="py class">
-  <dt id="py:class:collections.userstring"><em class="property">class</em> <code class="sig-name">UserString(seq)</code></dt>
+  <dt id="py:class:collections.UserString"><em class="property">class</em> <code class="sig-name">UserString(seq)</code></dt>
   <dd><p>Class that simulates a string object.  The instance's
 content is kept in a regular string object, which is accessible via the
-<a class="reference internal" href="collections.html#py:attribute:collections.userstring.data"><code class="xref py attribute docutils literal">data</code></a> attribute of <a class="reference internal" href="collections.html#py:class:collections.userstring"><code class="xref py class docutils literal">UserString</code></a> instances.  The instance's
+<a class="reference internal" href="collections.html#py:attribute:collections.UserString.data"><code class="xref py attribute docutils literal">data</code></a> attribute of <a class="reference internal" href="collections.html#py:class:collections.UserString"><code class="xref py class docutils literal">UserString</code></a> instances.  The instance's
 contents are initially set to a copy of <em>seq</em>.  The <em>seq</em> argument can
 be any object which can be converted into a string using the built-in
 <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> function.</p>
 <p>In addition to supporting the methods and operations of strings,
-<a class="reference internal" href="collections.html#py:class:collections.userstring"><code class="xref py class docutils literal">UserString</code></a> instances provide the following attribute:</p>
+<a class="reference internal" href="collections.html#py:class:collections.UserString"><code class="xref py class docutils literal">UserString</code></a> instances provide the following attribute:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:collections.userstring.data"><code class="sig-name">data</code></dt>
+  <dt id="py:attribute:collections.UserString.data"><code class="sig-name">data</code></dt>
   <dd><p>A real <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> object used to store the contents of the
-<a class="reference internal" href="collections.html#py:class:collections.userstring"><code class="xref py class docutils literal">UserString</code></a> class.</p>
+<a class="reference internal" href="collections.html#py:class:collections.UserString"><code class="xref py class docutils literal">UserString</code></a> class.</p>
 </dd>
 </dl>
 <div class="versionchanged">

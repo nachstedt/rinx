@@ -407,11 +407,11 @@
 <hr />
 <p>This module contains functions to dump Python tracebacks explicitly, on a fault,
 after a timeout, or on a user signal. Call <a class="reference internal" href="faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">faulthandler.enable</code></a> to
-install fault handlers for the <a class="reference internal" href="signal.html#py:data:signal.sigsegv"><code class="xref py data docutils literal">SIGSEGV</code></a>,
-<a class="reference internal" href="signal.html#py:data:signal.sigfpe"><code class="xref py data docutils literal">SIGFPE</code></a>, <a class="reference internal" href="signal.html#py:data:signal.sigabrt"><code class="xref py data docutils literal">SIGABRT</code></a>, <a class="reference internal" href="signal.html#py:data:signal.sigbus"><code class="xref py data docutils literal">SIGBUS</code></a>, and
-<a class="reference internal" href="signal.html#py:data:signal.sigill"><code class="xref py data docutils literal">SIGILL</code></a> signals. You can also
+install fault handlers for the <a class="reference internal" href="signal.html#py:data:signal.SIGSEGV"><code class="xref py data docutils literal">SIGSEGV</code></a>,
+<a class="reference internal" href="signal.html#py:data:signal.SIGFPE"><code class="xref py data docutils literal">SIGFPE</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIGABRT"><code class="xref py data docutils literal">SIGABRT</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIGBUS"><code class="xref py data docutils literal">SIGBUS</code></a>, and
+<a class="reference internal" href="signal.html#py:data:signal.SIGILL"><code class="xref py data docutils literal">SIGILL</code></a> signals. You can also
 enable them at startup by setting the :envvar:`PYTHONFAULTHANDLER` environment
-variable or by using the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-x"><code class="xref std cmdoption docutils literal">-X</code></a> <code>faulthandler</code> command line option.</p>
+variable or by using the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X</code></a> <code>faulthandler</code> command line option.</p>
 <p>The fault handler is compatible with system fault handlers like Apport or the
 Windows fault handler. The module uses an alternative stack for signal handlers
 if the <code class="xref c function docutils literal">sigaltstack</code> function is available. This allows it to dump the
@@ -495,9 +495,9 @@ of the binaries in the call stack.</p>
 <h2 id="fault-handler-state">Fault handler state</h2>
 <dl class="py function">
   <dt id="py:function:faulthandler.enable"><code class="sig-name">enable(file=sys.stderr, all_threads=True, c_stack=True)</code></dt>
-  <dd><p>Enable the fault handler: install handlers for the <a class="reference internal" href="signal.html#py:data:signal.sigsegv"><code class="xref py data docutils literal">SIGSEGV</code></a>,
-<a class="reference internal" href="signal.html#py:data:signal.sigfpe"><code class="xref py data docutils literal">SIGFPE</code></a>, <a class="reference internal" href="signal.html#py:data:signal.sigabrt"><code class="xref py data docutils literal">SIGABRT</code></a>, <a class="reference internal" href="signal.html#py:data:signal.sigbus"><code class="xref py data docutils literal">SIGBUS</code></a>
-and <a class="reference internal" href="signal.html#py:data:signal.sigill"><code class="xref py data docutils literal">SIGILL</code></a>
+  <dd><p>Enable the fault handler: install handlers for the <a class="reference internal" href="signal.html#py:data:signal.SIGSEGV"><code class="xref py data docutils literal">SIGSEGV</code></a>,
+<a class="reference internal" href="signal.html#py:data:signal.SIGFPE"><code class="xref py data docutils literal">SIGFPE</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIGABRT"><code class="xref py data docutils literal">SIGABRT</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIGBUS"><code class="xref py data docutils literal">SIGBUS</code></a>
+and <a class="reference internal" href="signal.html#py:data:signal.SIGILL"><code class="xref py data docutils literal">SIGILL</code></a>
 signals to dump the Python traceback. If <em>all_threads</em> is <code>True</code>,
 produce tracebacks for every running thread. Otherwise, dump only the current
 thread.</p>

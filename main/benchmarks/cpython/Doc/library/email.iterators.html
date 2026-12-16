@@ -439,7 +439,7 @@
 <p><strong>Source code:</strong> :source:`Lib/email/iterators.py`</p>
 <hr />
 <p>Iterating over a message object tree is fairly easy with the
-<a class="reference internal" href="email.compat32-message.html#py:method:email.message.message.walk"><code class="xref py method docutils literal">Message.walk</code></a> method.  The
+<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.walk"><code class="xref py method docutils literal">Message.walk</code></a> method.  The
 <a class="reference internal" href="email.iterators.html#py:module:email.iterators" title="email.iterators: Iterate over a  message object tree."><code class="xref py module docutils literal">email.iterators</code></a> module provides some useful higher level iterations over
 message object trees.</p>
 <dl class="py function">
@@ -448,9 +448,9 @@ message object trees.</p>
 string payloads line-by-line.  It skips over all the subpart headers, and it
 skips over any subpart with a payload that isn't a Python string.  This is
 somewhat equivalent to reading the flat text representation of the message from
-a file using <a class="reference internal" href="io.html#py:method:io.textiobase.readline"><code class="xref py method docutils literal">readline</code></a>, skipping over all the
+a file using <a class="reference internal" href="io.html#py:method:io.TextIOBase.readline"><code class="xref py method docutils literal">readline</code></a>, skipping over all the
 intervening headers.</p>
-<p>Optional <em>decode</em> is passed through to <a class="reference internal" href="email.compat32-message.html#py:method:email.message.message.get_payload"><code class="xref py method docutils literal">Message.get_payload</code></a>.</p>
+<p>Optional <em>decode</em> is passed through to <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.get_payload"><code class="xref py method docutils literal">Message.get_payload</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">

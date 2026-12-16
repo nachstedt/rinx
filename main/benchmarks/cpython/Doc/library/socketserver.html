@@ -468,29 +468,29 @@
 </div>
 <p>There are four basic concrete server classes:</p>
 <dl class="py class">
-  <dt id="py:class:socketserver.tcpserver"><em class="property">class</em> <code class="sig-name">TCPServer(server_address, RequestHandlerClass, bind_and_activate=True)</code></dt>
+  <dt id="py:class:socketserver.TCPServer"><em class="property">class</em> <code class="sig-name">TCPServer(server_address, RequestHandlerClass, bind_and_activate=True)</code></dt>
   <dd><p>This uses the internet TCP protocol, which provides for
 continuous streams of data between the client and server.
 If <em>bind_and_activate</em> is true, the constructor automatically attempts to
-invoke <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.server_bind"><code class="xref py method docutils literal">server_bind</code></a> and
-<a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.server_activate"><code class="xref py method docutils literal">server_activate</code></a>.  The other parameters are passed to
-the <a class="reference internal" href="socketserver.html#py:class:socketserver.baseserver"><code class="xref py class docutils literal">BaseServer</code></a> base class.</p>
+invoke <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.server_bind"><code class="xref py method docutils literal">server_bind</code></a> and
+<a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.server_activate"><code class="xref py method docutils literal">server_activate</code></a>.  The other parameters are passed to
+the <a class="reference internal" href="socketserver.html#py:class:socketserver.BaseServer"><code class="xref py class docutils literal">BaseServer</code></a> base class.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:socketserver.udpserver"><em class="property">class</em> <code class="sig-name">UDPServer(server_address, RequestHandlerClass, bind_and_activate=True)</code></dt>
+  <dt id="py:class:socketserver.UDPServer"><em class="property">class</em> <code class="sig-name">UDPServer(server_address, RequestHandlerClass, bind_and_activate=True)</code></dt>
   <dd><p>This uses datagrams, which are discrete packets of information that may
 arrive out of order or be lost while in transit.  The parameters are
-the same as for <a class="reference internal" href="socketserver.html#py:class:socketserver.tcpserver"><code class="xref py class docutils literal">TCPServer</code></a>.</p>
+the same as for <a class="reference internal" href="socketserver.html#py:class:socketserver.TCPServer"><code class="xref py class docutils literal">TCPServer</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:socketserver.unixstreamserver"><em class="property">class</em> <code class="sig-name">UnixStreamServer(server_address, RequestHandlerClass, bind_and_activate=True)</code></dt>
-  <dt id="py:class:socketserver.unixdatagramserver"><em class="property">class</em> <code class="sig-name">UnixDatagramServer(server_address, RequestHandlerClass, bind_and_activate=True)</code></dt>
+  <dt id="py:class:socketserver.UnixStreamServer"><em class="property">class</em> <code class="sig-name">UnixStreamServer(server_address, RequestHandlerClass, bind_and_activate=True)</code></dt>
+  <dt id="py:class:socketserver.UnixDatagramServer"><em class="property">class</em> <code class="sig-name">UnixDatagramServer(server_address, RequestHandlerClass, bind_and_activate=True)</code></dt>
   <dd><p>These more infrequently used classes are similar to the TCP and
 UDP classes, but use Unix domain sockets; they're not available on
 non-Unix platforms.  The parameters are the same as for
-<a class="reference internal" href="socketserver.html#py:class:socketserver.tcpserver"><code class="xref py class docutils literal">TCPServer</code></a>.</p>
+<a class="reference internal" href="socketserver.html#py:class:socketserver.TCPServer"><code class="xref py class docutils literal">TCPServer</code></a>.</p>
 </dd>
 </dl>
 <p>These four classes process requests :dfn:`synchronously`; each request must be
@@ -498,26 +498,26 @@ completed before the next request can be started.  This isn't suitable if each
 request takes a long time to complete, because it requires a lot of computation,
 or because it returns a lot of data which the client is slow to process.  The
 solution is to create a separate process or thread to handle each request; the
-<a class="reference internal" href="socketserver.html#py:class:socketserver.forkingmixin"><code class="xref py class docutils literal">ForkingMixIn</code></a> and <a class="reference internal" href="socketserver.html#py:class:socketserver.threadingmixin"><code class="xref py class docutils literal">ThreadingMixIn</code></a> mix-in classes can be used to
+<a class="reference internal" href="socketserver.html#py:class:socketserver.ForkingMixIn"><code class="xref py class docutils literal">ForkingMixIn</code></a> and <a class="reference internal" href="socketserver.html#py:class:socketserver.ThreadingMixIn"><code class="xref py class docutils literal">ThreadingMixIn</code></a> mix-in classes can be used to
 support asynchronous behaviour.</p>
 <p>Creating a server requires several steps.  First, you must create a request
-handler class by subclassing the <a class="reference internal" href="socketserver.html#py:class:socketserver.baserequesthandler"><code class="xref py class docutils literal">BaseRequestHandler</code></a> class and
-overriding its <a class="reference internal" href="socketserver.html#py:method:socketserver.baserequesthandler.handle"><code class="xref py method docutils literal">handle</code></a> method;
+handler class by subclassing the <a class="reference internal" href="socketserver.html#py:class:socketserver.BaseRequestHandler"><code class="xref py class docutils literal">BaseRequestHandler</code></a> class and
+overriding its <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseRequestHandler.handle"><code class="xref py method docutils literal">handle</code></a> method;
 this method will process incoming
 requests.  Second, you must instantiate one of the server classes, passing it
 the server's address and the request handler class. It is recommended to use
 the server in a :keyword:`with` statement. Then call the
-<a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.handle_request"><code class="xref py method docutils literal">handle_request</code></a> or
-<a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.serve_forever"><code class="xref py method docutils literal">serve_forever</code></a> method of the server object to
-process one or many requests.  Finally, call <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.server_close"><code class="xref py method docutils literal">server_close</code></a>
+<a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.handle_request"><code class="xref py method docutils literal">handle_request</code></a> or
+<a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.serve_forever"><code class="xref py method docutils literal">serve_forever</code></a> method of the server object to
+process one or many requests.  Finally, call <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.server_close"><code class="xref py method docutils literal">server_close</code></a>
 to close the socket (unless you used a :keyword:`!with` statement).</p>
-<p>When inheriting from <a class="reference internal" href="socketserver.html#py:class:socketserver.threadingmixin"><code class="xref py class docutils literal">ThreadingMixIn</code></a> for threaded connection behavior,
+<p>When inheriting from <a class="reference internal" href="socketserver.html#py:class:socketserver.ThreadingMixIn"><code class="xref py class docutils literal">ThreadingMixIn</code></a> for threaded connection behavior,
 you should explicitly declare how you want your threads to behave on an abrupt
-shutdown.  The <a class="reference internal" href="socketserver.html#py:class:socketserver.threadingmixin"><code class="xref py class docutils literal">ThreadingMixIn</code></a> class defines an attribute
+shutdown.  The <a class="reference internal" href="socketserver.html#py:class:socketserver.ThreadingMixIn"><code class="xref py class docutils literal">ThreadingMixIn</code></a> class defines an attribute
 <em>daemon_threads</em>, which indicates whether or not the server should wait for
 thread termination.  You should set the flag explicitly if you would like
-threads to behave autonomously; the default is <a class="reference internal" href="constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a>, meaning that
-Python will not exit until all threads created by <a class="reference internal" href="socketserver.html#py:class:socketserver.threadingmixin"><code class="xref py class docutils literal">ThreadingMixIn</code></a> have
+threads to behave autonomously; the default is <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>, meaning that
+Python will not exit until all threads created by <a class="reference internal" href="socketserver.html#py:class:socketserver.ThreadingMixIn"><code class="xref py class docutils literal">ThreadingMixIn</code></a> have
 exited.</p>
 <p>Server classes have the same external methods and attributes, no matter what
 network protocol they use.</p>
@@ -538,66 +538,66 @@ synchronous servers of four types:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span>        <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">|</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">UDPServer</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">|</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">|</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">UnixDatagramServer</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">|</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span>        <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span></span></pre></div>
-<p>Note that <a class="reference internal" href="socketserver.html#py:class:socketserver.unixdatagramserver"><code class="xref py class docutils literal">UnixDatagramServer</code></a> derives from <a class="reference internal" href="socketserver.html#py:class:socketserver.udpserver"><code class="xref py class docutils literal">UDPServer</code></a>, not from
-<a class="reference internal" href="socketserver.html#py:class:socketserver.unixstreamserver"><code class="xref py class docutils literal">UnixStreamServer</code></a> — the only difference between an IP and a Unix
+<p>Note that <a class="reference internal" href="socketserver.html#py:class:socketserver.UnixDatagramServer"><code class="xref py class docutils literal">UnixDatagramServer</code></a> derives from <a class="reference internal" href="socketserver.html#py:class:socketserver.UDPServer"><code class="xref py class docutils literal">UDPServer</code></a>, not from
+<a class="reference internal" href="socketserver.html#py:class:socketserver.UnixStreamServer"><code class="xref py class docutils literal">UnixStreamServer</code></a> — the only difference between an IP and a Unix
 server is the address family.</p>
 <dl class="py class">
-  <dt id="py:class:socketserver.forkingmixin"><em class="property">class</em> <code class="sig-name">ForkingMixIn</code></dt>
-  <dt id="py:class:socketserver.threadingmixin"><em class="property">class</em> <code class="sig-name">ThreadingMixIn</code></dt>
+  <dt id="py:class:socketserver.ForkingMixIn"><em class="property">class</em> <code class="sig-name">ForkingMixIn</code></dt>
+  <dt id="py:class:socketserver.ThreadingMixIn"><em class="property">class</em> <code class="sig-name">ThreadingMixIn</code></dt>
   <dd><p>Forking and threading versions of each type of server can be created
-using these mix-in classes.  For instance, <a class="reference internal" href="socketserver.html#py:class:socketserver.threadingudpserver"><code class="xref py class docutils literal">ThreadingUDPServer</code></a>
+using these mix-in classes.  For instance, <a class="reference internal" href="socketserver.html#py:class:socketserver.ThreadingUDPServer"><code class="xref py class docutils literal">ThreadingUDPServer</code></a>
 is created as follows:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">ThreadingUDPServer</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">ThreadingMixIn</span><span class="hl-punctuation hl-separator hl-inheritance hl-python">,</span> <span class="hl-entity hl-other hl-inherited-class hl-python">UDPServer</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
 <p>The mix-in class comes first, since it overrides a method defined in
-<a class="reference internal" href="socketserver.html#py:class:socketserver.udpserver"><code class="xref py class docutils literal">UDPServer</code></a>.  Setting the various attributes also changes the
+<a class="reference internal" href="socketserver.html#py:class:socketserver.UDPServer"><code class="xref py class docutils literal">UDPServer</code></a>.  Setting the various attributes also changes the
 behavior of the underlying server mechanism.</p>
-<p><a class="reference internal" href="socketserver.html#py:class:socketserver.forkingmixin"><code class="xref py class docutils literal">ForkingMixIn</code></a> and the Forking classes mentioned below are
+<p><a class="reference internal" href="socketserver.html#py:class:socketserver.ForkingMixIn"><code class="xref py class docutils literal">ForkingMixIn</code></a> and the Forking classes mentioned below are
 only available on POSIX platforms that support <a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">fork</code></a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.forkingmixin.block_on_close"><code class="sig-name">block_on_close</code></dt>
-  <dd><p><a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.server_close"><code class="xref py method docutils literal">ForkingMixIn.server_close</code></a>
+  <dt id="py:attribute:socketserver.ForkingMixIn.block_on_close"><code class="sig-name">block_on_close</code></dt>
+  <dd><p><a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.server_close"><code class="xref py method docutils literal">ForkingMixIn.server_close</code></a>
 waits until all child processes complete, except if
-<a class="reference internal" href="socketserver.html#py:attribute:socketserver.forkingmixin.block_on_close"><code class="xref py attribute docutils literal">block_on_close</code></a> attribute is <code>False</code>.</p>
-<p><a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.server_close"><code class="xref py method docutils literal">ThreadingMixIn.server_close</code></a>
+<a class="reference internal" href="socketserver.html#py:attribute:socketserver.ForkingMixIn.block_on_close"><code class="xref py attribute docutils literal">block_on_close</code></a> attribute is <code>False</code>.</p>
+<p><a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.server_close"><code class="xref py method docutils literal">ThreadingMixIn.server_close</code></a>
 waits until all non-daemon threads complete, except if
-<a class="reference internal" href="socketserver.html#py:attribute:socketserver.forkingmixin.block_on_close"><code class="xref py attribute docutils literal">block_on_close</code></a> attribute is <code>False</code>.</p>
+<a class="reference internal" href="socketserver.html#py:attribute:socketserver.ForkingMixIn.block_on_close"><code class="xref py attribute docutils literal">block_on_close</code></a> attribute is <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.forkingmixin.max_children"><code class="sig-name">max_children</code></dt>
+  <dt id="py:attribute:socketserver.ForkingMixIn.max_children"><code class="sig-name">max_children</code></dt>
   <dd><p>Specify how many child processes will exist to handle requests at a time
-for <a class="reference internal" href="socketserver.html#py:class:socketserver.forkingmixin"><code class="xref py class docutils literal">ForkingMixIn</code></a>.  If the limit is reached,
+for <a class="reference internal" href="socketserver.html#py:class:socketserver.ForkingMixIn"><code class="xref py class docutils literal">ForkingMixIn</code></a>.  If the limit is reached,
 new requests will wait until one child process has finished.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.forkingmixin.daemon_threads"><code class="sig-name">daemon_threads</code></dt>
-  <dd><p>For <a class="reference internal" href="socketserver.html#py:class:socketserver.threadingmixin"><code class="xref py class docutils literal">ThreadingMixIn</code></a> use daemonic threads by setting
+  <dt id="py:attribute:socketserver.ForkingMixIn.daemon_threads"><code class="sig-name">daemon_threads</code></dt>
+  <dd><p>For <a class="reference internal" href="socketserver.html#py:class:socketserver.ThreadingMixIn"><code class="xref py class docutils literal">ThreadingMixIn</code></a> use daemonic threads by setting
 <a href="#" class="broken-link"><code class="xref py data docutils literal">ThreadingMixIn.daemon_threads</code></a>
 to <code>True</code> to not wait until threads complete.</p>
 </dd>
 </dl>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p><a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.server_close"><code class="xref py method docutils literal">ForkingMixIn.server_close</code></a> and
-<a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.server_close"><code class="xref py method docutils literal">ThreadingMixIn.server_close</code></a> now waits until all
+<p><a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.server_close"><code class="xref py method docutils literal">ForkingMixIn.server_close</code></a> and
+<a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.server_close"><code class="xref py method docutils literal">ThreadingMixIn.server_close</code></a> now waits until all
 child processes and non-daemonic threads complete.
-Add a new <a class="reference internal" href="socketserver.html#py:attribute:socketserver.forkingmixin.block_on_close"><code class="xref py attribute docutils literal">ForkingMixIn.block_on_close</code></a> class
+Add a new <a class="reference internal" href="socketserver.html#py:attribute:socketserver.ForkingMixIn.block_on_close"><code class="xref py attribute docutils literal">ForkingMixIn.block_on_close</code></a> class
 attribute to opt-in for the pre-3.7 behaviour.</p>
 </div>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:socketserver.forkingtcpserver"><em class="property">class</em> <code class="sig-name">ForkingTCPServer</code></dt>
-  <dt id="py:class:socketserver.forkingudpserver"><em class="property">class</em> <code class="sig-name">ForkingUDPServer</code></dt>
-  <dt id="py:class:socketserver.threadingtcpserver"><em class="property">class</em> <code class="sig-name">ThreadingTCPServer</code></dt>
-  <dt id="py:class:socketserver.threadingudpserver"><em class="property">class</em> <code class="sig-name">ThreadingUDPServer</code></dt>
-  <dt id="py:class:socketserver.forkingunixstreamserver"><em class="property">class</em> <code class="sig-name">ForkingUnixStreamServer</code></dt>
-  <dt id="py:class:socketserver.forkingunixdatagramserver"><em class="property">class</em> <code class="sig-name">ForkingUnixDatagramServer</code></dt>
-  <dt id="py:class:socketserver.threadingunixstreamserver"><em class="property">class</em> <code class="sig-name">ThreadingUnixStreamServer</code></dt>
-  <dt id="py:class:socketserver.threadingunixdatagramserver"><em class="property">class</em> <code class="sig-name">ThreadingUnixDatagramServer</code></dt>
+  <dt id="py:class:socketserver.ForkingTCPServer"><em class="property">class</em> <code class="sig-name">ForkingTCPServer</code></dt>
+  <dt id="py:class:socketserver.ForkingUDPServer"><em class="property">class</em> <code class="sig-name">ForkingUDPServer</code></dt>
+  <dt id="py:class:socketserver.ThreadingTCPServer"><em class="property">class</em> <code class="sig-name">ThreadingTCPServer</code></dt>
+  <dt id="py:class:socketserver.ThreadingUDPServer"><em class="property">class</em> <code class="sig-name">ThreadingUDPServer</code></dt>
+  <dt id="py:class:socketserver.ForkingUnixStreamServer"><em class="property">class</em> <code class="sig-name">ForkingUnixStreamServer</code></dt>
+  <dt id="py:class:socketserver.ForkingUnixDatagramServer"><em class="property">class</em> <code class="sig-name">ForkingUnixDatagramServer</code></dt>
+  <dt id="py:class:socketserver.ThreadingUnixStreamServer"><em class="property">class</em> <code class="sig-name">ThreadingUnixStreamServer</code></dt>
+  <dt id="py:class:socketserver.ThreadingUnixDatagramServer"><em class="property">class</em> <code class="sig-name">ThreadingUnixDatagramServer</code></dt>
   <dd><p>These classes are pre-defined using the mix-in classes.</p>
 </dd>
 </dl>
@@ -606,13 +606,13 @@ attribute to opt-in for the pre-3.7 behaviour.</p>
 <p>The <code>ForkingUnixStreamServer</code> and <code>ForkingUnixDatagramServer</code> classes
 were added.</p>
 </div>
-<p>To implement a service, you must derive a class from <a class="reference internal" href="socketserver.html#py:class:socketserver.baserequesthandler"><code class="xref py class docutils literal">BaseRequestHandler</code></a>
-and redefine its <a class="reference internal" href="socketserver.html#py:method:socketserver.baserequesthandler.handle"><code class="xref py method docutils literal">handle</code></a> method.
+<p>To implement a service, you must derive a class from <a class="reference internal" href="socketserver.html#py:class:socketserver.BaseRequestHandler"><code class="xref py class docutils literal">BaseRequestHandler</code></a>
+and redefine its <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseRequestHandler.handle"><code class="xref py method docutils literal">handle</code></a> method.
 You can then run various versions of
 the service by combining one of the server classes with your request handler
 class.  The request handler class must be different for datagram or stream
 services.  This can be hidden by using the handler subclasses
-<a class="reference internal" href="socketserver.html#py:class:socketserver.streamrequesthandler"><code class="xref py class docutils literal">StreamRequestHandler</code></a> or <a class="reference internal" href="socketserver.html#py:class:socketserver.datagramrequesthandler"><code class="xref py class docutils literal">DatagramRequestHandler</code></a>.</p>
+<a class="reference internal" href="socketserver.html#py:class:socketserver.StreamRequestHandler"><code class="xref py class docutils literal">StreamRequestHandler</code></a> or <a class="reference internal" href="socketserver.html#py:class:socketserver.DatagramRequestHandler"><code class="xref py class docutils literal">DatagramRequestHandler</code></a>.</p>
 <p>Of course, you still have to use your head!  For instance, it makes no sense to
 use a forking server if the service contains state in memory that can be
 modified by different requests, since the modifications in the child process
@@ -627,7 +627,7 @@ has requested.  Here a threading or forking server is appropriate.</p>
 <p>In some cases, it may be appropriate to process part of a request synchronously,
 but to finish processing in a forked child depending on the request data.  This
 can be implemented by using a synchronous server and doing an explicit fork in
-the request handler class <a class="reference internal" href="socketserver.html#py:method:socketserver.baserequesthandler.handle"><code class="xref py method docutils literal">handle</code></a> method.</p>
+the request handler class <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseRequestHandler.handle"><code class="xref py method docutils literal">handle</code></a> method.</p>
 <p>Another approach to handling multiple simultaneous requests in an environment
 that supports neither threads nor <a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">fork</code></a> (or where these are too
 expensive or inappropriate for the service) is to maintain an explicit table of
@@ -637,38 +637,38 @@ particularly important for stream services where each client can potentially be
 connected for a long time (if threads or subprocesses cannot be used).</p>
 <h2 id="server-objects">Server Objects</h2>
 <dl class="py class">
-  <dt id="py:class:socketserver.baseserver"><em class="property">class</em> <code class="sig-name">BaseServer(server_address, RequestHandlerClass)</code></dt>
+  <dt id="py:class:socketserver.BaseServer"><em class="property">class</em> <code class="sig-name">BaseServer(server_address, RequestHandlerClass)</code></dt>
   <dd><p>This is the superclass of all Server objects in the module.  It defines the
 interface, given below, but does not implement most of the methods, which is
 done in subclasses.  The two parameters are stored in the respective
-<a class="reference internal" href="socketserver.html#py:attribute:socketserver.baseserver.server_address"><code class="xref py attribute docutils literal">server_address</code></a> and <a class="reference internal" href="socketserver.html#py:attribute:socketserver.baseserver.requesthandlerclass"><code class="xref py attribute docutils literal">RequestHandlerClass</code></a> attributes.</p>
+<a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseServer.server_address"><code class="xref py attribute docutils literal">server_address</code></a> and <a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseServer.RequestHandlerClass"><code class="xref py attribute docutils literal">RequestHandlerClass</code></a> attributes.</p>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.fileno"><code class="sig-name">fileno()</code></dt>
+  <dt id="py:method:socketserver.BaseServer.fileno"><code class="sig-name">fileno()</code></dt>
   <dd><p>Return an integer file descriptor for the socket on which the server is
 listening.  This function is most commonly passed to <a class="reference internal" href="selectors.html#py:module:selectors" title="selectors: High-level I/O multiplexing."><code class="xref py module docutils literal">selectors</code></a>, to
 allow monitoring multiple servers in the same process.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.handle_request"><code class="sig-name">handle_request()</code></dt>
+  <dt id="py:method:socketserver.BaseServer.handle_request"><code class="sig-name">handle_request()</code></dt>
   <dd><p>Process a single request.  This function calls the following methods in
-order: <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.get_request"><code class="xref py method docutils literal">get_request</code></a>, <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.verify_request"><code class="xref py method docutils literal">verify_request</code></a>, and
-<a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.process_request"><code class="xref py method docutils literal">process_request</code></a>.  If the user-provided
-<a class="reference internal" href="socketserver.html#py:method:socketserver.baserequesthandler.handle"><code class="xref py method docutils literal">handle</code></a> method of the
-handler class raises an exception, the server's <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.handle_error"><code class="xref py method docutils literal">handle_error</code></a> method
-will be called.  If no request is received within <a class="reference internal" href="socketserver.html#py:attribute:socketserver.baseserver.timeout"><code class="xref py attribute docutils literal">timeout</code></a>
-seconds, <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.handle_timeout"><code class="xref py method docutils literal">handle_timeout</code></a> will be called and <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.handle_request"><code class="xref py method docutils literal">handle_request</code></a>
+order: <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.get_request"><code class="xref py method docutils literal">get_request</code></a>, <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.verify_request"><code class="xref py method docutils literal">verify_request</code></a>, and
+<a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.process_request"><code class="xref py method docutils literal">process_request</code></a>.  If the user-provided
+<a class="reference internal" href="socketserver.html#py:method:socketserver.BaseRequestHandler.handle"><code class="xref py method docutils literal">handle</code></a> method of the
+handler class raises an exception, the server's <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.handle_error"><code class="xref py method docutils literal">handle_error</code></a> method
+will be called.  If no request is received within <a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseServer.timeout"><code class="xref py attribute docutils literal">timeout</code></a>
+seconds, <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.handle_timeout"><code class="xref py method docutils literal">handle_timeout</code></a> will be called and <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.handle_request"><code class="xref py method docutils literal">handle_request</code></a>
 will return.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.serve_forever"><code class="sig-name">serve_forever(poll_interval=0.5)</code></dt>
-  <dd><p>Handle requests until an explicit <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.shutdown"><code class="xref py method docutils literal">shutdown</code></a> request.  Poll for
+  <dt id="py:method:socketserver.BaseServer.serve_forever"><code class="sig-name">serve_forever(poll_interval=0.5)</code></dt>
+  <dd><p>Handle requests until an explicit <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.shutdown"><code class="xref py method docutils literal">shutdown</code></a> request.  Poll for
 shutdown every <em>poll_interval</em> seconds.
-Ignores the <a class="reference internal" href="socketserver.html#py:attribute:socketserver.baseserver.timeout"><code class="xref py attribute docutils literal">timeout</code></a> attribute.  It
-also calls <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.service_actions"><code class="xref py method docutils literal">service_actions</code></a>, which may be used by a subclass or mixin
+Ignores the <a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseServer.timeout"><code class="xref py attribute docutils literal">timeout</code></a> attribute.  It
+also calls <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.service_actions"><code class="xref py method docutils literal">service_actions</code></a>, which may be used by a subclass or mixin
 to provide actions specific to a given service.  For example, the
-<a class="reference internal" href="socketserver.html#py:class:socketserver.forkingmixin"><code class="xref py class docutils literal">ForkingMixIn</code></a> class uses <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.service_actions"><code class="xref py method docutils literal">service_actions</code></a> to clean up zombie
+<a class="reference internal" href="socketserver.html#py:class:socketserver.ForkingMixIn"><code class="xref py class docutils literal">ForkingMixIn</code></a> class uses <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.service_actions"><code class="xref py method docutils literal">service_actions</code></a> to clean up zombie
 child processes.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
@@ -677,8 +677,8 @@ child processes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.service_actions"><code class="sig-name">service_actions()</code></dt>
-  <dd><p>This is called in the <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.serve_forever"><code class="xref py method docutils literal">serve_forever</code></a> loop. This method can be
+  <dt id="py:method:socketserver.BaseServer.service_actions"><code class="sig-name">service_actions()</code></dt>
+  <dd><p>This is called in the <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.serve_forever"><code class="xref py method docutils literal">serve_forever</code></a> loop. This method can be
 overridden by subclasses or mixin classes to perform actions specific to
 a given service, such as cleanup actions.</p>
 <div class="versionadded">
@@ -687,34 +687,34 @@ a given service, such as cleanup actions.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.shutdown"><code class="sig-name">shutdown()</code></dt>
-  <dd><p>Tell the <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.serve_forever"><code class="xref py method docutils literal">serve_forever</code></a> loop to stop and wait until it does.
-<a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.shutdown"><code class="xref py method docutils literal">shutdown</code></a> must be called while <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.serve_forever"><code class="xref py method docutils literal">serve_forever</code></a> is running in a
+  <dt id="py:method:socketserver.BaseServer.shutdown"><code class="sig-name">shutdown()</code></dt>
+  <dd><p>Tell the <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.serve_forever"><code class="xref py method docutils literal">serve_forever</code></a> loop to stop and wait until it does.
+<a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.shutdown"><code class="xref py method docutils literal">shutdown</code></a> must be called while <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.serve_forever"><code class="xref py method docutils literal">serve_forever</code></a> is running in a
 different thread otherwise it will deadlock.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.server_close"><code class="sig-name">server_close()</code></dt>
+  <dt id="py:method:socketserver.BaseServer.server_close"><code class="sig-name">server_close()</code></dt>
   <dd><p>Clean up the server. May be overridden.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.baseserver.address_family"><code class="sig-name">address_family</code></dt>
+  <dt id="py:attribute:socketserver.BaseServer.address_family"><code class="sig-name">address_family</code></dt>
   <dd><p>The family of protocols to which the server's socket belongs.  Common
-examples are <a class="reference internal" href="socket.html#py:data:socket.af_inet"><code class="xref py data docutils literal">socket.AF_INET</code></a>, <a class="reference internal" href="socket.html#py:data:socket.af_inet6"><code class="xref py data docutils literal">socket.AF_INET6</code></a>, and
-<a class="reference internal" href="socket.html#py:data:socket.af_unix"><code class="xref py data docutils literal">socket.AF_UNIX</code></a>.  Subclass the TCP or UDP server classes in this
+examples are <a class="reference internal" href="socket.html#py:data:socket.AF_INET"><code class="xref py data docutils literal">socket.AF_INET</code></a>, <a class="reference internal" href="socket.html#py:data:socket.AF_INET6"><code class="xref py data docutils literal">socket.AF_INET6</code></a>, and
+<a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">socket.AF_UNIX</code></a>.  Subclass the TCP or UDP server classes in this
 module with class attribute <code>address_family = AF_INET6</code> set if you
 want IPv6 server classes.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.baseserver.requesthandlerclass"><code class="sig-name">RequestHandlerClass</code></dt>
+  <dt id="py:attribute:socketserver.BaseServer.RequestHandlerClass"><code class="sig-name">RequestHandlerClass</code></dt>
   <dd><p>The user-provided request handler class; an instance of this class is created
 for each request.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.baseserver.server_address"><code class="sig-name">server_address</code></dt>
+  <dt id="py:attribute:socketserver.BaseServer.server_address"><code class="sig-name">server_address</code></dt>
   <dd><p>The address on which the server is listening.  The format of addresses varies
 depending on the protocol family;
 see the documentation for the <a class="reference internal" href="socket.html#py:module:socket" title="socket: Low-level networking interface."><code class="xref py module docutils literal">socket</code></a> module
@@ -723,191 +723,191 @@ the address, and an integer port number: <code>('127.0.0.1', 80)</code>, for exa
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.baseserver.socket"><code class="sig-name">socket</code></dt>
+  <dt id="py:attribute:socketserver.BaseServer.socket"><code class="sig-name">socket</code></dt>
   <dd><p>The socket object on which the server will listen for incoming requests.</p>
 </dd>
 </dl>
 <p>The server classes support the following class variables:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.baseserver.allow_reuse_address"><code class="sig-name">allow_reuse_address</code></dt>
+  <dt id="py:attribute:socketserver.BaseServer.allow_reuse_address"><code class="sig-name">allow_reuse_address</code></dt>
   <dd><p>Whether the server will allow the reuse of an address.  This defaults to
-<a class="reference internal" href="constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a>, and can be set in subclasses to change the policy.</p>
+<a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>, and can be set in subclasses to change the policy.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.baseserver.request_queue_size"><code class="sig-name">request_queue_size</code></dt>
+  <dt id="py:attribute:socketserver.BaseServer.request_queue_size"><code class="sig-name">request_queue_size</code></dt>
   <dd><p>The size of the request queue.  If it takes a long time to process a single
 request, any requests that arrive while the server is busy are placed into a
-queue, up to <a class="reference internal" href="socketserver.html#py:attribute:socketserver.baseserver.request_queue_size"><code class="xref py attribute docutils literal">request_queue_size</code></a> requests.  Once the queue is full,
+queue, up to <a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseServer.request_queue_size"><code class="xref py attribute docutils literal">request_queue_size</code></a> requests.  Once the queue is full,
 further requests from clients will get a "Connection denied" error.  The default
 value is usually 5, but this can be overridden by subclasses.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.baseserver.socket_type"><code class="sig-name">socket_type</code></dt>
-  <dd><p>The type of socket used by the server; <a class="reference internal" href="socket.html#py:data:socket.sock_stream"><code class="xref py data docutils literal">socket.SOCK_STREAM</code></a> and
-<a class="reference internal" href="socket.html#py:data:socket.sock_dgram"><code class="xref py data docutils literal">socket.SOCK_DGRAM</code></a> are two common values.</p>
+  <dt id="py:attribute:socketserver.BaseServer.socket_type"><code class="sig-name">socket_type</code></dt>
+  <dd><p>The type of socket used by the server; <a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">socket.SOCK_STREAM</code></a> and
+<a class="reference internal" href="socket.html#py:data:socket.SOCK_DGRAM"><code class="xref py data docutils literal">socket.SOCK_DGRAM</code></a> are two common values.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.baseserver.timeout"><code class="sig-name">timeout</code></dt>
-  <dd><p>Timeout duration, measured in seconds, or <a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a> if no timeout is
-desired.  If <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.handle_request"><code class="xref py method docutils literal">handle_request</code></a> receives no incoming requests within the
-timeout period, the <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.handle_timeout"><code class="xref py method docutils literal">handle_timeout</code></a> method is called.</p>
+  <dt id="py:attribute:socketserver.BaseServer.timeout"><code class="sig-name">timeout</code></dt>
+  <dd><p>Timeout duration, measured in seconds, or <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> if no timeout is
+desired.  If <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.handle_request"><code class="xref py method docutils literal">handle_request</code></a> receives no incoming requests within the
+timeout period, the <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.handle_timeout"><code class="xref py method docutils literal">handle_timeout</code></a> method is called.</p>
 </dd>
 </dl>
 <p>There are various server methods that can be overridden by subclasses of base
-server classes like <a class="reference internal" href="socketserver.html#py:class:socketserver.tcpserver"><code class="xref py class docutils literal">TCPServer</code></a>; these methods aren't useful to external
+server classes like <a class="reference internal" href="socketserver.html#py:class:socketserver.TCPServer"><code class="xref py class docutils literal">TCPServer</code></a>; these methods aren't useful to external
 users of the server object.</p>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.finish_request"><code class="sig-name">finish_request(request, client_address)</code></dt>
-  <dd><p>Actually processes the request by instantiating <a class="reference internal" href="socketserver.html#py:attribute:socketserver.baseserver.requesthandlerclass"><code class="xref py attribute docutils literal">RequestHandlerClass</code></a> and
-calling its <a class="reference internal" href="socketserver.html#py:method:socketserver.baserequesthandler.handle"><code class="xref py method docutils literal">handle</code></a> method.</p>
+  <dt id="py:method:socketserver.BaseServer.finish_request"><code class="sig-name">finish_request(request, client_address)</code></dt>
+  <dd><p>Actually processes the request by instantiating <a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseServer.RequestHandlerClass"><code class="xref py attribute docutils literal">RequestHandlerClass</code></a> and
+calling its <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseRequestHandler.handle"><code class="xref py method docutils literal">handle</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.get_request"><code class="sig-name">get_request()</code></dt>
+  <dt id="py:method:socketserver.BaseServer.get_request"><code class="sig-name">get_request()</code></dt>
   <dd><p>Must accept a request from the socket, and return a 2-tuple containing the <em>new</em>
 socket object to be used to communicate with the client, and the client's
 address.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.handle_error"><code class="sig-name">handle_error(request, client_address)</code></dt>
-  <dd><p>This function is called if the <a class="reference internal" href="socketserver.html#py:method:socketserver.baserequesthandler.handle"><code class="xref py method docutils literal">handle</code></a>
-method of a <a class="reference internal" href="socketserver.html#py:attribute:socketserver.baseserver.requesthandlerclass"><code class="xref py attribute docutils literal">RequestHandlerClass</code></a> instance raises
+  <dt id="py:method:socketserver.BaseServer.handle_error"><code class="sig-name">handle_error(request, client_address)</code></dt>
+  <dd><p>This function is called if the <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseRequestHandler.handle"><code class="xref py method docutils literal">handle</code></a>
+method of a <a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseServer.RequestHandlerClass"><code class="xref py attribute docutils literal">RequestHandlerClass</code></a> instance raises
 an exception.  The default action is to print the traceback to
 standard error and continue handling further requests.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Now only called for exceptions derived from the <a class="reference internal" href="exceptions.html#py:exception:exception"><code class="xref py exception docutils literal">Exception</code></a>
+<p>Now only called for exceptions derived from the <a class="reference internal" href="exceptions.html#py:exception:Exception"><code class="xref py exception docutils literal">Exception</code></a>
 class.</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.handle_timeout"><code class="sig-name">handle_timeout()</code></dt>
-  <dd><p>This function is called when the <a class="reference internal" href="socketserver.html#py:attribute:socketserver.baseserver.timeout"><code class="xref py attribute docutils literal">timeout</code></a> attribute has been set to a
-value other than <a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a> and the timeout period has passed with no
+  <dt id="py:method:socketserver.BaseServer.handle_timeout"><code class="sig-name">handle_timeout()</code></dt>
+  <dd><p>This function is called when the <a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseServer.timeout"><code class="xref py attribute docutils literal">timeout</code></a> attribute has been set to a
+value other than <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> and the timeout period has passed with no
 requests being received.  The default action for forking servers is
 to collect the status of any child processes that have exited, while
 in threading servers this method does nothing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.process_request"><code class="sig-name">process_request(request, client_address)</code></dt>
-  <dd><p>Calls <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.finish_request"><code class="xref py method docutils literal">finish_request</code></a> to create an instance of the
-<a class="reference internal" href="socketserver.html#py:attribute:socketserver.baseserver.requesthandlerclass"><code class="xref py attribute docutils literal">RequestHandlerClass</code></a>.  If desired, this function can create a new process
-or thread to handle the request; the <a class="reference internal" href="socketserver.html#py:class:socketserver.forkingmixin"><code class="xref py class docutils literal">ForkingMixIn</code></a> and
-<a class="reference internal" href="socketserver.html#py:class:socketserver.threadingmixin"><code class="xref py class docutils literal">ThreadingMixIn</code></a> classes do this.</p>
+  <dt id="py:method:socketserver.BaseServer.process_request"><code class="sig-name">process_request(request, client_address)</code></dt>
+  <dd><p>Calls <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.finish_request"><code class="xref py method docutils literal">finish_request</code></a> to create an instance of the
+<a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseServer.RequestHandlerClass"><code class="xref py attribute docutils literal">RequestHandlerClass</code></a>.  If desired, this function can create a new process
+or thread to handle the request; the <a class="reference internal" href="socketserver.html#py:class:socketserver.ForkingMixIn"><code class="xref py class docutils literal">ForkingMixIn</code></a> and
+<a class="reference internal" href="socketserver.html#py:class:socketserver.ThreadingMixIn"><code class="xref py class docutils literal">ThreadingMixIn</code></a> classes do this.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.server_activate"><code class="sig-name">server_activate()</code></dt>
+  <dt id="py:method:socketserver.BaseServer.server_activate"><code class="sig-name">server_activate()</code></dt>
   <dd><p>Called by the server's constructor to activate the server.  The default behavior
 for a TCP server just invokes <a class="reference internal" href="socket.html#py:method:socket.socket.listen"><code class="xref py method docutils literal">listen</code></a>
 on the server's socket.  May be overridden.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.server_bind"><code class="sig-name">server_bind()</code></dt>
+  <dt id="py:method:socketserver.BaseServer.server_bind"><code class="sig-name">server_bind()</code></dt>
   <dd><p>Called by the server's constructor to bind the socket to the desired address.
 May be overridden.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baseserver.verify_request"><code class="sig-name">verify_request(request, client_address)</code></dt>
-  <dd><p>Must return a Boolean value; if the value is <a class="reference internal" href="constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a>, the request will
-be processed, and if it's <a class="reference internal" href="constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a>, the request will be denied.  This
+  <dt id="py:method:socketserver.BaseServer.verify_request"><code class="sig-name">verify_request(request, client_address)</code></dt>
+  <dd><p>Must return a Boolean value; if the value is <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>, the request will
+be processed, and if it's <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>, the request will be denied.  This
 function can be overridden to implement access controls for a server. The
-default implementation always returns <a class="reference internal" href="constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a>.</p>
+default implementation always returns <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>.</p>
 </dd>
 </dl>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p>Support for the <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a> protocol was added.  Exiting the
-context manager is equivalent to calling <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.server_close"><code class="xref py method docutils literal">server_close</code></a>.</p>
+context manager is equivalent to calling <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.server_close"><code class="xref py method docutils literal">server_close</code></a>.</p>
 </div>
 </dd>
 </dl>
 <h2 id="request-handler-objects">Request Handler Objects</h2>
 <dl class="py class">
-  <dt id="py:class:socketserver.baserequesthandler"><em class="property">class</em> <code class="sig-name">BaseRequestHandler</code></dt>
+  <dt id="py:class:socketserver.BaseRequestHandler"><em class="property">class</em> <code class="sig-name">BaseRequestHandler</code></dt>
   <dd><p>This is the superclass of all request handler objects.  It defines
 the interface, given below.  A concrete request handler subclass must
-define a new <a class="reference internal" href="socketserver.html#py:method:socketserver.baserequesthandler.handle"><code class="xref py method docutils literal">handle</code></a> method, and can override any of
+define a new <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseRequestHandler.handle"><code class="xref py method docutils literal">handle</code></a> method, and can override any of
 the other methods.  A new instance of the subclass is created for each
 request.</p>
 <dl class="py method">
-  <dt id="py:method:socketserver.baserequesthandler.setup"><code class="sig-name">setup()</code></dt>
-  <dd><p>Called before the <a class="reference internal" href="socketserver.html#py:method:socketserver.baserequesthandler.handle"><code class="xref py method docutils literal">handle</code></a> method to perform any initialization actions
+  <dt id="py:method:socketserver.BaseRequestHandler.setup"><code class="sig-name">setup()</code></dt>
+  <dd><p>Called before the <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseRequestHandler.handle"><code class="xref py method docutils literal">handle</code></a> method to perform any initialization actions
 required.  The default implementation does nothing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baserequesthandler.handle"><code class="sig-name">handle()</code></dt>
+  <dt id="py:method:socketserver.BaseRequestHandler.handle"><code class="sig-name">handle()</code></dt>
   <dd><p>This function must do all the work required to service a request.  The
 default implementation does nothing.  Several instance attributes are
-available to it; the request is available as <a class="reference internal" href="socketserver.html#py:attribute:socketserver.baserequesthandler.request"><code class="xref py attribute docutils literal">request</code></a>; the client
-address as <a class="reference internal" href="socketserver.html#py:attribute:socketserver.baserequesthandler.client_address"><code class="xref py attribute docutils literal">client_address</code></a>; and the server instance as
-<a class="reference internal" href="socketserver.html#py:attribute:socketserver.baserequesthandler.server"><code class="xref py attribute docutils literal">server</code></a>, in case it needs access to per-server information.</p>
-<p>The type of <a class="reference internal" href="socketserver.html#py:attribute:socketserver.baserequesthandler.request"><code class="xref py attribute docutils literal">request</code></a> is different for datagram or stream
-services.  For stream services, <a class="reference internal" href="socketserver.html#py:attribute:socketserver.baserequesthandler.request"><code class="xref py attribute docutils literal">request</code></a> is a socket object; for
-datagram services, <a class="reference internal" href="socketserver.html#py:attribute:socketserver.baserequesthandler.request"><code class="xref py attribute docutils literal">request</code></a> is a pair of string and socket.</p>
+available to it; the request is available as <a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseRequestHandler.request"><code class="xref py attribute docutils literal">request</code></a>; the client
+address as <a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseRequestHandler.client_address"><code class="xref py attribute docutils literal">client_address</code></a>; and the server instance as
+<a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseRequestHandler.server"><code class="xref py attribute docutils literal">server</code></a>, in case it needs access to per-server information.</p>
+<p>The type of <a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseRequestHandler.request"><code class="xref py attribute docutils literal">request</code></a> is different for datagram or stream
+services.  For stream services, <a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseRequestHandler.request"><code class="xref py attribute docutils literal">request</code></a> is a socket object; for
+datagram services, <a class="reference internal" href="socketserver.html#py:attribute:socketserver.BaseRequestHandler.request"><code class="xref py attribute docutils literal">request</code></a> is a pair of string and socket.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:socketserver.baserequesthandler.finish"><code class="sig-name">finish()</code></dt>
-  <dd><p>Called after the <a class="reference internal" href="socketserver.html#py:method:socketserver.baserequesthandler.handle"><code class="xref py method docutils literal">handle</code></a> method to perform any clean-up actions
-required.  The default implementation does nothing.  If <a class="reference internal" href="socketserver.html#py:method:socketserver.baserequesthandler.setup"><code class="xref py method docutils literal">setup</code></a>
+  <dt id="py:method:socketserver.BaseRequestHandler.finish"><code class="sig-name">finish()</code></dt>
+  <dd><p>Called after the <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseRequestHandler.handle"><code class="xref py method docutils literal">handle</code></a> method to perform any clean-up actions
+required.  The default implementation does nothing.  If <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseRequestHandler.setup"><code class="xref py method docutils literal">setup</code></a>
 raises an exception, this function will not be called.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.baserequesthandler.request"><code class="sig-name">request</code></dt>
+  <dt id="py:attribute:socketserver.BaseRequestHandler.request"><code class="sig-name">request</code></dt>
   <dd><p>The <em>new</em> <a class="reference internal" href="socket.html#py:class:socket.socket"><code class="xref py class docutils literal">socket.socket</code></a> object
 to be used to communicate with the client.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.baserequesthandler.client_address"><code class="sig-name">client_address</code></dt>
-  <dd><p>Client address returned by <a class="reference internal" href="socketserver.html#py:method:socketserver.baseserver.get_request"><code class="xref py method docutils literal">BaseServer.get_request</code></a>.</p>
+  <dt id="py:attribute:socketserver.BaseRequestHandler.client_address"><code class="sig-name">client_address</code></dt>
+  <dd><p>Client address returned by <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseServer.get_request"><code class="xref py method docutils literal">BaseServer.get_request</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.baserequesthandler.server"><code class="sig-name">server</code></dt>
-  <dd><p><a class="reference internal" href="socketserver.html#py:class:socketserver.baseserver"><code class="xref py class docutils literal">BaseServer</code></a> object used for handling the request.</p>
+  <dt id="py:attribute:socketserver.BaseRequestHandler.server"><code class="sig-name">server</code></dt>
+  <dd><p><a class="reference internal" href="socketserver.html#py:class:socketserver.BaseServer"><code class="xref py class docutils literal">BaseServer</code></a> object used for handling the request.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:socketserver.streamrequesthandler"><em class="property">class</em> <code class="sig-name">StreamRequestHandler</code></dt>
-  <dt id="py:class:socketserver.datagramrequesthandler"><em class="property">class</em> <code class="sig-name">DatagramRequestHandler</code></dt>
-  <dd><p>These <a class="reference internal" href="socketserver.html#py:class:socketserver.baserequesthandler"><code class="xref py class docutils literal">BaseRequestHandler</code></a> subclasses override the
-<a class="reference internal" href="socketserver.html#py:method:socketserver.baserequesthandler.setup"><code class="xref py method docutils literal">setup</code></a> and <a class="reference internal" href="socketserver.html#py:method:socketserver.baserequesthandler.finish"><code class="xref py method docutils literal">finish</code></a>
-methods, and provide <a class="reference internal" href="socketserver.html#py:attribute:socketserver.streamrequesthandler.rfile"><code class="xref py attribute docutils literal">rfile</code></a> and <a class="reference internal" href="socketserver.html#py:attribute:socketserver.streamrequesthandler.wfile"><code class="xref py attribute docutils literal">wfile</code></a> attributes.</p>
+  <dt id="py:class:socketserver.StreamRequestHandler"><em class="property">class</em> <code class="sig-name">StreamRequestHandler</code></dt>
+  <dt id="py:class:socketserver.DatagramRequestHandler"><em class="property">class</em> <code class="sig-name">DatagramRequestHandler</code></dt>
+  <dd><p>These <a class="reference internal" href="socketserver.html#py:class:socketserver.BaseRequestHandler"><code class="xref py class docutils literal">BaseRequestHandler</code></a> subclasses override the
+<a class="reference internal" href="socketserver.html#py:method:socketserver.BaseRequestHandler.setup"><code class="xref py method docutils literal">setup</code></a> and <a class="reference internal" href="socketserver.html#py:method:socketserver.BaseRequestHandler.finish"><code class="xref py method docutils literal">finish</code></a>
+methods, and provide <a class="reference internal" href="socketserver.html#py:attribute:socketserver.StreamRequestHandler.rfile"><code class="xref py attribute docutils literal">rfile</code></a> and <a class="reference internal" href="socketserver.html#py:attribute:socketserver.StreamRequestHandler.wfile"><code class="xref py attribute docutils literal">wfile</code></a> attributes.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.streamrequesthandler.rfile"><code class="sig-name">rfile</code></dt>
+  <dt id="py:attribute:socketserver.StreamRequestHandler.rfile"><code class="sig-name">rfile</code></dt>
   <dd><p>A file object from which receives the request is read.
-Support the <a class="reference internal" href="io.html#py:class:io.bufferediobase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a> readable interface.</p>
+Support the <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a> readable interface.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:socketserver.streamrequesthandler.wfile"><code class="sig-name">wfile</code></dt>
+  <dt id="py:attribute:socketserver.StreamRequestHandler.wfile"><code class="sig-name">wfile</code></dt>
   <dd><p>A file object to which the reply is written.
-Support the <a class="reference internal" href="io.html#py:class:io.bufferediobase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a> writable interface</p>
+Support the <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a> writable interface</p>
 </dd>
 </dl>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p><a class="reference internal" href="socketserver.html#py:attribute:socketserver.streamrequesthandler.wfile"><code class="xref py attribute docutils literal">wfile</code></a> also supports the
-<a class="reference internal" href="io.html#py:class:io.bufferediobase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a> writable interface.</p>
+<p><a class="reference internal" href="socketserver.html#py:attribute:socketserver.StreamRequestHandler.wfile"><code class="xref py attribute docutils literal">wfile</code></a> also supports the
+<a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a> writable interface.</p>
 </div>
 </dd>
 </dl>
 <h2 id="examples">Examples</h2>
-<h3 id="socketserver-tcpserver-example"><a class="reference internal" href="socketserver.html#py:class:socketserver.tcpserver"><code class="xref py class docutils literal">socketserver.TCPServer</code></a> Example</h3>
+<h3 id="socketserver-tcpserver-example"><a class="reference internal" href="socketserver.html#py:class:socketserver.TCPServer"><code class="xref py class docutils literal">socketserver.TCPServer</code></a> Example</h3>
 <p>This is the server side:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socketserver</span></span></span></span>
@@ -1020,7 +1020,7 @@ $ python TCPClient.py python is nice
 Sent:     python is nice
 Received: PYTHON IS NICE</pre></div>
 </div>
-<h3 id="socketserver-udpserver-example"><a class="reference internal" href="socketserver.html#py:class:socketserver.udpserver"><code class="xref py class docutils literal">socketserver.UDPServer</code></a> Example</h3>
+<h3 id="socketserver-udpserver-example"><a class="reference internal" href="socketserver.html#py:class:socketserver.UDPServer"><code class="xref py class docutils literal">socketserver.UDPServer</code></a> Example</h3>
 <p>This is the server side:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socketserver</span></span></span></span>
@@ -1067,9 +1067,9 @@ Received: PYTHON IS NICE</pre></div>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Received:<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">received</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>The output of the example should look exactly like for the TCP server example.</p>
 <h3 id="asynchronous-mixins">Asynchronous Mixins</h3>
-<p>To build asynchronous handlers, use the <a class="reference internal" href="socketserver.html#py:class:socketserver.threadingmixin"><code class="xref py class docutils literal">ThreadingMixIn</code></a> and
-<a class="reference internal" href="socketserver.html#py:class:socketserver.forkingmixin"><code class="xref py class docutils literal">ForkingMixIn</code></a> classes.</p>
-<p>An example for the <a class="reference internal" href="socketserver.html#py:class:socketserver.threadingmixin"><code class="xref py class docutils literal">ThreadingMixIn</code></a> class:</p>
+<p>To build asynchronous handlers, use the <a class="reference internal" href="socketserver.html#py:class:socketserver.ThreadingMixIn"><code class="xref py class docutils literal">ThreadingMixIn</code></a> and
+<a class="reference internal" href="socketserver.html#py:class:socketserver.ForkingMixIn"><code class="xref py class docutils literal">ForkingMixIn</code></a> classes.</p>
+<p>An example for the <a class="reference internal" href="socketserver.html#py:class:socketserver.ThreadingMixIn"><code class="xref py class docutils literal">ThreadingMixIn</code></a> class:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">threading</span></span></span></span>
@@ -1127,7 +1127,7 @@ Received: Thread-2: Hello World 1
 Received: Thread-3: Hello World 2
 Received: Thread-4: Hello World 3</pre></div>
 </div>
-<p>The <a class="reference internal" href="socketserver.html#py:class:socketserver.forkingmixin"><code class="xref py class docutils literal">ForkingMixIn</code></a> class is used in the same way, except that the server
+<p>The <a class="reference internal" href="socketserver.html#py:class:socketserver.ForkingMixIn"><code class="xref py class docutils literal">ForkingMixIn</code></a> class is used in the same way, except that the server
 will spawn a new process for each request.
 Available only on POSIX platforms that support <a class="reference internal" href="os.html#py:function:os.fork"><code class="xref py function docutils literal">fork</code></a>.</p>
 

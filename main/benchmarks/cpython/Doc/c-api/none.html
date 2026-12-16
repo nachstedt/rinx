@@ -254,23 +254,23 @@
       <a id="noneobject"></a>
 <h1 id="the-none-object">The <code>None</code> Object</h1>
 <span id="index-0"></span>
-<p>Note that the <a class="reference internal" href="type.html#c:type:pytypeobject"><code class="xref c type docutils literal">PyTypeObject</code></a> for <code>None</code> is not directly exposed in the
+<p>Note that the <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> for <code>None</code> is not directly exposed in the
 Python/C API.  Since <code>None</code> is a singleton, testing for object identity (using
 <code>==</code> in C) is sufficient. There is no <code class="xref c function docutils literal">PyNone_Check</code> function for the
 same reason.</p>
 <dl class="c member">
-  <dt id="c:member:py_none"><code class="sig-name">PyObject* Py_None</code></dt>
+  <dt id="c:member:Py_None"><code class="sig-name">PyObject* Py_None</code></dt>
   <dd><p>The Python <code>None</code> object, denoting lack of value.  This object has no methods
 and is <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
-<p><a class="reference internal" href="none.html#c:member:py_none"><code class="xref c member docutils literal">Py_None</code></a> is <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a>.</p>
+<p><a class="reference internal" href="none.html#c:member:Py_None"><code class="xref c member docutils literal">Py_None</code></a> is <a class="reference internal" href="../glossary.html#term-immortal"><span class="xref std std-term">immortal</span></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_return_none"><code class="sig-name">Py_RETURN_NONE</code></dt>
-  <dd><p>Return <a class="reference internal" href="none.html#c:member:py_none"><code class="xref c member docutils literal">Py_None</code></a> from a function.</p>
+  <dt id="c:macro:Py_RETURN_NONE"><code class="sig-name">Py_RETURN_NONE</code></dt>
+  <dd><p>Return <a class="reference internal" href="none.html#c:member:Py_None"><code class="xref c member docutils literal">Py_None</code></a> from a function.</p>
 </dd>
 </dl>
 

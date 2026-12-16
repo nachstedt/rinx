@@ -453,18 +453,18 @@ forward references to objects that are not yet defined when the annotation
 is created. This module provides a set of low-level tools that can be used to retrieve annotations in a reliable way, even
 in the presence of forward references and other edge cases.</p>
 <p>This module supports retrieving annotations in three main formats
-(see <a class="reference internal" href="annotationlib.html#py:class:annotationlib.format"><code class="xref py class docutils literal">Format</code></a>), each of which works best for different use cases:</p>
+(see <a class="reference internal" href="annotationlib.html#py:class:annotationlib.Format"><code class="xref py class docutils literal">Format</code></a>), each of which works best for different use cases:</p>
 <ul>
-<li><p><a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.value"><code class="xref py attribute docutils literal">VALUE</code></a> evaluates the annotations and returns their value.
+<li><p><a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">VALUE</code></a> evaluates the annotations and returns their value.
 This is most straightforward to work with, but it may raise errors,
 for example if the annotations contain references to undefined names.</p>
 </li>
-<li><p><a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.forwardref"><code class="xref py attribute docutils literal">FORWARDREF</code></a> returns <a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a> objects
+<li><p><a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.FORWARDREF"><code class="xref py attribute docutils literal">FORWARDREF</code></a> returns <a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a> objects
 for annotations that cannot be resolved, allowing you to inspect the
 annotations without evaluating them. This is useful when you need to
 work with annotations that may contain unresolved forward references.</p>
 </li>
-<li><p><a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.string"><code class="xref py attribute docutils literal">STRING</code></a> returns the annotations as a string, similar
+<li><p><a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.STRING"><code class="xref py attribute docutils literal">STRING</code></a> returns the annotations as a string, similar
 to how it would appear in the source file. This is useful for documentation
 generators that want to display annotations in a readable way.</p>
 </li>
@@ -520,7 +520,7 @@ strings only.</p>
 <p>This will behave as follows:</p>
 <ul>
 <li><p>Under stock semantics (Python 3.13 and earlier), it will throw a
-<a class="reference internal" href="exceptions.html#py:exception:nameerror"><code class="xref py exception docutils literal">NameError</code></a> at the line where <code>func</code> is defined,
+<a class="reference internal" href="exceptions.html#py:exception:NameError"><code class="xref py exception docutils literal">NameError</code></a> at the line where <code>func</code> is defined,
 because <code>Cls</code> is an undefined name at that point.</p>
 </li>
 <li><p>Under stringified annotations (if <code>from __future__ import annotations</code>
@@ -549,37 +549,37 @@ in Python 3.14. Stringified annotations are still used if
 eventually be removed.</p>
 <h2 id="classes">Classes</h2>
 <dl class="py class">
-  <dt id="py:class:annotationlib.format"><em class="property">class</em> <code class="sig-name">Format</code></dt>
-  <dd><p>An <a class="reference internal" href="enum.html#py:class:enum.intenum"><code class="xref py class docutils literal">IntEnum</code></a> describing the formats in which annotations
+  <dt id="py:class:annotationlib.Format"><em class="property">class</em> <code class="sig-name">Format</code></dt>
+  <dd><p>An <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">IntEnum</code></a> describing the formats in which annotations
 can be returned. Members of the enum, or their equivalent integer values,
 can be passed to <a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">get_annotations</code></a> and other functions in this
 module, as well as to <a href="#" class="broken-link"><code class="xref py attribute docutils literal">__annotate__</code></a> functions.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:annotationlib.format.value"><code class="sig-name">VALUE</code></dt>
+  <dt id="py:attribute:annotationlib.Format.VALUE"><code class="sig-name">VALUE</code></dt>
   <dd><p class="value">Value: 1</p><p>Values are the result of evaluating the annotation expressions.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:annotationlib.format.value_with_fake_globals"><code class="sig-name">VALUE_WITH_FAKE_GLOBALS</code></dt>
+  <dt id="py:attribute:annotationlib.Format.VALUE_WITH_FAKE_GLOBALS"><code class="sig-name">VALUE_WITH_FAKE_GLOBALS</code></dt>
   <dd><p class="value">Value: 2</p><p>Special value used to signal that an annotate function is being
 evaluated in a special environment with fake globals. When passed this
 value, annotate functions should either return the same value as for
-the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.value"><code class="xref py attribute docutils literal">Format.VALUE</code></a> format, or raise <a class="reference internal" href="exceptions.html#py:exception:notimplementederror"><code class="xref py exception docutils literal">NotImplementedError</code></a>
+the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">Format.VALUE</code></a> format, or raise <a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a>
 to signal that they do not support execution in this environment.
 This format is only used internally and should not be passed to
 the functions in this module.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:annotationlib.format.forwardref"><code class="sig-name">FORWARDREF</code></dt>
-  <dd><p class="value">Value: 3</p><p>Values are real annotation values (as per <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.value"><code class="xref py attribute docutils literal">Format.VALUE</code></a> format)
-for defined values, and <a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a> proxies for undefined
-values. Real objects may contain references to <a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a>
+  <dt id="py:attribute:annotationlib.Format.FORWARDREF"><code class="sig-name">FORWARDREF</code></dt>
+  <dd><p class="value">Value: 3</p><p>Values are real annotation values (as per <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">Format.VALUE</code></a> format)
+for defined values, and <a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a> proxies for undefined
+values. Real objects may contain references to <a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a>
 proxy objects.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:annotationlib.format.string"><code class="sig-name">STRING</code></dt>
+  <dt id="py:attribute:annotationlib.Format.STRING"><code class="sig-name">STRING</code></dt>
   <dd><p class="value">Value: 4</p><p>Values are the text string of the annotation as it appears in the
 source code, up to modifications including, but not restricted to,
 whitespace normalizations and constant values optimizations.</p>
@@ -592,55 +592,55 @@ whitespace normalizations and constant values optimizations.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:annotationlib.forwardref"><em class="property">class</em> <code class="sig-name">ForwardRef</code></dt>
+  <dt id="py:class:annotationlib.ForwardRef"><em class="property">class</em> <code class="sig-name">ForwardRef</code></dt>
   <dd><p>A proxy object for forward references in annotations.</p>
-<p>Instances of this class are returned when the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.forwardref"><code class="xref py attribute docutils literal">FORWARDREF</code></a>
+<p>Instances of this class are returned when the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.FORWARDREF"><code class="xref py attribute docutils literal">FORWARDREF</code></a>
 format is used and annotations contain a name that cannot be resolved.
 This can happen when a forward reference is used in an annotation, such as
 when a class is referenced before it is defined.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:annotationlib.forwardref.__forward_arg__"><code class="sig-name">__forward_arg__</code></dt>
+  <dt id="py:attribute:annotationlib.ForwardRef.__forward_arg__"><code class="sig-name">__forward_arg__</code></dt>
   <dd><p>A string containing the code that was evaluated to produce the
-<a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a>. The string may not be exactly equivalent
+<a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a>. The string may not be exactly equivalent
 to the original source.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:annotationlib.forwardref.evaluate"><code class="sig-name">evaluate(*, owner=None, globals=None, locals=None, type_params=None, format=Format.VALUE)</code></dt>
+  <dt id="py:method:annotationlib.ForwardRef.evaluate"><code class="sig-name">evaluate(*, owner=None, globals=None, locals=None, type_params=None, format=Format.VALUE)</code></dt>
   <dd><p>Evaluate the forward reference, returning its value.</p>
-<p>If the <em>format</em> argument is <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.value"><code class="xref py attribute docutils literal">VALUE</code></a> (the default),
-this method may throw an exception, such as <a class="reference internal" href="exceptions.html#py:exception:nameerror"><code class="xref py exception docutils literal">NameError</code></a>, if the forward
+<p>If the <em>format</em> argument is <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">VALUE</code></a> (the default),
+this method may throw an exception, such as <a class="reference internal" href="exceptions.html#py:exception:NameError"><code class="xref py exception docutils literal">NameError</code></a>, if the forward
 reference refers to a name that cannot be resolved. The arguments to this
 method can be used to provide bindings for names that would otherwise
-be undefined. If the <em>format</em> argument is <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.forwardref"><code class="xref py attribute docutils literal">FORWARDREF</code></a>,
-the method will never throw an exception, but may return a <a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a>
+be undefined. If the <em>format</em> argument is <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.FORWARDREF"><code class="xref py attribute docutils literal">FORWARDREF</code></a>,
+the method will never throw an exception, but may return a <a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a>
 instance. For example, if the forward reference object contains the code
 <code>list[undefined]</code>, where <code>undefined</code> is a name that is not defined,
-evaluating it with the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.forwardref"><code class="xref py attribute docutils literal">FORWARDREF</code></a> format will return
+evaluating it with the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.FORWARDREF"><code class="xref py attribute docutils literal">FORWARDREF</code></a> format will return
 <code>list[ForwardRef('undefined')]</code>. If the <em>format</em> argument is
-<a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.string"><code class="xref py attribute docutils literal">STRING</code></a>, the method will return <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.forwardref.__forward_arg__"><code class="xref py attribute docutils literal">__forward_arg__</code></a>.</p>
+<a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.STRING"><code class="xref py attribute docutils literal">STRING</code></a>, the method will return <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.ForwardRef.__forward_arg__"><code class="xref py attribute docutils literal">__forward_arg__</code></a>.</p>
 <p>The <em>owner</em> parameter provides the preferred mechanism for passing scope
-information to this method. The owner of a <a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a> is the
-object that contains the annotation from which the <a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a>
+information to this method. The owner of a <a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a> is the
+object that contains the annotation from which the <a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a>
 derives, such as a module object, type object, or function object.</p>
 <p>The <em>globals</em>, <em>locals</em>, and <em>type_params</em> parameters provide a more precise
-mechanism for influencing the names that are available when the <a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a>
+mechanism for influencing the names that are available when the <a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a>
 is evaluated. <em>globals</em> and <em>locals</em> are passed to <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>, representing
 the global and local namespaces in which the name is evaluated.
 The <em>type_params</em> parameter is relevant for objects created using the native
 syntax for <a href="../reference/compound_stmts.html#generic-classes">generic classes</a> and <a href="../reference/compound_stmts.html#generic-functions">functions</a>.
 It is a tuple of <a href="../reference/compound_stmts.html#type-params">type parameters</a> that are in scope
 while the forward reference is being evaluated. For example, if evaluating a
-<a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a> retrieved from an annotation found in the class namespace
+<a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a> retrieved from an annotation found in the class namespace
 of a generic class <code>C</code>, <em>type_params</em> should be set to <code>C.__type_params__</code>.</p>
-<p><a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a> instances returned by <a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">get_annotations</code></a>
+<p><a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a> instances returned by <a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">get_annotations</code></a>
 retain references to information about the scope they originated from,
 so calling this method with no further arguments may be sufficient to
-evaluate such objects. <a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a> instances created by other
+evaluate such objects. <a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a> instances created by other
 means may not have any information about their scope, so passing
 arguments to this method may be necessary to evaluate them successfully.</p>
 <p>If no <em>owner</em>, <em>globals</em>, <em>locals</em>, or <em>type_params</em> are provided and the
-<a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a> does not contain information about its origin,
+<a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a> does not contain information about its origin,
 empty globals and locals dictionaries are used.</p>
 </dd>
 </dl>
@@ -656,10 +656,10 @@ empty globals and locals dictionaries are used.</p>
 dict containing only strings. If the values are not already strings,
 they are converted using <a class="reference internal" href="annotationlib.html#py:function:annotationlib.type_repr"><code class="xref py function docutils literal">type_repr</code></a>.
 This is meant as a helper for user-provided
-annotate functions that support the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.string"><code class="xref py attribute docutils literal">STRING</code></a> format but
+annotate functions that support the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.STRING"><code class="xref py attribute docutils literal">STRING</code></a> format but
 do not have access to the code creating the annotations.</p>
-<p>For example, this is used to implement the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.string"><code class="xref py attribute docutils literal">STRING</code></a> for
-<a class="reference internal" href="typing.html#py:class:typing.typeddict"><code class="xref py class docutils literal">typing.TypedDict</code></a> classes created through the functional syntax:</p>
+<p>For example, this is used to implement the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.STRING"><code class="xref py attribute docutils literal">STRING</code></a> for
+<a class="reference internal" href="typing.html#py:class:typing.TypedDict"><code class="xref py class docutils literal">typing.TypedDict</code></a> classes created through the functional syntax:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from typing import TypedDict
 &gt;&gt;&gt; Movie = TypedDict("movie", {"name": str, "year": int})
@@ -673,11 +673,11 @@ do not have access to the code creating the annotations.</p>
 <dl class="py function">
   <dt id="py:function:annotationlib.call_annotate_function"><code class="sig-name">call_annotate_function(annotate, format, *, owner=None)</code></dt>
   <dd><p>Call the <a class="reference internal" href="../glossary.html#term-annotate-function"><span class="xref std std-term">annotate function</span></a> <em>annotate</em> with the given <em>format</em>,
-a member of the <a class="reference internal" href="annotationlib.html#py:class:annotationlib.format"><code class="xref py class docutils literal">Format</code></a> enum, and return the annotations
+a member of the <a class="reference internal" href="annotationlib.html#py:class:annotationlib.Format"><code class="xref py class docutils literal">Format</code></a> enum, and return the annotations
 dictionary produced by the function.</p>
 <p>This helper function is required because annotate functions generated by
 the compiler for functions, classes, and modules only support
-the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.value"><code class="xref py attribute docutils literal">VALUE</code></a> format when called directly.
+the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">VALUE</code></a> format when called directly.
 To support other formats, this function calls the annotate function
 in a special environment that allows it to produce annotations in the
 other formats. This is a useful building block when implementing
@@ -685,7 +685,7 @@ functionality that needs to partially evaluate annotations while a class
 is being constructed.</p>
 <p><em>owner</em> is the object that owns the annotation function, usually
 a function, class, or module. If provided, it is used in the
-<a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.forwardref"><code class="xref py attribute docutils literal">FORWARDREF</code></a> format to produce a <a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a>
+<a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.FORWARDREF"><code class="xref py attribute docutils literal">FORWARDREF</code></a> format to produce a <a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a>
 object that carries more information.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -701,27 +701,27 @@ function.</p>
 <dl class="py function">
   <dt id="py:function:annotationlib.call_evaluate_function"><code class="sig-name">call_evaluate_function(evaluate, format, *, owner=None)</code></dt>
   <dd><p>Call the <a class="reference internal" href="../glossary.html#term-evaluate-function"><span class="xref std std-term">evaluate function</span></a> <em>evaluate</em> with the given <em>format</em>,
-a member of the <a class="reference internal" href="annotationlib.html#py:class:annotationlib.format"><code class="xref py class docutils literal">Format</code></a> enum, and return the value produced by
+a member of the <a class="reference internal" href="annotationlib.html#py:class:annotationlib.Format"><code class="xref py class docutils literal">Format</code></a> enum, and return the value produced by
 the function. This is similar to <a class="reference internal" href="annotationlib.html#py:function:annotationlib.call_annotate_function"><code class="xref py function docutils literal">call_annotate_function</code></a>,
 but the latter always returns a dictionary mapping strings to annotations,
 while this function returns a single value.</p>
 <p>This is intended for use with the evaluate functions generated for lazily
 evaluated elements related to type aliases and type parameters:</p>
 <ul>
-<li><p><a class="reference internal" href="typing.html#py:method:typing.typealiastype.evaluate_value"><code class="xref py method docutils literal">typing.TypeAliasType.evaluate_value</code></a>, the value of type aliases</p>
+<li><p><a class="reference internal" href="typing.html#py:method:typing.TypeAliasType.evaluate_value"><code class="xref py method docutils literal">typing.TypeAliasType.evaluate_value</code></a>, the value of type aliases</p>
 </li>
-<li><p><a class="reference internal" href="typing.html#py:method:typing.typevar.evaluate_bound"><code class="xref py method docutils literal">typing.TypeVar.evaluate_bound</code></a>, the bound of type variables</p>
+<li><p><a class="reference internal" href="typing.html#py:method:typing.TypeVar.evaluate_bound"><code class="xref py method docutils literal">typing.TypeVar.evaluate_bound</code></a>, the bound of type variables</p>
 </li>
-<li><p><a class="reference internal" href="typing.html#py:method:typing.typevar.evaluate_constraints"><code class="xref py method docutils literal">typing.TypeVar.evaluate_constraints</code></a>, the constraints of
+<li><p><a class="reference internal" href="typing.html#py:method:typing.TypeVar.evaluate_constraints"><code class="xref py method docutils literal">typing.TypeVar.evaluate_constraints</code></a>, the constraints of
 type variables</p>
 </li>
-<li><p><a class="reference internal" href="typing.html#py:method:typing.typevar.evaluate_default"><code class="xref py method docutils literal">typing.TypeVar.evaluate_default</code></a>, the default value of
+<li><p><a class="reference internal" href="typing.html#py:method:typing.TypeVar.evaluate_default"><code class="xref py method docutils literal">typing.TypeVar.evaluate_default</code></a>, the default value of
 type variables</p>
 </li>
-<li><p><a class="reference internal" href="typing.html#py:method:typing.paramspec.evaluate_default"><code class="xref py method docutils literal">typing.ParamSpec.evaluate_default</code></a>, the default value of
+<li><p><a class="reference internal" href="typing.html#py:method:typing.ParamSpec.evaluate_default"><code class="xref py method docutils literal">typing.ParamSpec.evaluate_default</code></a>, the default value of
 parameter specifications</p>
 </li>
-<li><p><a class="reference internal" href="typing.html#py:method:typing.typevartuple.evaluate_default"><code class="xref py method docutils literal">typing.TypeVarTuple.evaluate_default</code></a>, the default value of
+<li><p><a class="reference internal" href="typing.html#py:method:typing.TypeVarTuple.evaluate_default"><code class="xref py method docutils literal">typing.TypeVarTuple.evaluate_default</code></a>, the default value of
 type variable tuples</p>
 </li>
 </ul>
@@ -760,9 +760,9 @@ See <a href="annotationlib.html#annotationlib-metaclass">below</a> for an exampl
   <dd><p>Compute the annotations dict for an object.</p>
 <p><em>obj</em> may be a callable, class, module, or other object with
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">__annotate__</code></a> or <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__annotations__"><code class="xref py attribute docutils literal">__annotations__</code></a> attributes.
-Passing any other object raises <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
+Passing any other object raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 <p>The <em>format</em> parameter controls the format in which annotations are returned,
-and must be a member of the <a class="reference internal" href="annotationlib.html#py:class:annotationlib.format"><code class="xref py class docutils literal">Format</code></a> enum or its integer equivalent.
+and must be a member of the <a class="reference internal" href="annotationlib.html#py:class:annotationlib.Format"><code class="xref py class docutils literal">Format</code></a> enum or its integer equivalent.
 The different formats work as follows:</p>
 <ul>
 <li><p>VALUE: <code class="xref py attribute docutils literal">object.__annotations__</code> is tried first; if that does not exist,
@@ -773,11 +773,11 @@ it is used; otherwise, the <code class="xref py attribute docutils literal">obje
 does not exist either, <code class="xref py attribute docutils literal">object.__annotations__</code> is tried again and any error
 from accessing it is re-raised.</p>
 <ul>
-<li><p>When calling <code class="xref py attribute docutils literal">object.__annotate__</code> it is first called with <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.forwardref"><code class="xref py attribute docutils literal">FORWARDREF</code></a>.
-If this is not implemented, it will then check if <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.value_with_fake_globals"><code class="xref py attribute docutils literal">VALUE_WITH_FAKE_GLOBALS</code></a>
+<li><p>When calling <code class="xref py attribute docutils literal">object.__annotate__</code> it is first called with <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.FORWARDREF"><code class="xref py attribute docutils literal">FORWARDREF</code></a>.
+If this is not implemented, it will then check if <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE_WITH_FAKE_GLOBALS"><code class="xref py attribute docutils literal">VALUE_WITH_FAKE_GLOBALS</code></a>
 is supported and use that in the fake globals environment.
-If neither of these formats are supported, it will fall back to using <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.value"><code class="xref py attribute docutils literal">VALUE</code></a>.
-If <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.value"><code class="xref py attribute docutils literal">VALUE</code></a> fails, the error from this call will be raised.</p>
+If neither of these formats are supported, it will fall back to using <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">VALUE</code></a>.
+If <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">VALUE</code></a> fails, the error from this call will be raised.</p>
 </li>
 </ul>
 </li>
@@ -785,12 +785,12 @@ If <a class="reference internal" href="annotationlib.html#py:attribute:annotatio
 otherwise, <code class="xref py attribute docutils literal">object.__annotations__</code> is used and stringified
 using <a class="reference internal" href="annotationlib.html#py:function:annotationlib.annotations_to_string"><code class="xref py function docutils literal">annotations_to_string</code></a>.</p>
 <ul>
-<li><p>When calling <code class="xref py attribute docutils literal">object.__annotate__</code> it is first called with <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.string"><code class="xref py attribute docutils literal">STRING</code></a>.
-If this is not implemented, it will then check if <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.value_with_fake_globals"><code class="xref py attribute docutils literal">VALUE_WITH_FAKE_GLOBALS</code></a>
+<li><p>When calling <code class="xref py attribute docutils literal">object.__annotate__</code> it is first called with <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.STRING"><code class="xref py attribute docutils literal">STRING</code></a>.
+If this is not implemented, it will then check if <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE_WITH_FAKE_GLOBALS"><code class="xref py attribute docutils literal">VALUE_WITH_FAKE_GLOBALS</code></a>
 is supported and use that in the fake globals environment.
-If neither of these formats are supported, it will fall back to using <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.value"><code class="xref py attribute docutils literal">VALUE</code></a>
+If neither of these formats are supported, it will fall back to using <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">VALUE</code></a>
 with the result converted using <a class="reference internal" href="annotationlib.html#py:function:annotationlib.annotations_to_string"><code class="xref py function docutils literal">annotations_to_string</code></a>.
-If <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.value"><code class="xref py attribute docutils literal">VALUE</code></a> fails, the error from this call will be raised.</p>
+If <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">VALUE</code></a> fails, the error from this call will be raised.</p>
 </li>
 </ul>
 </li>
@@ -804,7 +804,7 @@ different but equivalent dicts.</p>
 be un-stringized using <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>. This is intended
 for use with stringized annotations
 (<code>from __future__ import annotations</code>). It is an error
-to set <em>eval_str</em> to true with formats other than <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.value"><code class="xref py attribute docutils literal">Format.VALUE</code></a>.</p>
+to set <em>eval_str</em> to true with formats other than <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.VALUE"><code class="xref py attribute docutils literal">Format.VALUE</code></a>.</p>
 </li>
 <li><p>If <em>obj</em> doesn't have an annotations dict, returns an
 empty dict. (Functions and methods always have an
@@ -865,10 +865,10 @@ more information on annotations best practices.</p>
 <dl class="py function">
   <dt id="py:function:annotationlib.type_repr"><code class="sig-name">type_repr(value)</code></dt>
   <dd><p>Convert an arbitrary Python value to a format suitable for use by the
-<a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.string"><code class="xref py attribute docutils literal">STRING</code></a> format. This calls <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> for most
+<a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.STRING"><code class="xref py attribute docutils literal">STRING</code></a> format. This calls <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> for most
 objects, but has special handling for some objects, such as type objects.</p>
 <p>This is meant as a helper for user-provided
-annotate functions that support the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.string"><code class="xref py attribute docutils literal">STRING</code></a> format but
+annotate functions that support the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.STRING"><code class="xref py attribute docutils literal">STRING</code></a> format but
 do not have access to the code creating the annotations. It can also
 be used to provide a user-friendly string representation for other
 objects that contain values that are commonly encountered in annotations.</p>
@@ -887,7 +887,7 @@ from the class namespace dictionary. For classes created with
 key of the dictionary. For other classes with annotations,
 <a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotate_from_class_namespace"><code class="xref py function docutils literal">get_annotate_from_class_namespace</code></a> can be used to get the
 annotate function, and <a class="reference internal" href="annotationlib.html#py:function:annotationlib.call_annotate_function"><code class="xref py function docutils literal">call_annotate_function</code></a> can be used to call it and
-retrieve the annotations. Using the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.forwardref"><code class="xref py attribute docutils literal">FORWARDREF</code></a> format will usually
+retrieve the annotations. Using the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.FORWARDREF"><code class="xref py attribute docutils literal">FORWARDREF</code></a> format will usually
 be best, because this allows the annotations to refer to names that cannot yet be
 resolved when the class is created.</p>
 <p>To modify the annotations, it is best to create a wrapper annotate function
@@ -948,7 +948,7 @@ annotations from the class and puts them in a separate attribute:</p>
 <span class="hl-source hl-python">      <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">typ</span></span></span></pre></div>
 </div>
 <h2 id="limitations-of-the-string-format">Limitations of the <code>STRING</code> format</h2>
-<p>The <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.string"><code class="xref py attribute docutils literal">STRING</code></a> format is meant to approximate the source code
+<p>The <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.STRING"><code class="xref py attribute docutils literal">STRING</code></a> format is meant to approximate the source code
 of the annotation, but the implementation strategy used means that it is not
 always possible to recover the exact source code.</p>
 <p>First, the stringifier of course cannot recover any information that is not present in
@@ -978,94 +978,94 @@ meaning that the <code>STRING</code> format can generally recover the original s
 others are unsupported, meaning that they may result in incorrect output or an error.</p>
 <p>The following are supported (sometimes with caveats):</p>
 <ul>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.binop"><code class="xref py class docutils literal">ast.BinOp</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.BinOp"><code class="xref py class docutils literal">ast.BinOp</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.unaryop"><code class="xref py class docutils literal">ast.UnaryOp</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.UnaryOp"><code class="xref py class docutils literal">ast.UnaryOp</code></a></p>
 <ul>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.invert"><code class="xref py class docutils literal">ast.Invert</code></a> (<code>~</code>), <a class="reference internal" href="ast.html#py:class:ast.uadd"><code class="xref py class docutils literal">ast.UAdd</code></a> (<code>+</code>), and <a class="reference internal" href="ast.html#py:class:ast.usub"><code class="xref py class docutils literal">ast.USub</code></a> (<code>-</code>) are supported</p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Invert"><code class="xref py class docutils literal">ast.Invert</code></a> (<code>~</code>), <a class="reference internal" href="ast.html#py:class:ast.UAdd"><code class="xref py class docutils literal">ast.UAdd</code></a> (<code>+</code>), and <a class="reference internal" href="ast.html#py:class:ast.USub"><code class="xref py class docutils literal">ast.USub</code></a> (<code>-</code>) are supported</p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.not"><code class="xref py class docutils literal">ast.Not</code></a> (<code>not</code>) is not supported</p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Not"><code class="xref py class docutils literal">ast.Not</code></a> (<code>not</code>) is not supported</p>
 </li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.dict"><code class="xref py class docutils literal">ast.Dict</code></a> (except when using <code>**</code> unpacking)</p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Dict"><code class="xref py class docutils literal">ast.Dict</code></a> (except when using <code>**</code> unpacking)</p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.set"><code class="xref py class docutils literal">ast.Set</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Set"><code class="xref py class docutils literal">ast.Set</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.compare"><code class="xref py class docutils literal">ast.Compare</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Compare"><code class="xref py class docutils literal">ast.Compare</code></a></p>
 <ul>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.eq"><code class="xref py class docutils literal">ast.Eq</code></a> and <a class="reference internal" href="ast.html#py:class:ast.noteq"><code class="xref py class docutils literal">ast.NotEq</code></a> are supported</p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Eq"><code class="xref py class docutils literal">ast.Eq</code></a> and <a class="reference internal" href="ast.html#py:class:ast.NotEq"><code class="xref py class docutils literal">ast.NotEq</code></a> are supported</p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.lt"><code class="xref py class docutils literal">ast.Lt</code></a>, <a class="reference internal" href="ast.html#py:class:ast.lte"><code class="xref py class docutils literal">ast.LtE</code></a>, <a class="reference internal" href="ast.html#py:class:ast.gt"><code class="xref py class docutils literal">ast.Gt</code></a>, and <a class="reference internal" href="ast.html#py:class:ast.gte"><code class="xref py class docutils literal">ast.GtE</code></a> are supported, but the operand may be flipped</p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Lt"><code class="xref py class docutils literal">ast.Lt</code></a>, <a class="reference internal" href="ast.html#py:class:ast.LtE"><code class="xref py class docutils literal">ast.LtE</code></a>, <a class="reference internal" href="ast.html#py:class:ast.Gt"><code class="xref py class docutils literal">ast.Gt</code></a>, and <a class="reference internal" href="ast.html#py:class:ast.GtE"><code class="xref py class docutils literal">ast.GtE</code></a> are supported, but the operand may be flipped</p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.is"><code class="xref py class docutils literal">ast.Is</code></a>, <a class="reference internal" href="ast.html#py:class:ast.isnot"><code class="xref py class docutils literal">ast.IsNot</code></a>, <a class="reference internal" href="ast.html#py:class:ast.in"><code class="xref py class docutils literal">ast.In</code></a>, and <a class="reference internal" href="ast.html#py:class:ast.notin"><code class="xref py class docutils literal">ast.NotIn</code></a> are not supported</p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Is"><code class="xref py class docutils literal">ast.Is</code></a>, <a class="reference internal" href="ast.html#py:class:ast.IsNot"><code class="xref py class docutils literal">ast.IsNot</code></a>, <a class="reference internal" href="ast.html#py:class:ast.In"><code class="xref py class docutils literal">ast.In</code></a>, and <a class="reference internal" href="ast.html#py:class:ast.NotIn"><code class="xref py class docutils literal">ast.NotIn</code></a> are not supported</p>
 </li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.call"><code class="xref py class docutils literal">ast.Call</code></a> (except when using <code>**</code> unpacking)</p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Call"><code class="xref py class docutils literal">ast.Call</code></a> (except when using <code>**</code> unpacking)</p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.constant"><code class="xref py class docutils literal">ast.Constant</code></a> (though not the exact representation of the constant; for example, escape
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Constant"><code class="xref py class docutils literal">ast.Constant</code></a> (though not the exact representation of the constant; for example, escape
 sequences in strings are lost; hexadecimal numbers are converted to decimal)</p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.attribute"><code class="xref py class docutils literal">ast.Attribute</code></a> (assuming the value is not a constant)</p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Attribute"><code class="xref py class docutils literal">ast.Attribute</code></a> (assuming the value is not a constant)</p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.subscript"><code class="xref py class docutils literal">ast.Subscript</code></a> (assuming the value is not a constant)</p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Subscript"><code class="xref py class docutils literal">ast.Subscript</code></a> (assuming the value is not a constant)</p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.starred"><code class="xref py class docutils literal">ast.Starred</code></a> (<code>*</code> unpacking)</p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Starred"><code class="xref py class docutils literal">ast.Starred</code></a> (<code>*</code> unpacking)</p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.name"><code class="xref py class docutils literal">ast.Name</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Name"><code class="xref py class docutils literal">ast.Name</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.list"><code class="xref py class docutils literal">ast.List</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.List"><code class="xref py class docutils literal">ast.List</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.tuple"><code class="xref py class docutils literal">ast.Tuple</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Tuple"><code class="xref py class docutils literal">ast.Tuple</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.slice"><code class="xref py class docutils literal">ast.Slice</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Slice"><code class="xref py class docutils literal">ast.Slice</code></a></p>
 </li>
 </ul>
 <p>The following are unsupported, but throw an informative error when encountered by the
 stringifier:</p>
 <ul>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.formattedvalue"><code class="xref py class docutils literal">ast.FormattedValue</code></a> (f-strings; error is not detected if conversion specifiers like <code>!r</code>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.FormattedValue"><code class="xref py class docutils literal">ast.FormattedValue</code></a> (f-strings; error is not detected if conversion specifiers like <code>!r</code>
 are used)</p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.joinedstr"><code class="xref py class docutils literal">ast.JoinedStr</code></a> (f-strings)</p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.JoinedStr"><code class="xref py class docutils literal">ast.JoinedStr</code></a> (f-strings)</p>
 </li>
 </ul>
 <p>The following are unsupported and result in incorrect output:</p>
 <ul>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.boolop"><code class="xref py class docutils literal">ast.BoolOp</code></a> (<code>and</code> and <code>or</code>)</p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.BoolOp"><code class="xref py class docutils literal">ast.BoolOp</code></a> (<code>and</code> and <code>or</code>)</p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.ifexp"><code class="xref py class docutils literal">ast.IfExp</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.IfExp"><code class="xref py class docutils literal">ast.IfExp</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.lambda"><code class="xref py class docutils literal">ast.Lambda</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Lambda"><code class="xref py class docutils literal">ast.Lambda</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.listcomp"><code class="xref py class docutils literal">ast.ListComp</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.ListComp"><code class="xref py class docutils literal">ast.ListComp</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.setcomp"><code class="xref py class docutils literal">ast.SetComp</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.SetComp"><code class="xref py class docutils literal">ast.SetComp</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.dictcomp"><code class="xref py class docutils literal">ast.DictComp</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.DictComp"><code class="xref py class docutils literal">ast.DictComp</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.generatorexp"><code class="xref py class docutils literal">ast.GeneratorExp</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.GeneratorExp"><code class="xref py class docutils literal">ast.GeneratorExp</code></a></p>
 </li>
 </ul>
 <p>The following are disallowed in annotation scopes and therefore not relevant:</p>
 <ul>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.namedexpr"><code class="xref py class docutils literal">ast.NamedExpr</code></a> (<code>:=</code>)</p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.NamedExpr"><code class="xref py class docutils literal">ast.NamedExpr</code></a> (<code>:=</code>)</p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.await"><code class="xref py class docutils literal">ast.Await</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Await"><code class="xref py class docutils literal">ast.Await</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.yield"><code class="xref py class docutils literal">ast.Yield</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.Yield"><code class="xref py class docutils literal">ast.Yield</code></a></p>
 </li>
-<li><p><a class="reference internal" href="ast.html#py:class:ast.yieldfrom"><code class="xref py class docutils literal">ast.YieldFrom</code></a></p>
+<li><p><a class="reference internal" href="ast.html#py:class:ast.YieldFrom"><code class="xref py class docutils literal">ast.YieldFrom</code></a></p>
 </li>
 </ul>
 <h2 id="limitations-of-the-forwardref-format">Limitations of the <code>FORWARDREF</code> format</h2>
-<p>The <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.forwardref"><code class="xref py attribute docutils literal">FORWARDREF</code></a> format aims to produce real values as much
+<p>The <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.FORWARDREF"><code class="xref py attribute docutils literal">FORWARDREF</code></a> format aims to produce real values as much
 as possible, with anything that cannot be resolved replaced with
-<a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a> objects. It is affected by broadly the same Limitations
-as the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.string"><code class="xref py attribute docutils literal">STRING</code></a> format: annotations that perform operations on
+<a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a> objects. It is affected by broadly the same Limitations
+as the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.STRING"><code class="xref py attribute docutils literal">STRING</code></a> format: annotations that perform operations on
 literals or that use unsupported expression types may raise exceptions when
-evaluated using the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.format.forwardref"><code class="xref py attribute docutils literal">FORWARDREF</code></a> format.</p>
+evaluated using the <a class="reference internal" href="annotationlib.html#py:attribute:annotationlib.Format.FORWARDREF"><code class="xref py attribute docutils literal">FORWARDREF</code></a> format.</p>
 <p>Below are a few examples of the behavior with unsupported expressions:</p>
 <div class="highlight-pycon notranslate">
 <div class="highlight hl-code"><pre>
@@ -1088,7 +1088,7 @@ ZeroDivisionError: division by zero
 <p>Much of the functionality in this module involves executing code related to annotations,
 which can then do arbitrary things. For example,
 <a class="reference internal" href="annotationlib.html#py:function:annotationlib.get_annotations"><code class="xref py function docutils literal">get_annotations</code></a> may call an arbitrary <a class="reference internal" href="../glossary.html#term-annotate-function"><span class="xref std std-term">annotate function</span></a>, and
-<a class="reference internal" href="annotationlib.html#py:method:annotationlib.forwardref.evaluate"><code class="xref py method docutils literal">ForwardRef.evaluate</code></a> may call <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> on an arbitrary string. Code contained
+<a class="reference internal" href="annotationlib.html#py:method:annotationlib.ForwardRef.evaluate"><code class="xref py method docutils literal">ForwardRef.evaluate</code></a> may call <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> on an arbitrary string. Code contained
 in an annotation might make arbitrary system calls, enter an infinite loop, or perform any
 other operation. This is also true for any access of the <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__annotations__"><code class="xref py attribute docutils literal">__annotations__</code></a> attribute,
 and for various functions in the <a class="reference internal" href="typing.html#py:module:typing" title="typing: Support for type hints (see :pep:`484`)."><code class="xref py module docutils literal">typing</code></a> module that work with annotations, such as
@@ -1097,7 +1097,7 @@ and for various functions in the <a class="reference internal" href="typing.html
 code that may contain untrusted annotations: importing code can always cause arbitrary operations
 to be performed. However, it is unsafe to accept strings or other input from an untrusted source and
 pass them to any of the APIs for introspecting annotations, for example by editing an
-<code>__annotations__</code> dictionary or directly creating a <a class="reference internal" href="annotationlib.html#py:class:annotationlib.forwardref"><code class="xref py class docutils literal">ForwardRef</code></a> object.</p>
+<code>__annotations__</code> dictionary or directly creating a <a class="reference internal" href="annotationlib.html#py:class:annotationlib.ForwardRef"><code class="xref py class docutils literal">ForwardRef</code></a> object.</p>
 
       
       <nav class="page-relations">

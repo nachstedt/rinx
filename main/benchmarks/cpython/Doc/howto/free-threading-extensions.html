@@ -325,9 +325,9 @@ the GIL disabled depending on whether the extension uses multi-phase or
 single-phase initialization.</p>
 <h3 id="multi-phase-initialization">Multi-Phase Initialization</h3>
 <p>Extensions that use multi-phase initialization (i.e.,
-<a class="reference internal" href="../c-api/extension-modules.html#c:function:pymoduledef_init"><code class="xref c function docutils literal">PyModuleDef_Init</code></a>) should add a <a class="reference internal" href="../c-api/module.html#c:macro:py_mod_gil"><code class="xref c member docutils literal">Py_mod_gil</code></a> slot in the
+<a class="reference internal" href="../c-api/extension-modules.html#c:function:PyModuleDef_Init"><code class="xref c function docutils literal">PyModuleDef_Init</code></a>) should add a <a class="reference internal" href="../c-api/module.html#c:macro:Py_mod_gil"><code class="xref c member docutils literal">Py_mod_gil</code></a> slot in the
 module definition.  If your extension supports older versions of CPython,
-you should guard the slot with a <a class="reference internal" href="../c-api/apiabiversion.html#c:macro:py_version_hex"><code class="xref c member docutils literal">PY_VERSION_HEX</code></a> check.</p>
+you should guard the slot with a <a class="reference internal" href="../c-api/apiabiversion.html#c:macro:PY_VERSION_HEX"><code class="xref c member docutils literal">PY_VERSION_HEX</code></a> check.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> <span class="hl-storage hl-type hl-c">struct</span> PyModuleDef_Slot module_slots<span class="hl-meta hl-brackets hl-c"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-c">[</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-c">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-operator hl-variadic hl-c">...</span></span></span>
@@ -345,7 +345,7 @@ you should guard the slot with a <a class="reference internal" href="../c-api/ap
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <h3 id="single-phase-initialization">Single-Phase Initialization</h3>
 <p>Extensions that use single-phase initialization (i.e.,
-<a class="reference internal" href="../c-api/module.html#c:function:pymodule_create"><code class="xref c function docutils literal">PyModule_Create</code></a>) should call <a class="reference internal" href="../c-api/module.html#c:function:pyunstable_module_setgil"><code class="xref c function docutils literal">PyUnstable_Module_SetGIL</code></a> to
+<a class="reference internal" href="../c-api/module.html#c:function:PyModule_Create"><code class="xref c function docutils literal">PyModule_Create</code></a>) should call <a class="reference internal" href="../c-api/module.html#c:function:PyUnstable_Module_SetGIL"><code class="xref c function docutils literal">PyUnstable_Module_SetGIL</code></a> to
 indicate that they support running with the GIL disabled.  The function is
 only defined in the free-threaded build, so you should guard the call with
 <code>#ifdef Py_GIL_DISABLED</code> to avoid compilation errors in the regular build.</p>
@@ -374,10 +374,10 @@ only defined in the free-threaded build, so you should guard the call with
 <li><p><strong>Struct Fields</strong>: Accessing fields in Python C API objects or structs
 directly is not thread-safe if the field may be concurrently modified.</p>
 </li>
-<li><p><strong>Macros</strong>: Accessor macros like <a class="reference internal" href="../c-api/list.html#c:function:pylist_get_item"><code class="xref c macro docutils literal">PyList_GET_ITEM</code></a>,
-<a class="reference internal" href="../c-api/list.html#c:function:pylist_set_item"><code class="xref c macro docutils literal">PyList_SET_ITEM</code></a>, and macros like
-<a class="reference internal" href="../c-api/sequence.html#c:function:pysequence_fast_get_size"><code class="xref c macro docutils literal">PySequence_Fast_GET_SIZE</code></a> that use the object returned by
-<a class="reference internal" href="../c-api/sequence.html#c:function:pysequence_fast"><code class="xref c function docutils literal">PySequence_Fast</code></a> do not perform any error checking or locking.
+<li><p><strong>Macros</strong>: Accessor macros like <a class="reference internal" href="../c-api/list.html#c:function:PyList_GET_ITEM"><code class="xref c macro docutils literal">PyList_GET_ITEM</code></a>,
+<a class="reference internal" href="../c-api/list.html#c:function:PyList_SET_ITEM"><code class="xref c macro docutils literal">PyList_SET_ITEM</code></a>, and macros like
+<a class="reference internal" href="../c-api/sequence.html#c:function:PySequence_Fast_GET_SIZE"><code class="xref c macro docutils literal">PySequence_Fast_GET_SIZE</code></a> that use the object returned by
+<a class="reference internal" href="../c-api/sequence.html#c:function:PySequence_Fast"><code class="xref c function docutils literal">PySequence_Fast</code></a> do not perform any error checking or locking.
 These macros are not thread-safe if the container object may be modified
 concurrently.</p>
 </li>
@@ -390,12 +390,12 @@ the containing object is modified concurrently.  See the section on
 <h3 id="container-thread-safety">Container Thread Safety</h3>
 <p>Containers like <a href="#" class="broken-link"><code class="xref c struct docutils literal">PyListObject</code></a>,
 <a href="#" class="broken-link"><code class="xref c struct docutils literal">PyDictObject</code></a>, and <a href="#" class="broken-link"><code class="xref c struct docutils literal">PySetObject</code></a> perform internal locking
-in the free-threaded build.  For example, the <a class="reference internal" href="../c-api/list.html#c:function:pylist_append"><code class="xref c function docutils literal">PyList_Append</code></a> will
+in the free-threaded build.  For example, the <a class="reference internal" href="../c-api/list.html#c:function:PyList_Append"><code class="xref c function docutils literal">PyList_Append</code></a> will
 lock the list before appending an item.</p>
 <a id="pydict_next"></a>
 <h4 id="pydict-next"><code>PyDict_Next</code></h4>
-<p>A notable exception is <a class="reference internal" href="../c-api/dict.html#c:function:pydict_next"><code class="xref c function docutils literal">PyDict_Next</code></a>, which does not lock the
-dictionary.  You should use <a class="reference internal" href="../c-api/init.html#c:macro:py_begin_critical_section"><code class="xref c macro docutils literal">Py_BEGIN_CRITICAL_SECTION</code></a> to protect
+<p>A notable exception is <a class="reference internal" href="../c-api/dict.html#c:function:PyDict_Next"><code class="xref c function docutils literal">PyDict_Next</code></a>, which does not lock the
+dictionary.  You should use <a class="reference internal" href="../c-api/init.html#c:macro:Py_BEGIN_CRITICAL_SECTION"><code class="xref c macro docutils literal">Py_BEGIN_CRITICAL_SECTION</code></a> to protect
 the dictionary while iterating over it if the dictionary may be concurrently
 modified:</p>
 <div class="highlight hl-code"><pre>
@@ -410,7 +410,7 @@ modified:</p>
 <a id="borrowed-references"></a>
 <p>Some C API functions return <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed references</span></a>.
 These APIs are not thread-safe if the containing object is modified
-concurrently.  For example, it's not safe to use <a class="reference internal" href="../c-api/list.html#c:function:pylist_getitem"><code class="xref c function docutils literal">PyList_GetItem</code></a>
+concurrently.  For example, it's not safe to use <a class="reference internal" href="../c-api/list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem</code></a>
 if the list may be modified concurrently.</p>
 <p>The following table lists some borrowed reference APIs and their replacements
 that return <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong references</span></a>.</p>
@@ -425,77 +425,77 @@ that return <a class="reference internal" href="../glossary.html#term-strong-ref
 </thead>
 <tbody>
 <tr>
-<td><p><a class="reference internal" href="../c-api/list.html#c:function:pylist_getitem"><code class="xref c function docutils literal">PyList_GetItem</code></a></p>
+<td><p><a class="reference internal" href="../c-api/list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem</code></a></p>
 </td>
-<td><p><a class="reference internal" href="../c-api/list.html#c:function:pylist_getitemref"><code class="xref c function docutils literal">PyList_GetItemRef</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="../c-api/list.html#c:function:pylist_get_item"><code class="xref c function docutils literal">PyList_GET_ITEM</code></a></p>
-</td>
-<td><p><a class="reference internal" href="../c-api/list.html#c:function:pylist_getitemref"><code class="xref c function docutils literal">PyList_GetItemRef</code></a></p>
+<td><p><a class="reference internal" href="../c-api/list.html#c:function:PyList_GetItemRef"><code class="xref c function docutils literal">PyList_GetItemRef</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="../c-api/dict.html#c:function:pydict_getitem"><code class="xref c function docutils literal">PyDict_GetItem</code></a></p>
+<td><p><a class="reference internal" href="../c-api/list.html#c:function:PyList_GET_ITEM"><code class="xref c function docutils literal">PyList_GET_ITEM</code></a></p>
 </td>
-<td><p><a class="reference internal" href="../c-api/dict.html#c:function:pydict_getitemref"><code class="xref c function docutils literal">PyDict_GetItemRef</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="../c-api/dict.html#c:function:pydict_getitemwitherror"><code class="xref c function docutils literal">PyDict_GetItemWithError</code></a></p>
-</td>
-<td><p><a class="reference internal" href="../c-api/dict.html#c:function:pydict_getitemref"><code class="xref c function docutils literal">PyDict_GetItemRef</code></a></p>
+<td><p><a class="reference internal" href="../c-api/list.html#c:function:PyList_GetItemRef"><code class="xref c function docutils literal">PyList_GetItemRef</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="../c-api/dict.html#c:function:pydict_getitemstring"><code class="xref c function docutils literal">PyDict_GetItemString</code></a></p>
+<td><p><a class="reference internal" href="../c-api/dict.html#c:function:PyDict_GetItem"><code class="xref c function docutils literal">PyDict_GetItem</code></a></p>
 </td>
-<td><p><a class="reference internal" href="../c-api/dict.html#c:function:pydict_getitemstringref"><code class="xref c function docutils literal">PyDict_GetItemStringRef</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="../c-api/dict.html#c:function:pydict_setdefault"><code class="xref c function docutils literal">PyDict_SetDefault</code></a></p>
-</td>
-<td><p><a class="reference internal" href="../c-api/dict.html#c:function:pydict_setdefaultref"><code class="xref c function docutils literal">PyDict_SetDefaultRef</code></a></p>
+<td><p><a class="reference internal" href="../c-api/dict.html#c:function:PyDict_GetItemRef"><code class="xref c function docutils literal">PyDict_GetItemRef</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="../c-api/dict.html#c:function:pydict_next"><code class="xref c function docutils literal">PyDict_Next</code></a></p>
+<td><p><a class="reference internal" href="../c-api/dict.html#c:function:PyDict_GetItemWithError"><code class="xref c function docutils literal">PyDict_GetItemWithError</code></a></p>
+</td>
+<td><p><a class="reference internal" href="../c-api/dict.html#c:function:PyDict_GetItemRef"><code class="xref c function docutils literal">PyDict_GetItemRef</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="../c-api/dict.html#c:function:PyDict_GetItemString"><code class="xref c function docutils literal">PyDict_GetItemString</code></a></p>
+</td>
+<td><p><a class="reference internal" href="../c-api/dict.html#c:function:PyDict_GetItemStringRef"><code class="xref c function docutils literal">PyDict_GetItemStringRef</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="../c-api/dict.html#c:function:PyDict_SetDefault"><code class="xref c function docutils literal">PyDict_SetDefault</code></a></p>
+</td>
+<td><p><a class="reference internal" href="../c-api/dict.html#c:function:PyDict_SetDefaultRef"><code class="xref c function docutils literal">PyDict_SetDefaultRef</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="../c-api/dict.html#c:function:PyDict_Next"><code class="xref c function docutils literal">PyDict_Next</code></a></p>
 </td>
 <td><p>none (see <a href="free-threading-extensions.html#pydict_next">PyDict_Next</a>)</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="../c-api/weakref.html#c:function:pyweakref_getobject"><code class="xref c function docutils literal">PyWeakref_GetObject</code></a></p>
+<td><p><a class="reference internal" href="../c-api/weakref.html#c:function:PyWeakref_GetObject"><code class="xref c function docutils literal">PyWeakref_GetObject</code></a></p>
 </td>
-<td><p><a class="reference internal" href="../c-api/weakref.html#c:function:pyweakref_getref"><code class="xref c function docutils literal">PyWeakref_GetRef</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="../c-api/weakref.html#c:function:pyweakref_get_object"><code class="xref c function docutils literal">PyWeakref_GET_OBJECT</code></a></p>
-</td>
-<td><p><a class="reference internal" href="../c-api/weakref.html#c:function:pyweakref_getref"><code class="xref c function docutils literal">PyWeakref_GetRef</code></a></p>
+<td><p><a class="reference internal" href="../c-api/weakref.html#c:function:PyWeakref_GetRef"><code class="xref c function docutils literal">PyWeakref_GetRef</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="../c-api/import.html#c:function:pyimport_addmodule"><code class="xref c function docutils literal">PyImport_AddModule</code></a></p>
+<td><p><a class="reference internal" href="../c-api/weakref.html#c:function:PyWeakref_GET_OBJECT"><code class="xref c function docutils literal">PyWeakref_GET_OBJECT</code></a></p>
 </td>
-<td><p><a class="reference internal" href="../c-api/import.html#c:function:pyimport_addmoduleref"><code class="xref c function docutils literal">PyImport_AddModuleRef</code></a></p>
+<td><p><a class="reference internal" href="../c-api/weakref.html#c:function:PyWeakref_GetRef"><code class="xref c function docutils literal">PyWeakref_GetRef</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="../c-api/cell.html#c:function:pycell_get"><code class="xref c function docutils literal">PyCell_GET</code></a></p>
+<td><p><a class="reference internal" href="../c-api/import.html#c:function:PyImport_AddModule"><code class="xref c function docutils literal">PyImport_AddModule</code></a></p>
 </td>
-<td><p><a class="reference internal" href="../c-api/cell.html#c:function:pycell_get"><code class="xref c function docutils literal">PyCell_Get</code></a></p>
+<td><p><a class="reference internal" href="../c-api/import.html#c:function:PyImport_AddModuleRef"><code class="xref c function docutils literal">PyImport_AddModuleRef</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="../c-api/cell.html#c:function:PyCell_GET"><code class="xref c function docutils literal">PyCell_GET</code></a></p>
+</td>
+<td><p><a class="reference internal" href="../c-api/cell.html#c:function:PyCell_Get"><code class="xref c function docutils literal">PyCell_Get</code></a></p>
 </td>
 </tr>
 </tbody>
 </table>
 <p>Not all APIs that return borrowed references are problematic.  For
-example, <a class="reference internal" href="../c-api/tuple.html#c:function:pytuple_getitem"><code class="xref c function docutils literal">PyTuple_GetItem</code></a> is safe because tuples are immutable.
+example, <a class="reference internal" href="../c-api/tuple.html#c:function:PyTuple_GetItem"><code class="xref c function docutils literal">PyTuple_GetItem</code></a> is safe because tuples are immutable.
 Similarly, not all uses of the above APIs are problematic.  For example,
-<a class="reference internal" href="../c-api/dict.html#c:function:pydict_getitem"><code class="xref c function docutils literal">PyDict_GetItem</code></a> is often used for parsing keyword argument
+<a class="reference internal" href="../c-api/dict.html#c:function:PyDict_GetItem"><code class="xref c function docutils literal">PyDict_GetItem</code></a> is often used for parsing keyword argument
 dictionaries in function calls; those keyword argument dictionaries are
 effectively private (not accessible by other threads), so using borrowed
 references in that context is safe.</p>
@@ -512,29 +512,29 @@ allocated using that domain.  This differs from the prior Python versions,
 where this was only a best practice and not a hard requirement.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Search for uses of <a class="reference internal" href="../c-api/memory.html#c:function:pyobject_malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a> in your
+<p>Search for uses of <a class="reference internal" href="../c-api/memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a> in your
 extension and check that the allocated memory is used for Python objects.
-Use <a class="reference internal" href="../c-api/memory.html#c:function:pymem_malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a> to allocate buffers instead of
-<a class="reference internal" href="../c-api/memory.html#c:function:pyobject_malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a>.</p>
+Use <a class="reference internal" href="../c-api/memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a> to allocate buffers instead of
+<a class="reference internal" href="../c-api/memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a>.</p>
 </div>
 <h2 id="thread-state-and-gil-apis">Thread State and GIL APIs</h2>
 <p>Python provides a set of functions and macros to manage thread state and the
 GIL, such as:</p>
 <ul>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:pygilstate_ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a> and <a class="reference internal" href="../c-api/init.html#c:function:pygilstate_release"><code class="xref c function docutils literal">PyGILState_Release</code></a></p>
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a> and <a class="reference internal" href="../c-api/init.html#c:function:PyGILState_Release"><code class="xref c function docutils literal">PyGILState_Release</code></a></p>
 </li>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:pyeval_savethread"><code class="xref c function docutils literal">PyEval_SaveThread</code></a> and <a class="reference internal" href="../c-api/init.html#c:function:pyeval_restorethread"><code class="xref c function docutils literal">PyEval_RestoreThread</code></a></p>
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:PyEval_SaveThread"><code class="xref c function docutils literal">PyEval_SaveThread</code></a> and <a class="reference internal" href="../c-api/init.html#c:function:PyEval_RestoreThread"><code class="xref c function docutils literal">PyEval_RestoreThread</code></a></p>
 </li>
-<li><p><a class="reference internal" href="../c-api/init.html#c:macro:py_begin_allow_threads"><code class="xref c macro docutils literal">Py_BEGIN_ALLOW_THREADS</code></a> and <a class="reference internal" href="../c-api/init.html#c:macro:py_end_allow_threads"><code class="xref c macro docutils literal">Py_END_ALLOW_THREADS</code></a></p>
+<li><p><a class="reference internal" href="../c-api/init.html#c:macro:Py_BEGIN_ALLOW_THREADS"><code class="xref c macro docutils literal">Py_BEGIN_ALLOW_THREADS</code></a> and <a class="reference internal" href="../c-api/init.html#c:macro:Py_END_ALLOW_THREADS"><code class="xref c macro docutils literal">Py_END_ALLOW_THREADS</code></a></p>
 </li>
 </ul>
 <p>These functions should still be used in the free-threaded build to manage
 thread state even when the <a class="reference internal" href="../glossary.html#term-gil"><span class="xref std std-term">GIL</span></a> is disabled.  For example, if you
-create a thread outside of Python, you must call <a class="reference internal" href="../c-api/init.html#c:function:pygilstate_ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a>
+create a thread outside of Python, you must call <a class="reference internal" href="../c-api/init.html#c:function:PyGILState_Ensure"><code class="xref c function docutils literal">PyGILState_Ensure</code></a>
 before calling into the Python API to ensure that the thread has a valid
 Python thread state.</p>
-<p>You should continue to call <a class="reference internal" href="../c-api/init.html#c:function:pyeval_savethread"><code class="xref c function docutils literal">PyEval_SaveThread</code></a> or
-<a class="reference internal" href="../c-api/init.html#c:macro:py_begin_allow_threads"><code class="xref c macro docutils literal">Py_BEGIN_ALLOW_THREADS</code></a> around blocking operations, such as I/O or
+<p>You should continue to call <a class="reference internal" href="../c-api/init.html#c:function:PyEval_SaveThread"><code class="xref c function docutils literal">PyEval_SaveThread</code></a> or
+<a class="reference internal" href="../c-api/init.html#c:macro:Py_BEGIN_ALLOW_THREADS"><code class="xref c macro docutils literal">Py_BEGIN_ALLOW_THREADS</code></a> around blocking operations, such as I/O or
 lock acquisitions, to allow other threads to run the
 <a class="reference internal" href="../glossary.html#term-garbage-collection"><span class="xref std std-term">cyclic garbage collector</span></a>.</p>
 <h2 id="protecting-internal-extension-state">Protecting Internal Extension State</h2>
@@ -564,15 +564,15 @@ certain C API functions or managing shared state in the free-threaded build.</p>
 top of simple mutexes. Each thread maintains a stack of active critical
 sections. When a thread needs to acquire a lock associated with a critical
 section (e.g., implicitly when calling a thread-safe C API function like
-<a class="reference internal" href="../c-api/dict.html#c:function:pydict_setitem"><code class="xref c function docutils literal">PyDict_SetItem</code></a>, or explicitly using macros), it attempts to acquire
+<a class="reference internal" href="../c-api/dict.html#c:function:PyDict_SetItem"><code class="xref c function docutils literal">PyDict_SetItem</code></a>, or explicitly using macros), it attempts to acquire
 the underlying mutex.</p>
 <h3 id="using-critical-sections">Using Critical Sections</h3>
 <p>The primary APIs for using critical sections are:</p>
 <ul>
-<li><p><a class="reference internal" href="../c-api/init.html#c:macro:py_begin_critical_section"><code class="xref c macro docutils literal">Py_BEGIN_CRITICAL_SECTION</code></a> and <a class="reference internal" href="../c-api/init.html#c:macro:py_end_critical_section"><code class="xref c macro docutils literal">Py_END_CRITICAL_SECTION</code></a> -
+<li><p><a class="reference internal" href="../c-api/init.html#c:macro:Py_BEGIN_CRITICAL_SECTION"><code class="xref c macro docutils literal">Py_BEGIN_CRITICAL_SECTION</code></a> and <a class="reference internal" href="../c-api/init.html#c:macro:Py_END_CRITICAL_SECTION"><code class="xref c macro docutils literal">Py_END_CRITICAL_SECTION</code></a> -
 For locking a single object</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/init.html#c:macro:py_begin_critical_section2"><code class="xref c macro docutils literal">Py_BEGIN_CRITICAL_SECTION2</code></a> and <a class="reference internal" href="../c-api/init.html#c:macro:py_end_critical_section2"><code class="xref c macro docutils literal">Py_END_CRITICAL_SECTION2</code></a>
+<li><p><a class="reference internal" href="../c-api/init.html#c:macro:Py_BEGIN_CRITICAL_SECTION2"><code class="xref c macro docutils literal">Py_BEGIN_CRITICAL_SECTION2</code></a> and <a class="reference internal" href="../c-api/init.html#c:macro:Py_END_CRITICAL_SECTION2"><code class="xref c macro docutils literal">Py_END_CRITICAL_SECTION2</code></a>
 - For locking two objects simultaneously</p>
 </li>
 </ul>
@@ -629,13 +629,13 @@ reacquired first</p>
 </ol>
 <p>This means you cannot rely on nested critical sections to lock multiple objects
 at once, as the inner critical section may suspend the outer ones. Instead, use
-<a class="reference internal" href="../c-api/init.html#c:macro:py_begin_critical_section2"><code class="xref c macro docutils literal">Py_BEGIN_CRITICAL_SECTION2</code></a> to lock two objects simultaneously.</p>
-<p>Note that the locks described above are only <a class="reference internal" href="../c-api/init.html#c:type:pymutex"><code class="xref c type docutils literal">PyMutex</code></a> based locks.
+<a class="reference internal" href="../c-api/init.html#c:macro:Py_BEGIN_CRITICAL_SECTION2"><code class="xref c macro docutils literal">Py_BEGIN_CRITICAL_SECTION2</code></a> to lock two objects simultaneously.</p>
+<p>Note that the locks described above are only <a class="reference internal" href="../c-api/init.html#c:type:PyMutex"><code class="xref c type docutils literal">PyMutex</code></a> based locks.
 The critical section implementation does not know about or affect other locking
 mechanisms that might be in use, like POSIX mutexes.  Also note that while
-blocking on any <a class="reference internal" href="../c-api/init.html#c:type:pymutex"><code class="xref c type docutils literal">PyMutex</code></a> causes the critical sections to be
+blocking on any <a class="reference internal" href="../c-api/init.html#c:type:PyMutex"><code class="xref c type docutils literal">PyMutex</code></a> causes the critical sections to be
 suspended, only the mutexes that are part of the critical sections are
-released.  If <a class="reference internal" href="../c-api/init.html#c:type:pymutex"><code class="xref c type docutils literal">PyMutex</code></a> is used without a critical section, it will
+released.  If <a class="reference internal" href="../c-api/init.html#c:type:PyMutex"><code class="xref c type docutils literal">PyMutex</code></a> is used without a critical section, it will
 not be released and therefore does not get the same deadlock avoidance.</p>
 <h3 id="important-considerations">Important Considerations</h3>
 <ul>
@@ -661,7 +661,7 @@ to lock more objects, you'll need to restructure your code.</p>
 object twice, they are less efficient than purpose-built reentrant locks for
 this use case.</p>
 </li>
-<li><p>When using <a class="reference internal" href="../c-api/init.html#c:macro:py_begin_critical_section2"><code class="xref c macro docutils literal">Py_BEGIN_CRITICAL_SECTION2</code></a>, the order of the objects
+<li><p>When using <a class="reference internal" href="../c-api/init.html#c:macro:Py_BEGIN_CRITICAL_SECTION2"><code class="xref c macro docutils literal">Py_BEGIN_CRITICAL_SECTION2</code></a>, the order of the objects
 doesn't affect correctness (the implementation handles deadlock avoidance),
 but it's good practice to always lock objects in a consistent order.</p>
 </li>

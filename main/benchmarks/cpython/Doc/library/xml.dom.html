@@ -442,7 +442,7 @@ provides access to <a href="#" class="broken-link"><code class="xref py class do
 XML reader/parser/Document builder in an implementation-independent way. There
 is also no well-defined way to access these methods without an existing
 <a href="#" class="broken-link"><code class="xref py class docutils literal">Document</code></a> object.  In Python, each DOM implementation will provide a
-function <a class="reference internal" href="xml.dom.html#py:function:xml.dom.getdomimplementation"><code class="xref py function docutils literal">getDOMImplementation</code></a>. DOM Level 3 adds a Load/Store
+function <a class="reference internal" href="xml.dom.html#py:function:xml.dom.getDOMImplementation"><code class="xref py function docutils literal">getDOMImplementation</code></a>. DOM Level 3 adds a Load/Store
 specification, which defines an interface to the reader, but this is not yet
 available in the Python standard library.</p>
 <p>Once you have a DOM document object, you can access the parts of your XML
@@ -471,7 +471,7 @@ implementations are free to support the strict mapping from IDL).  See section
 <h2 id="module-contents">Module Contents</h2>
 <p>The <a class="reference internal" href="xml.dom.html#py:module:xml.dom" title="xml.dom: Document Object Model API for Python."><code class="xref py module docutils literal">xml.dom</code></a> contains the following functions:</p>
 <dl class="py function">
-  <dt id="py:function:xml.dom.registerdomimplementation"><code class="sig-name">registerDOMImplementation(name, factory)</code></dt>
+  <dt id="py:function:xml.dom.registerDOMImplementation"><code class="sig-name">registerDOMImplementation(name, factory)</code></dt>
   <dd><p>Register the <em>factory</em> function with the name <em>name</em>.  The factory function
 should return an object which implements the <a href="#" class="broken-link"><code class="xref py class docutils literal">DOMImplementation</code></a>
 interface.  The factory function can return the same object every time, or a new
@@ -480,7 +480,7 @@ implementation supports some customization).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:xml.dom.getdomimplementation"><code class="sig-name">getDOMImplementation(name=None, features=())</code></dt>
+  <dt id="py:function:xml.dom.getDOMImplementation"><code class="sig-name">getDOMImplementation(name=None, features=())</code></dt>
   <dd><p>Return a suitable DOM implementation. The <em>name</em> is either well-known, the
 module name of a DOM implementation, or <code>None</code>. If it is not <code>None</code>, imports
 the corresponding module and returns a <a href="#" class="broken-link"><code class="xref py class docutils literal">DOMImplementation</code></a> object if the
@@ -488,33 +488,33 @@ import succeeds.  If no name is given, and if the environment variable
 :envvar:`PYTHON_DOM` is set, this variable is used to find the implementation.</p>
 <p>If name is not given, this examines the available implementations to find one
 with the required feature set.  If no implementation can be found, raise an
-<a class="reference internal" href="exceptions.html#py:exception:importerror"><code class="xref py exception docutils literal">ImportError</code></a>.  The features list must be a sequence of <code>(feature,
+<a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>.  The features list must be a sequence of <code>(feature,
 version)</code> pairs which are passed to the <a href="#" class="broken-link"><code class="xref py method docutils literal">hasFeature</code></a> method on available
 <a href="#" class="broken-link"><code class="xref py class docutils literal">DOMImplementation</code></a> objects.</p>
 </dd>
 </dl>
 <p>Some convenience constants are also provided:</p>
 <dl class="py data">
-  <dt id="py:data:xml.dom.empty_namespace"><code class="sig-name">EMPTY_NAMESPACE</code></dt>
+  <dt id="py:data:xml.dom.EMPTY_NAMESPACE"><code class="sig-name">EMPTY_NAMESPACE</code></dt>
   <dd><p>The value used to indicate that no namespace is associated with a node in the
 DOM.  This is typically found as the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">namespaceURI</code></a> of a node, or used as
 the <em>namespaceURI</em> parameter to a namespaces-specific method.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.dom.xml_namespace"><code class="sig-name">XML_NAMESPACE</code></dt>
+  <dt id="py:data:xml.dom.XML_NAMESPACE"><code class="sig-name">XML_NAMESPACE</code></dt>
   <dd><p>The namespace URI associated with the reserved prefix <code>xml</code>, as defined by
 <a href="https://www.w3.org/TR/REC-xml-names/">Namespaces in XML</a> (section 4).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.dom.xmlns_namespace"><code class="sig-name">XMLNS_NAMESPACE</code></dt>
+  <dt id="py:data:xml.dom.XMLNS_NAMESPACE"><code class="sig-name">XMLNS_NAMESPACE</code></dt>
   <dd><p>The namespace URI for namespace declarations, as defined by <a href="https://www.w3.org/TR/DOM-Level-2-Core/core.html">Document Object
 Model (DOM) Level 2 Core Specification</a> (section 1.1.8).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:xml.dom.xhtml_namespace"><code class="sig-name">XHTML_NAMESPACE</code></dt>
+  <dt id="py:data:xml.dom.XHTML_NAMESPACE"><code class="sig-name">XHTML_NAMESPACE</code></dt>
   <dd><p>The URI of the XHTML namespace as defined by <a href="https://www.w3.org/TR/xhtml1/">XHTML 1.0: The Extensible
 HyperText Markup Language</a> (section 3.1.1).</p>
 </dd>
@@ -647,23 +647,23 @@ determine the availability of particular features in the DOM they are using.
 DOM Level 2 added the ability to create new <a href="#" class="broken-link"><code class="xref py class docutils literal">Document</code></a> and
 <a href="#" class="broken-link"><code class="xref py class docutils literal">DocumentType</code></a> objects using the <a href="#" class="broken-link"><code class="xref py class docutils literal">DOMImplementation</code></a> as well.</p>
 <dl class="py method">
-  <dt id="py:method:xml.dom.domimplementation.hasfeature"><code class="sig-name">DOMImplementation.hasFeature(feature, version)</code></dt>
+  <dt id="py:method:xml.dom.DOMImplementation.hasFeature"><code class="sig-name">DOMImplementation.hasFeature(feature, version)</code></dt>
   <dd><p>Return <code>True</code> if the feature identified by the pair of strings <em>feature</em> and
 <em>version</em> is implemented.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.domimplementation.createdocument"><code class="sig-name">DOMImplementation.createDocument(namespaceUri, qualifiedName, doctype)</code></dt>
+  <dt id="py:method:xml.dom.DOMImplementation.createDocument"><code class="sig-name">DOMImplementation.createDocument(namespaceUri, qualifiedName, doctype)</code></dt>
   <dd><p>Return a new <a href="#" class="broken-link"><code class="xref py class docutils literal">Document</code></a> object (the root of the DOM), with a child
 <a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a> object having the given <em>namespaceUri</em> and <em>qualifiedName</em>. The
 <em>doctype</em> must be a <a href="#" class="broken-link"><code class="xref py class docutils literal">DocumentType</code></a> object created by
-<a class="reference internal" href="xml.dom.html#py:method:xml.dom.domimplementation.createdocumenttype"><code class="xref py method docutils literal">createDocumentType</code></a>, or <code>None</code>. In the Python DOM API, the first two
+<a class="reference internal" href="xml.dom.html#py:method:xml.dom.DOMImplementation.createDocumentType"><code class="xref py method docutils literal">createDocumentType</code></a>, or <code>None</code>. In the Python DOM API, the first two
 arguments can also be <code>None</code> in order to indicate that no <a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a>
 child is to be created.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.domimplementation.createdocumenttype"><code class="sig-name">DOMImplementation.createDocumentType(qualifiedName, publicId, systemId)</code></dt>
+  <dt id="py:method:xml.dom.DOMImplementation.createDocumentType"><code class="sig-name">DOMImplementation.createDocumentType(qualifiedName, publicId, systemId)</code></dt>
   <dd><p>Return a new <a href="#" class="broken-link"><code class="xref py class docutils literal">DocumentType</code></a> object that encapsulates the given
 <em>qualifiedName</em>, <em>publicId</em>, and <em>systemId</em> strings, representing the
 information contained in an XML document type declaration.</p>
@@ -673,7 +673,7 @@ information contained in an XML document type declaration.</p>
 <h3 id="node-objects">Node Objects</h3>
 <p>All of the components of an XML document are subclasses of <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.node.nodetype"><code class="sig-name">Node.nodeType</code></dt>
+  <dt id="py:attribute:xml.dom.Node.nodeType"><code class="sig-name">Node.nodeType</code></dt>
   <dd><p>An integer representing the node type.  Symbolic constants for the types are on
 the <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a> object: <a href="#" class="broken-link"><code class="xref py data docutils literal">ELEMENT_NODE</code></a>, <a href="#" class="broken-link"><code class="xref py data docutils literal">ATTRIBUTE_NODE</code></a>,
 <a href="#" class="broken-link"><code class="xref py data docutils literal">TEXT_NODE</code></a>, <a href="#" class="broken-link"><code class="xref py data docutils literal">CDATA_SECTION_NODE</code></a>, <a href="#" class="broken-link"><code class="xref py data docutils literal">ENTITY_NODE</code></a>,
@@ -683,7 +683,7 @@ This is a read-only attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.node.parentnode"><code class="sig-name">Node.parentNode</code></dt>
+  <dt id="py:attribute:xml.dom.Node.parentNode"><code class="sig-name">Node.parentNode</code></dt>
   <dd><p>The parent of the current node, or <code>None</code> for the document node. The value is
 always a <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a> object or <code>None</code>.  For <a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a> nodes, this
 will be the parent element, except for the root element, in which case it will
@@ -692,14 +692,14 @@ be the <a href="#" class="broken-link"><code class="xref py class docutils liter
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.node.attributes"><code class="sig-name">Node.attributes</code></dt>
+  <dt id="py:attribute:xml.dom.Node.attributes"><code class="sig-name">Node.attributes</code></dt>
   <dd><p>A <a href="#" class="broken-link"><code class="xref py class docutils literal">NamedNodeMap</code></a> of attribute objects.  Only elements have actual values
 for this; others provide <code>None</code> for this attribute. This is a read-only
 attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.node.previoussibling"><code class="sig-name">Node.previousSibling</code></dt>
+  <dt id="py:attribute:xml.dom.Node.previousSibling"><code class="sig-name">Node.previousSibling</code></dt>
   <dd><p>The node that immediately precedes this one with the same parent.  For
 instance the element with an end-tag that comes just before the <em>self</em>
 element's start-tag.  Of course, XML documents are made up of more than just
@@ -709,49 +709,49 @@ If this node is the first child of the parent, this attribute will be
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.node.nextsibling"><code class="sig-name">Node.nextSibling</code></dt>
+  <dt id="py:attribute:xml.dom.Node.nextSibling"><code class="sig-name">Node.nextSibling</code></dt>
   <dd><p>The node that immediately follows this one with the same parent.  See also
-<a class="reference internal" href="xml.dom.html#py:attribute:xml.dom.node.previoussibling"><code class="xref py attribute docutils literal">previousSibling</code></a>.  If this is the last child of the parent, this
+<a class="reference internal" href="xml.dom.html#py:attribute:xml.dom.Node.previousSibling"><code class="xref py attribute docutils literal">previousSibling</code></a>.  If this is the last child of the parent, this
 attribute will be <code>None</code>. This is a read-only attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.node.childnodes"><code class="sig-name">Node.childNodes</code></dt>
+  <dt id="py:attribute:xml.dom.Node.childNodes"><code class="sig-name">Node.childNodes</code></dt>
   <dd><p>A list of nodes contained within this node. This is a read-only attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.node.firstchild"><code class="sig-name">Node.firstChild</code></dt>
+  <dt id="py:attribute:xml.dom.Node.firstChild"><code class="sig-name">Node.firstChild</code></dt>
   <dd><p>The first child of the node, if there are any, or <code>None</code>. This is a read-only
 attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.node.lastchild"><code class="sig-name">Node.lastChild</code></dt>
+  <dt id="py:attribute:xml.dom.Node.lastChild"><code class="sig-name">Node.lastChild</code></dt>
   <dd><p>The last child of the node, if there are any, or <code>None</code>. This is a read-only
 attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.node.localname"><code class="sig-name">Node.localName</code></dt>
+  <dt id="py:attribute:xml.dom.Node.localName"><code class="sig-name">Node.localName</code></dt>
   <dd><p>The part of the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">tagName</code></a> following the colon if there is one, else the
 entire <a href="#" class="broken-link"><code class="xref py attribute docutils literal">tagName</code></a>.  The value is a string.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.node.prefix"><code class="sig-name">Node.prefix</code></dt>
+  <dt id="py:attribute:xml.dom.Node.prefix"><code class="sig-name">Node.prefix</code></dt>
   <dd><p>The part of the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">tagName</code></a> preceding the colon if there is one, else the
 empty string.  The value is a string, or <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.node.namespaceuri"><code class="sig-name">Node.namespaceURI</code></dt>
+  <dt id="py:attribute:xml.dom.Node.namespaceURI"><code class="sig-name">Node.namespaceURI</code></dt>
   <dd><p>The namespace associated with the element name.  This will be a string or
 <code>None</code>.  This is a read-only attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.node.nodename"><code class="sig-name">Node.nodeName</code></dt>
+  <dt id="py:attribute:xml.dom.Node.nodeName"><code class="sig-name">Node.nodeName</code></dt>
   <dd><p>This has a different meaning for each node type; see the DOM specification for
 details.  You can always get the information you would get here from another
 property such as the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">tagName</code></a> property for elements or the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">name</code></a>
@@ -760,24 +760,24 @@ either a string or <code>None</code>.  This is a read-only attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.node.nodevalue"><code class="sig-name">Node.nodeValue</code></dt>
+  <dt id="py:attribute:xml.dom.Node.nodeValue"><code class="sig-name">Node.nodeValue</code></dt>
   <dd><p>This has a different meaning for each node type; see the DOM specification for
-details.  The situation is similar to that with <a class="reference internal" href="xml.dom.html#py:attribute:xml.dom.node.nodename"><code class="xref py attribute docutils literal">nodeName</code></a>.  The value is
+details.  The situation is similar to that with <a class="reference internal" href="xml.dom.html#py:attribute:xml.dom.Node.nodeName"><code class="xref py attribute docutils literal">nodeName</code></a>.  The value is
 a string or <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.node.hasattributes"><code class="sig-name">Node.hasAttributes()</code></dt>
+  <dt id="py:method:xml.dom.Node.hasAttributes"><code class="sig-name">Node.hasAttributes()</code></dt>
   <dd><p>Return <code>True</code> if the node has any attributes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.node.haschildnodes"><code class="sig-name">Node.hasChildNodes()</code></dt>
+  <dt id="py:method:xml.dom.Node.hasChildNodes"><code class="sig-name">Node.hasChildNodes()</code></dt>
   <dd><p>Return <code>True</code> if the node has any child nodes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.node.issamenode"><code class="sig-name">Node.isSameNode(other)</code></dt>
+  <dt id="py:method:xml.dom.Node.isSameNode"><code class="sig-name">Node.isSameNode(other)</code></dt>
   <dd><p>Return <code>True</code> if <em>other</em> refers to the same node as this node. This is especially
 useful for DOM implementations which use any sort of proxy architecture (because
 more than one object can refer to the same node).</p>
@@ -791,42 +791,42 @@ from the W3C will not necessarily affect this method in the Python DOM interface
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.node.appendchild"><code class="sig-name">Node.appendChild(newChild)</code></dt>
+  <dt id="py:method:xml.dom.Node.appendChild"><code class="sig-name">Node.appendChild(newChild)</code></dt>
   <dd><p>Add a new child node to this node at the end of the list of
 children, returning <em>newChild</em>. If the node was already in
 the tree, it is removed first.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.node.insertbefore"><code class="sig-name">Node.insertBefore(newChild, refChild)</code></dt>
+  <dt id="py:method:xml.dom.Node.insertBefore"><code class="sig-name">Node.insertBefore(newChild, refChild)</code></dt>
   <dd><p>Insert a new child node before an existing child.  It must be the case that
-<em>refChild</em> is a child of this node; if not, <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised.
+<em>refChild</em> is a child of this node; if not, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.
 <em>newChild</em> is returned. If <em>refChild</em> is <code>None</code>, it inserts <em>newChild</em> at the
 end of the children's list.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.node.removechild"><code class="sig-name">Node.removeChild(oldChild)</code></dt>
+  <dt id="py:method:xml.dom.Node.removeChild"><code class="sig-name">Node.removeChild(oldChild)</code></dt>
   <dd><p>Remove a child node.  <em>oldChild</em> must be a child of this node; if not,
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised.  <em>oldChild</em> is returned on success.  If <em>oldChild</em>
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.  <em>oldChild</em> is returned on success.  If <em>oldChild</em>
 will not be used further, its <a href="#" class="broken-link"><code class="xref py method docutils literal">unlink</code></a> method should be called.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.node.replacechild"><code class="sig-name">Node.replaceChild(newChild, oldChild)</code></dt>
+  <dt id="py:method:xml.dom.Node.replaceChild"><code class="sig-name">Node.replaceChild(newChild, oldChild)</code></dt>
   <dd><p>Replace an existing node with a new node. It must be the case that  <em>oldChild</em>
-is a child of this node; if not, <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
+is a child of this node; if not, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.node.normalize"><code class="sig-name">Node.normalize()</code></dt>
+  <dt id="py:method:xml.dom.Node.normalize"><code class="sig-name">Node.normalize()</code></dt>
   <dd><p>Join adjacent text nodes so that all stretches of text are stored as single
 <a href="#" class="broken-link"><code class="xref py class docutils literal">Text</code></a> instances.  This simplifies processing text from a DOM tree for
 many applications.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.node.clonenode"><code class="sig-name">Node.cloneNode(deep)</code></dt>
+  <dt id="py:method:xml.dom.Node.cloneNode"><code class="sig-name">Node.cloneNode(deep)</code></dt>
   <dd><p>Clone this node.  Setting <em>deep</em> means to clone all child nodes as well.  This
 returns the clone.</p>
 </dd>
@@ -841,14 +841,14 @@ interface to represent query results.</p>
 <p>The DOM Level 2 recommendation defines one method and one attribute for these
 objects:</p>
 <dl class="py method">
-  <dt id="py:method:xml.dom.nodelist.item"><code class="sig-name">NodeList.item(i)</code></dt>
+  <dt id="py:method:xml.dom.NodeList.item"><code class="sig-name">NodeList.item(i)</code></dt>
   <dd><p>Return the <em>i</em>'th item from the sequence, if there is one, or <code>None</code>.  The
 index <em>i</em> is not allowed to be less than zero or greater than or equal to the
 length of the sequence.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.nodelist.length"><code class="sig-name">NodeList.length</code></dt>
+  <dt id="py:attribute:xml.dom.NodeList.length"><code class="sig-name">NodeList.length</code></dt>
   <dd><p>The number of nodes in the sequence.</p>
 </dd>
 </dl>
@@ -874,32 +874,32 @@ instance of this interface.</p>
 <p><a href="#" class="broken-link"><code class="xref py class docutils literal">DocumentType</code></a> is a specialization of <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a>, and adds the
 following attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.documenttype.publicid"><code class="sig-name">DocumentType.publicId</code></dt>
+  <dt id="py:attribute:xml.dom.DocumentType.publicId"><code class="sig-name">DocumentType.publicId</code></dt>
   <dd><p>The public identifier for the external subset of the document type definition.
 This will be a string or <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.documenttype.systemid"><code class="sig-name">DocumentType.systemId</code></dt>
+  <dt id="py:attribute:xml.dom.DocumentType.systemId"><code class="sig-name">DocumentType.systemId</code></dt>
   <dd><p>The system identifier for the external subset of the document type definition.
 This will be a URI as a string, or <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.documenttype.internalsubset"><code class="sig-name">DocumentType.internalSubset</code></dt>
+  <dt id="py:attribute:xml.dom.DocumentType.internalSubset"><code class="sig-name">DocumentType.internalSubset</code></dt>
   <dd><p>A string giving the complete internal subset from the document. This does not
 include the brackets which enclose the subset.  If the document has no internal
 subset, this should be <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.documenttype.name"><code class="sig-name">DocumentType.name</code></dt>
+  <dt id="py:attribute:xml.dom.DocumentType.name"><code class="sig-name">DocumentType.name</code></dt>
   <dd><p>The name of the root element as given in the <code>DOCTYPE</code> declaration, if
 present.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.documenttype.entities"><code class="sig-name">DocumentType.entities</code></dt>
+  <dt id="py:attribute:xml.dom.DocumentType.entities"><code class="sig-name">DocumentType.entities</code></dt>
   <dd><p>This is a <a href="#" class="broken-link"><code class="xref py class docutils literal">NamedNodeMap</code></a> giving the definitions of external entities.
 For entity names defined more than once, only the first definition is provided
 (others are ignored as required by the XML recommendation).  This may be
@@ -908,7 +908,7 @@ defined.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.documenttype.notations"><code class="sig-name">DocumentType.notations</code></dt>
+  <dt id="py:attribute:xml.dom.DocumentType.notations"><code class="sig-name">DocumentType.notations</code></dt>
   <dd><p>This is a <a href="#" class="broken-link"><code class="xref py class docutils literal">NamedNodeMap</code></a> giving the definitions of notations. For
 notation names defined more than once, only the first definition is provided
 (others are ignored as required by the XML recommendation).  This may be
@@ -922,19 +922,19 @@ are defined.</p>
 elements, attributes, processing instructions, comments etc.  Remember that it
 inherits properties from <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.document.documentelement"><code class="sig-name">Document.documentElement</code></dt>
+  <dt id="py:attribute:xml.dom.Document.documentElement"><code class="sig-name">Document.documentElement</code></dt>
   <dd><p>The one and only root element of the document.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.document.createelement"><code class="sig-name">Document.createElement(tagName)</code></dt>
+  <dt id="py:method:xml.dom.Document.createElement"><code class="sig-name">Document.createElement(tagName)</code></dt>
   <dd><p>Create and return a new element node.  The element is not inserted into the
 document when it is created.  You need to explicitly insert it with one of the
 other methods such as <a href="#" class="broken-link"><code class="xref py method docutils literal">insertBefore</code></a> or <a href="#" class="broken-link"><code class="xref py method docutils literal">appendChild</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.document.createelementns"><code class="sig-name">Document.createElementNS(namespaceURI, tagName)</code></dt>
+  <dt id="py:method:xml.dom.Document.createElementNS"><code class="sig-name">Document.createElementNS(namespaceURI, tagName)</code></dt>
   <dd><p>Create and return a new element with a namespace.  The <em>tagName</em> may have a
 prefix.  The element is not inserted into the document when it is created.  You
 need to explicitly insert it with one of the other methods such as
@@ -942,28 +942,28 @@ need to explicitly insert it with one of the other methods such as
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.document.createtextnode"><code class="sig-name">Document.createTextNode(data)</code></dt>
+  <dt id="py:method:xml.dom.Document.createTextNode"><code class="sig-name">Document.createTextNode(data)</code></dt>
   <dd><p>Create and return a text node containing the data passed as a parameter.  As
 with the other creation methods, this one does not insert the node into the
 tree.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.document.createcomment"><code class="sig-name">Document.createComment(data)</code></dt>
+  <dt id="py:method:xml.dom.Document.createComment"><code class="sig-name">Document.createComment(data)</code></dt>
   <dd><p>Create and return a comment node containing the data passed as a parameter.  As
 with the other creation methods, this one does not insert the node into the
 tree.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.document.createprocessinginstruction"><code class="sig-name">Document.createProcessingInstruction(target, data)</code></dt>
+  <dt id="py:method:xml.dom.Document.createProcessingInstruction"><code class="sig-name">Document.createProcessingInstruction(target, data)</code></dt>
   <dd><p>Create and return a processing instruction node containing the <em>target</em> and
 <em>data</em> passed as parameters.  As with the other creation methods, this one does
 not insert the node into the tree.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.document.createattribute"><code class="sig-name">Document.createAttribute(name)</code></dt>
+  <dt id="py:method:xml.dom.Document.createAttribute"><code class="sig-name">Document.createAttribute(name)</code></dt>
   <dd><p>Create and return an attribute node.  This method does not associate the
 attribute node with any particular element.  You must use
 <a href="#" class="broken-link"><code class="xref py method docutils literal">setAttributeNode</code></a> on the appropriate <a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a> object to use the
@@ -971,7 +971,7 @@ newly created attribute instance.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.document.createattributens"><code class="sig-name">Document.createAttributeNS(namespaceURI, qualifiedName)</code></dt>
+  <dt id="py:method:xml.dom.Document.createAttributeNS"><code class="sig-name">Document.createAttributeNS(namespaceURI, qualifiedName)</code></dt>
   <dd><p>Create and return an attribute node with a namespace.  The <em>tagName</em> may have a
 prefix.  This method does not associate the attribute node with any particular
 element.  You must use <a href="#" class="broken-link"><code class="xref py method docutils literal">setAttributeNode</code></a> on the appropriate
@@ -979,13 +979,13 @@ element.  You must use <a href="#" class="broken-link"><code class="xref py meth
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.document.getelementsbytagname"><code class="sig-name">Document.getElementsByTagName(tagName)</code></dt>
+  <dt id="py:method:xml.dom.Document.getElementsByTagName"><code class="sig-name">Document.getElementsByTagName(tagName)</code></dt>
   <dd><p>Search for all descendants (direct children, children's children, etc.) with a
 particular element type name.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.document.getelementsbytagnamens"><code class="sig-name">Document.getElementsByTagNameNS(namespaceURI, localName)</code></dt>
+  <dt id="py:method:xml.dom.Document.getElementsByTagNameNS"><code class="sig-name">Document.getElementsByTagNameNS(namespaceURI, localName)</code></dt>
   <dd><p>Search for all descendants (direct children, children's children, etc.) with a
 particular namespace URI and localname.  The localname is the part of the
 namespace after the prefix.</p>
@@ -996,96 +996,96 @@ namespace after the prefix.</p>
 <p><a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a> is a subclass of <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a>, so inherits all the attributes
 of that class.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.element.tagname"><code class="sig-name">Element.tagName</code></dt>
+  <dt id="py:attribute:xml.dom.Element.tagName"><code class="sig-name">Element.tagName</code></dt>
   <dd><p>The element type name.  In a namespace-using document it may have colons in it.
 The value is a string.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.getelementsbytagname"><code class="sig-name">Element.getElementsByTagName(tagName)</code></dt>
+  <dt id="py:method:xml.dom.Element.getElementsByTagName"><code class="sig-name">Element.getElementsByTagName(tagName)</code></dt>
   <dd><p>Same as equivalent method in the <a href="#" class="broken-link"><code class="xref py class docutils literal">Document</code></a> class.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.getelementsbytagnamens"><code class="sig-name">Element.getElementsByTagNameNS(namespaceURI, localName)</code></dt>
+  <dt id="py:method:xml.dom.Element.getElementsByTagNameNS"><code class="sig-name">Element.getElementsByTagNameNS(namespaceURI, localName)</code></dt>
   <dd><p>Same as equivalent method in the <a href="#" class="broken-link"><code class="xref py class docutils literal">Document</code></a> class.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.hasattribute"><code class="sig-name">Element.hasAttribute(name)</code></dt>
+  <dt id="py:method:xml.dom.Element.hasAttribute"><code class="sig-name">Element.hasAttribute(name)</code></dt>
   <dd><p>Return <code>True</code> if the element has an attribute named by <em>name</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.hasattributens"><code class="sig-name">Element.hasAttributeNS(namespaceURI, localName)</code></dt>
+  <dt id="py:method:xml.dom.Element.hasAttributeNS"><code class="sig-name">Element.hasAttributeNS(namespaceURI, localName)</code></dt>
   <dd><p>Return <code>True</code> if the element has an attribute named by <em>namespaceURI</em> and
 <em>localName</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.getattribute"><code class="sig-name">Element.getAttribute(name)</code></dt>
+  <dt id="py:method:xml.dom.Element.getAttribute"><code class="sig-name">Element.getAttribute(name)</code></dt>
   <dd><p>Return the value of the attribute named by <em>name</em> as a string. If no such
 attribute exists, an empty string is returned, as if the attribute had no value.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.getattributenode"><code class="sig-name">Element.getAttributeNode(attrname)</code></dt>
+  <dt id="py:method:xml.dom.Element.getAttributeNode"><code class="sig-name">Element.getAttributeNode(attrname)</code></dt>
   <dd><p>Return the <a href="#" class="broken-link"><code class="xref py class docutils literal">Attr</code></a> node for the attribute named by <em>attrname</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.getattributens"><code class="sig-name">Element.getAttributeNS(namespaceURI, localName)</code></dt>
+  <dt id="py:method:xml.dom.Element.getAttributeNS"><code class="sig-name">Element.getAttributeNS(namespaceURI, localName)</code></dt>
   <dd><p>Return the value of the attribute named by <em>namespaceURI</em> and <em>localName</em> as a
 string. If no such attribute exists, an empty string is returned, as if the
 attribute had no value.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.getattributenodens"><code class="sig-name">Element.getAttributeNodeNS(namespaceURI, localName)</code></dt>
+  <dt id="py:method:xml.dom.Element.getAttributeNodeNS"><code class="sig-name">Element.getAttributeNodeNS(namespaceURI, localName)</code></dt>
   <dd><p>Return an attribute value as a node, given a <em>namespaceURI</em> and <em>localName</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.removeattribute"><code class="sig-name">Element.removeAttribute(name)</code></dt>
+  <dt id="py:method:xml.dom.Element.removeAttribute"><code class="sig-name">Element.removeAttribute(name)</code></dt>
   <dd><p>Remove an attribute by name.  If there is no matching attribute, a
-<a class="reference internal" href="xml.dom.html#py:exception:xml.dom.notfounderr"><code class="xref py exception docutils literal">NotFoundErr</code></a> is raised.</p>
+<a class="reference internal" href="xml.dom.html#py:exception:xml.dom.NotFoundErr"><code class="xref py exception docutils literal">NotFoundErr</code></a> is raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.removeattributenode"><code class="sig-name">Element.removeAttributeNode(oldAttr)</code></dt>
+  <dt id="py:method:xml.dom.Element.removeAttributeNode"><code class="sig-name">Element.removeAttributeNode(oldAttr)</code></dt>
   <dd><p>Remove and return <em>oldAttr</em> from the attribute list, if present. If <em>oldAttr</em> is
-not present, <a class="reference internal" href="xml.dom.html#py:exception:xml.dom.notfounderr"><code class="xref py exception docutils literal">NotFoundErr</code></a> is raised.</p>
+not present, <a class="reference internal" href="xml.dom.html#py:exception:xml.dom.NotFoundErr"><code class="xref py exception docutils literal">NotFoundErr</code></a> is raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.removeattributens"><code class="sig-name">Element.removeAttributeNS(namespaceURI, localName)</code></dt>
+  <dt id="py:method:xml.dom.Element.removeAttributeNS"><code class="sig-name">Element.removeAttributeNS(namespaceURI, localName)</code></dt>
   <dd><p>Remove an attribute by name.  Note that it uses a localName, not a qname.  No
 exception is raised if there is no matching attribute.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.setattribute"><code class="sig-name">Element.setAttribute(name, value)</code></dt>
+  <dt id="py:method:xml.dom.Element.setAttribute"><code class="sig-name">Element.setAttribute(name, value)</code></dt>
   <dd><p>Set an attribute value from a string.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.setattributenode"><code class="sig-name">Element.setAttributeNode(newAttr)</code></dt>
+  <dt id="py:method:xml.dom.Element.setAttributeNode"><code class="sig-name">Element.setAttributeNode(newAttr)</code></dt>
   <dd><p>Add a new attribute node to the element, replacing an existing attribute if
 necessary if the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">name</code></a> attribute matches.  If a replacement occurs, the
 old attribute node will be returned.  If <em>newAttr</em> is already in use,
-<a class="reference internal" href="xml.dom.html#py:exception:xml.dom.inuseattributeerr"><code class="xref py exception docutils literal">InuseAttributeErr</code></a> will be raised.</p>
+<a class="reference internal" href="xml.dom.html#py:exception:xml.dom.InuseAttributeErr"><code class="xref py exception docutils literal">InuseAttributeErr</code></a> will be raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.setattributenodens"><code class="sig-name">Element.setAttributeNodeNS(newAttr)</code></dt>
+  <dt id="py:method:xml.dom.Element.setAttributeNodeNS"><code class="sig-name">Element.setAttributeNodeNS(newAttr)</code></dt>
   <dd><p>Add a new attribute node to the element, replacing an existing attribute if
 necessary if the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">namespaceURI</code></a> and <a href="#" class="broken-link"><code class="xref py attribute docutils literal">localName</code></a> attributes match.
 If a replacement occurs, the old attribute node will be returned.  If <em>newAttr</em>
-is already in use, <a class="reference internal" href="xml.dom.html#py:exception:xml.dom.inuseattributeerr"><code class="xref py exception docutils literal">InuseAttributeErr</code></a> will be raised.</p>
+is already in use, <a class="reference internal" href="xml.dom.html#py:exception:xml.dom.InuseAttributeErr"><code class="xref py exception docutils literal">InuseAttributeErr</code></a> will be raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.element.setattributens"><code class="sig-name">Element.setAttributeNS(namespaceURI, qname, value)</code></dt>
+  <dt id="py:method:xml.dom.Element.setAttributeNS"><code class="sig-name">Element.setAttributeNS(namespaceURI, qname, value)</code></dt>
   <dd><p>Set an attribute value from a string, given a <em>namespaceURI</em> and a <em>qname</em>.
 Note that a qname is the whole attribute name.  This is different than above.</p>
 </dd>
@@ -1094,26 +1094,26 @@ Note that a qname is the whole attribute name.  This is different than above.</p
 <h3 id="attr-objects">Attr Objects</h3>
 <p><a href="#" class="broken-link"><code class="xref py class docutils literal">Attr</code></a> inherits from <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a>, so inherits all its attributes.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.attr.name"><code class="sig-name">Attr.name</code></dt>
+  <dt id="py:attribute:xml.dom.Attr.name"><code class="sig-name">Attr.name</code></dt>
   <dd><p>The attribute name.
 In a namespace-using document it may include a colon.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.attr.localname"><code class="sig-name">Attr.localName</code></dt>
+  <dt id="py:attribute:xml.dom.Attr.localName"><code class="sig-name">Attr.localName</code></dt>
   <dd><p>The part of the name following the colon if there is one, else the
 entire name.
 This is a read-only attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.attr.prefix"><code class="sig-name">Attr.prefix</code></dt>
+  <dt id="py:attribute:xml.dom.Attr.prefix"><code class="sig-name">Attr.prefix</code></dt>
   <dd><p>The part of the name preceding the colon if there is one, else the
 empty string.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.attr.value"><code class="sig-name">Attr.value</code></dt>
+  <dt id="py:attribute:xml.dom.Attr.value"><code class="sig-name">Attr.value</code></dt>
   <dd><p>The text value of the attribute.  This is a synonym for the
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">nodeValue</code></a> attribute.</p>
 </dd>
@@ -1122,12 +1122,12 @@ empty string.</p>
 <h3 id="namednodemap-objects">NamedNodeMap Objects</h3>
 <p><a href="#" class="broken-link"><code class="xref py class docutils literal">NamedNodeMap</code></a> does <em>not</em> inherit from <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.namednodemap.length"><code class="sig-name">NamedNodeMap.length</code></dt>
+  <dt id="py:attribute:xml.dom.NamedNodeMap.length"><code class="sig-name">NamedNodeMap.length</code></dt>
   <dd><p>The length of the attribute list.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:xml.dom.namednodemap.item"><code class="sig-name">NamedNodeMap.item(index)</code></dt>
+  <dt id="py:method:xml.dom.NamedNodeMap.item"><code class="sig-name">NamedNodeMap.item(index)</code></dt>
   <dd><p>Return an attribute with a particular index.  The order you get the attributes
 in is arbitrary but will be consistent for the life of a DOM.  Each item is an
 attribute node.  Get its value with the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">value</code></a> attribute.</p>
@@ -1141,7 +1141,7 @@ of methods on the <a href="#" class="broken-link"><code class="xref py class doc
 <p><a href="#" class="broken-link"><code class="xref py class docutils literal">Comment</code></a> represents a comment in the XML document.  It is a subclass of
 <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a>, but cannot have child nodes.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.comment.data"><code class="sig-name">Comment.data</code></dt>
+  <dt id="py:attribute:xml.dom.Comment.data"><code class="sig-name">Comment.data</code></dt>
   <dd><p>The content of the comment as a string.  The attribute contains all characters
 between the leading <code>&lt;!-</code><code>-</code> and trailing <code>-</code><code>-&gt;</code>, but does not
 include them.</p>
@@ -1157,7 +1157,7 @@ These two interfaces are identical, but provide different values for the
 <p>These interfaces extend the <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a> interface.  They cannot have child
 nodes.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.text.data"><code class="sig-name">Text.data</code></dt>
+  <dt id="py:attribute:xml.dom.Text.data"><code class="sig-name">Text.data</code></dt>
   <dd><p>The content of the text node as a string.</p>
 </dd>
 </dl>
@@ -1174,22 +1174,22 @@ adjacent <a href="#" class="broken-link"><code class="xref py class docutils lit
 <p>Represents a processing instruction in the XML document; this inherits from the
 <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a> interface and cannot have child nodes.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.processinginstruction.target"><code class="sig-name">ProcessingInstruction.target</code></dt>
+  <dt id="py:attribute:xml.dom.ProcessingInstruction.target"><code class="sig-name">ProcessingInstruction.target</code></dt>
   <dd><p>The content of the processing instruction up to the first whitespace character.
 This is a read-only attribute.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:xml.dom.processinginstruction.data"><code class="sig-name">ProcessingInstruction.data</code></dt>
+  <dt id="py:attribute:xml.dom.ProcessingInstruction.data"><code class="sig-name">ProcessingInstruction.data</code></dt>
   <dd><p>The content of the processing instruction following the first whitespace
 character.</p>
 </dd>
 </dl>
 <a id="dom-exceptions"></a>
 <h3 id="exceptions">Exceptions</h3>
-<p>The DOM Level 2 recommendation defines a single exception, <a class="reference internal" href="xml.dom.html#py:exception:xml.dom.domexception"><code class="xref py exception docutils literal">DOMException</code></a>,
+<p>The DOM Level 2 recommendation defines a single exception, <a class="reference internal" href="xml.dom.html#py:exception:xml.dom.DOMException"><code class="xref py exception docutils literal">DOMException</code></a>,
 and a number of constants that allow applications to determine what sort of
-error occurred. <a class="reference internal" href="xml.dom.html#py:exception:xml.dom.domexception"><code class="xref py exception docutils literal">DOMException</code></a> instances carry a <a href="#" class="broken-link"><code class="xref py attribute docutils literal">code</code></a> attribute
+error occurred. <a class="reference internal" href="xml.dom.html#py:exception:xml.dom.DOMException"><code class="xref py exception docutils literal">DOMException</code></a> instances carry a <a href="#" class="broken-link"><code class="xref py attribute docutils literal">code</code></a> attribute
 that provides the appropriate value for the specific exception.</p>
 <p>The Python DOM interface provides the constants, but also expands the set of
 exceptions so that a specific exception exists for each of the exception codes
@@ -1197,43 +1197,43 @@ defined by the DOM.  The implementations must raise the appropriate specific
 exception, each of which carries the appropriate value for the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">code</code></a>
 attribute.</p>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.domexception"><em class="property">exception</em> <code class="sig-name">DOMException</code></dt>
+  <dt id="py:exception:xml.dom.DOMException"><em class="property">exception</em> <code class="sig-name">DOMException</code></dt>
   <dd><p>Base exception class used for all specific DOM exceptions.  This exception class
 cannot be directly instantiated.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.domstringsizeerr"><em class="property">exception</em> <code class="sig-name">DomstringSizeErr</code></dt>
+  <dt id="py:exception:xml.dom.DomstringSizeErr"><em class="property">exception</em> <code class="sig-name">DomstringSizeErr</code></dt>
   <dd><p>Raised when a specified range of text does not fit into a string. This is not
 known to be used in the Python DOM implementations, but may be received from DOM
 implementations not written in Python.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.hierarchyrequesterr"><em class="property">exception</em> <code class="sig-name">HierarchyRequestErr</code></dt>
+  <dt id="py:exception:xml.dom.HierarchyRequestErr"><em class="property">exception</em> <code class="sig-name">HierarchyRequestErr</code></dt>
   <dd><p>Raised when an attempt is made to insert a node where the node type is not
 allowed.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.indexsizeerr"><em class="property">exception</em> <code class="sig-name">IndexSizeErr</code></dt>
+  <dt id="py:exception:xml.dom.IndexSizeErr"><em class="property">exception</em> <code class="sig-name">IndexSizeErr</code></dt>
   <dd><p>Raised when an index or size parameter to a method is negative or exceeds the
 allowed values.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.inuseattributeerr"><em class="property">exception</em> <code class="sig-name">InuseAttributeErr</code></dt>
+  <dt id="py:exception:xml.dom.InuseAttributeErr"><em class="property">exception</em> <code class="sig-name">InuseAttributeErr</code></dt>
   <dd><p>Raised when an attempt is made to insert an <a href="#" class="broken-link"><code class="xref py class docutils literal">Attr</code></a> node that is already
 present elsewhere in the document.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.invalidaccesserr"><em class="property">exception</em> <code class="sig-name">InvalidAccessErr</code></dt>
+  <dt id="py:exception:xml.dom.InvalidAccessErr"><em class="property">exception</em> <code class="sig-name">InvalidAccessErr</code></dt>
   <dd><p>Raised if a parameter or an operation is not supported on the underlying object.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.invalidcharactererr"><em class="property">exception</em> <code class="sig-name">InvalidCharacterErr</code></dt>
+  <dt id="py:exception:xml.dom.InvalidCharacterErr"><em class="property">exception</em> <code class="sig-name">InvalidCharacterErr</code></dt>
   <dd><p>This exception is raised when a string parameter contains a character that is
 not permitted in the context it's being used in by the XML 1.0 recommendation.
 For example, attempting to create an <a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a> node with a space in the
@@ -1241,54 +1241,54 @@ element type name will cause this error to be raised.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.invalidmodificationerr"><em class="property">exception</em> <code class="sig-name">InvalidModificationErr</code></dt>
+  <dt id="py:exception:xml.dom.InvalidModificationErr"><em class="property">exception</em> <code class="sig-name">InvalidModificationErr</code></dt>
   <dd><p>Raised when an attempt is made to modify the type of a node.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.invalidstateerr"><em class="property">exception</em> <code class="sig-name">InvalidStateErr</code></dt>
+  <dt id="py:exception:xml.dom.InvalidStateErr"><em class="property">exception</em> <code class="sig-name">InvalidStateErr</code></dt>
   <dd><p>Raised when an attempt is made to use an object that is not defined or is no
 longer usable.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.namespaceerr"><em class="property">exception</em> <code class="sig-name">NamespaceErr</code></dt>
+  <dt id="py:exception:xml.dom.NamespaceErr"><em class="property">exception</em> <code class="sig-name">NamespaceErr</code></dt>
   <dd><p>If an attempt is made to change any object in a way that is not permitted with
 regard to the <a href="https://www.w3.org/TR/REC-xml-names/">Namespaces in XML</a>
 recommendation, this exception is raised.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.notfounderr"><em class="property">exception</em> <code class="sig-name">NotFoundErr</code></dt>
+  <dt id="py:exception:xml.dom.NotFoundErr"><em class="property">exception</em> <code class="sig-name">NotFoundErr</code></dt>
   <dd><p>Exception when a node does not exist in the referenced context.  For example,
 <a href="#" class="broken-link"><code class="xref py method docutils literal">NamedNodeMap.removeNamedItem</code></a> will raise this if the node passed in does
 not exist in the map.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.notsupportederr"><em class="property">exception</em> <code class="sig-name">NotSupportedErr</code></dt>
+  <dt id="py:exception:xml.dom.NotSupportedErr"><em class="property">exception</em> <code class="sig-name">NotSupportedErr</code></dt>
   <dd><p>Raised when the implementation does not support the requested type of object or
 operation.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.nodataallowederr"><em class="property">exception</em> <code class="sig-name">NoDataAllowedErr</code></dt>
+  <dt id="py:exception:xml.dom.NoDataAllowedErr"><em class="property">exception</em> <code class="sig-name">NoDataAllowedErr</code></dt>
   <dd><p>This is raised if data is specified for a node which does not support data.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.nomodificationallowederr"><em class="property">exception</em> <code class="sig-name">NoModificationAllowedErr</code></dt>
+  <dt id="py:exception:xml.dom.NoModificationAllowedErr"><em class="property">exception</em> <code class="sig-name">NoModificationAllowedErr</code></dt>
   <dd><p>Raised on attempts to modify an object where modifications are not allowed (such
 as for read-only nodes).</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.syntaxerr"><em class="property">exception</em> <code class="sig-name">SyntaxErr</code></dt>
+  <dt id="py:exception:xml.dom.SyntaxErr"><em class="property">exception</em> <code class="sig-name">SyntaxErr</code></dt>
   <dd><p>Raised when an invalid or illegal string is specified.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:xml.dom.wrongdocumenterr"><em class="property">exception</em> <code class="sig-name">WrongDocumentErr</code></dt>
+  <dt id="py:exception:xml.dom.WrongDocumentErr"><em class="property">exception</em> <code class="sig-name">WrongDocumentErr</code></dt>
   <dd><p>Raised when a node is inserted in a different document than it currently belongs
 to, and the implementation does not support migrating the node from one document
 to the other.</p>
@@ -1309,91 +1309,91 @@ described above according to this table:</p>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">DOMSTRING_SIZE_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.domstringsizeerr"><code class="xref py exception docutils literal">DomstringSizeErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.DomstringSizeErr"><code class="xref py exception docutils literal">DomstringSizeErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">HIERARCHY_REQUEST_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.hierarchyrequesterr"><code class="xref py exception docutils literal">HierarchyRequestErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.HierarchyRequestErr"><code class="xref py exception docutils literal">HierarchyRequestErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">INDEX_SIZE_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.indexsizeerr"><code class="xref py exception docutils literal">IndexSizeErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.IndexSizeErr"><code class="xref py exception docutils literal">IndexSizeErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">INUSE_ATTRIBUTE_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.inuseattributeerr"><code class="xref py exception docutils literal">InuseAttributeErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.InuseAttributeErr"><code class="xref py exception docutils literal">InuseAttributeErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">INVALID_ACCESS_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.invalidaccesserr"><code class="xref py exception docutils literal">InvalidAccessErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.InvalidAccessErr"><code class="xref py exception docutils literal">InvalidAccessErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">INVALID_CHARACTER_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.invalidcharactererr"><code class="xref py exception docutils literal">InvalidCharacterErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.InvalidCharacterErr"><code class="xref py exception docutils literal">InvalidCharacterErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">INVALID_MODIFICATION_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.invalidmodificationerr"><code class="xref py exception docutils literal">InvalidModificationErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.InvalidModificationErr"><code class="xref py exception docutils literal">InvalidModificationErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">INVALID_STATE_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.invalidstateerr"><code class="xref py exception docutils literal">InvalidStateErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.InvalidStateErr"><code class="xref py exception docutils literal">InvalidStateErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">NAMESPACE_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.namespaceerr"><code class="xref py exception docutils literal">NamespaceErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.NamespaceErr"><code class="xref py exception docutils literal">NamespaceErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">NOT_FOUND_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.notfounderr"><code class="xref py exception docutils literal">NotFoundErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.NotFoundErr"><code class="xref py exception docutils literal">NotFoundErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">NOT_SUPPORTED_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.notsupportederr"><code class="xref py exception docutils literal">NotSupportedErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.NotSupportedErr"><code class="xref py exception docutils literal">NotSupportedErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">NO_DATA_ALLOWED_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.nodataallowederr"><code class="xref py exception docutils literal">NoDataAllowedErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.NoDataAllowedErr"><code class="xref py exception docutils literal">NoDataAllowedErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">NO_MODIFICATION_ALLOWED_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.nomodificationallowederr"><code class="xref py exception docutils literal">NoModificationAllowedErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.NoModificationAllowedErr"><code class="xref py exception docutils literal">NoModificationAllowedErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">SYNTAX_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.syntaxerr"><code class="xref py exception docutils literal">SyntaxErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.SyntaxErr"><code class="xref py exception docutils literal">SyntaxErr</code></a></p>
 </td>
 </tr>
 <tr>
 <td><p><a href="#" class="broken-link"><code class="xref py data docutils literal">WRONG_DOCUMENT_ERR</code></a></p>
 </td>
-<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.wrongdocumenterr"><code class="xref py exception docutils literal">WrongDocumentErr</code></a></p>
+<td><p><a class="reference internal" href="xml.dom.html#py:exception:xml.dom.WrongDocumentErr"><code class="xref py exception docutils literal">WrongDocumentErr</code></a></p>
 </td>
 </tr>
 </tbody>
@@ -1468,7 +1468,7 @@ Mapping the IDL declarations :</p>
 (<a href="#" class="broken-link"><code class="xref py method docutils literal">_get_anotherValue</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">_set_anotherValue</code></a>).  The mapping, in
 particular, does not require that the IDL attributes are accessible as normal
 Python attributes:  <code>object.someValue</code> is <em>not</em> required to work, and may
-raise an <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
+raise an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
 <p>The Python DOM API, however, <em>does</em> require that normal attribute access work.
 This means that the typical surrogates generated by Python IDL compilers are not
 likely to work, and wrapper objects may be needed on the client if the DOM

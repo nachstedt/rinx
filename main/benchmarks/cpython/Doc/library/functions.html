@@ -567,7 +567,7 @@ purely a convenience function so you don't have to explicitly import
 <a class="reference internal" href="functions.html#py:function:breakpoint"><code class="xref py function docutils literal">breakpoint</code></a> will automatically call that, allowing you to drop into
 the debugger of choice.
 If <a class="reference internal" href="sys.html#py:function:sys.breakpointhook"><code class="xref py function docutils literal">sys.breakpointhook</code></a> is not accessible, this function will
-raise <a class="reference internal" href="exceptions.html#py:exception:runtimeerror"><code class="xref py exception docutils literal">RuntimeError</code></a>.</p>
+raise <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a>.</p>
 <p>By default, the behavior of <a class="reference internal" href="functions.html#py:function:breakpoint"><code class="xref py function docutils literal">breakpoint</code></a> can be changed with
 the :envvar:`PYTHONBREAKPOINT` environment variable.
 See <a class="reference internal" href="sys.html#py:function:sys.breakpointhook"><code class="xref py function docutils literal">sys.breakpointhook</code></a> for usage details.</p>
@@ -626,8 +626,8 @@ indexing and slicing behavior.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:callable"><code class="sig-name">callable(object, /)</code></dt>
-  <dd><p>Return <a class="reference internal" href="constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a> if the <em>object</em> argument appears callable,
-<a class="reference internal" href="constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a> if not.  If this returns <code>True</code>, it is still possible that a
+  <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the <em>object</em> argument appears callable,
+<a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> if not.  If this returns <code>True</code>, it is still possible that a
 call fails, but if it is <code>False</code>, calling <em>object</em> will never succeed.
 Note that classes are callable (calling a class returns a new instance);
 instances are callable if their class has a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__call__"><code class="xref py method docutils literal">__call__</code></a> method.</p>
@@ -644,7 +644,7 @@ in Python 3.2.</p>
 For example, <code>chr(97)</code> returns the string <code>'a'</code>, while
 <code>chr(8364)</code> returns the string <code>'€'</code>. This is the inverse of <a class="reference internal" href="functions.html#py:function:ord"><code class="xref py function docutils literal">ord</code></a>.</p>
 <p>The valid range for the argument is from 0 through 1,114,111 (0x10FFFF in
-base 16).  <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> will be raised if it is outside that range.</p>
+base 16).  <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> will be raised if it is outside that range.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -714,17 +714,17 @@ features and compiler options) in the surrounding code are ignored.</p>
 <p>Compiler options and future statements are specified by bits which can be
 bitwise ORed together to specify multiple options. The bitfield required to
 specify a given future feature can be found as the
-<a class="reference internal" href="__future__.html#py:attribute:__future__._feature.compiler_flag"><code class="xref py attribute docutils literal">compiler_flag</code></a> attribute on the
-<a class="reference internal" href="__future__.html#py:class:__future__._feature"><code class="xref py class docutils literal">_Feature</code></a> instance in the <a class="reference internal" href="__future__.html#py:module:__future__" title="__future__: Future statement definitions"><code class="xref py module docutils literal">__future__</code></a> module.
+<a class="reference internal" href="__future__.html#py:attribute:__future__._Feature.compiler_flag"><code class="xref py attribute docutils literal">compiler_flag</code></a> attribute on the
+<a class="reference internal" href="__future__.html#py:class:__future__._Feature"><code class="xref py class docutils literal">_Feature</code></a> instance in the <a class="reference internal" href="__future__.html#py:module:__future__" title="__future__: Future statement definitions"><code class="xref py module docutils literal">__future__</code></a> module.
 <a href="ast.html#ast-compiler-flags">Compiler flags</a> can be found in <a class="reference internal" href="ast.html#py:module:ast" title="ast: Abstract Syntax Tree classes and manipulation."><code class="xref py module docutils literal">ast</code></a>
 module, with <code>PyCF_</code> prefix.</p>
 <p>The argument <em>optimize</em> specifies the optimization level of the compiler; the
 default value of <code>-1</code> selects the optimization level of the interpreter as
-given by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-o"><code class="xref std cmdoption docutils literal">-O</code></a> options.  Explicit levels are <code>0</code> (no optimization;
+given by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-O"><code class="xref std cmdoption docutils literal">-O</code></a> options.  Explicit levels are <code>0</code> (no optimization;
 <code>__debug__</code> is true), <code>1</code> (asserts are removed, <code>__debug__</code> is false)
 or <code>2</code> (docstrings are removed too).</p>
-<p>This function raises <a class="reference internal" href="exceptions.html#py:exception:syntaxerror"><code class="xref py exception docutils literal">SyntaxError</code></a> if the compiled source is invalid,
-and <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if the source contains null bytes.</p>
+<p>This function raises <a class="reference internal" href="exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> if the compiled source is invalid,
+and <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if the source contains null bytes.</p>
 <p>If you want to parse Python code into its AST representation, see
 <a class="reference internal" href="ast.html#py:function:ast.parse"><code class="xref py function docutils literal">ast.parse</code></a>.</p>
 <div class="directive-error">
@@ -755,7 +755,7 @@ does not have to end in a newline anymore.  Added the <em>optimize</em> paramete
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p>Previously, <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> was raised when null bytes were encountered
+<p>Previously, <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> was raised when null bytes were encountered
 in <em>source</em>.</p>
 </div>
 <div class="versionadded">
@@ -798,7 +798,7 @@ parentheses <code>'('</code> and <code>')'</code>, which are ignored.
 The string must not contain whitespace between <code>'+'</code>, <code>'-'</code>, the
 <code>'j'</code> or <code>'J'</code> suffix, and the decimal number.
 For example, <code>complex('1+2j')</code> is fine, but <code>complex('1 + 2j')</code> raises
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>.
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.
 More precisely, the input must conform to the :token:`~float:complexvalue`
 production rule in the following grammar, after parentheses and leading and
 trailing whitespace characters are removed:</p>
@@ -1178,7 +1178,7 @@ whitespace characters are removed:</p>
 <p>Otherwise, if the argument is an integer or a floating-point number, a
 floating-point number with the same value (within Python's floating-point
 precision) is returned.  If the argument is outside the range of a Python
-float, an <a class="reference internal" href="exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> will be raised.</p>
+float, an <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> will be raised.</p>
 <p>For a general Python object <code>x</code>, <code>float(x)</code> delegates to
 <code>x.__float__()</code>.  If <a class="reference internal" href="../reference/datamodel.html#py:method:object.__float__"><code class="xref py method docutils literal">__float__</code></a> is not defined then it falls back
 to <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a>.</p>
@@ -1211,12 +1211,12 @@ effect as calling <a href="#" class="broken-link"><code class="xref py function 
 <p>A call to <code>format(value, format_spec)</code> is translated to
 <code>type(value).__format__(value, format_spec)</code> which bypasses the instance
 dictionary when searching for the value's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__format__"><code class="xref py method docutils literal">__format__</code></a> method.
-A <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception is raised if the method search reaches
+A <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception is raised if the method search reaches
 <a href="#" class="broken-link"><code class="xref py module docutils literal">object</code></a> and the <em>format_spec</em> is non-empty, or if either the
 <em>format_spec</em> or the return value are not strings.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<p><code>object().__format__(format_spec)</code> raises <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>
+<p><code>object().__format__(format_spec)</code> raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>
 if <em>format_spec</em> is not an empty string.</p>
 </div>
 </dd>
@@ -1239,7 +1239,7 @@ module.</p>
 If the string is the name of one of the object's attributes, the result is the
 value of that attribute.  For example, <code>getattr(x, 'foobar')</code> is equivalent to
 <code>x.foobar</code>.  If the named attribute does not exist, <em>default</em> is returned if
-provided, otherwise <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a> is raised.
+provided, otherwise <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> is raised.
 <em>name</em> need not be a Python identifier (see <a class="reference internal" href="functions.html#py:function:setattr"><code class="xref py function docutils literal">setattr</code></a>).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -1262,7 +1262,7 @@ regardless of where the function is called.</p>
   <dd><p>The arguments are an object and a string.  The result is <code>True</code> if the
 string is the name of one of the object's attributes, <code>False</code> if not. (This
 is implemented by calling <code>getattr(object, name)</code> and seeing whether it
-raises an <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a> or not.)</p>
+raises an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> or not.)</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1355,7 +1355,7 @@ value.</p>
   <dd><p>If the <em>prompt</em> argument is present, it is written to standard output without
 a trailing newline.  The function then reads a line from input, converts it
 to a string (stripping a trailing newline), and returns that.  When EOF is
-read, <a class="reference internal" href="exceptions.html#py:exception:eoferror"><code class="xref py exception docutils literal">EOFError</code></a> is raised.  Example:</p>
+read, <a class="reference internal" href="exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a> is raised.  Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">input</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">--&gt; <span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> doctest: +SKIP
 </span></span>
@@ -1443,7 +1443,7 @@ to obtain an integer for the base.  Previous versions used
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
 <p><a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> string inputs and string representations can be limited to
-help avoid denial of service attacks. A <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised when
+help avoid denial of service attacks. A <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised when
 the limit is exceeded while converting a string to an <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> or
 when converting an <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> into a string would exceed the limit.
 See the <a href="stdtypes.html#int_max_str_digits">integer string conversion length limitation</a> documentation.</p>
@@ -1463,7 +1463,7 @@ If <em>classinfo</em> is a tuple of type objects (or recursively, other such
 tuples) or a <a href="stdtypes.html#types-union">Union Type</a> of multiple types, return <code>True</code> if
 <em>object</em> is an instance of any of the types.
 If <em>classinfo</em> is not a type or tuple of types and such tuples,
-a <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception is raised. <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> may not be
+a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception is raised. <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> may not be
 raised for an invalid type if an earlier check succeeds.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
@@ -1477,7 +1477,7 @@ raised for an invalid type if an earlier check succeeds.</p>
 class is considered a subclass of itself. <em>classinfo</em> may be a tuple of class
 objects (or recursively, other such tuples)
 or a <a href="stdtypes.html#types-union">Union Type</a>, in which case return <code>True</code> if <em>class</em> is a
-subclass of any entry in <em>classinfo</em>.  In any other case, a <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>
+subclass of any entry in <em>classinfo</em>.  In any other case, a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>
 exception is raised.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
@@ -1495,11 +1495,11 @@ second argument, the single argument must be a collection object which supports 
 or it must support
 the sequence protocol (the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a> method with integer arguments
 starting at <code>0</code>).  If it does not support either of those protocols,
-<a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> is raised. If the second argument, <em>sentinel</em>, is given,
+<a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised. If the second argument, <em>sentinel</em>, is given,
 then the first argument must be a callable object.  The iterator created in this case
 will call <em>callable</em> with no arguments for each call to its
 <a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a> method; if the value returned is equal to
-<em>sentinel</em>, <a class="reference internal" href="exceptions.html#py:exception:stopiteration"><code class="xref py exception docutils literal">StopIteration</code></a> will be raised, otherwise the value will
+<em>sentinel</em>, <a class="reference internal" href="exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a> will be raised, otherwise the value will
 be returned.</p>
 <p>See also <a href="stdtypes.html#typeiter">Iterator Types</a>.</p>
 <p>One useful application of the second form of <a class="reference internal" href="functions.html#py:function:iter"><code class="xref py function docutils literal">iter</code></a> is to build a
@@ -1588,7 +1588,7 @@ yielding the results.  If additional <em>iterables</em> arguments are passed,
 <em>function</em> must take that many arguments and is applied to the items from all
 iterables in parallel.  With multiple iterables, the iterator stops when the
 shortest iterable is exhausted.  If <em>strict</em> is <code>True</code> and one of the
-iterables is exhausted before the others, a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised. For
+iterables is exhausted before the others, a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised. For
 cases where the function inputs are already arranged into argument tuples,
 see <a class="reference internal" href="itertools.html#py:function:itertools.starmap"><code class="xref py function docutils literal">itertools.starmap</code></a>.</p>
 <div class="versionchanged">
@@ -1611,7 +1611,7 @@ returned.</p>
 a one-argument ordering function like that used for <a class="reference internal" href="stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort</code></a>. The
 <em>default</em> argument specifies an object to return if the provided iterable is
 empty. If the iterable is empty and <em>default</em> is not provided, a
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
 <p>If multiple items are maximal, the function returns the first one
 encountered.  This is consistent with other sort-stability preserving tools
 such as <code>sorted(iterable, key=keyfunc, reverse=True)[0]</code> and
@@ -1647,7 +1647,7 @@ returned.</p>
 a one-argument ordering function like that used for <a class="reference internal" href="stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort</code></a>. The
 <em>default</em> argument specifies an object to return if the provided iterable is
 empty. If the iterable is empty and <em>default</em> is not provided, a
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.</p>
 <p>If multiple items are minimal, the function returns the first one
 encountered.  This is consistent with other sort-stability preserving tools
 such as <code>sorted(iterable, key=keyfunc)[0]</code> and <code>heapq.nsmallest(1,
@@ -1667,7 +1667,7 @@ iterable, key=keyfunc)</code>.</p>
   <dt id="py:function:next"><code class="sig-name">next(iterator, default, /)</code></dt>
   <dd><p>Retrieve the next item from the <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> by calling its
 <a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a> method.  If <em>default</em> is given, it is returned
-if the iterator is exhausted, otherwise <a class="reference internal" href="exceptions.html#py:exception:stopiteration"><code class="xref py exception docutils literal">StopIteration</code></a> is raised.</p>
+if the iterator is exhausted, otherwise <a class="reference internal" href="exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a> is raised.</p>
 </dd>
 </dl>
 <dl class="py class">
@@ -1715,7 +1715,7 @@ example:</p>
 <dl class="py function">
   <dt id="py:function:open"><code class="sig-name">open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)</code></dt>
   <dd><p>Open <em>file</em> and return a corresponding <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>.  If the file
-cannot be opened, an <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> is raised. See
+cannot be opened, an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is raised. See
 <a href="../tutorial/inputoutput.html#tut-files">Reading and Writing Files</a> for more examples of how to use this function.</p>
 <p><em>file</em> is a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a> giving the pathname (absolute or
 relative to the current working directory) of the file to be opened or an
@@ -1819,7 +1819,7 @@ is <code>max(min(blocksize, 8 MiB), DEFAULT_BUFFER_SIZE)</code>
 when the device block size is available.
 On most systems, the buffer will typically be 128 kilobytes long.</p>
 </li>
-<li><p>"Interactive" text files (files for which <a class="reference internal" href="io.html#py:method:io.iobase.isatty"><code class="xref py method docutils literal">isatty</code></a>
+<li><p>"Interactive" text files (files for which <a class="reference internal" href="io.html#py:method:io.IOBase.isatty"><code class="xref py method docutils literal">isatty</code></a>
 returns <code>True</code>) use line buffering.  Other text files use the policy
 described above for binary files.</p>
 </li>
@@ -1837,7 +1837,7 @@ error handling name that has been registered with
 <a class="reference internal" href="codecs.html#py:function:codecs.register_error"><code class="xref py function docutils literal">codecs.register_error</code></a> is also valid.  The standard names
 include:</p>
 <ul>
-<li><p><code>'strict'</code> to raise a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> exception if there is
+<li><p><code>'strict'</code> to raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> exception if there is
 an encoding error.  The default value of <code>None</code> has the same
 effect.</p>
 </li>
@@ -1911,14 +1911,14 @@ file descriptor for the file object is then obtained by calling <em>opener</em> 
 <p>The type of <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> returned by the <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> function
 depends on the mode.  When <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> is used to open a file in a text
 mode (<code>'w'</code>, <code>'r'</code>, <code>'wt'</code>, <code>'rt'</code>, etc.), it returns a subclass of
-<a class="reference internal" href="io.html#py:class:io.textiobase"><code class="xref py class docutils literal">io.TextIOBase</code></a> (specifically <a class="reference internal" href="io.html#py:class:io.textiowrapper"><code class="xref py class docutils literal">io.TextIOWrapper</code></a>).  When used
+<a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">io.TextIOBase</code></a> (specifically <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">io.TextIOWrapper</code></a>).  When used
 to open a file in a binary mode with buffering, the returned class is a
-subclass of <a class="reference internal" href="io.html#py:class:io.bufferediobase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a>.  The exact class varies: in read
-binary mode, it returns an <a class="reference internal" href="io.html#py:class:io.bufferedreader"><code class="xref py class docutils literal">io.BufferedReader</code></a>; in write binary and
-append binary modes, it returns an <a class="reference internal" href="io.html#py:class:io.bufferedwriter"><code class="xref py class docutils literal">io.BufferedWriter</code></a>, and in
-read/write mode, it returns an <a class="reference internal" href="io.html#py:class:io.bufferedrandom"><code class="xref py class docutils literal">io.BufferedRandom</code></a>.  When buffering is
-disabled, the raw stream, a subclass of <a class="reference internal" href="io.html#py:class:io.rawiobase"><code class="xref py class docutils literal">io.RawIOBase</code></a>,
-<a class="reference internal" href="io.html#py:class:io.fileio"><code class="xref py class docutils literal">io.FileIO</code></a>, is returned.</p>
+subclass of <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a>.  The exact class varies: in read
+binary mode, it returns an <a class="reference internal" href="io.html#py:class:io.BufferedReader"><code class="xref py class docutils literal">io.BufferedReader</code></a>; in write binary and
+append binary modes, it returns an <a class="reference internal" href="io.html#py:class:io.BufferedWriter"><code class="xref py class docutils literal">io.BufferedWriter</code></a>, and in
+read/write mode, it returns an <a class="reference internal" href="io.html#py:class:io.BufferedRandom"><code class="xref py class docutils literal">io.BufferedRandom</code></a>.  When buffering is
+disabled, the raw stream, a subclass of <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">io.RawIOBase</code></a>,
+<a class="reference internal" href="io.html#py:class:io.FileIO"><code class="xref py class docutils literal">io.FileIO</code></a>, is returned.</p>
 <span id="index-7"></span>
 <p>See also the file handling modules, such as <a class="reference internal" href="fileinput.html#py:module:fileinput" title="fileinput: Loop over standard input or a list of files."><code class="xref py module docutils literal">fileinput</code></a>, <a class="reference internal" href="io.html#py:module:io" title="io: Core tools for working with streams."><code class="xref py module docutils literal">io</code></a>
 (where <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> is declared), <a class="reference internal" href="os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a>, <a class="reference internal" href="os.path.html#py:module:os.path" title="os.path: Operations on pathnames."><code class="xref py module docutils literal">os.path</code></a>, <a class="reference internal" href="tempfile.html#py:module:tempfile" title="tempfile: Generate temporary files and directories."><code class="xref py module docutils literal">tempfile</code></a>,
@@ -1936,9 +1936,9 @@ the original call.</p>
 </li>
 <li><p>The <code>'x'</code> mode was added.</p>
 </li>
-<li><p><a class="reference internal" href="exceptions.html#py:exception:ioerror"><code class="xref py exception docutils literal">IOError</code></a> used to be raised, it is now an alias of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+<li><p><a class="reference internal" href="exceptions.html#py:exception:IOError"><code class="xref py exception docutils literal">IOError</code></a> used to be raised, it is now an alias of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </li>
-<li><p><a class="reference internal" href="exceptions.html#py:exception:fileexistserror"><code class="xref py exception docutils literal">FileExistsError</code></a> is now raised if the file opened in exclusive
+<li><p><a class="reference internal" href="exceptions.html#py:exception:FileExistsError"><code class="xref py exception docutils literal">FileExistsError</code></a> is now raised if the file opened in exclusive
 creation mode (<code>'x'</code>) already exists.</p>
 </li>
 </ul>
@@ -1955,7 +1955,7 @@ creation mode (<code>'x'</code>) already exists.</p>
 <ul>
 <li><p>If the system call is interrupted and the signal handler does not raise an
 exception, the function now retries the system call instead of raising an
-<a class="reference internal" href="exceptions.html#py:exception:interruptederror"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-13"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
+<a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a> exception (see <span class="target" id="index-13"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for the rationale).</p>
 </li>
 <li><p>The <code>'namereplace'</code> error handler was added.</p>
 </li>
@@ -1964,10 +1964,10 @@ exception, the function now retries the system call instead of raising an
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <ul>
-<li><p>Support added to accept objects implementing <a class="reference internal" href="os.html#py:class:os.pathlike"><code class="xref py class docutils literal">os.PathLike</code></a>.</p>
+<li><p>Support added to accept objects implementing <a class="reference internal" href="os.html#py:class:os.PathLike"><code class="xref py class docutils literal">os.PathLike</code></a>.</p>
 </li>
 <li><p>On Windows, opening a console buffer may return a subclass of
-<a class="reference internal" href="io.html#py:class:io.rawiobase"><code class="xref py class docutils literal">io.RawIOBase</code></a> other than <a class="reference internal" href="io.html#py:class:io.fileio"><code class="xref py class docutils literal">io.FileIO</code></a>.</p>
+<a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">io.RawIOBase</code></a> other than <a class="reference internal" href="io.html#py:class:io.FileIO"><code class="xref py class docutils literal">io.FileIO</code></a>.</p>
 </li>
 </ul>
 </div>
@@ -2163,7 +2163,7 @@ including the name and address of the object.  A class can control what this
 function returns for its instances
 by defining a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__repr__"><code class="xref py method docutils literal">__repr__</code></a> method.
 If <a class="reference internal" href="sys.html#py:function:sys.displayhook"><code class="xref py function docutils literal">sys.displayhook</code></a> is not accessible, this function will raise
-<a class="reference internal" href="exceptions.html#py:exception:runtimeerror"><code class="xref py exception docutils literal">RuntimeError</code></a>.</p>
+<a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a>.</p>
 <p>This class has a custom representation that can be evaluated:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">Person</span></span><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
@@ -2509,9 +2509,9 @@ or any other object with a <code class="xref py attribute docutils literal">__di
 <p>Objects such as modules and instances have an updateable <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>
 attribute; however, other objects may have write restrictions on their
 <code class="xref py attribute docutils literal">__dict__</code> attributes (for example, classes use a
-<a class="reference internal" href="types.html#py:class:types.mappingproxytype"><code class="xref py class docutils literal">types.MappingProxyType</code></a> to prevent direct dictionary updates).</p>
+<a class="reference internal" href="types.html#py:class:types.MappingProxyType"><code class="xref py class docutils literal">types.MappingProxyType</code></a> to prevent direct dictionary updates).</p>
 <p>Without an argument, <a class="reference internal" href="functions.html#py:function:vars"><code class="xref py function docutils literal">vars</code></a> acts like <a class="reference internal" href="functions.html#py:function:locals"><code class="xref py function docutils literal">locals</code></a>.</p>
-<p>A <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception is raised if an object is specified but
+<p>A <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception is raised if an object is specified but
 it doesn't have a <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> attribute (for example, if
 its class defines the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">__slots__</code></a> attribute).</p>
 <div class="versionchanged">
@@ -2558,7 +2558,7 @@ option. Its output is the same as regular <a class="reference internal" href="fu
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">list</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">zip</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">a<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">b<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">c<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">strict</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">a<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">b<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">c<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
-<p>Unlike the default behavior, it raises a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if one iterable
+<p>Unlike the default behavior, it raises a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if one iterable
 is exhausted before the others:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -2667,7 +2667,7 @@ the default value to 0).</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
-<p>When the command line options <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-e"><code class="xref std cmdoption docutils literal">-E</code></a> or <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-i"><code class="xref std cmdoption docutils literal">-I</code></a> are being used,
+<p>When the command line options <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-E"><code class="xref std cmdoption docutils literal">-E</code></a> or <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-I"><code class="xref std cmdoption docutils literal">-I</code></a> are being used,
 the environment variable :envvar:`PYTHONCASEOK` is now ignored.</p>
 </div>
 </dd>

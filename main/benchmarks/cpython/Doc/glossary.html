@@ -233,7 +233,7 @@ Must return an <a class="reference internal" href="glossary.html#term-asynchrono
 methods.  <a class="reference internal" href="reference/datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">__anext__</code></a> must return an <a class="reference internal" href="glossary.html#term-awaitable"><span class="xref std std-term">awaitable</span></a> object.
 :keyword:`async for` resolves the awaitables returned by an asynchronous
 iterator's <a class="reference internal" href="reference/datamodel.html#py:method:object.__anext__"><code class="xref py method docutils literal">__anext__</code></a> method until it raises a
-<a class="reference internal" href="library/exceptions.html#py:exception:stopasynciteration"><code class="xref py exception docutils literal">StopAsyncIteration</code></a> exception.  Introduced by <span class="target" id="index-8"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
+<a class="reference internal" href="library/exceptions.html#py:exception:StopAsyncIteration"><code class="xref py exception docutils literal">StopAsyncIteration</code></a> exception.  Introduced by <span class="target" id="index-8"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a>.</p>
 </dd>
   <dt id="term-attached-thread-state">attached thread state</dt>
   <dd><p>A <a class="reference internal" href="glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> that is active for the current OS thread.</p>
@@ -278,7 +278,7 @@ See also <span class="target" id="index-9"></span><a class="pep reference extern
 Examples of binary files are files opened in binary mode (<code>'rb'</code>,
 <code>'wb'</code> or <code>'rb+'</code>), <a class="reference internal" href="library/sys.html#py:data:sys.stdin"><code class="xref py data docutils literal">sys.stdin.buffer</code></a>,
 <a class="reference internal" href="library/sys.html#py:data:sys.stdout"><code class="xref py data docutils literal">sys.stdout.buffer</code></a>, and instances of
-<a class="reference internal" href="library/io.html#py:class:io.bytesio"><code class="xref py class docutils literal">io.BytesIO</code></a> and <a class="reference internal" href="library/gzip.html#py:class:gzip.gzipfile"><code class="xref py class docutils literal">gzip.GzipFile</code></a>.</p>
+<a class="reference internal" href="library/io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">io.BytesIO</code></a> and <a class="reference internal" href="library/gzip.html#py:class:gzip.GzipFile"><code class="xref py class docutils literal">gzip.GzipFile</code></a>.</p>
 <p>See also <a class="reference internal" href="glossary.html#term-text-file"><span class="xref std std-term">text file</span></a> for a file object able to read and write
 <a class="reference internal" href="library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> objects.</p>
 </dd>
@@ -288,10 +288,10 @@ where the code using the object does not own the reference.
 It becomes a dangling
 pointer if the object is destroyed. For example, a garbage collection can
 remove the last <a class="reference internal" href="glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to the object and so destroy it.</p>
-<p>Calling <a class="reference internal" href="c-api/refcounting.html#c:function:py_incref"><code class="xref c function docutils literal">Py_INCREF</code></a> on the <a class="reference internal" href="glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed reference</span></a> is
+<p>Calling <a class="reference internal" href="c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF</code></a> on the <a class="reference internal" href="glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed reference</span></a> is
 recommended to convert it to a <a class="reference internal" href="glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> in-place, except
 when the object cannot be destroyed before the last usage of the borrowed
-reference. The <a class="reference internal" href="c-api/refcounting.html#c:function:py_newref"><code class="xref c function docutils literal">Py_NewRef</code></a> function can be used to create a new
+reference. The <a class="reference internal" href="c-api/refcounting.html#c:function:Py_NewRef"><code class="xref c function docutils literal">Py_NewRef</code></a> function can be used to create a new
 <a class="reference internal" href="glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>.</p>
 </dd>
   <dt id="term-bytes-like-object">bytes-like object</dt>
@@ -385,11 +385,11 @@ Some common meanings:</p>
 manager</span></a> via a :keyword:`with` statement.</p>
 </li>
 <li><p>The collection of key­value bindings associated with a particular
-<a class="reference internal" href="library/contextvars.html#py:class:contextvars.context"><code class="xref py class docutils literal">contextvars.Context</code></a> object and accessed via
-<a class="reference internal" href="library/contextvars.html#py:class:contextvars.contextvar"><code class="xref py class docutils literal">ContextVar</code></a> objects.  Also see <a class="reference internal" href="glossary.html#term-context-variable"><span class="xref std std-term">context
+<a class="reference internal" href="library/contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">contextvars.Context</code></a> object and accessed via
+<a class="reference internal" href="library/contextvars.html#py:class:contextvars.ContextVar"><code class="xref py class docutils literal">ContextVar</code></a> objects.  Also see <a class="reference internal" href="glossary.html#term-context-variable"><span class="xref std std-term">context
 variable</span></a>.</p>
 </li>
-<li><p>A <a class="reference internal" href="library/contextvars.html#py:class:contextvars.context"><code class="xref py class docutils literal">contextvars.Context</code></a> object.  Also see <a class="reference internal" href="glossary.html#term-current-context"><span class="xref std std-term">current
+<li><p>A <a class="reference internal" href="library/contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">contextvars.Context</code></a> object.  Also see <a class="reference internal" href="glossary.html#term-current-context"><span class="xref std std-term">current
 context</span></a>.</p>
 </li>
 </ul>
@@ -405,7 +405,7 @@ controls the environment seen in a :keyword:`with` statement.  See
 </dd>
   <dt id="term-context-variable">context variable</dt>
   <dd><p>A variable whose value depends on which context is the <a class="reference internal" href="glossary.html#term-current-context"><span class="xref std std-term">current
-context</span></a>.  Values are accessed via <a class="reference internal" href="library/contextvars.html#py:class:contextvars.contextvar"><code class="xref py class docutils literal">contextvars.ContextVar</code></a>
+context</span></a>.  Values are accessed via <a class="reference internal" href="library/contextvars.html#py:class:contextvars.ContextVar"><code class="xref py class docutils literal">contextvars.ContextVar</code></a>
 objects.  Context variables are primarily used to isolate state between
 concurrent asynchronous tasks.</p>
 </dd>
@@ -441,8 +441,8 @@ is used when necessary to distinguish this implementation from others
 such as Jython or IronPython.</p>
 </dd>
   <dt id="term-current-context">current context</dt>
-  <dd><p>The <a class="reference internal" href="glossary.html#term-context"><span class="xref std std-term">context</span></a> (<a class="reference internal" href="library/contextvars.html#py:class:contextvars.context"><code class="xref py class docutils literal">contextvars.Context</code></a> object) that is
-currently used by <a class="reference internal" href="library/contextvars.html#py:class:contextvars.contextvar"><code class="xref py class docutils literal">ContextVar</code></a> objects to access (get
+  <dd><p>The <a class="reference internal" href="glossary.html#term-context"><span class="xref std std-term">context</span></a> (<a class="reference internal" href="library/contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">contextvars.Context</code></a> object) that is
+currently used by <a class="reference internal" href="library/contextvars.html#py:class:contextvars.ContextVar"><code class="xref py class docutils literal">ContextVar</code></a> objects to access (get
 or set) the values of <a class="reference internal" href="glossary.html#term-context-variable"><span class="xref std std-term">context variables</span></a>.  Each
 thread has its own current context.  Frameworks for executing asynchronous
 tasks (see <a class="reference internal" href="library/asyncio.html#py:module:asyncio" title="asyncio: Asynchronous I/O."><code class="xref py module docutils literal">asyncio</code></a>) associate each task with a context which
@@ -584,14 +584,14 @@ way to create a file object is by using the <a class="reference internal" href="
 operating system and encode Unicode to the operating system.</p>
 <p>The filesystem encoding must guarantee to successfully decode all bytes
 below 128. If the file system encoding fails to provide this guarantee,
-API functions can raise <a class="reference internal" href="library/exceptions.html#py:exception:unicodeerror"><code class="xref py exception docutils literal">UnicodeError</code></a>.</p>
+API functions can raise <a class="reference internal" href="library/exceptions.html#py:exception:UnicodeError"><code class="xref py exception docutils literal">UnicodeError</code></a>.</p>
 <p>The <a class="reference internal" href="library/sys.html#py:function:sys.getfilesystemencoding"><code class="xref py function docutils literal">sys.getfilesystemencoding</code></a> and
 <a class="reference internal" href="library/sys.html#py:function:sys.getfilesystemencodeerrors"><code class="xref py function docutils literal">sys.getfilesystemencodeerrors</code></a> functions can be used to get the
 filesystem encoding and error handler.</p>
 <p>The <a class="reference internal" href="glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a> are configured at
-Python startup by the <a class="reference internal" href="c-api/init_config.html#c:function:pyconfig_read"><code class="xref c function docutils literal">PyConfig_Read</code></a> function: see
-<a class="reference internal" href="c-api/init_config.html#c:member:pyconfig.filesystem_encoding"><code class="xref c member docutils literal">filesystem_encoding</code></a> and
-<a class="reference internal" href="c-api/init_config.html#c:member:pyconfig.filesystem_errors"><code class="xref c member docutils literal">filesystem_errors</code></a> members of <a class="reference internal" href="c-api/init_config.html#c:type:pyconfig"><code class="xref c type docutils literal">PyConfig</code></a>.</p>
+Python startup by the <a class="reference internal" href="c-api/init_config.html#c:function:PyConfig_Read"><code class="xref c function docutils literal">PyConfig_Read</code></a> function: see
+<a class="reference internal" href="c-api/init_config.html#c:member:PyConfig.filesystem_encoding"><code class="xref c member docutils literal">filesystem_encoding</code></a> and
+<a class="reference internal" href="c-api/init_config.html#c:member:PyConfig.filesystem_errors"><code class="xref c member docutils literal">filesystem_errors</code></a> members of <a class="reference internal" href="c-api/init_config.html#c:type:PyConfig"><code class="xref c type docutils literal">PyConfig</code></a>.</p>
 <p>See also the <a class="reference internal" href="glossary.html#term-locale-encoding"><span class="xref std std-term">locale encoding</span></a>.</p>
 </dd>
   <dt id="term-finder">finder</dt>
@@ -723,7 +723,7 @@ tasks such as compression or hashing.  Also, the GIL is always released
 when doing I/O.</p>
 <p>As of Python 3.13, the GIL can be disabled using the <a class="reference internal" href="using/configure.html#std:cmdoption:--disable-gil"><code class="xref std cmdoption docutils literal">--disable-gil</code></a>
 build configuration. After building Python with this option, code must be
-run with <a class="reference internal" href="using/cmdline.html#std:cmdoption:-x"><code class="xref std cmdoption docutils literal">-X gil=0</code></a> or after setting the :envvar:`PYTHON_GIL=0 &lt;PYTHON_GIL&gt;`
+run with <a class="reference internal" href="using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X gil=0</code></a> or after setting the :envvar:`PYTHON_GIL=0 &lt;PYTHON_GIL&gt;`
 environment variable. This feature enables improved performance for
 multi-threaded applications and makes it easier to use multi-core CPUs
 efficiently. For more details, see <span class="target" id="index-22"></span><a class="pep reference external" href="https://peps.python.org/pep-0703/"><strong>PEP 703</strong></a>.</p>
@@ -762,9 +762,9 @@ which ships with the standard distribution of Python.</p>
 in <span class="target" id="index-23"></span><a class="pep reference external" href="https://peps.python.org/pep-0683/"><strong>PEP 683</strong></a>.</p>
 <p>If an object is immortal, its <a class="reference internal" href="glossary.html#term-reference-count"><span class="xref std std-term">reference count</span></a> is never modified,
 and therefore it is never deallocated while the interpreter is running.
-For example, <a class="reference internal" href="library/constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a> and <a class="reference internal" href="library/constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a> are immortal in CPython.</p>
+For example, <a class="reference internal" href="library/constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> and <a class="reference internal" href="library/constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> are immortal in CPython.</p>
 <p>Immortal objects can be identified via <a class="reference internal" href="library/sys.html#py:function:sys._is_immortal"><code class="xref py function docutils literal">sys._is_immortal</code></a>, or
-via <a class="reference internal" href="c-api/object.html#c:function:pyunstable_isimmortal"><code class="xref c function docutils literal">PyUnstable_IsImmortal</code></a> in the C API.</p>
+via <a class="reference internal" href="c-api/object.html#c:function:PyUnstable_IsImmortal"><code class="xref c function docutils literal">PyUnstable_IsImmortal</code></a> in the C API.</p>
 </dd>
   <dt id="term-immutable">immutable</dt>
   <dd><p>An object with a fixed value.  Immutable objects include numbers, strings and
@@ -841,9 +841,9 @@ variable to hold the iterator for the duration of the loop.  See also
   <dd><p>An object representing a stream of data.  Repeated calls to the iterator's
 <a class="reference internal" href="library/stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a> method (or passing it to the built-in function
 <a class="reference internal" href="library/functions.html#py:function:next"><code class="xref py function docutils literal">next</code></a>) return successive items in the stream.  When no more data
-are available a <a class="reference internal" href="library/exceptions.html#py:exception:stopiteration"><code class="xref py exception docutils literal">StopIteration</code></a> exception is raised instead.  At this
+are available a <a class="reference internal" href="library/exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a> exception is raised instead.  At this
 point, the iterator object is exhausted and any further calls to its
-<code class="xref py method docutils literal">__next__</code> method just raise <a class="reference internal" href="library/exceptions.html#py:exception:stopiteration"><code class="xref py exception docutils literal">StopIteration</code></a> again.  Iterators
+<code class="xref py method docutils literal">__next__</code> method just raise <a class="reference internal" href="library/exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a> again.  Iterators
 are required to have an <a class="reference internal" href="library/stdtypes.html#py:method:iterator.__iter__"><code class="xref py method docutils literal">__iter__</code></a> method that returns the iterator
 object itself so every iterator is also iterable and may be used in most
 places where other iterables are accepted.  One notable exception is code
@@ -918,13 +918,13 @@ processed.</p>
   <dt id="term-loader">loader</dt>
   <dd><p>An object that loads a module.
 It must define the <code class="xref py method docutils literal">exec_module</code> and <code class="xref py method docutils literal">create_module</code> methods
-to implement the <a class="reference internal" href="library/importlib.html#py:class:importlib.abc.loader"><code class="xref py class docutils literal">Loader</code></a> interface.
+to implement the <a class="reference internal" href="library/importlib.html#py:class:importlib.abc.Loader"><code class="xref py class docutils literal">Loader</code></a> interface.
 A loader is typically returned by a <a class="reference internal" href="glossary.html#term-finder"><span class="xref std std-term">finder</span></a>.
 See also:</p>
 <ul>
 <li><p><a href="reference/import.html#finders-and-loaders">Finders and loaders</a></p>
 </li>
-<li><p><a class="reference internal" href="library/importlib.html#py:class:importlib.abc.loader"><code class="xref py class docutils literal">importlib.abc.Loader</code></a></p>
+<li><p><a class="reference internal" href="library/importlib.html#py:class:importlib.abc.Loader"><code class="xref py class docutils literal">importlib.abc.Loader</code></a></p>
 </li>
 <li><p><span class="target" id="index-24"></span><a class="pep reference external" href="https://peps.python.org/pep-0302/"><strong>PEP 302</strong></a></p>
 </li>
@@ -944,16 +944,16 @@ See also:</p>
 </dd>
   <dt id="term-mapping">mapping</dt>
   <dd><p>A container object that supports arbitrary key lookups and implements the
-methods specified in the <a class="reference internal" href="library/collections.abc.html#py:class:collections.abc.mapping"><code class="xref py class docutils literal">collections.abc.Mapping</code></a> or
-<a class="reference internal" href="library/collections.abc.html#py:class:collections.abc.mutablemapping"><code class="xref py class docutils literal">collections.abc.MutableMapping</code></a>
+methods specified in the <a class="reference internal" href="library/collections.abc.html#py:class:collections.abc.Mapping"><code class="xref py class docutils literal">collections.abc.Mapping</code></a> or
+<a class="reference internal" href="library/collections.abc.html#py:class:collections.abc.MutableMapping"><code class="xref py class docutils literal">collections.abc.MutableMapping</code></a>
 <a href="library/collections.abc.html#collections-abstract-base-classes">abstract base classes</a>.  Examples
 include <a class="reference internal" href="library/stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>, <a class="reference internal" href="library/collections.html#py:class:collections.defaultdict"><code class="xref py class docutils literal">collections.defaultdict</code></a>,
-<a class="reference internal" href="library/collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">collections.OrderedDict</code></a> and <a class="reference internal" href="library/collections.html#py:class:collections.counter"><code class="xref py class docutils literal">collections.Counter</code></a>.</p>
+<a class="reference internal" href="library/collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">collections.OrderedDict</code></a> and <a class="reference internal" href="library/collections.html#py:class:collections.Counter"><code class="xref py class docutils literal">collections.Counter</code></a>.</p>
 </dd>
   <dt id="term-meta-path-finder">meta path finder</dt>
   <dd><p>A <a class="reference internal" href="glossary.html#term-finder"><span class="xref std std-term">finder</span></a> returned by a search of <a class="reference internal" href="library/sys.html#py:data:sys.meta_path"><code class="xref py data docutils literal">sys.meta_path</code></a>.  Meta path
 finders are related to, but different from <a class="reference internal" href="glossary.html#term-path-entry-finder"><span class="xref std std-term">path entry finders</span></a>.</p>
-<p>See <a class="reference internal" href="library/importlib.html#py:class:importlib.abc.metapathfinder"><code class="xref py class docutils literal">importlib.abc.MetaPathFinder</code></a> for the methods that meta path
+<p>See <a class="reference internal" href="library/importlib.html#py:class:importlib.abc.MetaPathFinder"><code class="xref py class docutils literal">importlib.abc.MetaPathFinder</code></a> for the methods that meta path
 finders implement.</p>
 </dd>
   <dt id="term-metaclass">metaclass</dt>
@@ -987,7 +987,7 @@ into Python by the process of <a class="reference internal" href="glossary.html#
 </dd>
   <dt id="term-module-spec">module spec</dt>
   <dd><p>A namespace containing the import-related information used to load a
-module. An instance of <a class="reference internal" href="library/importlib.html#py:class:importlib.machinery.modulespec"><code class="xref py class docutils literal">importlib.machinery.ModuleSpec</code></a>.</p>
+module. An instance of <a class="reference internal" href="library/importlib.html#py:class:importlib.machinery.ModuleSpec"><code class="xref py class docutils literal">importlib.machinery.ModuleSpec</code></a>.</p>
 <p>See also <a href="reference/import.html#module-specs">Module specs</a>.</p>
 </dd>
   <dt id="term-mro">MRO</dt>
@@ -1018,7 +1018,7 @@ by <a class="reference internal" href="library/time.html#py:function:time.localt
 Alternatively, a named tuple can be created from a regular class
 definition that inherits from <a class="reference internal" href="library/stdtypes.html#py:class:tuple"><code class="xref py class docutils literal">tuple</code></a> and that defines named
 fields.  Such a class can be written by hand, or it can be created by
-inheriting <a class="reference internal" href="library/typing.html#py:class:typing.namedtuple"><code class="xref py class docutils literal">typing.NamedTuple</code></a>, or with the factory function
+inheriting <a class="reference internal" href="library/typing.html#py:class:typing.NamedTuple"><code class="xref py class docutils literal">typing.NamedTuple</code></a>, or with the factory function
 <a class="reference internal" href="library/collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">collections.namedtuple</code></a>.  The latter techniques also add some
 extra methods that may not be found in hand-written or built-in named
 tuples.</p>
@@ -1139,7 +1139,7 @@ above.</p>
 <p>Parameters can specify both optional and required arguments, as well as
 default values for some optional arguments.</p>
 <p>See also the <a class="reference internal" href="glossary.html#term-argument"><span class="xref std std-term">argument</span></a> glossary entry, the FAQ question on
-<a href="faq/programming.html#faq-argument-vs-parameter">the difference between arguments and parameters</a>, the <a class="reference internal" href="library/inspect.html#py:class:inspect.parameter"><code class="xref py class docutils literal">inspect.Parameter</code></a> class, the
+<a href="faq/programming.html#faq-argument-vs-parameter">the difference between arguments and parameters</a>, the <a class="reference internal" href="library/inspect.html#py:class:inspect.Parameter"><code class="xref py class docutils literal">inspect.Parameter</code></a> class, the
 <a href="reference/compound_stmts.html#function">Function definitions</a> section, and <span class="target" id="index-26"></span><a class="pep reference external" href="https://peps.python.org/pep-0362/"><strong>PEP 362</strong></a>.</p>
 </dd>
   <dt id="term-path-entry">path entry</dt>
@@ -1150,7 +1150,7 @@ based finder</span></a> consults to find modules for importing.</p>
   <dd><p>A <a class="reference internal" href="glossary.html#term-finder"><span class="xref std std-term">finder</span></a> returned by a callable on <a class="reference internal" href="library/sys.html#py:data:sys.path_hooks"><code class="xref py data docutils literal">sys.path_hooks</code></a>
 (i.e. a <a class="reference internal" href="glossary.html#term-path-entry-hook"><span class="xref std std-term">path entry hook</span></a>) which knows how to locate modules given
 a <a class="reference internal" href="glossary.html#term-path-entry"><span class="xref std std-term">path entry</span></a>.</p>
-<p>See <a class="reference internal" href="library/importlib.html#py:class:importlib.abc.pathentryfinder"><code class="xref py class docutils literal">importlib.abc.PathEntryFinder</code></a> for the methods that path entry
+<p>See <a class="reference internal" href="library/importlib.html#py:class:importlib.abc.PathEntryFinder"><code class="xref py class docutils literal">importlib.abc.PathEntryFinder</code></a> for the methods that path entry
 finders implement.</p>
 </dd>
   <dt id="term-path-entry-hook">path entry hook</dt>
@@ -1165,8 +1165,8 @@ searches an <a class="reference internal" href="glossary.html#term-import-path">
   <dt id="term-path-like-object">path-like object</dt>
   <dd><p>An object representing a file system path. A path-like object is either
 a <a class="reference internal" href="library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <a class="reference internal" href="library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object representing a path, or an object
-implementing the <a class="reference internal" href="library/os.html#py:class:os.pathlike"><code class="xref py class docutils literal">os.PathLike</code></a> protocol. An object that supports
-the <a class="reference internal" href="library/os.html#py:class:os.pathlike"><code class="xref py class docutils literal">os.PathLike</code></a> protocol can be converted to a <a class="reference internal" href="library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or
+implementing the <a class="reference internal" href="library/os.html#py:class:os.PathLike"><code class="xref py class docutils literal">os.PathLike</code></a> protocol. An object that supports
+the <a class="reference internal" href="library/os.html#py:class:os.PathLike"><code class="xref py class docutils literal">os.PathLike</code></a> protocol can be converted to a <a class="reference internal" href="library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or
 <a class="reference internal" href="library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> file system path by calling the <a class="reference internal" href="library/os.html#py:function:os.fspath"><code class="xref py function docutils literal">os.fspath</code></a> function;
 <a class="reference internal" href="library/os.html#py:function:os.fsdecode"><code class="xref py function docutils literal">os.fsdecode</code></a> and <a class="reference internal" href="library/os.html#py:function:os.fsencode"><code class="xref py function docutils literal">os.fsencode</code></a> can be used to guarantee a
 <a class="reference internal" href="library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> or <a class="reference internal" href="library/stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> result instead, respectively. Introduced
@@ -1295,7 +1295,7 @@ Some built-in sequence types are <a class="reference internal" href="library/std
 supports <a class="reference internal" href="reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a> and <code class="xref py method docutils literal">__len__</code>, but is considered a
 mapping rather than a sequence because the lookups use arbitrary
 <a class="reference internal" href="glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a> keys rather than integers.</p>
-<p>The <a class="reference internal" href="library/collections.abc.html#py:class:collections.abc.sequence"><code class="xref py class docutils literal">collections.abc.Sequence</code></a> abstract base class
+<p>The <a class="reference internal" href="library/collections.abc.html#py:class:collections.abc.Sequence"><code class="xref py class docutils literal">collections.abc.Sequence</code></a> abstract base class
 defines a much richer interface that goes beyond just
 <a class="reference internal" href="reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a> and <a class="reference internal" href="reference/datamodel.html#py:method:object.__len__"><code class="xref py method docutils literal">__len__</code></a>, adding
 <a class="reference internal" href="library/stdtypes.html#py:method:sequence.count"><code class="xref py method docutils literal">count</code></a>, <a class="reference internal" href="library/stdtypes.html#py:method:sequence.index"><code class="xref py method docutils literal">index</code></a>,
@@ -1362,11 +1362,11 @@ and the <a class="reference internal" href="library/typing.html#py:module:typing
   <dt id="term-strong-reference">strong reference</dt>
   <dd><p>In Python's C API, a strong reference is a reference to an object
 which is owned by the code holding the reference.  The strong
-reference is taken by calling <a class="reference internal" href="c-api/refcounting.html#c:function:py_incref"><code class="xref c function docutils literal">Py_INCREF</code></a> when the
-reference is created and released with <a class="reference internal" href="c-api/refcounting.html#c:function:py_decref"><code class="xref c function docutils literal">Py_DECREF</code></a>
+reference is taken by calling <a class="reference internal" href="c-api/refcounting.html#c:function:Py_INCREF"><code class="xref c function docutils literal">Py_INCREF</code></a> when the
+reference is created and released with <a class="reference internal" href="c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a>
 when the reference is deleted.</p>
-<p>The <a class="reference internal" href="c-api/refcounting.html#c:function:py_newref"><code class="xref c function docutils literal">Py_NewRef</code></a> function can be used to create a strong reference
-to an object. Usually, the <a class="reference internal" href="c-api/refcounting.html#c:function:py_decref"><code class="xref c function docutils literal">Py_DECREF</code></a> function must be called on
+<p>The <a class="reference internal" href="c-api/refcounting.html#c:function:Py_NewRef"><code class="xref c function docutils literal">Py_NewRef</code></a> function can be used to create a strong reference
+to an object. Usually, the <a class="reference internal" href="c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a> function must be called on
 the strong reference before exiting the scope of the strong reference, to
 avoid leaking one reference.</p>
 <p>See also <a class="reference internal" href="glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed reference</span></a>.</p>
@@ -1393,7 +1393,7 @@ Often, a text file actually accesses a byte-oriented datastream
 and handles the <a class="reference internal" href="glossary.html#term-text-encoding"><span class="xref std std-term">text encoding</span></a> automatically.
 Examples of text files are files opened in text mode (<code>'r'</code> or <code>'w'</code>),
 <a class="reference internal" href="library/sys.html#py:data:sys.stdin"><code class="xref py data docutils literal">sys.stdin</code></a>, <a class="reference internal" href="library/sys.html#py:data:sys.stdout"><code class="xref py data docutils literal">sys.stdout</code></a>, and instances of
-<a class="reference internal" href="library/io.html#py:class:io.stringio"><code class="xref py class docutils literal">io.StringIO</code></a>.</p>
+<a class="reference internal" href="library/io.html#py:class:io.StringIO"><code class="xref py class docutils literal">io.StringIO</code></a>.</p>
 <p>See also <a class="reference internal" href="glossary.html#term-binary-file"><span class="xref std std-term">binary file</span></a> for a file object able to read and write
 <a class="reference internal" href="glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like objects</span></a>.</p>
 </dd>

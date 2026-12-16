@@ -415,7 +415,7 @@ as setting the minimum input to 1 byte with no delay.</p>
 <dl class="py function">
   <dt id="py:function:tty.setraw"><code class="sig-name">setraw(fd, when=termios.TCSAFLUSH)</code></dt>
   <dd><p>Change the mode of the file descriptor <em>fd</em> to raw. If <em>when</em> is omitted, it
-defaults to <a class="reference internal" href="termios.html#py:data:termios.tcsaflush"><code class="xref py data docutils literal">termios.TCSAFLUSH</code></a>, and is passed to
+defaults to <a class="reference internal" href="termios.html#py:data:termios.TCSAFLUSH"><code class="xref py data docutils literal">termios.TCSAFLUSH</code></a>, and is passed to
 <a class="reference internal" href="termios.html#py:function:termios.tcsetattr"><code class="xref py function docutils literal">termios.tcsetattr</code></a>. The return value of <a class="reference internal" href="termios.html#py:function:termios.tcgetattr"><code class="xref py function docutils literal">termios.tcgetattr</code></a>
 is saved before setting <em>fd</em> to raw mode; this value is returned.</p>
 <div class="versionchanged">
@@ -427,7 +427,7 @@ is saved before setting <em>fd</em> to raw mode; this value is returned.</p>
 <dl class="py function">
   <dt id="py:function:tty.setcbreak"><code class="sig-name">setcbreak(fd, when=termios.TCSAFLUSH)</code></dt>
   <dd><p>Change the mode of file descriptor <em>fd</em> to cbreak. If <em>when</em> is omitted, it
-defaults to <a class="reference internal" href="termios.html#py:data:termios.tcsaflush"><code class="xref py data docutils literal">termios.TCSAFLUSH</code></a>, and is passed to
+defaults to <a class="reference internal" href="termios.html#py:data:termios.TCSAFLUSH"><code class="xref py data docutils literal">termios.TCSAFLUSH</code></a>, and is passed to
 <a class="reference internal" href="termios.html#py:function:termios.tcsetattr"><code class="xref py function docutils literal">termios.tcsetattr</code></a>. The return value of <a class="reference internal" href="termios.html#py:function:termios.tcgetattr"><code class="xref py function docutils literal">termios.tcgetattr</code></a>
 is saved before setting <em>fd</em> to cbreak mode; this value is returned.</p>
 <p>This clears the <code>ECHO</code> and <code>ICANON</code> local mode flags as well as setting

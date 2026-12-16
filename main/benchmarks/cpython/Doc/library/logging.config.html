@@ -421,13 +421,13 @@ logging module using these functions or by making calls to the main API (defined
 in <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> itself) and defining handlers which are declared either in
 <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> or <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>.</p>
 <dl class="py function">
-  <dt id="py:function:logging.config.dictconfig"><code class="sig-name">dictConfig(config)</code></dt>
+  <dt id="py:function:logging.config.dictConfig"><code class="sig-name">dictConfig(config)</code></dt>
   <dd><p>Takes the logging configuration from a dictionary.  The contents of
 this dictionary are described in <a href="logging.config.html#logging-config-dictschema">Configuration dictionary schema</a>
 below.</p>
 <p>If an error is encountered during configuration, this function will
-raise a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a>
-or <a class="reference internal" href="exceptions.html#py:exception:importerror"><code class="xref py exception docutils literal">ImportError</code></a> with a suitably descriptive message.  The
+raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>, <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>
+or <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> with a suitably descriptive message.  The
 following is a (possibly incomplete) list of conditions which will
 raise an error:</p>
 <ul>
@@ -452,7 +452,7 @@ has a callable attribute <a href="#" class="broken-link"><code class="xref py at
 which is initially set to <a href="#" class="broken-link"><code class="xref py class docutils literal">DictConfigurator</code></a>.
 You can replace the value of <a href="#" class="broken-link"><code class="xref py attribute docutils literal">dictConfigClass</code></a> with a
 suitable implementation of your own.</p>
-<p><a class="reference internal" href="logging.config.html#py:function:logging.config.dictconfig"><code class="xref py function docutils literal">dictConfig</code></a> calls <a href="#" class="broken-link"><code class="xref py attribute docutils literal">dictConfigClass</code></a> passing
+<p><a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> calls <a href="#" class="broken-link"><code class="xref py attribute docutils literal">dictConfigClass</code></a> passing
 the specified dictionary, and then calls the <a href="#" class="broken-link"><code class="xref py method docutils literal">configure</code></a> method on
 the returned object to put the configuration into effect:</p>
 <div class="highlight hl-code"><pre>
@@ -462,7 +462,7 @@ the returned object to put the configuration into effect:</p>
 <code>DictConfigurator.__init__()</code> in its own <a href="#" class="broken-link"><code class="xref py method docutils literal">__init__</code></a>, then
 set up custom prefixes which would be usable in the subsequent
 <a href="#" class="broken-link"><code class="xref py method docutils literal">configure</code></a> call. <a href="#" class="broken-link"><code class="xref py attribute docutils literal">dictConfigClass</code></a> would be bound to
-this new subclass, and then <a class="reference internal" href="logging.config.html#py:function:logging.config.dictconfig"><code class="xref py function docutils literal">dictConfig</code></a> could be called exactly as
+this new subclass, and then <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> could be called exactly as
 in the default, uncustomized state.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -470,7 +470,7 @@ in the default, uncustomized state.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.config.fileconfig"><code class="sig-name">fileConfig(fname, defaults=None, disable_existing_loggers=True, encoding=None)</code></dt>
+  <dt id="py:function:logging.config.fileConfig"><code class="sig-name">fileConfig(fname, defaults=None, disable_existing_loggers=True, encoding=None)</code></dt>
   <dd><p>Reads the logging configuration from a <a class="reference internal" href="configparser.html#py:module:configparser" title="configparser: Configuration file parser."><code class="xref py module docutils literal">configparser</code></a>-format file. The
 format of the file should be as described in
 <a href="logging.config.html#logging-config-fileformat">Configuration file format</a>.
@@ -478,20 +478,20 @@ This function can be called several times from an application, allowing an
 end user to select from various pre-canned configurations (if the developer
 provides a mechanism to present the choices and load the chosen
 configuration).</p>
-<p>It will raise <a class="reference internal" href="exceptions.html#py:exception:filenotfounderror"><code class="xref py exception docutils literal">FileNotFoundError</code></a> if the file
-doesn't exist and <a class="reference internal" href="exceptions.html#py:exception:runtimeerror"><code class="xref py exception docutils literal">RuntimeError</code></a> if the file is invalid or
+<p>It will raise <a class="reference internal" href="exceptions.html#py:exception:FileNotFoundError"><code class="xref py exception docutils literal">FileNotFoundError</code></a> if the file
+doesn't exist and <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> if the file is invalid or
 empty.</p>
 <dl>
 <dt>:param fname: A filename, or a file-like object, or an instance derived</dt>
-<dd><p>from <a class="reference internal" href="configparser.html#py:class:configparser.rawconfigparser"><code class="xref py class docutils literal">RawConfigParser</code></a>. If a
+<dd><p>from <a class="reference internal" href="configparser.html#py:class:configparser.RawConfigParser"><code class="xref py class docutils literal">RawConfigParser</code></a>. If a
 <code class="xref py class docutils literal">RawConfigParser</code>-derived instance is passed, it is used as
-is. Otherwise, a <a class="reference internal" href="configparser.html#py:class:configparser.configparser"><code class="xref py class docutils literal">ConfigParser</code></a> is
+is. Otherwise, a <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a> is
 instantiated, and the configuration read by it from the
 object passed in <code>fname</code>. If that has a <a href="#" class="broken-link"><code class="xref py method docutils literal">readline</code></a>
 method, it is assumed to be a file-like object and read using
-<a class="reference internal" href="configparser.html#py:method:configparser.configparser.read_file"><code class="xref py method docutils literal">read_file</code></a>; otherwise,
+<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read_file"><code class="xref py method docutils literal">read_file</code></a>; otherwise,
 it is assumed to be a filename and passed to
-<a class="reference internal" href="configparser.html#py:method:configparser.configparser.read"><code class="xref py method docutils literal">read</code></a>.</p>
+<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read"><code class="xref py method docutils literal">read</code></a>.</p>
 </dd>
 <dt>:param defaults: Defaults to be passed to the <code class="xref py class docutils literal">ConfigParser</code> can be specified</dt>
 <dd><p>in this argument.</p>
@@ -510,7 +510,7 @@ in the logging configuration.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <blockquote>
-<p>An instance of a subclass of <a class="reference internal" href="configparser.html#py:class:configparser.rawconfigparser"><code class="xref py class docutils literal">RawConfigParser</code></a> is
+<p>An instance of a subclass of <a class="reference internal" href="configparser.html#py:class:configparser.RawConfigParser"><code class="xref py class docutils literal">RawConfigParser</code></a> is
 now accepted as a value for <code>fname</code>. This facilitates:</p>
 <ul>
 <li><p>Use of a configuration file where logging configuration is just part
@@ -539,11 +539,11 @@ doesn't exist or is invalid or empty.</p>
   <dd><p>Starts up a socket server on the specified port, and listens for new
 configurations. If no port is specified, the module's default
 <a href="#" class="broken-link"><code class="xref py data docutils literal">DEFAULT_LOGGING_CONFIG_PORT</code></a> is used. Logging configurations will be
-sent as a file suitable for processing by <a class="reference internal" href="logging.config.html#py:function:logging.config.dictconfig"><code class="xref py function docutils literal">dictConfig</code></a> or
-<a class="reference internal" href="logging.config.html#py:function:logging.config.fileconfig"><code class="xref py function docutils literal">fileConfig</code></a>. Returns a <a class="reference internal" href="threading.html#py:class:threading.thread"><code class="xref py class docutils literal">Thread</code></a> instance on which
-you can call <a class="reference internal" href="threading.html#py:method:threading.thread.start"><code class="xref py method docutils literal">start</code></a> to start the server, and which
-you can <a class="reference internal" href="threading.html#py:method:threading.thread.join"><code class="xref py method docutils literal">join</code></a> when appropriate. To stop the server,
-call <a class="reference internal" href="logging.config.html#py:function:logging.config.stoplistening"><code class="xref py function docutils literal">stopListening</code></a>.</p>
+sent as a file suitable for processing by <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> or
+<a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a>. Returns a <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">Thread</code></a> instance on which
+you can call <a class="reference internal" href="threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">start</code></a> to start the server, and which
+you can <a class="reference internal" href="threading.html#py:method:threading.Thread.join"><code class="xref py method docutils literal">join</code></a> when appropriate. To stop the server,
+call <a class="reference internal" href="logging.config.html#py:function:logging.config.stopListening"><code class="xref py function docutils literal">stopListening</code></a>.</p>
 <p>The <code>verify</code> argument, if specified, should be a callable which should
 verify whether bytes received across the socket are valid and should be
 processed. This could be done by encrypting and/or signing what is sent
@@ -584,14 +584,14 @@ configurations from being applied.</p>
   <p class="admonition-title">Note</p>
 <p>If you want to send configurations to the listener which don't
 disable existing loggers, you will need to use a JSON format for
-the configuration, which will use <a class="reference internal" href="logging.config.html#py:function:logging.config.dictconfig"><code class="xref py function docutils literal">dictConfig</code></a> for configuration.
+the configuration, which will use <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> for configuration.
 This method allows you to specify <code>disable_existing_loggers</code> as
 <code>False</code> in the configuration you send.</p>
 </div>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:logging.config.stoplistening"><code class="sig-name">stopListening()</code></dt>
+  <dt id="py:function:logging.config.stopListening"><code class="sig-name">stopListening()</code></dt>
   <dd><p>Stops the listening server which was created with a call to <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a>.
 This is typically called before calling <a href="#" class="broken-link"><code class="xref py method docutils literal">join</code></a> on the return value from
 <a class="reference internal" href="logging.config.html#py:function:logging.config.listen"><code class="xref py function docutils literal">listen</code></a>.</p>
@@ -620,7 +620,7 @@ objects such as <code>sys.stderr</code>.  The syntax for describing these
 objects and connections is defined in <a href="logging.config.html#logging-config-dict-connections">Object connections</a>
 below.</p>
 <h3 id="dictionary-schema-details">Dictionary Schema Details</h3>
-<p>The dictionary passed to <a class="reference internal" href="logging.config.html#py:function:logging.config.dictconfig"><code class="xref py function docutils literal">dictConfig</code></a> must contain the following
+<p>The dictionary passed to <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> must contain the following
 keys:</p>
 <ul>
 <li><p><em>version</em> - to be set to an integer value representing the schema
@@ -639,10 +639,10 @@ otherwise, the context is used to determine what to instantiate.</p>
 <ul>
 <li><p><em>formatters</em> - the corresponding value will be a dict in which each
 key is a formatter id and each value is a dict describing how to
-configure the corresponding <a class="reference internal" href="logging.html#py:class:logging.formatter"><code class="xref py class docutils literal">Formatter</code></a> instance.</p>
+configure the corresponding <a class="reference internal" href="logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a> instance.</p>
 <p>The configuring dict is searched for the following optional keys
 which correspond to the arguments passed to create a
-<a class="reference internal" href="logging.html#py:class:logging.formatter"><code class="xref py class docutils literal">Formatter</code></a> object:</p>
+<a class="reference internal" href="logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a> object:</p>
 <ul>
 <li><p><code>format</code></p>
 </li>
@@ -657,9 +657,9 @@ which correspond to the arguments passed to create a
 </ul>
 <p>An optional <code>class</code> key indicates the name of the formatter's
 class (as a dotted module and class name).  The instantiation
-arguments are as for <a class="reference internal" href="logging.html#py:class:logging.formatter"><code class="xref py class docutils literal">Formatter</code></a>, thus this key is
+arguments are as for <a class="reference internal" href="logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a>, thus this key is
 most useful for instantiating a customised subclass of
-<a class="reference internal" href="logging.html#py:class:logging.formatter"><code class="xref py class docutils literal">Formatter</code></a>.  For example, the alternative class
+<a class="reference internal" href="logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a>.  For example, the alternative class
 might present exception tracebacks in an expanded or condensed
 format.  If your formatter requires different or extra configuration
 keys, you should use <a href="logging.config.html#logging-config-dict-userdef">User-defined objects</a>.</p>
@@ -668,7 +668,7 @@ keys, you should use <a href="logging.config.html#logging-config-dict-userdef">U
 is a filter id and each value is a dict describing how to configure
 the corresponding Filter instance.</p>
 <p>The configuring dict is searched for the key <code>name</code> (defaulting to the
-empty string) and this is used to construct a <a class="reference internal" href="logging.html#py:class:logging.filter"><code class="xref py class docutils literal">logging.Filter</code></a>
+empty string) and this is used to construct a <a class="reference internal" href="logging.html#py:class:logging.Filter"><code class="xref py class docutils literal">logging.Filter</code></a>
 instance.</p>
 </li>
 <li><p><em>handlers</em> - the corresponding value will be a dict in which each
@@ -711,9 +711,9 @@ handler's constructor.  For example, given the snippet:</p>
 <span class="hl-source hl-yaml">    <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">backupCount</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">3</span></span></pre></div>
 </div>
 <p>the handler with id <code>console</code> is instantiated as a
-<a class="reference internal" href="logging.handlers.html#py:class:logging.streamhandler"><code class="xref py class docutils literal">logging.StreamHandler</code></a>, using <code>sys.stdout</code> as the underlying
+<a class="reference internal" href="logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">logging.StreamHandler</code></a>, using <code>sys.stdout</code> as the underlying
 stream.  The handler with id <code>file</code> is instantiated as a
-<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.rotatingfilehandler"><code class="xref py class docutils literal">logging.handlers.RotatingFileHandler</code></a> with the keyword arguments
+<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.RotatingFileHandler"><code class="xref py class docutils literal">logging.handlers.RotatingFileHandler</code></a> with the keyword arguments
 <code>filename='logconfig.log', maxBytes=1024, backupCount=3</code>.</p>
 </li>
 <li><p><em>loggers</em> - the corresponding value will be a dict in which each key
@@ -747,13 +747,13 @@ that the <code>propagate</code> setting will not be applicable.</p>
 incremental to the existing configuration.  This value defaults to
 <code>False</code>, which means that the specified configuration replaces the
 existing configuration with the same semantics as used by the
-existing <a class="reference internal" href="logging.config.html#py:function:logging.config.fileconfig"><code class="xref py function docutils literal">fileConfig</code></a> API.</p>
+existing <a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a> API.</p>
 <p>If the specified value is <code>True</code>, the configuration is processed
 as described in the section on <a href="logging.config.html#logging-config-dict-incremental">Incremental Configuration</a>.</p>
 </li>
 <li><p><em>disable_existing_loggers</em> - whether any existing non-root loggers are
 to be disabled. This setting mirrors the parameter of the same name in
-<a class="reference internal" href="logging.config.html#py:function:logging.config.fileconfig"><code class="xref py function docutils literal">fileConfig</code></a>. If absent, this parameter defaults to <code>True</code>.
+<a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a>. If absent, this parameter defaults to <code>True</code>.
 This value is ignored if <em>incremental</em> is <code>True</code>.</p>
 </li>
 </ul>
@@ -869,10 +869,10 @@ example:</p>
 <span class="hl-source hl-yaml">      <span class="hl-string hl-unquoted hl-plain hl-out hl-yaml"><span class="hl-entity hl-name hl-tag hl-yaml">answer</span></span><span class="hl-punctuation hl-separator hl-key-value hl-mapping hl-yaml">:</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-yaml">42</span></span></pre></div>
 </div>
 <p>The above YAML snippet defines three formatters.  The first, with id
-<code>brief</code>, is a standard <a class="reference internal" href="logging.html#py:class:logging.formatter"><code class="xref py class docutils literal">logging.Formatter</code></a> instance with the
+<code>brief</code>, is a standard <a class="reference internal" href="logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">logging.Formatter</code></a> instance with the
 specified format string.  The second, with id <code>default</code>, has a
 longer format and also defines the time format explicitly, and will
-result in a <a class="reference internal" href="logging.html#py:class:logging.formatter"><code class="xref py class docutils literal">logging.Formatter</code></a> initialized with those two format
+result in a <a class="reference internal" href="logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">logging.Formatter</code></a> initialized with those two format
 strings.  Shown in Python source form, the <code>brief</code> and <code>default</code>
 formatters have configuration sub-dictionaries:</p>
 <div class="highlight hl-code"><pre>
@@ -887,7 +887,7 @@ formatters have configuration sub-dictionaries:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-value hl-python"></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span></pre></div>
 <p>respectively, and as these dictionaries do not contain the special key
 <code>'()'</code>, the instantiation is inferred from the context: as a result,
-standard <a class="reference internal" href="logging.html#py:class:logging.formatter"><code class="xref py class docutils literal">logging.Formatter</code></a> instances are created.  The
+standard <a class="reference internal" href="logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">logging.Formatter</code></a> instances are created.  The
 configuration sub-dictionary for the third formatter, with id
 <code>custom</code>, is:</p>
 <div class="highlight hl-code"><pre>
@@ -998,7 +998,7 @@ automatically be converted to the value <code>logging.DEBUG</code>, and the
 object id and resolve to the appropriate destination object.</p>
 <p>However, a more generic mechanism is needed for user-defined
 objects which are not known to the <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> module.  For
-example, consider <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.memoryhandler"><code class="xref py class docutils literal">logging.handlers.MemoryHandler</code></a>, which takes
+example, consider <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.MemoryHandler"><code class="xref py class docutils literal">logging.handlers.MemoryHandler</code></a>, which takes
 a <code>target</code> argument which is another handler to delegate to. Since
 the system already knows about this class, then in the configuration,
 the given <code>target</code> just needs to be the object id of the relevant
@@ -1076,12 +1076,12 @@ it with <a class="reference internal" href="functions.html#py:function:staticmet
 callable on a configurator <em>instance</em>.</p>
 <a id="configure-queue"></a>
 <h3 id="configuring-queuehandler-and-queuelistener">Configuring QueueHandler and QueueListener</h3>
-<p>If you want to configure a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuehandler"><code class="xref py class docutils literal">QueueHandler</code></a>, noting that this
-is normally used in conjunction with a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuelistener"><code class="xref py class docutils literal">QueueListener</code></a>, you
+<p>If you want to configure a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueHandler"><code class="xref py class docutils literal">QueueHandler</code></a>, noting that this
+is normally used in conjunction with a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a>, you
 can configure both together. After the configuration, the <code>QueueListener</code> instance
-will be available as the <a class="reference internal" href="logging.handlers.html#py:attribute:logging.handlers.queuehandler.listener"><code class="xref py attribute docutils literal">listener</code></a> attribute of
+will be available as the <a class="reference internal" href="logging.handlers.html#py:attribute:logging.handlers.QueueHandler.listener"><code class="xref py attribute docutils literal">listener</code></a> attribute of
 the created handler, and that in turn will be available to you using
-<a class="reference internal" href="logging.html#py:function:logging.gethandlerbyname"><code class="xref py function docutils literal">getHandlerByName</code></a> and passing the name you have used for the
+<a class="reference internal" href="logging.html#py:function:logging.getHandlerByName"><code class="xref py function docutils literal">getHandlerByName</code></a> and passing the name you have used for the
 <code>QueueHandler</code> in your configuration. The dictionary schema for configuring the pair
 is shown in the example YAML snippet below.</p>
 <div class="highlight-yaml notranslate">
@@ -1099,28 +1099,28 @@ is shown in the example YAML snippet below.</p>
 <p>The <code>queue</code> and <code>listener</code> keys are optional.</p>
 <p>If the <code>queue</code> key is present, the corresponding value can be one of the following:</p>
 <ul>
-<li><p>An object implementing the <a class="reference internal" href="queue.html#py:method:queue.queue.put_nowait"><code class="xref py method docutils literal">Queue.put_nowait</code></a>
-and <a class="reference internal" href="queue.html#py:method:queue.queue.get"><code class="xref py method docutils literal">Queue.get</code></a> public API. For instance, this may be
-an actual instance of <a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">queue.Queue</code></a> or a subclass thereof, or a proxy
-obtained by <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.syncmanager.queue"><code class="xref py method docutils literal">multiprocessing.managers.SyncManager.Queue</code></a>.</p>
+<li><p>An object implementing the <a class="reference internal" href="queue.html#py:method:queue.Queue.put_nowait"><code class="xref py method docutils literal">Queue.put_nowait</code></a>
+and <a class="reference internal" href="queue.html#py:method:queue.Queue.get"><code class="xref py method docutils literal">Queue.get</code></a> public API. For instance, this may be
+an actual instance of <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> or a subclass thereof, or a proxy
+obtained by <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.SyncManager.Queue"><code class="xref py method docutils literal">multiprocessing.managers.SyncManager.Queue</code></a>.</p>
 <p>This is of course only possible if you are constructing or modifying
 the configuration dictionary in code.</p>
 </li>
 <li><p>A string that resolves to a callable which, when called with no arguments, returns
-the queue instance to use. That callable could be a <a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">queue.Queue</code></a> subclass
+the queue instance to use. That callable could be a <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> subclass
 or a function which returns a suitable queue instance,
 such as <code>my.module.queue_factory()</code>.</p>
 </li>
 <li><p>A dict with a <code>'()'</code> key which is constructed in the usual way as discussed in
 <a href="logging.config.html#logging-config-dict-userdef">User-defined objects</a>. The result of this construction should be a
-<a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">queue.Queue</code></a> instance.</p>
+<a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> instance.</p>
 </li>
 </ul>
-<p>If the  <code>queue</code> key is absent, a standard unbounded <a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">queue.Queue</code></a> instance is
+<p>If the  <code>queue</code> key is absent, a standard unbounded <a class="reference internal" href="queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">queue.Queue</code></a> instance is
 created and used.</p>
 <p>If the <code>listener</code> key is present, the corresponding value can be one of the following:</p>
 <ul>
-<li><p>A subclass of <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuelistener"><code class="xref py class docutils literal">logging.handlers.QueueListener</code></a>. This is of course only
+<li><p>A subclass of <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">logging.handlers.QueueListener</code></a>. This is of course only
 possible if you are constructing or modifying the configuration dictionary in
 code.</p>
 </li>
@@ -1132,19 +1132,19 @@ code.</p>
 callable with the same signature as the <code>QueueListener</code> initializer.</p>
 </li>
 </ul>
-<p>If the <code>listener</code> key is absent, <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuelistener"><code class="xref py class docutils literal">logging.handlers.QueueListener</code></a> is used.</p>
+<p>If the <code>listener</code> key is absent, <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">logging.handlers.QueueListener</code></a> is used.</p>
 <p>The values under the <code>handlers</code> key are the names of other handlers in the
 configuration (not shown in the above snippet) which will be passed to the queue
 listener.</p>
 <p>Any custom queue handler and listener classes will need to be defined with the same
-initialization signatures as <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuehandler"><code class="xref py class docutils literal">QueueHandler</code></a> and
-<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuelistener"><code class="xref py class docutils literal">QueueListener</code></a>.</p>
+initialization signatures as <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueHandler"><code class="xref py class docutils literal">QueueHandler</code></a> and
+<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
 </div>
 <a id="logging-config-fileformat"></a>
 <h2 id="configuration-file-format">Configuration file format</h2>
-<p>The configuration file format understood by <a class="reference internal" href="logging.config.html#py:function:logging.config.fileconfig"><code class="xref py function docutils literal">fileConfig</code></a> is based on
+<p>The configuration file format understood by <a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a> is based on
 <a class="reference internal" href="configparser.html#py:module:configparser" title="configparser: Configuration file parser."><code class="xref py module docutils literal">configparser</code></a> functionality. The file must contain sections called
 <code>[loggers]</code>, <code>[handlers]</code> and <code>[formatters]</code> which identify by name the
 entities of each type which are defined in the file. For each such entity, there
@@ -1158,14 +1158,14 @@ specified in a section called <code>[formatter_form01]</code>. The root logger
 configuration must be specified in a section called <code>[logger_root]</code>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The <a class="reference internal" href="logging.config.html#py:function:logging.config.fileconfig"><code class="xref py function docutils literal">fileConfig</code></a> API is older than the <a class="reference internal" href="logging.config.html#py:function:logging.config.dictconfig"><code class="xref py function docutils literal">dictConfig</code></a> API and does
+<p>The <a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a> API is older than the <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a> API and does
 not provide functionality to cover certain aspects of logging. For example,
-you cannot configure <a class="reference internal" href="logging.html#py:class:logging.filter"><code class="xref py class docutils literal">Filter</code></a> objects, which provide for
-filtering of messages beyond simple integer levels, using <a class="reference internal" href="logging.config.html#py:function:logging.config.fileconfig"><code class="xref py function docutils literal">fileConfig</code></a>.
-If you need to have instances of <a class="reference internal" href="logging.html#py:class:logging.filter"><code class="xref py class docutils literal">Filter</code></a> in your logging
-configuration, you will need to use <a class="reference internal" href="logging.config.html#py:function:logging.config.dictconfig"><code class="xref py function docutils literal">dictConfig</code></a>. Note that future
+you cannot configure <a class="reference internal" href="logging.html#py:class:logging.Filter"><code class="xref py class docutils literal">Filter</code></a> objects, which provide for
+filtering of messages beyond simple integer levels, using <a class="reference internal" href="logging.config.html#py:function:logging.config.fileConfig"><code class="xref py function docutils literal">fileConfig</code></a>.
+If you need to have instances of <a class="reference internal" href="logging.html#py:class:logging.Filter"><code class="xref py class docutils literal">Filter</code></a> in your logging
+configuration, you will need to use <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a>. Note that future
 enhancements to configuration functionality will be added to
-<a class="reference internal" href="logging.config.html#py:function:logging.config.dictconfig"><code class="xref py function docutils literal">dictConfig</code></a>, so it's worth considering transitioning to this newer
+<a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a>, so it's worth considering transitioning to this newer
 API when it's convenient to do so.</p>
 </div>
 <p>Examples of these sections in the file are given below.</p>

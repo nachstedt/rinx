@@ -422,8 +422,8 @@ a literal backslash, one might have to write <code>'\\\\'</code> as the pattern
 string, because the regular expression must be <code>\\</code>, and each
 backslash must be expressed as <code>\\</code> inside a regular Python string
 literal. Also, please note that any invalid escape sequences in Python's
-usage of the backslash in string literals now generate a <a class="reference internal" href="exceptions.html#py:exception:syntaxwarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a>
-and in the future this will become a <a class="reference internal" href="exceptions.html#py:exception:syntaxerror"><code class="xref py exception docutils literal">SyntaxError</code></a>. This behaviour
+usage of the backslash in string literals now generate a <a class="reference internal" href="exceptions.html#py:exception:SyntaxWarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a>
+and in the future this will become a <a class="reference internal" href="exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a>. This behaviour
 will happen even if it is a valid escape sequence for a regular expression.</p>
 <p>The solution is to use Python's raw string notation for regular expression
 patterns; backslashes are not handled in any special way in a string literal
@@ -478,14 +478,14 @@ the expression <code>(?:a{6})*</code> matches any multiple of six <code>'a'</cod
 <dl>
 <dt><code>.</code></dt>
 <dd><p>(Dot.)  In the default mode, this matches any character except a newline.  If
-the <a class="reference internal" href="re.html#py:data:re.dotall"><code class="xref py data docutils literal">DOTALL</code></a> flag has been specified, this matches any character
+the <a class="reference internal" href="re.html#py:data:re.DOTALL"><code class="xref py data docutils literal">DOTALL</code></a> flag has been specified, this matches any character
 including a newline.  <code>(?s:.)</code> matches any character regardless of flags.</p>
 </dd>
 </dl>
 <span id="index-1"></span>
 <dl>
 <dt><code>^</code></dt>
-<dd><p>(Caret.)  Matches the start of the string, and in <a class="reference internal" href="re.html#py:data:re.multiline"><code class="xref py data docutils literal">MULTILINE</code></a> mode also
+<dd><p>(Caret.)  Matches the start of the string, and in <a class="reference internal" href="re.html#py:data:re.MULTILINE"><code class="xref py data docutils literal">MULTILINE</code></a> mode also
 matches immediately after each newline.</p>
 </dd>
 </dl>
@@ -493,10 +493,10 @@ matches immediately after each newline.</p>
 <dl>
 <dt><code>$</code></dt>
 <dd><p>Matches the end of the string or just before the newline at the end of the
-string, and in <a class="reference internal" href="re.html#py:data:re.multiline"><code class="xref py data docutils literal">MULTILINE</code></a> mode also matches before a newline.  <code>foo</code>
+string, and in <a class="reference internal" href="re.html#py:data:re.MULTILINE"><code class="xref py data docutils literal">MULTILINE</code></a> mode also matches before a newline.  <code>foo</code>
 matches both 'foo' and 'foobar', while the regular expression <code>foo$</code> matches
 only 'foo'.  More interestingly, searching for <code>foo.$</code> in <code>'foo1\nfoo2\n'</code>
-matches 'foo2' normally, but 'foo1' in <a class="reference internal" href="re.html#py:data:re.multiline"><code class="xref py data docutils literal">MULTILINE</code></a> mode; searching for
+matches 'foo2' normally, but 'foo1' in <a class="reference internal" href="re.html#py:data:re.MULTILINE"><code class="xref py data docutils literal">MULTILINE</code></a> mode; searching for
 a single <code>$</code> in <code>'foo\n'</code> will find two (empty) matches: one just before
 the newline, and one at the end of the string.</p>
 </dd>
@@ -690,7 +690,7 @@ and parentheses.</p>
 <ul>
 <li><p>Support of nested sets and set operations as in <a href="https://unicode.org/reports/tr18/">Unicode Technical
 Standard #18</a> might be added in the future.  This would change the
-syntax, so to facilitate this change a <a class="reference internal" href="exceptions.html#py:exception:futurewarning"><code class="xref py exception docutils literal">FutureWarning</code></a> will be raised
+syntax, so to facilitate this change a <a class="reference internal" href="exceptions.html#py:exception:FutureWarning"><code class="xref py exception docutils literal">FutureWarning</code></a> will be raised
 in ambiguous cases for the time being.
 That includes sets starting with a literal <code>'['</code> or containing literal
 character sequences <code>'--'</code>, <code>'&amp;&amp;'</code>, <code>'~~'</code>, and <code>'||'</code>.  To
@@ -699,7 +699,7 @@ avoid a warning escape them with a backslash.</p>
 </ul>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p><a class="reference internal" href="exceptions.html#py:exception:futurewarning"><code class="xref py exception docutils literal">FutureWarning</code></a> is raised if a character set contains constructs
+<p><a class="reference internal" href="exceptions.html#py:exception:FutureWarning"><code class="xref py exception docutils literal">FutureWarning</code></a> is raised if a character set contains constructs
 that will change semantically in the future.</p>
 </div>
 </dd>
@@ -743,19 +743,19 @@ currently supported extensions.</p>
 The group matches the empty string;
 the letters set the corresponding flags for the entire regular expression:</p>
 <ul>
-<li><p><a class="reference internal" href="re.html#py:data:re.a"><code class="xref py data docutils literal">re.A</code></a> (ASCII-only matching)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.A"><code class="xref py data docutils literal">re.A</code></a> (ASCII-only matching)</p>
 </li>
-<li><p><a class="reference internal" href="re.html#py:data:re.i"><code class="xref py data docutils literal">re.I</code></a> (ignore case)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.I"><code class="xref py data docutils literal">re.I</code></a> (ignore case)</p>
 </li>
-<li><p><a class="reference internal" href="re.html#py:data:re.l"><code class="xref py data docutils literal">re.L</code></a> (locale dependent)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.L"><code class="xref py data docutils literal">re.L</code></a> (locale dependent)</p>
 </li>
-<li><p><a class="reference internal" href="re.html#py:data:re.m"><code class="xref py data docutils literal">re.M</code></a> (multi-line)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.M"><code class="xref py data docutils literal">re.M</code></a> (multi-line)</p>
 </li>
-<li><p><a class="reference internal" href="re.html#py:data:re.s"><code class="xref py data docutils literal">re.S</code></a> (dot matches all)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.S"><code class="xref py data docutils literal">re.S</code></a> (dot matches all)</p>
 </li>
-<li><p><a class="reference internal" href="re.html#py:data:re.u"><code class="xref py data docutils literal">re.U</code></a> (Unicode matching)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.U"><code class="xref py data docutils literal">re.U</code></a> (Unicode matching)</p>
 </li>
-<li><p><a class="reference internal" href="re.html#py:data:re.x"><code class="xref py data docutils literal">re.X</code></a> (verbose)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.X"><code class="xref py data docutils literal">re.X</code></a> (verbose)</p>
 </li>
 </ul>
 <p>(The flags are described in <a href="re.html#contents-of-module-re">Module Contents</a>.)
@@ -784,19 +784,19 @@ optionally followed by <code>'-'</code> followed by
 one or more letters from the <code>'i'</code>, <code>'m'</code>, <code>'s'</code>, <code>'x'</code>.)
 The letters set or remove the corresponding flags for the part of the expression:</p>
 <ul>
-<li><p><a class="reference internal" href="re.html#py:data:re.a"><code class="xref py data docutils literal">re.A</code></a> (ASCII-only matching)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.A"><code class="xref py data docutils literal">re.A</code></a> (ASCII-only matching)</p>
 </li>
-<li><p><a class="reference internal" href="re.html#py:data:re.i"><code class="xref py data docutils literal">re.I</code></a> (ignore case)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.I"><code class="xref py data docutils literal">re.I</code></a> (ignore case)</p>
 </li>
-<li><p><a class="reference internal" href="re.html#py:data:re.l"><code class="xref py data docutils literal">re.L</code></a> (locale dependent)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.L"><code class="xref py data docutils literal">re.L</code></a> (locale dependent)</p>
 </li>
-<li><p><a class="reference internal" href="re.html#py:data:re.m"><code class="xref py data docutils literal">re.M</code></a> (multi-line)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.M"><code class="xref py data docutils literal">re.M</code></a> (multi-line)</p>
 </li>
-<li><p><a class="reference internal" href="re.html#py:data:re.s"><code class="xref py data docutils literal">re.S</code></a> (dot matches all)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.S"><code class="xref py data docutils literal">re.S</code></a> (dot matches all)</p>
 </li>
-<li><p><a class="reference internal" href="re.html#py:data:re.u"><code class="xref py data docutils literal">re.U</code></a> (Unicode matching)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.U"><code class="xref py data docutils literal">re.U</code></a> (Unicode matching)</p>
 </li>
-<li><p><a class="reference internal" href="re.html#py:data:re.x"><code class="xref py data docutils literal">re.X</code></a> (verbose)</p>
+<li><p><a class="reference internal" href="re.html#py:data:re.X"><code class="xref py data docutils literal">re.X</code></a> (verbose)</p>
 </li>
 </ul>
 <p>(The flags are described in <a href="re.html#contents-of-module-re">Module Contents</a>.)</p>
@@ -1026,9 +1026,9 @@ This means that <code>r'\bat\b'</code> matches <code>'at'</code>, <code>'at.'</c
 and <code>'as at ay'</code> but not <code>'attempt'</code> or <code>'atlas'</code>.</p>
 <p>The default word characters in Unicode (str) patterns
 are Unicode alphanumerics and the underscore,
-but this can be changed by using the <a class="reference internal" href="re.html#py:data:re.ascii"><code class="xref py data docutils literal">ASCII</code></a> flag.
+but this can be changed by using the <a class="reference internal" href="re.html#py:data:re.ASCII"><code class="xref py data docutils literal">ASCII</code></a> flag.
 Word boundaries are determined by the current locale
-if the <a class="reference internal" href="re.html#py:data:re.locale"><code class="xref py data docutils literal">LOCALE</code></a> flag is used.</p>
+if the <a class="reference internal" href="re.html#py:data:re.LOCALE"><code class="xref py data docutils literal">LOCALE</code></a> flag is used.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Inside a character range, <code>\b</code> represents the backspace character,
@@ -1046,9 +1046,9 @@ This means that <code>r'at\B'</code> matches <code>'athens'</code>, <code>'atom'
 <code>\B</code> is the opposite of <code>\b</code>,
 so word characters in Unicode (str) patterns
 are Unicode alphanumerics or the underscore,
-although this can be changed by using the <a class="reference internal" href="re.html#py:data:re.ascii"><code class="xref py data docutils literal">ASCII</code></a> flag.
+although this can be changed by using the <a class="reference internal" href="re.html#py:data:re.ASCII"><code class="xref py data docutils literal">ASCII</code></a> flag.
 Word boundaries are determined by the current locale
-if the <a class="reference internal" href="re.html#py:data:re.locale"><code class="xref py data docutils literal">LOCALE</code></a> flag is used.</p>
+if the <a class="reference internal" href="re.html#py:data:re.LOCALE"><code class="xref py data docutils literal">LOCALE</code></a> flag is used.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
 <p><code>\B</code> now matches empty input string.</p>
@@ -1063,7 +1063,7 @@ if the <a class="reference internal" href="re.html#py:data:re.locale"><code clas
 <dd><p>Matches any Unicode decimal digit
 (that is, any character in Unicode character category <a href="#" class="broken-link">[Nd]</a>).
 This includes <code>[0-9]</code>, and also many other digit characters.</p>
-<p>Matches <code>[0-9]</code> if the <a class="reference internal" href="re.html#py:data:re.ascii"><code class="xref py data docutils literal">ASCII</code></a> flag is used.</p>
+<p>Matches <code>[0-9]</code> if the <a class="reference internal" href="re.html#py:data:re.ASCII"><code class="xref py data docutils literal">ASCII</code></a> flag is used.</p>
 <p><a href="#" class="broken-link">_</a> https://www.unicode.org/versions/Unicode15.0.0/ch04.pdf#G134153</p>
 </dd>
 <dt>For 8-bit (bytes) patterns:</dt>
@@ -1078,7 +1078,7 @@ this is equivalent to <code>[0-9]</code>.</p>
 <dt><code>\D</code></dt>
 <dd><p>Matches any character which is not a decimal digit.
 This is the opposite of <code>\d</code>.</p>
-<p>Matches <code>[^0-9]</code> if the <a class="reference internal" href="re.html#py:data:re.ascii"><code class="xref py data docutils literal">ASCII</code></a> flag is used.</p>
+<p>Matches <code>[^0-9]</code> if the <a class="reference internal" href="re.html#py:data:re.ASCII"><code class="xref py data docutils literal">ASCII</code></a> flag is used.</p>
 </dd>
 </dl>
 <span id="index-27"></span>
@@ -1089,7 +1089,7 @@ This is the opposite of <code>\d</code>.</p>
 <dd><p>Matches Unicode whitespace characters (as defined by <a class="reference internal" href="stdtypes.html#py:method:str.isspace"><code class="xref py method docutils literal">str.isspace</code></a>).
 This includes <code>[ \t\n\r\f\v]</code>, and also many other characters, for example the
 non-breaking spaces mandated by typography rules in many languages.</p>
-<p>Matches <code>[ \t\n\r\f\v]</code> if the <a class="reference internal" href="re.html#py:data:re.ascii"><code class="xref py data docutils literal">ASCII</code></a> flag is used.</p>
+<p>Matches <code>[ \t\n\r\f\v]</code> if the <a class="reference internal" href="re.html#py:data:re.ASCII"><code class="xref py data docutils literal">ASCII</code></a> flag is used.</p>
 </dd>
 <dt>For 8-bit (bytes) patterns:</dt>
 <dd><p>Matches characters considered whitespace in the ASCII character set;
@@ -1103,7 +1103,7 @@ this is equivalent to <code>[ \t\n\r\f\v]</code>.</p>
 <dt><code>\S</code></dt>
 <dd><p>Matches any character which is not a whitespace character. This is
 the opposite of <code>\s</code>.</p>
-<p>Matches <code>[^ \t\n\r\f\v]</code> if the <a class="reference internal" href="re.html#py:data:re.ascii"><code class="xref py data docutils literal">ASCII</code></a> flag is used.</p>
+<p>Matches <code>[^ \t\n\r\f\v]</code> if the <a class="reference internal" href="re.html#py:data:re.ASCII"><code class="xref py data docutils literal">ASCII</code></a> flag is used.</p>
 </dd>
 </dl>
 <span id="index-29"></span>
@@ -1115,12 +1115,12 @@ the opposite of <code>\s</code>.</p>
 this includes all Unicode alphanumeric characters
 (as defined by <a class="reference internal" href="stdtypes.html#py:method:str.isalnum"><code class="xref py method docutils literal">str.isalnum</code></a>),
 as well as the underscore (<code>_</code>).</p>
-<p>Matches <code>[a-zA-Z0-9_]</code> if the <a class="reference internal" href="re.html#py:data:re.ascii"><code class="xref py data docutils literal">ASCII</code></a> flag is used.</p>
+<p>Matches <code>[a-zA-Z0-9_]</code> if the <a class="reference internal" href="re.html#py:data:re.ASCII"><code class="xref py data docutils literal">ASCII</code></a> flag is used.</p>
 </dd>
 <dt>For 8-bit (bytes) patterns:</dt>
 <dd><p>Matches characters considered alphanumeric in the ASCII character set;
 this is equivalent to <code>[a-zA-Z0-9_]</code>.
-If the <a class="reference internal" href="re.html#py:data:re.locale"><code class="xref py data docutils literal">LOCALE</code></a> flag is used,
+If the <a class="reference internal" href="re.html#py:data:re.LOCALE"><code class="xref py data docutils literal">LOCALE</code></a> flag is used,
 matches characters considered alphanumeric in the current locale and the underscore.</p>
 </dd>
 </dl>
@@ -1133,8 +1133,8 @@ matches characters considered alphanumeric in the current locale and the undersc
 This is the opposite of <code>\w</code>.
 By default, matches non-underscore (<code>_</code>) characters
 for which <a class="reference internal" href="stdtypes.html#py:method:str.isalnum"><code class="xref py method docutils literal">str.isalnum</code></a> returns <code>False</code>.</p>
-<p>Matches <code>[^a-zA-Z0-9_]</code> if the <a class="reference internal" href="re.html#py:data:re.ascii"><code class="xref py data docutils literal">ASCII</code></a> flag is used.</p>
-<p>If the <a class="reference internal" href="re.html#py:data:re.locale"><code class="xref py data docutils literal">LOCALE</code></a> flag is used,
+<p>Matches <code>[^a-zA-Z0-9_]</code> if the <a class="reference internal" href="re.html#py:data:re.ASCII"><code class="xref py data docutils literal">ASCII</code></a> flag is used.</p>
+<p>If the <a class="reference internal" href="re.html#py:data:re.LOCALE"><code class="xref py data docutils literal">LOCALE</code></a> flag is used,
 matches characters which are neither alphanumeric in the current locale
 nor the underscore.</p>
 </dd>
@@ -1204,12 +1204,12 @@ form.</p>
 <h3 id="flags">Flags</h3>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Flag constants are now instances of <a class="reference internal" href="re.html#py:class:re.regexflag"><code class="xref py class docutils literal">RegexFlag</code></a>, which is a subclass of
-<a class="reference internal" href="enum.html#py:class:enum.intflag"><code class="xref py class docutils literal">enum.IntFlag</code></a>.</p>
+<p>Flag constants are now instances of <a class="reference internal" href="re.html#py:class:re.RegexFlag"><code class="xref py class docutils literal">RegexFlag</code></a>, which is a subclass of
+<a class="reference internal" href="enum.html#py:class:enum.IntFlag"><code class="xref py class docutils literal">enum.IntFlag</code></a>.</p>
 </div>
 <dl class="py class">
-  <dt id="py:class:re.regexflag"><em class="property">class</em> <code class="sig-name">RegexFlag</code></dt>
-  <dd><p>An <a class="reference internal" href="enum.html#py:class:enum.intflag"><code class="xref py class docutils literal">enum.IntFlag</code></a> class containing the regex options listed below.</p>
+  <dt id="py:class:re.RegexFlag"><em class="property">class</em> <code class="sig-name">RegexFlag</code></dt>
+  <dd><p>An <a class="reference internal" href="enum.html#py:class:enum.IntFlag"><code class="xref py class docutils literal">enum.IntFlag</code></a> class containing the regex options listed below.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 <ul>
@@ -1220,51 +1220,51 @@ form.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.a"><code class="sig-name">A</code></dt>
-  <dt id="py:data:re.ascii"><code class="sig-name">ASCII</code></dt>
+  <dt id="py:data:re.A"><code class="sig-name">A</code></dt>
+  <dt id="py:data:re.ASCII"><code class="sig-name">ASCII</code></dt>
   <dd><p>Make <code>\w</code>, <code>\W</code>, <code>\b</code>, <code>\B</code>, <code>\d</code>, <code>\D</code>, <code>\s</code> and <code>\S</code>
 perform ASCII-only matching instead of full Unicode matching.  This is only
 meaningful for Unicode (str) patterns, and is ignored for bytes patterns.</p>
 <p>Corresponds to the inline flag <code>(?a)</code>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The <a class="reference internal" href="re.html#py:data:re.u"><code class="xref py data docutils literal">U</code></a> flag still exists for backward compatibility,
+<p>The <a class="reference internal" href="re.html#py:data:re.U"><code class="xref py data docutils literal">U</code></a> flag still exists for backward compatibility,
 but is redundant in Python 3 since
 matches are Unicode by default for <code>str</code> patterns,
 and Unicode matching isn't allowed for bytes patterns.
-<a class="reference internal" href="re.html#py:data:re.unicode"><code class="xref py data docutils literal">UNICODE</code></a> and the inline flag <code>(?u)</code> are similarly redundant.</p>
+<a class="reference internal" href="re.html#py:data:re.UNICODE"><code class="xref py data docutils literal">UNICODE</code></a> and the inline flag <code>(?u)</code> are similarly redundant.</p>
 </div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.debug"><code class="sig-name">DEBUG</code></dt>
+  <dt id="py:data:re.DEBUG"><code class="sig-name">DEBUG</code></dt>
   <dd><p>Display debug information about compiled expression.</p>
 <p>No corresponding inline flag.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.i"><code class="sig-name">I</code></dt>
-  <dt id="py:data:re.ignorecase"><code class="sig-name">IGNORECASE</code></dt>
+  <dt id="py:data:re.I"><code class="sig-name">I</code></dt>
+  <dt id="py:data:re.IGNORECASE"><code class="sig-name">IGNORECASE</code></dt>
   <dd><p>Perform case-insensitive matching;
 expressions like <code>[A-Z]</code> will also  match lowercase letters.
 Full Unicode matching (such as <code>Ü</code> matching <code>ü</code>)
-also works unless the <a class="reference internal" href="re.html#py:data:re.ascii"><code class="xref py data docutils literal">ASCII</code></a> flag
+also works unless the <a class="reference internal" href="re.html#py:data:re.ASCII"><code class="xref py data docutils literal">ASCII</code></a> flag
 is used to disable non-ASCII matches.
 The current locale does not change the effect of this flag
-unless the <a class="reference internal" href="re.html#py:data:re.locale"><code class="xref py data docutils literal">LOCALE</code></a> flag is also used.</p>
+unless the <a class="reference internal" href="re.html#py:data:re.LOCALE"><code class="xref py data docutils literal">LOCALE</code></a> flag is also used.</p>
 <p>Corresponds to the inline flag <code>(?i)</code>.</p>
 <p>Note that when the Unicode patterns <code>[a-z]</code> or <code>[A-Z]</code> are used in
-combination with the <a class="reference internal" href="re.html#py:data:re.ignorecase"><code class="xref py data docutils literal">IGNORECASE</code></a> flag, they will match the 52 ASCII
+combination with the <a class="reference internal" href="re.html#py:data:re.IGNORECASE"><code class="xref py data docutils literal">IGNORECASE</code></a> flag, they will match the 52 ASCII
 letters and 4 additional non-ASCII letters: 'İ' (U+0130, Latin capital
 letter I with dot above), 'ı' (U+0131, Latin small letter dotless i),
 'ſ' (U+017F, Latin small letter long s) and 'K' (U+212A, Kelvin sign).
-If the <a class="reference internal" href="re.html#py:data:re.ascii"><code class="xref py data docutils literal">ASCII</code></a> flag is used, only letters 'a' to 'z'
+If the <a class="reference internal" href="re.html#py:data:re.ASCII"><code class="xref py data docutils literal">ASCII</code></a> flag is used, only letters 'a' to 'z'
 and 'A' to 'Z' are matched.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.l"><code class="sig-name">L</code></dt>
-  <dt id="py:data:re.locale"><code class="sig-name">LOCALE</code></dt>
+  <dt id="py:data:re.L"><code class="sig-name">L</code></dt>
+  <dt id="py:data:re.LOCALE"><code class="sig-name">LOCALE</code></dt>
   <dd><p>Make <code>\w</code>, <code>\W</code>, <code>\b</code>, <code>\B</code> and case-insensitive matching
 dependent on the current locale.
 This flag can be used only with bytes patterns.</p>
@@ -1280,20 +1280,20 @@ and it is able to handle different locales and languages.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p><a class="reference internal" href="re.html#py:data:re.locale"><code class="xref py data docutils literal">LOCALE</code></a> can be used only with bytes patterns
-and is not compatible with <a class="reference internal" href="re.html#py:data:re.ascii"><code class="xref py data docutils literal">ASCII</code></a>.</p>
+<p><a class="reference internal" href="re.html#py:data:re.LOCALE"><code class="xref py data docutils literal">LOCALE</code></a> can be used only with bytes patterns
+and is not compatible with <a class="reference internal" href="re.html#py:data:re.ASCII"><code class="xref py data docutils literal">ASCII</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>Compiled regular expression objects with the <a class="reference internal" href="re.html#py:data:re.locale"><code class="xref py data docutils literal">LOCALE</code></a> flag
+<p>Compiled regular expression objects with the <a class="reference internal" href="re.html#py:data:re.LOCALE"><code class="xref py data docutils literal">LOCALE</code></a> flag
 no longer depend on the locale at compile time.
 Only the locale at matching time affects the result of matching.</p>
 </div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.m"><code class="sig-name">M</code></dt>
-  <dt id="py:data:re.multiline"><code class="sig-name">MULTILINE</code></dt>
+  <dt id="py:data:re.M"><code class="sig-name">M</code></dt>
+  <dt id="py:data:re.MULTILINE"><code class="sig-name">MULTILINE</code></dt>
   <dd><p>When specified, the pattern character <code>'^'</code> matches at the beginning of the
 string and at the beginning of each line (immediately following each newline);
 and the pattern character <code>'$'</code> matches at the end of the string and at the
@@ -1304,7 +1304,7 @@ string and immediately before the newline (if any) at the end of the string.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.noflag"><code class="sig-name">NOFLAG</code></dt>
+  <dt id="py:data:re.NOFLAG"><code class="sig-name">NOFLAG</code></dt>
   <dd><p>Indicates no flag being applied, the value is <code>0</code>.  This flag may be used
 as a default value for a function keyword argument or as a base value that
 will be conditionally ORed with other flags.  Example of use as a default
@@ -1318,26 +1318,26 @@ value:</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.s"><code class="sig-name">S</code></dt>
-  <dt id="py:data:re.dotall"><code class="sig-name">DOTALL</code></dt>
+  <dt id="py:data:re.S"><code class="sig-name">S</code></dt>
+  <dt id="py:data:re.DOTALL"><code class="sig-name">DOTALL</code></dt>
   <dd><p>Make the <code>'.'</code> special character match any character at all, including a
 newline; without this flag, <code>'.'</code> will match anything <em>except</em> a newline.</p>
 <p>Corresponds to the inline flag <code>(?s)</code>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.u"><code class="sig-name">U</code></dt>
-  <dt id="py:data:re.unicode"><code class="sig-name">UNICODE</code></dt>
+  <dt id="py:data:re.U"><code class="sig-name">U</code></dt>
+  <dt id="py:data:re.UNICODE"><code class="sig-name">UNICODE</code></dt>
   <dd><p>In Python 3, Unicode characters are matched by default
 for <code>str</code> patterns.
 This flag is therefore redundant with <strong>no effect</strong>
 and is only kept for backward compatibility.</p>
-<p>See <a class="reference internal" href="re.html#py:data:re.ascii"><code class="xref py data docutils literal">ASCII</code></a> to restrict matching to ASCII characters instead.</p>
+<p>See <a class="reference internal" href="re.html#py:data:re.ASCII"><code class="xref py data docutils literal">ASCII</code></a> to restrict matching to ASCII characters instead.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:re.x"><code class="sig-name">X</code></dt>
-  <dt id="py:data:re.verbose"><code class="sig-name">VERBOSE</code></dt>
+  <dt id="py:data:re.X"><code class="sig-name">X</code></dt>
+  <dt id="py:data:re.VERBOSE"><code class="sig-name">VERBOSE</code></dt>
   <dd><span id="index-31"></span>
 <p>This flag allows you to write regular expressions that look nicer and are
 more readable by allowing you to visually separate logical sections of the
@@ -1391,7 +1391,7 @@ about compiling regular expressions.</p>
 <dl class="py function">
   <dt id="py:function:re.search"><code class="sig-name">search(pattern, string, flags=0)</code></dt>
   <dd><p>Scan through <em>string</em> looking for the first location where the regular expression
-<em>pattern</em> produces a match, and return a corresponding <a class="reference internal" href="re.html#py:class:re.match"><code class="xref py class docutils literal">Match</code></a>. Return
+<em>pattern</em> produces a match, and return a corresponding <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a>. Return
 <code>None</code> if no position in the string matches the pattern; note that this is
 different from finding a zero-length match at some point in the string.</p>
 <p>The expression's behaviour can be modified by specifying a <em>flags</em> value.
@@ -1402,10 +1402,10 @@ Values can be any of the <a href="#flags">flags</a> variables, combined using bi
 <dl class="py function">
   <dt id="py:function:re.match"><code class="sig-name">match(pattern, string, flags=0)</code></dt>
   <dd><p>If zero or more characters at the beginning of <em>string</em> match the regular
-expression <em>pattern</em>, return a corresponding <a class="reference internal" href="re.html#py:class:re.match"><code class="xref py class docutils literal">Match</code></a>.  Return
+expression <em>pattern</em>, return a corresponding <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a>.  Return
 <code>None</code> if the string does not match the pattern; note that this is
 different from a zero-length match.</p>
-<p>Note that even in <a class="reference internal" href="re.html#py:data:re.multiline"><code class="xref py data docutils literal">MULTILINE</code></a> mode, <a class="reference internal" href="re.html#py:function:re.match"><code class="xref py function docutils literal">re.match</code></a> will only match
+<p>Note that even in <a class="reference internal" href="re.html#py:data:re.MULTILINE"><code class="xref py data docutils literal">MULTILINE</code></a> mode, <a class="reference internal" href="re.html#py:function:re.match"><code class="xref py function docutils literal">re.match</code></a> will only match
 at the beginning of the string and not at the beginning of each line.</p>
 <p>If you want to locate a match anywhere in <em>string</em>, use <a class="reference internal" href="re.html#py:function:re.search"><code class="xref py function docutils literal">search</code></a>
 instead (see also <a href="re.html#search-vs-match">search() vs. match()</a>).</p>
@@ -1417,7 +1417,7 @@ Values can be any of the <a href="#flags">flags</a> variables, combined using bi
 <dl class="py function">
   <dt id="py:function:re.fullmatch"><code class="sig-name">fullmatch(pattern, string, flags=0)</code></dt>
   <dd><p>If the whole <em>string</em> matches the regular expression <em>pattern</em>, return a
-corresponding <a class="reference internal" href="re.html#py:class:re.match"><code class="xref py class docutils literal">Match</code></a>.  Return <code>None</code> if the string does not match
+corresponding <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a>.  Return <code>None</code> if the string does not match
 the pattern; note that this is different from a zero-length match.</p>
 <p>The expression's behaviour can be modified by specifying a <em>flags</em> value.
 Values can be any of the <a href="#flags">flags</a> variables, combined using bitwise OR
@@ -1510,7 +1510,7 @@ Values can be any of the <a href="#flags">flags</a> variables, combined using bi
 </dl>
 <dl class="py function">
   <dt id="py:function:re.finditer"><code class="sig-name">finditer(pattern, string, flags=0)</code></dt>
-  <dd><p>Return an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> yielding <a class="reference internal" href="re.html#py:class:re.match"><code class="xref py class docutils literal">Match</code></a> objects over
+  <dd><p>Return an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> yielding <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a> objects over
 all non-overlapping matches for the RE <em>pattern</em> in <em>string</em>.  The <em>string</em>
 is scanned left-to-right, and matches are returned in the order found.  Empty
 matches are included in the result.</p>
@@ -1541,7 +1541,7 @@ For example:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-constant hl-language hl-python">...</span>        <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">def myfunc():<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">static PyObject*<span class="hl-constant hl-character hl-escape hl-python">\n</span>py_myfunc(void)<span class="hl-constant hl-character hl-escape hl-python">\n</span>{<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p>If <em>repl</em> is a function, it is called for every non-overlapping occurrence of
-<em>pattern</em>.  The function takes a single <a class="reference internal" href="re.html#py:class:re.match"><code class="xref py class docutils literal">Match</code></a> argument, and returns
+<em>pattern</em>.  The function takes a single <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a> argument, and returns
 the replacement string.  For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">def</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">dashrepl</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">matchobj</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -1552,7 +1552,7 @@ the replacement string.  For example:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">pro--gram files<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">re</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">sub</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">r</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-source hl-regexp hl-python"><span class="hl-constant hl-character hl-character-class hl-regexp">\s</span>AND<span class="hl-constant hl-character hl-character-class hl-regexp">\s</span></span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"> &amp; <span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Baked Beans And Spam<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">flags</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">re</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">IGNORECASE</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Baked Beans &amp; Spam<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
-<p>The pattern may be a string or a <a class="reference internal" href="re.html#py:class:re.pattern"><code class="xref py class docutils literal">Pattern</code></a>.</p>
+<p>The pattern may be a string or a <a class="reference internal" href="re.html#py:class:re.Pattern"><code class="xref py class docutils literal">Pattern</code></a>.</p>
 <p>The optional argument <em>count</em> is the maximum number of pattern occurrences to be
 replaced; <em>count</em> must be a non-negative integer.  If omitted or zero, all
 occurrences will be replaced.</p>
@@ -1658,34 +1658,34 @@ are escaped. As a result, <code>'!'</code>, <code>'"'</code>, <code>'%'</code>, 
 </dl>
 <h3 id="exceptions">Exceptions</h3>
 <dl class="py exception">
-  <dt id="py:exception:re.patternerror"><em class="property">exception</em> <code class="sig-name">PatternError(msg, pattern=None, pos=None)</code></dt>
+  <dt id="py:exception:re.PatternError"><em class="property">exception</em> <code class="sig-name">PatternError(msg, pattern=None, pos=None)</code></dt>
   <dd><p>Exception raised when a string passed to one of the functions here is not a
 valid regular expression (for example, it might contain unmatched parentheses)
 or when some other error occurs during compilation or matching.  It is never an
 error if a string contains no match for a pattern.  The <code>PatternError</code> instance has
 the following additional attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:re.patternerror.msg"><code class="sig-name">msg</code></dt>
+  <dt id="py:attribute:re.PatternError.msg"><code class="sig-name">msg</code></dt>
   <dd><p>The unformatted error message.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.patternerror.pattern"><code class="sig-name">pattern</code></dt>
+  <dt id="py:attribute:re.PatternError.pattern"><code class="sig-name">pattern</code></dt>
   <dd><p>The regular expression pattern.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.patternerror.pos"><code class="sig-name">pos</code></dt>
+  <dt id="py:attribute:re.PatternError.pos"><code class="sig-name">pos</code></dt>
   <dd><p>The index in <em>pattern</em> where compilation failed (may be <code>None</code>).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.patternerror.lineno"><code class="sig-name">lineno</code></dt>
+  <dt id="py:attribute:re.PatternError.lineno"><code class="sig-name">lineno</code></dt>
   <dd><p>The line corresponding to <em>pos</em> (may be <code>None</code>).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.patternerror.colno"><code class="sig-name">colno</code></dt>
+  <dt id="py:attribute:re.PatternError.colno"><code class="sig-name">colno</code></dt>
   <dd><p>The column corresponding to <em>pos</em> (may be <code>None</code>).</p>
 </dd>
 </dl>
@@ -1703,19 +1703,19 @@ backward compatibility.</p>
 <a id="re-objects"></a>
 <h2 id="regular-expression-objects">Regular Expression Objects</h2>
 <dl class="py class">
-  <dt id="py:class:re.pattern"><em class="property">class</em> <code class="sig-name">Pattern</code></dt>
+  <dt id="py:class:re.Pattern"><em class="property">class</em> <code class="sig-name">Pattern</code></dt>
   <dd><p>Compiled regular expression object returned by <a class="reference internal" href="re.html#py:function:re.compile"><code class="xref py function docutils literal">re.compile</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
-<p><a class="reference internal" href="re.html#py:class:re.pattern"><code class="xref py class docutils literal">re.Pattern</code></a> supports <code>[]</code> to indicate a Unicode (str) or bytes pattern.
+<p><a class="reference internal" href="re.html#py:class:re.Pattern"><code class="xref py class docutils literal">re.Pattern</code></a> supports <code>[]</code> to indicate a Unicode (str) or bytes pattern.
 See <a href="stdtypes.html#types-genericalias">Generic Alias Type</a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.pattern.search"><code class="sig-name">Pattern.search(string[, pos[, endpos]])</code></dt>
+  <dt id="py:method:re.Pattern.search"><code class="sig-name">Pattern.search(string[, pos[, endpos]])</code></dt>
   <dd><p>Scan through <em>string</em> looking for the first location where this regular
-expression produces a match, and return a corresponding <a class="reference internal" href="re.html#py:class:re.match"><code class="xref py class docutils literal">Match</code></a>.
+expression produces a match, and return a corresponding <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a>.
 Return <code>None</code> if no position in the string matches the pattern; note that
 this is different from finding a zero-length match at some point in the string.</p>
 <p>The optional second parameter <em>pos</em> gives an index in the string where the
@@ -1738,13 +1738,13 @@ expression object, <code>rx.search(string, 0, 50)</code> is equivalent to
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.pattern.match"><code class="sig-name">Pattern.match(string[, pos[, endpos]])</code></dt>
+  <dt id="py:method:re.Pattern.match"><code class="sig-name">Pattern.match(string[, pos[, endpos]])</code></dt>
   <dd><p>If zero or more characters at the <em>beginning</em> of <em>string</em> match this regular
-expression, return a corresponding <a class="reference internal" href="re.html#py:class:re.match"><code class="xref py class docutils literal">Match</code></a>. Return <code>None</code> if the
+expression, return a corresponding <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a>. Return <code>None</code> if the
 string does not match the pattern; note that this is different from a
 zero-length match.</p>
 <p>The optional <em>pos</em> and <em>endpos</em> parameters have the same meaning as for the
-<a class="reference internal" href="re.html#py:method:re.pattern.search"><code class="xref py method docutils literal">search</code></a> method. :</p>
+<a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search</code></a> method. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pattern</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">re</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">compile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">o<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pattern</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">match</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">dog<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>      <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> No match as &quot;o&quot; is not at the start of &quot;dog&quot;.
@@ -1753,16 +1753,16 @@ zero-length match.</p>
 </span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">re</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">Match</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">object</span></span><span class="hl-punctuation hl-terminator hl-statement hl-python">;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">span</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">match</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">o<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
 <p>If you want to locate a match anywhere in <em>string</em>, use
-<a class="reference internal" href="re.html#py:method:re.pattern.search"><code class="xref py method docutils literal">search</code></a> instead (see also <a href="re.html#search-vs-match">search() vs. match()</a>).</p>
+<a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search</code></a> instead (see also <a href="re.html#search-vs-match">search() vs. match()</a>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.pattern.fullmatch"><code class="sig-name">Pattern.fullmatch(string[, pos[, endpos]])</code></dt>
+  <dt id="py:method:re.Pattern.fullmatch"><code class="sig-name">Pattern.fullmatch(string[, pos[, endpos]])</code></dt>
   <dd><p>If the whole <em>string</em> matches this regular expression, return a corresponding
-<a class="reference internal" href="re.html#py:class:re.match"><code class="xref py class docutils literal">Match</code></a>.  Return <code>None</code> if the string does not match the pattern;
+<a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a>.  Return <code>None</code> if the string does not match the pattern;
 note that this is different from a zero-length match.</p>
 <p>The optional <em>pos</em> and <em>endpos</em> parameters have the same meaning as for the
-<a class="reference internal" href="re.html#py:method:re.pattern.search"><code class="xref py method docutils literal">search</code></a> method. :</p>
+<a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search</code></a> method. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pattern</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">re</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">compile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">o[gh]<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pattern</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fullmatch</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">dog<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>      <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> No match as &quot;o&quot; is not at the start of &quot;dog&quot;.
@@ -1778,55 +1778,55 @@ note that this is different from a zero-length match.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.pattern.split"><code class="sig-name">Pattern.split(string, maxsplit=0)</code></dt>
+  <dt id="py:method:re.Pattern.split"><code class="sig-name">Pattern.split(string, maxsplit=0)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="re.html#py:function:re.split"><code class="xref py function docutils literal">split</code></a> function, using the compiled pattern.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.pattern.findall"><code class="sig-name">Pattern.findall(string[, pos[, endpos]])</code></dt>
+  <dt id="py:method:re.Pattern.findall"><code class="sig-name">Pattern.findall(string[, pos[, endpos]])</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="re.html#py:function:re.findall"><code class="xref py function docutils literal">findall</code></a> function, using the compiled pattern, but
 also accepts optional <em>pos</em> and <em>endpos</em> parameters that limit the search
-region like for <a class="reference internal" href="re.html#py:method:re.pattern.search"><code class="xref py method docutils literal">search</code></a>.</p>
+region like for <a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.pattern.finditer"><code class="sig-name">Pattern.finditer(string[, pos[, endpos]])</code></dt>
+  <dt id="py:method:re.Pattern.finditer"><code class="sig-name">Pattern.finditer(string[, pos[, endpos]])</code></dt>
   <dd><p>Similar to the <a class="reference internal" href="re.html#py:function:re.finditer"><code class="xref py function docutils literal">finditer</code></a> function, using the compiled pattern, but
 also accepts optional <em>pos</em> and <em>endpos</em> parameters that limit the search
-region like for <a class="reference internal" href="re.html#py:method:re.pattern.search"><code class="xref py method docutils literal">search</code></a>.</p>
+region like for <a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.pattern.sub"><code class="sig-name">Pattern.sub(repl, string, count=0)</code></dt>
+  <dt id="py:method:re.Pattern.sub"><code class="sig-name">Pattern.sub(repl, string, count=0)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="re.html#py:function:re.sub"><code class="xref py function docutils literal">sub</code></a> function, using the compiled pattern.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.pattern.subn"><code class="sig-name">Pattern.subn(repl, string, count=0)</code></dt>
+  <dt id="py:method:re.Pattern.subn"><code class="sig-name">Pattern.subn(repl, string, count=0)</code></dt>
   <dd><p>Identical to the <a class="reference internal" href="re.html#py:function:re.subn"><code class="xref py function docutils literal">subn</code></a> function, using the compiled pattern.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.pattern.flags"><code class="sig-name">Pattern.flags</code></dt>
+  <dt id="py:attribute:re.Pattern.flags"><code class="sig-name">Pattern.flags</code></dt>
   <dd><p>The regex matching flags.  This is a combination of the flags given to
 <a class="reference internal" href="re.html#py:function:re.compile"><code class="xref py function docutils literal">compile</code></a>, any <code>(?...)</code> inline flags in the pattern, and implicit
-flags such as <a class="reference internal" href="re.html#py:data:re.unicode"><code class="xref py data docutils literal">UNICODE</code></a> if the pattern is a Unicode string.</p>
+flags such as <a class="reference internal" href="re.html#py:data:re.UNICODE"><code class="xref py data docutils literal">UNICODE</code></a> if the pattern is a Unicode string.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.pattern.groups"><code class="sig-name">Pattern.groups</code></dt>
+  <dt id="py:attribute:re.Pattern.groups"><code class="sig-name">Pattern.groups</code></dt>
   <dd><p>The number of capturing groups in the pattern.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.pattern.groupindex"><code class="sig-name">Pattern.groupindex</code></dt>
+  <dt id="py:attribute:re.Pattern.groupindex"><code class="sig-name">Pattern.groupindex</code></dt>
   <dd><p>A dictionary mapping any symbolic group names defined by <code>(?P&lt;id&gt;)</code> to group
 numbers.  The dictionary is empty if no symbolic groups were used in the
 pattern.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.pattern.pattern"><code class="sig-name">Pattern.pattern</code></dt>
+  <dt id="py:attribute:re.Pattern.pattern"><code class="sig-name">Pattern.pattern</code></dt>
   <dd><p>The pattern string from which the pattern object was compiled.</p>
 </dd>
 </dl>
@@ -1838,7 +1838,7 @@ regular expression objects are considered atomic.</p>
 <a id="match-objects"></a>
 <h2 id="match-objects">Match Objects</h2>
 <p>Match objects always have a boolean value of <code>True</code>.
-Since <a class="reference internal" href="re.html#py:method:re.pattern.match"><code class="xref py method docutils literal">match</code></a> and <a class="reference internal" href="re.html#py:method:re.pattern.search"><code class="xref py method docutils literal">search</code></a> return <code>None</code>
+Since <a class="reference internal" href="re.html#py:method:re.Pattern.match"><code class="xref py method docutils literal">match</code></a> and <a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search</code></a> return <code>None</code>
 when there is no match, you can test whether there was a match with a simple
 <code>if</code> statement:</p>
 <div class="highlight hl-code"><pre>
@@ -1846,19 +1846,19 @@ when there is no match, you can test whether there was a match with a simple
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">match</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">process</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">match</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <dl class="py class">
-  <dt id="py:class:re.match"><em class="property">class</em> <code class="sig-name">Match</code></dt>
+  <dt id="py:class:re.Match"><em class="property">class</em> <code class="sig-name">Match</code></dt>
   <dd><p>Match object returned by successful <code>match</code>es and <code>search</code>es.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
-<p><a class="reference internal" href="re.html#py:class:re.match"><code class="xref py class docutils literal">re.Match</code></a> supports <code>[]</code> to indicate a Unicode (str) or bytes match.
+<p><a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">re.Match</code></a> supports <code>[]</code> to indicate a Unicode (str) or bytes match.
 See <a href="stdtypes.html#types-genericalias">Generic Alias Type</a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.match.expand"><code class="sig-name">Match.expand(template)</code></dt>
+  <dt id="py:method:re.Match.expand"><code class="sig-name">Match.expand(template)</code></dt>
   <dd><p>Return the string obtained by doing backslash substitution on the template
-string <em>template</em>, as done by the <a class="reference internal" href="re.html#py:method:re.pattern.sub"><code class="xref py method docutils literal">sub</code></a> method.
+string <em>template</em>, as done by the <a class="reference internal" href="re.html#py:method:re.Pattern.sub"><code class="xref py method docutils literal">sub</code></a> method.
 Escapes such as <code>\n</code> are converted to the appropriate characters,
 and numeric backreferences (<code>\1</code>, <code>\2</code>) and named backreferences
 (<code>\g&lt;1&gt;</code>, <code>\g&lt;name&gt;</code>) are replaced by the contents of the
@@ -1871,7 +1871,7 @@ replaced by the entire match.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.match.group"><code class="sig-name">Match.group([group1, ...])</code></dt>
+  <dt id="py:method:re.Match.group"><code class="sig-name">Match.group([group1, ...])</code></dt>
   <dd><p>Returns one or more subgroups of the match.  If there is a single argument, the
 result is a single string; if there are multiple arguments, the result is a
 tuple with one item per argument. Without arguments, <em>group1</em> defaults to zero
@@ -1879,7 +1879,7 @@ tuple with one item per argument. Without arguments, <em>group1</em> defaults to
 return value is the entire matching string; if it is in the inclusive range
 [1..99], it is the string matching the corresponding parenthesized group.  If a
 group number is negative or larger than the number of groups defined in the
-pattern, an <a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a> exception is raised. If a group is contained in a
+pattern, an <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> exception is raised. If a group is contained in a
 part of the pattern that did not match, the corresponding result is <code>None</code>.
 If a group is contained in a part of the pattern that matched multiple times,
 the last match is returned. :</p>
@@ -1899,7 +1899,7 @@ the last match is returned. :</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Isaac<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Newton<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span></pre></div>
 <p>If the regular expression uses the <code>(?P&lt;name&gt;...)</code> syntax, the <em>groupN</em>
 arguments may also be strings identifying groups by their group name.  If a
-string argument is not used as a group name in the pattern, an <a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a>
+string argument is not used as a group name in the pattern, an <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a>
 exception is raised.</p>
 <p>A moderately complicated example:</p>
 <div class="highlight hl-code"><pre>
@@ -1924,7 +1924,7 @@ exception is raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.match.__getitem__"><code class="sig-name">Match.__getitem__(g)</code></dt>
+  <dt id="py:method:re.Match.__getitem__"><code class="sig-name">Match.__getitem__(g)</code></dt>
   <dd><p>This is identical to <code>m.group(g)</code>.  This allows easier access to
 an individual group from a match:</p>
 <div class="highlight hl-code"><pre>
@@ -1951,7 +1951,7 @@ an individual group from a match:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.match.groups"><code class="sig-name">Match.groups(default=None)</code></dt>
+  <dt id="py:method:re.Match.groups"><code class="sig-name">Match.groups(default=None)</code></dt>
   <dd><p>Return a tuple containing all the subgroups of the match, from 1 up to however
 many groups are in the pattern.  The <em>default</em> argument is used for groups that
 did not participate in the match; it defaults to <code>None</code>.</p>
@@ -1974,7 +1974,7 @@ the <em>default</em> argument is given:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.match.groupdict"><code class="sig-name">Match.groupdict(default=None)</code></dt>
+  <dt id="py:method:re.Match.groupdict"><code class="sig-name">Match.groupdict(default=None)</code></dt>
   <dd><p>Return a dictionary containing all the <em>named</em> subgroups of the match, keyed by
 the subgroup name.  The <em>default</em> argument is used for groups that did not
 participate in the match; it defaults to <code>None</code>.  For example:</p>
@@ -1985,8 +1985,8 @@ participate in the match; it defaults to <code>None</code>.  For example:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.match.start"><code class="sig-name">Match.start([group])</code></dt>
-  <dt id="py:method:re.match.end"><code class="sig-name">Match.end([group])</code></dt>
+  <dt id="py:method:re.Match.start"><code class="sig-name">Match.start([group])</code></dt>
+  <dt id="py:method:re.Match.end"><code class="sig-name">Match.end([group])</code></dt>
   <dd><p>Return the indices of the start and end of the substring matched by <em>group</em>;
 <em>group</em> defaults to zero (meaning the whole matched substring). Return <code>-1</code> if
 <em>group</em> exists but did not contribute to the match.  For a match object <em>m</em>, and
@@ -1997,7 +1997,7 @@ a group <em>g</em> that did contribute to the match, the substring matched by gr
 <p>Note that <code>m.start(group)</code> will equal <code>m.end(group)</code> if <em>group</em> matched a
 null string.  For example, after <code>m = re.search('b(c?)', 'cba')</code>,
 <code>m.start(0)</code> is 1, <code>m.end(0)</code> is 2, <code>m.start(1)</code> and <code>m.end(1)</code> are both
-2, and <code>m.start(2)</code> raises an <a class="reference internal" href="exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a> exception.</p>
+2, and <code>m.start(2)</code> raises an <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> exception.</p>
 <p>An example that will remove <em>remove_this</em> from email addresses:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">email</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">tony@tiremove_thisger.net<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span>
@@ -2007,28 +2007,28 @@ null string.  For example, after <code>m = re.search('b(c?)', 'cba')</code>,
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:re.match.span"><code class="sig-name">Match.span([group])</code></dt>
+  <dt id="py:method:re.Match.span"><code class="sig-name">Match.span([group])</code></dt>
   <dd><p>For a match <em>m</em>, return the 2-tuple <code>(m.start(group), m.end(group))</code>. Note
 that if <em>group</em> did not contribute to the match, this is <code>(-1, -1)</code>.
 <em>group</em> defaults to zero, the entire match.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.match.pos"><code class="sig-name">Match.pos</code></dt>
-  <dd><p>The value of <em>pos</em> which was passed to the <a class="reference internal" href="re.html#py:method:re.pattern.search"><code class="xref py method docutils literal">search</code></a> or
-<a class="reference internal" href="re.html#py:method:re.pattern.match"><code class="xref py method docutils literal">match</code></a> method of a <a href="re.html#re-objects">regex object</a>.  This is
+  <dt id="py:attribute:re.Match.pos"><code class="sig-name">Match.pos</code></dt>
+  <dd><p>The value of <em>pos</em> which was passed to the <a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search</code></a> or
+<a class="reference internal" href="re.html#py:method:re.Pattern.match"><code class="xref py method docutils literal">match</code></a> method of a <a href="re.html#re-objects">regex object</a>.  This is
 the index into the string at which the RE engine started looking for a match.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.match.endpos"><code class="sig-name">Match.endpos</code></dt>
-  <dd><p>The value of <em>endpos</em> which was passed to the <a class="reference internal" href="re.html#py:method:re.pattern.search"><code class="xref py method docutils literal">search</code></a> or
-<a class="reference internal" href="re.html#py:method:re.pattern.match"><code class="xref py method docutils literal">match</code></a> method of a <a href="re.html#re-objects">regex object</a>.  This is
+  <dt id="py:attribute:re.Match.endpos"><code class="sig-name">Match.endpos</code></dt>
+  <dd><p>The value of <em>endpos</em> which was passed to the <a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search</code></a> or
+<a class="reference internal" href="re.html#py:method:re.Pattern.match"><code class="xref py method docutils literal">match</code></a> method of a <a href="re.html#re-objects">regex object</a>.  This is
 the index into the string beyond which the RE engine will not go.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.match.lastindex"><code class="sig-name">Match.lastindex</code></dt>
+  <dt id="py:attribute:re.Match.lastindex"><code class="sig-name">Match.lastindex</code></dt>
   <dd><p>The integer index of the last matched capturing group, or <code>None</code> if no group
 was matched at all. For example, the expressions <code>(a)b</code>, <code>((a)(b))</code>, and
 <code>((ab))</code> will have <code>lastindex == 1</code> if applied to the string <code>'ab'</code>, while
@@ -2037,20 +2037,20 @@ string.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.match.lastgroup"><code class="sig-name">Match.lastgroup</code></dt>
+  <dt id="py:attribute:re.Match.lastgroup"><code class="sig-name">Match.lastgroup</code></dt>
   <dd><p>The name of the last matched capturing group, or <code>None</code> if the group didn't
 have a name, or if no group was matched at all.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.match.re"><code class="sig-name">Match.re</code></dt>
-  <dd><p>The <a href="re.html#re-objects">regular expression object</a> whose <a class="reference internal" href="re.html#py:method:re.pattern.match"><code class="xref py method docutils literal">match</code></a> or
-<a class="reference internal" href="re.html#py:method:re.pattern.search"><code class="xref py method docutils literal">search</code></a> method produced this match instance.</p>
+  <dt id="py:attribute:re.Match.re"><code class="sig-name">Match.re</code></dt>
+  <dd><p>The <a href="re.html#re-objects">regular expression object</a> whose <a class="reference internal" href="re.html#py:method:re.Pattern.match"><code class="xref py method docutils literal">match</code></a> or
+<a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search</code></a> method produced this match instance.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:re.match.string"><code class="sig-name">Match.string</code></dt>
-  <dd><p>The string passed to <a class="reference internal" href="re.html#py:method:re.pattern.match"><code class="xref py method docutils literal">match</code></a> or <a class="reference internal" href="re.html#py:method:re.pattern.search"><code class="xref py method docutils literal">search</code></a>.</p>
+  <dt id="py:attribute:re.Match.string"><code class="sig-name">Match.string</code></dt>
+  <dd><p>The string passed to <a class="reference internal" href="re.html#py:method:re.Pattern.match"><code class="xref py method docutils literal">match</code></a> or <a class="reference internal" href="re.html#py:method:re.Pattern.search"><code class="xref py method docutils literal">search</code></a>.</p>
 </dd>
 </dl>
 <div class="versionchanged">
@@ -2098,7 +2098,7 @@ To match this with a regular expression, one could use backreferences as such:</
 </span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">&lt;Match: &#39;354aa&#39;, groups=(&#39;a&#39;,)&gt;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span></pre></div>
 <p>To find out what card the pair consists of, one could use the
-<a class="reference internal" href="re.html#py:method:re.match.group"><code class="xref py method docutils literal">group</code></a> method of the match object in the following manner:</p>
+<a class="reference internal" href="re.html#py:method:re.Match.group"><code class="xref py method docutils literal">group</code></a> method of the match object in the following manner:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pair</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">re</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">compile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">r</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-source hl-regexp hl-python"><span class="hl-constant hl-character hl-character-class hl-regexp">.</span><span class="hl-keyword hl-operator hl-quantifier hl-regexp">*</span><span class="hl-meta hl-group hl-regexp"><span class="hl-punctuation hl-definition hl-group hl-begin hl-regexp">(</span><span class="hl-constant hl-character hl-character-class hl-regexp">.</span><span class="hl-punctuation hl-definition hl-group hl-end hl-regexp">)</span></span><span class="hl-constant hl-character hl-character-class hl-regexp">.</span><span class="hl-keyword hl-operator hl-quantifier hl-regexp">*</span><span class="hl-keyword hl-other hl-back-reference hl-regexp">\1</span></span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pair</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">match</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">717ak<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">group</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -2235,7 +2235,7 @@ restrict the match at the beginning of the string:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">re</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">search</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">^a<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">abcdef<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Match
 </span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">re</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">Match</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">object</span></span><span class="hl-punctuation hl-terminator hl-statement hl-python">;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">span</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">match</span></span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">a<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
-<p>Note however that in <a class="reference internal" href="re.html#py:data:re.multiline"><code class="xref py data docutils literal">MULTILINE</code></a> mode <a class="reference internal" href="re.html#py:function:re.match"><code class="xref py function docutils literal">match</code></a> only matches at the
+<p>Note however that in <a class="reference internal" href="re.html#py:data:re.MULTILINE"><code class="xref py data docutils literal">MULTILINE</code></a> mode <a class="reference internal" href="re.html#py:function:re.match"><code class="xref py function docutils literal">match</code></a> only matches at the
 beginning of the string, whereas using <a class="reference internal" href="re.html#py:function:re.search"><code class="xref py function docutils literal">search</code></a> with a regular expression
 beginning with <code>'^'</code> will match at the beginning of each line. :</p>
 <div class="highlight hl-code"><pre>
@@ -2313,7 +2313,7 @@ the following manner:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">carefully<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">quickly<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
 <h3 id="finding-all-adverbs-and-their-positions">Finding all Adverbs and their Positions</h3>
 <p>If one wants more information about all matches of a pattern than the matched
-text, <a class="reference internal" href="re.html#py:function:re.finditer"><code class="xref py function docutils literal">finditer</code></a> is useful as it provides <a class="reference internal" href="re.html#py:class:re.match"><code class="xref py class docutils literal">Match</code></a> objects
+text, <a class="reference internal" href="re.html#py:function:re.finditer"><code class="xref py function docutils literal">finditer</code></a> is useful as it provides <a class="reference internal" href="re.html#py:class:re.Match"><code class="xref py class docutils literal">Match</code></a> objects
 instead of strings.  Continuing with the previous example, if a writer wanted
 to find all of the adverbs <em>and their positions</em> in some text, they would use
 <a class="reference internal" href="re.html#py:function:re.finditer"><code class="xref py function docutils literal">finditer</code></a> in the following manner:</p>

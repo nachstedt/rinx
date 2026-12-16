@@ -357,9 +357,9 @@ instead, it creates a coroutine object:</p>
 as coroutine.
 That can be confusing!
 In this article, coroutine specifically refers to a coroutine object, or more
-precisely, an instance of <a class="reference internal" href="../library/types.html#py:data:types.coroutinetype"><code class="xref py data docutils literal">types.CoroutineType</code></a> (native coroutine).
+precisely, an instance of <a class="reference internal" href="../library/types.html#py:data:types.CoroutineType"><code class="xref py data docutils literal">types.CoroutineType</code></a> (native coroutine).
 Note that coroutines can also exist as instances of
-<a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.coroutine"><code class="xref py class docutils literal">collections.abc.Coroutine</code></a> – a distinction that matters for type
+<a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.Coroutine"><code class="xref py class docutils literal">collections.abc.Coroutine</code></a> – a distinction that matters for type
 checking.</p>
 <p>A coroutine represents the function's body or logic.
 A coroutine has to be explicitly started; again, merely creating the coroutine
@@ -626,8 +626,8 @@ In this case, that's back to <code>... = coroutine.send(None)</code> on line 16.
 <p>The coroutine is resumed via the <code>coroutine.send(42)</code> call on line 21.
 The coroutine picks back up from where it <code>yield</code>ed (or paused) on line 3
 and executes the remaining statements in its body.
-When a coroutine finishes, it raises a <a class="reference internal" href="../library/exceptions.html#py:exception:stopiteration"><code class="xref py exception docutils literal">StopIteration</code></a> exception with the
-return value attached in the <a class="reference internal" href="../library/exceptions.html#py:attribute:stopiteration.value"><code class="xref py attribute docutils literal">value</code></a> attribute.</p>
+When a coroutine finishes, it raises a <a class="reference internal" href="../library/exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a> exception with the
+return value attached in the <a class="reference internal" href="../library/exceptions.html#py:attribute:StopIteration.value"><code class="xref py attribute docutils literal">value</code></a> attribute.</p>
 <p>That snippet produces this output:</p>
 <div class="highlight-none notranslate">
 <div class="highlight hl-code"><pre>
@@ -670,7 +670,7 @@ Another is its result, which is set when the state transitions to done.
 Unlike a coroutine, a future does not represent the actual computation to be
 done; instead, it represents the status and result of that computation, kind of
 like a status light (red, yellow, or green) or indicator.</p>
-<p><a class="reference internal" href="../library/asyncio-task.html#py:class:asyncio.task"><code class="xref py class docutils literal">asyncio.Task</code></a> subclasses <a class="reference internal" href="../library/asyncio-future.html#py:class:asyncio.future"><code class="xref py class docutils literal">asyncio.Future</code></a> in order to gain
+<p><a class="reference internal" href="../library/asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">asyncio.Task</code></a> subclasses <a class="reference internal" href="../library/asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">asyncio.Future</code></a> in order to gain
 these various capabilities.
 The prior section said tasks store a list of callbacks, which wasn't entirely
 accurate.
@@ -717,7 +717,7 @@ preventing other tasks from running.</p>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">gather</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">work_tasks</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Below, we use a future to enable custom control over when that task will be
 marked as done.
-If <a class="reference internal" href="../library/asyncio-future.html#py:method:asyncio.future.set_result"><code class="xref py method docutils literal">future.set_result()</code></a> (the method
+If <a class="reference internal" href="../library/asyncio-future.html#py:method:asyncio.Future.set_result"><code class="xref py method docutils literal">future.set_result()</code></a> (the method
 responsible for marking that future as done) is never called, then this task
 will never finish.
 We've also enlisted the help of another task, which we'll see in a moment, that

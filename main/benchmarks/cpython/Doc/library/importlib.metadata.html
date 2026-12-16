@@ -482,8 +482,8 @@ collection of <a href="importlib.metadata.html#entry-points">EntryPoint</a> obje
 <a href="importlib.metadata.html#files">constituent files</a>, and get a list of the distribution's
 <a href="importlib.metadata.html#requirements">Distribution requirements</a>.</p>
 <dl class="py exception">
-  <dt id="py:exception:importlib.metadata.packagenotfounderror"><em class="property">exception</em> <code class="sig-name">PackageNotFoundError</code></dt>
-  <dd><p>Subclass of <a class="reference internal" href="exceptions.html#py:exception:modulenotfounderror"><code class="xref py class docutils literal">ModuleNotFoundError</code></a> raised by several functions in this
+  <dt id="py:exception:importlib.metadata.PackageNotFoundError"><em class="property">exception</em> <code class="sig-name">PackageNotFoundError</code></dt>
+  <dd><p>Subclass of <a class="reference internal" href="exceptions.html#py:exception:ModuleNotFoundError"><code class="xref py class docutils literal">ModuleNotFoundError</code></a> raised by several functions in this
 module when queried for a distribution package which is not installed in the
 current Python environment.</p>
 </dd>
@@ -494,7 +494,7 @@ current Python environment.</p>
 <h3 id="entry-points">Entry points</h3>
 <dl class="py function">
   <dt id="py:function:importlib.metadata.entry_points"><code class="sig-name">entry_points(**select_params)</code></dt>
-  <dd><p>Returns a <a class="reference internal" href="importlib.metadata.html#py:class:importlib.metadata.entrypoints"><code class="xref py class docutils literal">EntryPoints</code></a> instance describing entry points for the
+  <dd><p>Returns a <a class="reference internal" href="importlib.metadata.html#py:class:importlib.metadata.EntryPoints"><code class="xref py class docutils literal">EntryPoints</code></a> instance describing entry points for the
 current environment. Any given keyword parameters are passed to the
 <code class="xref py method docutils literal">select</code> method for comparison to the attributes of
 the individual entry point definitions.</p>
@@ -504,7 +504,7 @@ instances do not currently compare equal, even if they have the same attributes)
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:importlib.metadata.entrypoints"><em class="property">class</em> <code class="sig-name">EntryPoints</code></dt>
+  <dt id="py:class:importlib.metadata.EntryPoints"><em class="property">class</em> <code class="sig-name">EntryPoints</code></dt>
   <dd><p>Details of a collection of installed entry points.</p>
 <p>Also provides a <code>.groups</code> attribute that reports all identified entry
 point groups, and a <code>.names</code> attribute that reports all identified entry
@@ -512,7 +512,7 @@ point names.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:importlib.metadata.entrypoint"><em class="property">class</em> <code class="sig-name">EntryPoint</code></dt>
+  <dt id="py:class:importlib.metadata.EntryPoint"><em class="property">class</em> <code class="sig-name">EntryPoint</code></dt>
   <dd><p>Details of an installed entry point.</p>
 <p>Each <code class="xref py class docutils literal">EntryPoint</code> instance has <code>.name</code>, <code>.group</code>, and <code>.value</code>
 attributes and a <code>.load()</code> method to resolve the value. There are also
@@ -594,13 +594,13 @@ for compatibility options.</p>
 <dl class="py function">
   <dt id="py:function:importlib.metadata.metadata"><code class="sig-name">metadata(distribution_name)</code></dt>
   <dd><p>Return the distribution metadata corresponding to the named
-distribution package as a <a class="reference internal" href="importlib.metadata.html#py:class:importlib.metadata.packagemetadata"><code class="xref py class docutils literal">PackageMetadata</code></a> instance.</p>
-<p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.packagenotfounderror"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
+distribution package as a <a class="reference internal" href="importlib.metadata.html#py:class:importlib.metadata.PackageMetadata"><code class="xref py class docutils literal">PackageMetadata</code></a> instance.</p>
+<p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.PackageNotFoundError"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
 package is not installed in the current Python environment.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:importlib.metadata.packagemetadata"><em class="property">class</em> <code class="sig-name">PackageMetadata</code></dt>
+  <dt id="py:class:importlib.metadata.PackageMetadata"><em class="property">class</em> <code class="sig-name">PackageMetadata</code></dt>
   <dd><p>A concrete implementation of the
 <a href="https://importlib-metadata.readthedocs.io/en/latest/api.html#importlib_metadata.PackageMetadata">PackageMetadata protocol</a>.</p>
 <p>In addition to providing the defined protocol methods and attributes, subscripting
@@ -617,7 +617,7 @@ the values are returned unparsed from the distribution metadata:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">wheel_metadata</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Requires-Python<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> doctest: +SKIP
 </span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">&gt;=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
-<p><a class="reference internal" href="importlib.metadata.html#py:class:importlib.metadata.packagemetadata"><code class="xref py class docutils literal">PackageMetadata</code></a> also presents a <code class="xref py attribute docutils literal">json</code> attribute that returns
+<p><a class="reference internal" href="importlib.metadata.html#py:class:importlib.metadata.PackageMetadata"><code class="xref py class docutils literal">PackageMetadata</code></a> also presents a <code class="xref py attribute docutils literal">json</code> attribute that returns
 all the metadata in a JSON-compatible form per :PEP:`566`:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">wheel_metadata</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">json</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">requires_python<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span>
@@ -637,7 +637,7 @@ through the payload. Line continuation characters have been removed.</p>
   <dd><p>Return the installed distribution package
 <a href="https://packaging.python.org/en/latest/specifications/core-metadata/#version">version</a>
 for the named distribution package.</p>
-<p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.packagenotfounderror"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
+<p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.PackageNotFoundError"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
 package is not installed in the current Python environment.</p>
 </dd>
 </dl>
@@ -654,16 +654,16 @@ number, as a string:</p>
   <dt id="py:function:importlib.metadata.files"><code class="sig-name">files(distribution_name)</code></dt>
   <dd><p>Return the full set of files contained within the named
 distribution package.</p>
-<p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.packagenotfounderror"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
+<p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.PackageNotFoundError"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
 package is not installed in the current Python environment.</p>
-<p>Returns <a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a> if the distribution is found but the installation
+<p>Returns <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> if the distribution is found but the installation
 database records reporting the files associated with the distribution package
 are missing.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:importlib.metadata.packagepath"><em class="property">class</em> <code class="sig-name">PackagePath</code></dt>
-  <dd><p>A <a class="reference internal" href="pathlib.html#py:class:pathlib.purepath"><code class="xref py class docutils literal">pathlib.PurePath</code></a> derived object with additional <code>dist</code>,
+  <dt id="py:class:importlib.metadata.PackagePath"><em class="property">class</em> <code class="sig-name">PackagePath</code></dt>
+  <dd><p>A <a class="reference internal" href="pathlib.html#py:class:pathlib.PurePath"><code class="xref py class docutils literal">pathlib.PurePath</code></a> derived object with additional <code>dist</code>,
 <code>size</code>, and <code>hash</code> properties corresponding to the distribution
 package's installation metadata for that file.</p>
 </dd>
@@ -671,7 +671,7 @@ package's installation metadata for that file.</p>
 <p>The <code class="xref py function docutils literal">files</code> function takes a
 <a href="https://packaging.python.org/en/latest/glossary/#term-Distribution-Package">Distribution Package</a>
 name and returns all of the files installed by this distribution. Each file is reported
-as a <a class="reference internal" href="importlib.metadata.html#py:class:importlib.metadata.packagepath"><code class="xref py class docutils literal">PackagePath</code></a> instance. For example:</p>
+as a <a class="reference internal" href="importlib.metadata.html#py:class:importlib.metadata.PackagePath"><code class="xref py class docutils literal">PackagePath</code></a> instance. For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">util</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span> <span class="hl-meta hl-expression hl-generator hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-generator hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">p</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">files</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">wheel<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">util.py<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">str</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> doctest: +SKIP
 </span></span>
@@ -706,7 +706,7 @@ path to the file:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PosixPath</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/home/gustav/example/lib/site-packages/wheel/util.py<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>In the case where the metadata file listing files
 (<code>RECORD</code> or <code>SOURCES.txt</code>) is missing, <code class="xref py function docutils literal">files</code> will
-return <a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a>. The caller may wish to wrap calls to
+return <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>. The caller may wish to wrap calls to
 <code class="xref py function docutils literal">files</code> in <a href="https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.always_iterable">always_iterable</a>
 or otherwise guard against this condition if the target
 distribution is not known to have the metadata present.</p>
@@ -716,7 +716,7 @@ distribution is not known to have the metadata present.</p>
   <dt id="py:function:importlib.metadata.requires"><code class="sig-name">requires(distribution_name)</code></dt>
   <dd><p>Return the declared dependency specifiers for the named
 distribution package.</p>
-<p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.packagenotfounderror"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
+<p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.PackageNotFoundError"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
 package is not installed in the current Python environment.</p>
 </dd>
 </dl>
@@ -756,14 +756,14 @@ function is not reliable with such installs.</p>
 <h2 id="distributions">Distributions</h2>
 <dl class="py function">
   <dt id="py:function:importlib.metadata.distribution"><code class="sig-name">distribution(distribution_name)</code></dt>
-  <dd><p>Return a <a class="reference internal" href="importlib.metadata.html#py:class:importlib.metadata.distribution"><code class="xref py class docutils literal">Distribution</code></a> instance describing the named
+  <dd><p>Return a <a class="reference internal" href="importlib.metadata.html#py:class:importlib.metadata.Distribution"><code class="xref py class docutils literal">Distribution</code></a> instance describing the named
 distribution package.</p>
-<p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.packagenotfounderror"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
+<p>Raises <a class="reference internal" href="importlib.metadata.html#py:exception:importlib.metadata.PackageNotFoundError"><code class="xref py exception docutils literal">PackageNotFoundError</code></a> if the named distribution
 package is not installed in the current Python environment.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:importlib.metadata.distribution"><em class="property">class</em> <code class="sig-name">Distribution</code></dt>
+  <dt id="py:class:importlib.metadata.Distribution"><em class="property">class</em> <code class="sig-name">Distribution</code></dt>
   <dd><p>Details of an installed distribution package.</p>
 <p>Note: different <code class="xref py class docutils literal">Distribution</code> instances do not currently compare
 equal, even if they relate to the same installed distribution and
@@ -817,7 +817,7 @@ This metadata finder search defaults to <code>sys.path</code>, but varies slight
 <ul>
 <li><p><code>importlib.metadata</code> does not honor <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> objects on <code>sys.path</code>.</p>
 </li>
-<li><p><code>importlib.metadata</code> will incidentally honor <a class="reference internal" href="pathlib.html#py:class:pathlib.path"><code class="xref py class docutils literal">pathlib.Path</code></a> objects on <code>sys.path</code> even though such values will be ignored for imports.</p>
+<li><p><code>importlib.metadata</code> will incidentally honor <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">pathlib.Path</code></a> objects on <code>sys.path</code> even though such values will be ignored for imports.</p>
 </li>
 </ul>
 <h2 id="implementing-custom-providers">Implementing Custom Providers</h2>
@@ -836,7 +836,7 @@ system <a href="../reference/import.html#finders-and-loaders">finders</a>. To fi
 <a class="reference internal" href="sys.html#py:data:sys.meta_path"><code class="xref py data docutils literal">sys.meta_path</code></a>.</p>
 <p>The implementation has hooks integrated into the <code>PathFinder</code>,
 serving metadata for distribution packages found on the file system.</p>
-<p>The abstract class <a class="reference internal" href="importlib.html#py:class:importlib.abc.metapathfinder"><code class="xref py class docutils literal">importlib.abc.MetaPathFinder</code></a> defines the
+<p>The abstract class <a class="reference internal" href="importlib.html#py:class:importlib.abc.MetaPathFinder"><code class="xref py class docutils literal">importlib.abc.MetaPathFinder</code></a> defines the
 interface expected of finders by Python's import system.
 <code>importlib.metadata</code> extends this protocol by looking for an optional
 <code>find_distributions</code> callable on the finders from

@@ -409,22 +409,22 @@ semantics.</p>
 on <a href="https://importlib-resources.readthedocs.io/en/latest/using.html">using importlib.resources</a> and
 <a href="https://importlib-resources.readthedocs.io/en/latest/migration.html">migrating from pkg_resources to importlib.resources</a>.</p>
 </div>
-<p><a class="reference internal" href="importlib.html#py:class:importlib.abc.loader"><code class="xref py class docutils literal">Loaders</code></a> that wish to support resource reading should implement a
+<p><a class="reference internal" href="importlib.html#py:class:importlib.abc.Loader"><code class="xref py class docutils literal">Loaders</code></a> that wish to support resource reading should implement a
 <code>get_resource_reader(fullname)</code> method as specified by
-<a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.resourcereader"><code class="xref py class docutils literal">importlib.resources.abc.ResourceReader</code></a>.</p>
+<a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.ResourceReader"><code class="xref py class docutils literal">importlib.resources.abc.ResourceReader</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:importlib.resources.anchor"><em class="property">class</em> <code class="sig-name">Anchor</code></dt>
-  <dd><p>Represents an anchor for resources, either a <a class="reference internal" href="types.html#py:class:types.moduletype"><code class="xref py class docutils literal">module object</code></a> or a module name as a string. Defined as
+  <dt id="py:class:importlib.resources.Anchor"><em class="property">class</em> <code class="sig-name">Anchor</code></dt>
+  <dd><p>Represents an anchor for resources, either a <a class="reference internal" href="types.html#py:class:types.ModuleType"><code class="xref py class docutils literal">module object</code></a> or a module name as a string. Defined as
 <code>Union[str, ModuleType]</code>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:importlib.resources.files"><code class="sig-name">files(anchor: Optional[Anchor] = None)</code></dt>
-  <dd><p>Returns a <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.traversable"><code class="xref py class docutils literal">Traversable</code></a> object
+  <dd><p>Returns a <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.Traversable"><code class="xref py class docutils literal">Traversable</code></a> object
 representing the resource container (think directory) and its resources
 (think files). A Traversable may contain other containers (think
 subdirectories).</p>
-<p><em>anchor</em> is an optional <a class="reference internal" href="importlib.resources.html#py:class:importlib.resources.anchor"><code class="xref py class docutils literal">Anchor</code></a>. If the anchor is a
+<p><em>anchor</em> is an optional <a class="reference internal" href="importlib.resources.html#py:class:importlib.resources.Anchor"><code class="xref py class docutils literal">Anchor</code></a>. If the anchor is a
 package, resources are resolved from that package. If a module,
 resources are resolved adjacent to that module (in the same package
 or the package root). If the anchor is omitted, the caller's module
@@ -437,7 +437,7 @@ is used.</p>
 <p><em>package</em> parameter was renamed to <em>anchor</em>. <em>anchor</em> can now
 be a non-package module and if omitted will default to the caller's
 module. <em>package</em> is still accepted for compatibility but will raise
-a <a class="reference internal" href="exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>. Consider passing the anchor positionally or
+a <a class="reference internal" href="exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>. Consider passing the anchor positionally or
 using <code>importlib_resources &gt;= 5.10</code> for a compatible interface
 on older Pythons.</p>
 </div>
@@ -445,10 +445,10 @@ on older Pythons.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:importlib.resources.as_file"><code class="sig-name">as_file(traversable)</code></dt>
-  <dd><p>Given a <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.traversable"><code class="xref py class docutils literal">Traversable</code></a> object representing
+  <dd><p>Given a <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.Traversable"><code class="xref py class docutils literal">Traversable</code></a> object representing
 a file or directory, typically from <a class="reference internal" href="importlib.resources.html#py:function:importlib.resources.files"><code class="xref py function docutils literal">importlib.resources.files</code></a>,
 return a context manager for use in a :keyword:`with` statement.
-The context manager provides a <a class="reference internal" href="pathlib.html#py:class:pathlib.path"><code class="xref py class docutils literal">pathlib.Path</code></a> object.</p>
+The context manager provides a <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">pathlib.Path</code></a> object.</p>
 <p>Exiting the context manager cleans up any temporary file or directory
 created when the resource was extracted from e.g. a zip file.</p>
 <p>Use <code>as_file</code> when the Traversable methods
@@ -469,7 +469,7 @@ the file system is required.</p>
 These allow common operations in a single function call.</p>
 <p>For all the following functions:</p>
 <ul>
-<li><p><em>anchor</em> is an <a class="reference internal" href="importlib.resources.html#py:class:importlib.resources.anchor"><code class="xref py class docutils literal">Anchor</code></a>,
+<li><p><em>anchor</em> is an <a class="reference internal" href="importlib.resources.html#py:class:importlib.resources.Anchor"><code class="xref py class docutils literal">Anchor</code></a>,
 as in <a class="reference internal" href="importlib.resources.html#py:function:importlib.resources.files"><code class="xref py function docutils literal">files</code></a>.
 Unlike in <code>files</code>, it may not be omitted.</p>
 </li>
@@ -569,10 +569,10 @@ This limitation is scheduled to be removed in Python 3.15.</p>
   <dt id="py:function:importlib.resources.path"><code class="sig-name">path(anchor, *path_names)</code></dt>
   <dd><p>Provides the path to the <em>resource</em> as an actual file system path.  This
 function returns a context manager for use in a :keyword:`with` statement.
-The context manager provides a <a class="reference internal" href="pathlib.html#py:class:pathlib.path"><code class="xref py class docutils literal">pathlib.Path</code></a> object.</p>
+The context manager provides a <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">pathlib.Path</code></a> object.</p>
 <p>Exiting the context manager cleans up any temporary files created, e.g.
 when the resource needs to be extracted from a zip file.</p>
-<p>For example, the <a class="reference internal" href="pathlib.html#py:method:pathlib.path.stat"><code class="xref py method docutils literal">stat</code></a> method requires
+<p>For example, the <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">stat</code></a> method requires
 an actual file system path; it can be used like this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">resources</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">path</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">anchor</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">resource.txt<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">fspath</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>

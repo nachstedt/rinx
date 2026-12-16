@@ -335,7 +335,7 @@
       
       <h1 id="frame-objects">Frame Objects</h1>
 <dl class="c type">
-  <dt id="c:type:pyframeobject"><code class="sig-name">PyFrameObject</code></dt>
+  <dt id="c:type:PyFrameObject"><code class="sig-name">PyFrameObject</code></dt>
   <dd><p>The C structure of the objects used to describe frame objects.</p>
 <p>There are no public members in this structure.</p>
 <div class="versionchanged">
@@ -346,11 +346,11 @@ for details.</p>
 </div>
 </dd>
 </dl>
-<p>The <a class="reference internal" href="reflection.html#c:function:pyeval_getframe"><code class="xref c function docutils literal">PyEval_GetFrame</code></a> and <a class="reference internal" href="init.html#c:function:pythreadstate_getframe"><code class="xref c function docutils literal">PyThreadState_GetFrame</code></a> functions
+<p>The <a class="reference internal" href="reflection.html#c:function:PyEval_GetFrame"><code class="xref c function docutils literal">PyEval_GetFrame</code></a> and <a class="reference internal" href="init.html#c:function:PyThreadState_GetFrame"><code class="xref c function docutils literal">PyThreadState_GetFrame</code></a> functions
 can be used to get a frame object.</p>
 <p>See also <a href="reflection.html#reflection">Reflection</a>.</p>
 <dl class="c member">
-  <dt id="c:member:pyframe_type"><code class="sig-name">PyTypeObject PyFrame_Type</code></dt>
+  <dt id="c:member:PyFrame_Type"><code class="sig-name">PyTypeObject PyFrame_Type</code></dt>
   <dd><p>The type of frame objects.
 It is the same object as <a href="#" class="broken-link"><code class="xref py class docutils literal">types.FrameType</code></a> in the Python layer.</p>
 <div class="versionchanged">
@@ -361,14 +361,14 @@ It is the same object as <a href="#" class="broken-link"><code class="xref py cl
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_new"><code class="sig-name">PyFrameObject *PyFrame_New(PyThreadState *tstate, PyCodeObject *code, PyObject *globals, PyObject *locals)</code></dt>
+  <dt id="c:function:PyFrame_New"><code class="sig-name">PyFrameObject *PyFrame_New(PyThreadState *tstate, PyCodeObject *code, PyObject *globals, PyObject *locals)</code></dt>
   <dd><p>Create a new frame object. This function returns a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>
 to the new frame object on success, and returns <code>NULL</code> with an exception
 set on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_check"><code class="sig-name">int PyFrame_Check(PyObject *obj)</code></dt>
+  <dt id="c:function:PyFrame_Check"><code class="sig-name">int PyFrame_Check(PyObject *obj)</code></dt>
   <dd><p>Return non-zero if <em>obj</em> is a frame object.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
@@ -378,7 +378,7 @@ set on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_getback"><code class="sig-name">PyFrameObject* PyFrame_GetBack(PyFrameObject *frame)</code></dt>
+  <dt id="c:function:PyFrame_GetBack"><code class="sig-name">PyFrameObject* PyFrame_GetBack(PyFrameObject *frame)</code></dt>
   <dd><p>Get the <em>frame</em> next outer frame.</p>
 <p>Return a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>, or <code>NULL</code> if <em>frame</em> has no outer
 frame.</p>
@@ -388,7 +388,7 @@ frame.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_getbuiltins"><code class="sig-name">PyObject* PyFrame_GetBuiltins(PyFrameObject *frame)</code></dt>
+  <dt id="c:function:PyFrame_GetBuiltins"><code class="sig-name">PyObject* PyFrame_GetBuiltins(PyFrameObject *frame)</code></dt>
   <dd><p>Get the <em>frame</em>'s <a class="reference internal" href="../reference/datamodel.html#py:attribute:frame.f_builtins"><code class="xref py attribute docutils literal">f_builtins</code></a> attribute.</p>
 <p>Return a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>. The result cannot be <code>NULL</code>.</p>
 <div class="versionadded">
@@ -397,7 +397,7 @@ frame.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_getcode"><code class="sig-name">PyCodeObject* PyFrame_GetCode(PyFrameObject *frame)</code></dt>
+  <dt id="c:function:PyFrame_GetCode"><code class="sig-name">PyCodeObject* PyFrame_GetCode(PyFrameObject *frame)</code></dt>
   <dd><p>Get the <em>frame</em> code.</p>
 <p>Return a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>.</p>
 <p>The result (frame code) cannot be <code>NULL</code>.</p>
@@ -407,7 +407,7 @@ frame.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_getgenerator"><code class="sig-name">PyObject* PyFrame_GetGenerator(PyFrameObject *frame)</code></dt>
+  <dt id="c:function:PyFrame_GetGenerator"><code class="sig-name">PyObject* PyFrame_GetGenerator(PyFrameObject *frame)</code></dt>
   <dd><p>Get the generator, coroutine, or async generator that owns this frame,
 or <code>NULL</code> if this frame is not owned by a generator.
 Does not raise an exception, even if the return value is <code>NULL</code>.</p>
@@ -418,7 +418,7 @@ Does not raise an exception, even if the return value is <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_getglobals"><code class="sig-name">PyObject* PyFrame_GetGlobals(PyFrameObject *frame)</code></dt>
+  <dt id="c:function:PyFrame_GetGlobals"><code class="sig-name">PyObject* PyFrame_GetGlobals(PyFrameObject *frame)</code></dt>
   <dd><p>Get the <em>frame</em>'s <a class="reference internal" href="../reference/datamodel.html#py:attribute:frame.f_globals"><code class="xref py attribute docutils literal">f_globals</code></a> attribute.</p>
 <p>Return a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>. The result cannot be <code>NULL</code>.</p>
 <div class="versionadded">
@@ -427,7 +427,7 @@ Does not raise an exception, even if the return value is <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_getlasti"><code class="sig-name">int PyFrame_GetLasti(PyFrameObject *frame)</code></dt>
+  <dt id="c:function:PyFrame_GetLasti"><code class="sig-name">int PyFrame_GetLasti(PyFrameObject *frame)</code></dt>
   <dd><p>Get the <em>frame</em>'s <a class="reference internal" href="../reference/datamodel.html#py:attribute:frame.f_lasti"><code class="xref py attribute docutils literal">f_lasti</code></a> attribute.</p>
 <p>Returns -1 if <code>frame.f_lasti</code> is <code>None</code>.</p>
 <div class="versionadded">
@@ -436,12 +436,12 @@ Does not raise an exception, even if the return value is <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_getvar"><code class="sig-name">PyObject* PyFrame_GetVar(PyFrameObject *frame, PyObject *name)</code></dt>
+  <dt id="c:function:PyFrame_GetVar"><code class="sig-name">PyObject* PyFrame_GetVar(PyFrameObject *frame, PyObject *name)</code></dt>
   <dd><p>Get the variable <em>name</em> of <em>frame</em>.</p>
 <ul>
 <li><p>Return a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to the variable value on success.</p>
 </li>
-<li><p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:nameerror"><code class="xref py exception docutils literal">NameError</code></a> and return <code>NULL</code> if the variable does not exist.</p>
+<li><p>Raise <a class="reference internal" href="../library/exceptions.html#py:exception:NameError"><code class="xref py exception docutils literal">NameError</code></a> and return <code>NULL</code> if the variable does not exist.</p>
 </li>
 <li><p>Raise an exception and return <code>NULL</code> on error.</p>
 </li>
@@ -453,8 +453,8 @@ Does not raise an exception, even if the return value is <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_getvarstring"><code class="sig-name">PyObject* PyFrame_GetVarString(PyFrameObject *frame, const char *name)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="frame.html#c:function:pyframe_getvar"><code class="xref c function docutils literal">PyFrame_GetVar</code></a>, but the variable name is a C string
+  <dt id="c:function:PyFrame_GetVarString"><code class="sig-name">PyObject* PyFrame_GetVarString(PyFrameObject *frame, const char *name)</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="frame.html#c:function:PyFrame_GetVar"><code class="xref c function docutils literal">PyFrame_GetVar</code></a>, but the variable name is a C string
 encoded in UTF-8.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -462,7 +462,7 @@ encoded in UTF-8.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_getlocals"><code class="sig-name">PyObject* PyFrame_GetLocals(PyFrameObject *frame)</code></dt>
+  <dt id="c:function:PyFrame_GetLocals"><code class="sig-name">PyObject* PyFrame_GetLocals(PyFrameObject *frame)</code></dt>
   <dd><p>Get the <em>frame</em>'s <a class="reference internal" href="../reference/datamodel.html#py:attribute:frame.f_locals"><code class="xref py attribute docutils literal">f_locals</code></a> attribute.
 If the frame refers to an <a class="reference internal" href="../glossary.html#term-optimized-scope"><span class="xref std std-term">optimized scope</span></a>, this returns a
 write-through proxy object that allows modifying the locals.
@@ -475,12 +475,12 @@ the mapping representing the frame locals directly (as described for
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>As part of <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0667/"><strong>PEP 667</strong></a>, return an instance of <a class="reference internal" href="frame.html#c:member:pyframelocalsproxy_type"><code class="xref c member docutils literal">PyFrameLocalsProxy_Type</code></a>.</p>
+<p>As part of <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0667/"><strong>PEP 667</strong></a>, return an instance of <a class="reference internal" href="frame.html#c:member:PyFrameLocalsProxy_Type"><code class="xref c member docutils literal">PyFrameLocalsProxy_Type</code></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_getlinenumber"><code class="sig-name">int PyFrame_GetLineNumber(PyFrameObject *frame)</code></dt>
+  <dt id="c:function:PyFrame_GetLineNumber"><code class="sig-name">int PyFrame_GetLineNumber(PyFrameObject *frame)</code></dt>
   <dd><p>Return the line number that <em>frame</em> is currently executing.</p>
 </dd>
 </dl>
@@ -495,12 +495,12 @@ ensures that the variables exposed by <code>f_locals</code> are always up to dat
 the live local variables in the frame itself.</p>
 <p>See <span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0667/"><strong>PEP 667</strong></a> for more information.</p>
 <dl class="c member">
-  <dt id="c:member:pyframelocalsproxy_type"><code class="sig-name">PyTypeObject PyFrameLocalsProxy_Type</code></dt>
+  <dt id="c:member:PyFrameLocalsProxy_Type"><code class="sig-name">PyTypeObject PyFrameLocalsProxy_Type</code></dt>
   <dd><p>The type of frame <a class="reference internal" href="../library/functions.html#py:function:locals"><code class="xref py function docutils literal">locals</code></a> proxy objects.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframelocalsproxy_check"><code class="sig-name">int PyFrameLocalsProxy_Check(PyObject *obj)</code></dt>
+  <dt id="c:function:PyFrameLocalsProxy_Check"><code class="sig-name">int PyFrameLocalsProxy_Check(PyObject *obj)</code></dt>
   <dd><p>Return non-zero if <em>obj</em> is a frame <a class="reference internal" href="../library/functions.html#py:function:locals"><code class="xref py function docutils literal">locals</code></a> proxy.</p>
 </dd>
 </dl>
@@ -508,7 +508,7 @@ the live local variables in the frame itself.</p>
 <p>These APIs are <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a>. As of Python 3.13, they do nothing.
 They exist solely for backwards compatibility.</p>
 <dl class="c function">
-  <dt id="c:function:pyframe_localstofast"><code class="sig-name">void PyFrame_LocalsToFast(PyFrameObject *f, int clear)</code></dt>
+  <dt id="c:function:PyFrame_LocalsToFast"><code class="sig-name">void PyFrame_LocalsToFast(PyFrameObject *f, int clear)</code></dt>
   <dd><p>This function is <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a> and does nothing.</p>
 <p>Prior to Python 3.13, this function would copy the <a class="reference internal" href="../reference/datamodel.html#py:attribute:frame.f_locals"><code class="xref py attribute docutils literal">f_locals</code></a>
 attribute of <em>f</em> to the internal "fast" array of local variables, allowing
@@ -522,7 +522,7 @@ dictionary.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_fasttolocals"><code class="sig-name">void PyFrame_FastToLocals(PyFrameObject *f)</code></dt>
+  <dt id="c:function:PyFrame_FastToLocals"><code class="sig-name">void PyFrame_FastToLocals(PyFrameObject *f)</code></dt>
   <dd><p>This function is <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a> and does nothing.</p>
 <p>Prior to Python 3.13, this function would copy the internal "fast" array
 of local variables (which is used by the interpreter) to the
@@ -535,10 +535,10 @@ variables to be visible to frame objects.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyframe_fasttolocalswitherror"><code class="sig-name">int PyFrame_FastToLocalsWithError(PyFrameObject *f)</code></dt>
+  <dt id="c:function:PyFrame_FastToLocalsWithError"><code class="sig-name">int PyFrame_FastToLocalsWithError(PyFrameObject *f)</code></dt>
   <dd><p>This function is <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a> and does nothing.</p>
 <p>Prior to Python 3.13, this function was similar to
-<a class="reference internal" href="frame.html#c:function:pyframe_fasttolocals"><code class="xref c function docutils literal">PyFrame_FastToLocals</code></a>, but would return <code>0</code> on success, and
+<a class="reference internal" href="frame.html#c:function:PyFrame_FastToLocals"><code class="xref c function docutils literal">PyFrame_FastToLocals</code></a>, but would return <code>0</code> on success, and
 <code>-1</code> with an exception set on failure.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
@@ -553,7 +553,7 @@ variables to be visible to frame objects.</p>
 <h2 id="internal-frames">Internal Frames</h2>
 <p>Unless using <span class="target" id="index-3"></span><a class="pep reference external" href="https://peps.python.org/pep-0523/"><strong>PEP 523</strong></a>, you will not need this.</p>
 <dl class="c struct">
-  <dt id="c:struct:_pyinterpreterframe"><code class="sig-name">_PyInterpreterFrame</code></dt>
+  <dt id="c:struct:_PyInterpreterFrame"><code class="sig-name">_PyInterpreterFrame</code></dt>
   <dd><p>The interpreter's internal frame representation.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -561,7 +561,7 @@ variables to be visible to frame objects.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyunstable_interpreterframe_getcode"><code class="sig-name">PyObject* PyUnstable_InterpreterFrame_GetCode(struct _PyInterpreterFrame *frame);</code></dt>
+  <dt id="c:function:PyUnstable_InterpreterFrame_GetCode"><code class="sig-name">PyObject* PyUnstable_InterpreterFrame_GetCode(struct _PyInterpreterFrame *frame);</code></dt>
   <dd><blockquote>
 <p>Return a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to the code object for the frame.</p>
 </blockquote>
@@ -571,7 +571,7 @@ variables to be visible to frame objects.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyunstable_interpreterframe_getlasti"><code class="sig-name">int PyUnstable_InterpreterFrame_GetLasti(struct _PyInterpreterFrame *frame);</code></dt>
+  <dt id="c:function:PyUnstable_InterpreterFrame_GetLasti"><code class="sig-name">int PyUnstable_InterpreterFrame_GetLasti(struct _PyInterpreterFrame *frame);</code></dt>
   <dd><p>Return the byte offset into the last executed instruction.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -579,7 +579,7 @@ variables to be visible to frame objects.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyunstable_interpreterframe_getline"><code class="sig-name">int PyUnstable_InterpreterFrame_GetLine(struct _PyInterpreterFrame *frame);</code></dt>
+  <dt id="c:function:PyUnstable_InterpreterFrame_GetLine"><code class="sig-name">int PyUnstable_InterpreterFrame_GetLine(struct _PyInterpreterFrame *frame);</code></dt>
   <dd><p>Return the currently executing line number, or -1 if there is no line number.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>

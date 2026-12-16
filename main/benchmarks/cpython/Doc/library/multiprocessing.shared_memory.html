@@ -380,12 +380,12 @@
 </div>
 <span id="index-0"></span>
 <hr />
-<p>This module provides a class, <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.sharedmemory"><code class="xref py class docutils literal">SharedMemory</code></a>, for the allocation
+<p>This module provides a class, <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.SharedMemory"><code class="xref py class docutils literal">SharedMemory</code></a>, for the allocation
 and management of shared memory to be accessed by one or more processes
 on a multicore or symmetric multiprocessor (SMP) machine.  To assist with
 the life-cycle management of shared memory especially across distinct
-processes, a <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.basemanager"><code class="xref py class docutils literal">BaseManager</code></a> subclass,
-<a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.managers.sharedmemorymanager"><code class="xref py class docutils literal">SharedMemoryManager</code></a>, is also provided in the
+processes, a <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.BaseManager"><code class="xref py class docutils literal">BaseManager</code></a> subclass,
+<a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.managers.SharedMemoryManager"><code class="xref py class docutils literal">SharedMemoryManager</code></a>, is also provided in the
 <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing.managers" title="multiprocessing.managers: Share data between process with shared objects."><code class="xref py module docutils literal">multiprocessing.managers</code></a> module.</p>
 <p>In this module, shared memory refers to "POSIX style" shared memory blocks
 (though is not necessarily implemented explicitly as such) and does not refer
@@ -399,7 +399,7 @@ significant performance benefits compared to sharing data via disk or socket
 or other communications requiring the serialization/deserialization and
 copying of data.</p>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.shared_memory.sharedmemory"><em class="property">class</em> <code class="sig-name">SharedMemory(name=None, create=False, size=0, *, track=True)</code></dt>
+  <dt id="py:class:multiprocessing.shared_memory.SharedMemory"><em class="property">class</em> <code class="sig-name">SharedMemory(name=None, create=False, size=0, *, track=True)</code></dt>
   <dd><p>Create an instance of the <code class="xref py class docutils literal">SharedMemory</code> class for either
 creating a new shared memory block or attaching to an existing shared
 memory block.  Each shared memory block is assigned a unique name.
@@ -409,9 +409,9 @@ memory block using that same name.</p>
 <p>As a resource for sharing data across processes, shared memory blocks
 may outlive the original process that created them.  When one process
 no longer needs access to a shared memory block that might still be
-needed by other processes, the <a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.sharedmemory.close"><code class="xref py method docutils literal">close</code></a> method should be called.
+needed by other processes, the <a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.SharedMemory.close"><code class="xref py method docutils literal">close</code></a> method should be called.
 When a shared memory block is no longer needed by any process, the
-<a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.sharedmemory.unlink"><code class="xref py method docutils literal">unlink</code></a> method should be called to ensure proper cleanup.</p>
+<a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.SharedMemory.unlink"><code class="xref py method docutils literal">unlink</code></a> method should be called to ensure proper cleanup.</p>
 <dl>
 <dt>:param name:</dt>
 <dd><p>The unique name for the requested shared memory, specified as a string.
@@ -456,45 +456,45 @@ automatically deletes shared memory when all handles to it have been closed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.shared_memory.sharedmemory.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:multiprocessing.shared_memory.SharedMemory.close"><code class="sig-name">close()</code></dt>
   <dd><p>Close the file descriptor/handle to the shared memory from this
-instance.  <a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.sharedmemory.close"><code class="xref py method docutils literal">close</code></a> should be called once access to the shared
+instance.  <a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.SharedMemory.close"><code class="xref py method docutils literal">close</code></a> should be called once access to the shared
 memory block from this instance is no longer needed.  Depending
 on operating system, the underlying memory may or may not be freed
 even if all handles to it have been closed.  To ensure proper cleanup,
-use the <a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.sharedmemory.unlink"><code class="xref py method docutils literal">unlink</code></a> method.</p>
+use the <a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.SharedMemory.unlink"><code class="xref py method docutils literal">unlink</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.shared_memory.sharedmemory.unlink"><code class="sig-name">unlink()</code></dt>
+  <dt id="py:method:multiprocessing.shared_memory.SharedMemory.unlink"><code class="sig-name">unlink()</code></dt>
   <dd><p>Delete the underlying shared memory block.  This should be called only
 once per shared memory block regardless of the number of handles to it,
 even in other processes.
-<a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.sharedmemory.unlink"><code class="xref py method docutils literal">unlink</code></a> and <a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.sharedmemory.close"><code class="xref py method docutils literal">close</code></a> can be called in any order, but
-trying to access data inside a shared memory block after <a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.sharedmemory.unlink"><code class="xref py method docutils literal">unlink</code></a>
+<a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.SharedMemory.unlink"><code class="xref py method docutils literal">unlink</code></a> and <a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.SharedMemory.close"><code class="xref py method docutils literal">close</code></a> can be called in any order, but
+trying to access data inside a shared memory block after <a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.SharedMemory.unlink"><code class="xref py method docutils literal">unlink</code></a>
 may result in memory access errors, depending on platform.</p>
 <p>This method has no effect on Windows, where the only way to delete a
 shared memory block is to close all handles.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.shared_memory.sharedmemory.buf"><code class="sig-name">buf</code></dt>
+  <dt id="py:attribute:multiprocessing.shared_memory.SharedMemory.buf"><code class="sig-name">buf</code></dt>
   <dd><p>A memoryview of contents of the shared memory block.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.shared_memory.sharedmemory.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:multiprocessing.shared_memory.SharedMemory.name"><code class="sig-name">name</code></dt>
   <dd><p>Read-only access to the unique name of the shared memory block.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.shared_memory.sharedmemory.size"><code class="sig-name">size</code></dt>
+  <dt id="py:attribute:multiprocessing.shared_memory.SharedMemory.size"><code class="sig-name">size</code></dt>
   <dd><p>Read-only access to size in bytes of the shared memory block.</p>
 </dd>
 </dl>
 </dd>
 </dl>
-<p>The following example demonstrates low-level use of <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.sharedmemory"><code class="xref py class docutils literal">SharedMemory</code></a>
+<p>The following example demonstrates low-level use of <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.SharedMemory"><code class="xref py class docutils literal">SharedMemory</code></a>
 instances:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">multiprocessing</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">shared_memory</span></span></span>
@@ -524,7 +524,7 @@ instances:</p>
 </span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">shm_a</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">shm_a</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">unlink</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Call unlink only once to release the shared memory</span></span></pre></div>
-<p>The following example demonstrates a practical use of the <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.sharedmemory"><code class="xref py class docutils literal">SharedMemory</code></a>
+<p>The following example demonstrates a practical use of the <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.SharedMemory"><code class="xref py class docutils literal">SharedMemory</code></a>
 class with <a href="https://numpy.org/">NumPy arrays</a>, accessing the
 same <code class="xref py class docutils literal">numpy.ndarray</code> from two distinct Python shells:</p>
 <div class="highlight hl-code"><pre>
@@ -571,16 +571,16 @@ array([  1,   1,   2,   3,   5, 888])
 &gt;&gt;&gt; shm.close()
 &gt;&gt;&gt; shm.unlink()  # Free and release the shared memory block at the very end</pre></div>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.managers.sharedmemorymanager"><em class="property">class</em> <code class="sig-name">SharedMemoryManager([address[, authkey]])</code></dt>
-  <dd><p>A subclass of <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.basemanager"><code class="xref py class docutils literal">multiprocessing.managers.BaseManager</code></a> which can be
+  <dt id="py:class:multiprocessing.managers.SharedMemoryManager"><em class="property">class</em> <code class="sig-name">SharedMemoryManager([address[, authkey]])</code></dt>
+  <dd><p>A subclass of <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.BaseManager"><code class="xref py class docutils literal">multiprocessing.managers.BaseManager</code></a> which can be
 used for the management of shared memory blocks across processes.</p>
-<p>A call to <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.basemanager.start"><code class="xref py method docutils literal">start</code></a> on a
+<p>A call to <a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseManager.start"><code class="xref py method docutils literal">start</code></a> on a
 <code class="xref py class docutils literal">SharedMemoryManager</code> instance causes a new process to be started.
 This new process's sole purpose is to manage the life cycle
 of all shared memory blocks created through it.  To trigger the release
 of all shared memory blocks managed by that process, call
-<a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.basemanager.shutdown"><code class="xref py method docutils literal">shutdown</code></a> on the instance.
-This triggers a <a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.sharedmemory.unlink"><code class="xref py method docutils literal">unlink</code></a> call
+<a class="reference internal" href="multiprocessing.html#py:method:multiprocessing.managers.BaseManager.shutdown"><code class="xref py method docutils literal">shutdown</code></a> on the instance.
+This triggers a <a class="reference internal" href="multiprocessing.shared_memory.html#py:method:multiprocessing.shared_memory.SharedMemory.unlink"><code class="xref py method docutils literal">unlink</code></a> call
 on all of the <a href="#" class="broken-link"><code class="xref py class docutils literal">SharedMemory</code></a> objects managed by that process and then
 stops the process itself.  By creating <code class="xref py class docutils literal">SharedMemory</code> instances
 through a <code class="xref py class docutils literal">SharedMemoryManager</code>, we avoid the need to manually track
@@ -588,18 +588,18 @@ and trigger the freeing of shared memory resources.</p>
 <p>This class provides methods for creating and returning <a href="#" class="broken-link"><code class="xref py class docutils literal">SharedMemory</code></a>
 instances and for creating a list-like object (<a href="#" class="broken-link"><code class="xref py class docutils literal">ShareableList</code></a>)
 backed by shared memory.</p>
-<p>Refer to <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.basemanager"><code class="xref py class docutils literal">BaseManager</code></a> for a description
+<p>Refer to <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.managers.BaseManager"><code class="xref py class docutils literal">BaseManager</code></a> for a description
 of the inherited <em>address</em> and <em>authkey</em> optional input arguments and how
 they may be used to connect to an existing <code class="xref py class docutils literal">SharedMemoryManager</code> service
 from other processes.</p>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.sharedmemorymanager.sharedmemory"><code class="sig-name">SharedMemory(size)</code></dt>
+  <dt id="py:method:multiprocessing.managers.SharedMemoryManager.SharedMemory"><code class="sig-name">SharedMemory(size)</code></dt>
   <dd><p>Create and return a new <a href="#" class="broken-link"><code class="xref py class docutils literal">SharedMemory</code></a> object with the
 specified <em>size</em> in bytes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.managers.sharedmemorymanager.shareablelist"><code class="sig-name">ShareableList(sequence)</code></dt>
+  <dt id="py:method:multiprocessing.managers.SharedMemoryManager.ShareableList"><code class="sig-name">ShareableList(sequence)</code></dt>
   <dd><p>Create and return a new <a href="#" class="broken-link"><code class="xref py class docutils literal">ShareableList</code></a> object, initialized
 by the values from the input <em>sequence</em>.</p>
 </dd>
@@ -607,7 +607,7 @@ by the values from the input <em>sequence</em>.</p>
 </dd>
 </dl>
 <p>The following example demonstrates the basic mechanisms of a
-<a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.managers.sharedmemorymanager"><code class="xref py class docutils literal">SharedMemoryManager</code></a>:</p>
+<a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.managers.SharedMemoryManager"><code class="xref py class docutils literal">SharedMemoryManager</code></a>:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from multiprocessing.managers import SharedMemoryManager
 &gt;&gt;&gt; smm = SharedMemoryManager()
@@ -621,7 +621,7 @@ ShareableList([0, 1, 2, 3], name='psm_6572_7512')
 ShareableList(['a', 'l', 'p', 'h', 'a'], name='psm_6572_12221')
 &gt;&gt;&gt; smm.shutdown()  # Calls unlink() on sl, raw_shm, and another_sl</pre></div>
 <p>The following example depicts a potentially more convenient pattern for using
-<a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.managers.sharedmemorymanager"><code class="xref py class docutils literal">SharedMemoryManager</code></a> objects via the
+<a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.managers.SharedMemoryManager"><code class="xref py class docutils literal">SharedMemoryManager</code></a> objects via the
 :keyword:`with` statement to ensure that all shared memory blocks are released
 after they are no longer needed:</p>
 <div class="highlight hl-code"><pre>
@@ -635,12 +635,12 @@ after they are no longer needed:</p>
 ...     p1.join()
 ...     p2.join()   # Wait for all work to complete in both processes
 ...     total_result = sum(sl)  # Consolidate the partial results now in sl</pre></div>
-<p>When using a <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.managers.sharedmemorymanager"><code class="xref py class docutils literal">SharedMemoryManager</code></a>
+<p>When using a <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.managers.SharedMemoryManager"><code class="xref py class docutils literal">SharedMemoryManager</code></a>
 in a :keyword:`with` statement, the shared memory blocks created using that
 manager are all released when the :keyword:`!with` statement's code block
 finishes execution.</p>
 <dl class="py class">
-  <dt id="py:class:multiprocessing.shared_memory.shareablelist"><em class="property">class</em> <code class="sig-name">ShareableList(sequence=None, *, name=None)</code></dt>
+  <dt id="py:class:multiprocessing.shared_memory.ShareableList"><em class="property">class</em> <code class="sig-name">ShareableList(sequence=None, *, name=None)</code></dt>
   <dd><p>Provide a mutable list-like object where all values stored within are
 stored in a shared memory block.
 This constrains storable values to the following built-in data types:</p>
@@ -667,7 +667,7 @@ via slicing.</p>
 Set to <code>None</code> to instead attach to an already existing
 <code class="xref py class docutils literal">ShareableList</code> by its unique shared memory name.</p>
 <p><em>name</em> is the unique name for the requested shared memory, as described
-in the definition for <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.sharedmemory"><code class="xref py class docutils literal">SharedMemory</code></a>.  When attaching to an
+in the definition for <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.SharedMemory"><code class="xref py class docutils literal">SharedMemory</code></a>.  When attaching to an
 existing <code class="xref py class docutils literal">ShareableList</code>, specify its shared memory block's unique
 name while leaving <em>sequence</em> set to <code>None</code>.</p>
 <div class="admonition note">
@@ -697,30 +697,30 @@ b'\x03\x02\x01'
 b'\x03\x02\x01\x00\x00\x00'
 &gt;&gt;&gt; padded.shm.unlink()</pre></div>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.shared_memory.shareablelist.count"><code class="sig-name">count(value)</code></dt>
+  <dt id="py:method:multiprocessing.shared_memory.ShareableList.count"><code class="sig-name">count(value)</code></dt>
   <dd><p>Return the number of occurrences of <em>value</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:multiprocessing.shared_memory.shareablelist.index"><code class="sig-name">index(value)</code></dt>
+  <dt id="py:method:multiprocessing.shared_memory.ShareableList.index"><code class="sig-name">index(value)</code></dt>
   <dd><p>Return first index position of <em>value</em>.
-Raise <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if <em>value</em> is not present.</p>
+Raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>value</em> is not present.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.shared_memory.shareablelist.format"><code class="sig-name">format</code></dt>
+  <dt id="py:attribute:multiprocessing.shared_memory.ShareableList.format"><code class="sig-name">format</code></dt>
   <dd><p>Read-only attribute containing the <a class="reference internal" href="struct.html#py:module:struct" title="struct: Interpret bytes as packed binary data."><code class="xref py module docutils literal">struct</code></a> packing format used by
 all currently stored values.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:multiprocessing.shared_memory.shareablelist.shm"><code class="sig-name">shm</code></dt>
-  <dd><p>The <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.sharedmemory"><code class="xref py class docutils literal">SharedMemory</code></a> instance where the values are stored.</p>
+  <dt id="py:attribute:multiprocessing.shared_memory.ShareableList.shm"><code class="sig-name">shm</code></dt>
+  <dd><p>The <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.SharedMemory"><code class="xref py class docutils literal">SharedMemory</code></a> instance where the values are stored.</p>
 </dd>
 </dl>
 </dd>
 </dl>
-<p>The following example demonstrates basic use of a <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.shareablelist"><code class="xref py class docutils literal">ShareableList</code></a>
+<p>The following example demonstrates basic use of a <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.ShareableList"><code class="xref py class docutils literal">ShareableList</code></a>
 instance:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -755,7 +755,7 @@ ValueError: exceeds available storage for existing str
 &gt;&gt;&gt; del a  # Use of a ShareableList after call to unlink() is unsupported</pre></div>
 </blockquote>
 <p>The following example depicts how one, two, or many processes may access the
-same <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.shareablelist"><code class="xref py class docutils literal">ShareableList</code></a> by supplying the name of the shared memory block
+same <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.ShareableList"><code class="xref py class docutils literal">ShareableList</code></a> by supplying the name of the shared memory block
 behind it:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -770,8 +770,8 @@ ShareableList([0, 1, 2, 3, 4], name='...')
 &gt;&gt;&gt; c.shm.close()
 &gt;&gt;&gt; c.shm.unlink()</pre></div>
 </blockquote>
-<p>The following examples demonstrates that <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.shareablelist"><code class="xref py class docutils literal">ShareableList</code></a>
-(and underlying <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.sharedmemory"><code class="xref py class docutils literal">SharedMemory</code></a>) objects
+<p>The following examples demonstrates that <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.ShareableList"><code class="xref py class docutils literal">ShareableList</code></a>
+(and underlying <a class="reference internal" href="multiprocessing.shared_memory.html#py:class:multiprocessing.shared_memory.SharedMemory"><code class="xref py class docutils literal">SharedMemory</code></a>) objects
 can be pickled and unpickled if needed.
 Note, that it will still be the same shared object.
 This happens, because the deserialized object has

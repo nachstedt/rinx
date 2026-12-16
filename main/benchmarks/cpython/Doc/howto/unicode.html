@@ -466,7 +466,7 @@ you may see the actual capital-delta glyph instead of a u escape.) :</p>
 and optionally an <em>errors</em> argument.</p>
 <p>The <em>errors</em> argument specifies the response when the input string can't be
 converted according to the encoding's rules.  Legal values for this argument are
-<code>'strict'</code> (raise a <a class="reference internal" href="../library/exceptions.html#py:exception:unicodedecodeerror"><code class="xref py exception docutils literal">UnicodeDecodeError</code></a> exception), <code>'replace'</code> (use
+<code>'strict'</code> (raise a <a class="reference internal" href="../library/exceptions.html#py:exception:UnicodeDecodeError"><code class="xref py exception docutils literal">UnicodeDecodeError</code></a> exception), <code>'replace'</code> (use
 <code>U+FFFD</code>, <code>REPLACEMENT CHARACTER</code>), <code>'ignore'</code> (just leave the
 character out of the Unicode result), or <code>'backslashreplace'</code> (inserts a
 <code>\xNN</code> escape sequence).
@@ -707,10 +707,10 @@ Arabic numerals:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">search</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">repr</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">group</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>When executed, <code>\d+</code> will match the Thai numerals and print them
-out.  If you supply the <a class="reference internal" href="../library/re.html#py:data:re.ascii"><code class="xref py data docutils literal">re.ASCII</code></a> flag to
+out.  If you supply the <a class="reference internal" href="../library/re.html#py:data:re.ASCII"><code class="xref py data docutils literal">re.ASCII</code></a> flag to
 <a class="reference internal" href="../library/re.html#py:function:re.compile"><code class="xref py function docutils literal">compile</code></a>, <code>\d+</code> will match the substring "57" instead.</p>
 <p>Similarly, <code>\w</code> matches a wide variety of Unicode characters but
-only <code>[a-zA-Z0-9_]</code> in bytes or if <a class="reference internal" href="../library/re.html#py:data:re.ascii"><code class="xref py data docutils literal">re.ASCII</code></a> is supplied,
+only <code>[a-zA-Z0-9_]</code> in bytes or if <a class="reference internal" href="../library/re.html#py:data:re.ASCII"><code class="xref py data docutils literal">re.ASCII</code></a> is supplied,
 and <code>\s</code> will match either Unicode whitespace characters or
 <code>[ \t\n\r\f\v]</code>.</p>
 <h3 id="references-1">References</h3>
@@ -755,8 +755,8 @@ string and its Unicode version in memory.)</p>
 of partial coding sequences.  The work of implementing this has already been
 done for you: the built-in <a class="reference internal" href="../library/functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> function can return a file-like object
 that assumes the file's contents are in a specified encoding and accepts Unicode
-parameters for methods such as <a class="reference internal" href="../library/io.html#py:method:io.textiobase.read"><code class="xref py method docutils literal">read</code></a> and
-<a class="reference internal" href="../library/io.html#py:method:io.textiobase.write"><code class="xref py method docutils literal">write</code></a>.  This works through <a class="reference internal" href="../library/functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>'s <em>encoding</em> and
+parameters for methods such as <a class="reference internal" href="../library/io.html#py:method:io.TextIOBase.read"><code class="xref py method docutils literal">read</code></a> and
+<a class="reference internal" href="../library/io.html#py:method:io.TextIOBase.write"><code class="xref py method docutils literal">write</code></a>.  This works through <a class="reference internal" href="../library/functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>'s <em>encoding</em> and
 <em>errors</em> parameters which are interpreted just like those in <a class="reference internal" href="../library/stdtypes.html#py:method:str.encode"><code class="xref py method docutils literal">str.encode</code></a>
 and <a class="reference internal" href="../library/stdtypes.html#py:method:bytes.decode"><code class="xref py method docutils literal">bytes.decode</code></a>.</p>
 <p>Reading Unicode from a file is therefore simple:</p>
@@ -843,7 +843,7 @@ data as soon as possible and encoding the output only at the end.</p>
 <p>If you attempt to write processing functions that accept both Unicode and byte
 strings, you will find your program vulnerable to bugs wherever you combine the
 two different kinds of strings.  There is no automatic encoding or decoding: if
-you do e.g. <code>str + bytes</code>, a <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> will be raised.</p>
+you do e.g. <code>str + bytes</code>, a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> will be raised.</p>
 <p>When using data coming from a web browser or some other untrusted source, a
 common technique is to check for illegal characters in a string before using the
 string in a generated command line or storing it in a database.  If you're doing
@@ -853,11 +853,11 @@ or not being fully ASCII-compatible.  This is especially true if the input
 data also specifies the encoding, since the attacker can then choose a
 clever way to hide malicious text in the encoded bytestream.</p>
 <h4 id="converting-between-file-encodings">Converting Between File Encodings</h4>
-<p>The <a class="reference internal" href="../library/codecs.html#py:class:codecs.streamrecoder"><code class="xref py class docutils literal">StreamRecoder</code></a> class can transparently convert between
+<p>The <a class="reference internal" href="../library/codecs.html#py:class:codecs.StreamRecoder"><code class="xref py class docutils literal">StreamRecoder</code></a> class can transparently convert between
 encodings, taking a stream that returns data in encoding #1
 and behaving like a stream returning data in encoding #2.</p>
 <p>For example, if you have an input file <em>f</em> that's in Latin-1, you
-can wrap it with a <a class="reference internal" href="../library/codecs.html#py:class:codecs.streamrecoder"><code class="xref py class docutils literal">StreamRecoder</code></a> to return bytes encoded in
+can wrap it with a <a class="reference internal" href="../library/codecs.html#py:class:codecs.StreamRecoder"><code class="xref py class docutils literal">StreamRecoder</code></a> to return bytes encoded in
 UTF-8:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">new_f</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">codecs</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">StreamRecoder</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>

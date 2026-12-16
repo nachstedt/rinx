@@ -199,13 +199,13 @@ to do with Python — instead, some parts of the application occasionally call
 the Python interpreter to run some Python code.</p>
 <p>So if you are embedding Python, you are providing your own main program.  One of
 the things this main program has to do is initialize the Python interpreter.  At
-the very least, you have to call the function <a class="reference internal" href="../c-api/init.html#c:function:py_initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.  There are
+the very least, you have to call the function <a class="reference internal" href="../c-api/init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.  There are
 optional calls to pass command line arguments to Python.  Then later you can
 call the interpreter from any part of the application.</p>
 <p>There are several different ways to call the interpreter: you can pass a string
-containing Python statements to <a class="reference internal" href="../c-api/veryhigh.html#c:function:pyrun_simplestring"><code class="xref c function docutils literal">PyRun_SimpleString</code></a>, or you can pass a
+containing Python statements to <a class="reference internal" href="../c-api/veryhigh.html#c:function:PyRun_SimpleString"><code class="xref c function docutils literal">PyRun_SimpleString</code></a>, or you can pass a
 stdio file pointer and a file name (for identification in error messages only)
-to <a class="reference internal" href="../c-api/veryhigh.html#c:function:pyrun_simplefile"><code class="xref c function docutils literal">PyRun_SimpleFile</code></a>.  You can also call the lower-level operations
+to <a class="reference internal" href="../c-api/veryhigh.html#c:function:PyRun_SimpleFile"><code class="xref c function docutils literal">PyRun_SimpleFile</code></a>.  You can also call the lower-level operations
 described in the previous chapters to construct and use Python objects.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -264,15 +264,15 @@ used in some APIs instead of <code>int</code>.
 It is not necessary since Python 3.13, but we keep it here for backward compatibility.
 See <a href="../c-api/arg.html#arg-parsing-string-and-buffers">Strings and buffers</a> for a description of this macro.</p>
 </div>
-<p>Setting <a class="reference internal" href="../c-api/init_config.html#c:member:pyconfig.program_name"><code class="xref c member docutils literal">PyConfig.program_name</code></a> should be called before
-<a class="reference internal" href="../c-api/init.html#c:function:py_initializefromconfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a> to inform the interpreter about paths to Python run-time
+<p>Setting <a class="reference internal" href="../c-api/init_config.html#c:member:PyConfig.program_name"><code class="xref c member docutils literal">PyConfig.program_name</code></a> should be called before
+<a class="reference internal" href="../c-api/init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a> to inform the interpreter about paths to Python run-time
 libraries.  Next, the Python interpreter is initialized with
-<a class="reference internal" href="../c-api/init.html#c:function:py_initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>, followed by the execution of a hard-coded Python script
-that prints the date and time.  Afterwards, the <a class="reference internal" href="../c-api/init.html#c:function:py_finalizeex"><code class="xref c function docutils literal">Py_FinalizeEx</code></a> call shuts
+<a class="reference internal" href="../c-api/init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>, followed by the execution of a hard-coded Python script
+that prints the date and time.  Afterwards, the <a class="reference internal" href="../c-api/init.html#c:function:Py_FinalizeEx"><code class="xref c function docutils literal">Py_FinalizeEx</code></a> call shuts
 the interpreter down, followed by the end of the program.  In a real program,
 you may want to get the Python script from another source, perhaps a text-editor
 routine, a file, or a database.  Getting the Python code from a file can better
-be done by using the <a class="reference internal" href="../c-api/veryhigh.html#c:function:pyrun_simplefile"><code class="xref c function docutils literal">PyRun_SimpleFile</code></a> function, which saves you the
+be done by using the <a class="reference internal" href="../c-api/veryhigh.html#c:function:PyRun_SimpleFile"><code class="xref c function docutils literal">PyRun_SimpleFile</code></a> function, which saves you the
 trouble of allocating memory space and loading the file contents.</p>
 <a id="lower-level-embedding"></a>
 <h2 id="beyond-very-high-level-embedding-an-overview"><span class="section-number">1.2. </span>Beyond Very High Level Embedding: An overview</h2>
@@ -422,8 +422,8 @@ interesting part with respect to embedding Python starts with :</p>
 <span class="hl-source hl-c"><span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> Error checking of pName left out <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span>
 <span class="hl-source hl-c">pModule <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyImport_Import</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">pName</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>After initializing the interpreter, the script is loaded using
-<a class="reference internal" href="../c-api/import.html#c:function:pyimport_import"><code class="xref c function docutils literal">PyImport_Import</code></a>.  This routine needs a Python string as its argument,
-which is constructed using the <a class="reference internal" href="../c-api/unicode.html#c:function:pyunicode_decodefsdefault"><code class="xref c function docutils literal">PyUnicode_DecodeFSDefault</code></a> data
+<a class="reference internal" href="../c-api/import.html#c:function:PyImport_Import"><code class="xref c function docutils literal">PyImport_Import</code></a>.  This routine needs a Python string as its argument,
+which is constructed using the <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_DecodeFSDefault"><code class="xref c function docutils literal">PyUnicode_DecodeFSDefault</code></a> data
 conversion routine. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">pFunc <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyObject_GetAttrString</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">pModule<span class="hl-punctuation hl-separator hl-c">,</span> argv<span class="hl-meta hl-brackets hl-c"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-c">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">2</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-c">]</span></span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span>
@@ -434,7 +434,7 @@ conversion routine. :</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_XDECREF</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">pFunc</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>Once the script is loaded, the name we're looking for is retrieved using
-<a class="reference internal" href="../c-api/object.html#c:function:pyobject_getattrstring"><code class="xref c function docutils literal">PyObject_GetAttrString</code></a>.  If the name exists, and the object returned is
+<a class="reference internal" href="../c-api/object.html#c:function:PyObject_GetAttrString"><code class="xref c function docutils literal">PyObject_GetAttrString</code></a>.  If the name exists, and the object returned is
 callable, you can safely assume that it is a function.  The program then
 proceeds by constructing a tuple of arguments as normal.  The call to the Python
 function is then made with:</p>
@@ -484,7 +484,7 @@ Python extension.  For example:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyModuleDef_Init</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-keyword hl-operator hl-c">&amp;</span>emb_module</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <p>Insert the above code just above the <a href="#" class="broken-link"><code class="xref c function docutils literal">main</code></a> function. Also, insert the
-following two statements before the call to <a class="reference internal" href="../c-api/init.html#c:function:py_initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>:</p>
+following two statements before the call to <a class="reference internal" href="../c-api/init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">numargs <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> argc<span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyImport_AppendInittab</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>emb<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>PyInit_emb</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>

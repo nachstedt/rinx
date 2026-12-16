@@ -385,13 +385,13 @@ for full details.</p>
 </div>
 <p>All functions in this module take a file descriptor <em>fd</em> as their first
 argument.  This can be an integer file descriptor, such as returned by
-<code>sys.stdin.fileno()</code>, or an <a class="reference internal" href="io.html#py:class:io.iobase"><code class="xref py class docutils literal">io.IOBase</code></a> object, such as <code>sys.stdin</code>
-itself, which provides a <a class="reference internal" href="io.html#py:method:io.iobase.fileno"><code class="xref py method docutils literal">fileno</code></a> that returns a genuine file
+<code>sys.stdin.fileno()</code>, or an <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">io.IOBase</code></a> object, such as <code>sys.stdin</code>
+itself, which provides a <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> that returns a genuine file
 descriptor.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>Operations in this module used to raise an <a class="reference internal" href="exceptions.html#py:exception:ioerror"><code class="xref py exception docutils literal">IOError</code></a> where they now
-raise an <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+<p>Operations in this module used to raise an <a class="reference internal" href="exceptions.html#py:exception:IOError"><code class="xref py exception docutils literal">IOError</code></a> where they now
+raise an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
@@ -457,7 +457,7 @@ to query a file descriptor pointing to the same file.</p>
 <dl class="py function">
   <dt id="py:function:fcntl.fcntl"><code class="sig-name">fcntl(fd, cmd, arg=0, /)</code></dt>
   <dd><p>Perform the operation <em>cmd</em> on file descriptor <em>fd</em> (file objects providing
-a <a class="reference internal" href="io.html#py:method:io.iobase.fileno"><code class="xref py method docutils literal">fileno</code></a> method are accepted as well).  The values used
+a <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> method are accepted as well).  The values used
 for <em>cmd</em> are operating system dependent, and are available as constants
 in the <a class="reference internal" href="fcntl.html#py:module:fcntl" title="fcntl: The fcntl() and ioctl() system calls. (Unix)"><code class="xref py module docutils literal">fcntl</code></a> module, using the same names as used in the relevant C
 header files. The argument <em>arg</em> can either be an integer value, a
@@ -474,7 +474,7 @@ passed to the C <a href="#" class="broken-link"><code class="xref c function doc
 call is the contents of the buffer, converted to a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object.
 The length of the returned object will be the same as the length of the
 <em>arg</em> argument. This is limited to 1024 bytes.</p>
-<p>If the <a href="#" class="broken-link"><code class="xref c function docutils literal">fcntl</code></a> call fails, an <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> is raised.</p>
+<p>If the <a href="#" class="broken-link"><code class="xref c function docutils literal">fcntl</code></a> call fails, an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is raised.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If the type or the size of <em>arg</em> does not match the type or size
@@ -519,7 +519,7 @@ action of the <a href="#" class="broken-link"><code class="xref c function docut
 supplied buffer is less than 1024 bytes long it is first copied into a static
 buffer 1024 bytes long which is then passed to <a class="reference internal" href="fcntl.html#py:function:fcntl.ioctl"><code class="xref py function docutils literal">ioctl</code></a> and copied back
 into the supplied buffer.</p>
-<p>If the <a href="#" class="broken-link"><code class="xref c function docutils literal">ioctl</code></a> call fails, an <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> exception is raised.</p>
+<p>If the <a href="#" class="broken-link"><code class="xref c function docutils literal">ioctl</code></a> call fails, an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> exception is raised.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If the type or size of <em>arg</em> does not match the type or size
@@ -556,10 +556,10 @@ System calls failing with EINTR are automatically retried.</p>
 <dl class="py function">
   <dt id="py:function:fcntl.flock"><code class="sig-name">flock(fd, operation, /)</code></dt>
   <dd><p>Perform the lock operation <em>operation</em> on file descriptor <em>fd</em> (file objects providing
-a <a class="reference internal" href="io.html#py:method:io.iobase.fileno"><code class="xref py method docutils literal">fileno</code></a> method are accepted as well). See the Unix manual
+a <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> method are accepted as well). See the Unix manual
 :manpage:`flock(2)` for details.  (On some systems, this function is emulated
 using <a href="#" class="broken-link"><code class="xref c function docutils literal">fcntl</code></a>.)</p>
-<p>If the <a href="#" class="broken-link"><code class="xref c function docutils literal">flock</code></a> call fails, an <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> exception is raised.</p>
+<p>If the <a href="#" class="broken-link"><code class="xref c function docutils literal">flock</code></a> call fails, an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> exception is raised.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: fcntl.flock fd,operation fcntl.flock</pre>
@@ -569,33 +569,33 @@ using <a href="#" class="broken-link"><code class="xref c function docutils lite
 <dl class="py function">
   <dt id="py:function:fcntl.lockf"><code class="sig-name">lockf(fd, cmd, len=0, start=0, whence=0, /)</code></dt>
   <dd><p>This is essentially a wrapper around the <a class="reference internal" href="fcntl.html#py:function:fcntl.fcntl"><code class="xref py function docutils literal">fcntl</code></a> locking calls.
-<em>fd</em> is the file descriptor (file objects providing a <a class="reference internal" href="io.html#py:method:io.iobase.fileno"><code class="xref py method docutils literal">fileno</code></a>
+<em>fd</em> is the file descriptor (file objects providing a <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a>
 method are accepted as well) of the file to lock or unlock, and <em>cmd</em>
 is one of the following values:</p>
 <dl class="py data">
-  <dt id="py:data:fcntl.lock_un"><code class="sig-name">LOCK_UN</code></dt>
+  <dt id="py:data:fcntl.LOCK_UN"><code class="sig-name">LOCK_UN</code></dt>
   <dd><p>Release an existing lock.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:fcntl.lock_sh"><code class="sig-name">LOCK_SH</code></dt>
+  <dt id="py:data:fcntl.LOCK_SH"><code class="sig-name">LOCK_SH</code></dt>
   <dd><p>Acquire a shared lock.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:fcntl.lock_ex"><code class="sig-name">LOCK_EX</code></dt>
+  <dt id="py:data:fcntl.LOCK_EX"><code class="sig-name">LOCK_EX</code></dt>
   <dd><p>Acquire an exclusive lock.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:fcntl.lock_nb"><code class="sig-name">LOCK_NB</code></dt>
+  <dt id="py:data:fcntl.LOCK_NB"><code class="sig-name">LOCK_NB</code></dt>
   <dd><p>Bitwise OR with any of the other three <code>LOCK_*</code> constants to make
 the request non-blocking.</p>
 </dd>
 </dl>
 <p>If <code class="xref py data docutils literal">LOCK_NB</code> is used and the lock cannot be acquired, an
-<a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> will be raised and the exception will have an <em>errno</em>
-attribute set to <a class="reference internal" href="errno.html#py:data:errno.eacces"><code class="xref py data docutils literal">EACCES</code></a> or <a class="reference internal" href="errno.html#py:data:errno.eagain"><code class="xref py data docutils literal">EAGAIN</code></a> (depending on the
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> will be raised and the exception will have an <em>errno</em>
+attribute set to <a class="reference internal" href="errno.html#py:data:errno.EACCES"><code class="xref py data docutils literal">EACCES</code></a> or <a class="reference internal" href="errno.html#py:data:errno.EAGAIN"><code class="xref py data docutils literal">EAGAIN</code></a> (depending on the
 operating system; for portability, check for both values).  On at least some
 systems, <code class="xref py data docutils literal">LOCK_EX</code> can only be used if the file descriptor refers to a
 file opened for writing.</p>
@@ -603,11 +603,11 @@ file opened for writing.</p>
 which the lock starts, relative to <em>whence</em>, and <em>whence</em> is as with
 <a href="#" class="broken-link"><code class="xref py function docutils literal">io.IOBase.seek</code></a>, specifically:</p>
 <ul>
-<li><p><code>0</code> – relative to the start of the file (<a class="reference internal" href="os.html#py:data:os.seek_set"><code class="xref py data docutils literal">os.SEEK_SET</code></a>)</p>
+<li><p><code>0</code> – relative to the start of the file (<a class="reference internal" href="os.html#py:data:os.SEEK_SET"><code class="xref py data docutils literal">os.SEEK_SET</code></a>)</p>
 </li>
-<li><p><code>1</code> – relative to the current buffer position (<a class="reference internal" href="os.html#py:data:os.seek_cur"><code class="xref py data docutils literal">os.SEEK_CUR</code></a>)</p>
+<li><p><code>1</code> – relative to the current buffer position (<a class="reference internal" href="os.html#py:data:os.SEEK_CUR"><code class="xref py data docutils literal">os.SEEK_CUR</code></a>)</p>
 </li>
-<li><p><code>2</code> – relative to the end of the file (<a class="reference internal" href="os.html#py:data:os.seek_end"><code class="xref py data docutils literal">os.SEEK_END</code></a>)</p>
+<li><p><code>2</code> – relative to the end of the file (<a class="reference internal" href="os.html#py:data:os.SEEK_END"><code class="xref py data docutils literal">os.SEEK_END</code></a>)</p>
 </li>
 </ul>
 <p>The default for <em>start</em> is 0, which means to start at the beginning of the file.
@@ -636,7 +636,7 @@ using the <a class="reference internal" href="fcntl.html#py:function:fcntl.flock
   <p class="admonition-title">See also</p>
 <dl>
 <dt>Module <a class="reference internal" href="os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a></dt>
-<dd><p>If the locking flags <a class="reference internal" href="os.html#py:data:os.o_shlock"><code class="xref py data docutils literal">O_SHLOCK</code></a> and <a class="reference internal" href="os.html#py:data:os.o_exlock"><code class="xref py data docutils literal">O_EXLOCK</code></a> are
+<dd><p>If the locking flags <a class="reference internal" href="os.html#py:data:os.O_SHLOCK"><code class="xref py data docutils literal">O_SHLOCK</code></a> and <a class="reference internal" href="os.html#py:data:os.O_EXLOCK"><code class="xref py data docutils literal">O_EXLOCK</code></a> are
 present in the <a class="reference internal" href="os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module (on BSD only), the <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open</code></a>
 function provides an alternative to the <a class="reference internal" href="fcntl.html#py:function:fcntl.lockf"><code class="xref py function docutils literal">lockf</code></a> and <a class="reference internal" href="fcntl.html#py:function:fcntl.flock"><code class="xref py function docutils literal">flock</code></a>
 functions.</p>

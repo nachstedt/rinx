@@ -386,7 +386,7 @@ or <a class="reference internal" href="datetime.html#py:class:datetime.datetime"
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>Support added for reading and writing <a class="reference internal" href="plistlib.html#py:class:plistlib.uid"><code class="xref py class docutils literal">UID</code></a> tokens in binary plists as used
+<p>Support added for reading and writing <a class="reference internal" href="plistlib.html#py:class:plistlib.UID"><code class="xref py class docutils literal">UID</code></a> tokens in binary plists as used
 by NSKeyedArchiver and NSKeyedUnarchiver.</p>
 </div>
 <div class="versionchanged">
@@ -409,23 +409,23 @@ Return the unpacked root object (which usually is a
 dictionary).</p>
 <p>The <em>fmt</em> is the format of the file and the following values are valid:</p>
 <ul>
-<li><p><a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a>: Autodetect the file format</p>
+<li><p><a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>: Autodetect the file format</p>
 </li>
-<li><p><a class="reference internal" href="plistlib.html#py:data:plistlib.fmt_xml"><code class="xref py data docutils literal">FMT_XML</code></a>: XML file format</p>
+<li><p><a class="reference internal" href="plistlib.html#py:data:plistlib.FMT_XML"><code class="xref py data docutils literal">FMT_XML</code></a>: XML file format</p>
 </li>
-<li><p><a class="reference internal" href="plistlib.html#py:data:plistlib.fmt_binary"><code class="xref py data docutils literal">FMT_BINARY</code></a>: Binary plist format</p>
+<li><p><a class="reference internal" href="plistlib.html#py:data:plistlib.FMT_BINARY"><code class="xref py data docutils literal">FMT_BINARY</code></a>: Binary plist format</p>
 </li>
 </ul>
 <p>The <em>dict_type</em> is the type used for dictionaries that are read from the
 plist file.</p>
 <p>When <em>aware_datetime</em> is true, fields with type <code>datetime.datetime</code> will
 be created as <a href="datetime.html#datetime-naive-aware">aware object</a>, with
-<code class="xref py attribute docutils literal">tzinfo</code> as <a class="reference internal" href="datetime.html#py:data:datetime.utc"><code class="xref py data docutils literal">datetime.UTC</code></a>.</p>
-<p>XML data for the <a class="reference internal" href="plistlib.html#py:data:plistlib.fmt_xml"><code class="xref py data docutils literal">FMT_XML</code></a> format is parsed using the Expat parser
+<code class="xref py attribute docutils literal">tzinfo</code> as <a class="reference internal" href="datetime.html#py:data:datetime.UTC"><code class="xref py data docutils literal">datetime.UTC</code></a>.</p>
+<p>XML data for the <a class="reference internal" href="plistlib.html#py:data:plistlib.FMT_XML"><code class="xref py data docutils literal">FMT_XML</code></a> format is parsed using the Expat parser
 from <a class="reference internal" href="pyexpat.html#py:module:xml.parsers.expat" title="xml.parsers.expat: An interface to the Expat non-validating XML parser."><code class="xref py module docutils literal">xml.parsers.expat</code></a> – see its documentation for possible
 exceptions on ill-formed XML.  Unknown elements will simply be ignored
 by the plist parser.</p>
-<p>The parser raises <a class="reference internal" href="plistlib.html#py:exception:plistlib.invalidfileexception"><code class="xref py exception docutils literal">InvalidFileException</code></a> when the file cannot be parsed.</p>
+<p>The parser raises <a class="reference internal" href="plistlib.html#py:exception:plistlib.InvalidFileException"><code class="xref py exception docutils literal">InvalidFileException</code></a> when the file cannot be parsed.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
@@ -444,7 +444,7 @@ explanation of the keyword arguments.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p><em>data</em> can be a string when <em>fmt</em> equals <a class="reference internal" href="plistlib.html#py:data:plistlib.fmt_xml"><code class="xref py data docutils literal">FMT_XML</code></a>.</p>
+<p><em>data</em> can be a string when <em>fmt</em> equals <a class="reference internal" href="plistlib.html#py:data:plistlib.FMT_XML"><code class="xref py data docutils literal">FMT_XML</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -455,22 +455,22 @@ file object.</p>
 <p>The <em>fmt</em> argument specifies the format of the plist file and can be
 one of the following values:</p>
 <ul>
-<li><p><a class="reference internal" href="plistlib.html#py:data:plistlib.fmt_xml"><code class="xref py data docutils literal">FMT_XML</code></a>: XML formatted plist file</p>
+<li><p><a class="reference internal" href="plistlib.html#py:data:plistlib.FMT_XML"><code class="xref py data docutils literal">FMT_XML</code></a>: XML formatted plist file</p>
 </li>
-<li><p><a class="reference internal" href="plistlib.html#py:data:plistlib.fmt_binary"><code class="xref py data docutils literal">FMT_BINARY</code></a>: Binary formatted plist file</p>
+<li><p><a class="reference internal" href="plistlib.html#py:data:plistlib.FMT_BINARY"><code class="xref py data docutils literal">FMT_BINARY</code></a>: Binary formatted plist file</p>
 </li>
 </ul>
 <p>When <em>sort_keys</em> is true (the default) the keys for dictionaries will be
 written to the plist in sorted order, otherwise they will be written in
 the iteration order of the dictionary.</p>
-<p>When <em>skipkeys</em> is false (the default) the function raises <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>
+<p>When <em>skipkeys</em> is false (the default) the function raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>
 when a key of a dictionary is not a string, otherwise such keys are skipped.</p>
 <p>When <em>aware_datetime</em> is true and any field with type <code>datetime.datetime</code>
 is set as an <a href="datetime.html#datetime-naive-aware">aware object</a>, it will convert to
 UTC timezone before writing it.</p>
-<p>A <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> will be raised if the object is of an unsupported type or
+<p>A <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> will be raised if the object is of an unsupported type or
 a container that contains objects of unsupported types.</p>
-<p>An <a class="reference internal" href="exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> will be raised for integer values that cannot
+<p>An <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> will be raised for integer values that cannot
 be represented in (binary) plist files.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -493,11 +493,11 @@ arguments of this function.</p>
 </dl>
 <p>The following classes are available:</p>
 <dl class="py class">
-  <dt id="py:class:plistlib.uid"><em class="property">class</em> <code class="sig-name">UID(data)</code></dt>
+  <dt id="py:class:plistlib.UID"><em class="property">class</em> <code class="sig-name">UID(data)</code></dt>
   <dd><p>Wraps an <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a>.  This is used when reading or writing NSKeyedArchiver
 encoded data, which contains UID (see PList manual).</p>
 <dl class="py attribute">
-  <dt id="py:attribute:plistlib.uid.data"><code class="sig-name">data</code></dt>
+  <dt id="py:attribute:plistlib.UID.data"><code class="sig-name">data</code></dt>
   <dd><p>Int value of the UID.  It must be in the range <code>0 &lt;= data &lt; 2**64</code>.</p>
 </dd>
 </dl>
@@ -508,7 +508,7 @@ encoded data, which contains UID (see PList manual).</p>
 </dl>
 <p>The following constants are available:</p>
 <dl class="py data">
-  <dt id="py:data:plistlib.fmt_xml"><code class="sig-name">FMT_XML</code></dt>
+  <dt id="py:data:plistlib.FMT_XML"><code class="sig-name">FMT_XML</code></dt>
   <dd><p>The XML format for plist files.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -516,7 +516,7 @@ encoded data, which contains UID (see PList manual).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:plistlib.fmt_binary"><code class="sig-name">FMT_BINARY</code></dt>
+  <dt id="py:data:plistlib.FMT_BINARY"><code class="sig-name">FMT_BINARY</code></dt>
   <dd><p>The binary format for plist files</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -525,7 +525,7 @@ encoded data, which contains UID (see PList manual).</p>
 </dl>
 <p>The module defines the following exceptions:</p>
 <dl class="py exception">
-  <dt id="py:exception:plistlib.invalidfileexception"><em class="property">exception</em> <code class="sig-name">InvalidFileException</code></dt>
+  <dt id="py:exception:plistlib.InvalidFileException"><em class="property">exception</em> <code class="sig-name">InvalidFileException</code></dt>
   <dd><p>Raised when a file cannot be parsed.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>

@@ -438,7 +438,7 @@ gc.garbage for inspection.</p>
   <dt id="py:function:gc.collect"><code class="sig-name">collect(generation=2)</code></dt>
   <dd><p>Perform a collection.  The optional argument <em>generation</em>
 may be an integer specifying which generation to collect (from 0 to 2).  A
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised if the generation number is invalid. The sum of
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised if the generation number is invalid. The sum of
 collected objects and uncollectable objects is returned.</p>
 <p>Calling <code>gc.collect(0)</code> will perform a GC collection on the young generation.</p>
 <p>Calling <code>gc.collect(1)</code> will perform a GC collection on the young generation
@@ -583,8 +583,8 @@ debugging.</p>
   <dt id="py:function:gc.get_referents"><code class="sig-name">get_referents(*objs)</code></dt>
   <dd><p>Return a list of objects directly referred to by any of the arguments. The
 referents returned are those objects visited by the arguments' C-level
-<a class="reference internal" href="../c-api/typeobj.html#c:member:pytypeobject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> methods (if any), and may not be all objects actually
-directly reachable.  <a class="reference internal" href="../c-api/typeobj.html#c:member:pytypeobject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> methods are supported only by objects
+<a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> methods (if any), and may not be all objects actually
+directly reachable.  <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_traverse"><code class="xref c member docutils literal">tp_traverse</code></a> methods are supported only by objects
 that support garbage collection, and are only required to visit objects that may
 be involved in a cycle.  So, for example, if an integer is directly reachable
 from an argument, that integer object may or may not appear in the result list.</p>
@@ -682,13 +682,13 @@ values but should not rebind them):</p>
 not be freed (uncollectable objects).  Starting with Python 3.4, this
 list should be empty most of the time, except when using instances of
 C extension types with a non-<code>NULL</code> <code>tp_del</code> slot.</p>
-<p>If <a class="reference internal" href="gc.html#py:data:gc.debug_saveall"><code class="xref py data docutils literal">DEBUG_SAVEALL</code></a> is set, then all unreachable objects will be
+<p>If <a class="reference internal" href="gc.html#py:data:gc.DEBUG_SAVEALL"><code class="xref py data docutils literal">DEBUG_SAVEALL</code></a> is set, then all unreachable objects will be
 added to this list rather than freed.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
 <p>If this list is non-empty at <a class="reference internal" href="../glossary.html#term-interpreter-shutdown"><span class="xref std std-term">interpreter shutdown</span></a>, a
-<a class="reference internal" href="exceptions.html#py:exception:resourcewarning"><code class="xref py exception docutils literal">ResourceWarning</code></a> is emitted, which is silent by default.  If
-<a class="reference internal" href="gc.html#py:data:gc.debug_uncollectable"><code class="xref py data docutils literal">DEBUG_UNCOLLECTABLE</code></a> is set, in addition all uncollectable objects
+<a class="reference internal" href="exceptions.html#py:exception:ResourceWarning"><code class="xref py exception docutils literal">ResourceWarning</code></a> is emitted, which is silent by default.  If
+<a class="reference internal" href="gc.html#py:data:gc.DEBUG_UNCOLLECTABLE"><code class="xref py data docutils literal">DEBUG_UNCOLLECTABLE</code></a> is set, in addition all uncollectable objects
 are printed.</p>
 </div>
 <div class="versionchanged">
@@ -733,18 +733,18 @@ types when they appear in <a class="reference internal" href="gc.html#py:data:gc
 </dl>
 <p>The following constants are provided for use with <a class="reference internal" href="gc.html#py:function:gc.set_debug"><code class="xref py function docutils literal">set_debug</code></a>:</p>
 <dl class="py data">
-  <dt id="py:data:gc.debug_stats"><code class="sig-name">DEBUG_STATS</code></dt>
+  <dt id="py:data:gc.DEBUG_STATS"><code class="sig-name">DEBUG_STATS</code></dt>
   <dd><p>Print statistics during collection.  This information can be useful when tuning
 the collection frequency.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:gc.debug_collectable"><code class="sig-name">DEBUG_COLLECTABLE</code></dt>
+  <dt id="py:data:gc.DEBUG_COLLECTABLE"><code class="sig-name">DEBUG_COLLECTABLE</code></dt>
   <dd><p>Print information on collectable objects found.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:gc.debug_uncollectable"><code class="sig-name">DEBUG_UNCOLLECTABLE</code></dt>
+  <dt id="py:data:gc.DEBUG_UNCOLLECTABLE"><code class="sig-name">DEBUG_UNCOLLECTABLE</code></dt>
   <dd><p>Print information of uncollectable objects found (objects which are not
 reachable but cannot be freed by the collector).  These objects will be added
 to the <code>garbage</code> list.</p>
@@ -756,13 +756,13 @@ to the <code>garbage</code> list.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:gc.debug_saveall"><code class="sig-name">DEBUG_SAVEALL</code></dt>
+  <dt id="py:data:gc.DEBUG_SAVEALL"><code class="sig-name">DEBUG_SAVEALL</code></dt>
   <dd><p>When set, all unreachable objects found will be appended to <em>garbage</em> rather
 than being freed.  This can be useful for debugging a leaking program.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:gc.debug_leak"><code class="sig-name">DEBUG_LEAK</code></dt>
+  <dt id="py:data:gc.DEBUG_LEAK"><code class="sig-name">DEBUG_LEAK</code></dt>
   <dd><p>The debugging flags necessary for the collector to print information about a
 leaking program (equal to <code>DEBUG_COLLECTABLE | DEBUG_UNCOLLECTABLE |
 DEBUG_SAVEALL</code>).</p>

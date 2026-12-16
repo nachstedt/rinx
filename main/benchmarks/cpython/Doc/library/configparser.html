@@ -438,7 +438,7 @@
 <p><strong>Source code:</strong> :source:`Lib/configparser.py`</p>
 <span id="index-0"></span>
 <hr />
-<p>This module provides the <a class="reference internal" href="configparser.html#py:class:configparser.configparser"><code class="xref py class docutils literal">ConfigParser</code></a> class which implements a basic
+<p>This module provides the <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a> class which implements a basic
 configuration language which provides a structure similar to what's found in
 Microsoft Windows INI files.  You can use this to write Python programs which
 can be customized by end users easily.</p>
@@ -552,7 +552,7 @@ involves the <code>DEFAULT</code> section which provides default values for all 
 sections [1]_.  Note also that keys in sections are
 case-insensitive and stored in lowercase [1]_.</p>
 <p>It is possible to read several configurations into a single
-<a class="reference internal" href="configparser.html#py:class:configparser.configparser"><code class="xref py class docutils literal">ConfigParser</code></a>, where the most recently added configuration has the
+<a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a>, where the most recently added configuration has the
 highest priority. Any conflicting keys are taken from the more recent
 configuration while the previously existing keys are retained. The example
 below reads in an <code>override.ini</code> file, which will override any conflicting
@@ -574,7 +574,7 @@ keys from the <code>example.ini</code> file.</p>
 ['example.ini', 'override.ini']
 &gt;&gt;&gt; print(config_override.get('DEFAULT', 'ServerAliveInterval'))
 -1</pre></div>
-<p>This behaviour is equivalent to a <a class="reference internal" href="configparser.html#py:method:configparser.configparser.read"><code class="xref py method docutils literal">ConfigParser.read</code></a> call with several
+<p>This behaviour is equivalent to a <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read"><code class="xref py method docutils literal">ConfigParser.read</code></a> call with several
 files passed to the <em>filenames</em> parameter.</p>
 <h2 id="supported-datatypes">Supported Datatypes</h2>
 <p>Config parsers do not guess datatypes of values in configuration files, always
@@ -589,7 +589,7 @@ datatypes, you should convert on your own:</p>
 methods to handle integers, floats and booleans.  The last one is the most
 interesting because simply passing the value to <code>bool()</code> would do no good
 since <code>bool('False')</code> is still <code>True</code>.  This is why config parsers also
-provide <a class="reference internal" href="configparser.html#py:method:configparser.configparser.getboolean"><code class="xref py method docutils literal">getboolean</code></a>.  This method is case-insensitive and
+provide <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.getboolean"><code class="xref py method docutils literal">getboolean</code></a>.  This method is case-insensitive and
 recognizes Boolean values from <code>'yes'</code>/<code>'no'</code>, <code>'on'</code>/<code>'off'</code>,
 <code>'true'</code>/<code>'false'</code> and <code>'1'</code>/<code>'0'</code> [1]_.  For example:</p>
 <div class="highlight hl-code"><pre>
@@ -599,12 +599,12 @@ False
 True
 &gt;&gt;&gt; config.getboolean('forge.example', 'Compression')
 True</pre></div>
-<p>Apart from <a class="reference internal" href="configparser.html#py:method:configparser.configparser.getboolean"><code class="xref py method docutils literal">getboolean</code></a>, config parsers also
-provide equivalent <a class="reference internal" href="configparser.html#py:method:configparser.configparser.getint"><code class="xref py method docutils literal">getint</code></a> and
-<a class="reference internal" href="configparser.html#py:method:configparser.configparser.getfloat"><code class="xref py method docutils literal">getfloat</code></a> methods.  You can register your own
+<p>Apart from <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.getboolean"><code class="xref py method docutils literal">getboolean</code></a>, config parsers also
+provide equivalent <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.getint"><code class="xref py method docutils literal">getint</code></a> and
+<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.getfloat"><code class="xref py method docutils literal">getfloat</code></a> methods.  You can register your own
 converters and customize the provided ones. [1]_</p>
 <h2 id="fallback-values">Fallback Values</h2>
-<p>As with a dictionary, you can use a section's <a class="reference internal" href="configparser.html#py:method:configparser.configparser.get"><code class="xref py method docutils literal">get</code></a> method to
+<p>As with a dictionary, you can use a section's <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.get"><code class="xref py method docutils literal">get</code></a> method to
 provide fallback values:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; topsecret.get('Port')
@@ -622,7 +622,7 @@ even if we specify a fallback:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; topsecret.get('CompressionLevel', '3')
 '9'</pre></div>
-<p>One more thing to be aware of is that the parser-level <a class="reference internal" href="configparser.html#py:method:configparser.configparser.get"><code class="xref py method docutils literal">get</code></a> method
+<p>One more thing to be aware of is that the parser-level <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.get"><code class="xref py method docutils literal">get</code></a> method
 provides a custom, more complex interface, maintained for backwards
 compatibility.  When using this method, a fallback value can be provided via
 the <code>fallback</code> keyword-only argument:</p>
@@ -631,8 +631,8 @@ the <code>fallback</code> keyword-only argument:</p>
 ...            fallback='No such things as monsters')
 'No such things as monsters'</pre></div>
 <p>The same <code>fallback</code> argument can be used with the
-<a class="reference internal" href="configparser.html#py:method:configparser.configparser.getint"><code class="xref py method docutils literal">getint</code></a>, <a class="reference internal" href="configparser.html#py:method:configparser.configparser.getfloat"><code class="xref py method docutils literal">getfloat</code></a> and
-<a class="reference internal" href="configparser.html#py:method:configparser.configparser.getboolean"><code class="xref py method docutils literal">getboolean</code></a> methods, for example:</p>
+<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.getint"><code class="xref py method docutils literal">getint</code></a>, <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.getfloat"><code class="xref py method docutils literal">getfloat</code></a> and
+<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.getboolean"><code class="xref py method docutils literal">getboolean</code></a> methods, for example:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; 'BatchMode' in topsecret
 False
@@ -652,10 +652,10 @@ out.  Values can also span multiple lines, as long as they are indented deeper
 than the first line of the value.  Depending on the parser's mode, blank lines
 may be treated as parts of multiline values or ignored.</p>
 <p>By default, a valid section name can be any string that does not contain '\n'.
-To change this, see <a class="reference internal" href="configparser.html#py:attribute:configparser.configparser.sectcre"><code class="xref py attribute docutils literal">ConfigParser.SECTCRE</code></a>.</p>
+To change this, see <a class="reference internal" href="configparser.html#py:attribute:configparser.ConfigParser.SECTCRE"><code class="xref py attribute docutils literal">ConfigParser.SECTCRE</code></a>.</p>
 <p>The first section name may be omitted if the parser is configured to allow an
 unnamed top level section with <code>allow_unnamed_section=True</code>. In this case,
-the keys/values may be retrieved by <a class="reference internal" href="configparser.html#py:data:configparser.unnamed_section"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a> as in
+the keys/values may be retrieved by <a class="reference internal" href="configparser.html#py:data:configparser.UNNAMED_SECTION"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a> as in
 <code>config[UNNAMED_SECTION]</code>.</p>
 <p>Configuration files may include comments, prefixed by specific
 characters (<code>#</code> and <code>;</code> by default [1]_).  Comments may appear on
@@ -748,7 +748,7 @@ their own on an otherwise empty line, possibly indented. [1]_</p>
 <a id="unnamed-sections"></a>
 <h2 id="unnamed-sections">Unnamed Sections</h2>
 <p>The name of the first section (or unique) may be omitted and values
-retrieved by the <a class="reference internal" href="configparser.html#py:data:configparser.unnamed_section"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a> attribute.</p>
+retrieved by the <a class="reference internal" href="configparser.html#py:data:configparser.UNNAMED_SECTION"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a> attribute.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; config = """
 ... option = value
@@ -761,13 +761,13 @@ retrieved by the <a class="reference internal" href="configparser.html#py:data:c
 &gt;&gt;&gt; unnamed.get(configparser.UNNAMED_SECTION, 'option')
 'value'</pre></div>
 <h2 id="interpolation-of-values">Interpolation of values</h2>
-<p>On top of the core functionality, <a class="reference internal" href="configparser.html#py:class:configparser.configparser"><code class="xref py class docutils literal">ConfigParser</code></a> supports
+<p>On top of the core functionality, <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a> supports
 interpolation.  This means values can be preprocessed before returning them
 from <code>get()</code> calls.</p>
 <span id="index-1"></span>
 <dl class="py class">
-  <dt id="py:class:configparser.basicinterpolation"><em class="property">class</em> <code class="sig-name">BasicInterpolation()</code></dt>
-  <dd><p>The default implementation used by <a class="reference internal" href="configparser.html#py:class:configparser.configparser"><code class="xref py class docutils literal">ConfigParser</code></a>.  It enables
+  <dt id="py:class:configparser.BasicInterpolation"><em class="property">class</em> <code class="sig-name">BasicInterpolation()</code></dt>
+  <dd><p>The default implementation used by <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a>.  It enables
 values to contain format strings which refer to other values in the same
 section, or values in the special default section [1]_.  Additional default
 values can be provided on initialization.</p>
@@ -790,7 +790,7 @@ values can be provided on initialization.</p>
 </span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">gain: 80%%</span></span></span></span></pre></div>
 </div>
-<p>In the example above, <a class="reference internal" href="configparser.html#py:class:configparser.configparser"><code class="xref py class docutils literal">ConfigParser</code></a> with <em>interpolation</em> set to
+<p>In the example above, <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a> with <em>interpolation</em> set to
 <code>BasicInterpolation()</code> would resolve <code>%(home_dir)s</code> to the value of
 <code>home_dir</code> (<code>/Users</code> in this case).  <code>%(my_dir)s</code> in effect would
 resolve to <code>/Users/lumberjack</code>.  All interpolations are done on demand so
@@ -803,7 +803,7 @@ specific order in the configuration file.</p>
 </dl>
 <span id="index-2"></span>
 <dl class="py class">
-  <dt id="py:class:configparser.extendedinterpolation"><em class="property">class</em> <code class="sig-name">ExtendedInterpolation()</code></dt>
+  <dt id="py:class:configparser.ExtendedInterpolation"><em class="property">class</em> <code class="sig-name">ExtendedInterpolation()</code></dt>
   <dd><p>An alternative handler for interpolation which implements a more advanced
 syntax, used for instance in <code>zc.buildout</code>.  Extended interpolation is
 using <code>${section:option}</code> to denote a value from a foreign section.
@@ -882,7 +882,7 @@ are changed on a section proxy, they are actually mutated in the original
 parser.</p>
 <p><a class="reference internal" href="configparser.html#py:module:configparser" title="configparser: Configuration file parser."><code class="xref py module docutils literal">configparser</code></a> objects behave as close to actual dictionaries as possible.
 The mapping interface is complete and adheres to the
-<a class="reference internal" href="collections.abc.html#py:class:collections.abc.mutablemapping"><code class="xref py class docutils literal">MutableMapping</code></a> ABC.
+<a class="reference internal" href="collections.abc.html#py:class:collections.abc.MutableMapping"><code class="xref py class docutils literal">MutableMapping</code></a> ABC.
 However, there are a few differences that should be taken into account:</p>
 <ul>
 <li><p>By default, all keys in sections are accessible in a case-insensitive manner
@@ -898,11 +898,11 @@ for a section that holds the key <code>'a'</code>, both expressions return <code
 because default values cannot be deleted from the section (because technically
 they are not there).  If they are overridden in the section, deleting causes
 the default value to be visible again.  Trying to delete a default value
-causes a <a class="reference internal" href="exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a>.</p>
+causes a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>.</p>
 </li>
 <li><p><code>DEFAULTSECT</code> cannot be removed from the parser:</p>
 <ul>
-<li><p>trying to delete it raises <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>,</p>
+<li><p>trying to delete it raises <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>,</p>
 </li>
 <li><p><code>parser.clear()</code> leaves it intact,</p>
 </li>
@@ -940,7 +940,7 @@ put in the <code>DEFAULT</code> section.  This makes for an elegant way to suppo
 concise configuration files that don't specify values which are the same as
 the documented default.</p>
 <p>Hint: if you want to specify default values for a specific section, use
-<a class="reference internal" href="configparser.html#py:method:configparser.configparser.read_dict"><code class="xref py method docutils literal">read_dict</code></a> before you read the actual file.</p>
+<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read_dict"><code class="xref py method docutils literal">read_dict</code></a> before you read the actual file.</p>
 </li>
 <li><p><em>dict_type</em>, default value: <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a></p>
 <p>This option has a major impact on how the mapping protocol will behave and how
@@ -1008,7 +1008,7 @@ KeyError: 'does-not-exist'</pre></div>
 The first occurrence of a delimiting substring on a line is considered
 a delimiter.  This means values (but not keys) can contain the delimiters.</p>
 <p>See also the <em>space_around_delimiters</em> argument to
-<a class="reference internal" href="configparser.html#py:method:configparser.configparser.write"><code class="xref py method docutils literal">ConfigParser.write</code></a>.</p>
+<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.write"><code class="xref py method docutils literal">ConfigParser.write</code></a>.</p>
 </li>
 <li><p><em>comment_prefixes</em>, default value: <code>('#', ';')</code></p>
 </li>
@@ -1078,8 +1078,8 @@ values is to interpolate the prefix, for example:</p>
 </li>
 <li><p><em>strict</em>, default value: <code>True</code></p>
 <p>When set to <code>True</code>, the parser will not allow for any section or option
-duplicates while reading from a single source (using <a class="reference internal" href="configparser.html#py:method:configparser.configparser.read_file"><code class="xref py method docutils literal">read_file</code></a>,
-<a class="reference internal" href="configparser.html#py:method:configparser.configparser.read_string"><code class="xref py method docutils literal">read_string</code></a> or <a class="reference internal" href="configparser.html#py:method:configparser.configparser.read_dict"><code class="xref py method docutils literal">read_dict</code></a>).  It is recommended to use strict
+duplicates while reading from a single source (using <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read_file"><code class="xref py method docutils literal">read_file</code></a>,
+<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read_string"><code class="xref py method docutils literal">read_string</code></a> or <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read_dict"><code class="xref py method docutils literal">read_dict</code></a>).  It is recommended to use strict
 parsers in new applications.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
@@ -1131,12 +1131,12 @@ through the <em>interpolation</em> argument. <code>None</code> can be used to tu
 interpolation completely, <code>ExtendedInterpolation()</code> provides a more
 advanced variant inspired by <code>zc.buildout</code>.  More on the subject in the
 <a href="#interpolation-of-values">dedicated documentation section</a>.
-<a class="reference internal" href="configparser.html#py:class:configparser.rawconfigparser"><code class="xref py class docutils literal">RawConfigParser</code></a> has a default value of <code>None</code>.</p>
+<a class="reference internal" href="configparser.html#py:class:configparser.RawConfigParser"><code class="xref py class docutils literal">RawConfigParser</code></a> has a default value of <code>None</code>.</p>
 </li>
 <li><p><em>converters</em>, default value: not set</p>
 <p>Config parsers provide option value getters that perform type conversion.  By
-default <a class="reference internal" href="configparser.html#py:method:configparser.configparser.getint"><code class="xref py method docutils literal">getint</code></a>, <a class="reference internal" href="configparser.html#py:method:configparser.configparser.getfloat"><code class="xref py method docutils literal">getfloat</code></a>, and
-<a class="reference internal" href="configparser.html#py:method:configparser.configparser.getboolean"><code class="xref py method docutils literal">getboolean</code></a> are implemented.  Should other getters be
+default <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.getint"><code class="xref py method docutils literal">getint</code></a>, <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.getfloat"><code class="xref py method docutils literal">getfloat</code></a>, and
+<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.getboolean"><code class="xref py method docutils literal">getboolean</code></a> are implemented.  Should other getters be
 desirable, users may define them in a subclass or pass a dictionary where each
 key is a name of the converter and each value is a callable implementing said
 conversion.  For instance, passing <code>{'decimal': decimal.Decimal}</code> would add
@@ -1154,8 +1154,8 @@ the dict-compatible form (see the <code>getdecimal()</code> example above).</p>
 these parser attributes.  The defaults are defined on the classes, so they may
 be overridden by subclasses or by attribute assignment.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:configparser.configparser.boolean_states"><code class="sig-name">ConfigParser.BOOLEAN_STATES</code></dt>
-  <dd><p>By default when using <a class="reference internal" href="configparser.html#py:method:configparser.configparser.getboolean"><code class="xref py method docutils literal">getboolean</code></a>, config parsers
+  <dt id="py:attribute:configparser.ConfigParser.BOOLEAN_STATES"><code class="sig-name">ConfigParser.BOOLEAN_STATES</code></dt>
+  <dd><p>By default when using <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.getboolean"><code class="xref py method docutils literal">getboolean</code></a>, config parsers
 consider the following values <code>True</code>: <code>'1'</code>, <code>'yes'</code>, <code>'true'</code>,
 <code>'on'</code> and the following values <code>False</code>: <code>'0'</code>, <code>'no'</code>, <code>'false'</code>,
 <code>'off'</code>.  You can override this by specifying a custom dictionary of strings
@@ -1211,7 +1211,7 @@ canonical form, it should be returned unchanged.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:configparser.configparser.sectcre"><code class="sig-name">ConfigParser.SECTCRE</code></dt>
+  <dt id="py:attribute:configparser.ConfigParser.SECTCRE"><code class="sig-name">ConfigParser.SECTCRE</code></dt>
   <dd><p>A compiled regular expression used to parse section headers.  The default
 matches <code>[section]</code> to the name <code>"section"</code>.  Whitespace is considered
 part of the section name, thus <code>[  larch  ]</code> will be read as a section of
@@ -1298,7 +1298,7 @@ low-level and downright counterintuitive.</p>
 </span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">config</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getboolean</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Section1<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">a_bool<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">config</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Section1<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>To get interpolation, use <a class="reference internal" href="configparser.html#py:class:configparser.configparser"><code class="xref py class docutils literal">ConfigParser</code></a>:</p>
+<p>To get interpolation, use <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">configparser</span></span></span></span>
 <span class="hl-source hl-python"></span>
@@ -1360,7 +1360,7 @@ interpolation if an option used is not defined elsewhere. :</p>
 <a id="configparser-objects"></a>
 <h2 id="configparser-objects">ConfigParser Objects</h2>
 <dl class="py class">
-  <dt id="py:class:configparser.configparser"><em class="property">class</em> <code class="sig-name">ConfigParser(defaults=None, dict_type=dict, allow_no_value=False, *, delimiters=('=', ':'), comment_prefixes=('#', ';'), inline_comment_prefixes=None, strict=True, empty_lines_in_values=True, default_section=configparser.DEFAULTSECT, interpolation=BasicInterpolation(), converters={}, allow_unnamed_section=False)</code></dt>
+  <dt id="py:class:configparser.ConfigParser"><em class="property">class</em> <code class="sig-name">ConfigParser(defaults=None, dict_type=dict, allow_no_value=False, *, delimiters=('=', ':'), comment_prefixes=('#', ';'), inline_comment_prefixes=None, strict=True, empty_lines_in_values=True, default_section=configparser.DEFAULTSECT, interpolation=BasicInterpolation(), converters={}, allow_unnamed_section=False)</code></dt>
   <dd><p>The main configuration parser.  When <em>defaults</em> is given, it is initialized
 into the dictionary of intrinsic defaults.  When <em>dict_type</em> is given, it
 will be used to create the dictionary objects for the list of sections, for
@@ -1372,8 +1372,8 @@ Comments can be indented.  When <em>inline_comment_prefixes</em> is given, it wi
 be used as the set of substrings that prefix comments in non-empty lines.</p>
 <p>When <em>strict</em> is <code>True</code> (the default), the parser won't allow for
 any section or option duplicates while reading from a single source (file,
-string or dictionary), raising <a class="reference internal" href="configparser.html#py:exception:configparser.duplicatesectionerror"><code class="xref py exception docutils literal">DuplicateSectionError</code></a> or
-<a class="reference internal" href="configparser.html#py:exception:configparser.duplicateoptionerror"><code class="xref py exception docutils literal">DuplicateOptionError</code></a>.  When <em>empty_lines_in_values</em> is <code>False</code>
+string or dictionary), raising <a class="reference internal" href="configparser.html#py:exception:configparser.DuplicateSectionError"><code class="xref py exception docutils literal">DuplicateSectionError</code></a> or
+<a class="reference internal" href="configparser.html#py:exception:configparser.DuplicateOptionError"><code class="xref py exception docutils literal">DuplicateOptionError</code></a>.  When <em>empty_lines_in_values</em> is <code>False</code>
 (default: <code>True</code>), each empty line marks the end of an option.  Otherwise,
 internal empty lines of a multiline option are kept as part of the value.
 When <em>allow_no_value</em> is <code>True</code> (default: <code>False</code>), options without
@@ -1391,8 +1391,8 @@ interpolation completely, <code>ExtendedInterpolation()</code> provides a more
 advanced variant inspired by <code>zc.buildout</code>.  More on the subject in the
 <a href="#interpolation-of-values">dedicated documentation section</a>.</p>
 <p>All option names used in interpolation will be passed through the
-<a class="reference internal" href="configparser.html#py:method:configparser.configparser.optionxform"><code class="xref py method docutils literal">optionxform</code></a> method just like any other option name reference.  For
-example, using the default implementation of <a class="reference internal" href="configparser.html#py:method:configparser.configparser.optionxform"><code class="xref py method docutils literal">optionxform</code></a> (which
+<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.optionxform"><code class="xref py method docutils literal">optionxform</code></a> method just like any other option name reference.  For
+example, using the default implementation of <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.optionxform"><code class="xref py method docutils literal">optionxform</code></a> (which
 converts option names to lower case), the values <code>foo %(bar)s</code> and <code>foo
 %(BAR)s</code> are equivalent.</p>
 <p>When <em>converters</em> is given, it should be a dictionary where each key
@@ -1404,7 +1404,7 @@ object and section proxies.</p>
 the first section name can be omitted. See the
 <a href="#unnamed-sections">"Unnamed Sections" section</a>.</p>
 <p>It is possible to read several configurations into a single
-<a class="reference internal" href="configparser.html#py:class:configparser.configparser"><code class="xref py class docutils literal">ConfigParser</code></a>, where the most recently added configuration has the
+<a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a>, where the most recently added configuration has the
 highest priority. Any conflicting keys are taken from the more recent
 configuration while the previously existing keys are retained. The example
 below reads in an <code>override.ini</code> file, which will override any conflicting
@@ -1428,7 +1428,7 @@ keys from the <code>example.ini</code> file.</p>
 -1</pre></div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.1:</span></p>
-<p>The default <em>dict_type</em> is <a class="reference internal" href="collections.html#py:class:collections.ordereddict"><code class="xref py class docutils literal">collections.OrderedDict</code></a>.</p>
+<p>The default <em>dict_type</em> is <a class="reference internal" href="collections.html#py:class:collections.OrderedDict"><code class="xref py class docutils literal">collections.OrderedDict</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
@@ -1442,7 +1442,7 @@ added.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>The <em>defaults</em> argument is read with <a class="reference internal" href="configparser.html#py:method:configparser.configparser.read_dict"><code class="xref py method docutils literal">read_dict</code></a>,
+<p>The <em>defaults</em> argument is read with <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read_dict"><code class="xref py method docutils literal">read_dict</code></a>,
 providing consistent behavior across the parser: non-string
 keys and values are implicitly converted to strings.</p>
 </div>
@@ -1453,7 +1453,7 @@ insertion order.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Raise a <a class="reference internal" href="configparser.html#py:exception:configparser.multilinecontinuationerror"><code class="xref py exception docutils literal">MultilineContinuationError</code></a> when <em>allow_no_value</em> is
+<p>Raise a <a class="reference internal" href="configparser.html#py:exception:configparser.MultilineContinuationError"><code class="xref py exception docutils literal">MultilineContinuationError</code></a> when <em>allow_no_value</em> is
 <code>True</code>, and a key without a value is continued with an indented line.</p>
 </div>
 <div class="versionchanged">
@@ -1461,48 +1461,48 @@ insertion order.</p>
 <p>The <em>allow_unnamed_section</em> argument was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.defaults"><code class="sig-name">defaults()</code></dt>
+  <dt id="py:method:configparser.ConfigParser.defaults"><code class="sig-name">defaults()</code></dt>
   <dd><p>Return a dictionary containing the instance-wide defaults.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.sections"><code class="sig-name">sections()</code></dt>
+  <dt id="py:method:configparser.ConfigParser.sections"><code class="sig-name">sections()</code></dt>
   <dd><p>Return a list of the sections available; the <em>default section</em> is not
 included in the list.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.add_section"><code class="sig-name">add_section(section)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.add_section"><code class="sig-name">add_section(section)</code></dt>
   <dd><p>Add a section named <em>section</em> to the instance.  If a section by the given
-name already exists, <a class="reference internal" href="configparser.html#py:exception:configparser.duplicatesectionerror"><code class="xref py exception docutils literal">DuplicateSectionError</code></a> is raised.  If the
-<em>default section</em> name is passed, <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised.  The name
-of the section must be a string; if not, <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> is raised.</p>
+name already exists, <a class="reference internal" href="configparser.html#py:exception:configparser.DuplicateSectionError"><code class="xref py exception docutils literal">DuplicateSectionError</code></a> is raised.  If the
+<em>default section</em> name is passed, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.  The name
+of the section must be a string; if not, <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
-<p>Non-string section names raise <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
+<p>Non-string section names raise <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.has_section"><code class="sig-name">has_section(section)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.has_section"><code class="sig-name">has_section(section)</code></dt>
   <dd><p>Indicates whether the named <em>section</em> is present in the configuration.
 The <em>default section</em> is not acknowledged.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.options"><code class="sig-name">options(section)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.options"><code class="sig-name">options(section)</code></dt>
   <dd><p>Return a list of options available in the specified <em>section</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.has_option"><code class="sig-name">has_option(section, option)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.has_option"><code class="sig-name">has_option(section, option)</code></dt>
   <dd><p>If the given <em>section</em> exists, and contains the given <em>option</em>, return
-<a class="reference internal" href="constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a>; otherwise return <a class="reference internal" href="constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a>.  If the specified
-<em>section</em> is <a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a> or an empty string, DEFAULT is assumed.</p>
+<a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>; otherwise return <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>.  If the specified
+<em>section</em> is <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> or an empty string, DEFAULT is assumed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.read"><code class="sig-name">read(filenames, encoding=None)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.read"><code class="sig-name">read(filenames, encoding=None)</code></dt>
   <dd><p>Attempt to read and parse an iterable of filenames, returning a list of
 filenames which were successfully parsed.</p>
 <p>If <em>filenames</em> is a string, a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object or a
@@ -1513,10 +1513,10 @@ iterable of potential configuration file locations (for example, the
 current directory, the user's home directory, and some system-wide
 directory), and all existing configuration files in the iterable will be
 read.</p>
-<p>If none of the named files exist, the <a class="reference internal" href="configparser.html#py:class:configparser.configparser"><code class="xref py class docutils literal">ConfigParser</code></a>
+<p>If none of the named files exist, the <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a>
 instance will contain an empty dataset.  An application which requires
 initial values to be loaded from a file should load the required file or
-files using <a class="reference internal" href="configparser.html#py:method:configparser.configparser.read_file"><code class="xref py method docutils literal">read_file</code></a> before calling <a class="reference internal" href="configparser.html#py:method:configparser.configparser.read"><code class="xref py method docutils literal">read</code></a> for any
+files using <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read_file"><code class="xref py method docutils literal">read_file</code></a> before calling <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read"><code class="xref py method docutils literal">read</code></a> for any
 optional files:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">configparser</span></span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span></span></span>
@@ -1541,7 +1541,7 @@ Previously, all files were read using the default encoding for <a class="referen
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.read_file"><code class="sig-name">read_file(f, source=None)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.read_file"><code class="sig-name">read_file(f, source=None)</code></dt>
   <dd><p>Read and parse configuration data from <em>f</em> which must be an iterable
 yielding Unicode strings (for example files opened in text mode).</p>
 <p>Optional argument <em>source</em> specifies the name of the file being read.  If
@@ -1554,7 +1554,7 @@ not given and <em>f</em> has a <code class="xref py attribute docutils literal">
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.read_string"><code class="sig-name">read_string(string, source='&lt;string&gt;')</code></dt>
+  <dt id="py:method:configparser.ConfigParser.read_string"><code class="sig-name">read_string(string, source='&lt;string&gt;')</code></dt>
   <dd><p>Parse configuration data from a string.</p>
 <p>Optional argument <em>source</em> specifies a context-specific name of the
 string passed.  If not given, <code>'&lt;string&gt;'</code> is used.  This should
@@ -1565,7 +1565,7 @@ commonly be a filesystem path or a URL.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.read_dict"><code class="sig-name">read_dict(dictionary, source='&lt;dict&gt;')</code></dt>
+  <dt id="py:method:configparser.ConfigParser.read_dict"><code class="sig-name">read_dict(dictionary, source='&lt;dict&gt;')</code></dt>
   <dd><p>Load configuration from any object that provides a dict-like <code>items()</code>
 method.  Keys are section names, values are dictionaries with keys and
 values that should be present in the section.  If the used dictionary
@@ -1580,7 +1580,7 @@ dictionary passed.  If not given, <code>&lt;dict&gt;</code> is used.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.get"><code class="sig-name">get(section, option, *, raw=False, vars=None[, fallback])</code></dt>
+  <dt id="py:method:configparser.ConfigParser.get"><code class="sig-name">get(section, option, *, raw=False, vars=None[, fallback])</code></dt>
   <dd><p>Get an <em>option</em> value for the named <em>section</em>.  If <em>vars</em> is provided, it
 must be a dictionary.  The <em>option</em> is looked up in <em>vars</em> (if provided),
 <em>section</em>, and in <em>DEFAULTSECT</em> in that order.  If the key is not found
@@ -1598,39 +1598,39 @@ users from trying to use the third argument as the <em>fallback</em> fallback
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.getint"><code class="sig-name">getint(section, option, *, raw=False, vars=None[, fallback])</code></dt>
+  <dt id="py:method:configparser.ConfigParser.getint"><code class="sig-name">getint(section, option, *, raw=False, vars=None[, fallback])</code></dt>
   <dd><p>A convenience method which coerces the <em>option</em> in the specified <em>section</em>
-to an integer.  See <a class="reference internal" href="configparser.html#py:method:configparser.configparser.get"><code class="xref py method docutils literal">get</code></a> for explanation of <em>raw</em>, <em>vars</em> and
+to an integer.  See <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.get"><code class="xref py method docutils literal">get</code></a> for explanation of <em>raw</em>, <em>vars</em> and
 <em>fallback</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.getfloat"><code class="sig-name">getfloat(section, option, *, raw=False, vars=None[, fallback])</code></dt>
+  <dt id="py:method:configparser.ConfigParser.getfloat"><code class="sig-name">getfloat(section, option, *, raw=False, vars=None[, fallback])</code></dt>
   <dd><p>A convenience method which coerces the <em>option</em> in the specified <em>section</em>
-to a floating-point number.  See <a class="reference internal" href="configparser.html#py:method:configparser.configparser.get"><code class="xref py method docutils literal">get</code></a> for explanation of <em>raw</em>,
+to a floating-point number.  See <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.get"><code class="xref py method docutils literal">get</code></a> for explanation of <em>raw</em>,
 <em>vars</em> and <em>fallback</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.getboolean"><code class="sig-name">getboolean(section, option, *, raw=False, vars=None[, fallback])</code></dt>
+  <dt id="py:method:configparser.ConfigParser.getboolean"><code class="sig-name">getboolean(section, option, *, raw=False, vars=None[, fallback])</code></dt>
   <dd><p>A convenience method which coerces the <em>option</em> in the specified <em>section</em>
 to a Boolean value.  Note that the accepted values for the option are
 <code>'1'</code>, <code>'yes'</code>, <code>'true'</code>, and <code>'on'</code>, which cause this method to
 return <code>True</code>, and <code>'0'</code>, <code>'no'</code>, <code>'false'</code>, and <code>'off'</code>, which
 cause it to return <code>False</code>.  These string values are checked in a
 case-insensitive manner.  Any other value will cause it to raise
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>.  See <a class="reference internal" href="configparser.html#py:method:configparser.configparser.get"><code class="xref py method docutils literal">get</code></a> for explanation of <em>raw</em>, <em>vars</em> and
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.  See <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.get"><code class="xref py method docutils literal">get</code></a> for explanation of <em>raw</em>, <em>vars</em> and
 <em>fallback</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.items"><code class="sig-name">items(raw=False, vars=None)</code></dt>
-  <dt id="py:method:configparser.configparser.items"><code class="sig-name">items(section, raw=False, vars=None)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.items"><code class="sig-name">items(raw=False, vars=None)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.items"><code class="sig-name">items(section, raw=False, vars=None)</code></dt>
   <dd><p>When <em>section</em> is not given, return a list of <em>section_name</em>,
 <em>section_proxy</em> pairs, including DEFAULTSECT.</p>
 <p>Otherwise, return a list of <em>name</em>, <em>value</em> pairs for the options in the
 given <em>section</em>.  Optional arguments have the same meaning as for the
-<a class="reference internal" href="configparser.html#py:method:configparser.configparser.get"><code class="xref py method docutils literal">get</code></a> method.</p>
+<a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.get"><code class="xref py method docutils literal">get</code></a> method.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
 <p>Items present in <em>vars</em> no longer appear in the result.  The previous
@@ -1640,23 +1640,23 @@ interpolation.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.set"><code class="sig-name">set(section, option, value)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.set"><code class="sig-name">set(section, option, value)</code></dt>
   <dd><p>If the given section exists, set the given option to the specified value;
-otherwise raise <a class="reference internal" href="configparser.html#py:exception:configparser.nosectionerror"><code class="xref py exception docutils literal">NoSectionError</code></a>.  <em>option</em> and <em>value</em> must be
-strings; if not, <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> is raised.</p>
+otherwise raise <a class="reference internal" href="configparser.html#py:exception:configparser.NoSectionError"><code class="xref py exception docutils literal">NoSectionError</code></a>.  <em>option</em> and <em>value</em> must be
+strings; if not, <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.write"><code class="sig-name">write(fileobject, space_around_delimiters=True)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.write"><code class="sig-name">write(fileobject, space_around_delimiters=True)</code></dt>
   <dd><p>Write a representation of the configuration to the specified <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file
 object</span></a>, which must be opened in text mode (accepting strings).  This
-representation can be parsed by a future <a class="reference internal" href="configparser.html#py:method:configparser.configparser.read"><code class="xref py method docutils literal">read</code></a> call.  If
+representation can be parsed by a future <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read"><code class="xref py method docutils literal">read</code></a> call.  If
 <em>space_around_delimiters</em> is true, delimiters between
 keys and values are surrounded by spaces.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
 <p>Raises InvalidWriteError if this would write a representation which cannot
-be accurately parsed by a future <a class="reference internal" href="configparser.html#py:method:configparser.configparser.read"><code class="xref py method docutils literal">read</code></a> call from this parser.</p>
+be accurately parsed by a future <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read"><code class="xref py method docutils literal">read</code></a> call from this parser.</p>
 </div>
 </dd>
 </dl>
@@ -1668,21 +1668,21 @@ What is considered a comment, depends on the given values for
 <em>comment_prefix</em> and <em>inline_comment_prefix</em>.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.remove_option"><code class="sig-name">remove_option(section, option)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.remove_option"><code class="sig-name">remove_option(section, option)</code></dt>
   <dd><p>Remove the specified <em>option</em> from the specified <em>section</em>.  If the
-section does not exist, raise <a class="reference internal" href="configparser.html#py:exception:configparser.nosectionerror"><code class="xref py exception docutils literal">NoSectionError</code></a>.  If the option
-existed to be removed, return <a class="reference internal" href="constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a>; otherwise return
-<a class="reference internal" href="constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a>.</p>
+section does not exist, raise <a class="reference internal" href="configparser.html#py:exception:configparser.NoSectionError"><code class="xref py exception docutils literal">NoSectionError</code></a>.  If the option
+existed to be removed, return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>; otherwise return
+<a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.remove_section"><code class="sig-name">remove_section(section)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.remove_section"><code class="sig-name">remove_section(section)</code></dt>
   <dd><p>Remove the specified <em>section</em> from the configuration.  If the section in
 fact existed, return <code>True</code>.  Otherwise return <code>False</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:configparser.configparser.optionxform"><code class="sig-name">optionxform(option)</code></dt>
+  <dt id="py:method:configparser.ConfigParser.optionxform"><code class="sig-name">optionxform(option)</code></dt>
   <dd><p>Transforms the option name <em>option</em> as found in an input file or as passed
 in by client code to the form that should be used in the internal
 structures.  The default implementation returns a lower-case version of
@@ -1696,19 +1696,19 @@ names case sensitive:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cfgparser</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ConfigParser</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cfgparser</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">optionxform</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">str</span></span></span></pre></div>
 <p>Note that when reading configuration files, whitespace around the option
-names is stripped before <a class="reference internal" href="configparser.html#py:method:configparser.configparser.optionxform"><code class="xref py method docutils literal">optionxform</code></a> is called.</p>
+names is stripped before <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.optionxform"><code class="xref py method docutils literal">optionxform</code></a> is called.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:configparser.unnamed_section"><code class="sig-name">UNNAMED_SECTION</code></dt>
+  <dt id="py:data:configparser.UNNAMED_SECTION"><code class="sig-name">UNNAMED_SECTION</code></dt>
   <dd><p>A special object representing a section name used to reference the unnamed section (see <a href="configparser.html#unnamed-sections">Unnamed Sections</a>).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:configparser.max_interpolation_depth"><code class="sig-name">MAX_INTERPOLATION_DEPTH</code></dt>
-  <dd><p>The maximum depth for recursive interpolation for <a class="reference internal" href="configparser.html#py:method:configparser.configparser.get"><code class="xref py method docutils literal">get</code></a> when the <em>raw</em>
+  <dt id="py:data:configparser.MAX_INTERPOLATION_DEPTH"><code class="sig-name">MAX_INTERPOLATION_DEPTH</code></dt>
+  <dd><p>The maximum depth for recursive interpolation for <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.get"><code class="xref py method docutils literal">get</code></a> when the <em>raw</em>
 parameter is false.  This is relevant only when the default <em>interpolation</em>
 is used.</p>
 </dd>
@@ -1716,8 +1716,8 @@ is used.</p>
 <a id="rawconfigparser-objects"></a>
 <h2 id="rawconfigparser-objects">RawConfigParser Objects</h2>
 <dl class="py class">
-  <dt id="py:class:configparser.rawconfigparser"><em class="property">class</em> <code class="sig-name">RawConfigParser(defaults=None, dict_type=dict, allow_no_value=False, *, delimiters=('=', ':'), comment_prefixes=('#', ';'), inline_comment_prefixes=None, strict=True, empty_lines_in_values=True, default_section=configparser.DEFAULTSECT, interpolation=BasicInterpolation(), converters={}, allow_unnamed_section=False)</code></dt>
-  <dd><p>Legacy variant of the <a class="reference internal" href="configparser.html#py:class:configparser.configparser"><code class="xref py class docutils literal">ConfigParser</code></a>.  It has interpolation
+  <dt id="py:class:configparser.RawConfigParser"><em class="property">class</em> <code class="sig-name">RawConfigParser(defaults=None, dict_type=dict, allow_no_value=False, *, delimiters=('=', ':'), comment_prefixes=('#', ';'), inline_comment_prefixes=None, strict=True, empty_lines_in_values=True, default_section=configparser.DEFAULTSECT, interpolation=BasicInterpolation(), converters={}, allow_unnamed_section=False)</code></dt>
+  <dd><p>Legacy variant of the <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a>.  It has interpolation
 disabled by default and allows for non-string section names, option
 names, and values via its unsafe <code>add_section</code> and <code>set</code> methods,
 as well as the legacy <code>defaults=</code> keyword argument handling.</p>
@@ -1742,30 +1742,30 @@ insertion order.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Consider using <a class="reference internal" href="configparser.html#py:class:configparser.configparser"><code class="xref py class docutils literal">ConfigParser</code></a> instead which checks types of
+<p>Consider using <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a> instead which checks types of
 the values to be stored internally.  If you don't want interpolation, you
 can use <code>ConfigParser(interpolation=None)</code>.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:configparser.rawconfigparser.add_section"><code class="sig-name">add_section(section)</code></dt>
-  <dd><p>Add a section named <em>section</em> or <a class="reference internal" href="configparser.html#py:data:configparser.unnamed_section"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a> to the instance.</p>
-<p>If the given section already exists, <a class="reference internal" href="configparser.html#py:exception:configparser.duplicatesectionerror"><code class="xref py exception docutils literal">DuplicateSectionError</code></a> is
-raised. If the <em>default section</em> name is passed, <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is
-raised. If <a class="reference internal" href="configparser.html#py:data:configparser.unnamed_section"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a> is passed and support is disabled,
-<a class="reference internal" href="configparser.html#py:exception:configparser.unnamedsectiondisablederror"><code class="xref py exception docutils literal">UnnamedSectionDisabledError</code></a> is raised.</p>
+  <dt id="py:method:configparser.RawConfigParser.add_section"><code class="sig-name">add_section(section)</code></dt>
+  <dd><p>Add a section named <em>section</em> or <a class="reference internal" href="configparser.html#py:data:configparser.UNNAMED_SECTION"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a> to the instance.</p>
+<p>If the given section already exists, <a class="reference internal" href="configparser.html#py:exception:configparser.DuplicateSectionError"><code class="xref py exception docutils literal">DuplicateSectionError</code></a> is
+raised. If the <em>default section</em> name is passed, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is
+raised. If <a class="reference internal" href="configparser.html#py:data:configparser.UNNAMED_SECTION"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a> is passed and support is disabled,
+<a class="reference internal" href="configparser.html#py:exception:configparser.UnnamedSectionDisabledError"><code class="xref py exception docutils literal">UnnamedSectionDisabledError</code></a> is raised.</p>
 <p>Type of <em>section</em> is not checked which lets users create non-string named
 sections.  This behaviour is unsupported and may cause internal errors.</p>
 </dd>
 </dl>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>Added support for <a class="reference internal" href="configparser.html#py:data:configparser.unnamed_section"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a>.</p>
+<p>Added support for <a class="reference internal" href="configparser.html#py:data:configparser.UNNAMED_SECTION"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a>.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:configparser.rawconfigparser.set"><code class="sig-name">set(section, option, value)</code></dt>
+  <dt id="py:method:configparser.RawConfigParser.set"><code class="sig-name">set(section, option, value)</code></dt>
   <dd><p>If the given section exists, set the given option to the specified value;
-otherwise raise <a class="reference internal" href="configparser.html#py:exception:configparser.nosectionerror"><code class="xref py exception docutils literal">NoSectionError</code></a>.  While it is possible to use
-<a class="reference internal" href="configparser.html#py:class:configparser.rawconfigparser"><code class="xref py class docutils literal">RawConfigParser</code></a> (or <a class="reference internal" href="configparser.html#py:class:configparser.configparser"><code class="xref py class docutils literal">ConfigParser</code></a> with <em>raw</em> parameters
+otherwise raise <a class="reference internal" href="configparser.html#py:exception:configparser.NoSectionError"><code class="xref py exception docutils literal">NoSectionError</code></a>.  While it is possible to use
+<a class="reference internal" href="configparser.html#py:class:configparser.RawConfigParser"><code class="xref py class docutils literal">RawConfigParser</code></a> (or <a class="reference internal" href="configparser.html#py:class:configparser.ConfigParser"><code class="xref py class docutils literal">ConfigParser</code></a> with <em>raw</em> parameters
 set to true) for <em>internal</em> storage of non-string values, full
 functionality (including interpolation and output to files) can only be
 achieved using string values.</p>
@@ -1779,18 +1779,18 @@ which does not allow such assignments to take place.</p>
 </dl>
 <h2 id="exceptions">Exceptions</h2>
 <dl class="py exception">
-  <dt id="py:exception:configparser.error"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
+  <dt id="py:exception:configparser.Error"><em class="property">exception</em> <code class="sig-name">Error</code></dt>
   <dd><p>Base class for all other <a class="reference internal" href="configparser.html#py:module:configparser" title="configparser: Configuration file parser."><code class="xref py module docutils literal">configparser</code></a> exceptions.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.nosectionerror"><em class="property">exception</em> <code class="sig-name">NoSectionError</code></dt>
+  <dt id="py:exception:configparser.NoSectionError"><em class="property">exception</em> <code class="sig-name">NoSectionError</code></dt>
   <dd><p>Exception raised when a specified section is not found.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.duplicatesectionerror"><em class="property">exception</em> <code class="sig-name">DuplicateSectionError</code></dt>
-  <dd><p>Exception raised if <a class="reference internal" href="configparser.html#py:method:configparser.configparser.add_section"><code class="xref py method docutils literal">add_section</code></a> is called with the name of a section
+  <dt id="py:exception:configparser.DuplicateSectionError"><em class="property">exception</em> <code class="sig-name">DuplicateSectionError</code></dt>
+  <dd><p>Exception raised if <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.add_section"><code class="xref py method docutils literal">add_section</code></a> is called with the name of a section
 that is already present or in strict parsers when a section if found more
 than once in a single input file, string or dictionary.</p>
 <div class="versionchanged">
@@ -1801,7 +1801,7 @@ than once in a single input file, string or dictionary.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.duplicateoptionerror"><em class="property">exception</em> <code class="sig-name">DuplicateOptionError</code></dt>
+  <dt id="py:exception:configparser.DuplicateOptionError"><em class="property">exception</em> <code class="sig-name">DuplicateOptionError</code></dt>
   <dd><p>Exception raised by strict parsers if a single option appears twice during
 reading from a single file, string or dictionary. This catches misspellings
 and case sensitivity-related errors, e.g. a dictionary may have two keys
@@ -1809,44 +1809,44 @@ representing the same case-insensitive configuration key.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.nooptionerror"><em class="property">exception</em> <code class="sig-name">NoOptionError</code></dt>
+  <dt id="py:exception:configparser.NoOptionError"><em class="property">exception</em> <code class="sig-name">NoOptionError</code></dt>
   <dd><p>Exception raised when a specified option is not found in the specified
 section.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.interpolationerror"><em class="property">exception</em> <code class="sig-name">InterpolationError</code></dt>
+  <dt id="py:exception:configparser.InterpolationError"><em class="property">exception</em> <code class="sig-name">InterpolationError</code></dt>
   <dd><p>Base class for exceptions raised when problems occur performing string
 interpolation.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.interpolationdeptherror"><em class="property">exception</em> <code class="sig-name">InterpolationDepthError</code></dt>
+  <dt id="py:exception:configparser.InterpolationDepthError"><em class="property">exception</em> <code class="sig-name">InterpolationDepthError</code></dt>
   <dd><p>Exception raised when string interpolation cannot be completed because the
-number of iterations exceeds <a class="reference internal" href="configparser.html#py:data:configparser.max_interpolation_depth"><code class="xref py data docutils literal">MAX_INTERPOLATION_DEPTH</code></a>.  Subclass of
-<a class="reference internal" href="configparser.html#py:exception:configparser.interpolationerror"><code class="xref py exception docutils literal">InterpolationError</code></a>.</p>
+number of iterations exceeds <a class="reference internal" href="configparser.html#py:data:configparser.MAX_INTERPOLATION_DEPTH"><code class="xref py data docutils literal">MAX_INTERPOLATION_DEPTH</code></a>.  Subclass of
+<a class="reference internal" href="configparser.html#py:exception:configparser.InterpolationError"><code class="xref py exception docutils literal">InterpolationError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.interpolationmissingoptionerror"><em class="property">exception</em> <code class="sig-name">InterpolationMissingOptionError</code></dt>
+  <dt id="py:exception:configparser.InterpolationMissingOptionError"><em class="property">exception</em> <code class="sig-name">InterpolationMissingOptionError</code></dt>
   <dd><p>Exception raised when an option referenced from a value does not exist.
-Subclass of <a class="reference internal" href="configparser.html#py:exception:configparser.interpolationerror"><code class="xref py exception docutils literal">InterpolationError</code></a>.</p>
+Subclass of <a class="reference internal" href="configparser.html#py:exception:configparser.InterpolationError"><code class="xref py exception docutils literal">InterpolationError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.interpolationsyntaxerror"><em class="property">exception</em> <code class="sig-name">InterpolationSyntaxError</code></dt>
+  <dt id="py:exception:configparser.InterpolationSyntaxError"><em class="property">exception</em> <code class="sig-name">InterpolationSyntaxError</code></dt>
   <dd><p>Exception raised when the source text into which substitutions are made does
-not conform to the required syntax.  Subclass of <a class="reference internal" href="configparser.html#py:exception:configparser.interpolationerror"><code class="xref py exception docutils literal">InterpolationError</code></a>.</p>
+not conform to the required syntax.  Subclass of <a class="reference internal" href="configparser.html#py:exception:configparser.InterpolationError"><code class="xref py exception docutils literal">InterpolationError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.missingsectionheadererror"><em class="property">exception</em> <code class="sig-name">MissingSectionHeaderError</code></dt>
+  <dt id="py:exception:configparser.MissingSectionHeaderError"><em class="property">exception</em> <code class="sig-name">MissingSectionHeaderError</code></dt>
   <dd><p>Exception raised when attempting to parse a file which has no section
 headers.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.parsingerror"><em class="property">exception</em> <code class="sig-name">ParsingError</code></dt>
+  <dt id="py:exception:configparser.ParsingError"><em class="property">exception</em> <code class="sig-name">ParsingError</code></dt>
   <dd><p>Exception raised when errors occur attempting to parse a file.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
@@ -1856,7 +1856,7 @@ removed.  They have been available using the name <code>source</code> since 3.2.
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.multilinecontinuationerror"><em class="property">exception</em> <code class="sig-name">MultilineContinuationError</code></dt>
+  <dt id="py:exception:configparser.MultilineContinuationError"><em class="property">exception</em> <code class="sig-name">MultilineContinuationError</code></dt>
   <dd><p>Exception raised when a key without a corresponding value is continued with
 an indented line.</p>
 <div class="versionadded">
@@ -1865,9 +1865,9 @@ an indented line.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.unnamedsectiondisablederror"><em class="property">exception</em> <code class="sig-name">UnnamedSectionDisabledError</code></dt>
+  <dt id="py:exception:configparser.UnnamedSectionDisabledError"><em class="property">exception</em> <code class="sig-name">UnnamedSectionDisabledError</code></dt>
   <dd><p>Exception raised when attempting to use the
-<a class="reference internal" href="configparser.html#py:data:configparser.unnamed_section"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a> without enabling it.</p>
+<a class="reference internal" href="configparser.html#py:data:configparser.UNNAMED_SECTION"><code class="xref py data docutils literal">UNNAMED_SECTION</code></a> without enabling it.</p>
 <blockquote>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -1876,10 +1876,10 @@ an indented line.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:configparser.invalidwriteerror"><em class="property">exception</em> <code class="sig-name">InvalidWriteError</code></dt>
-  <dd><p>Exception raised when an attempted <a class="reference internal" href="configparser.html#py:method:configparser.configparser.write"><code class="xref py method docutils literal">ConfigParser.write</code></a> would not be parsed
-accurately with a future <a class="reference internal" href="configparser.html#py:method:configparser.configparser.read"><code class="xref py method docutils literal">ConfigParser.read</code></a> call.</p>
-<p>Ex: Writing a key beginning with the <a class="reference internal" href="configparser.html#py:attribute:configparser.configparser.sectcre"><code class="xref py attribute docutils literal">ConfigParser.SECTCRE</code></a> pattern
+  <dt id="py:exception:configparser.InvalidWriteError"><em class="property">exception</em> <code class="sig-name">InvalidWriteError</code></dt>
+  <dd><p>Exception raised when an attempted <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.write"><code class="xref py method docutils literal">ConfigParser.write</code></a> would not be parsed
+accurately with a future <a class="reference internal" href="configparser.html#py:method:configparser.ConfigParser.read"><code class="xref py method docutils literal">ConfigParser.read</code></a> call.</p>
+<p>Ex: Writing a key beginning with the <a class="reference internal" href="configparser.html#py:attribute:configparser.ConfigParser.SECTCRE"><code class="xref py attribute docutils literal">ConfigParser.SECTCRE</code></a> pattern
 would parse as a section header when read. Attempting to write this will raise
 this exception.</p>
 <div class="versionadded">

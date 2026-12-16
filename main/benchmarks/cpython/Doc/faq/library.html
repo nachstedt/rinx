@@ -379,7 +379,7 @@ queue as there are threads.</p>
 especially the <a href="#" class="broken-link"><code class="xref py module docutils literal">ThreadPoolExecutor</code></a> class.</p>
 <p>Or, if you want fine control over the dispatching algorithm, you can write
 your own logic manually.  Use the <a class="reference internal" href="../library/queue.html#py:module:queue" title="queue: A synchronized queue class."><code class="xref py module docutils literal">queue</code></a> module to create a queue
-containing a list of jobs.  The <a class="reference internal" href="../library/queue.html#py:class:queue.queue"><code class="xref py class docutils literal">Queue</code></a> class maintains a
+containing a list of jobs.  The <a class="reference internal" href="../library/queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">Queue</code></a> class maintains a
 list of objects and has a <code>.put(obj)</code> method that adds items to the queue and
 a <code>.get()</code> method to return them.  The class will take care of the locking
 necessary to ensure that each job is handed out exactly once.</p>
@@ -444,7 +444,7 @@ Worker &lt;Thread(worker 5, started 130283799226640)&gt; running with argument 4
 Worker &lt;Thread(worker 1, started 130283832797456)&gt; running with argument 5
 ...</pre></div>
 </div>
-<p>Consult the module's documentation for more details; the <a class="reference internal" href="../library/queue.html#py:class:queue.queue"><code class="xref py class docutils literal">Queue</code></a>
+<p>Consult the module's documentation for more details; the <a class="reference internal" href="../library/queue.html#py:class:queue.Queue"><code class="xref py class docutils literal">Queue</code></a>
 class provides a featureful interface.</p>
 <h3 id="what-kinds-of-global-value-mutation-are-thread-safe">What kinds of global value mutation are thread-safe?</h3>
 <p>A <a class="reference internal" href="../glossary.html#term-global-interpreter-lock"><span class="xref std std-term">global interpreter lock</span></a> (GIL) is used internally to ensure that only one
@@ -512,7 +512,7 @@ impact.</p>
 doesn't mean that you can't make good use of Python on multi-CPU machines!
 You just have to be creative with dividing the work up between multiple
 <em>processes</em> rather than multiple <em>threads</em>.  The
-<a class="reference internal" href="../library/concurrent.futures.html#py:class:concurrent.futures.processpoolexecutor"><code class="xref py class docutils literal">ProcessPoolExecutor</code></a> class in the new
+<a class="reference internal" href="../library/concurrent.futures.html#py:class:concurrent.futures.ProcessPoolExecutor"><code class="xref py class docutils literal">ProcessPoolExecutor</code></a> class in the new
 <a class="reference internal" href="../library/concurrent.futures.html#py:module:concurrent.futures" title="concurrent.futures: Execute computations concurrently using threads or processes."><code class="xref py module docutils literal">concurrent.futures</code></a> module provides an easy way of doing so; the
 <a class="reference internal" href="../library/multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> module provides a lower-level API in case you want
 more control over dispatching of tasks.</p>

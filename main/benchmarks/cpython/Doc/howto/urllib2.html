@@ -334,7 +334,7 @@ the <a class="reference internal" href="../library/urllib.request.html#py:module
 <span class="hl-source hl-python">   <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">html</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">response</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>If you wish to retrieve a resource via URL and store it in a temporary
 location, you can do so via the <a class="reference internal" href="../library/shutil.html#py:function:shutil.copyfileobj"><code class="xref py function docutils literal">shutil.copyfileobj</code></a> and
-<a class="reference internal" href="../library/tempfile.html#py:function:tempfile.namedtemporaryfile"><code class="xref py function docutils literal">tempfile.NamedTemporaryFile</code></a> functions:</p>
+<a class="reference internal" href="../library/tempfile.html#py:function:tempfile.NamedTemporaryFile"><code class="xref py function docutils literal">tempfile.NamedTemporaryFile</code></a> functions:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">shutil</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tempfile</span></span></span></span>
@@ -458,10 +458,10 @@ Explorer [#]_. :</p>
 <p>The response also has two useful methods. See the section on <a href="#info-and-geturl">info and geturl</a>
 which comes after we have a look at what happens when things go wrong.</p>
 <h2 id="handling-exceptions">Handling Exceptions</h2>
-<p><em>urlopen</em> raises <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.urlerror"><code class="xref py exception docutils literal">URLError</code></a> when it cannot handle a response (though as
-usual with Python APIs, built-in exceptions such as <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a>,
-<a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> etc. may also be raised).</p>
-<p><a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.httperror"><code class="xref py exception docutils literal">HTTPError</code></a> is the subclass of <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.urlerror"><code class="xref py exception docutils literal">URLError</code></a> raised in the specific case of
+<p><em>urlopen</em> raises <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.URLError"><code class="xref py exception docutils literal">URLError</code></a> when it cannot handle a response (though as
+usual with Python APIs, built-in exceptions such as <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>,
+<a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> etc. may also be raised).</p>
+<p><a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> is the subclass of <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.URLError"><code class="xref py exception docutils literal">URLError</code></a> raised in the specific case of
 HTTP URLs.</p>
 <p>The exception classes are exported from the <a class="reference internal" href="../library/urllib.error.html#py:module:urllib.error" title="urllib.error: Exception classes raised by urllib.request."><code class="xref py module docutils literal">urllib.error</code></a> module.</p>
 <h3 id="urlerror">URLError</h3>
@@ -484,16 +484,16 @@ the status code indicates that the server is unable to fulfil the request. The
 default handlers will handle some of these responses for you (for example, if
 the response is a "redirection" that requests the client fetch the document from
 a different URL, urllib will handle that for you). For those it can't handle,
-urlopen will raise an <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.httperror"><code class="xref py exception docutils literal">HTTPError</code></a>. Typical errors include '404' (page not
+urlopen will raise an <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a>. Typical errors include '404' (page not
 found), '403' (request forbidden), and '401' (authentication required).</p>
 <p>See section 10 of <span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2616.html"><strong>RFC 2616</strong></a> for a reference on all the HTTP error codes.</p>
-<p>The <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.httperror"><code class="xref py exception docutils literal">HTTPError</code></a> instance raised will have an integer 'code' attribute, which
+<p>The <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> instance raised will have an integer 'code' attribute, which
 corresponds to the error sent by the server.</p>
 <h4 id="error-codes">Error Codes</h4>
 <p>Because the default handlers handle redirects (codes in the 300 range), and
 codes in the 100–299 range indicate success, you will usually only see error
 codes in the 400–599 range.</p>
-<p><a class="reference internal" href="../library/http.server.html#py:attribute:http.server.basehttprequesthandler.responses"><code class="xref py attribute docutils literal">http.server.BaseHTTPRequestHandler.responses</code></a> is a useful dictionary of
+<p><a class="reference internal" href="../library/http.server.html#py:attribute:http.server.BaseHTTPRequestHandler.responses"><code class="xref py attribute docutils literal">http.server.BaseHTTPRequestHandler.responses</code></a> is a useful dictionary of
 response codes that shows all the response codes used by <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2616.html"><strong>RFC 2616</strong></a>.
 An excerpt from the dictionary is shown below :</p>
 <div class="highlight hl-code"><pre>
@@ -517,7 +517,7 @@ An excerpt from the dictionary is shown below :</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-python">    </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-constant hl-language hl-python">...</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-key hl-python">    </span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span></pre></div>
 <p>When an error is raised the server responds by returning an HTTP error code
-<em>and</em> an error page. You can use the <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.httperror"><code class="xref py exception docutils literal">HTTPError</code></a> instance as a response on the
+<em>and</em> an error page. You can use the <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> instance as a response on the
 page returned. This means that as well as the code attribute, it also has read,
 geturl, and info, methods as returned by the <code>urllib.response</code> module:</p>
 <div class="highlight hl-code"><pre>
@@ -537,7 +537,7 @@ geturl, and info, methods as returned by the <code>urllib.response</code> module
 <span class="hl-source hl-python">  <span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">title</span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Page</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Not</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Found</span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">title</span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-punctuation hl-separator hl-continuation hl-line hl-python">\</span><span class="hl-invalid hl-illegal hl-unexpected-text hl-python">n</span></span>
 <span class="hl-source hl-python">  <span class="hl-constant hl-language hl-python">...</span></span></pre></div>
 <h3 id="wrapping-it-up">Wrapping it Up</h3>
-<p>So if you want to be prepared for <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.httperror"><code class="xref py exception docutils literal">HTTPError</code></a> <em>or</em> <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.urlerror"><code class="xref py exception docutils literal">URLError</code></a> there are two
+<p>So if you want to be prepared for <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> <em>or</em> <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.URLError"><code class="xref py exception docutils literal">URLError</code></a> there are two
 basic approaches. I prefer the second approach.</p>
 <h4 id="number-1">Number 1</h4>
 <div class="highlight hl-code"><pre>
@@ -557,7 +557,7 @@ basic approaches. I prefer the second approach.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The <code>except HTTPError</code> <em>must</em> come first, otherwise <code>except URLError</code>
-will <em>also</em> catch an <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.httperror"><code class="xref py exception docutils literal">HTTPError</code></a>.</p>
+will <em>also</em> catch an <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a>.</p>
 </div>
 <h4 id="number-2">Number 2</h4>
 <div class="highlight hl-code"><pre>
@@ -576,7 +576,7 @@ will <em>also</em> catch an <a class="reference internal" href="../library/urlli
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-else hl-python"><span class="hl-keyword hl-control hl-conditional hl-else hl-python">else</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-else hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> everything is fine</span></span></pre></div>
 <h2 id="info-and-geturl">info and geturl</h2>
-<p>The response returned by urlopen (or the <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.httperror"><code class="xref py exception docutils literal">HTTPError</code></a> instance) has two
+<p>The response returned by urlopen (or the <a class="reference internal" href="../library/urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> instance) has two
 useful methods <code class="xref py method docutils literal">info</code> and <code class="xref py method docutils literal">geturl</code> and is defined in the module
 <a class="reference internal" href="../library/urllib.request.html#py:module:urllib.response" title="urllib.response: Response classes used by urllib."><code class="xref py module docutils literal">urllib.response</code></a>.</p>
 <ul>
@@ -586,7 +586,7 @@ redirect. The URL of the page fetched may not be the same as the URL requested.<
 </li>
 <li><p><strong>info</strong> - this returns a dictionary-like object that describes the page
 fetched, particularly the headers sent by the server. It is currently an
-<a class="reference internal" href="../library/http.client.html#py:class:http.client.httpmessage"><code class="xref py class docutils literal">http.client.HTTPMessage</code></a> instance.</p>
+<a class="reference internal" href="../library/http.client.html#py:class:http.client.HTTPMessage"><code class="xref py class docutils literal">http.client.HTTPMessage</code></a> instance.</p>
 </li>
 </ul>
 <p>Typical headers include 'Content-length', 'Content-type', and so on. See the
@@ -595,7 +595,7 @@ for a useful listing of HTTP headers with brief explanations of their meaning
 and use.</p>
 <h2 id="openers-and-handlers">Openers and Handlers</h2>
 <p>When you fetch a URL you use an opener (an instance of the perhaps
-confusingly named <a class="reference internal" href="../library/urllib.request.html#py:class:urllib.request.openerdirector"><code class="xref py class docutils literal">urllib.request.OpenerDirector</code></a>). Normally we have been using
+confusingly named <a class="reference internal" href="../library/urllib.request.html#py:class:urllib.request.OpenerDirector"><code class="xref py class docutils literal">urllib.request.OpenerDirector</code></a>). Normally we have been using
 the default opener - via <code>urlopen</code> - but you can create custom
 openers. Openers use handlers. All the "heavy lifting" is done by the
 handlers. Each handler knows how to open URLs for a particular URL scheme (http,

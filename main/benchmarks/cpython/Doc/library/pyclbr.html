@@ -441,31 +441,31 @@ of these classes.</p>
 <a id="pyclbr-function-objects"></a>
 <h2 id="function-objects">Function Objects</h2>
 <dl class="py class">
-  <dt id="py:class:pyclbr.function"><em class="property">class</em> <code class="sig-name">Function</code></dt>
+  <dt id="py:class:pyclbr.Function"><em class="property">class</em> <code class="sig-name">Function</code></dt>
   <dd><p>Class <code class="xref py class docutils literal">Function</code> instances describe functions defined by def
 statements.  They have the following attributes:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.function.file"><code class="sig-name">file</code></dt>
+  <dt id="py:attribute:pyclbr.Function.file"><code class="sig-name">file</code></dt>
   <dd><p>Name of the file in which the function is defined.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.function.module"><code class="sig-name">module</code></dt>
+  <dt id="py:attribute:pyclbr.Function.module"><code class="sig-name">module</code></dt>
   <dd><p>The name of the module defining the function described.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.function.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:pyclbr.Function.name"><code class="sig-name">name</code></dt>
   <dd><p>The name of the function.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.function.lineno"><code class="sig-name">lineno</code></dt>
+  <dt id="py:attribute:pyclbr.Function.lineno"><code class="sig-name">lineno</code></dt>
   <dd><p>The line number in the file where the definition starts.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.function.parent"><code class="sig-name">parent</code></dt>
+  <dt id="py:attribute:pyclbr.Function.parent"><code class="sig-name">parent</code></dt>
   <dd><p>For top-level functions, <code>None</code>.  For nested functions, the parent.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -473,7 +473,7 @@ statements.  They have the following attributes:</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.function.children"><code class="sig-name">children</code></dt>
+  <dt id="py:attribute:pyclbr.Function.children"><code class="sig-name">children</code></dt>
   <dd><p>A <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dictionary</code></a> mapping names to descriptors for nested functions and
 classes.</p>
 <div class="versionadded">
@@ -482,7 +482,7 @@ classes.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.function.is_async"><code class="sig-name">is_async</code></dt>
+  <dt id="py:attribute:pyclbr.Function.is_async"><code class="sig-name">is_async</code></dt>
   <dd><p><code>True</code> for functions that are defined with the
 :keyword:`async &lt;async def&gt;` prefix, <code>False</code> otherwise.</p>
 <div class="versionadded">
@@ -495,32 +495,32 @@ classes.</p>
 <a id="pyclbr-class-objects"></a>
 <h2 id="class-objects">Class Objects</h2>
 <dl class="py class">
-  <dt id="py:class:pyclbr.class"><em class="property">class</em> <code class="sig-name">Class</code></dt>
+  <dt id="py:class:pyclbr.Class"><em class="property">class</em> <code class="sig-name">Class</code></dt>
   <dd><p>Class <code class="xref py class docutils literal">Class</code> instances describe classes defined by class
-statements.  They have the same attributes as <a class="reference internal" href="pyclbr.html#py:class:pyclbr.function"><code class="xref py class docutils literal">Functions</code></a>
+statements.  They have the same attributes as <a class="reference internal" href="pyclbr.html#py:class:pyclbr.Function"><code class="xref py class docutils literal">Functions</code></a>
 and two more.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.class.file"><code class="sig-name">file</code></dt>
+  <dt id="py:attribute:pyclbr.Class.file"><code class="sig-name">file</code></dt>
   <dd><p>Name of the file in which the class is defined.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.class.module"><code class="sig-name">module</code></dt>
+  <dt id="py:attribute:pyclbr.Class.module"><code class="sig-name">module</code></dt>
   <dd><p>The name of the module defining the class described.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.class.name"><code class="sig-name">name</code></dt>
+  <dt id="py:attribute:pyclbr.Class.name"><code class="sig-name">name</code></dt>
   <dd><p>The name of the class.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.class.lineno"><code class="sig-name">lineno</code></dt>
+  <dt id="py:attribute:pyclbr.Class.lineno"><code class="sig-name">lineno</code></dt>
   <dd><p>The line number in the file where the definition starts.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.class.parent"><code class="sig-name">parent</code></dt>
+  <dt id="py:attribute:pyclbr.Class.parent"><code class="sig-name">parent</code></dt>
   <dd><p>For top-level classes, <code>None</code>.  For nested classes, the parent.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -528,7 +528,7 @@ and two more.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.class.children"><code class="sig-name">children</code></dt>
+  <dt id="py:attribute:pyclbr.Class.children"><code class="sig-name">children</code></dt>
   <dd><p>A dictionary mapping names to descriptors for nested functions and
 classes.</p>
 <div class="versionadded">
@@ -537,7 +537,7 @@ classes.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.class.super"><code class="sig-name">super</code></dt>
+  <dt id="py:attribute:pyclbr.Class.super"><code class="sig-name">super</code></dt>
   <dd><p>A list of <code class="xref py class docutils literal">Class</code> objects which describe the immediate base
 classes of the class being described.  Classes which are named as
 superclasses but which are not discoverable by <a class="reference internal" href="pyclbr.html#py:function:pyclbr.readmodule_ex"><code class="xref py function docutils literal">readmodule_ex</code></a>
@@ -546,9 +546,9 @@ are listed as a string with the class name instead of as
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:pyclbr.class.methods"><code class="sig-name">methods</code></dt>
+  <dt id="py:attribute:pyclbr.Class.methods"><code class="sig-name">methods</code></dt>
   <dd><p>A <a class="reference internal" href="stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dictionary</code></a> mapping method names to line numbers.
-This can be derived from the newer <a class="reference internal" href="pyclbr.html#py:attribute:pyclbr.class.children"><code class="xref py attribute docutils literal">children</code></a> dictionary,
+This can be derived from the newer <a class="reference internal" href="pyclbr.html#py:attribute:pyclbr.Class.children"><code class="xref py attribute docutils literal">children</code></a> dictionary,
 but remains for
 back-compatibility.</p>
 </dd>

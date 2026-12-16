@@ -270,19 +270,19 @@
 <h1 id="string-conversion-and-formatting">String conversion and formatting</h1>
 <p>Functions for number conversion and formatted string output.</p>
 <dl class="c function">
-  <dt id="c:function:pyos_snprintf"><code class="sig-name">int PyOS_snprintf(char *str, size_t size,  const char *format, ...)</code></dt>
+  <dt id="c:function:PyOS_snprintf"><code class="sig-name">int PyOS_snprintf(char *str, size_t size,  const char *format, ...)</code></dt>
   <dd><p>Output not more than <em>size</em> bytes to <em>str</em> according to the format string
 <em>format</em> and the extra arguments. See the Unix man page :manpage:`snprintf(3)`.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyos_vsnprintf"><code class="sig-name">int PyOS_vsnprintf(char *str, size_t size, const char *format, va_list va)</code></dt>
+  <dt id="c:function:PyOS_vsnprintf"><code class="sig-name">int PyOS_vsnprintf(char *str, size_t size, const char *format, va_list va)</code></dt>
   <dd><p>Output not more than <em>size</em> bytes to <em>str</em> according to the format string
 <em>format</em> and the variable argument list <em>va</em>. Unix man page
 :manpage:`vsnprintf(3)`.</p>
 </dd>
 </dl>
-<p><a class="reference internal" href="conversion.html#c:function:pyos_snprintf"><code class="xref c function docutils literal">PyOS_snprintf</code></a> and <a class="reference internal" href="conversion.html#c:function:pyos_vsnprintf"><code class="xref c function docutils literal">PyOS_vsnprintf</code></a> wrap the Standard C library
+<p><a class="reference internal" href="conversion.html#c:function:PyOS_snprintf"><code class="xref c function docutils literal">PyOS_snprintf</code></a> and <a class="reference internal" href="conversion.html#c:function:PyOS_vsnprintf"><code class="xref c function docutils literal">PyOS_vsnprintf</code></a> wrap the Standard C library
 functions <a href="#" class="broken-link"><code class="xref c function docutils literal">snprintf</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">vsnprintf</code></a>. Their purpose is to
 guarantee consistent behavior in corner cases, which the Standard C functions do
 not.</p>
@@ -308,7 +308,7 @@ depends on the underlying platform.</p>
 </ul>
 <p>The following functions provide locale-independent string to number conversions.</p>
 <dl class="c function">
-  <dt id="c:function:pyos_strtoul"><code class="sig-name">unsigned long PyOS_strtoul(const char *str, char **ptr, int base)</code></dt>
+  <dt id="c:function:PyOS_strtoul"><code class="sig-name">unsigned long PyOS_strtoul(const char *str, char **ptr, int base)</code></dt>
   <dd><p>Convert the initial part of the string in <code>str</code> to an :c:expr:`unsigned
 long` value according to the given <code>base</code>, which must be between <code>2</code> and
 <code>36</code> inclusive, or be the special value <code>0</code>.</p>
@@ -328,11 +328,11 @@ is returned.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyos_strtol"><code class="sig-name">long PyOS_strtol(const char *str, char **ptr, int base)</code></dt>
+  <dt id="c:function:PyOS_strtol"><code class="sig-name">long PyOS_strtol(const char *str, char **ptr, int base)</code></dt>
   <dd><p>Convert the initial part of the string in <code>str</code> to an :c:expr:`long` value
 according to the given <code>base</code>, which must be between <code>2</code> and <code>36</code>
 inclusive, or be the special value <code>0</code>.</p>
-<p>Same as <a class="reference internal" href="conversion.html#c:function:pyos_strtoul"><code class="xref c function docutils literal">PyOS_strtoul</code></a>, but return a :c:expr:`long` value instead
+<p>Same as <a class="reference internal" href="conversion.html#c:function:PyOS_strtoul"><code class="xref c function docutils literal">PyOS_strtoul</code></a>, but return a :c:expr:`long` value instead
 and <a href="#" class="broken-link"><code class="xref c macro docutils literal">LONG_MAX</code></a> on overflows.</p>
 <p>See also the Unix man page :manpage:`strtol(3)`.</p>
 <div class="versionadded">
@@ -341,14 +341,14 @@ and <a href="#" class="broken-link"><code class="xref c macro docutils literal">
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyos_string_to_double"><code class="sig-name">double PyOS_string_to_double(const char *s, char **endptr, PyObject *overflow_exception)</code></dt>
+  <dt id="c:function:PyOS_string_to_double"><code class="sig-name">double PyOS_string_to_double(const char *s, char **endptr, PyObject *overflow_exception)</code></dt>
   <dd><p>Convert a string <code>s</code> to a :c:expr:`double`, raising a Python
 exception on failure.  The set of accepted strings corresponds to
 the set of strings accepted by Python's <a href="#" class="broken-link"><code class="xref py function docutils literal">float</code></a> constructor,
 except that <code>s</code> must not have leading or trailing whitespace.
 The conversion is independent of the current locale.</p>
 <p>If <code>endptr</code> is <code>NULL</code>, convert the whole string.  Raise
-<a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> and return <code>-1.0</code> if the string is not a valid
+<a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> and return <code>-1.0</code> if the string is not a valid
 representation of a floating-point number.</p>
 <p>If endptr is not <code>NULL</code>, convert as much of the string as
 possible and set <code>*endptr</code> to point to the first unconverted
@@ -372,7 +372,7 @@ return <code>-1.0</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyos_double_to_string"><code class="sig-name">char* PyOS_double_to_string(double val, char format_code, int precision, int flags, int *ptype)</code></dt>
+  <dt id="c:function:PyOS_double_to_string"><code class="sig-name">char* PyOS_double_to_string(double val, char format_code, int precision, int flags, int *ptype)</code></dt>
   <dd><p>Convert a :c:expr:`double` <em>val</em> to a string using supplied
 <em>format_code</em>, <em>precision</em>, and <em>flags</em>.</p>
 <p><em>format_code</em> must be one of <code>'e'</code>, <code>'E'</code>, <code>'f'</code>, <code>'F'</code>,
@@ -381,25 +381,25 @@ must be 0 and is ignored.  The <code>'r'</code> format code specifies the
 standard <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> format.</p>
 <p><em>flags</em> can be zero or more of the following values or-ed together:</p>
 <dl class="c macro">
-  <dt id="c:macro:py_dtsf_sign"><code class="sig-name">Py_DTSF_SIGN</code></dt>
+  <dt id="c:macro:Py_DTSF_SIGN"><code class="sig-name">Py_DTSF_SIGN</code></dt>
   <dd><p>Always precede the returned string with a sign
 character, even if <em>val</em> is non-negative.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_dtsf_add_dot_0"><code class="sig-name">Py_DTSF_ADD_DOT_0</code></dt>
+  <dt id="c:macro:Py_DTSF_ADD_DOT_0"><code class="sig-name">Py_DTSF_ADD_DOT_0</code></dt>
   <dd><p>Ensure that the returned string will not look like an integer.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_dtsf_alt"><code class="sig-name">Py_DTSF_ALT</code></dt>
+  <dt id="c:macro:Py_DTSF_ALT"><code class="sig-name">Py_DTSF_ALT</code></dt>
   <dd><p>Apply "alternate" formatting rules.
-See the documentation for the <a class="reference internal" href="conversion.html#c:function:pyos_snprintf"><code class="xref c function docutils literal">PyOS_snprintf</code></a> <code>'#'</code> specifier for
+See the documentation for the <a class="reference internal" href="conversion.html#c:function:PyOS_snprintf"><code class="xref c function docutils literal">PyOS_snprintf</code></a> <code>'#'</code> specifier for
 details.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_dtsf_no_neg_0"><code class="sig-name">Py_DTSF_NO_NEG_0</code></dt>
+  <dt id="c:macro:Py_DTSF_NO_NEG_0"><code class="sig-name">Py_DTSF_NO_NEG_0</code></dt>
   <dd><p>Negative zero is converted to positive zero.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
@@ -411,15 +411,15 @@ details.</p>
 <em>val</em> is a finite number, an infinite number, or not a number, respectively.</p>
 <p>The return value is a pointer to <em>buffer</em> with the converted string or
 <code>NULL</code> if the conversion failed. The caller is responsible for freeing the
-returned string by calling <a class="reference internal" href="memory.html#c:function:pymem_free"><code class="xref c function docutils literal">PyMem_Free</code></a>.</p>
+returned string by calling <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyos_mystricmp"><code class="sig-name">int PyOS_mystricmp(const char *str1, const char *str2)</code></dt>
-  <dt id="c:function:pyos_mystrnicmp"><code class="sig-name">int PyOS_mystrnicmp(const char *str1, const char *str2, Py_ssize_t size)</code></dt>
+  <dt id="c:function:PyOS_mystricmp"><code class="sig-name">int PyOS_mystricmp(const char *str1, const char *str2)</code></dt>
+  <dt id="c:function:PyOS_mystrnicmp"><code class="sig-name">int PyOS_mystrnicmp(const char *str1, const char *str2, Py_ssize_t size)</code></dt>
   <dd><p>Case insensitive comparison of strings. These functions work almost
 identically to <code class="xref c function docutils literal">strcmp</code> and <code class="xref c function docutils literal">strncmp</code> (respectively),
 except that they ignore the case of ASCII characters.</p>
@@ -432,13 +432,13 @@ of the string, as if NUL was present at the index given by <em>size</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyos_stricmp"><code class="sig-name">int PyOS_stricmp(const char *str1, const char *str2)</code></dt>
-  <dt id="c:function:pyos_strnicmp"><code class="sig-name">int PyOS_strnicmp(const char *str1, const char *str2, Py_ssize_t  size)</code></dt>
+  <dt id="c:function:PyOS_stricmp"><code class="sig-name">int PyOS_stricmp(const char *str1, const char *str2)</code></dt>
+  <dt id="c:function:PyOS_strnicmp"><code class="sig-name">int PyOS_strnicmp(const char *str1, const char *str2, Py_ssize_t  size)</code></dt>
   <dd><p>Case insensitive comparison of strings.</p>
 <p>On Windows, these are aliases of <code class="xref c function docutils literal">stricmp</code> and <code class="xref c function docutils literal">strnicmp</code>,
 respectively.</p>
-<p>On other platforms, they are aliases of <a class="reference internal" href="conversion.html#c:function:pyos_mystricmp"><code class="xref c function docutils literal">PyOS_mystricmp</code></a> and
-<a class="reference internal" href="conversion.html#c:function:pyos_mystrnicmp"><code class="xref c function docutils literal">PyOS_mystrnicmp</code></a>, respectively.</p>
+<p>On other platforms, they are aliases of <a class="reference internal" href="conversion.html#c:function:PyOS_mystricmp"><code class="xref c function docutils literal">PyOS_mystricmp</code></a> and
+<a class="reference internal" href="conversion.html#c:function:PyOS_mystrnicmp"><code class="xref c function docutils literal">PyOS_mystrnicmp</code></a>, respectively.</p>
 </dd>
 </dl>
 <h1 id="character-classification-and-conversion">Character classification and conversion</h1>
@@ -446,49 +446,49 @@ respectively.</p>
 <code>ctype.h</code>) character classification and conversion.
 The argument must be a signed or unsigned :c:expr:`char`.</p>
 <dl class="c macro">
-  <dt id="c:macro:py_isalnum"><code class="sig-name">Py_ISALNUM(c)</code></dt>
+  <dt id="c:macro:Py_ISALNUM"><code class="sig-name">Py_ISALNUM(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is an alphanumeric character.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_isalpha"><code class="sig-name">Py_ISALPHA(c)</code></dt>
+  <dt id="c:macro:Py_ISALPHA"><code class="sig-name">Py_ISALPHA(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is an alphabetic character (<code>a-z</code> and <code>A-Z</code>).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_isdigit"><code class="sig-name">Py_ISDIGIT(c)</code></dt>
+  <dt id="c:macro:Py_ISDIGIT"><code class="sig-name">Py_ISDIGIT(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is a decimal digit (<code>0-9</code>).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_islower"><code class="sig-name">Py_ISLOWER(c)</code></dt>
+  <dt id="c:macro:Py_ISLOWER"><code class="sig-name">Py_ISLOWER(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is a lowercase ASCII letter (<code>a-z</code>).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_isupper"><code class="sig-name">Py_ISUPPER(c)</code></dt>
+  <dt id="c:macro:Py_ISUPPER"><code class="sig-name">Py_ISUPPER(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is an uppercase ASCII letter (<code>A-Z</code>).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_isspace"><code class="sig-name">Py_ISSPACE(c)</code></dt>
+  <dt id="c:macro:Py_ISSPACE"><code class="sig-name">Py_ISSPACE(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is a whitespace character (space, tab,
 carriage return, newline, vertical tab, or form feed).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_isxdigit"><code class="sig-name">Py_ISXDIGIT(c)</code></dt>
+  <dt id="c:macro:Py_ISXDIGIT"><code class="sig-name">Py_ISXDIGIT(c)</code></dt>
   <dd><p>Return true if the character <em>c</em> is a hexadecimal digit (<code>0-9</code>, <code>a-f</code>, and
 <code>A-F</code>).</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_tolower"><code class="sig-name">Py_TOLOWER(c)</code></dt>
+  <dt id="c:macro:Py_TOLOWER"><code class="sig-name">Py_TOLOWER(c)</code></dt>
   <dd><p>Return the lowercase equivalent of the character <em>c</em>.</p>
 </dd>
 </dl>
 <dl class="c macro">
-  <dt id="c:macro:py_toupper"><code class="sig-name">Py_TOUPPER(c)</code></dt>
+  <dt id="c:macro:Py_TOUPPER"><code class="sig-name">Py_TOUPPER(c)</code></dt>
   <dd><p>Return the uppercase equivalent of the character <em>c</em>.</p>
 </dd>
 </dl>

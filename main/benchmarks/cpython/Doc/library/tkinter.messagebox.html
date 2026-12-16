@@ -374,14 +374,14 @@
 <p>The <a class="reference internal" href="tkinter.messagebox.html#py:module:tkinter.messagebox" title="tkinter.messagebox: Various types of alert dialogs (Tk)"><code class="xref py module docutils literal">tkinter.messagebox</code></a> module provides a template base class as well as
 a variety of convenience methods for commonly used configurations. The message
 boxes are modal and will return a subset of (<code>True</code>, <code>False</code>, <code>None</code>,
-<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.ok"><code class="xref py data docutils literal">OK</code></a>, <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.cancel"><code class="xref py data docutils literal">CANCEL</code></a>, <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.yes"><code class="xref py data docutils literal">YES</code></a>, <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.no"><code class="xref py data docutils literal">NO</code></a>) based on
+<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.OK"><code class="xref py data docutils literal">OK</code></a>, <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>, <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.YES"><code class="xref py data docutils literal">YES</code></a>, <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.NO"><code class="xref py data docutils literal">NO</code></a>) based on
 the user's selection. Common message box styles and layouts include but are not
 limited to:</p>
 <figure>
 <img src="../../_images/Doc/library/tk_msg.png" alt="tk_msg.png" />
 </figure>
 <dl class="py class">
-  <dt id="py:class:tkinter.messagebox.message"><em class="property">class</em> <code class="sig-name">Message(master=None, **options)</code></dt>
+  <dt id="py:class:tkinter.messagebox.Message"><em class="property">class</em> <code class="sig-name">Message(master=None, **options)</code></dt>
   <dd><p>Create a message window with an application-specified message, an icon
 and a set of buttons.
 Each of the buttons in the message window is identified by a unique symbolic name (see the <em>type</em> options).</p>
@@ -396,7 +396,7 @@ This is only available on macOS.</p>
 </dd>
 <dt><em>default</em></dt>
 <dd><p>Gives the <a href="tkinter.messagebox.html#messagebox-buttons">symbolic name</a> of the default button
-for this message window (<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.ok"><code class="xref py data docutils literal">OK</code></a>, <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.cancel"><code class="xref py data docutils literal">CANCEL</code></a>, and so on).
+for this message window (<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.OK"><code class="xref py data docutils literal">OK</code></a>, <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>, and so on).
 If this option is not specified, the first button in the dialog will
 be made the default.</p>
 </dd>
@@ -409,7 +409,7 @@ message.</p>
 </dd>
 <dt><em>icon</em></dt>
 <dd><p>Specifies an <a href="tkinter.messagebox.html#messagebox-icons">icon</a> to display.
-If this option is not specified, then the <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.info"><code class="xref py data docutils literal">INFO</code></a> icon will be
+If this option is not specified, then the <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.INFO"><code class="xref py data docutils literal">INFO</code></a> icon will be
 displayed.</p>
 </dd>
 <dt><em>message</em></dt>
@@ -432,7 +432,7 @@ to be displayed.</p>
 </dl>
 </blockquote>
 <dl class="py method">
-  <dt id="py:method:tkinter.messagebox.message.show"><code class="sig-name">show(**options)</code></dt>
+  <dt id="py:method:tkinter.messagebox.Message.show"><code class="sig-name">show(**options)</code></dt>
   <dd><p>Display a message window and wait for the user to select one of the buttons. Then return the symbolic name of the selected button.
 Keyword arguments can override options specified in the constructor.</p>
 </dd>
@@ -462,31 +462,31 @@ and message.</p>
 <p><strong>Question message boxes</strong></p>
 <dl class="py function">
   <dt id="py:function:tkinter.messagebox.askquestion"><code class="sig-name">askquestion(title=None, message=None, *, type=YESNO, **options)</code></dt>
-  <dd><p>Ask a question. By default shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.yes"><code class="xref py data docutils literal">YES</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.no"><code class="xref py data docutils literal">NO</code></a>.
+  <dd><p>Ask a question. By default shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.YES"><code class="xref py data docutils literal">YES</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.NO"><code class="xref py data docutils literal">NO</code></a>.
 Returns the symbolic name of the selected button.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:tkinter.messagebox.askokcancel"><code class="sig-name">askokcancel(title=None, message=None, **options)</code></dt>
-  <dd><p>Ask if operation should proceed. Shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.ok"><code class="xref py data docutils literal">OK</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.cancel"><code class="xref py data docutils literal">CANCEL</code></a>.
+  <dd><p>Ask if operation should proceed. Shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.OK"><code class="xref py data docutils literal">OK</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>.
 Returns <code>True</code> if the answer is ok and <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:tkinter.messagebox.askretrycancel"><code class="sig-name">askretrycancel(title=None, message=None, **options)</code></dt>
-  <dd><p>Ask if operation should be retried. Shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.retry"><code class="xref py data docutils literal">RETRY</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.cancel"><code class="xref py data docutils literal">CANCEL</code></a>.
+  <dd><p>Ask if operation should be retried. Shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.RETRY"><code class="xref py data docutils literal">RETRY</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>.
 Return <code>True</code> if the answer is yes and <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:tkinter.messagebox.askyesno"><code class="sig-name">askyesno(title=None, message=None, **options)</code></dt>
-  <dd><p>Ask a question. Shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.yes"><code class="xref py data docutils literal">YES</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.no"><code class="xref py data docutils literal">NO</code></a>.
+  <dd><p>Ask a question. Shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.YES"><code class="xref py data docutils literal">YES</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.NO"><code class="xref py data docutils literal">NO</code></a>.
 Returns <code>True</code> if the answer is yes and <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:tkinter.messagebox.askyesnocancel"><code class="sig-name">askyesnocancel(title=None, message=None, **options)</code></dt>
-  <dd><p>Ask a question. Shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.yes"><code class="xref py data docutils literal">YES</code></a>, <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.no"><code class="xref py data docutils literal">NO</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.cancel"><code class="xref py data docutils literal">CANCEL</code></a>.
+  <dd><p>Ask a question. Shows buttons <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.YES"><code class="xref py data docutils literal">YES</code></a>, <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.NO"><code class="xref py data docutils literal">NO</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>.
 Return <code>True</code> if the answer is yes, <code>None</code> if cancelled, and <code>False</code>
 otherwise.</p>
 </dd>
@@ -494,86 +494,86 @@ otherwise.</p>
 <a id="messagebox-buttons"></a>
 <p>Symbolic names of buttons:</p>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.abort"><code class="sig-name">ABORT</code></dt>
+  <dt id="py:data:tkinter.messagebox.ABORT"><code class="sig-name">ABORT</code></dt>
   <dd><p class="value">Value: 'abort'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.retry"><code class="sig-name">RETRY</code></dt>
+  <dt id="py:data:tkinter.messagebox.RETRY"><code class="sig-name">RETRY</code></dt>
   <dd><p class="value">Value: 'retry'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.ignore"><code class="sig-name">IGNORE</code></dt>
+  <dt id="py:data:tkinter.messagebox.IGNORE"><code class="sig-name">IGNORE</code></dt>
   <dd><p class="value">Value: 'ignore'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.ok"><code class="sig-name">OK</code></dt>
+  <dt id="py:data:tkinter.messagebox.OK"><code class="sig-name">OK</code></dt>
   <dd><p class="value">Value: 'ok'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.cancel"><code class="sig-name">CANCEL</code></dt>
+  <dt id="py:data:tkinter.messagebox.CANCEL"><code class="sig-name">CANCEL</code></dt>
   <dd><p class="value">Value: 'cancel'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.yes"><code class="sig-name">YES</code></dt>
+  <dt id="py:data:tkinter.messagebox.YES"><code class="sig-name">YES</code></dt>
   <dd><p class="value">Value: 'yes'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.no"><code class="sig-name">NO</code></dt>
+  <dt id="py:data:tkinter.messagebox.NO"><code class="sig-name">NO</code></dt>
   <dd><p class="value">Value: 'no'</p></dd>
 </dl>
 <a id="messagebox-types"></a>
 <p>Predefined sets of buttons:</p>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.abortretryignore"><code class="sig-name">ABORTRETRYIGNORE</code></dt>
-  <dd><p class="value">Value: 'abortretryignore'</p><p>Displays three buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.abort"><code class="xref py data docutils literal">ABORT</code></a>,
-<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.retry"><code class="xref py data docutils literal">RETRY</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.ignore"><code class="xref py data docutils literal">IGNORE</code></a>.</p>
+  <dt id="py:data:tkinter.messagebox.ABORTRETRYIGNORE"><code class="sig-name">ABORTRETRYIGNORE</code></dt>
+  <dd><p class="value">Value: 'abortretryignore'</p><p>Displays three buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.ABORT"><code class="xref py data docutils literal">ABORT</code></a>,
+<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.RETRY"><code class="xref py data docutils literal">RETRY</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.IGNORE"><code class="xref py data docutils literal">IGNORE</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt><code class="sig-name">OK</code></dt>
-  <dd><p class="value">Value: 'ok'</p><p>Displays one button whose symbolic name is <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.ok"><code class="xref py data docutils literal">OK</code></a>.</p>
+  <dd><p class="value">Value: 'ok'</p><p>Displays one button whose symbolic name is <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.OK"><code class="xref py data docutils literal">OK</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.okcancel"><code class="sig-name">OKCANCEL</code></dt>
-  <dd><p class="value">Value: 'okcancel'</p><p>Displays two buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.ok"><code class="xref py data docutils literal">OK</code></a> and
-<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.cancel"><code class="xref py data docutils literal">CANCEL</code></a>.</p>
+  <dt id="py:data:tkinter.messagebox.OKCANCEL"><code class="sig-name">OKCANCEL</code></dt>
+  <dd><p class="value">Value: 'okcancel'</p><p>Displays two buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.OK"><code class="xref py data docutils literal">OK</code></a> and
+<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.retrycancel"><code class="sig-name">RETRYCANCEL</code></dt>
-  <dd><p class="value">Value: 'retrycancel'</p><p>Displays two buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.retry"><code class="xref py data docutils literal">RETRY</code></a> and
-<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.cancel"><code class="xref py data docutils literal">CANCEL</code></a>.</p>
+  <dt id="py:data:tkinter.messagebox.RETRYCANCEL"><code class="sig-name">RETRYCANCEL</code></dt>
+  <dd><p class="value">Value: 'retrycancel'</p><p>Displays two buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.RETRY"><code class="xref py data docutils literal">RETRY</code></a> and
+<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.yesno"><code class="sig-name">YESNO</code></dt>
-  <dd><p class="value">Value: 'yesno'</p><p>Displays two buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.yes"><code class="xref py data docutils literal">YES</code></a> and
-<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.no"><code class="xref py data docutils literal">NO</code></a>.</p>
+  <dt id="py:data:tkinter.messagebox.YESNO"><code class="sig-name">YESNO</code></dt>
+  <dd><p class="value">Value: 'yesno'</p><p>Displays two buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.YES"><code class="xref py data docutils literal">YES</code></a> and
+<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.NO"><code class="xref py data docutils literal">NO</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.yesnocancel"><code class="sig-name">YESNOCANCEL</code></dt>
-  <dd><p class="value">Value: 'yesnocancel'</p><p>Displays three buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.yes"><code class="xref py data docutils literal">YES</code></a>,
-<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.no"><code class="xref py data docutils literal">NO</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.cancel"><code class="xref py data docutils literal">CANCEL</code></a>.</p>
+  <dt id="py:data:tkinter.messagebox.YESNOCANCEL"><code class="sig-name">YESNOCANCEL</code></dt>
+  <dd><p class="value">Value: 'yesnocancel'</p><p>Displays three buttons whose symbolic names are <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.YES"><code class="xref py data docutils literal">YES</code></a>,
+<a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.NO"><code class="xref py data docutils literal">NO</code></a> and <a class="reference internal" href="tkinter.messagebox.html#py:data:tkinter.messagebox.CANCEL"><code class="xref py data docutils literal">CANCEL</code></a>.</p>
 </dd>
 </dl>
 <a id="messagebox-icons"></a>
 <p>Icon images:</p>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.error"><code class="sig-name">ERROR</code></dt>
+  <dt id="py:data:tkinter.messagebox.ERROR"><code class="sig-name">ERROR</code></dt>
   <dd><p class="value">Value: 'error'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.info"><code class="sig-name">INFO</code></dt>
+  <dt id="py:data:tkinter.messagebox.INFO"><code class="sig-name">INFO</code></dt>
   <dd><p class="value">Value: 'info'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.question"><code class="sig-name">QUESTION</code></dt>
+  <dt id="py:data:tkinter.messagebox.QUESTION"><code class="sig-name">QUESTION</code></dt>
   <dd><p class="value">Value: 'question'</p></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:tkinter.messagebox.warning"><code class="sig-name">WARNING</code></dt>
+  <dt id="py:data:tkinter.messagebox.WARNING"><code class="sig-name">WARNING</code></dt>
   <dd><p class="value">Value: 'warning'</p></dd>
 </dl>
 

@@ -729,7 +729,7 @@ final accumulated value.</p>
   <dt id="py:function:itertools.batched"><code class="sig-name">batched(iterable, n, *, strict=False)</code></dt>
   <dd><p>Batch data from the <em>iterable</em> into tuples of length <em>n</em>. The last
 batch may be shorter than <em>n</em>.</p>
-<p>If <em>strict</em> is true, will raise a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if the final
+<p>If <em>strict</em> is true, will raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if the final
 batch is shorter than <em>n</em>.</p>
 <p>Loops over the input iterable and accumulates data into tuples up to
 size <em>n</em>.  The input is consumed lazily, just enough to fill a batch.
@@ -1299,7 +1299,7 @@ chain and to have a single update step rather than a chain of calls.</p>
 'b'
 &gt;&gt;&gt; next(iterator)                  # Continue moving forward
 'b'</pre></div>
-<p><code>tee</code> iterators are not threadsafe. A <a class="reference internal" href="exceptions.html#py:exception:runtimeerror"><code class="xref py exception docutils literal">RuntimeError</code></a> may be
+<p><code>tee</code> iterators are not threadsafe. A <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> may be
 raised when simultaneously using iterators returned by the same <a class="reference internal" href="itertools.html#py:function:itertools.tee"><code class="xref py function docutils literal">tee</code></a>
 call, even if the original <em>iterable</em> is threadsafe.</p>
 <p>This itertool may require significant auxiliary storage (depending on how

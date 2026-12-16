@@ -469,7 +469,7 @@ this was deemed not useful and so it is currently unimplemented.</p>
 <p>The class-based API of the <a class="reference internal" href="gettext.html#py:module:gettext" title="gettext: Multilingual internationalization services."><code class="xref py module docutils literal">gettext</code></a> module gives you more flexibility and
 greater convenience than the GNU <strong class="program">gettext</strong> API.  It is the recommended
 way of localizing your Python applications and modules.  <code class="xref py module docutils literal">gettext</code> defines
-a <a class="reference internal" href="gettext.html#py:class:gettext.gnutranslations"><code class="xref py class docutils literal">GNUTranslations</code></a> class which implements the parsing of GNU :file:`.mo` format
+a <a class="reference internal" href="gettext.html#py:class:gettext.GNUTranslations"><code class="xref py class docutils literal">GNUTranslations</code></a> class which implements the parsing of GNU :file:`.mo` format
 files, and has methods for returning strings. Instances of this class can also
 install themselves in the built-in namespace as the function <code class="xref py function docutils literal">_</code>.</p>
 <dl class="py function">
@@ -500,18 +500,18 @@ the environment variables.</p>
 and <em>languages</em>, which are first passed to <a class="reference internal" href="gettext.html#py:function:gettext.find"><code class="xref py function docutils literal">find</code></a> to get a list of the
 associated :file:`.mo` file paths.  Instances with identical :file:`.mo` file
 names are cached.  The actual class instantiated is <em>class_</em> if
-provided, otherwise <a class="reference internal" href="gettext.html#py:class:gettext.gnutranslations"><code class="xref py class docutils literal">GNUTranslations</code></a>.  The class's constructor must
+provided, otherwise <a class="reference internal" href="gettext.html#py:class:gettext.GNUTranslations"><code class="xref py class docutils literal">GNUTranslations</code></a>.  The class's constructor must
 take a single <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> argument.</p>
 <p>If multiple files are found, later files are used as fallbacks for earlier ones.
 To allow setting the fallback, <a class="reference internal" href="copy.html#py:function:copy.copy"><code class="xref py function docutils literal">copy.copy</code></a> is used to clone each
 translation object from the cache; the actual instance data is still shared with
 the cache.</p>
-<p>If no :file:`.mo` file is found, this function raises <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> if
+<p>If no :file:`.mo` file is found, this function raises <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if
 <em>fallback</em> is false (which is the default), and returns a
-<a class="reference internal" href="gettext.html#py:class:gettext.nulltranslations"><code class="xref py class docutils literal">NullTranslations</code></a> instance if <em>fallback</em> is true.</p>
+<a class="reference internal" href="gettext.html#py:class:gettext.NullTranslations"><code class="xref py class docutils literal">NullTranslations</code></a> instance if <em>fallback</em> is true.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p><a class="reference internal" href="exceptions.html#py:exception:ioerror"><code class="xref py exception docutils literal">IOError</code></a> used to be raised, it is now an alias of <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+<p><a class="reference internal" href="exceptions.html#py:exception:IOError"><code class="xref py exception docutils literal">IOError</code></a> used to be raised, it is now an alias of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
@@ -524,7 +524,7 @@ the cache.</p>
   <dd><p>This installs the function <code class="xref py function docutils literal">_</code> in Python's builtins namespace, based on
 <em>domain</em> and <em>localedir</em> which are passed to the function <a class="reference internal" href="gettext.html#py:function:gettext.translation"><code class="xref py function docutils literal">translation</code></a>.</p>
 <p>For the <em>names</em> parameter, please see the description of the translation
-object's <a class="reference internal" href="gettext.html#py:method:gettext.nulltranslations.install"><code class="xref py method docutils literal">install</code></a> method.</p>
+object's <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.install"><code class="xref py method docutils literal">install</code></a> method.</p>
 <p>As seen below, you usually mark the strings in your application that are
 candidates for translation, by wrapping them in a call to the <code class="xref py function docutils literal">_</code>
 function, like this:</p>
@@ -539,21 +539,21 @@ application.</p>
 </div>
 </dd>
 </dl>
-<h3 id="the-nulltranslations-class">The <a class="reference internal" href="gettext.html#py:class:gettext.nulltranslations"><code class="xref py class docutils literal">NullTranslations</code></a> class</h3>
+<h3 id="the-nulltranslations-class">The <a class="reference internal" href="gettext.html#py:class:gettext.NullTranslations"><code class="xref py class docutils literal">NullTranslations</code></a> class</h3>
 <p>Translation classes are what actually implement the translation of original
 source file message strings to translated message strings. The base class used
-by all translation classes is <a class="reference internal" href="gettext.html#py:class:gettext.nulltranslations"><code class="xref py class docutils literal">NullTranslations</code></a>; this provides the basic
+by all translation classes is <a class="reference internal" href="gettext.html#py:class:gettext.NullTranslations"><code class="xref py class docutils literal">NullTranslations</code></a>; this provides the basic
 interface you can use to write your own specialized translation classes.  Here
 are the methods of <code class="xref py class docutils literal">NullTranslations</code>:</p>
 <dl class="py class">
-  <dt id="py:class:gettext.nulltranslations"><em class="property">class</em> <code class="sig-name">NullTranslations(fp=None)</code></dt>
+  <dt id="py:class:gettext.NullTranslations"><em class="property">class</em> <code class="sig-name">NullTranslations(fp=None)</code></dt>
   <dd><p>Takes an optional <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> <em>fp</em>, which is ignored by the base class.
 Initializes "protected" instance variables <em>_info</em> and <em>_charset</em> which are set
 by derived classes, as well as <em>_fallback</em>, which is set through
-<a class="reference internal" href="gettext.html#py:method:gettext.nulltranslations.add_fallback"><code class="xref py method docutils literal">add_fallback</code></a>.  It then calls <code>self._parse(fp)</code> if <em>fp</em> is not
+<a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.add_fallback"><code class="xref py method docutils literal">add_fallback</code></a>.  It then calls <code>self._parse(fp)</code> if <em>fp</em> is not
 <code>None</code>.</p>
 <dl class="py method">
-  <dt id="py:method:gettext.nulltranslations._parse"><code class="sig-name">_parse(fp)</code></dt>
+  <dt id="py:method:gettext.NullTranslations._parse"><code class="sig-name">_parse(fp)</code></dt>
   <dd><p>No-op in the base class, this method takes file object <em>fp</em>, and reads
 the data from the file, initializing its message catalog.  If you have an
 unsupported message catalog file format, you should override this method
@@ -561,28 +561,28 @@ to parse your format.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.nulltranslations.add_fallback"><code class="sig-name">add_fallback(fallback)</code></dt>
+  <dt id="py:method:gettext.NullTranslations.add_fallback"><code class="sig-name">add_fallback(fallback)</code></dt>
   <dd><p>Add <em>fallback</em> as the fallback object for the current translation object.
 A translation object should consult the fallback if it cannot provide a
 translation for a given message.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.nulltranslations.gettext"><code class="sig-name">gettext(message)</code></dt>
+  <dt id="py:method:gettext.NullTranslations.gettext"><code class="sig-name">gettext(message)</code></dt>
   <dd><p>If a fallback has been set, forward <code class="xref py method docutils literal">gettext</code> to the fallback.
 Otherwise, return <em>message</em>.  Overridden in derived classes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.nulltranslations.ngettext"><code class="sig-name">ngettext(singular, plural, n)</code></dt>
+  <dt id="py:method:gettext.NullTranslations.ngettext"><code class="sig-name">ngettext(singular, plural, n)</code></dt>
   <dd><p>If a fallback has been set, forward <code class="xref py method docutils literal">ngettext</code> to the fallback.
 Otherwise, return <em>singular</em> if <em>n</em> is 1; return <em>plural</em> otherwise.
 Overridden in derived classes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.nulltranslations.pgettext"><code class="sig-name">pgettext(context, message)</code></dt>
-  <dd><p>If a fallback has been set, forward <a class="reference internal" href="gettext.html#py:method:gettext.nulltranslations.pgettext"><code class="xref py method docutils literal">pgettext</code></a> to the fallback.
+  <dt id="py:method:gettext.NullTranslations.pgettext"><code class="sig-name">pgettext(context, message)</code></dt>
+  <dd><p>If a fallback has been set, forward <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.pgettext"><code class="xref py method docutils literal">pgettext</code></a> to the fallback.
 Otherwise, return the translated message.  Overridden in derived classes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -590,8 +590,8 @@ Otherwise, return the translated message.  Overridden in derived classes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.nulltranslations.npgettext"><code class="sig-name">npgettext(context, singular, plural, n)</code></dt>
-  <dd><p>If a fallback has been set, forward <a class="reference internal" href="gettext.html#py:method:gettext.nulltranslations.npgettext"><code class="xref py method docutils literal">npgettext</code></a> to the fallback.
+  <dt id="py:method:gettext.NullTranslations.npgettext"><code class="sig-name">npgettext(context, singular, plural, n)</code></dt>
+  <dd><p>If a fallback has been set, forward <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.npgettext"><code class="xref py method docutils literal">npgettext</code></a> to the fallback.
 Otherwise, return the translated message.  Overridden in derived classes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -599,19 +599,19 @@ Otherwise, return the translated message.  Overridden in derived classes.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.nulltranslations.info"><code class="sig-name">info()</code></dt>
+  <dt id="py:method:gettext.NullTranslations.info"><code class="sig-name">info()</code></dt>
   <dd><p>Return a dictionary containing
 the metadata found in the message catalog file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.nulltranslations.charset"><code class="sig-name">charset()</code></dt>
+  <dt id="py:method:gettext.NullTranslations.charset"><code class="sig-name">charset()</code></dt>
   <dd><p>Return the encoding of the message catalog file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.nulltranslations.install"><code class="sig-name">install(names=None)</code></dt>
-  <dd><p>This method installs <a class="reference internal" href="gettext.html#py:method:gettext.nulltranslations.gettext"><code class="xref py method docutils literal">gettext</code></a> into the built-in namespace,
+  <dt id="py:method:gettext.NullTranslations.install"><code class="sig-name">install(names=None)</code></dt>
+  <dd><p>This method installs <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.gettext"><code class="xref py method docutils literal">gettext</code></a> into the built-in namespace,
 binding it to <code>_</code>.</p>
 <p>If the <em>names</em> parameter is given, it must be a sequence containing the
 names of functions you want to install in the builtins namespace in
@@ -636,12 +636,12 @@ affects calls within this module.</p>
 </dl>
 </dd>
 </dl>
-<h3 id="the-gnutranslations-class">The <a class="reference internal" href="gettext.html#py:class:gettext.gnutranslations"><code class="xref py class docutils literal">GNUTranslations</code></a> class</h3>
+<h3 id="the-gnutranslations-class">The <a class="reference internal" href="gettext.html#py:class:gettext.GNUTranslations"><code class="xref py class docutils literal">GNUTranslations</code></a> class</h3>
 <p>The <code class="xref py module docutils literal">gettext</code> module provides one additional class derived from
-<a class="reference internal" href="gettext.html#py:class:gettext.nulltranslations"><code class="xref py class docutils literal">NullTranslations</code></a>: <a class="reference internal" href="gettext.html#py:class:gettext.gnutranslations"><code class="xref py class docutils literal">GNUTranslations</code></a>.  This class overrides
+<a class="reference internal" href="gettext.html#py:class:gettext.NullTranslations"><code class="xref py class docutils literal">NullTranslations</code></a>: <a class="reference internal" href="gettext.html#py:class:gettext.GNUTranslations"><code class="xref py class docutils literal">GNUTranslations</code></a>.  This class overrides
 <code class="xref py method docutils literal">_parse</code> to enable reading GNU <strong class="program">gettext</strong> format :file:`.mo` files
 in both big-endian and little-endian format.</p>
-<p><a class="reference internal" href="gettext.html#py:class:gettext.gnutranslations"><code class="xref py class docutils literal">GNUTranslations</code></a> parses optional metadata out of the translation
+<p><a class="reference internal" href="gettext.html#py:class:gettext.GNUTranslations"><code class="xref py class docutils literal">GNUTranslations</code></a> parses optional metadata out of the translation
 catalog. It is convention with GNU <strong class="program">gettext</strong> to include metadata as
 the translation for the empty string. This metadata is in <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc822.html"><strong>RFC 822</strong></a>-style
 <code>key: value</code> pairs, and should contain the <code>Project-Id-Version</code> key.  If the
@@ -656,26 +656,26 @@ will assume message ids as Unicode strings, not byte strings.</p>
 "protected" <code class="xref py attribute docutils literal">_info</code> instance variable.</p>
 <p>If the :file:`.mo` file's magic number is invalid, the major version number is
 unexpected, or if other problems occur while reading the file, instantiating a
-<a class="reference internal" href="gettext.html#py:class:gettext.gnutranslations"><code class="xref py class docutils literal">GNUTranslations</code></a> class can raise <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+<a class="reference internal" href="gettext.html#py:class:gettext.GNUTranslations"><code class="xref py class docutils literal">GNUTranslations</code></a> class can raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:gettext.gnutranslations"><em class="property">class</em> <code class="sig-name">GNUTranslations</code></dt>
+  <dt id="py:class:gettext.GNUTranslations"><em class="property">class</em> <code class="sig-name">GNUTranslations</code></dt>
   <dd><p>The following methods are overridden from the base class implementation:</p>
 <dl class="py method">
-  <dt id="py:method:gettext.gnutranslations.gettext"><code class="sig-name">gettext(message)</code></dt>
+  <dt id="py:method:gettext.GNUTranslations.gettext"><code class="sig-name">gettext(message)</code></dt>
   <dd><p>Look up the <em>message</em> id in the catalog and return the corresponding message
 string, as a Unicode string.  If there is no entry in the catalog for the
 <em>message</em> id, and a fallback has been set, the look up is forwarded to the
-fallback's <a class="reference internal" href="gettext.html#py:method:gettext.nulltranslations.gettext"><code class="xref py method docutils literal">gettext</code></a> method.  Otherwise, the
+fallback's <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.gettext"><code class="xref py method docutils literal">gettext</code></a> method.  Otherwise, the
 <em>message</em> id is returned.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.gnutranslations.ngettext"><code class="sig-name">ngettext(singular, plural, n)</code></dt>
+  <dt id="py:method:gettext.GNUTranslations.ngettext"><code class="sig-name">ngettext(singular, plural, n)</code></dt>
   <dd><p>Do a plural-forms lookup of a message id.  <em>singular</em> is used as the message id
 for purposes of lookup in the catalog, while <em>n</em> is used to determine which
 plural form to use.  The returned message string is a Unicode string.</p>
 <p>If the message id is not found in the catalog, and a fallback is specified,
-the request is forwarded to the fallback's <a class="reference internal" href="gettext.html#py:method:gettext.nulltranslations.ngettext"><code class="xref py method docutils literal">ngettext</code></a>
+the request is forwarded to the fallback's <a class="reference internal" href="gettext.html#py:method:gettext.NullTranslations.ngettext"><code class="xref py method docutils literal">ngettext</code></a>
 method.  Otherwise, when <em>n</em> is 1 <em>singular</em> is returned, and <em>plural</em> is
 returned in all other cases.</p>
 <p>Here is an example:</p>
@@ -689,25 +689,25 @@ returned in all other cases.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.gnutranslations.pgettext"><code class="sig-name">pgettext(context, message)</code></dt>
+  <dt id="py:method:gettext.GNUTranslations.pgettext"><code class="sig-name">pgettext(context, message)</code></dt>
   <dd><p>Look up the <em>context</em> and <em>message</em> id in the catalog and return the
 corresponding message string, as a Unicode string.  If there is no
 entry in the catalog for the <em>message</em> id and <em>context</em>, and a fallback
 has been set, the look up is forwarded to the fallback's
-<a class="reference internal" href="gettext.html#py:method:gettext.gnutranslations.pgettext"><code class="xref py method docutils literal">pgettext</code></a> method.  Otherwise, the <em>message</em> id is returned.</p>
+<a class="reference internal" href="gettext.html#py:method:gettext.GNUTranslations.pgettext"><code class="xref py method docutils literal">pgettext</code></a> method.  Otherwise, the <em>message</em> id is returned.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:gettext.gnutranslations.npgettext"><code class="sig-name">npgettext(context, singular, plural, n)</code></dt>
+  <dt id="py:method:gettext.GNUTranslations.npgettext"><code class="sig-name">npgettext(context, singular, plural, n)</code></dt>
   <dd><p>Do a plural-forms lookup of a message id.  <em>singular</em> is used as the
 message id for purposes of lookup in the catalog, while <em>n</em> is used to
 determine which plural form to use.</p>
 <p>If the message id for <em>context</em> is not found in the catalog, and a
 fallback is specified, the request is forwarded to the fallback's
-<a class="reference internal" href="gettext.html#py:method:gettext.gnutranslations.npgettext"><code class="xref py method docutils literal">npgettext</code></a> method.  Otherwise, when <em>n</em> is 1 <em>singular</em> is
+<a class="reference internal" href="gettext.html#py:method:gettext.GNUTranslations.npgettext"><code class="xref py method docutils literal">npgettext</code></a> method.  Otherwise, when <em>n</em> is 1 <em>singular</em> is
 returned, and <em>plural</em> is returned in all other cases.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>

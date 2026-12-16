@@ -473,37 +473,37 @@
 </div>
 <hr />
 <p>The following useful handlers are provided in the package. Note that three of
-the handlers (<a class="reference internal" href="logging.handlers.html#py:class:logging.streamhandler"><code class="xref py class docutils literal">StreamHandler</code></a>, <a class="reference internal" href="logging.handlers.html#py:class:logging.filehandler"><code class="xref py class docutils literal">FileHandler</code></a> and
-<a class="reference internal" href="logging.handlers.html#py:class:logging.nullhandler"><code class="xref py class docutils literal">NullHandler</code></a>) are actually defined in the <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> module itself,
+the handlers (<a class="reference internal" href="logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a>, <a class="reference internal" href="logging.handlers.html#py:class:logging.FileHandler"><code class="xref py class docutils literal">FileHandler</code></a> and
+<a class="reference internal" href="logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a>) are actually defined in the <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> module itself,
 but have been documented here along with the other handlers.</p>
 <a id="stream-handler"></a>
 <h2 id="streamhandler">StreamHandler</h2>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.streamhandler"><code class="xref py class docutils literal">StreamHandler</code></a> class, located in the core <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> package,
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a> class, located in the core <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> package,
 sends logging output to streams such as <em>sys.stdout</em>, <em>sys.stderr</em> or any
 file-like object (or, more precisely, any object which supports <a href="#" class="broken-link"><code class="xref py method docutils literal">write</code></a>
 and <a href="#" class="broken-link"><code class="xref py method docutils literal">flush</code></a> methods).</p>
 <dl class="py class">
-  <dt id="py:class:logging.streamhandler"><em class="property">class</em> <code class="sig-name">StreamHandler(stream=None)</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.streamhandler"><code class="xref py class docutils literal">StreamHandler</code></a> class. If <em>stream</em> is
+  <dt id="py:class:logging.StreamHandler"><em class="property">class</em> <code class="sig-name">StreamHandler(stream=None)</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a> class. If <em>stream</em> is
 specified, the instance will use it for logging output; otherwise, <em>sys.stderr</em>
 will be used.</p>
 <dl class="py method">
-  <dt id="py:method:logging.streamhandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.StreamHandler.emit"><code class="sig-name">emit(record)</code></dt>
   <dd><p>If a formatter is specified, it is used to format the record. The record
-is then written to the stream followed by <a class="reference internal" href="logging.handlers.html#py:attribute:logging.streamhandler.terminator"><code class="xref py attribute docutils literal">terminator</code></a>. If exception information
+is then written to the stream followed by <a class="reference internal" href="logging.handlers.html#py:attribute:logging.StreamHandler.terminator"><code class="xref py attribute docutils literal">terminator</code></a>. If exception information
 is present, it is formatted using <a class="reference internal" href="traceback.html#py:function:traceback.print_exception"><code class="xref py function docutils literal">traceback.print_exception</code></a> and
 appended to the stream.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.streamhandler.flush"><code class="sig-name">flush()</code></dt>
-  <dd><p>Flushes the stream by calling its <a class="reference internal" href="logging.handlers.html#py:method:logging.streamhandler.flush"><code class="xref py method docutils literal">flush</code></a> method. Note that the
-<a href="#" class="broken-link"><code class="xref py method docutils literal">close</code></a> method is inherited from <a class="reference internal" href="logging.html#py:class:logging.handler"><code class="xref py class docutils literal">Handler</code></a> and so
-does no output, so an explicit <a class="reference internal" href="logging.handlers.html#py:method:logging.streamhandler.flush"><code class="xref py method docutils literal">flush</code></a> call may be needed at times.</p>
+  <dt id="py:method:logging.StreamHandler.flush"><code class="sig-name">flush()</code></dt>
+  <dd><p>Flushes the stream by calling its <a class="reference internal" href="logging.handlers.html#py:method:logging.StreamHandler.flush"><code class="xref py method docutils literal">flush</code></a> method. Note that the
+<a href="#" class="broken-link"><code class="xref py method docutils literal">close</code></a> method is inherited from <a class="reference internal" href="logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> and so
+does no output, so an explicit <a class="reference internal" href="logging.handlers.html#py:method:logging.StreamHandler.flush"><code class="xref py method docutils literal">flush</code></a> call may be needed at times.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.streamhandler.setstream"><code class="sig-name">setStream(stream)</code></dt>
+  <dt id="py:method:logging.StreamHandler.setStream"><code class="sig-name">setStream(stream)</code></dt>
   <dd><p>Sets the instance's stream to the specified value, if it is different.
 The old stream is flushed before the new stream is set.</p>
 <p>:param stream: The stream that the handler should use.</p>
@@ -514,7 +514,7 @@ The old stream is flushed before the new stream is set.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.streamhandler.terminator"><code class="sig-name">terminator</code></dt>
+  <dt id="py:attribute:logging.StreamHandler.terminator"><code class="sig-name">terminator</code></dt>
   <dd><p>String used as the terminator when writing a formatted record to a stream.
 Default value is <code>'\n'</code>.</p>
 <p>If you don't want a newline termination, you can set the handler instance's
@@ -529,20 +529,20 @@ Default value is <code>'\n'</code>.</p>
 </dl>
 <a id="file-handler"></a>
 <h2 id="filehandler">FileHandler</h2>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.filehandler"><code class="xref py class docutils literal">FileHandler</code></a> class, located in the core <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> package,
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.FileHandler"><code class="xref py class docutils literal">FileHandler</code></a> class, located in the core <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> package,
 sends logging output to a disk file.  It inherits the output functionality from
-<a class="reference internal" href="logging.handlers.html#py:class:logging.streamhandler"><code class="xref py class docutils literal">StreamHandler</code></a>.</p>
+<a class="reference internal" href="logging.handlers.html#py:class:logging.StreamHandler"><code class="xref py class docutils literal">StreamHandler</code></a>.</p>
 <dl class="py class">
-  <dt id="py:class:logging.filehandler"><em class="property">class</em> <code class="sig-name">FileHandler(filename, mode='a', encoding=None, delay=False, errors=None)</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.filehandler"><code class="xref py class docutils literal">FileHandler</code></a> class. The specified file is
+  <dt id="py:class:logging.FileHandler"><em class="property">class</em> <code class="sig-name">FileHandler(filename, mode='a', encoding=None, delay=False, errors=None)</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.FileHandler"><code class="xref py class docutils literal">FileHandler</code></a> class. The specified file is
 opened and used as the stream for logging. If <em>mode</em> is not specified,
 <code>'a'</code> is used.  If <em>encoding</em> is not <code>None</code>, it is used to open the file
 with that encoding.  If <em>delay</em> is true, then file opening is deferred until the
-first call to <a class="reference internal" href="logging.handlers.html#py:method:logging.filehandler.emit"><code class="xref py method docutils literal">emit</code></a>. By default, the file grows indefinitely. If
+first call to <a class="reference internal" href="logging.handlers.html#py:method:logging.FileHandler.emit"><code class="xref py method docutils literal">emit</code></a>. By default, the file grows indefinitely. If
 <em>errors</em> is specified, it's used to determine how encoding errors are handled.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>As well as string values, <a class="reference internal" href="pathlib.html#py:class:pathlib.path"><code class="xref py class docutils literal">Path</code></a> objects are also accepted
+<p>As well as string values, <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">Path</code></a> objects are also accepted
 for the <em>filename</em> argument.</p>
 </div>
 <div class="versionchanged">
@@ -550,12 +550,12 @@ for the <em>filename</em> argument.</p>
 <p>The <em>errors</em> parameter was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.filehandler.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:logging.FileHandler.close"><code class="sig-name">close()</code></dt>
   <dd><p>Closes the file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.filehandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.FileHandler.emit"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Outputs the record to the file.</p>
 <p>Note that if the file was closed due to logging shutdown at exit and the file
 mode is 'w', the record will not be emitted (see 42378).</p>
@@ -568,24 +568,24 @@ mode is 'w', the record will not be emitted (see 42378).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
 </div>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.nullhandler"><code class="xref py class docutils literal">NullHandler</code></a> class, located in the core <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> package,
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> class, located in the core <a class="reference internal" href="logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> package,
 does not do any formatting or output. It is essentially a 'no-op' handler
 for use by library developers.</p>
 <dl class="py class">
-  <dt id="py:class:logging.nullhandler"><em class="property">class</em> <code class="sig-name">NullHandler()</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.nullhandler"><code class="xref py class docutils literal">NullHandler</code></a> class.</p>
+  <dt id="py:class:logging.NullHandler"><em class="property">class</em> <code class="sig-name">NullHandler()</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a> class.</p>
 <dl class="py method">
-  <dt id="py:method:logging.nullhandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.NullHandler.emit"><code class="sig-name">emit(record)</code></dt>
   <dd><p>This method does nothing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.nullhandler.handle"><code class="sig-name">handle(record)</code></dt>
+  <dt id="py:method:logging.NullHandler.handle"><code class="sig-name">handle(record)</code></dt>
   <dd><p>This method does nothing.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.nullhandler.createlock"><code class="sig-name">createLock()</code></dt>
+  <dt id="py:method:logging.NullHandler.createLock"><code class="sig-name">createLock()</code></dt>
   <dd><p>This method returns <code>None</code> for the lock, since there is no
 underlying I/O to which access needs to be serialized.</p>
 </dd>
@@ -593,10 +593,10 @@ underlying I/O to which access needs to be serialized.</p>
 </dd>
 </dl>
 <p>See <a href="../howto/logging.html#library-config">Configuring Logging for a Library</a> for more information on how to use
-<a class="reference internal" href="logging.handlers.html#py:class:logging.nullhandler"><code class="xref py class docutils literal">NullHandler</code></a>.</p>
+<a class="reference internal" href="logging.handlers.html#py:class:logging.NullHandler"><code class="xref py class docutils literal">NullHandler</code></a>.</p>
 <a id="watched-file-handler"></a>
 <h2 id="watchedfilehandler">WatchedFileHandler</h2>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.watchedfilehandler"><code class="xref py class docutils literal">WatchedFileHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.WatchedFileHandler"><code class="xref py class docutils literal">WatchedFileHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>
 module, is a <a href="#" class="broken-link"><code class="xref py class docutils literal">FileHandler</code></a> which watches the file it is logging to. If
 the file changes, it is closed and reopened using the file name.</p>
 <p>A file change can happen because of usage of programs such as <em>newsyslog</em> and
@@ -611,16 +611,16 @@ exclusive locks - and so there is no need for such a handler. Furthermore,
 <em>ST_INO</em> is not supported under Windows; <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">stat</code></a> always returns zero
 for this value.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.watchedfilehandler"><em class="property">class</em> <code class="sig-name">WatchedFileHandler(filename, mode='a', encoding=None, delay=False, errors=None)</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.watchedfilehandler"><code class="xref py class docutils literal">WatchedFileHandler</code></a> class. The specified
+  <dt id="py:class:logging.handlers.WatchedFileHandler"><em class="property">class</em> <code class="sig-name">WatchedFileHandler(filename, mode='a', encoding=None, delay=False, errors=None)</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.WatchedFileHandler"><code class="xref py class docutils literal">WatchedFileHandler</code></a> class. The specified
 file is opened and used as the stream for logging. If <em>mode</em> is not specified,
 <code>'a'</code> is used.  If <em>encoding</em> is not <code>None</code>, it is used to open the file
 with that encoding.  If <em>delay</em> is true, then file opening is deferred until the
-first call to <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.watchedfilehandler.emit"><code class="xref py method docutils literal">emit</code></a>.  By default, the file grows indefinitely. If
+first call to <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.WatchedFileHandler.emit"><code class="xref py method docutils literal">emit</code></a>.  By default, the file grows indefinitely. If
 <em>errors</em> is provided, it determines how encoding errors are handled.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>As well as string values, <a class="reference internal" href="pathlib.html#py:class:pathlib.path"><code class="xref py class docutils literal">Path</code></a> objects are also accepted
+<p>As well as string values, <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">Path</code></a> objects are also accepted
 for the <em>filename</em> argument.</p>
 </div>
 <div class="versionchanged">
@@ -628,7 +628,7 @@ for the <em>filename</em> argument.</p>
 <p>The <em>errors</em> parameter was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.watchedfilehandler.reopenifneeded"><code class="sig-name">reopenIfNeeded()</code></dt>
+  <dt id="py:method:logging.handlers.WatchedFileHandler.reopenIfNeeded"><code class="sig-name">reopenIfNeeded()</code></dt>
   <dd><p>Checks to see if the file has changed.  If it has, the existing stream is
 flushed and closed and the file opened again, typically as a precursor to
 outputting the record to the file.</p>
@@ -638,8 +638,8 @@ outputting the record to the file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.watchedfilehandler.emit"><code class="sig-name">emit(record)</code></dt>
-  <dd><p>Outputs the record to the file, but first calls <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.watchedfilehandler.reopenifneeded"><code class="xref py method docutils literal">reopenIfNeeded</code></a> to
+  <dt id="py:method:logging.handlers.WatchedFileHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dd><p>Outputs the record to the file, but first calls <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.WatchedFileHandler.reopenIfNeeded"><code class="xref py method docutils literal">reopenIfNeeded</code></a> to
 reopen the file if it has changed.</p>
 </dd>
 </dl>
@@ -647,19 +647,19 @@ reopen the file if it has changed.</p>
 </dl>
 <a id="base-rotating-handler"></a>
 <h2 id="baserotatinghandler">BaseRotatingHandler</h2>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.baserotatinghandler"><code class="xref py class docutils literal">BaseRotatingHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.BaseRotatingHandler"><code class="xref py class docutils literal">BaseRotatingHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>
 module, is the base class for the rotating file handlers,
-<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.rotatingfilehandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> and <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.timedrotatingfilehandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a>. You should
+<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.RotatingFileHandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> and <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.TimedRotatingFileHandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a>. You should
 not need to instantiate this class, but it has attributes and methods you may
 need to override.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.baserotatinghandler"><em class="property">class</em> <code class="sig-name">BaseRotatingHandler(filename, mode, encoding=None, delay=False, errors=None)</code></dt>
+  <dt id="py:class:logging.handlers.BaseRotatingHandler"><em class="property">class</em> <code class="sig-name">BaseRotatingHandler(filename, mode, encoding=None, delay=False, errors=None)</code></dt>
   <dd><p>The parameters are as for <a href="#" class="broken-link"><code class="xref py class docutils literal">FileHandler</code></a>. The attributes are:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.handlers.baserotatinghandler.namer"><code class="sig-name">namer</code></dt>
-  <dd><p>If this attribute is set to a callable, the <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.baserotatinghandler.rotation_filename"><code class="xref py method docutils literal">rotation_filename</code></a>
+  <dt id="py:attribute:logging.handlers.BaseRotatingHandler.namer"><code class="sig-name">namer</code></dt>
+  <dd><p>If this attribute is set to a callable, the <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.BaseRotatingHandler.rotation_filename"><code class="xref py method docutils literal">rotation_filename</code></a>
 method delegates to this callable. The parameters passed to the callable
-are those passed to <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.baserotatinghandler.rotation_filename"><code class="xref py method docutils literal">rotation_filename</code></a>.</p>
+are those passed to <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.BaseRotatingHandler.rotation_filename"><code class="xref py method docutils literal">rotation_filename</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The namer function is called quite a few times during rollover,
@@ -668,15 +668,15 @@ return the same output every time for a given input, otherwise the
 rollover behaviour may not work as expected.</p>
 <p>It's also worth noting that care should be taken when using a namer to
 preserve certain attributes in the filename which are used during rotation.
-For example, <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.rotatingfilehandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> expects to have a set of log files
+For example, <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.RotatingFileHandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> expects to have a set of log files
 whose names contain successive integers, so that rotation works as expected,
-and <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.timedrotatingfilehandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a> deletes old log files (based on the
+and <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.TimedRotatingFileHandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a> deletes old log files (based on the
 <code>backupCount</code> parameter passed to the handler's initializer) by determining
 the oldest files to delete. For this to happen, the filenames should be
 sortable using the date/time portion of the filename, and a namer needs to
 respect this. (If a namer is wanted that doesn't respect this scheme, it will
-need to be used in a subclass of <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.timedrotatingfilehandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a> which
-overrides the <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.timedrotatingfilehandler.getfilestodelete"><code class="xref py method docutils literal">getFilesToDelete</code></a> method to
+need to be used in a subclass of <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.TimedRotatingFileHandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a> which
+overrides the <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.TimedRotatingFileHandler.getFilesToDelete"><code class="xref py method docutils literal">getFilesToDelete</code></a> method to
 fit in with the custom naming scheme.)</p>
 </div>
 <div class="versionadded">
@@ -685,17 +685,17 @@ fit in with the custom naming scheme.)</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.handlers.baserotatinghandler.rotator"><code class="sig-name">BaseRotatingHandler.rotator</code></dt>
-  <dd><p>If this attribute is set to a callable, the <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.baserotatinghandler.rotate"><code class="xref py method docutils literal">rotate</code></a> method
+  <dt id="py:attribute:logging.handlers.BaseRotatingHandler.rotator"><code class="sig-name">BaseRotatingHandler.rotator</code></dt>
+  <dd><p>If this attribute is set to a callable, the <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.BaseRotatingHandler.rotate"><code class="xref py method docutils literal">rotate</code></a> method
 delegates to this callable.  The parameters passed to the callable are
-those passed to <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.baserotatinghandler.rotate"><code class="xref py method docutils literal">rotate</code></a>.</p>
+those passed to <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.BaseRotatingHandler.rotate"><code class="xref py method docutils literal">rotate</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.baserotatinghandler.rotation_filename"><code class="sig-name">BaseRotatingHandler.rotation_filename(default_name)</code></dt>
+  <dt id="py:method:logging.handlers.BaseRotatingHandler.rotation_filename"><code class="sig-name">BaseRotatingHandler.rotation_filename(default_name)</code></dt>
   <dd><p>Modify the filename of a log file when rotating.</p>
 <p>This is provided so that a custom filename can be provided.</p>
 <p>The default implementation calls the 'namer' attribute of the handler,
@@ -708,7 +708,7 @@ callable (the default is <code>None</code>), the name is returned unchanged.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.baserotatinghandler.rotate"><code class="sig-name">BaseRotatingHandler.rotate(source, dest)</code></dt>
+  <dt id="py:method:logging.handlers.BaseRotatingHandler.rotate"><code class="sig-name">BaseRotatingHandler.rotate(source, dest)</code></dt>
   <dd><p>When rotating, rotate the current log.</p>
 <p>The default implementation calls the 'rotator' attribute of the handler,
 if it's callable, passing the source and dest arguments to it. If the
@@ -730,8 +730,8 @@ renamed to the destination.</p>
 </dd>
 </dl>
 <p>The reason the attributes exist is to save you having to subclass - you can use
-the same callables for instances of <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.rotatingfilehandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> and
-<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.timedrotatingfilehandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a>. If either the namer or rotator callable
+the same callables for instances of <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.RotatingFileHandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> and
+<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.TimedRotatingFileHandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a>. If either the namer or rotator callable
 raises an exception, this will be handled in the same way as any other
 exception during an <a href="#" class="broken-link"><code class="xref py method docutils literal">emit</code></a> call, i.e. via the <a href="#" class="broken-link"><code class="xref py method docutils literal">handleError</code></a> method
 of the handler.</p>
@@ -740,15 +740,15 @@ override the methods.</p>
 <p>For an example, see <a href="../howto/logging-cookbook.html#cookbook-rotator-namer">Using a rotator and namer to customize log rotation processing</a>.</p>
 <a id="rotating-file-handler"></a>
 <h2 id="rotatingfilehandler">RotatingFileHandler</h2>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.rotatingfilehandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.RotatingFileHandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>
 module, supports rotation of disk log files.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.rotatingfilehandler"><em class="property">class</em> <code class="sig-name">RotatingFileHandler(filename, mode='a', maxBytes=0, backupCount=0, encoding=None, delay=False, errors=None)</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.rotatingfilehandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> class. The specified
+  <dt id="py:class:logging.handlers.RotatingFileHandler"><em class="property">class</em> <code class="sig-name">RotatingFileHandler(filename, mode='a', maxBytes=0, backupCount=0, encoding=None, delay=False, errors=None)</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.RotatingFileHandler"><code class="xref py class docutils literal">RotatingFileHandler</code></a> class. The specified
 file is opened and used as the stream for logging. If <em>mode</em> is not specified,
 <code>'a'</code> is used.  If <em>encoding</em> is not <code>None</code>, it is used to open the file
 with that encoding.  If <em>delay</em> is true, then file opening is deferred until the
-first call to <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.rotatingfilehandler.emit"><code class="xref py method docutils literal">emit</code></a>.  By default, the file grows indefinitely. If
+first call to <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.RotatingFileHandler.emit"><code class="xref py method docutils literal">emit</code></a>.  By default, the file grows indefinitely. If
 <em>errors</em> is provided, it determines how encoding errors are handled.</p>
 <p>You can use the <em>maxBytes</em> and <em>backupCount</em> values to allow the file to
 :dfn:`rollover` at a predetermined size. When the size is about to be exceeded,
@@ -766,7 +766,7 @@ and renamed to :file:`app.log.1`, and if files :file:`app.log.1`,
 :file:`app.log.3` etc. respectively.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>As well as string values, <a class="reference internal" href="pathlib.html#py:class:pathlib.path"><code class="xref py class docutils literal">Path</code></a> objects are also accepted
+<p>As well as string values, <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">Path</code></a> objects are also accepted
 for the <em>filename</em> argument.</p>
 </div>
 <div class="versionchanged">
@@ -774,18 +774,18 @@ for the <em>filename</em> argument.</p>
 <p>The <em>errors</em> parameter was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.rotatingfilehandler.dorollover"><code class="sig-name">doRollover()</code></dt>
+  <dt id="py:method:logging.handlers.RotatingFileHandler.doRollover"><code class="sig-name">doRollover()</code></dt>
   <dd><p>Does a rollover, as described above.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.rotatingfilehandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.RotatingFileHandler.emit"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Outputs the record to the file, catering for rollover as described
 previously.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.rotatingfilehandler.shouldrollover"><code class="sig-name">shouldRollover(record)</code></dt>
+  <dt id="py:method:logging.handlers.RotatingFileHandler.shouldRollover"><code class="sig-name">shouldRollover(record)</code></dt>
   <dd><p>See if the supplied record would cause the file to exceed the configured size limit.</p>
 </dd>
 </dl>
@@ -793,12 +793,12 @@ previously.</p>
 </dl>
 <a id="timed-rotating-file-handler"></a>
 <h2 id="timedrotatingfilehandler">TimedRotatingFileHandler</h2>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.timedrotatingfilehandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a> class, located in the
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.TimedRotatingFileHandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a> class, located in the
 <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module, supports rotation of disk log files at certain
 timed intervals.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.timedrotatingfilehandler"><em class="property">class</em> <code class="sig-name">TimedRotatingFileHandler(filename, when='h', interval=1, backupCount=0, encoding=None, delay=False, utc=False, atTime=None, errors=None)</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.timedrotatingfilehandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a> class. The
+  <dt id="py:class:logging.handlers.TimedRotatingFileHandler"><em class="property">class</em> <code class="sig-name">TimedRotatingFileHandler(filename, when='h', interval=1, backupCount=0, encoding=None, delay=False, utc=False, atTime=None, errors=None)</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.TimedRotatingFileHandler"><code class="xref py class docutils literal">TimedRotatingFileHandler</code></a> class. The
 specified file is opened and used as the stream for logging. On rotating it also
 sets the filename suffix. Rotating happens based on the product of <em>when</em> and
 <em>interval</em>.</p>
@@ -887,7 +887,7 @@ will be kept, and if more would be created when rollover occurs, the oldest
 one is deleted. The deletion logic uses the interval to determine which
 files to delete, so changing the interval may leave old files lying around.</p>
 <p>If <em>delay</em> is true, then file opening is deferred until the first call to
-<a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.timedrotatingfilehandler.emit"><code class="xref py method docutils literal">emit</code></a>.</p>
+<a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.TimedRotatingFileHandler.emit"><code class="xref py method docutils literal">emit</code></a>.</p>
 <p>If <em>atTime</em> is not <code>None</code>, it must be a <code>datetime.time</code> instance which
 specifies the time of day when rollover occurs, for the cases where rollover
 is set to happen "at midnight" or "on a particular weekday". Note that in
@@ -917,7 +917,7 @@ rollover) occurred.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>As well as string values, <a class="reference internal" href="pathlib.html#py:class:pathlib.path"><code class="xref py class docutils literal">Path</code></a> objects are also accepted
+<p>As well as string values, <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">Path</code></a> objects are also accepted
 for the <em>filename</em> argument.</p>
 </div>
 <div class="versionchanged">
@@ -925,23 +925,23 @@ for the <em>filename</em> argument.</p>
 <p>The <em>errors</em> parameter was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.timedrotatingfilehandler.dorollover"><code class="sig-name">doRollover()</code></dt>
+  <dt id="py:method:logging.handlers.TimedRotatingFileHandler.doRollover"><code class="sig-name">doRollover()</code></dt>
   <dd><p>Does a rollover, as described above.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.timedrotatingfilehandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.TimedRotatingFileHandler.emit"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Outputs the record to the file, catering for rollover as described above.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.timedrotatingfilehandler.getfilestodelete"><code class="sig-name">getFilesToDelete()</code></dt>
+  <dt id="py:method:logging.handlers.TimedRotatingFileHandler.getFilesToDelete"><code class="sig-name">getFilesToDelete()</code></dt>
   <dd><p>Returns a list of filenames which should be deleted as part of rollover. These
 are the absolute paths of the oldest backup log files written by the handler.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.timedrotatingfilehandler.shouldrollover"><code class="sig-name">shouldRollover(record)</code></dt>
+  <dt id="py:method:logging.handlers.TimedRotatingFileHandler.shouldRollover"><code class="sig-name">shouldRollover(record)</code></dt>
   <dd><p>See if enough time has passed for a rollover to occur and if it has, compute
 the next rollover time.</p>
 </dd>
@@ -950,11 +950,11 @@ the next rollover time.</p>
 </dl>
 <a id="socket-handler"></a>
 <h2 id="sockethandler">SocketHandler</h2>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.sockethandler"><code class="xref py class docutils literal">SocketHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SocketHandler"><code class="xref py class docutils literal">SocketHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
 sends logging output to a network socket. The base class uses a TCP socket.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.sockethandler"><em class="property">class</em> <code class="sig-name">SocketHandler(host, port)</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.sockethandler"><code class="xref py class docutils literal">SocketHandler</code></a> class intended to
+  <dt id="py:class:logging.handlers.SocketHandler"><em class="property">class</em> <code class="sig-name">SocketHandler(host, port)</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SocketHandler"><code class="xref py class docutils literal">SocketHandler</code></a> class intended to
 communicate with a remote machine whose address is given by <em>host</em> and <em>port</em>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
@@ -962,36 +962,36 @@ communicate with a remote machine whose address is given by <em>host</em> and <e
 using the value in <code>host</code> - otherwise, a TCP socket is created.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.sockethandler.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:logging.handlers.SocketHandler.close"><code class="sig-name">close()</code></dt>
   <dd><p>Closes the socket.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.sockethandler.emit"><code class="sig-name">emit()</code></dt>
+  <dt id="py:method:logging.handlers.SocketHandler.emit"><code class="sig-name">emit()</code></dt>
   <dd><p>Pickles the record's attribute dictionary and writes it to the socket in
 binary format. If there is an error with the socket, silently drops the
 packet. If the connection was previously lost, re-establishes the
 connection. To unpickle the record at the receiving end into a
-<a class="reference internal" href="logging.html#py:class:logging.logrecord"><code class="xref py class docutils literal">LogRecord</code></a>, use the <a class="reference internal" href="logging.html#py:function:logging.makelogrecord"><code class="xref py function docutils literal">makeLogRecord</code></a>
+<a class="reference internal" href="logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a>, use the <a class="reference internal" href="logging.html#py:function:logging.makeLogRecord"><code class="xref py function docutils literal">makeLogRecord</code></a>
 function.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.sockethandler.handleerror"><code class="sig-name">handleError()</code></dt>
-  <dd><p>Handles an error which has occurred during <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.sockethandler.emit"><code class="xref py method docutils literal">emit</code></a>. The most likely
+  <dt id="py:method:logging.handlers.SocketHandler.handleError"><code class="sig-name">handleError()</code></dt>
+  <dd><p>Handles an error which has occurred during <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.SocketHandler.emit"><code class="xref py method docutils literal">emit</code></a>. The most likely
 cause is a lost connection. Closes the socket so that we can retry on the
 next event.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.sockethandler.makesocket"><code class="sig-name">makeSocket()</code></dt>
+  <dt id="py:method:logging.handlers.SocketHandler.makeSocket"><code class="sig-name">makeSocket()</code></dt>
   <dd><p>This is a factory method which allows subclasses to define the precise
 type of socket they want. The default implementation creates a TCP socket
-(<a class="reference internal" href="socket.html#py:data:socket.sock_stream"><code class="xref py data docutils literal">socket.SOCK_STREAM</code></a>).</p>
+(<a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">socket.SOCK_STREAM</code></a>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.sockethandler.makepickle"><code class="sig-name">makePickle(record)</code></dt>
+  <dt id="py:method:logging.handlers.SocketHandler.makePickle"><code class="sig-name">makePickle(record)</code></dt>
   <dd><p>Pickles the record's attribute dictionary in binary format with a length
 prefix, and returns it ready for transmission across the socket. The
 details of this operation are equivalent to:</p>
@@ -1007,16 +1007,16 @@ global objects on the receiving end.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.sockethandler.send"><code class="sig-name">send(packet)</code></dt>
+  <dt id="py:method:logging.handlers.SocketHandler.send"><code class="sig-name">send(packet)</code></dt>
   <dd><p>Send a pickled byte-string <em>packet</em> to the socket. The format of the sent
 byte-string is as described in the documentation for
-<a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.sockethandler.makepickle"><code class="xref py method docutils literal">makePickle</code></a>.</p>
+<a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.SocketHandler.makePickle"><code class="xref py method docutils literal">makePickle</code></a>.</p>
 <p>This function allows for partial sends, which can happen when the network
 is busy.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.sockethandler.createsocket"><code class="sig-name">createSocket()</code></dt>
+  <dt id="py:method:logging.handlers.SocketHandler.createSocket"><code class="sig-name">createSocket()</code></dt>
   <dd><p>Tries to create a socket; on failure, uses an exponential back-off
 algorithm.  On initial failure, the handler will drop the message it was
 trying to send.  When subsequent messages are handled by the same
@@ -1043,12 +1043,12 @@ during the delay period).</p>
 </dl>
 <a id="datagram-handler"></a>
 <h2 id="datagramhandler">DatagramHandler</h2>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.datagramhandler"><code class="xref py class docutils literal">DatagramHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>
-module, inherits from <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.sockethandler"><code class="xref py class docutils literal">SocketHandler</code></a> to support sending logging messages
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.DatagramHandler"><code class="xref py class docutils literal">DatagramHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>
+module, inherits from <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SocketHandler"><code class="xref py class docutils literal">SocketHandler</code></a> to support sending logging messages
 over UDP sockets.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.datagramhandler"><em class="property">class</em> <code class="sig-name">DatagramHandler(host, port)</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.datagramhandler"><code class="xref py class docutils literal">DatagramHandler</code></a> class intended to
+  <dt id="py:class:logging.handlers.DatagramHandler"><em class="property">class</em> <code class="sig-name">DatagramHandler(host, port)</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.DatagramHandler"><code class="xref py class docutils literal">DatagramHandler</code></a> class intended to
 communicate with a remote machine whose address is given by <em>host</em> and <em>port</em>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -1065,35 +1065,35 @@ address rather than the hostname.</p>
 using the value in <code>host</code> - otherwise, a UDP socket is created.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.datagramhandler.emit"><code class="sig-name">emit()</code></dt>
+  <dt id="py:method:logging.handlers.DatagramHandler.emit"><code class="sig-name">emit()</code></dt>
   <dd><p>Pickles the record's attribute dictionary and writes it to the socket in
 binary format. If there is an error with the socket, silently drops the
 packet. To unpickle the record at the receiving end into a
-<a class="reference internal" href="logging.html#py:class:logging.logrecord"><code class="xref py class docutils literal">LogRecord</code></a>, use the <a class="reference internal" href="logging.html#py:function:logging.makelogrecord"><code class="xref py function docutils literal">makeLogRecord</code></a>
+<a class="reference internal" href="logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a>, use the <a class="reference internal" href="logging.html#py:function:logging.makeLogRecord"><code class="xref py function docutils literal">makeLogRecord</code></a>
 function.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.datagramhandler.makesocket"><code class="sig-name">makeSocket()</code></dt>
-  <dd><p>The factory method of <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.sockethandler"><code class="xref py class docutils literal">SocketHandler</code></a> is here overridden to create
-a UDP socket (<a class="reference internal" href="socket.html#py:data:socket.sock_dgram"><code class="xref py data docutils literal">socket.SOCK_DGRAM</code></a>).</p>
+  <dt id="py:method:logging.handlers.DatagramHandler.makeSocket"><code class="sig-name">makeSocket()</code></dt>
+  <dd><p>The factory method of <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SocketHandler"><code class="xref py class docutils literal">SocketHandler</code></a> is here overridden to create
+a UDP socket (<a class="reference internal" href="socket.html#py:data:socket.SOCK_DGRAM"><code class="xref py data docutils literal">socket.SOCK_DGRAM</code></a>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.datagramhandler.send"><code class="sig-name">send(s)</code></dt>
+  <dt id="py:method:logging.handlers.DatagramHandler.send"><code class="sig-name">send(s)</code></dt>
   <dd><p>Send a pickled byte-string to a socket. The format of the sent byte-string
-is as described in the documentation for <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.sockethandler.makepickle"><code class="xref py method docutils literal">SocketHandler.makePickle</code></a>.</p>
+is as described in the documentation for <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.SocketHandler.makePickle"><code class="xref py method docutils literal">SocketHandler.makePickle</code></a>.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <a id="syslog-handler"></a>
 <h2 id="sysloghandler">SysLogHandler</h2>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.sysloghandler"><code class="xref py class docutils literal">SysLogHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SysLogHandler"><code class="xref py class docutils literal">SysLogHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
 supports sending logging messages to a remote or local Unix syslog.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.sysloghandler"><em class="property">class</em> <code class="sig-name">SysLogHandler(address=('localhost', SYSLOG_UDP_PORT), facility=LOG_USER, socktype=socket.SOCK_DGRAM, timeout=None)</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.sysloghandler"><code class="xref py class docutils literal">SysLogHandler</code></a> class intended to
+  <dt id="py:class:logging.handlers.SysLogHandler"><em class="property">class</em> <code class="sig-name">SysLogHandler(address=('localhost', SYSLOG_UDP_PORT), facility=LOG_USER, socktype=socket.SOCK_DGRAM, timeout=None)</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SysLogHandler"><code class="xref py class docutils literal">SysLogHandler</code></a> class intended to
 communicate with a remote Unix machine whose address is given by <em>address</em> in
 the form of a <code>(host, port)</code> tuple.  If <em>address</em> is not specified,
 <code>('localhost', 514)</code> is used.  The address is used to open a socket.  An
@@ -1101,14 +1101,14 @@ alternative to providing a <code>(host, port)</code> tuple is providing an addre
 string, for example '/dev/log'. In this case, a Unix domain socket is used to
 send the message to the syslog. If <em>facility</em> is not specified,
 <a href="#" class="broken-link"><code class="xref py data docutils literal">LOG_USER</code></a> is used. The type of socket opened depends on the
-<em>socktype</em> argument, which defaults to <a class="reference internal" href="socket.html#py:data:socket.sock_dgram"><code class="xref py data docutils literal">socket.SOCK_DGRAM</code></a> and thus
+<em>socktype</em> argument, which defaults to <a class="reference internal" href="socket.html#py:data:socket.SOCK_DGRAM"><code class="xref py data docutils literal">socket.SOCK_DGRAM</code></a> and thus
 opens a UDP socket. To open a TCP socket (for use with the newer syslog
-daemons such as rsyslog), specify a value of <a class="reference internal" href="socket.html#py:data:socket.sock_stream"><code class="xref py data docutils literal">socket.SOCK_STREAM</code></a>.
+daemons such as rsyslog), specify a value of <a class="reference internal" href="socket.html#py:data:socket.SOCK_STREAM"><code class="xref py data docutils literal">socket.SOCK_STREAM</code></a>.
 If <em>timeout</em> is specified, it sets a timeout (in seconds) for the socket operations.
 This can help prevent the program from hanging indefinitely if the syslog server is
 unreachable. By default, <em>timeout</em> is <code>None</code>, meaning no timeout is applied.</p>
 <p>Note that if your server is not listening on UDP port 514,
-<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.sysloghandler"><code class="xref py class docutils literal">SysLogHandler</code></a> may appear not to work. In that case, check what
+<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SysLogHandler"><code class="xref py class docutils literal">SysLogHandler</code></a> may appear not to work. In that case, check what
 address you should be using for a domain socket - it's system dependent.
 For example, on Linux it's usually '/dev/log' but on OS/X it's
 '/var/run/syslog'. You'll need to check your platform and use the
@@ -1119,7 +1119,7 @@ much have to use the UDP option.</p>
   <p class="admonition-title">Note</p>
 <p>On macOS 12.x (Monterey), Apple has changed the behaviour of their
 syslog daemon - it no longer listens on a domain socket. Therefore, you cannot
-expect <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.sysloghandler"><code class="xref py class docutils literal">SysLogHandler</code></a> to work on this system.</p>
+expect <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SysLogHandler"><code class="xref py class docutils literal">SysLogHandler</code></a> to work on this system.</p>
 <p>See 91070 for more information.</p>
 </div>
 <div class="versionchanged">
@@ -1131,12 +1131,12 @@ expect <a class="reference internal" href="logging.handlers.html#py:class:loggin
 <p><em>timeout</em> was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.sysloghandler.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:logging.handlers.SysLogHandler.close"><code class="sig-name">close()</code></dt>
   <dd><p>Closes the socket to the remote host.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.sysloghandler.createsocket"><code class="sig-name">createSocket()</code></dt>
+  <dt id="py:method:logging.handlers.SysLogHandler.createSocket"><code class="sig-name">createSocket()</code></dt>
   <dd><p>Tries to create a socket and, if it's not a datagram socket, connect it
 to the other end. This method is called during handler initialization,
 but it's not regarded as an error if the other end isn't listening at
@@ -1148,7 +1148,7 @@ there is no socket at that point.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.sysloghandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.SysLogHandler.emit"><code class="sig-name">emit(record)</code></dt>
   <dd><p>The record is formatted, and then sent to the syslog server. If exception
 information is present, it is <em>not</em> sent to the server.</p>
 <div class="versionchanged">
@@ -1180,11 +1180,11 @@ be text, not bytes, and is prepended to the message exactly as is.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.sysloghandler.encodepriority"><code class="sig-name">encodePriority(facility, priority)</code></dt>
+  <dt id="py:method:logging.handlers.SysLogHandler.encodePriority"><code class="sig-name">encodePriority(facility, priority)</code></dt>
   <dd><p>Encodes the facility and priority into an integer. You can pass in strings
 or integers - if strings are passed, internal mapping dictionaries are
 used to convert them to integers.</p>
-<p>The symbolic <code>LOG_</code> values are defined in <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.sysloghandler"><code class="xref py class docutils literal">SysLogHandler</code></a> and
+<p>The symbolic <code>LOG_</code> values are defined in <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SysLogHandler"><code class="xref py class docutils literal">SysLogHandler</code></a> and
 mirror the values defined in the <code>sys/syslog.h</code> header file.</p>
 <p><strong>Priorities</strong></p>
 <table>
@@ -1383,7 +1383,7 @@ mirror the values defined in the <code>sys/syslog.h</code> header file.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.sysloghandler.mappriority"><code class="sig-name">mapPriority(levelname)</code></dt>
+  <dt id="py:method:logging.handlers.SysLogHandler.mapPriority"><code class="sig-name">mapPriority(levelname)</code></dt>
   <dd><p>Maps a logging level name to a syslog priority name.
 You may need to override this if you are using custom levels, or
 if the default algorithm is not suitable for your needs. The
@@ -1396,13 +1396,13 @@ names to 'warning'.</p>
 </dl>
 <a id="nt-eventlog-handler"></a>
 <h2 id="nteventloghandler">NTEventLogHandler</h2>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.nteventloghandler"><code class="xref py class docutils literal">NTEventLogHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.NTEventLogHandler"><code class="xref py class docutils literal">NTEventLogHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>
 module, supports sending logging messages to a local Windows NT, Windows 2000 or
 Windows XP event log. Before you can use it, you need Mark Hammond's Win32
 extensions for Python installed.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.nteventloghandler"><em class="property">class</em> <code class="sig-name">NTEventLogHandler(appname, dllname=None, logtype='Application')</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.nteventloghandler"><code class="xref py class docutils literal">NTEventLogHandler</code></a> class. The <em>appname</em> is
+  <dt id="py:class:logging.handlers.NTEventLogHandler"><em class="property">class</em> <code class="sig-name">NTEventLogHandler(appname, dllname=None, logtype='Application')</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.NTEventLogHandler"><code class="xref py class docutils literal">NTEventLogHandler</code></a> class. The <em>appname</em> is
 used to define the application name as it appears in the event log. An
 appropriate registry entry is created using this name. The <em>dllname</em> should give
 the fully qualified pathname of a .dll or .exe which contains message
@@ -1415,7 +1415,7 @@ contains the message definitions you want to use in the event log). The
 <em>logtype</em> is one of <code>'Application'</code>, <code>'System'</code> or <code>'Security'</code>, and
 defaults to <code>'Application'</code>.</p>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.nteventloghandler.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:logging.handlers.NTEventLogHandler.close"><code class="sig-name">close()</code></dt>
   <dd><p>At this point, you can remove the application name from the registry as a
 source of event log entries. However, if you do this, you will not be able
 to see the events as you intended in the Event Log Viewer - it needs to be
@@ -1424,19 +1424,19 @@ not do this.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.nteventloghandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.NTEventLogHandler.emit"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Determines the message ID, event category and event type, and then logs
 the message in the NT event log.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.nteventloghandler.geteventcategory"><code class="sig-name">getEventCategory(record)</code></dt>
+  <dt id="py:method:logging.handlers.NTEventLogHandler.getEventCategory"><code class="sig-name">getEventCategory(record)</code></dt>
   <dd><p>Returns the event category for the record. Override this if you want to
 specify your own categories. This version returns 0.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.nteventloghandler.geteventtype"><code class="sig-name">getEventType(record)</code></dt>
+  <dt id="py:method:logging.handlers.NTEventLogHandler.getEventType"><code class="sig-name">getEventType(record)</code></dt>
   <dd><p>Returns the event type for the record. Override this if you want to
 specify your own types. This version does a mapping using the handler's
 typemap attribute, which is set up in <a href="#" class="broken-link"><code class="xref py method docutils literal">__init__</code></a> to a dictionary
@@ -1447,7 +1447,7 @@ suitable dictionary in the handler's <em>typemap</em> attribute.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.nteventloghandler.getmessageid"><code class="sig-name">getMessageID(record)</code></dt>
+  <dt id="py:method:logging.handlers.NTEventLogHandler.getMessageID"><code class="sig-name">getMessageID(record)</code></dt>
   <dd><p>Returns the message ID for the record. If you are using your own messages,
 you could do this by having the <em>msg</em> passed to the logger being an ID
 rather than a format string. Then, in here, you could use a dictionary
@@ -1459,11 +1459,11 @@ message ID in :file:`win32service.pyd`.</p>
 </dl>
 <a id="smtp-handler"></a>
 <h2 id="smtphandler">SMTPHandler</h2>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.smtphandler"><code class="xref py class docutils literal">SMTPHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SMTPHandler"><code class="xref py class docutils literal">SMTPHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
 supports sending logging messages to an email address via SMTP.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.smtphandler"><em class="property">class</em> <code class="sig-name">SMTPHandler(mailhost, fromaddr, toaddrs, subject, credentials=None, secure=None, timeout=1.0)</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.smtphandler"><code class="xref py class docutils literal">SMTPHandler</code></a> class. The instance is
+  <dt id="py:class:logging.handlers.SMTPHandler"><em class="property">class</em> <code class="sig-name">SMTPHandler(mailhost, fromaddr, toaddrs, subject, credentials=None, secure=None, timeout=1.0)</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SMTPHandler"><code class="xref py class docutils literal">SMTPHandler</code></a> class. The instance is
 initialized with the from and to addresses and subject line of the email. The
 <em>toaddrs</em> should be a list of strings. To specify a non-standard SMTP port, use
 the (host, port) tuple format for the <em>mailhost</em> argument. If you use a string,
@@ -1474,7 +1474,7 @@ can specify a (username, password) tuple for the <em>credentials</em> argument.<
 supplied. The tuple should be either an empty tuple, or a single-value tuple
 with the name of a keyfile, or a 2-value tuple with the names of the keyfile
 and certificate file. (This tuple is passed to the
-<a class="reference internal" href="smtplib.html#py:method:smtplib.smtp.starttls"><code class="xref py method docutils literal">smtplib.SMTP.starttls</code></a> method.)</p>
+<a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.starttls"><code class="xref py method docutils literal">smtplib.SMTP.starttls</code></a> method.)</p>
 <p>A timeout can be specified for communication with the SMTP server using the
 <em>timeout</em> argument.</p>
 <div class="versionchanged">
@@ -1482,12 +1482,12 @@ and certificate file. (This tuple is passed to the
 <p>Added the <em>timeout</em> parameter.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.smtphandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.SMTPHandler.emit"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Formats the record and sends it to the specified addressees.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.smtphandler.getsubject"><code class="sig-name">getSubject(record)</code></dt>
+  <dt id="py:method:logging.handlers.SMTPHandler.getSubject"><code class="sig-name">getSubject(record)</code></dt>
   <dd><p>If you want to specify a subject line which is record-dependent, override
 this method.</p>
 </dd>
@@ -1496,34 +1496,34 @@ this method.</p>
 </dl>
 <a id="memory-handler"></a>
 <h2 id="memoryhandler">MemoryHandler</h2>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.memoryhandler"><code class="xref py class docutils literal">MemoryHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.MemoryHandler"><code class="xref py class docutils literal">MemoryHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
 supports buffering of logging records in memory, periodically flushing them to a
 :dfn:`target` handler. Flushing occurs whenever the buffer is full, or when an
 event of a certain severity or greater is seen.</p>
-<p><a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.memoryhandler"><code class="xref py class docutils literal">MemoryHandler</code></a> is a subclass of the more general
-<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.bufferinghandler"><code class="xref py class docutils literal">BufferingHandler</code></a>, which is an abstract class. This buffers logging
+<p><a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.MemoryHandler"><code class="xref py class docutils literal">MemoryHandler</code></a> is a subclass of the more general
+<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.BufferingHandler"><code class="xref py class docutils literal">BufferingHandler</code></a>, which is an abstract class. This buffers logging
 records in memory. Whenever each record is added to the buffer, a check is made
 by calling <a href="#" class="broken-link"><code class="xref py method docutils literal">shouldFlush</code></a> to see if the buffer should be flushed.  If it
 should, then <a href="#" class="broken-link"><code class="xref py method docutils literal">flush</code></a> is expected to do the flushing.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.bufferinghandler"><em class="property">class</em> <code class="sig-name">BufferingHandler(capacity)</code></dt>
+  <dt id="py:class:logging.handlers.BufferingHandler"><em class="property">class</em> <code class="sig-name">BufferingHandler(capacity)</code></dt>
   <dd><p>Initializes the handler with a buffer of the specified capacity. Here,
 <em>capacity</em> means the number of logging records buffered.</p>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.bufferinghandler.emit"><code class="sig-name">emit(record)</code></dt>
-  <dd><p>Append the record to the buffer. If <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.bufferinghandler.shouldflush"><code class="xref py method docutils literal">shouldFlush</code></a> returns true,
-call <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.bufferinghandler.flush"><code class="xref py method docutils literal">flush</code></a> to process the buffer.</p>
+  <dt id="py:method:logging.handlers.BufferingHandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dd><p>Append the record to the buffer. If <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.BufferingHandler.shouldFlush"><code class="xref py method docutils literal">shouldFlush</code></a> returns true,
+call <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.BufferingHandler.flush"><code class="xref py method docutils literal">flush</code></a> to process the buffer.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.bufferinghandler.flush"><code class="sig-name">flush()</code></dt>
-  <dd><p>For a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.bufferinghandler"><code class="xref py class docutils literal">BufferingHandler</code></a> instance, flushing means that it sets the
+  <dt id="py:method:logging.handlers.BufferingHandler.flush"><code class="sig-name">flush()</code></dt>
+  <dd><p>For a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.BufferingHandler"><code class="xref py class docutils literal">BufferingHandler</code></a> instance, flushing means that it sets the
 buffer to an empty list. This method can be overwritten to implement more useful
 flushing behavior.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.bufferinghandler.shouldflush"><code class="sig-name">shouldFlush(record)</code></dt>
+  <dt id="py:method:logging.handlers.BufferingHandler.shouldFlush"><code class="sig-name">shouldFlush(record)</code></dt>
   <dd><p>Return <code>True</code> if the buffer is up to capacity. This method can be
 overridden to implement custom flushing strategies.</p>
 </dd>
@@ -1531,11 +1531,11 @@ overridden to implement custom flushing strategies.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.memoryhandler"><em class="property">class</em> <code class="sig-name">MemoryHandler(capacity, flushLevel=ERROR, target=None, flushOnClose=True)</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.memoryhandler"><code class="xref py class docutils literal">MemoryHandler</code></a> class. The instance is
+  <dt id="py:class:logging.handlers.MemoryHandler"><em class="property">class</em> <code class="sig-name">MemoryHandler(capacity, flushLevel=ERROR, target=None, flushOnClose=True)</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.MemoryHandler"><code class="xref py class docutils literal">MemoryHandler</code></a> class. The instance is
 initialized with a buffer size of <em>capacity</em> (number of records buffered).
 If <em>flushLevel</em> is not specified, <a href="#" class="broken-link"><code class="xref py data docutils literal">ERROR</code></a> is used. If no <em>target</em> is
-specified, the target will need to be set using <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.memoryhandler.settarget"><code class="xref py method docutils literal">setTarget</code></a> before this
+specified, the target will need to be set using <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.MemoryHandler.setTarget"><code class="xref py method docutils literal">setTarget</code></a> before this
 handler does anything useful. If <em>flushOnClose</em> is specified as <code>False</code>,
 then the buffer is <em>not</em> flushed when the handler is closed. If not specified
 or specified as <code>True</code>, the previous behaviour of flushing the buffer will
@@ -1545,25 +1545,25 @@ occur when the handler is closed.</p>
 <p>The <em>flushOnClose</em> parameter was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.memoryhandler.close"><code class="sig-name">close()</code></dt>
-  <dd><p>Calls <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.memoryhandler.flush"><code class="xref py method docutils literal">flush</code></a>, sets the target to <code>None</code> and clears the
+  <dt id="py:method:logging.handlers.MemoryHandler.close"><code class="sig-name">close()</code></dt>
+  <dd><p>Calls <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.MemoryHandler.flush"><code class="xref py method docutils literal">flush</code></a>, sets the target to <code>None</code> and clears the
 buffer.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.memoryhandler.flush"><code class="sig-name">flush()</code></dt>
-  <dd><p>For a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.memoryhandler"><code class="xref py class docutils literal">MemoryHandler</code></a> instance, flushing means just sending the buffered
+  <dt id="py:method:logging.handlers.MemoryHandler.flush"><code class="sig-name">flush()</code></dt>
+  <dd><p>For a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.MemoryHandler"><code class="xref py class docutils literal">MemoryHandler</code></a> instance, flushing means just sending the buffered
 records to the target, if there is one. The buffer is also cleared when
 buffered records are sent to the target. Override if you want different behavior.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.memoryhandler.settarget"><code class="sig-name">setTarget(target)</code></dt>
+  <dt id="py:method:logging.handlers.MemoryHandler.setTarget"><code class="sig-name">setTarget(target)</code></dt>
   <dd><p>Sets the target handler for this handler.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.memoryhandler.shouldflush"><code class="sig-name">shouldFlush(record)</code></dt>
+  <dt id="py:method:logging.handlers.MemoryHandler.shouldFlush"><code class="sig-name">shouldFlush(record)</code></dt>
   <dd><p>Checks for buffer full or a record at the <em>flushLevel</em> or higher.</p>
 </dd>
 </dl>
@@ -1571,16 +1571,16 @@ buffered records are sent to the target. Override if you want different behavior
 </dl>
 <a id="http-handler"></a>
 <h2 id="httphandler">HTTPHandler</h2>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.httphandler"><code class="xref py class docutils literal">HTTPHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.HTTPHandler"><code class="xref py class docutils literal">HTTPHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
 supports sending logging messages to a web server, using either <code>GET</code> or
 <code>POST</code> semantics.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.httphandler"><em class="property">class</em> <code class="sig-name">HTTPHandler(host, url, method='GET', secure=False, credentials=None, context=None)</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.httphandler"><code class="xref py class docutils literal">HTTPHandler</code></a> class. The <em>host</em> can be
+  <dt id="py:class:logging.handlers.HTTPHandler"><em class="property">class</em> <code class="sig-name">HTTPHandler(host, url, method='GET', secure=False, credentials=None, context=None)</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.HTTPHandler"><code class="xref py class docutils literal">HTTPHandler</code></a> class. The <em>host</em> can be
 of the form <code>host:port</code>, should you need to use a specific port number.  If
 no <em>method</em> is specified, <code>GET</code> is used. If <em>secure</em> is true, a HTTPS
 connection will be used. The <em>context</em> parameter may be set to a
-<a class="reference internal" href="ssl.html#py:class:ssl.sslcontext"><code class="xref py class docutils literal">ssl.SSLContext</code></a> instance to configure the SSL settings used for the
+<a class="reference internal" href="ssl.html#py:class:ssl.SSLContext"><code class="xref py class docutils literal">ssl.SSLContext</code></a> instance to configure the SSL settings used for the
 HTTPS connection. If <em>credentials</em> is specified, it should be a 2-tuple
 consisting of userid and password, which will be placed in a HTTP
 'Authorization' header using Basic authentication. If you specify
@@ -1591,18 +1591,18 @@ password are not passed in cleartext across the wire.</p>
 <p>The <em>context</em> parameter was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.httphandler.maplogrecord"><code class="sig-name">mapLogRecord(record)</code></dt>
+  <dt id="py:method:logging.handlers.HTTPHandler.mapLogRecord"><code class="sig-name">mapLogRecord(record)</code></dt>
   <dd><p>Provides a dictionary, based on <code>record</code>, which is to be URL-encoded
 and sent to the web server. The default implementation just returns
 <code>record.__dict__</code>. This method can be overridden if e.g. only a
-subset of <a class="reference internal" href="logging.html#py:class:logging.logrecord"><code class="xref py class docutils literal">LogRecord</code></a> is to be sent to the web server, or
+subset of <a class="reference internal" href="logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> is to be sent to the web server, or
 if more specific customization of what's sent to the server is required.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.httphandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.HTTPHandler.emit"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Sends the record to the web server as a URL-encoded dictionary. The
-<a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.httphandler.maplogrecord"><code class="xref py method docutils literal">mapLogRecord</code></a> method is used to convert the record to the
+<a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.HTTPHandler.mapLogRecord"><code class="xref py method docutils literal">mapLogRecord</code></a> method is used to convert the record to the
 dictionary to be sent.</p>
 </dd>
 </dl>
@@ -1610,10 +1610,10 @@ dictionary to be sent.</p>
   <p class="admonition-title">Note</p>
 <p>Since preparing a record for sending it to a web server is not
 the same as a generic formatting operation, using
-<a class="reference internal" href="logging.html#py:method:logging.handler.setformatter"><code class="xref py method docutils literal">setFormatter</code></a> to specify a
-<a class="reference internal" href="logging.html#py:class:logging.formatter"><code class="xref py class docutils literal">Formatter</code></a> for a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.httphandler"><code class="xref py class docutils literal">HTTPHandler</code></a> has no effect.
-Instead of calling <a class="reference internal" href="logging.html#py:method:logging.handler.format"><code class="xref py method docutils literal">format</code></a>, this handler calls
-<a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.httphandler.maplogrecord"><code class="xref py method docutils literal">mapLogRecord</code></a> and then <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlencode"><code class="xref py function docutils literal">urllib.parse.urlencode</code></a> to encode the
+<a class="reference internal" href="logging.html#py:method:logging.Handler.setFormatter"><code class="xref py method docutils literal">setFormatter</code></a> to specify a
+<a class="reference internal" href="logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a> for a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.HTTPHandler"><code class="xref py class docutils literal">HTTPHandler</code></a> has no effect.
+Instead of calling <a class="reference internal" href="logging.html#py:method:logging.Handler.format"><code class="xref py method docutils literal">format</code></a>, this handler calls
+<a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.HTTPHandler.mapLogRecord"><code class="xref py method docutils literal">mapLogRecord</code></a> and then <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlencode"><code class="xref py function docutils literal">urllib.parse.urlencode</code></a> to encode the
 dictionary in a form suitable for sending to a web server.</p>
 </div>
 </dd>
@@ -1623,49 +1623,49 @@ dictionary in a form suitable for sending to a web server.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
 </div>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuehandler"><code class="xref py class docutils literal">QueueHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueHandler"><code class="xref py class docutils literal">QueueHandler</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a> module,
 supports sending logging messages to a queue, such as those implemented in the
 <a class="reference internal" href="queue.html#py:module:queue" title="queue: A synchronized queue class."><code class="xref py module docutils literal">queue</code></a> or <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> modules.</p>
-<p>Along with the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuelistener"><code class="xref py class docutils literal">QueueListener</code></a> class, <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuehandler"><code class="xref py class docutils literal">QueueHandler</code></a> can be used
+<p>Along with the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> class, <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueHandler"><code class="xref py class docutils literal">QueueHandler</code></a> can be used
 to let handlers do their work on a separate thread from the one which does the
 logging. This is important in web applications and also other service
 applications where threads servicing clients need to respond as quickly as
 possible, while any potentially slow operations (such as sending an email via
-<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.smtphandler"><code class="xref py class docutils literal">SMTPHandler</code></a>) are done on a separate thread.</p>
+<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SMTPHandler"><code class="xref py class docutils literal">SMTPHandler</code></a>) are done on a separate thread.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.queuehandler"><em class="property">class</em> <code class="sig-name">QueueHandler(queue)</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuehandler"><code class="xref py class docutils literal">QueueHandler</code></a> class. The instance is
+  <dt id="py:class:logging.handlers.QueueHandler"><em class="property">class</em> <code class="sig-name">QueueHandler(queue)</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueHandler"><code class="xref py class docutils literal">QueueHandler</code></a> class. The instance is
 initialized with the queue to send messages to. The <em>queue</em> can be any
-queue-like object; it's used as-is by the <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.queuehandler.enqueue"><code class="xref py method docutils literal">enqueue</code></a> method, which
+queue-like object; it's used as-is by the <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.QueueHandler.enqueue"><code class="xref py method docutils literal">enqueue</code></a> method, which
 needs to know how to send messages to it. The queue is not <em>required</em> to
 have the task tracking API, which means that you can use
-<a class="reference internal" href="queue.html#py:class:queue.simplequeue"><code class="xref py class docutils literal">SimpleQueue</code></a> instances for <em>queue</em>.</p>
+<a class="reference internal" href="queue.html#py:class:queue.SimpleQueue"><code class="xref py class docutils literal">SimpleQueue</code></a> instances for <em>queue</em>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If you are using <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a>, you should avoid using
-<a class="reference internal" href="queue.html#py:class:queue.simplequeue"><code class="xref py class docutils literal">SimpleQueue</code></a> and instead use <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.queue"><code class="xref py class docutils literal">multiprocessing.Queue</code></a>.</p>
+<a class="reference internal" href="queue.html#py:class:queue.SimpleQueue"><code class="xref py class docutils literal">SimpleQueue</code></a> and instead use <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Queue"><code class="xref py class docutils literal">multiprocessing.Queue</code></a>.</p>
 </div>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>The <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> module uses an internal logger created and
 accessed via <a href="#" class="broken-link"><code class="xref py method docutils literal">get_logger</code></a>.
-<a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.queue"><code class="xref py class docutils literal">multiprocessing.Queue</code></a> will log <code>DEBUG</code> level messages upon
+<a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Queue"><code class="xref py class docutils literal">multiprocessing.Queue</code></a> will log <code>DEBUG</code> level messages upon
 items being queued. If those log messages are processed by a
-<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuehandler"><code class="xref py class docutils literal">QueueHandler</code></a> using the same <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.queue"><code class="xref py class docutils literal">multiprocessing.Queue</code></a> instance,
+<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueHandler"><code class="xref py class docutils literal">QueueHandler</code></a> using the same <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Queue"><code class="xref py class docutils literal">multiprocessing.Queue</code></a> instance,
 it will cause a deadlock or infinite recursion.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.queuehandler.emit"><code class="sig-name">emit(record)</code></dt>
+  <dt id="py:method:logging.handlers.QueueHandler.emit"><code class="sig-name">emit(record)</code></dt>
   <dd><p>Enqueues the result of preparing the LogRecord. Should an exception
 occur (e.g. because a bounded queue has filled up), the
-<a class="reference internal" href="logging.html#py:method:logging.handler.handleerror"><code class="xref py method docutils literal">handleError</code></a> method is called to handle the
+<a class="reference internal" href="logging.html#py:method:logging.Handler.handleError"><code class="xref py method docutils literal">handleError</code></a> method is called to handle the
 error. This can result in the record silently being dropped (if
-<a class="reference internal" href="logging.html#py:data:logging.raiseexceptions"><code class="xref py data docutils literal">logging.raiseExceptions</code></a> is <code>False</code>) or a message printed to
-<code>sys.stderr</code> (if <a class="reference internal" href="logging.html#py:data:logging.raiseexceptions"><code class="xref py data docutils literal">logging.raiseExceptions</code></a> is <code>True</code>).</p>
+<a class="reference internal" href="logging.html#py:data:logging.raiseExceptions"><code class="xref py data docutils literal">logging.raiseExceptions</code></a> is <code>False</code>) or a message printed to
+<code>sys.stderr</code> (if <a class="reference internal" href="logging.html#py:data:logging.raiseExceptions"><code class="xref py data docutils literal">logging.raiseExceptions</code></a> is <code>True</code>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.queuehandler.prepare"><code class="sig-name">prepare(record)</code></dt>
+  <dt id="py:method:logging.handlers.QueueHandler.prepare"><code class="sig-name">prepare(record)</code></dt>
   <dd><p>Prepares a record for queuing. The object returned by this
 method is enqueued.</p>
 <p>The base implementation formats the record to merge the message,
@@ -1684,7 +1684,7 @@ of the record while leaving the original intact.</p>
 the <code>message</code> and <code>msg</code> attributes to the formatted message and
 sets the <code>args</code> and <code>exc_text</code> attributes to <code>None</code> to allow
 pickling and to prevent further attempts at formatting. This means
-that a handler on the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuelistener"><code class="xref py class docutils literal">QueueListener</code></a> side won't have the
+that a handler on the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> side won't have the
 information to do custom formatting, e.g. of exceptions. You may wish
 to subclass <code>QueueHandler</code> and override this method to e.g. avoid
 setting <code>exc_text</code> to <code>None</code>. Note that the <code>message</code> / <code>msg</code>
@@ -1697,16 +1697,16 @@ you use.)</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.queuehandler.enqueue"><code class="sig-name">enqueue(record)</code></dt>
+  <dt id="py:method:logging.handlers.QueueHandler.enqueue"><code class="sig-name">enqueue(record)</code></dt>
   <dd><p>Enqueues the record on the queue using <code>put_nowait()</code>; you may
 want to override this if you want to use blocking behaviour, or a
 timeout, or a customized queue implementation.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:logging.handlers.queuehandler.listener"><code class="sig-name">listener</code></dt>
-  <dd><p>When created via configuration using <a class="reference internal" href="logging.config.html#py:function:logging.config.dictconfig"><code class="xref py function docutils literal">dictConfig</code></a>, this
-attribute will contain a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuelistener"><code class="xref py class docutils literal">QueueListener</code></a> instance for use with this
+  <dt id="py:attribute:logging.handlers.QueueHandler.listener"><code class="sig-name">listener</code></dt>
+  <dd><p>When created via configuration using <a class="reference internal" href="logging.config.html#py:function:logging.config.dictConfig"><code class="xref py function docutils literal">dictConfig</code></a>, this
+attribute will contain a <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> instance for use with this
 handler. Otherwise, it will be <code>None</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.12:</span></p>
@@ -1720,32 +1720,32 @@ handler. Otherwise, it will be <code>None</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
 </div>
-<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuelistener"><code class="xref py class docutils literal">QueueListener</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>
+<p>The <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> class, located in the <a class="reference internal" href="logging.handlers.html#py:module:logging.handlers" title="logging.handlers: Handlers for the logging module."><code class="xref py module docutils literal">logging.handlers</code></a>
 module, supports receiving logging messages from a queue, such as those
 implemented in the <a class="reference internal" href="queue.html#py:module:queue" title="queue: A synchronized queue class."><code class="xref py module docutils literal">queue</code></a> or <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a> modules. The
 messages are received from a queue in an internal thread and passed, on
 the same thread, to one or more handlers for processing. While
-<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuelistener"><code class="xref py class docutils literal">QueueListener</code></a> is not itself a handler, it is documented here
-because it works hand-in-hand with <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuehandler"><code class="xref py class docutils literal">QueueHandler</code></a>.</p>
-<p>Along with the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuehandler"><code class="xref py class docutils literal">QueueHandler</code></a> class, <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuelistener"><code class="xref py class docutils literal">QueueListener</code></a> can be used
+<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> is not itself a handler, it is documented here
+because it works hand-in-hand with <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueHandler"><code class="xref py class docutils literal">QueueHandler</code></a>.</p>
+<p>Along with the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueHandler"><code class="xref py class docutils literal">QueueHandler</code></a> class, <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> can be used
 to let handlers do their work on a separate thread from the one which does the
 logging. This is important in web applications and also other service
 applications where threads servicing clients need to respond as quickly as
 possible, while any potentially slow operations (such as sending an email via
-<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.smtphandler"><code class="xref py class docutils literal">SMTPHandler</code></a>) are done on a separate thread.</p>
+<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.SMTPHandler"><code class="xref py class docutils literal">SMTPHandler</code></a>) are done on a separate thread.</p>
 <dl class="py class">
-  <dt id="py:class:logging.handlers.queuelistener"><em class="property">class</em> <code class="sig-name">QueueListener(queue, *handlers, respect_handler_level=False)</code></dt>
-  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuelistener"><code class="xref py class docutils literal">QueueListener</code></a> class. The instance is
+  <dt id="py:class:logging.handlers.QueueListener"><em class="property">class</em> <code class="sig-name">QueueListener(queue, *handlers, respect_handler_level=False)</code></dt>
+  <dd><p>Returns a new instance of the <a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> class. The instance is
 initialized with the queue to send messages to and a list of handlers which
 will handle entries placed on the queue. The queue can be any queue-like
-object; it's passed as-is to the <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.queuelistener.dequeue"><code class="xref py method docutils literal">dequeue</code></a> method, which needs
+object; it's passed as-is to the <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.QueueListener.dequeue"><code class="xref py method docutils literal">dequeue</code></a> method, which needs
 to know how to get messages from it. The queue is not <em>required</em> to have the
 task tracking API (though it's used if available), which means that you can
-use <a class="reference internal" href="queue.html#py:class:queue.simplequeue"><code class="xref py class docutils literal">SimpleQueue</code></a> instances for <em>queue</em>.</p>
+use <a class="reference internal" href="queue.html#py:class:queue.SimpleQueue"><code class="xref py class docutils literal">SimpleQueue</code></a> instances for <em>queue</em>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If you are using <a class="reference internal" href="multiprocessing.html#py:module:multiprocessing" title="multiprocessing: Process-based parallelism."><code class="xref py module docutils literal">multiprocessing</code></a>, you should avoid using
-<a class="reference internal" href="queue.html#py:class:queue.simplequeue"><code class="xref py class docutils literal">SimpleQueue</code></a> and instead use <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.queue"><code class="xref py class docutils literal">multiprocessing.Queue</code></a>.</p>
+<a class="reference internal" href="queue.html#py:class:queue.SimpleQueue"><code class="xref py class docutils literal">SimpleQueue</code></a> and instead use <a class="reference internal" href="multiprocessing.html#py:class:multiprocessing.Queue"><code class="xref py class docutils literal">multiprocessing.Queue</code></a>.</p>
 </div>
 <p>If <code>respect_handler_level</code> is <code>True</code>, a handler's level is respected
 (compared with the level for the message) when deciding whether to pass
@@ -1757,14 +1757,14 @@ versions - to always pass each message to each handler.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p><a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuelistener"><code class="xref py class docutils literal">QueueListener</code></a> can now be used as a context manager via
+<p><a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> can now be used as a context manager via
 :keyword:`with`. When entering the context, the listener is started. When
 exiting the context, the listener is stopped.
 <a class="reference internal" href="stdtypes.html#py:method:contextmanager.__enter__"><code class="xref py method docutils literal">__enter__</code></a> returns the
-<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.queuelistener"><code class="xref py class docutils literal">QueueListener</code></a> object.</p>
+<a class="reference internal" href="logging.handlers.html#py:class:logging.handlers.QueueListener"><code class="xref py class docutils literal">QueueListener</code></a> object.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.queuelistener.dequeue"><code class="sig-name">dequeue(block)</code></dt>
+  <dt id="py:method:logging.handlers.QueueListener.dequeue"><code class="sig-name">dequeue(block)</code></dt>
   <dd><p>Dequeues a record and return it, optionally blocking.</p>
 <p>The base implementation uses <code>get()</code>. You may want to override this
 method if you want to use timeouts or work with custom queue
@@ -1772,7 +1772,7 @@ implementations.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.queuelistener.prepare"><code class="sig-name">prepare(record)</code></dt>
+  <dt id="py:method:logging.handlers.QueueListener.prepare"><code class="sig-name">prepare(record)</code></dt>
   <dd><p>Prepare a record for handling.</p>
 <p>This implementation just returns the passed-in record. You may want to
 override this method if you need to do any custom marshalling or
@@ -1780,27 +1780,27 @@ manipulation of the record before passing it to the handlers.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.queuelistener.handle"><code class="sig-name">handle(record)</code></dt>
+  <dt id="py:method:logging.handlers.QueueListener.handle"><code class="sig-name">handle(record)</code></dt>
   <dd><p>Handle a record.</p>
 <p>This just loops through the handlers offering them the record
 to handle. The actual object passed to the handlers is that which
-is returned from <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.queuelistener.prepare"><code class="xref py method docutils literal">prepare</code></a>.</p>
+is returned from <a class="reference internal" href="logging.handlers.html#py:method:logging.handlers.QueueListener.prepare"><code class="xref py method docutils literal">prepare</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.queuelistener.start"><code class="sig-name">start()</code></dt>
+  <dt id="py:method:logging.handlers.QueueListener.start"><code class="sig-name">start()</code></dt>
   <dd><p>Starts the listener.</p>
 <p>This starts up a background thread to monitor the queue for
 LogRecords to process.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>Raises <a class="reference internal" href="exceptions.html#py:exception:runtimeerror"><code class="xref py exception docutils literal">RuntimeError</code></a> if called and the listener is already
+<p>Raises <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> if called and the listener is already
 running.</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.queuelistener.stop"><code class="sig-name">stop()</code></dt>
+  <dt id="py:method:logging.handlers.QueueListener.stop"><code class="sig-name">stop()</code></dt>
   <dd><p>Stops the listener.</p>
 <p>This asks the thread to terminate, and then waits for it to do so.
 Note that if you don't call this before your application exits, there
@@ -1808,7 +1808,7 @@ may be some records still left on the queue, which won't be processed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:logging.handlers.queuelistener.enqueue_sentinel"><code class="sig-name">enqueue_sentinel()</code></dt>
+  <dt id="py:method:logging.handlers.QueueListener.enqueue_sentinel"><code class="sig-name">enqueue_sentinel()</code></dt>
   <dd><p>Writes a sentinel to the queue to tell the listener to quit. This
 implementation uses <code>put_nowait()</code>.  You may want to override this
 method if you want to use timeouts or work with custom queue

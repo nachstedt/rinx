@@ -473,7 +473,7 @@ a new Python version is free to break backward compatibility
 in <em>internal</em> part of API.</p>
 </div>
 <h2 id="writing-a-custom-event-loop">Writing a Custom Event Loop</h2>
-<p><a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.abstracteventloop"><code class="xref py class docutils literal">asyncio.AbstractEventLoop</code></a> declares very many methods.  Implementing all them
+<p><a class="reference internal" href="asyncio-eventloop.html#py:class:asyncio.AbstractEventLoop"><code class="xref py class docutils literal">asyncio.AbstractEventLoop</code></a> declares very many methods.  Implementing all them
 from scratch is a tedious job.</p>
 <p>A loop can get many common methods implementation for free by inheriting from
 <a href="#" class="broken-link"><code class="xref py class docutils literal">asyncio.BaseEventLoop</code></a>.</p>
@@ -484,20 +484,20 @@ calls <code>loop._make_socket_transport()</code> that should be implemented by i
 The <code>_make_socket_transport()</code> method is not documented and is considered as an
 <em>internal</em> API.</p>
 <h2 id="future-and-task-private-constructors">Future and Task private constructors</h2>
-<p><a class="reference internal" href="asyncio-future.html#py:class:asyncio.future"><code class="xref py class docutils literal">asyncio.Future</code></a> and <a class="reference internal" href="asyncio-task.html#py:class:asyncio.task"><code class="xref py class docutils literal">asyncio.Task</code></a> should be never created directly,
+<p><a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">asyncio.Future</code></a> and <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">asyncio.Task</code></a> should be never created directly,
 please use corresponding <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_future"><code class="xref py method docutils literal">loop.create_future</code></a> and <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_task"><code class="xref py method docutils literal">loop.create_task</code></a>,
 or <a class="reference internal" href="asyncio-task.html#py:function:asyncio.create_task"><code class="xref py function docutils literal">asyncio.create_task</code></a> factories instead.</p>
 <p>However, third-party <em>event loops</em> may <em>reuse</em> built-in future and task implementations
 for the sake of getting a complex and highly optimized code for free.</p>
 <p>For this purpose the following, <em>private</em> constructors are listed:</p>
 <dl class="py method">
-  <dt id="py:method:asyncio.future.__init__"><code class="sig-name">Future.__init__(*, loop=None)</code></dt>
+  <dt id="py:method:asyncio.Future.__init__"><code class="sig-name">Future.__init__(*, loop=None)</code></dt>
   <dd><p>Create a built-in future instance.</p>
 <p><em>loop</em> is an optional event loop instance.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.task.__init__"><code class="sig-name">Task.__init__(coro, *, loop=None, name=None, context=None)</code></dt>
+  <dt id="py:method:asyncio.Task.__init__"><code class="sig-name">Task.__init__(coro, *, loop=None, name=None, context=None)</code></dt>
   <dd><p>Create a built-in task instance.</p>
 <p><em>loop</em> is an optional event loop instance. The rest of arguments are described in
 <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_task"><code class="xref py method docutils literal">loop.create_task</code></a> description.</p>

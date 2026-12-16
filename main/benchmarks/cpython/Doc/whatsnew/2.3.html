@@ -365,7 +365,7 @@ has benefited from 18 months of bugfixes and from optimization efforts that have
 improved the performance of new-style classes.  A few new built-in functions
 have been added such as <a class="reference internal" href="../library/functions.html#py:function:sum"><code class="xref py function docutils literal">sum</code></a> and <a class="reference internal" href="../library/functions.html#py:function:enumerate"><code class="xref py function docutils literal">enumerate</code></a>.  The :keyword:`in`
 operator can now be used for substring searches (e.g. <code>"ab" in "abc"</code> returns
-<a class="reference internal" href="../library/constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a>).</p>
+<a class="reference internal" href="../library/constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>).</p>
 <p>Some of the many new library features include Boolean, set, heap, and date/time
 data types, the ability to import modules from ZIP-format archives, metadata
 support for the long-awaited Python catalog, an updated version of IDLE, and
@@ -380,7 +380,7 @@ complete implementation and design rationale, refer to the PEP for a particular
 new feature.</p>
 <h2 id="pep-218-a-standard-set-datatype">PEP 218: A Standard Set Datatype</h2>
 <p>The new <code class="xref py module docutils literal">sets</code> module contains an implementation of a set datatype.  The
-<a class="reference internal" href="../library/stdtypes.html#py:class:set"><code class="xref py class docutils literal">Set</code></a> class is for mutable sets, sets that can have members added and
+<a href="#" class="broken-link"><code class="xref py class docutils literal">Set</code></a> class is for mutable sets, sets that can have members added and
 removed.  The <code class="xref py class docutils literal">ImmutableSet</code> class is for sets that can't be modified,
 and instances of <code class="xref py class docutils literal">ImmutableSet</code> can therefore be used as dictionary keys.
 Sets are built on top of dictionaries, so the elements within a set must be
@@ -515,7 +515,7 @@ generate_ints(3)</code>.</p>
 without a value, and signals the end of the procession of values; afterwards the
 generator cannot return any further values. :keyword:`!return` with a value, such
 as <code>return 5</code>, is a syntax error inside a generator function.  The end of the
-generator's results can also be indicated by raising <a class="reference internal" href="../library/exceptions.html#py:exception:stopiteration"><code class="xref py exception docutils literal">StopIteration</code></a>
+generator's results can also be indicated by raising <a class="reference internal" href="../library/exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a>
 manually, or by just letting the flow of execution fall off the bottom of the
 function.</p>
 <p>You could achieve the effect of generators manually by writing your own class
@@ -583,7 +583,7 @@ declared with:</p>
 <p>Without such an encoding declaration, the default encoding used is 7-bit ASCII.
 Executing or importing modules that contain string literals with 8-bit
 characters and have no encoding declaration will result in a
-<a class="reference internal" href="../library/exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> being signalled by Python 2.3; in 2.4 this will be a
+<a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> being signalled by Python 2.3; in 2.4 this will be a
 syntax error.</p>
 <p>The encoding declaration only affects Unicode string literals, which will be
 converted to Unicode using the specified encoding.  Note that Python identifiers
@@ -653,7 +653,7 @@ function, <code class="xref py function docutils literal">os.getcwdu</code>, ret
 <p>Byte strings still work as file names, and on Windows Python will transparently
 convert them to Unicode using the <code>mbcs</code> encoding.</p>
 <p>Other systems also allow Unicode strings as file names but convert them to byte
-strings before passing them to the system, which can cause a <a class="reference internal" href="../library/exceptions.html#py:exception:unicodeerror"><code class="xref py exception docutils literal">UnicodeError</code></a>
+strings before passing them to the system, which can cause a <a class="reference internal" href="../library/exceptions.html#py:exception:UnicodeError"><code class="xref py exception docutils literal">UnicodeError</code></a>
 to be raised. Applications can test whether arbitrary Unicode strings are
 supported as file names by checking <a class="reference internal" href="../library/os.path.html#py:data:os.path.supports_unicode_filenames"><code class="xref py data docutils literal">os.path.supports_unicode_filenames</code></a>,
 a Boolean value.</p>
@@ -732,16 +732,16 @@ logging behavior of a program.  Python includes handlers that will write log
 records to standard error or to a file or socket, send them to the system log,
 or even e-mail them to a particular address; of course, it's also possible to
 write your own handler classes.</p>
-<p>The <a class="reference internal" href="../library/logging.html#py:class:logging.logger"><code class="xref py class docutils literal">Logger</code></a> class is the primary class. Most application code will deal
-with one or more <a class="reference internal" href="../library/logging.html#py:class:logging.logger"><code class="xref py class docutils literal">Logger</code></a> objects, each one used by a particular
-subsystem of the application. Each <a class="reference internal" href="../library/logging.html#py:class:logging.logger"><code class="xref py class docutils literal">Logger</code></a> is identified by a name, and
+<p>The <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> class is the primary class. Most application code will deal
+with one or more <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> objects, each one used by a particular
+subsystem of the application. Each <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> is identified by a name, and
 names are organized into a hierarchy using <code>.</code>  as the component separator.
-For example, you might have <a class="reference internal" href="../library/logging.html#py:class:logging.logger"><code class="xref py class docutils literal">Logger</code></a> instances named <code>server</code>,
+For example, you might have <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> instances named <code>server</code>,
 <code>server.auth</code> and <code>server.network</code>.  The latter two instances are below
 <code>server</code> in the hierarchy.  This means that if you turn up the verbosity for
 <code>server</code> or direct <code>server</code> messages to a different handler, the changes
 will also apply to records logged to <code>server.auth</code> and <code>server.network</code>.
-There's also a root <a class="reference internal" href="../library/logging.html#py:class:logging.logger"><code class="xref py class docutils literal">Logger</code></a> that's the parent of all other loggers.</p>
+There's also a root <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> that's the parent of all other loggers.</p>
 <p>For simple uses, the <a class="reference internal" href="../library/logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> package contains some convenience functions
 that always use the root log:</p>
 <div class="highlight hl-code"><pre>
@@ -759,7 +759,7 @@ that always use the root log:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">CRITICAL</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">root</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Critical</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">error</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">shutting</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">down</span></span></span></pre></div>
 <p>In the default configuration, informational and debugging messages are
 suppressed and the output is sent to standard error.  You can enable the display
-of informational and debugging messages by calling the <a class="reference internal" href="../library/logging.html#py:method:logging.logger.setlevel"><code class="xref py method docutils literal">setLevel</code></a> method
+of informational and debugging messages by calling the <a class="reference internal" href="../library/logging.html#py:method:logging.Logger.setLevel"><code class="xref py method docutils literal">setLevel</code></a> method
 on the root logger.</p>
 <p>Notice the <a class="reference internal" href="../library/logging.html#py:function:logging.warning"><code class="xref py function docutils literal">warning</code></a> call's use of string formatting operators; all of the
 functions for logging messages take the arguments <code>(msg, arg1, arg2, ...)</code> and
@@ -791,15 +791,15 @@ it if it doesn't exist yet. <code>getLogger(None)</code> returns the root logger
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">log</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">critical</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Disk full<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"> <span class="hl-constant hl-language hl-python">...</span></span></pre></div>
 <p>Log records are usually propagated up the hierarchy, so a message logged to
-<code>server.auth</code> is also seen by <code>server</code> and <code>root</code>, but a <a class="reference internal" href="../library/logging.html#py:class:logging.logger"><code class="xref py class docutils literal">Logger</code></a>
-can prevent this by setting its <a class="reference internal" href="../library/logging.html#py:attribute:logging.logger.propagate"><code class="xref py attribute docutils literal">propagate</code></a> attribute to <a class="reference internal" href="../library/constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a>.</p>
+<code>server.auth</code> is also seen by <code>server</code> and <code>root</code>, but a <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a>
+can prevent this by setting its <a class="reference internal" href="../library/logging.html#py:attribute:logging.Logger.propagate"><code class="xref py attribute docutils literal">propagate</code></a> attribute to <a class="reference internal" href="../library/constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>.</p>
 <p>There are more classes provided by the <a class="reference internal" href="../library/logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> package that can be
-customized.  When a <a class="reference internal" href="../library/logging.html#py:class:logging.logger"><code class="xref py class docutils literal">Logger</code></a> instance is told to log a message, it
-creates a <a class="reference internal" href="../library/logging.html#py:class:logging.logrecord"><code class="xref py class docutils literal">LogRecord</code></a> instance that is sent to any number of different
-<a class="reference internal" href="../library/logging.html#py:class:logging.handler"><code class="xref py class docutils literal">Handler</code></a> instances.  Loggers and handlers can also have an attached list
-of filters, and each filter can cause the <a class="reference internal" href="../library/logging.html#py:class:logging.logrecord"><code class="xref py class docutils literal">LogRecord</code></a> to be ignored or
+customized.  When a <a class="reference internal" href="../library/logging.html#py:class:logging.Logger"><code class="xref py class docutils literal">Logger</code></a> instance is told to log a message, it
+creates a <a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> instance that is sent to any number of different
+<a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> instances.  Loggers and handlers can also have an attached list
+of filters, and each filter can cause the <a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> to be ignored or
 can modify the record before passing it along.  When they're finally output,
-<a class="reference internal" href="../library/logging.html#py:class:logging.logrecord"><code class="xref py class docutils literal">LogRecord</code></a> instances are converted to text by a <a class="reference internal" href="../library/logging.html#py:class:logging.formatter"><code class="xref py class docutils literal">Formatter</code></a>
+<a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a> instances are converted to text by a <a class="reference internal" href="../library/logging.html#py:class:logging.Formatter"><code class="xref py class docutils literal">Formatter</code></a>
 class.  All of these classes can be replaced by your own specially written
 classes.</p>
 <p>With all of these features the <a class="reference internal" href="../library/logging.html#py:module:logging" title="logging: Flexible event logging system for applications."><code class="xref py module docutils literal">logging</code></a> package should provide enough
@@ -817,12 +817,12 @@ documentation for all of the details.  Reading <span class="target" id="index-11
 <a id="section-bool"></a>
 <h2 id="pep-285-a-boolean-type">PEP 285: A Boolean Type</h2>
 <p>A Boolean type was added to Python 2.3.  Two new constants were added to the
-<code class="xref py module docutils literal">__builtin__</code> module, <a class="reference internal" href="../library/constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a> and <a class="reference internal" href="../library/constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a>.  (<a class="reference internal" href="../library/constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a> and
-<a class="reference internal" href="../library/constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a> constants were added to the built-ins in Python 2.2.1, but the
+<code class="xref py module docutils literal">__builtin__</code> module, <a class="reference internal" href="../library/constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> and <a class="reference internal" href="../library/constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>.  (<a class="reference internal" href="../library/constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> and
+<a class="reference internal" href="../library/constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> constants were added to the built-ins in Python 2.2.1, but the
 2.2.1 versions are simply set to integer values of 1 and 0 and aren't a
 different type.)</p>
 <p>The type object for this new type is named <a class="reference internal" href="../library/functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a>; the constructor for it
-takes any Python value and converts it to <a class="reference internal" href="../library/constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a> or <a class="reference internal" href="../library/constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a>. :</p>
+takes any Python value and converts it to <a class="reference internal" href="../library/constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> or <a class="reference internal" href="../library/constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">bool</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">True</span></span>
@@ -864,7 +864,7 @@ that arithmetic using a Boolean still works. :</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-constant hl-language hl-python">True</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">75</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">75</span></span></pre></div>
-<p>To sum up <a class="reference internal" href="../library/constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a> and <a class="reference internal" href="../library/constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a> in a sentence: they're alternative
+<p>To sum up <a class="reference internal" href="../library/constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> and <a class="reference internal" href="../library/constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> in a sentence: they're alternative
 ways to spell the integer values 1 and 0, with the single difference that
 <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> and <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> return the strings <code>'True'</code> and <code>'False'</code>
 instead of <code>'1'</code> and <code>'0'</code>.</p>
@@ -879,7 +879,7 @@ instead of <code>'1'</code> and <code>'0'</code>.</p>
 <h2 id="pep-293-codec-error-handling-callbacks">PEP 293: Codec Error Handling Callbacks</h2>
 <p>When encoding a Unicode string into a byte string, unencodable characters may be
 encountered.  So far, Python has allowed specifying the error processing as
-either "strict" (raising <a class="reference internal" href="../library/exceptions.html#py:exception:unicodeerror"><code class="xref py exception docutils literal">UnicodeError</code></a>), "ignore" (skipping the
+either "strict" (raising <a class="reference internal" href="../library/exceptions.html#py:exception:UnicodeError"><code class="xref py exception docutils literal">UnicodeError</code></a>), "ignore" (skipping the
 character), or "replace" (using a question mark in the output string), with
 "strict" being the default behavior. It may be desirable to specify alternative
 processing of such errors, such as inserting an XML character reference or HTML
@@ -958,7 +958,7 @@ module:</p>
 <li><p><code>sys.path_hooks</code> is a list of callable objects; most  often they'll be
 classes.  Each callable takes a string containing a path and either returns an
 importer object that will handle imports from this path or raises an
-<a class="reference internal" href="../library/exceptions.html#py:exception:importerror"><code class="xref py exception docutils literal">ImportError</code></a> exception if it can't handle this path.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> exception if it can't handle this path.</p>
 </li>
 <li><p><code>sys.path_importer_cache</code> caches importer objects for each path, so
 <code>sys.path_hooks</code> will only need to be traversed once for each path.</p>
@@ -1052,7 +1052,7 @@ than that for a classic class.</p>
 function has supported a text-or-binary flag  for a long time.  In 2.3, this
 flag is redefined from a Boolean to an integer: 0 is the old text-mode pickle
 format, 1 is the old binary format, and now 2 is a new 2.3-specific format.  A
-new constant, <a class="reference internal" href="../library/pickle.html#py:data:pickle.highest_protocol"><code class="xref py data docutils literal">pickle.HIGHEST_PROTOCOL</code></a>, can be used to select the
+new constant, <a class="reference internal" href="../library/pickle.html#py:data:pickle.HIGHEST_PROTOCOL"><code class="xref py data docutils literal">pickle.HIGHEST_PROTOCOL</code></a>, can be used to select the
 fanciest protocol available.</p>
 <p>Unpickling is no longer considered a safe operation.  2.2's <a class="reference internal" href="../library/pickle.html#py:module:pickle" title="pickle: Convert Python objects to streams of bytes and back."><code class="xref py module docutils literal">pickle</code></a>
 provided hooks for trying to prevent unsafe classes from being unpickled
@@ -1082,7 +1082,7 @@ or "stride" argument.  For example, these are all legal Python syntax:
 <code>L[1:10:2]</code>, <code>L[:-1:1]</code>, <code>L[::-1]</code>.  This was added to Python at the
 request of the developers of Numerical Python, which uses the third argument
 extensively.  However, Python's built-in list, tuple, and string sequence types
-have never supported this feature, raising a <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> if you tried it.
+have never supported this feature, raising a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> if you tried it.
 Michael Hudson contributed a patch to fix this shortcoming.</p>
 <p>For example, you can now easily extract the elements of a list that have even
 indexes:</p>
@@ -1177,12 +1177,12 @@ section <a href="2.3.html#section-generators">PEP 255: Simple Generators</a> of 
 <li><p>A new built-in function <a class="reference internal" href="../library/functions.html#py:function:enumerate"><code class="xref py function docutils literal">enumerate</code></a> was added, as described in section
 <a href="2.3.html#section-enumerate">PEP 279: enumerate()</a> of this document.</p>
 </li>
-<li><p>Two new constants, <a class="reference internal" href="../library/constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a> and <a class="reference internal" href="../library/constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a> were added along with the
+<li><p>Two new constants, <a class="reference internal" href="../library/constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> and <a class="reference internal" href="../library/constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> were added along with the
 built-in <a class="reference internal" href="../library/functions.html#py:class:bool"><code class="xref py class docutils literal">bool</code></a> type, as described in section <a href="2.3.html#section-bool">PEP 285: A Boolean Type</a> of this
 document.</p>
 </li>
 <li><p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">int</code></a> type constructor will now return a long integer instead of
-raising an <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> when a string or floating-point number is too
+raising an <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> when a string or floating-point number is too
 large to fit into an integer.  This can lead to the paradoxical result that
 <code>isinstance(int(expression), int)</code> is false, but that seems unlikely to cause
 problems in practice.</p>
@@ -1207,7 +1207,7 @@ to  only part of the list.</p>
 <li><p>Dictionaries have a new method, <code>pop(key[, *default*])</code>, that returns
 the value corresponding to <em>key</em> and removes that key/value pair from the
 dictionary.  If the requested key isn't present in the dictionary, <em>default</em> is
-returned if it's specified and <a class="reference internal" href="../library/exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a> raised if it isn't. :</p>
+returned if it's specified and <a class="reference internal" href="../library/exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> raised if it isn't. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">d</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">d</span></span></span>
@@ -1238,7 +1238,7 @@ creating small dictionaries:</p>
 </li>
 <li><p>The :keyword:`assert` statement no longer checks the <code>__debug__</code> flag, so
 you can no longer disable assertions by assigning to <code>__debug__</code>. Running
-Python with the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-o"><code class="xref std cmdoption docutils literal">-O</code></a> switch will still generate code that doesn't
+Python with the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-O"><code class="xref std cmdoption docutils literal">-O</code></a> switch will still generate code that doesn't
 execute any assertions.</p>
 </li>
 <li><p>Most type objects are now callable, so you can use them to create new objects
@@ -1254,17 +1254,17 @@ module object with the following code:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-support hl-variable hl-magic hl-python">__doc__</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">docstring<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 </li>
-<li><p>A new warning, <a class="reference internal" href="../library/exceptions.html#py:exception:pendingdeprecationwarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a> was added to indicate features
+<li><p>A new warning, <a class="reference internal" href="../library/exceptions.html#py:exception:PendingDeprecationWarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a> was added to indicate features
 which are in the process of being deprecated.  The warning will <em>not</em> be printed
 by default.  To check for use of features that will be deprecated in the future,
-supply <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-w"><code class="xref std cmdoption docutils literal">-Walways::PendingDeprecationWarning::</code></a> on the command line or
+supply <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-Walways::PendingDeprecationWarning::</code></a> on the command line or
 use <a class="reference internal" href="../library/warnings.html#py:function:warnings.filterwarnings"><code class="xref py function docutils literal">warnings.filterwarnings</code></a>.</p>
 </li>
 <li><p>The process of deprecating string-based exceptions, as in <code>raise "Error
 occurred"</code>, has begun.  Raising a string will now trigger
-<a class="reference internal" href="../library/exceptions.html#py:exception:pendingdeprecationwarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a>.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:PendingDeprecationWarning"><code class="xref py exception docutils literal">PendingDeprecationWarning</code></a>.</p>
 </li>
-<li><p>Using <code>None</code> as a variable name will now result in a <a class="reference internal" href="../library/exceptions.html#py:exception:syntaxwarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a>
+<li><p>Using <code>None</code> as a variable name will now result in a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxWarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a>
 warning.  In a future version of Python, <code>None</code> may finally become a keyword.</p>
 </li>
 <li><p>The <code class="xref py method docutils literal">xreadlines</code> method of file objects, introduced in Python 2.1, is no
@@ -1321,8 +1321,8 @@ an instance's <a class="reference internal" href="../reference/datamodel.html#py
 <li><p>The :keyword:`in` operator now works differently for strings. Previously, when
 evaluating <code>X in Y</code> where <em>X</em> and <em>Y</em> are strings, <em>X</em> could only be a single
 character. That's now changed; <em>X</em> can be a string of any length, and <code>X in Y</code>
-will return <a class="reference internal" href="../library/constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a> if <em>X</em> is a substring of <em>Y</em>.  If <em>X</em> is the empty
-string, the result is always <a class="reference internal" href="../library/constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a>. :</p>
+will return <a class="reference internal" href="../library/constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if <em>X</em> is a substring of <em>Y</em>.  If <em>X</em> is the empty
+string, the result is always <a class="reference internal" href="../library/constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ab<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">abcd<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">True</span></span>
@@ -1366,7 +1366,7 @@ flexible and powerful than <a class="reference internal" href="../library/stdtyp
 </li>
 <li><p>A new type object, <code class="xref py class docutils literal">basestring</code>, has been added. Both 8-bit strings and
 Unicode strings inherit from this type, so <code>isinstance(obj, basestring)</code> will
-return <a class="reference internal" href="../library/constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a> for either kind of string.  It's a completely abstract
+return <a class="reference internal" href="../library/constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> for either kind of string.  It's a completely abstract
 type, so you can't create <code class="xref py class docutils literal">basestring</code> instances.</p>
 </li>
 <li><p>Interned strings are no longer immortal and will now be garbage-collected in
@@ -1454,8 +1454,8 @@ configuration (contributed by Robert Weber).</p>
 </li>
 <li><p>Previously the <a class="reference internal" href="../library/doctest.html#py:module:doctest" title="doctest: Test pieces of code within docstrings."><code class="xref py module docutils literal">doctest</code></a> module would only search the docstrings of
 public methods and functions for test cases, but it now also examines private
-ones as well.  The <a class="reference internal" href="../library/doctest.html#py:function:doctest.doctestsuite"><code class="xref py function docutils literal">DocTestSuite</code></a> function creates a
-<a class="reference internal" href="../library/unittest.html#py:class:unittest.testsuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a> object from a set of <a class="reference internal" href="../library/doctest.html#py:module:doctest" title="doctest: Test pieces of code within docstrings."><code class="xref py module docutils literal">doctest</code></a> tests.</p>
+ones as well.  The <a class="reference internal" href="../library/doctest.html#py:function:doctest.DocTestSuite"><code class="xref py function docutils literal">DocTestSuite</code></a> function creates a
+<a class="reference internal" href="../library/unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a> object from a set of <a class="reference internal" href="../library/doctest.html#py:module:doctest" title="doctest: Test pieces of code within docstrings."><code class="xref py module docutils literal">doctest</code></a> tests.</p>
 </li>
 <li><p>The new <code>gc.get_referents(object)</code> function returns a list of all the
 objects referenced by <em>object</em>.</p>
@@ -1521,7 +1521,7 @@ Lauder and Tino Lange.)</p>
 iterators, inspired by various functions provided by the ML and Haskell
 languages.  For example, <code>itertools.ifilter(predicate, iterator)</code> returns all
 elements in the iterator for which the function <code class="xref py function docutils literal">predicate</code> returns
-<a class="reference internal" href="../library/constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a>, and <code>itertools.repeat(obj, N)</code> returns <code>obj</code> <em>N</em> times.
+<a class="reference internal" href="../library/constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>, and <code>itertools.repeat(obj, N)</code> returns <code>obj</code> <em>N</em> times.
 There are a number of other functions in the module; see the package's reference
 documentation for details.
 (Contributed by Raymond Hettinger.)</p>
@@ -1579,7 +1579,7 @@ even the Linux distribution version. (Contributed by Marc-André Lemburg.)</p>
 <li><p>The parser objects provided by the <a class="reference internal" href="../library/pyexpat.html#py:module:xml.parsers.expat" title="xml.parsers.expat: An interface to the Expat non-validating XML parser."><code class="xref py module docutils literal">pyexpat</code></a> module can now optionally
 buffer character data, resulting in fewer calls to your character data handler
 and therefore faster performance.  Setting the parser object's
-<a class="reference internal" href="../library/pyexpat.html#py:attribute:xml.parsers.expat.xmlparser.buffer_text"><code class="xref py attribute docutils literal">buffer_text</code></a> attribute to <a class="reference internal" href="../library/constants.html#py:data:true"><code class="xref py data docutils literal">True</code></a> will enable buffering.</p>
+<a class="reference internal" href="../library/pyexpat.html#py:attribute:xml.parsers.expat.xmlparser.buffer_text"><code class="xref py attribute docutils literal">buffer_text</code></a> attribute to <a class="reference internal" href="../library/constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> will enable buffering.</p>
 </li>
 <li><p>The <code>sample(population, k)</code> function was added to the <a class="reference internal" href="../library/random.html#py:module:random" title="random: Generate pseudo-random numbers with various common distributions."><code class="xref py module docutils literal">random</code></a>
 module.  <em>population</em> is a sequence or <code class="xref py class docutils literal">xrange</code> object containing the
@@ -1617,7 +1617,7 @@ algorithm.</p>
 <a class="reference internal" href="../library/readline.html#py:function:readline.redisplay"><code class="xref py function docutils literal">redisplay</code></a>.</p>
 </li>
 <li><p>The <code class="xref py module docutils literal">rexec</code> and <code class="xref py module docutils literal">Bastion</code> modules have been declared dead, and
-attempts to import them will fail with a <a class="reference internal" href="../library/exceptions.html#py:exception:runtimeerror"><code class="xref py exception docutils literal">RuntimeError</code></a>.  New-style classes
+attempts to import them will fail with a <a class="reference internal" href="../library/exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a>.  New-style classes
 provide new ways to break out of the restricted execution environment provided
 by <code class="xref py module docutils literal">rexec</code>, and no one has interest in fixing them or time to do so.  If
 you have applications using <code class="xref py module docutils literal">rexec</code>, rewrite them to use something else.</p>
@@ -1679,8 +1679,8 @@ can guess, <a class="reference internal" href="../library/textwrap.html#py:funct
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">will</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">be</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">now</span></span><span class="hl-punctuation hl-terminator hl-statement hl-python">;</span> <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">it</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">be</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">now</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">yet</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">it</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">will</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">come</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">the</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">readiness</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">all</span></span>.</span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span></pre></div>
-<p>The module also contains a <a class="reference internal" href="../library/textwrap.html#py:class:textwrap.textwrapper"><code class="xref py class docutils literal">TextWrapper</code></a> class that actually implements
-the text wrapping strategy.   Both the <a class="reference internal" href="../library/textwrap.html#py:class:textwrap.textwrapper"><code class="xref py class docutils literal">TextWrapper</code></a> class and the
+<p>The module also contains a <a class="reference internal" href="../library/textwrap.html#py:class:textwrap.TextWrapper"><code class="xref py class docutils literal">TextWrapper</code></a> class that actually implements
+the text wrapping strategy.   Both the <a class="reference internal" href="../library/textwrap.html#py:class:textwrap.TextWrapper"><code class="xref py class docutils literal">TextWrapper</code></a> class and the
 <a class="reference internal" href="../library/textwrap.html#py:function:textwrap.wrap"><code class="xref py function docutils literal">wrap</code></a> and <a class="reference internal" href="../library/textwrap.html#py:function:textwrap.fill"><code class="xref py function docutils literal">fill</code></a> functions support a number of additional keyword
 arguments for fine-tuning the formatting; consult the module's documentation
 for details. (Contributed by Greg Ward.)</p>
@@ -1712,7 +1712,7 @@ identically on all platforms.</p>
 </li>
 <li><p>The new <a class="reference internal" href="../library/timeit.html#py:module:timeit" title="timeit: Measure the execution time of small code snippets."><code class="xref py module docutils literal">timeit</code></a> module helps measure how long snippets of Python code
 take to execute.  The :file:`timeit.py` file can be run directly from the
-command line, or the module's <a class="reference internal" href="../library/timeit.html#py:class:timeit.timer"><code class="xref py class docutils literal">Timer</code></a> class can be imported and used
+command line, or the module's <a class="reference internal" href="../library/timeit.html#py:class:timeit.Timer"><code class="xref py class docutils literal">Timer</code></a> class can be imported and used
 directly.  Here's a short example that figures out whether it's faster to
 convert an 8-bit string to Unicode by appending an empty Unicode string to it or
 by using the <code class="xref py function docutils literal">unicode</code> function:</p>
@@ -1814,7 +1814,7 @@ whenever the class defines <a class="reference internal" href="../reference/data
 </li>
 <li><p>The DOM implementation in <a class="reference internal" href="../library/xml.dom.minidom.html#py:module:xml.dom.minidom" title="xml.dom.minidom: Minimal Document Object Model (DOM) implementation."><code class="xref py module docutils literal">xml.dom.minidom</code></a> can now generate XML output
 in a particular encoding by providing an optional encoding argument to the
-<a class="reference internal" href="../library/xml.dom.minidom.html#py:method:xml.dom.minidom.node.toxml"><code class="xref py method docutils literal">toxml</code></a> and <a class="reference internal" href="../library/xml.dom.minidom.html#py:method:xml.dom.minidom.node.toprettyxml"><code class="xref py method docutils literal">toprettyxml</code></a> methods of DOM nodes.</p>
+<a class="reference internal" href="../library/xml.dom.minidom.html#py:method:xml.dom.minidom.Node.toxml"><code class="xref py method docutils literal">toxml</code></a> and <a class="reference internal" href="../library/xml.dom.minidom.html#py:method:xml.dom.minidom.Node.toprettyxml"><code class="xref py method docutils literal">toprettyxml</code></a> methods of DOM nodes.</p>
 </li>
 <li><p>The <code class="xref py module docutils literal">xmlrpclib</code> module now supports an XML-RPC extension for handling nil
 data values such as Python's <code>None</code>.  Nil values are always supported on
@@ -1895,7 +1895,7 @@ new <a class="reference internal" href="../library/optparse.html#py:module:optpa
 command-line parsing that follows the Unix conventions, automatically creates
 the output for <a href="#" class="broken-link"><code class="xref std cmdoption docutils literal">!--help</code></a>, and can perform different actions for different
 options.</p>
-<p>You start by creating an instance of <a class="reference internal" href="../library/optparse.html#py:class:optparse.optionparser"><code class="xref py class docutils literal">OptionParser</code></a> and telling it what
+<p>You start by creating an instance of <a class="reference internal" href="../library/optparse.html#py:class:optparse.OptionParser"><code class="xref py class docutils literal">OptionParser</code></a> and telling it what
 your program's options are. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span></span></span>
@@ -1908,7 +1908,7 @@ your program's options are. :</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">op</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_option</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">-l<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">--length<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">              <span class="hl-variable hl-parameter hl-python">action</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">store<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">type</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">int<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">dest</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">length<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">              <span class="hl-variable hl-parameter hl-python">help</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">set maximum length of output<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>Parsing a command line is then done by calling the <a class="reference internal" href="../library/optparse.html#py:method:optparse.optionparser.parse_args"><code class="xref py method docutils literal">parse_args</code></a> method. :</p>
+<p>Parsing a command line is then done by calling the <a class="reference internal" href="../library/optparse.html#py:method:optparse.OptionParser.parse_args"><code class="xref py method docutils literal">parse_args</code></a> method. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">options</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">op</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">parse_args</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">argv</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-slice hl-python">:</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-other hl-print hl-python">print</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">options</span></span></span>
@@ -1967,7 +1967,7 @@ you accidentally called mismatched functions the error wouldn't be noticeable.
 When the object allocator is enabled, these functions aren't aliases of
 <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a> any more, and calling the wrong function to
 free memory may get you a core dump.  For example, if memory was allocated using
-<a class="reference internal" href="../c-api/memory.html#c:function:pyobject_malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a>, it has to be freed using <a class="reference internal" href="../c-api/memory.html#c:function:pyobject_free"><code class="xref c function docutils literal">PyObject_Free</code></a>, not
+<a class="reference internal" href="../c-api/memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a>, it has to be freed using <a class="reference internal" href="../c-api/memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a>, not
 <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a>.  A few modules included with Python fell afoul of this and had to
 be fixed; doubtless there are more third-party modules that will have the same
 problem.</p>
@@ -1978,14 +1978,14 @@ one family for allocating chunks of memory and another family of functions
 specifically for allocating Python objects.</p>
 <ul>
 <li><p>To allocate and free an undistinguished chunk of memory use the "raw memory"
-family: <a class="reference internal" href="../c-api/memory.html#c:function:pymem_malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a>, <a class="reference internal" href="../c-api/memory.html#c:function:pymem_realloc"><code class="xref c function docutils literal">PyMem_Realloc</code></a>, and <a class="reference internal" href="../c-api/memory.html#c:function:pymem_free"><code class="xref c function docutils literal">PyMem_Free</code></a>.</p>
+family: <a class="reference internal" href="../c-api/memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a>, <a class="reference internal" href="../c-api/memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc</code></a>, and <a class="reference internal" href="../c-api/memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free</code></a>.</p>
 </li>
 <li><p>The "object memory" family is the interface to the pymalloc facility described
 above and is biased towards a large number of "small" allocations:
-<a class="reference internal" href="../c-api/memory.html#c:function:pyobject_malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a>, <a class="reference internal" href="../c-api/memory.html#c:function:pyobject_realloc"><code class="xref c function docutils literal">PyObject_Realloc</code></a>, and <a class="reference internal" href="../c-api/memory.html#c:function:pyobject_free"><code class="xref c function docutils literal">PyObject_Free</code></a>.</p>
+<a class="reference internal" href="../c-api/memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a>, <a class="reference internal" href="../c-api/memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc</code></a>, and <a class="reference internal" href="../c-api/memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a>.</p>
 </li>
 <li><p>To allocate and free Python objects, use the "object" family
-<a class="reference internal" href="../c-api/allocation.html#c:macro:pyobject_new"><code class="xref c macro docutils literal">PyObject_New</code></a>, <a class="reference internal" href="../c-api/allocation.html#c:macro:pyobject_newvar"><code class="xref c macro docutils literal">PyObject_NewVar</code></a>, and <a class="reference internal" href="../c-api/allocation.html#c:macro:pyobject_del"><code class="xref c function docutils literal">PyObject_Del</code></a>.</p>
+<a class="reference internal" href="../c-api/allocation.html#c:macro:PyObject_New"><code class="xref c macro docutils literal">PyObject_New</code></a>, <a class="reference internal" href="../c-api/allocation.html#c:macro:PyObject_NewVar"><code class="xref c macro docutils literal">PyObject_NewVar</code></a>, and <a class="reference internal" href="../c-api/allocation.html#c:macro:PyObject_Del"><code class="xref c function docutils literal">PyObject_Del</code></a>.</p>
 </li>
 </ul>
 <p>Thanks to lots of work by Tim Peters, pymalloc in 2.3 also provides debugging
@@ -2022,7 +2022,7 @@ Python's <strong class="program">configure</strong> script.  (Contributed by Ond
 </li>
 <li><p>The <code class="xref c macro docutils literal">DL_EXPORT</code> and <code class="xref c macro docutils literal">DL_IMPORT</code> macros are now deprecated.
 Initialization functions for Python extension modules should now be declared
-using the new macro <a class="reference internal" href="../c-api/extension-modules.html#c:macro:pymodinit_func"><code class="xref c macro docutils literal">PyMODINIT_FUNC</code></a>, while the Python core will
+using the new macro <a class="reference internal" href="../c-api/extension-modules.html#c:macro:PyMODINIT_FUNC"><code class="xref c macro docutils literal">PyMODINIT_FUNC</code></a>, while the Python core will
 generally use the <code class="xref c macro docutils literal">PyAPI_FUNC</code> and <code class="xref c macro docutils literal">PyAPI_DATA</code> macros.</p>
 </li>
 <li><p>The interpreter can be compiled without any docstrings for the built-in
@@ -2033,12 +2033,12 @@ by Gustavo Niemeyer.)</p>
 </li>
 <li><p>The <code class="xref c function docutils literal">PyArg_NoArgs</code> macro is now deprecated, and code that uses it
 should be changed.  For Python 2.2 and later, the method definition table can
-specify the <a class="reference internal" href="../c-api/structures.html#c:macro:meth_noargs"><code class="xref c macro docutils literal">METH_NOARGS</code></a> flag, signalling that there are no arguments,
+specify the <a class="reference internal" href="../c-api/structures.html#c:macro:METH_NOARGS"><code class="xref c macro docutils literal">METH_NOARGS</code></a> flag, signalling that there are no arguments,
 and the argument checking can then be removed.  If compatibility with pre-2.2
 versions of Python is important, the code could use <code>PyArg_ParseTuple(args,
-"")</code> instead, but this will be slower than using <a class="reference internal" href="../c-api/structures.html#c:macro:meth_noargs"><code class="xref c macro docutils literal">METH_NOARGS</code></a>.</p>
+"")</code> instead, but this will be slower than using <a class="reference internal" href="../c-api/structures.html#c:macro:METH_NOARGS"><code class="xref c macro docutils literal">METH_NOARGS</code></a>.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/arg.html#c:function:pyarg_parsetuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> accepts new format characters for various sizes of
+<li><p><a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a> accepts new format characters for various sizes of
 unsigned integers: <code>B</code> for :c:expr:`unsigned char`, <code>H</code> for :c:expr:`unsigned
 short int`,  <code>I</code> for :c:expr:`unsigned int`,  and <code>K</code> for :c:expr:`unsigned
 long long`.</p>
@@ -2052,8 +2052,8 @@ it exponentially when needed.  This results in the benchmark tests in
 seconds, according to one measurement).</p>
 </li>
 <li><p>It's now possible to define class and static methods for a C extension type by
-setting either the <a class="reference internal" href="../c-api/structures.html#c:macro:meth_class"><code class="xref c macro docutils literal">METH_CLASS</code></a> or <a class="reference internal" href="../c-api/structures.html#c:macro:meth_static"><code class="xref c macro docutils literal">METH_STATIC</code></a> flags in a
-method's <a class="reference internal" href="../c-api/structures.html#c:type:pymethoddef"><code class="xref c type docutils literal">PyMethodDef</code></a> structure.</p>
+setting either the <a class="reference internal" href="../c-api/structures.html#c:macro:METH_CLASS"><code class="xref c macro docutils literal">METH_CLASS</code></a> or <a class="reference internal" href="../c-api/structures.html#c:macro:METH_STATIC"><code class="xref c macro docutils literal">METH_STATIC</code></a> flags in a
+method's <a class="reference internal" href="../c-api/structures.html#c:type:PyMethodDef"><code class="xref c type docutils literal">PyMethodDef</code></a> structure.</p>
 </li>
 <li><p>Python now includes a copy of the Expat XML parser's source code, removing any
 dependence on a system version or local installation of Expat.</p>
@@ -2114,7 +2114,7 @@ tracebacks have been computed using a different mechanism that works with
 determine when to call the trace function, removing the need for <code>SET_LINENO</code>
 entirely.</p>
 <p>It would be difficult to detect any resulting difference from Python code, apart
-from a slight speed up when Python is run without <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-o"><code class="xref std cmdoption docutils literal">-O</code></a>.</p>
+from a slight speed up when Python is run without <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-O"><code class="xref std cmdoption docutils literal">-O</code></a>.</p>
 <p>C extensions that access the <a class="reference internal" href="../reference/datamodel.html#py:attribute:frame.f_lineno"><code class="xref py attribute docutils literal">f_lineno</code></a> field of frame objects should
 instead call <code>PyCode_Addr2Line(f-&gt;f_code, f-&gt;f_lasti)</code>. This will have the
 added effect of making the code work as desired under "python -O" in earlier
@@ -2136,7 +2136,7 @@ your code, a different name must be chosen.</p>
 character long.</p>
 </li>
 <li><p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">int</code></a> type constructor will now return a long integer instead of
-raising an <a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> when a string or floating-point number is too
+raising an <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> when a string or floating-point number is too
 large to fit into an integer.</p>
 </li>
 <li><p>If you have Unicode strings that contain 8-bit characters, you must declare
@@ -2149,7 +2149,7 @@ Python equivalent, if one exists, or wrapped with a <code class="xref py class d
 object if no Python equivalent exists.</p>
 </li>
 <li><p>Large octal and hex literals such as <code>0xffffffff</code> now trigger a
-<a class="reference internal" href="../library/exceptions.html#py:exception:futurewarning"><code class="xref py exception docutils literal">FutureWarning</code></a>. Currently they're stored as 32-bit numbers and result in a
+<a class="reference internal" href="../library/exceptions.html#py:exception:FutureWarning"><code class="xref py exception docutils literal">FutureWarning</code></a>. Currently they're stored as 32-bit numbers and result in a
 negative value, but in Python 2.4 they'll become positive long integers.</p>
 <p>There are a few ways to fix this warning.  If you really need a positive number,
 just add an <code>L</code> to the end of the literal.  If you're trying to get a 32-bit
@@ -2173,7 +2173,7 @@ new keywords with a version of the Distutils that supports them:</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">kw</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">depends<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">foo.h<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ext</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Extension</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">kw</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </li>
-<li><p>Using <code>None</code> as a variable name will now result in a <a class="reference internal" href="../library/exceptions.html#py:exception:syntaxwarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a>
+<li><p>Using <code>None</code> as a variable name will now result in a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxWarning"><code class="xref py exception docutils literal">SyntaxWarning</code></a>
 warning.</p>
 </li>
 <li><p>Names of extension types defined by the modules included with Python now

@@ -416,7 +416,7 @@ applications) or for parsing quoted strings.</p>
 <p>The <a class="reference internal" href="shlex.html#py:module:shlex" title="shlex: Simple lexical analysis for Unix shell-like languages."><code class="xref py module docutils literal">shlex</code></a> module defines the following functions:</p>
 <dl class="py function">
   <dt id="py:function:shlex.split"><code class="sig-name">split(s, comments=False, posix=True)</code></dt>
-  <dd><p>Split the string <em>s</em> using shell-like syntax. If <em>comments</em> is <a class="reference internal" href="constants.html#py:data:false"><code class="xref py data docutils literal">False</code></a>
+  <dd><p>Split the string <em>s</em> using shell-like syntax. If <em>comments</em> is <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a>
 (the default), the parsing of comments in the given string will be disabled
 (setting the <a class="reference internal" href="shlex.html#py:attribute:shlex.shlex.commenters"><code class="xref py attribute docutils literal">commenters</code></a> attribute of the
 <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> instance to the empty string).  This function operates
@@ -503,7 +503,7 @@ ssh home 'ls -l '"'"'somefile; rm -rf ~'"'"''</pre></div>
   <dd><p>A <a class="reference internal" href="shlex.html#py:class:shlex.shlex"><code class="xref py class docutils literal">shlex</code></a> instance or subclass instance is a lexical analyzer
 object.  The initialization argument, if present, specifies where to read
 characters from.  It must be a file-/stream-like object with
-<a class="reference internal" href="io.html#py:method:io.textiobase.read"><code class="xref py method docutils literal">read</code></a> and <a class="reference internal" href="io.html#py:method:io.textiobase.readline"><code class="xref py method docutils literal">readline</code></a> methods, or
+<a class="reference internal" href="io.html#py:method:io.TextIOBase.read"><code class="xref py method docutils literal">read</code></a> and <a class="reference internal" href="io.html#py:method:io.TextIOBase.readline"><code class="xref py method docutils literal">readline</code></a> methods, or
 a string.  If no argument is given, input will be taken from <code>sys.stdin</code>.
 The second optional argument is a filename string, which sets the initial
 value of the <a class="reference internal" href="shlex.html#py:attribute:shlex.shlex.infile"><code class="xref py attribute docutils literal">infile</code></a> attribute.  If the <em>instream</em>
@@ -580,7 +580,7 @@ initialization!)</p>
 <p>This hook is exposed so that you can use it to implement directory search paths,
 addition of file extensions, and other namespace hacks. There is no
 corresponding 'close' hook, but a shlex instance will call the
-<a class="reference internal" href="io.html#py:method:io.iobase.close"><code class="xref py method docutils literal">close</code></a> method of the sourced input stream when it returns
+<a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close</code></a> method of the sourced input stream when it returns
 EOF.</p>
 <p>For more explicit control of source stacking, use the <a class="reference internal" href="shlex.html#py:method:shlex.shlex.push_source"><code class="xref py method docutils literal">push_source</code></a> and
 <a class="reference internal" href="shlex.html#py:method:shlex.shlex.pop_source"><code class="xref py method docutils literal">pop_source</code></a> methods.</p>
@@ -691,7 +691,7 @@ characters.</p>
 string will be recognized as a lexical-level inclusion request similar to the
 <code>source</code> keyword in various shells.  That is, the immediately following token
 will be opened as a filename and input will be taken from that stream until
-EOF, at which point the <a class="reference internal" href="io.html#py:method:io.iobase.close"><code class="xref py method docutils literal">close</code></a> method of that stream will be
+EOF, at which point the <a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close</code></a> method of that stream will be
 called and the input source will again become the original input stream.  Source
 requests may be stacked any number of levels deep.</p>
 </dd>
@@ -777,7 +777,7 @@ special meaning only when followed by the quote in use, or the escape
 character itself. Otherwise the escape character will be considered a
 normal character.</p>
 </li>
-<li><p>EOF is signaled with a <a class="reference internal" href="constants.html#py:data:none"><code class="xref py data docutils literal">None</code></a> value;</p>
+<li><p>EOF is signaled with a <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> value;</p>
 </li>
 <li><p>Quoted empty strings (<code>''</code>) are allowed.</p>
 </li>

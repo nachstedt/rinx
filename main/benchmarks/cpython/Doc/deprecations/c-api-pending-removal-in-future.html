@@ -109,57 +109,57 @@
 <p>The following APIs are deprecated and will be removed,
 although there is currently no date scheduled for their removal.</p>
 <ul>
-<li><p><a class="reference internal" href="../c-api/typeobj.html#c:macro:py_tpflags_have_finalize"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_FINALIZE</code></a>:
+<li><p><a class="reference internal" href="../c-api/typeobj.html#c:macro:Py_TPFLAGS_HAVE_FINALIZE"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_FINALIZE</code></a>:
 Unneeded since Python 3.8.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/exceptions.html#c:function:pyerr_fetch"><code class="xref c function docutils literal">PyErr_Fetch</code></a>:
-Use <a class="reference internal" href="../c-api/exceptions.html#c:function:pyerr_getraisedexception"><code class="xref c function docutils literal">PyErr_GetRaisedException</code></a> instead.</p>
+<li><p><a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_Fetch"><code class="xref c function docutils literal">PyErr_Fetch</code></a>:
+Use <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException</code></a> instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/exceptions.html#c:function:pyerr_normalizeexception"><code class="xref c function docutils literal">PyErr_NormalizeException</code></a>:
-Use <a class="reference internal" href="../c-api/exceptions.html#c:function:pyerr_getraisedexception"><code class="xref c function docutils literal">PyErr_GetRaisedException</code></a> instead.</p>
+<li><p><a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_NormalizeException"><code class="xref c function docutils literal">PyErr_NormalizeException</code></a>:
+Use <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException</code></a> instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/exceptions.html#c:function:pyerr_restore"><code class="xref c function docutils literal">PyErr_Restore</code></a>:
-Use <a class="reference internal" href="../c-api/exceptions.html#c:function:pyerr_setraisedexception"><code class="xref c function docutils literal">PyErr_SetRaisedException</code></a> instead.</p>
+<li><p><a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_Restore"><code class="xref c function docutils literal">PyErr_Restore</code></a>:
+Use <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_SetRaisedException"><code class="xref c function docutils literal">PyErr_SetRaisedException</code></a> instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/module.html#c:function:pymodule_getfilename"><code class="xref c function docutils literal">PyModule_GetFilename</code></a>:
-Use <a class="reference internal" href="../c-api/module.html#c:function:pymodule_getfilenameobject"><code class="xref c function docutils literal">PyModule_GetFilenameObject</code></a> instead.</p>
+<li><p><a class="reference internal" href="../c-api/module.html#c:function:PyModule_GetFilename"><code class="xref c function docutils literal">PyModule_GetFilename</code></a>:
+Use <a class="reference internal" href="../c-api/module.html#c:function:PyModule_GetFilenameObject"><code class="xref c function docutils literal">PyModule_GetFilenameObject</code></a> instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/sys.html#c:function:pyos_afterfork"><code class="xref c function docutils literal">PyOS_AfterFork</code></a>:
-Use <a class="reference internal" href="../c-api/sys.html#c:function:pyos_afterfork_child"><code class="xref c function docutils literal">PyOS_AfterFork_Child</code></a> instead.</p>
+<li><p><a class="reference internal" href="../c-api/sys.html#c:function:PyOS_AfterFork"><code class="xref c function docutils literal">PyOS_AfterFork</code></a>:
+Use <a class="reference internal" href="../c-api/sys.html#c:function:PyOS_AfterFork_Child"><code class="xref c function docutils literal">PyOS_AfterFork_Child</code></a> instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/slice.html#c:function:pyslice_getindicesex"><code class="xref c function docutils literal">PySlice_GetIndicesEx</code></a>:
-Use <a class="reference internal" href="../c-api/slice.html#c:function:pyslice_unpack"><code class="xref c function docutils literal">PySlice_Unpack</code></a> and <a class="reference internal" href="../c-api/slice.html#c:function:pyslice_adjustindices"><code class="xref c function docutils literal">PySlice_AdjustIndices</code></a> instead.</p>
+<li><p><a class="reference internal" href="../c-api/slice.html#c:function:PySlice_GetIndicesEx"><code class="xref c function docutils literal">PySlice_GetIndicesEx</code></a>:
+Use <a class="reference internal" href="../c-api/slice.html#c:function:PySlice_Unpack"><code class="xref c function docutils literal">PySlice_Unpack</code></a> and <a class="reference internal" href="../c-api/slice.html#c:function:PySlice_AdjustIndices"><code class="xref c function docutils literal">PySlice_AdjustIndices</code></a> instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:pyunicode_ready"><code class="xref c function docutils literal">PyUnicode_READY</code></a>:
+<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_READY"><code class="xref c function docutils literal">PyUnicode_READY</code></a>:
 Unneeded since Python 3.12</p>
 </li>
 <li><p><code class="xref c function docutils literal">PyErr_Display</code>:
-Use <a class="reference internal" href="../c-api/exceptions.html#c:function:pyerr_displayexception"><code class="xref c function docutils literal">PyErr_DisplayException</code></a> instead.</p>
+Use <a class="reference internal" href="../c-api/exceptions.html#c:function:PyErr_DisplayException"><code class="xref c function docutils literal">PyErr_DisplayException</code></a> instead.</p>
 </li>
 <li><p><code class="xref c function docutils literal">_PyErr_ChainExceptions</code>:
 Use <code class="xref c function docutils literal">_PyErr_ChainExceptions1</code> instead.</p>
 </li>
 <li><p><code class="xref c member docutils literal">PyBytesObject.ob_shash</code> member:
-call <a class="reference internal" href="../c-api/object.html#c:function:pyobject_hash"><code class="xref c function docutils literal">PyObject_Hash</code></a> instead.</p>
+call <a class="reference internal" href="../c-api/object.html#c:function:PyObject_Hash"><code class="xref c function docutils literal">PyObject_Hash</code></a> instead.</p>
 </li>
 <li><p>Thread Local Storage (TLS) API:</p>
 <ul>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:pythread_create_key"><code class="xref c function docutils literal">PyThread_create_key</code></a>:
-Use <a class="reference internal" href="../c-api/init.html#c:function:pythread_tss_alloc"><code class="xref c function docutils literal">PyThread_tss_alloc</code></a> instead.</p>
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:PyThread_create_key"><code class="xref c function docutils literal">PyThread_create_key</code></a>:
+Use <a class="reference internal" href="../c-api/init.html#c:function:PyThread_tss_alloc"><code class="xref c function docutils literal">PyThread_tss_alloc</code></a> instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:pythread_delete_key"><code class="xref c function docutils literal">PyThread_delete_key</code></a>:
-Use <a class="reference internal" href="../c-api/init.html#c:function:pythread_tss_free"><code class="xref c function docutils literal">PyThread_tss_free</code></a> instead.</p>
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:PyThread_delete_key"><code class="xref c function docutils literal">PyThread_delete_key</code></a>:
+Use <a class="reference internal" href="../c-api/init.html#c:function:PyThread_tss_free"><code class="xref c function docutils literal">PyThread_tss_free</code></a> instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:pythread_set_key_value"><code class="xref c function docutils literal">PyThread_set_key_value</code></a>:
-Use <a class="reference internal" href="../c-api/init.html#c:function:pythread_tss_set"><code class="xref c function docutils literal">PyThread_tss_set</code></a> instead.</p>
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:PyThread_set_key_value"><code class="xref c function docutils literal">PyThread_set_key_value</code></a>:
+Use <a class="reference internal" href="../c-api/init.html#c:function:PyThread_tss_set"><code class="xref c function docutils literal">PyThread_tss_set</code></a> instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:pythread_get_key_value"><code class="xref c function docutils literal">PyThread_get_key_value</code></a>:
-Use <a class="reference internal" href="../c-api/init.html#c:function:pythread_tss_get"><code class="xref c function docutils literal">PyThread_tss_get</code></a> instead.</p>
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:PyThread_get_key_value"><code class="xref c function docutils literal">PyThread_get_key_value</code></a>:
+Use <a class="reference internal" href="../c-api/init.html#c:function:PyThread_tss_get"><code class="xref c function docutils literal">PyThread_tss_get</code></a> instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:pythread_delete_key_value"><code class="xref c function docutils literal">PyThread_delete_key_value</code></a>:
-Use <a class="reference internal" href="../c-api/init.html#c:function:pythread_tss_delete"><code class="xref c function docutils literal">PyThread_tss_delete</code></a> instead.</p>
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:PyThread_delete_key_value"><code class="xref c function docutils literal">PyThread_delete_key_value</code></a>:
+Use <a class="reference internal" href="../c-api/init.html#c:function:PyThread_tss_delete"><code class="xref c function docutils literal">PyThread_tss_delete</code></a> instead.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/init.html#c:function:pythread_reinittls"><code class="xref c function docutils literal">PyThread_ReInitTLS</code></a>:
+<li><p><a class="reference internal" href="../c-api/init.html#c:function:PyThread_ReInitTLS"><code class="xref c function docutils literal">PyThread_ReInitTLS</code></a>:
 Unneeded since Python 3.7.</p>
 </li>
 </ul>

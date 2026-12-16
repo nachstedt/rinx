@@ -381,42 +381,42 @@ exist).  For complete details about the <a href="#" class="broken-link"><code cl
 <p>The <a class="reference internal" href="stat.html#py:module:stat" title="stat: Utilities for interpreting the results of os.stat(), os.lstat() and os.fstat()."><code class="xref py module docutils literal">stat</code></a> module defines the following functions to test for specific file
 types:</p>
 <dl class="py function">
-  <dt id="py:function:stat.s_isdir"><code class="sig-name">S_ISDIR(mode)</code></dt>
+  <dt id="py:function:stat.S_ISDIR"><code class="sig-name">S_ISDIR(mode)</code></dt>
   <dd><p>Return non-zero if the mode is from a directory.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:stat.s_ischr"><code class="sig-name">S_ISCHR(mode)</code></dt>
+  <dt id="py:function:stat.S_ISCHR"><code class="sig-name">S_ISCHR(mode)</code></dt>
   <dd><p>Return non-zero if the mode is from a character special device file.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:stat.s_isblk"><code class="sig-name">S_ISBLK(mode)</code></dt>
+  <dt id="py:function:stat.S_ISBLK"><code class="sig-name">S_ISBLK(mode)</code></dt>
   <dd><p>Return non-zero if the mode is from a block special device file.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:stat.s_isreg"><code class="sig-name">S_ISREG(mode)</code></dt>
+  <dt id="py:function:stat.S_ISREG"><code class="sig-name">S_ISREG(mode)</code></dt>
   <dd><p>Return non-zero if the mode is from a regular file.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:stat.s_isfifo"><code class="sig-name">S_ISFIFO(mode)</code></dt>
+  <dt id="py:function:stat.S_ISFIFO"><code class="sig-name">S_ISFIFO(mode)</code></dt>
   <dd><p>Return non-zero if the mode is from a FIFO (named pipe).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:stat.s_islnk"><code class="sig-name">S_ISLNK(mode)</code></dt>
+  <dt id="py:function:stat.S_ISLNK"><code class="sig-name">S_ISLNK(mode)</code></dt>
   <dd><p>Return non-zero if the mode is from a symbolic link.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:stat.s_issock"><code class="sig-name">S_ISSOCK(mode)</code></dt>
+  <dt id="py:function:stat.S_ISSOCK"><code class="sig-name">S_ISSOCK(mode)</code></dt>
   <dd><p>Return non-zero if the mode is from a socket.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:stat.s_isdoor"><code class="sig-name">S_ISDOOR(mode)</code></dt>
+  <dt id="py:function:stat.S_ISDOOR"><code class="sig-name">S_ISDOOR(mode)</code></dt>
   <dd><p>Return non-zero if the mode is from a door.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -424,7 +424,7 @@ types:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:stat.s_isport"><code class="sig-name">S_ISPORT(mode)</code></dt>
+  <dt id="py:function:stat.S_ISPORT"><code class="sig-name">S_ISPORT(mode)</code></dt>
   <dd><p>Return non-zero if the mode is from an event port.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -432,7 +432,7 @@ types:</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:stat.s_iswht"><code class="sig-name">S_ISWHT(mode)</code></dt>
+  <dt id="py:function:stat.S_ISWHT"><code class="sig-name">S_ISWHT(mode)</code></dt>
   <dd><p>Return non-zero if the mode is from a whiteout.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -442,14 +442,14 @@ types:</p>
 <p>Two additional functions are defined for more general manipulation of the file's
 mode:</p>
 <dl class="py function">
-  <dt id="py:function:stat.s_imode"><code class="sig-name">S_IMODE(mode)</code></dt>
+  <dt id="py:function:stat.S_IMODE"><code class="sig-name">S_IMODE(mode)</code></dt>
   <dd><p>Return the portion of the file's mode that can be set by
 <a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod</code></a>—that is, the file's permission bits, plus the sticky
 bit, set-group-id, and set-user-id bits (on systems that support them).</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:stat.s_ifmt"><code class="sig-name">S_IFMT(mode)</code></dt>
+  <dt id="py:function:stat.S_IFMT"><code class="sig-name">S_IFMT(mode)</code></dt>
   <dd><p>Return the portion of the file's mode that describes the file type (used by the
 <code class="xref py function docutils literal">S_IS*</code> functions above).</p>
 </dd>
@@ -500,60 +500,60 @@ readable string:</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<p>The function supports <a class="reference internal" href="stat.html#py:data:stat.s_ifdoor"><code class="xref py data docutils literal">S_IFDOOR</code></a>, <a class="reference internal" href="stat.html#py:data:stat.s_ifport"><code class="xref py data docutils literal">S_IFPORT</code></a> and
-<a class="reference internal" href="stat.html#py:data:stat.s_ifwht"><code class="xref py data docutils literal">S_IFWHT</code></a>.</p>
+<p>The function supports <a class="reference internal" href="stat.html#py:data:stat.S_IFDOOR"><code class="xref py data docutils literal">S_IFDOOR</code></a>, <a class="reference internal" href="stat.html#py:data:stat.S_IFPORT"><code class="xref py data docutils literal">S_IFPORT</code></a> and
+<a class="reference internal" href="stat.html#py:data:stat.S_IFWHT"><code class="xref py data docutils literal">S_IFWHT</code></a>.</p>
 </div>
 </dd>
 </dl>
 <p>All the variables below are simply symbolic indexes into the 10-tuple returned
 by <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat</code></a>, <a class="reference internal" href="os.html#py:function:os.fstat"><code class="xref py function docutils literal">os.fstat</code></a> or <a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat</code></a>.</p>
 <dl class="py data">
-  <dt id="py:data:stat.st_mode"><code class="sig-name">ST_MODE</code></dt>
+  <dt id="py:data:stat.ST_MODE"><code class="sig-name">ST_MODE</code></dt>
   <dd><p>Inode protection mode.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.st_ino"><code class="sig-name">ST_INO</code></dt>
+  <dt id="py:data:stat.ST_INO"><code class="sig-name">ST_INO</code></dt>
   <dd><p>Inode number.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.st_dev"><code class="sig-name">ST_DEV</code></dt>
+  <dt id="py:data:stat.ST_DEV"><code class="sig-name">ST_DEV</code></dt>
   <dd><p>Device inode resides on.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.st_nlink"><code class="sig-name">ST_NLINK</code></dt>
+  <dt id="py:data:stat.ST_NLINK"><code class="sig-name">ST_NLINK</code></dt>
   <dd><p>Number of links to the inode.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.st_uid"><code class="sig-name">ST_UID</code></dt>
+  <dt id="py:data:stat.ST_UID"><code class="sig-name">ST_UID</code></dt>
   <dd><p>User id of the owner.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.st_gid"><code class="sig-name">ST_GID</code></dt>
+  <dt id="py:data:stat.ST_GID"><code class="sig-name">ST_GID</code></dt>
   <dd><p>Group id of the owner.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.st_size"><code class="sig-name">ST_SIZE</code></dt>
+  <dt id="py:data:stat.ST_SIZE"><code class="sig-name">ST_SIZE</code></dt>
   <dd><p>Size in bytes of a plain file; amount of data waiting on some special files.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.st_atime"><code class="sig-name">ST_ATIME</code></dt>
+  <dt id="py:data:stat.ST_ATIME"><code class="sig-name">ST_ATIME</code></dt>
   <dd><p>Time of last access.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.st_mtime"><code class="sig-name">ST_MTIME</code></dt>
+  <dt id="py:data:stat.ST_MTIME"><code class="sig-name">ST_MTIME</code></dt>
   <dd><p>Time of last modification.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.st_ctime"><code class="sig-name">ST_CTIME</code></dt>
+  <dt id="py:data:stat.ST_CTIME"><code class="sig-name">ST_CTIME</code></dt>
   <dd><p>The "ctime" as reported by the operating system.  On some systems (like Unix) is
 the time of the last metadata change, and, on others (like Windows), is the
 creation time (see platform documentation for details).</p>
@@ -567,45 +567,45 @@ bytes waiting to be read at the time of the call to <a class="reference internal
 for polling one of these special files after a non-blocking open.  The meaning
 of the size field for other character and block devices varies more, depending
 on the implementation of the underlying system call.</p>
-<p>The variables below define the flags used in the <a class="reference internal" href="stat.html#py:data:stat.st_mode"><code class="xref py data docutils literal">ST_MODE</code></a> field.</p>
+<p>The variables below define the flags used in the <a class="reference internal" href="stat.html#py:data:stat.ST_MODE"><code class="xref py data docutils literal">ST_MODE</code></a> field.</p>
 <p>Use of the functions above is more portable than use of the first set of flags:</p>
 <dl class="py data">
-  <dt id="py:data:stat.s_ifsock"><code class="sig-name">S_IFSOCK</code></dt>
+  <dt id="py:data:stat.S_IFSOCK"><code class="sig-name">S_IFSOCK</code></dt>
   <dd><p>Socket.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_iflnk"><code class="sig-name">S_IFLNK</code></dt>
+  <dt id="py:data:stat.S_IFLNK"><code class="sig-name">S_IFLNK</code></dt>
   <dd><p>Symbolic link.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_ifreg"><code class="sig-name">S_IFREG</code></dt>
+  <dt id="py:data:stat.S_IFREG"><code class="sig-name">S_IFREG</code></dt>
   <dd><p>Regular file.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_ifblk"><code class="sig-name">S_IFBLK</code></dt>
+  <dt id="py:data:stat.S_IFBLK"><code class="sig-name">S_IFBLK</code></dt>
   <dd><p>Block device.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_ifdir"><code class="sig-name">S_IFDIR</code></dt>
+  <dt id="py:data:stat.S_IFDIR"><code class="sig-name">S_IFDIR</code></dt>
   <dd><p>Directory.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_ifchr"><code class="sig-name">S_IFCHR</code></dt>
+  <dt id="py:data:stat.S_IFCHR"><code class="sig-name">S_IFCHR</code></dt>
   <dd><p>Character device.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_ififo"><code class="sig-name">S_IFIFO</code></dt>
+  <dt id="py:data:stat.S_IFIFO"><code class="sig-name">S_IFIFO</code></dt>
   <dd><p>FIFO.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_ifdoor"><code class="sig-name">S_IFDOOR</code></dt>
+  <dt id="py:data:stat.S_IFDOOR"><code class="sig-name">S_IFDOOR</code></dt>
   <dd><p>Door.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -613,7 +613,7 @@ on the implementation of the underlying system call.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_ifport"><code class="sig-name">S_IFPORT</code></dt>
+  <dt id="py:data:stat.S_IFPORT"><code class="sig-name">S_IFPORT</code></dt>
   <dd><p>Event port.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -621,7 +621,7 @@ on the implementation of the underlying system call.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_ifwht"><code class="sig-name">S_IFWHT</code></dt>
+  <dt id="py:data:stat.S_IFWHT"><code class="sig-name">S_IFWHT</code></dt>
   <dd><p>Whiteout.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -630,119 +630,119 @@ on the implementation of the underlying system call.</p>
 </dl>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p><a class="reference internal" href="stat.html#py:data:stat.s_ifdoor"><code class="xref py data docutils literal">S_IFDOOR</code></a>, <a class="reference internal" href="stat.html#py:data:stat.s_ifport"><code class="xref py data docutils literal">S_IFPORT</code></a> or <a class="reference internal" href="stat.html#py:data:stat.s_ifwht"><code class="xref py data docutils literal">S_IFWHT</code></a> are defined as
+<p><a class="reference internal" href="stat.html#py:data:stat.S_IFDOOR"><code class="xref py data docutils literal">S_IFDOOR</code></a>, <a class="reference internal" href="stat.html#py:data:stat.S_IFPORT"><code class="xref py data docutils literal">S_IFPORT</code></a> or <a class="reference internal" href="stat.html#py:data:stat.S_IFWHT"><code class="xref py data docutils literal">S_IFWHT</code></a> are defined as
 0 when the platform does not have support for the file types.</p>
 </div>
 <p>The following flags can also be used in the <em>mode</em> argument of <a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod</code></a>:</p>
 <dl class="py data">
-  <dt id="py:data:stat.s_isuid"><code class="sig-name">S_ISUID</code></dt>
+  <dt id="py:data:stat.S_ISUID"><code class="sig-name">S_ISUID</code></dt>
   <dd><p>Set UID bit.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_isgid"><code class="sig-name">S_ISGID</code></dt>
+  <dt id="py:data:stat.S_ISGID"><code class="sig-name">S_ISGID</code></dt>
   <dd><p>Set-group-ID bit.  This bit has several special uses.  For a directory
 it indicates that BSD semantics is to be used for that directory:
 files created there inherit their group ID from the directory, not
 from the effective group ID of the creating process, and directories
-created there will also get the <a class="reference internal" href="stat.html#py:data:stat.s_isgid"><code class="xref py data docutils literal">S_ISGID</code></a> bit set.  For a
-file that does not have the group execution bit (<a class="reference internal" href="stat.html#py:data:stat.s_ixgrp"><code class="xref py data docutils literal">S_IXGRP</code></a>)
+created there will also get the <a class="reference internal" href="stat.html#py:data:stat.S_ISGID"><code class="xref py data docutils literal">S_ISGID</code></a> bit set.  For a
+file that does not have the group execution bit (<a class="reference internal" href="stat.html#py:data:stat.S_IXGRP"><code class="xref py data docutils literal">S_IXGRP</code></a>)
 set, the set-group-ID bit indicates mandatory file/record locking
-(see also <a class="reference internal" href="stat.html#py:data:stat.s_enfmt"><code class="xref py data docutils literal">S_ENFMT</code></a>).</p>
+(see also <a class="reference internal" href="stat.html#py:data:stat.S_ENFMT"><code class="xref py data docutils literal">S_ENFMT</code></a>).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_isvtx"><code class="sig-name">S_ISVTX</code></dt>
+  <dt id="py:data:stat.S_ISVTX"><code class="sig-name">S_ISVTX</code></dt>
   <dd><p>Sticky bit.  When this bit is set on a directory it means that a file
 in that directory can be renamed or deleted only by the owner of the
 file, by the owner of the directory, or by a privileged process.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_irwxu"><code class="sig-name">S_IRWXU</code></dt>
+  <dt id="py:data:stat.S_IRWXU"><code class="sig-name">S_IRWXU</code></dt>
   <dd><p>Mask for file owner permissions.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_irusr"><code class="sig-name">S_IRUSR</code></dt>
+  <dt id="py:data:stat.S_IRUSR"><code class="sig-name">S_IRUSR</code></dt>
   <dd><p>Owner has read permission.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_iwusr"><code class="sig-name">S_IWUSR</code></dt>
+  <dt id="py:data:stat.S_IWUSR"><code class="sig-name">S_IWUSR</code></dt>
   <dd><p>Owner has write permission.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_ixusr"><code class="sig-name">S_IXUSR</code></dt>
+  <dt id="py:data:stat.S_IXUSR"><code class="sig-name">S_IXUSR</code></dt>
   <dd><p>Owner has execute permission.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_irwxg"><code class="sig-name">S_IRWXG</code></dt>
+  <dt id="py:data:stat.S_IRWXG"><code class="sig-name">S_IRWXG</code></dt>
   <dd><p>Mask for group permissions.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_irgrp"><code class="sig-name">S_IRGRP</code></dt>
+  <dt id="py:data:stat.S_IRGRP"><code class="sig-name">S_IRGRP</code></dt>
   <dd><p>Group has read permission.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_iwgrp"><code class="sig-name">S_IWGRP</code></dt>
+  <dt id="py:data:stat.S_IWGRP"><code class="sig-name">S_IWGRP</code></dt>
   <dd><p>Group has write permission.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_ixgrp"><code class="sig-name">S_IXGRP</code></dt>
+  <dt id="py:data:stat.S_IXGRP"><code class="sig-name">S_IXGRP</code></dt>
   <dd><p>Group has execute permission.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_irwxo"><code class="sig-name">S_IRWXO</code></dt>
+  <dt id="py:data:stat.S_IRWXO"><code class="sig-name">S_IRWXO</code></dt>
   <dd><p>Mask for permissions for others (not in group).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_iroth"><code class="sig-name">S_IROTH</code></dt>
+  <dt id="py:data:stat.S_IROTH"><code class="sig-name">S_IROTH</code></dt>
   <dd><p>Others have read permission.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_iwoth"><code class="sig-name">S_IWOTH</code></dt>
+  <dt id="py:data:stat.S_IWOTH"><code class="sig-name">S_IWOTH</code></dt>
   <dd><p>Others have write permission.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_ixoth"><code class="sig-name">S_IXOTH</code></dt>
+  <dt id="py:data:stat.S_IXOTH"><code class="sig-name">S_IXOTH</code></dt>
   <dd><p>Others have execute permission.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_enfmt"><code class="sig-name">S_ENFMT</code></dt>
-  <dd><p>System V file locking enforcement.  This flag is shared with <a class="reference internal" href="stat.html#py:data:stat.s_isgid"><code class="xref py data docutils literal">S_ISGID</code></a>:
+  <dt id="py:data:stat.S_ENFMT"><code class="sig-name">S_ENFMT</code></dt>
+  <dd><p>System V file locking enforcement.  This flag is shared with <a class="reference internal" href="stat.html#py:data:stat.S_ISGID"><code class="xref py data docutils literal">S_ISGID</code></a>:
 file/record locking is enforced on files that do not have the group
-execution bit (<a class="reference internal" href="stat.html#py:data:stat.s_ixgrp"><code class="xref py data docutils literal">S_IXGRP</code></a>) set.</p>
+execution bit (<a class="reference internal" href="stat.html#py:data:stat.S_IXGRP"><code class="xref py data docutils literal">S_IXGRP</code></a>) set.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_iread"><code class="sig-name">S_IREAD</code></dt>
-  <dd><p>Unix V7 synonym for <a class="reference internal" href="stat.html#py:data:stat.s_irusr"><code class="xref py data docutils literal">S_IRUSR</code></a>.</p>
+  <dt id="py:data:stat.S_IREAD"><code class="sig-name">S_IREAD</code></dt>
+  <dd><p>Unix V7 synonym for <a class="reference internal" href="stat.html#py:data:stat.S_IRUSR"><code class="xref py data docutils literal">S_IRUSR</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_iwrite"><code class="sig-name">S_IWRITE</code></dt>
-  <dd><p>Unix V7 synonym for <a class="reference internal" href="stat.html#py:data:stat.s_iwusr"><code class="xref py data docutils literal">S_IWUSR</code></a>.</p>
+  <dt id="py:data:stat.S_IWRITE"><code class="sig-name">S_IWRITE</code></dt>
+  <dd><p>Unix V7 synonym for <a class="reference internal" href="stat.html#py:data:stat.S_IWUSR"><code class="xref py data docutils literal">S_IWUSR</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.s_iexec"><code class="sig-name">S_IEXEC</code></dt>
-  <dd><p>Unix V7 synonym for <a class="reference internal" href="stat.html#py:data:stat.s_ixusr"><code class="xref py data docutils literal">S_IXUSR</code></a>.</p>
+  <dt id="py:data:stat.S_IEXEC"><code class="sig-name">S_IEXEC</code></dt>
+  <dd><p>Unix V7 synonym for <a class="reference internal" href="stat.html#py:data:stat.S_IXUSR"><code class="xref py data docutils literal">S_IXUSR</code></a>.</p>
 </dd>
 </dl>
 <p>The following flags can be used in the <em>flags</em> argument of <a class="reference internal" href="os.html#py:function:os.chflags"><code class="xref py function docutils literal">os.chflags</code></a>:</p>
 <dl class="py data">
-  <dt id="py:data:stat.uf_settable"><code class="sig-name">UF_SETTABLE</code></dt>
+  <dt id="py:data:stat.UF_SETTABLE"><code class="sig-name">UF_SETTABLE</code></dt>
   <dd><p>All user settable flags.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -750,37 +750,37 @@ execution bit (<a class="reference internal" href="stat.html#py:data:stat.s_ixgr
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.uf_nodump"><code class="sig-name">UF_NODUMP</code></dt>
+  <dt id="py:data:stat.UF_NODUMP"><code class="sig-name">UF_NODUMP</code></dt>
   <dd><p>Do not dump the file.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.uf_immutable"><code class="sig-name">UF_IMMUTABLE</code></dt>
+  <dt id="py:data:stat.UF_IMMUTABLE"><code class="sig-name">UF_IMMUTABLE</code></dt>
   <dd><p>The file may not be changed.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.uf_append"><code class="sig-name">UF_APPEND</code></dt>
+  <dt id="py:data:stat.UF_APPEND"><code class="sig-name">UF_APPEND</code></dt>
   <dd><p>The file may only be appended to.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.uf_opaque"><code class="sig-name">UF_OPAQUE</code></dt>
+  <dt id="py:data:stat.UF_OPAQUE"><code class="sig-name">UF_OPAQUE</code></dt>
   <dd><p>The directory is opaque when viewed through a union stack.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.uf_nounlink"><code class="sig-name">UF_NOUNLINK</code></dt>
+  <dt id="py:data:stat.UF_NOUNLINK"><code class="sig-name">UF_NOUNLINK</code></dt>
   <dd><p>The file may not be renamed or deleted.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.uf_compressed"><code class="sig-name">UF_COMPRESSED</code></dt>
+  <dt id="py:data:stat.UF_COMPRESSED"><code class="sig-name">UF_COMPRESSED</code></dt>
   <dd><p>The file is stored compressed (macOS 10.6+).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.uf_tracked"><code class="sig-name">UF_TRACKED</code></dt>
+  <dt id="py:data:stat.UF_TRACKED"><code class="sig-name">UF_TRACKED</code></dt>
   <dd><p>Used for handling document IDs (macOS)</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -788,7 +788,7 @@ execution bit (<a class="reference internal" href="stat.html#py:data:stat.s_ixgr
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.uf_datavault"><code class="sig-name">UF_DATAVAULT</code></dt>
+  <dt id="py:data:stat.UF_DATAVAULT"><code class="sig-name">UF_DATAVAULT</code></dt>
   <dd><p>The file needs an entitlement for reading or writing (macOS 10.13+)</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -796,12 +796,12 @@ execution bit (<a class="reference internal" href="stat.html#py:data:stat.s_ixgr
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.uf_hidden"><code class="sig-name">UF_HIDDEN</code></dt>
+  <dt id="py:data:stat.UF_HIDDEN"><code class="sig-name">UF_HIDDEN</code></dt>
   <dd><p>The file should not be displayed in a GUI (macOS 10.5+).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.sf_settable"><code class="sig-name">SF_SETTABLE</code></dt>
+  <dt id="py:data:stat.SF_SETTABLE"><code class="sig-name">SF_SETTABLE</code></dt>
   <dd><p>All super-user changeable flags</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -809,7 +809,7 @@ execution bit (<a class="reference internal" href="stat.html#py:data:stat.s_ixgr
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.sf_supported"><code class="sig-name">SF_SUPPORTED</code></dt>
+  <dt id="py:data:stat.SF_SUPPORTED"><code class="sig-name">SF_SUPPORTED</code></dt>
   <dd><p>All super-user supported flags</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -821,7 +821,7 @@ execution bit (<a class="reference internal" href="stat.html#py:data:stat.s_ixgr
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.sf_synthetic"><code class="sig-name">SF_SYNTHETIC</code></dt>
+  <dt id="py:data:stat.SF_SYNTHETIC"><code class="sig-name">SF_SYNTHETIC</code></dt>
   <dd><p>All super-user read-only synthetic flags</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -833,22 +833,22 @@ execution bit (<a class="reference internal" href="stat.html#py:data:stat.s_ixgr
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.sf_archived"><code class="sig-name">SF_ARCHIVED</code></dt>
+  <dt id="py:data:stat.SF_ARCHIVED"><code class="sig-name">SF_ARCHIVED</code></dt>
   <dd><p>The file may be archived.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.sf_immutable"><code class="sig-name">SF_IMMUTABLE</code></dt>
+  <dt id="py:data:stat.SF_IMMUTABLE"><code class="sig-name">SF_IMMUTABLE</code></dt>
   <dd><p>The file may not be changed.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.sf_append"><code class="sig-name">SF_APPEND</code></dt>
+  <dt id="py:data:stat.SF_APPEND"><code class="sig-name">SF_APPEND</code></dt>
   <dd><p>The file may only be appended to.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.sf_restricted"><code class="sig-name">SF_RESTRICTED</code></dt>
+  <dt id="py:data:stat.SF_RESTRICTED"><code class="sig-name">SF_RESTRICTED</code></dt>
   <dd><p>The file needs an entitlement to write to (macOS 10.13+)</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -856,17 +856,17 @@ execution bit (<a class="reference internal" href="stat.html#py:data:stat.s_ixgr
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.sf_nounlink"><code class="sig-name">SF_NOUNLINK</code></dt>
+  <dt id="py:data:stat.SF_NOUNLINK"><code class="sig-name">SF_NOUNLINK</code></dt>
   <dd><p>The file may not be renamed or deleted.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.sf_snapshot"><code class="sig-name">SF_SNAPSHOT</code></dt>
+  <dt id="py:data:stat.SF_SNAPSHOT"><code class="sig-name">SF_SNAPSHOT</code></dt>
   <dd><p>The file is a snapshot file.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.sf_firmlink"><code class="sig-name">SF_FIRMLINK</code></dt>
+  <dt id="py:data:stat.SF_FIRMLINK"><code class="sig-name">SF_FIRMLINK</code></dt>
   <dd><p>The file is a firmlink (macOS 10.15+)</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -874,7 +874,7 @@ execution bit (<a class="reference internal" href="stat.html#py:data:stat.s_ixgr
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:stat.sf_dataless"><code class="sig-name">SF_DATALESS</code></dt>
+  <dt id="py:data:stat.SF_DATALESS"><code class="sig-name">SF_DATALESS</code></dt>
   <dd><p>The file is a dataless object (macOS 10.15+)</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -887,23 +887,23 @@ testing bits in the <code>st_file_attributes</code> member returned by <a class=
 See the <a href="https://msdn.microsoft.com/en-us/library/windows/desktop/gg258117.aspx">Windows API documentation</a>
 for more detail on the meaning of these constants.</p>
 <dl class="py data">
-  <dt id="py:data:stat.file_attribute_archive"><code class="sig-name">FILE_ATTRIBUTE_ARCHIVE</code></dt>
-  <dt id="py:data:stat.file_attribute_compressed"><code class="sig-name">FILE_ATTRIBUTE_COMPRESSED</code></dt>
-  <dt id="py:data:stat.file_attribute_device"><code class="sig-name">FILE_ATTRIBUTE_DEVICE</code></dt>
-  <dt id="py:data:stat.file_attribute_directory"><code class="sig-name">FILE_ATTRIBUTE_DIRECTORY</code></dt>
-  <dt id="py:data:stat.file_attribute_encrypted"><code class="sig-name">FILE_ATTRIBUTE_ENCRYPTED</code></dt>
-  <dt id="py:data:stat.file_attribute_hidden"><code class="sig-name">FILE_ATTRIBUTE_HIDDEN</code></dt>
-  <dt id="py:data:stat.file_attribute_integrity_stream"><code class="sig-name">FILE_ATTRIBUTE_INTEGRITY_STREAM</code></dt>
-  <dt id="py:data:stat.file_attribute_normal"><code class="sig-name">FILE_ATTRIBUTE_NORMAL</code></dt>
-  <dt id="py:data:stat.file_attribute_not_content_indexed"><code class="sig-name">FILE_ATTRIBUTE_NOT_CONTENT_INDEXED</code></dt>
-  <dt id="py:data:stat.file_attribute_no_scrub_data"><code class="sig-name">FILE_ATTRIBUTE_NO_SCRUB_DATA</code></dt>
-  <dt id="py:data:stat.file_attribute_offline"><code class="sig-name">FILE_ATTRIBUTE_OFFLINE</code></dt>
-  <dt id="py:data:stat.file_attribute_readonly"><code class="sig-name">FILE_ATTRIBUTE_READONLY</code></dt>
-  <dt id="py:data:stat.file_attribute_reparse_point"><code class="sig-name">FILE_ATTRIBUTE_REPARSE_POINT</code></dt>
-  <dt id="py:data:stat.file_attribute_sparse_file"><code class="sig-name">FILE_ATTRIBUTE_SPARSE_FILE</code></dt>
-  <dt id="py:data:stat.file_attribute_system"><code class="sig-name">FILE_ATTRIBUTE_SYSTEM</code></dt>
-  <dt id="py:data:stat.file_attribute_temporary"><code class="sig-name">FILE_ATTRIBUTE_TEMPORARY</code></dt>
-  <dt id="py:data:stat.file_attribute_virtual"><code class="sig-name">FILE_ATTRIBUTE_VIRTUAL</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_ARCHIVE"><code class="sig-name">FILE_ATTRIBUTE_ARCHIVE</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_COMPRESSED"><code class="sig-name">FILE_ATTRIBUTE_COMPRESSED</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_DEVICE"><code class="sig-name">FILE_ATTRIBUTE_DEVICE</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_DIRECTORY"><code class="sig-name">FILE_ATTRIBUTE_DIRECTORY</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_ENCRYPTED"><code class="sig-name">FILE_ATTRIBUTE_ENCRYPTED</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_HIDDEN"><code class="sig-name">FILE_ATTRIBUTE_HIDDEN</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_INTEGRITY_STREAM"><code class="sig-name">FILE_ATTRIBUTE_INTEGRITY_STREAM</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_NORMAL"><code class="sig-name">FILE_ATTRIBUTE_NORMAL</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_NOT_CONTENT_INDEXED"><code class="sig-name">FILE_ATTRIBUTE_NOT_CONTENT_INDEXED</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_NO_SCRUB_DATA"><code class="sig-name">FILE_ATTRIBUTE_NO_SCRUB_DATA</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_OFFLINE"><code class="sig-name">FILE_ATTRIBUTE_OFFLINE</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_READONLY"><code class="sig-name">FILE_ATTRIBUTE_READONLY</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_REPARSE_POINT"><code class="sig-name">FILE_ATTRIBUTE_REPARSE_POINT</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_SPARSE_FILE"><code class="sig-name">FILE_ATTRIBUTE_SPARSE_FILE</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_SYSTEM"><code class="sig-name">FILE_ATTRIBUTE_SYSTEM</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_TEMPORARY"><code class="sig-name">FILE_ATTRIBUTE_TEMPORARY</code></dt>
+  <dt id="py:data:stat.FILE_ATTRIBUTE_VIRTUAL"><code class="sig-name">FILE_ATTRIBUTE_VIRTUAL</code></dt>
   <dd><div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
@@ -913,9 +913,9 @@ for more detail on the meaning of these constants.</p>
 <code>st_reparse_tag</code> member returned by <a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat</code></a>. These are well-known
 constants, but are not an exhaustive list.</p>
 <dl class="py data">
-  <dt id="py:data:stat.io_reparse_tag_symlink"><code class="sig-name">IO_REPARSE_TAG_SYMLINK</code></dt>
-  <dt id="py:data:stat.io_reparse_tag_mount_point"><code class="sig-name">IO_REPARSE_TAG_MOUNT_POINT</code></dt>
-  <dt id="py:data:stat.io_reparse_tag_appexeclink"><code class="sig-name">IO_REPARSE_TAG_APPEXECLINK</code></dt>
+  <dt id="py:data:stat.IO_REPARSE_TAG_SYMLINK"><code class="sig-name">IO_REPARSE_TAG_SYMLINK</code></dt>
+  <dt id="py:data:stat.IO_REPARSE_TAG_MOUNT_POINT"><code class="sig-name">IO_REPARSE_TAG_MOUNT_POINT</code></dt>
+  <dt id="py:data:stat.IO_REPARSE_TAG_APPEXECLINK"><code class="sig-name">IO_REPARSE_TAG_APPEXECLINK</code></dt>
   <dd><div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>

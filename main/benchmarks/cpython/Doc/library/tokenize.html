@@ -411,8 +411,8 @@ implemented in Python.  The scanner in this module returns comments as tokens
 as well, making it useful for implementing "pretty-printers", including
 colorizers for on-screen displays.</p>
 <p>To simplify token stream handling, all <a href="../reference/lexical_analysis.html#operators">operator</a> and
-<a href="../reference/lexical_analysis.html#delimiters">delimiter</a> tokens and <a class="reference internal" href="constants.html#py:data:ellipsis"><code class="xref py data docutils literal">Ellipsis</code></a> are returned using
-the generic <a class="reference internal" href="token.html#py:data:token.op"><code class="xref py data docutils literal">OP</code></a> token type.  The exact
+<a href="../reference/lexical_analysis.html#delimiters">delimiter</a> tokens and <a class="reference internal" href="constants.html#py:data:Ellipsis"><code class="xref py data docutils literal">Ellipsis</code></a> are returned using
+the generic <a class="reference internal" href="token.html#py:data:token.OP"><code class="xref py data docutils literal">OP</code></a> token type.  The exact
 type can be determined by checking the <code>exact_type</code> property on the
 <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> returned from <a class="reference internal" href="tokenize.html#py:function:tokenize.tokenize"><code class="xref py function docutils literal">tokenize.tokenize</code></a>.</p>
 <div class="admonition warning">
@@ -429,7 +429,7 @@ point.</p>
   <dt id="py:function:tokenize.tokenize"><code class="sig-name">tokenize(readline)</code></dt>
   <dd><p>The <a class="reference internal" href="tokenize.html#py:function:tokenize.tokenize"><code class="xref py function docutils literal">tokenize</code></a> generator requires one argument, <em>readline</em>, which
 must be a callable object which provides the same interface as the
-<a class="reference internal" href="io.html#py:method:io.iobase.readline"><code class="xref py method docutils literal">io.IOBase.readline</code></a> method of file objects.  Each call to the
+<a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">io.IOBase.readline</code></a> method of file objects.  Each call to the
 function should return one line of input as bytes.</p>
 <p>The generator produces 5-tuples with these members: the token type; the
 token string; a 2-tuple <code>(srow, scol)</code> of ints specifying the row and
@@ -441,7 +441,7 @@ with the field names:
 <code>type string start end line</code>.</p>
 <p>The returned <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named tuple</span></a> has an additional property named
 <code>exact_type</code> that contains the exact operator type for
-<a class="reference internal" href="token.html#py:data:token.op"><code class="xref py data docutils literal">OP</code></a> tokens.  For all other token types <code>exact_type</code>
+<a class="reference internal" href="token.html#py:data:token.OP"><code class="xref py data docutils literal">OP</code></a> tokens.  For all other token types <code>exact_type</code>
 equals the named tuple <code>type</code> field.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.1:</span></p>
@@ -462,7 +462,7 @@ UTF-8 BOM or encoding cookie, according to <span class="target" id="index-0"></s
 a single line of input. However, <a class="reference internal" href="tokenize.html#py:function:tokenize.generate_tokens"><code class="xref py function docutils literal">generate_tokens</code></a> expects <em>readline</em>
 to return a str object rather than bytes.</p>
 <p>The result is an iterator yielding named tuples, exactly like
-<a class="reference internal" href="tokenize.html#py:function:tokenize.tokenize"><code class="xref py function docutils literal">tokenize</code></a>. It does not yield an <a class="reference internal" href="token.html#py:data:token.encoding"><code class="xref py data docutils literal">ENCODING</code></a> token.</p>
+<a class="reference internal" href="tokenize.html#py:function:tokenize.tokenize"><code class="xref py function docutils literal">tokenize</code></a>. It does not yield an <a class="reference internal" href="token.html#py:data:token.ENCODING"><code class="xref py data docutils literal">ENCODING</code></a> token.</p>
 </dd>
 </dl>
 <p>All constants from the <a class="reference internal" href="token.html#py:module:token" title="token: Constants representing terminal nodes of the parse tree."><code class="xref py module docutils literal">token</code></a> module are also exported from
@@ -479,7 +479,7 @@ Any additional sequence elements are ignored.</p>
 conversion is lossless and round-trips are assured.  The guarantee applies
 only to the token type and token string as the spacing between tokens
 (column positions) may change.</p>
-<p>It returns bytes, encoded using the <a class="reference internal" href="token.html#py:data:token.encoding"><code class="xref py data docutils literal">ENCODING</code></a> token, which
+<p>It returns bytes, encoded using the <a class="reference internal" href="token.html#py:data:token.ENCODING"><code class="xref py data docutils literal">ENCODING</code></a> token, which
 is the first token sequence output by <a class="reference internal" href="tokenize.html#py:function:tokenize.tokenize"><code class="xref py function docutils literal">tokenize</code></a>. If there is no
 encoding token in the input, it returns a str instead.</p>
 </dd>
@@ -496,7 +496,7 @@ readline, in the same way as the <a class="reference internal" href="tokenize.ht
 in.</p>
 <p>It detects the encoding from the presence of a UTF-8 BOM or an encoding
 cookie as specified in <span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0263/"><strong>PEP 263</strong></a>. If both a BOM and a cookie are present,
-but disagree, a <a class="reference internal" href="exceptions.html#py:exception:syntaxerror"><code class="xref py exception docutils literal">SyntaxError</code></a> will be raised. Note that if the BOM is found,
+but disagree, a <a class="reference internal" href="exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> will be raised. Note that if the BOM is found,
 <code>'utf-8-sig'</code> will be returned as an encoding.</p>
 <p>If no encoding is specified, then the default of <code>'utf-8'</code> will be
 returned.</p>
@@ -514,7 +514,7 @@ returned.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:tokenize.tokenerror"><em class="property">exception</em> <code class="sig-name">TokenError</code></dt>
+  <dt id="py:exception:tokenize.TokenError"><em class="property">exception</em> <code class="sig-name">TokenError</code></dt>
   <dd><p>Raised when either a docstring or expression that may be split over several
 lines is not completed anywhere in the file, for example:</p>
 <div class="highlight hl-code"><pre>

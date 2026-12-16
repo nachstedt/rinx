@@ -385,12 +385,12 @@
 <p>This module allows high-level and efficient I/O multiplexing, built upon the
 <a class="reference internal" href="select.html#py:module:select" title="select: Wait for I/O completion on multiple streams."><code class="xref py module docutils literal">select</code></a> module primitives. Users are encouraged to use this module
 instead, unless they want precise control over the OS-level primitives used.</p>
-<p>It defines a <a class="reference internal" href="selectors.html#py:class:selectors.baseselector"><code class="xref py class docutils literal">BaseSelector</code></a> abstract base class, along with several
-concrete implementations (<a class="reference internal" href="selectors.html#py:class:selectors.kqueueselector"><code class="xref py class docutils literal">KqueueSelector</code></a>, <a class="reference internal" href="selectors.html#py:class:selectors.epollselector"><code class="xref py class docutils literal">EpollSelector</code></a>…),
+<p>It defines a <a class="reference internal" href="selectors.html#py:class:selectors.BaseSelector"><code class="xref py class docutils literal">BaseSelector</code></a> abstract base class, along with several
+concrete implementations (<a class="reference internal" href="selectors.html#py:class:selectors.KqueueSelector"><code class="xref py class docutils literal">KqueueSelector</code></a>, <a class="reference internal" href="selectors.html#py:class:selectors.EpollSelector"><code class="xref py class docutils literal">EpollSelector</code></a>…),
 that can be used to wait for I/O readiness notification on multiple file
 objects. In the following, "file object" refers to any object with a
-<a class="reference internal" href="io.html#py:method:io.iobase.fileno"><code class="xref py method docutils literal">fileno</code></a> method, or a raw file descriptor. See <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>.</p>
-<p><a class="reference internal" href="selectors.html#py:class:selectors.defaultselector"><code class="xref py class docutils literal">DefaultSelector</code></a> is an alias to the most efficient implementation
+<a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> method, or a raw file descriptor. See <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a>.</p>
+<p><a class="reference internal" href="selectors.html#py:class:selectors.DefaultSelector"><code class="xref py class docutils literal">DefaultSelector</code></a> is an alias to the most efficient implementation
 available on the current platform: this should be the default choice for most
 users.</p>
 <div class="admonition note">
@@ -440,7 +440,7 @@ constants below:</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:selectors.event_read"><code class="sig-name">EVENT_READ</code></dt>
+  <dt id="py:data:selectors.EVENT_READ"><code class="sig-name">EVENT_READ</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -449,7 +449,7 @@ constants below:</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:selectors.event_write"><code class="sig-name">EVENT_WRITE</code></dt>
+  <dt id="py:data:selectors.EVENT_WRITE"><code class="sig-name">EVENT_WRITE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -460,28 +460,28 @@ constants below:</p>
 </table>
 </blockquote>
 <dl class="py class">
-  <dt id="py:class:selectors.selectorkey"><em class="property">class</em> <code class="sig-name">SelectorKey</code></dt>
-  <dd><p>A <a class="reference internal" href="selectors.html#py:class:selectors.selectorkey"><code class="xref py class docutils literal">SelectorKey</code></a> is a <a href="#" class="broken-link"><code class="xref py class docutils literal">namedtuple</code></a> used to
+  <dt id="py:class:selectors.SelectorKey"><em class="property">class</em> <code class="sig-name">SelectorKey</code></dt>
+  <dd><p>A <a class="reference internal" href="selectors.html#py:class:selectors.SelectorKey"><code class="xref py class docutils literal">SelectorKey</code></a> is a <a href="#" class="broken-link"><code class="xref py class docutils literal">namedtuple</code></a> used to
 associate a file object to its underlying file descriptor, selected event
-mask and attached data. It is returned by several <a class="reference internal" href="selectors.html#py:class:selectors.baseselector"><code class="xref py class docutils literal">BaseSelector</code></a>
+mask and attached data. It is returned by several <a class="reference internal" href="selectors.html#py:class:selectors.BaseSelector"><code class="xref py class docutils literal">BaseSelector</code></a>
 methods.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:selectors.selectorkey.fileobj"><code class="sig-name">fileobj</code></dt>
+  <dt id="py:attribute:selectors.SelectorKey.fileobj"><code class="sig-name">fileobj</code></dt>
   <dd><p>File object registered.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:selectors.selectorkey.fd"><code class="sig-name">fd</code></dt>
+  <dt id="py:attribute:selectors.SelectorKey.fd"><code class="sig-name">fd</code></dt>
   <dd><p>Underlying file descriptor.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:selectors.selectorkey.events"><code class="sig-name">events</code></dt>
+  <dt id="py:attribute:selectors.SelectorKey.events"><code class="sig-name">events</code></dt>
   <dd><p>Events that must be waited for on this file object.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:selectors.selectorkey.data"><code class="sig-name">data</code></dt>
+  <dt id="py:attribute:selectors.SelectorKey.data"><code class="sig-name">data</code></dt>
   <dd><p>Optional opaque data associated to this file object: for example, this
 could be used to store a per-client session ID.</p>
 </dd>
@@ -489,52 +489,52 @@ could be used to store a per-client session ID.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.baseselector"><em class="property">class</em> <code class="sig-name">BaseSelector</code></dt>
-  <dd><p>A <a class="reference internal" href="selectors.html#py:class:selectors.baseselector"><code class="xref py class docutils literal">BaseSelector</code></a> is used to wait for I/O event readiness on multiple
+  <dt id="py:class:selectors.BaseSelector"><em class="property">class</em> <code class="sig-name">BaseSelector</code></dt>
+  <dd><p>A <a class="reference internal" href="selectors.html#py:class:selectors.BaseSelector"><code class="xref py class docutils literal">BaseSelector</code></a> is used to wait for I/O event readiness on multiple
 file objects. It supports file stream registration, unregistration, and a
 method to wait for I/O events on those streams, with an optional timeout.
 It's an abstract base class, so cannot be instantiated. Use
-<a class="reference internal" href="selectors.html#py:class:selectors.defaultselector"><code class="xref py class docutils literal">DefaultSelector</code></a> instead, or one of <a class="reference internal" href="selectors.html#py:class:selectors.selectselector"><code class="xref py class docutils literal">SelectSelector</code></a>,
-<a class="reference internal" href="selectors.html#py:class:selectors.kqueueselector"><code class="xref py class docutils literal">KqueueSelector</code></a> etc. if you want to specifically use an
+<a class="reference internal" href="selectors.html#py:class:selectors.DefaultSelector"><code class="xref py class docutils literal">DefaultSelector</code></a> instead, or one of <a class="reference internal" href="selectors.html#py:class:selectors.SelectSelector"><code class="xref py class docutils literal">SelectSelector</code></a>,
+<a class="reference internal" href="selectors.html#py:class:selectors.KqueueSelector"><code class="xref py class docutils literal">KqueueSelector</code></a> etc. if you want to specifically use an
 implementation, and your platform supports it.
-<a class="reference internal" href="selectors.html#py:class:selectors.baseselector"><code class="xref py class docutils literal">BaseSelector</code></a> and its concrete implementations support the
+<a class="reference internal" href="selectors.html#py:class:selectors.BaseSelector"><code class="xref py class docutils literal">BaseSelector</code></a> and its concrete implementations support the
 <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a> protocol.</p>
 <dl class="py method">
-  <dt id="py:method:selectors.baseselector.register"><em class="property">abstractmethod</em> <code class="sig-name">register(fileobj, events, data=None)</code></dt>
+  <dt id="py:method:selectors.BaseSelector.register"><em class="property">abstractmethod</em> <code class="sig-name">register(fileobj, events, data=None)</code></dt>
   <dd><p>Register a file object for selection, monitoring it for I/O events.</p>
 <p><em>fileobj</em> is the file object to monitor.  It may either be an integer
 file descriptor or an object with a <code>fileno()</code> method.
 <em>events</em> is a bitwise mask of events to monitor.
 <em>data</em> is an opaque object.</p>
-<p>This returns a new <a class="reference internal" href="selectors.html#py:class:selectors.selectorkey"><code class="xref py class docutils literal">SelectorKey</code></a> instance, or raises a
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> in case of invalid event mask or file descriptor, or
-<a class="reference internal" href="exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a> if the file object is already registered.</p>
+<p>This returns a new <a class="reference internal" href="selectors.html#py:class:selectors.SelectorKey"><code class="xref py class docutils literal">SelectorKey</code></a> instance, or raises a
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> in case of invalid event mask or file descriptor, or
+<a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> if the file object is already registered.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:selectors.baseselector.unregister"><em class="property">abstractmethod</em> <code class="sig-name">unregister(fileobj)</code></dt>
+  <dt id="py:method:selectors.BaseSelector.unregister"><em class="property">abstractmethod</em> <code class="sig-name">unregister(fileobj)</code></dt>
   <dd><p>Unregister a file object from selection, removing it from monitoring. A
 file object shall be unregistered prior to being closed.</p>
 <p><em>fileobj</em> must be a file object previously registered.</p>
-<p>This returns the associated <a class="reference internal" href="selectors.html#py:class:selectors.selectorkey"><code class="xref py class docutils literal">SelectorKey</code></a> instance, or raises a
-<a class="reference internal" href="exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a> if <em>fileobj</em> is not registered.  It will raise
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if <em>fileobj</em> is invalid (e.g. it has no <code>fileno()</code>
+<p>This returns the associated <a class="reference internal" href="selectors.html#py:class:selectors.SelectorKey"><code class="xref py class docutils literal">SelectorKey</code></a> instance, or raises a
+<a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> if <em>fileobj</em> is not registered.  It will raise
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>fileobj</em> is invalid (e.g. it has no <code>fileno()</code>
 method or its <code>fileno()</code> method has an invalid return value).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:selectors.baseselector.modify"><code class="sig-name">modify(fileobj, events, data=None)</code></dt>
+  <dt id="py:method:selectors.BaseSelector.modify"><code class="sig-name">modify(fileobj, events, data=None)</code></dt>
   <dd><p>Change a registered file object's monitored events or attached data.</p>
 <p>This is equivalent to <code>BaseSelector.unregister(fileobj)</code> followed
 by <code>BaseSelector.register(fileobj, events, data)</code>, except that it
 can be implemented more efficiently.</p>
-<p>This returns a new <a class="reference internal" href="selectors.html#py:class:selectors.selectorkey"><code class="xref py class docutils literal">SelectorKey</code></a> instance, or raises a
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> in case of invalid event mask or file descriptor, or
-<a class="reference internal" href="exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a> if the file object is not registered.</p>
+<p>This returns a new <a class="reference internal" href="selectors.html#py:class:selectors.SelectorKey"><code class="xref py class docutils literal">SelectorKey</code></a> instance, or raises a
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> in case of invalid event mask or file descriptor, or
+<a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> if the file object is not registered.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:selectors.baseselector.select"><em class="property">abstractmethod</em> <code class="sig-name">select(timeout=None)</code></dt>
+  <dt id="py:method:selectors.BaseSelector.select"><em class="property">abstractmethod</em> <code class="sig-name">select(timeout=None)</code></dt>
   <dd><p>Wait until some registered file objects become ready, or the timeout
 expires.</p>
 <p>If <code>timeout &gt; 0</code>, this specifies the maximum wait time, in seconds.
@@ -544,7 +544,7 @@ If <em>timeout</em> is <code>None</code>, the call will block until a monitored 
 becomes ready.</p>
 <p>This returns a list of <code>(key, events)</code> tuples, one for each ready file
 object.</p>
-<p><em>key</em> is the <a class="reference internal" href="selectors.html#py:class:selectors.selectorkey"><code class="xref py class docutils literal">SelectorKey</code></a> instance corresponding to a ready file
+<p><em>key</em> is the <a class="reference internal" href="selectors.html#py:class:selectors.SelectorKey"><code class="xref py class docutils literal">SelectorKey</code></a> instance corresponding to a ready file
 object.
 <em>events</em> is a bitmask of events ready on this file object.</p>
 <div class="admonition note">
@@ -563,51 +563,51 @@ of events before the timeout.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:selectors.baseselector.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:selectors.BaseSelector.close"><code class="sig-name">close()</code></dt>
   <dd><p>Close the selector.</p>
 <p>This must be called to make sure that any underlying resource is freed.
 The selector shall not be used once it has been closed.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:selectors.baseselector.get_key"><code class="sig-name">get_key(fileobj)</code></dt>
+  <dt id="py:method:selectors.BaseSelector.get_key"><code class="sig-name">get_key(fileobj)</code></dt>
   <dd><p>Return the key associated with a registered file object.</p>
-<p>This returns the <a class="reference internal" href="selectors.html#py:class:selectors.selectorkey"><code class="xref py class docutils literal">SelectorKey</code></a> instance associated to this file
-object, or raises <a class="reference internal" href="exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a> if the file object is not registered.</p>
+<p>This returns the <a class="reference internal" href="selectors.html#py:class:selectors.SelectorKey"><code class="xref py class docutils literal">SelectorKey</code></a> instance associated to this file
+object, or raises <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> if the file object is not registered.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:selectors.baseselector.get_map"><em class="property">abstractmethod</em> <code class="sig-name">get_map()</code></dt>
+  <dt id="py:method:selectors.BaseSelector.get_map"><em class="property">abstractmethod</em> <code class="sig-name">get_map()</code></dt>
   <dd><p>Return a mapping of file objects to selector keys.</p>
-<p>This returns a <a class="reference internal" href="collections.abc.html#py:class:collections.abc.mapping"><code class="xref py class docutils literal">Mapping</code></a> instance mapping
-registered file objects to their associated <a class="reference internal" href="selectors.html#py:class:selectors.selectorkey"><code class="xref py class docutils literal">SelectorKey</code></a>
+<p>This returns a <a class="reference internal" href="collections.abc.html#py:class:collections.abc.Mapping"><code class="xref py class docutils literal">Mapping</code></a> instance mapping
+registered file objects to their associated <a class="reference internal" href="selectors.html#py:class:selectors.SelectorKey"><code class="xref py class docutils literal">SelectorKey</code></a>
 instance.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.defaultselector"><em class="property">class</em> <code class="sig-name">DefaultSelector()</code></dt>
+  <dt id="py:class:selectors.DefaultSelector"><em class="property">class</em> <code class="sig-name">DefaultSelector()</code></dt>
   <dd><p>The default selector class, using the most efficient implementation
 available on the current platform. This should be the default choice for
 most users.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.selectselector"><em class="property">class</em> <code class="sig-name">SelectSelector()</code></dt>
+  <dt id="py:class:selectors.SelectSelector"><em class="property">class</em> <code class="sig-name">SelectSelector()</code></dt>
   <dd><p><a class="reference internal" href="select.html#py:function:select.select"><code class="xref py function docutils literal">select.select</code></a>-based selector.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.pollselector"><em class="property">class</em> <code class="sig-name">PollSelector()</code></dt>
+  <dt id="py:class:selectors.PollSelector"><em class="property">class</em> <code class="sig-name">PollSelector()</code></dt>
   <dd><p><a class="reference internal" href="select.html#py:function:select.poll"><code class="xref py function docutils literal">select.poll</code></a>-based selector.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.epollselector"><em class="property">class</em> <code class="sig-name">EpollSelector()</code></dt>
+  <dt id="py:class:selectors.EpollSelector"><em class="property">class</em> <code class="sig-name">EpollSelector()</code></dt>
   <dd><p><a class="reference internal" href="select.html#py:function:select.epoll"><code class="xref py function docutils literal">select.epoll</code></a>-based selector.</p>
 <dl class="py method">
-  <dt id="py:method:selectors.epollselector.fileno"><code class="sig-name">fileno()</code></dt>
+  <dt id="py:method:selectors.EpollSelector.fileno"><code class="sig-name">fileno()</code></dt>
   <dd><p>This returns the file descriptor used by the underlying
 <a class="reference internal" href="select.html#py:function:select.epoll"><code class="xref py function docutils literal">select.epoll</code></a> object.</p>
 </dd>
@@ -615,10 +615,10 @@ most users.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.devpollselector"><em class="property">class</em> <code class="sig-name">DevpollSelector()</code></dt>
+  <dt id="py:class:selectors.DevpollSelector"><em class="property">class</em> <code class="sig-name">DevpollSelector()</code></dt>
   <dd><p><a class="reference internal" href="select.html#py:function:select.devpoll"><code class="xref py function docutils literal">select.devpoll</code></a>-based selector.</p>
 <dl class="py method">
-  <dt id="py:method:selectors.devpollselector.fileno"><code class="sig-name">fileno()</code></dt>
+  <dt id="py:method:selectors.DevpollSelector.fileno"><code class="sig-name">fileno()</code></dt>
   <dd><p>This returns the file descriptor used by the underlying
 <a class="reference internal" href="select.html#py:function:select.devpoll"><code class="xref py function docutils literal">select.devpoll</code></a> object.</p>
 </dd>
@@ -629,10 +629,10 @@ most users.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:selectors.kqueueselector"><em class="property">class</em> <code class="sig-name">KqueueSelector()</code></dt>
+  <dt id="py:class:selectors.KqueueSelector"><em class="property">class</em> <code class="sig-name">KqueueSelector()</code></dt>
   <dd><p><a class="reference internal" href="select.html#py:function:select.kqueue"><code class="xref py function docutils literal">select.kqueue</code></a>-based selector.</p>
 <dl class="py method">
-  <dt id="py:method:selectors.kqueueselector.fileno"><code class="sig-name">fileno()</code></dt>
+  <dt id="py:method:selectors.KqueueSelector.fileno"><code class="sig-name">fileno()</code></dt>
   <dd><p>This returns the file descriptor used by the underlying
 <a class="reference internal" href="select.html#py:function:select.kqueue"><code class="xref py function docutils literal">select.kqueue</code></a> object.</p>
 </dd>

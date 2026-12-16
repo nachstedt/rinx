@@ -409,10 +409,10 @@
 <p><strong>Source code:</strong> :source:`Lib/html/parser.py`</p>
 <span id="index-0"></span>
 <hr />
-<p>This module defines a class <a class="reference internal" href="html.parser.html#py:class:html.parser.htmlparser"><code class="xref py class docutils literal">HTMLParser</code></a> which serves as the basis for
+<p>This module defines a class <a class="reference internal" href="html.parser.html#py:class:html.parser.HTMLParser"><code class="xref py class docutils literal">HTMLParser</code></a> which serves as the basis for
 parsing text files formatted in HTML (HyperText Mark-up Language) and XHTML.</p>
 <dl class="py class">
-  <dt id="py:class:html.parser.htmlparser"><em class="property">class</em> <code class="sig-name">HTMLParser(*, convert_charrefs=True, scripting=False)</code></dt>
+  <dt id="py:class:html.parser.HTMLParser"><em class="property">class</em> <code class="sig-name">HTMLParser(*, convert_charrefs=True, scripting=False)</code></dt>
   <dd><p>Create a parser instance able to parse invalid markup.</p>
 <p>If <em>convert_charrefs</em> is true (the default), all character
 references (except the ones in elements like <code>script</code> and <code>style</code>) are
@@ -420,9 +420,9 @@ automatically converted to the corresponding Unicode characters.</p>
 <p>If <em>scripting</em> is false (the default), the content of the <code>noscript</code>
 element is parsed normally; if it's true, it's returned as is without
 being parsed.</p>
-<p>An <a class="reference internal" href="html.parser.html#py:class:html.parser.htmlparser"><code class="xref py class docutils literal">HTMLParser</code></a> instance is fed HTML data and calls handler methods
+<p>An <a class="reference internal" href="html.parser.html#py:class:html.parser.HTMLParser"><code class="xref py class docutils literal">HTMLParser</code></a> instance is fed HTML data and calls handler methods
 when start tags, end tags, text, comments, and other markup elements are
-encountered.  The user should subclass <a class="reference internal" href="html.parser.html#py:class:html.parser.htmlparser"><code class="xref py class docutils literal">HTMLParser</code></a> and override its
+encountered.  The user should subclass <a class="reference internal" href="html.parser.html#py:class:html.parser.HTMLParser"><code class="xref py class docutils literal">HTMLParser</code></a> and override its
 methods to implement the desired behavior.</p>
 <p>This parser does not check that end tags match start tags or call the end-tag
 handler for elements which are closed implicitly by closing an outer element.</p>
@@ -442,7 +442,7 @@ handler for elements which are closed implicitly by closing an outer element.</p
 </dl>
 <h2 id="example-html-parser-application">Example HTML Parser Application</h2>
 <p>As a basic example, below is a simple HTML parser that uses the
-<a class="reference internal" href="html.parser.html#py:class:html.parser.htmlparser"><code class="xref py class docutils literal">HTMLParser</code></a> class to print out start tags, end tags, and data
+<a class="reference internal" href="html.parser.html#py:class:html.parser.HTMLParser"><code class="xref py class docutils literal">HTMLParser</code></a> class to print out start tags, end tags, and data
 as they are encountered:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">html</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">parser</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">HTMLParser</span></span></span>
@@ -474,36 +474,36 @@ Encountered some data  : Parse me!
 Encountered an end tag : h1
 Encountered an end tag : body
 Encountered an end tag : html</pre></div>
-<h2 id="htmlparser-methods"><a class="reference internal" href="html.parser.html#py:class:html.parser.htmlparser"><code class="xref py class docutils literal">HTMLParser</code></a> Methods</h2>
-<p><a class="reference internal" href="html.parser.html#py:class:html.parser.htmlparser"><code class="xref py class docutils literal">HTMLParser</code></a> instances have the following methods:</p>
+<h2 id="htmlparser-methods"><a class="reference internal" href="html.parser.html#py:class:html.parser.HTMLParser"><code class="xref py class docutils literal">HTMLParser</code></a> Methods</h2>
+<p><a class="reference internal" href="html.parser.html#py:class:html.parser.HTMLParser"><code class="xref py class docutils literal">HTMLParser</code></a> instances have the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.feed"><code class="sig-name">HTMLParser.feed(data)</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.feed"><code class="sig-name">HTMLParser.feed(data)</code></dt>
   <dd><p>Feed some text to the parser.  It is processed insofar as it consists of
 complete elements; incomplete data is buffered until more data is fed or
-<a class="reference internal" href="html.parser.html#py:method:html.parser.htmlparser.close"><code class="xref py method docutils literal">close</code></a> is called.  <em>data</em> must be <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.</p>
+<a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.close"><code class="xref py method docutils literal">close</code></a> is called.  <em>data</em> must be <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.close"><code class="sig-name">HTMLParser.close()</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.close"><code class="sig-name">HTMLParser.close()</code></dt>
   <dd><p>Force processing of all buffered data as if it were followed by an end-of-file
 mark.  This method may be redefined by a derived class to define additional
 processing at the end of the input, but the redefined version should always call
-the <a class="reference internal" href="html.parser.html#py:class:html.parser.htmlparser"><code class="xref py class docutils literal">HTMLParser</code></a> base class method <a class="reference internal" href="html.parser.html#py:method:html.parser.htmlparser.close"><code class="xref py method docutils literal">close</code></a>.</p>
+the <a class="reference internal" href="html.parser.html#py:class:html.parser.HTMLParser"><code class="xref py class docutils literal">HTMLParser</code></a> base class method <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.close"><code class="xref py method docutils literal">close</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.reset"><code class="sig-name">HTMLParser.reset()</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.reset"><code class="sig-name">HTMLParser.reset()</code></dt>
   <dd><p>Reset the instance.  Loses all unprocessed data.  This is called implicitly at
 instantiation time.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.getpos"><code class="sig-name">HTMLParser.getpos()</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.getpos"><code class="sig-name">HTMLParser.getpos()</code></dt>
   <dd><p>Return current line number and offset.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.get_starttag_text"><code class="sig-name">HTMLParser.get_starttag_text()</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.get_starttag_text"><code class="sig-name">HTMLParser.get_starttag_text()</code></dt>
   <dd><p>Return the text of the most recently opened start tag.  This should not normally
 be needed for structured processing, but may be useful in dealing with HTML "as
 deployed" or for re-generating input with minimal changes (whitespace between
@@ -512,9 +512,9 @@ attributes can be preserved, etc.).</p>
 </dl>
 <p>The following methods are called when data or markup elements are encountered
 and they are meant to be overridden in a subclass.  The base class
-implementations do nothing (except for <a class="reference internal" href="html.parser.html#py:method:html.parser.htmlparser.handle_startendtag"><code class="xref py method docutils literal">handle_startendtag</code></a>):</p>
+implementations do nothing (except for <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_startendtag"><code class="xref py method docutils literal">handle_startendtag</code></a>):</p>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.handle_starttag"><code class="sig-name">HTMLParser.handle_starttag(tag, attrs)</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.handle_starttag"><code class="sig-name">HTMLParser.handle_starttag(tag, attrs)</code></dt>
   <dd><p>This method is called to handle the start tag of an element (e.g. <code>&lt;div id="main"&gt;</code>).</p>
 <p>The <em>tag</em> argument is the name of the tag converted to lower case. The <em>attrs</em>
 argument is a list of <code>(name, value)</code> pairs containing the attributes found
@@ -528,27 +528,27 @@ values.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.handle_endtag"><code class="sig-name">HTMLParser.handle_endtag(tag)</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.handle_endtag"><code class="sig-name">HTMLParser.handle_endtag(tag)</code></dt>
   <dd><p>This method is called to handle the end tag of an element (e.g. <code>&lt;/div&gt;</code>).</p>
 <p>The <em>tag</em> argument is the name of the tag converted to lower case.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.handle_startendtag"><code class="sig-name">HTMLParser.handle_startendtag(tag, attrs)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="html.parser.html#py:method:html.parser.htmlparser.handle_starttag"><code class="xref py method docutils literal">handle_starttag</code></a>, but called when the parser encounters an
+  <dt id="py:method:html.parser.HTMLParser.handle_startendtag"><code class="sig-name">HTMLParser.handle_startendtag(tag, attrs)</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_starttag"><code class="xref py method docutils literal">handle_starttag</code></a>, but called when the parser encounters an
 XHTML-style empty tag (<code>&lt;img ... /&gt;</code>).  This method may be overridden by
 subclasses which require this particular lexical information; the default
-implementation simply calls <a class="reference internal" href="html.parser.html#py:method:html.parser.htmlparser.handle_starttag"><code class="xref py method docutils literal">handle_starttag</code></a> and <a class="reference internal" href="html.parser.html#py:method:html.parser.htmlparser.handle_endtag"><code class="xref py method docutils literal">handle_endtag</code></a>.</p>
+implementation simply calls <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_starttag"><code class="xref py method docutils literal">handle_starttag</code></a> and <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_endtag"><code class="xref py method docutils literal">handle_endtag</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.handle_data"><code class="sig-name">HTMLParser.handle_data(data)</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.handle_data"><code class="sig-name">HTMLParser.handle_data(data)</code></dt>
   <dd><p>This method is called to process arbitrary data (e.g. text nodes and the
 content of elements like <code>script</code> and <code>style</code>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.handle_entityref"><code class="sig-name">HTMLParser.handle_entityref(name)</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.handle_entityref"><code class="sig-name">HTMLParser.handle_entityref(name)</code></dt>
   <dd><p>This method is called to process a named character reference of the form
 <code>&amp;name;</code> (e.g. <code>&amp;gt;</code>), where <em>name</em> is a general entity reference
 (e.g. <code>'gt'</code>).
@@ -556,7 +556,7 @@ This method is only called if <em>convert_charrefs</em> is false.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.handle_charref"><code class="sig-name">HTMLParser.handle_charref(name)</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.handle_charref"><code class="sig-name">HTMLParser.handle_charref(name)</code></dt>
   <dd><p>This method is called to process decimal and hexadecimal numeric character
 references of the form :samp:`&amp;#{NNN};` and :samp:`&amp;#x{NNN};`.  For example, the decimal
 equivalent for <code>&amp;gt;</code> is <code>&amp;#62;</code>, whereas the hexadecimal is <code>&amp;#x3E;</code>;
@@ -565,7 +565,7 @@ This method is only called if <em>convert_charrefs</em> is false.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.handle_comment"><code class="sig-name">HTMLParser.handle_comment(data)</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.handle_comment"><code class="sig-name">HTMLParser.handle_comment(data)</code></dt>
   <dd><p>This method is called when a comment is encountered (e.g. <code>&lt;!--comment--&gt;</code>).</p>
 <p>For example, the comment <code>&lt;!-- comment --&gt;</code> will cause this method to be
 called with the argument <code>' comment '</code>.</p>
@@ -575,7 +575,7 @@ this method will receive <code>'[if IE 9]&gt;IE9-specific content&lt;![endif]'</
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.handle_decl"><code class="sig-name">HTMLParser.handle_decl(decl)</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.handle_decl"><code class="sig-name">HTMLParser.handle_decl(decl)</code></dt>
   <dd><p>This method is called to handle an HTML doctype declaration (e.g.
 <code>&lt;!DOCTYPE html&gt;</code>).</p>
 <p>The <em>decl</em> parameter will be the entire contents of the declaration inside
@@ -583,7 +583,7 @@ the <code>&lt;!...&gt;</code> markup (e.g. <code>'DOCTYPE html'</code>).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.handle_pi"><code class="sig-name">HTMLParser.handle_pi(data)</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.handle_pi"><code class="sig-name">HTMLParser.handle_pi(data)</code></dt>
   <dd><p>Method called when a processing instruction is encountered.  The <em>data</em>
 parameter will contain the entire processing instruction. For example, for the
 processing instruction <code>&lt;?proc color='red'&gt;</code>, this method would be called as
@@ -591,14 +591,14 @@ processing instruction <code>&lt;?proc color='red'&gt;</code>, this method would
 class; the base class implementation does nothing.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The <a class="reference internal" href="html.parser.html#py:class:html.parser.htmlparser"><code class="xref py class docutils literal">HTMLParser</code></a> class uses the SGML syntactic rules for processing
+<p>The <a class="reference internal" href="html.parser.html#py:class:html.parser.HTMLParser"><code class="xref py class docutils literal">HTMLParser</code></a> class uses the SGML syntactic rules for processing
 instructions.  An XHTML processing instruction using the trailing <code>'?'</code> will
 cause the <code>'?'</code> to be included in <em>data</em>.</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:html.parser.htmlparser.unknown_decl"><code class="sig-name">HTMLParser.unknown_decl(data)</code></dt>
+  <dt id="py:method:html.parser.HTMLParser.unknown_decl"><code class="sig-name">HTMLParser.unknown_decl(data)</code></dt>
   <dd><p>This method is called when an unrecognized declaration is read by the parser.</p>
 <p>The <em>data</em> parameter will be the entire contents of the declaration inside
 the <code>&lt;![...]&gt;</code> markup.  It is sometimes useful to be overridden by a
@@ -692,8 +692,8 @@ Data     : &gt;&gt;&gt;
 Named ent: &gt;
 Num ent  : &gt;
 Num ent  : &gt;</pre></div>
-<p>Feeding incomplete chunks to <a class="reference internal" href="html.parser.html#py:method:html.parser.htmlparser.feed"><code class="xref py method docutils literal">feed</code></a> works, but
-<a class="reference internal" href="html.parser.html#py:method:html.parser.htmlparser.handle_data"><code class="xref py method docutils literal">handle_data</code></a> might be called more than once
+<p>Feeding incomplete chunks to <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.feed"><code class="xref py method docutils literal">feed</code></a> works, but
+<a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_data"><code class="xref py method docutils literal">handle_data</code></a> might be called more than once
 if <em>convert_charrefs</em> is false:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; for chunk in ['&lt;sp', 'an&gt;buff', 'ered', ' text&lt;/s', 'pan&gt;']:

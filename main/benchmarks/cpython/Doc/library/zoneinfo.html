@@ -454,7 +454,7 @@ first-party :pypi:`tzdata` package available on PyPI.</p>
 <dl>
 <dt>Module: <a class="reference internal" href="datetime.html#py:module:datetime" title="datetime: Basic date and time types."><code class="xref py module docutils literal">datetime</code></a></dt>
 <dd><p>Provides the <a class="reference internal" href="datetime.html#py:class:datetime.time"><code class="xref py class docutils literal">time</code></a> and <a class="reference internal" href="datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime</code></a>
-types with which the <a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.zoneinfo"><code class="xref py class docutils literal">ZoneInfo</code></a> class is designed to be used.</p>
+types with which the <a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.ZoneInfo"><code class="xref py class docutils literal">ZoneInfo</code></a> class is designed to be used.</p>
 </dd>
 <dt>Package :pypi:`tzdata`</dt>
 <dd><p>First-party package maintained by the CPython core developers to supply
@@ -470,7 +470,7 @@ time zone data via PyPI.</p>
    :ref:`wasm-availability` for more information.</pre>
 </div>
 <h2 id="using-zoneinfo">Using <code>ZoneInfo</code></h2>
-<p><a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.zoneinfo"><code class="xref py class docutils literal">ZoneInfo</code></a> is a concrete implementation of the <a class="reference internal" href="datetime.html#py:class:datetime.tzinfo"><code class="xref py class docutils literal">datetime.tzinfo</code></a>
+<p><a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.ZoneInfo"><code class="xref py class docutils literal">ZoneInfo</code></a> is a concrete implementation of the <a class="reference internal" href="datetime.html#py:class:datetime.tzinfo"><code class="xref py class docutils literal">datetime.tzinfo</code></a>
 abstract base class, and is intended to be attached to <code>tzinfo</code>, either via
 the constructor, the <a class="reference internal" href="datetime.html#py:method:datetime.datetime.replace"><code class="xref py method docutils literal">datetime.replace</code></a>
 method or <a class="reference internal" href="datetime.html#py:method:datetime.datetime.astimezone"><code class="xref py method docutils literal">datetime.astimezone</code></a>:</p>
@@ -529,19 +529,19 @@ first-party PyPI package :pypi:`tzdata`, if available. Some systems, including
 notably Windows systems, do not have an IANA database available, and so for
 projects targeting cross-platform compatibility that require time zone data, it
 is recommended to declare a dependency on tzdata. If neither system data nor
-tzdata are available, all calls to <a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.zoneinfo"><code class="xref py class docutils literal">ZoneInfo</code></a> will raise
-<a class="reference internal" href="zoneinfo.html#py:exception:zoneinfo.zoneinfonotfounderror"><code class="xref py exception docutils literal">ZoneInfoNotFoundError</code></a>.</p>
+tzdata are available, all calls to <a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.ZoneInfo"><code class="xref py class docutils literal">ZoneInfo</code></a> will raise
+<a class="reference internal" href="zoneinfo.html#py:exception:zoneinfo.ZoneInfoNotFoundError"><code class="xref py exception docutils literal">ZoneInfoNotFoundError</code></a>.</p>
 <a id="zoneinfo_data_configuration"></a>
 <h3 id="configuring-the-data-sources">Configuring the data sources</h3>
 <p>When <code>ZoneInfo(key)</code> is called, the constructor first searches the
-directories specified in <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.tzpath"><code class="xref py data docutils literal">TZPATH</code></a> for a file matching <code>key</code>, and on
+directories specified in <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a> for a file matching <code>key</code>, and on
 failure looks for a match in the tzdata package. This behavior can be
 configured in three ways:</p>
 <ol class="arabic period">
-<li><p>The default <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.tzpath"><code class="xref py data docutils literal">TZPATH</code></a> when not otherwise specified can be configured at
+<li><p>The default <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a> when not otherwise specified can be configured at
 <a href="zoneinfo.html#zoneinfo_data_compile_time_config">compile time</a>.</p>
 </li>
-<li><p><a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.tzpath"><code class="xref py data docutils literal">TZPATH</code></a> can be configured using <a href="zoneinfo.html#zoneinfo_data_environment_var">an environment variable</a>.</p>
+<li><p><a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a> can be configured using <a href="zoneinfo.html#zoneinfo_data_environment_var">an environment variable</a>.</p>
 </li>
 <li><p>At <a href="zoneinfo.html#zoneinfo_data_runtime_config">runtime</a>, the search path can be
 manipulated using the <a class="reference internal" href="zoneinfo.html#py:function:zoneinfo.reset_tzpath"><code class="xref py function docutils literal">reset_tzpath</code></a> function.</p>
@@ -549,7 +549,7 @@ manipulated using the <a class="reference internal" href="zoneinfo.html#py:funct
 </ol>
 <a id="zoneinfo_data_compile_time_config"></a>
 <h4 id="compile-time-configuration">Compile-time configuration</h4>
-<p>The default <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.tzpath"><code class="xref py data docutils literal">TZPATH</code></a> includes several common deployment locations for the
+<p>The default <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a> includes several common deployment locations for the
 time zone database (except on Windows, where there are no "well-known"
 locations for time zone data). On POSIX systems, downstream distributors and
 those building Python from source who know where their system
@@ -561,7 +561,7 @@ flag --with-tzpath</code></a>), which should be a string delimited by
 <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_var"><code class="xref py function docutils literal">sysconfig.get_config_var</code></a>.</p>
 <a id="zoneinfo_data_environment_var"></a>
 <h4 id="environment-configuration">Environment configuration</h4>
-<p>When initializing <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.tzpath"><code class="xref py data docutils literal">TZPATH</code></a> (either at import time or whenever
+<p>When initializing <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a> (either at import time or whenever
 <a class="reference internal" href="zoneinfo.html#py:function:zoneinfo.reset_tzpath"><code class="xref py function docutils literal">reset_tzpath</code></a> is called with no arguments), the <code>zoneinfo</code> module will
 use the environment variable <code>PYTHONTZPATH</code>, if it exists, to set the search
 path.</p>
@@ -587,11 +587,11 @@ though it is reasonable to use it in test functions that require the use of a
 specific time zone path (or require disabling access to the system time zones).</p>
 <h2 id="the-zoneinfo-class">The <code>ZoneInfo</code> class</h2>
 <dl class="py class">
-  <dt id="py:class:zoneinfo.zoneinfo"><em class="property">class</em> <code class="sig-name">ZoneInfo(key)</code></dt>
+  <dt id="py:class:zoneinfo.ZoneInfo"><em class="property">class</em> <code class="sig-name">ZoneInfo(key)</code></dt>
   <dd><p>A concrete <a class="reference internal" href="datetime.html#py:class:datetime.tzinfo"><code class="xref py class docutils literal">datetime.tzinfo</code></a> subclass that represents an IANA time
 zone specified by the string <code>key</code>. Calls to the primary constructor will
 always return objects that compare identically; put another way, barring
-cache invalidation via <a class="reference internal" href="zoneinfo.html#py:method:zoneinfo.zoneinfo.clear_cache"><code class="xref py method docutils literal">ZoneInfo.clear_cache</code></a>, for all values of
+cache invalidation via <a class="reference internal" href="zoneinfo.html#py:method:zoneinfo.ZoneInfo.clear_cache"><code class="xref py method docutils literal">ZoneInfo.clear_cache</code></a>, for all values of
 <code>key</code>, the following assertion will always be true:</p>
 <div class="highlight-python notranslate">
 <div class="highlight hl-code"><pre>
@@ -600,17 +600,17 @@ cache invalidation via <a class="reference internal" href="zoneinfo.html#py:meth
 <span class="hl-source hl-python"><span class="hl-keyword hl-control hl-flow hl-assert hl-python">assert</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">b</span></span></span></pre></div>
 </div>
 <p><code>key</code> must be in the form of a relative, normalized POSIX path, with no
-up-level references. The constructor will raise <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if a
+up-level references. The constructor will raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if a
 non-conforming key is passed.</p>
 <p>If no file matching <code>key</code> is found, the constructor will raise
-<a class="reference internal" href="zoneinfo.html#py:exception:zoneinfo.zoneinfonotfounderror"><code class="xref py exception docutils literal">ZoneInfoNotFoundError</code></a>.</p>
+<a class="reference internal" href="zoneinfo.html#py:exception:zoneinfo.ZoneInfoNotFoundError"><code class="xref py exception docutils literal">ZoneInfoNotFoundError</code></a>.</p>
 </dd>
 </dl>
 <p>The <code>ZoneInfo</code> class has two alternate constructors:</p>
 <dl class="py method">
-  <dt id="py:method:zoneinfo.zoneinfo.from_file"><em class="property">classmethod</em> <code class="sig-name">ZoneInfo.from_file(file_obj, /, key=None)</code></dt>
+  <dt id="py:method:zoneinfo.ZoneInfo.from_file"><em class="property">classmethod</em> <code class="sig-name">ZoneInfo.from_file(file_obj, /, key=None)</code></dt>
   <dd><p>Constructs a <code>ZoneInfo</code> object from a file-like object returning bytes
-(e.g. a file opened in binary mode or an <a class="reference internal" href="io.html#py:class:io.bytesio"><code class="xref py class docutils literal">io.BytesIO</code></a> object).
+(e.g. a file opened in binary mode or an <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">io.BytesIO</code></a> object).
 Unlike the primary constructor, this always constructs a new object.</p>
 <p>The <code>key</code> parameter sets the name of the zone for the purposes of
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__str__"><code class="xref py method docutils literal">__str__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__repr__"><code class="xref py method docutils literal">__repr__</code></a>.</p>
@@ -618,7 +618,7 @@ Unlike the primary constructor, this always constructs a new object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:zoneinfo.zoneinfo.no_cache"><em class="property">classmethod</em> <code class="sig-name">ZoneInfo.no_cache(key)</code></dt>
+  <dt id="py:method:zoneinfo.ZoneInfo.no_cache"><em class="property">classmethod</em> <code class="sig-name">ZoneInfo.no_cache(key)</code></dt>
   <dd><p>An alternate constructor that bypasses the constructor's cache. It is
 identical to the primary constructor, but returns a new object on each
 call. This is most likely to be useful for testing or demonstration
@@ -635,7 +635,7 @@ surprising ways, only use it if you know that you need to.</p>
 </dl>
 <p>The following class methods are also available:</p>
 <dl class="py method">
-  <dt id="py:method:zoneinfo.zoneinfo.clear_cache"><em class="property">classmethod</em> <code class="sig-name">ZoneInfo.clear_cache(*, only_keys=None)</code></dt>
+  <dt id="py:method:zoneinfo.ZoneInfo.clear_cache"><em class="property">classmethod</em> <code class="sig-name">ZoneInfo.clear_cache(*, only_keys=None)</code></dt>
   <dd><p>A method for invalidating the cache on the <code>ZoneInfo</code> class. If no
 arguments are passed, all caches are invalidated and the next call to
 the primary constructor for each key will return a new instance.</p>
@@ -653,7 +653,7 @@ need to.</p>
 </dl>
 <p>The class has one attribute:</p>
 <dl class="py attribute">
-  <dt id="py:attribute:zoneinfo.zoneinfo.key"><code class="sig-name">ZoneInfo.key</code></dt>
+  <dt id="py:attribute:zoneinfo.ZoneInfo.key"><code class="sig-name">ZoneInfo.key</code></dt>
   <dd><p>This is a read-only <a class="reference internal" href="../glossary.html#term-attribute"><span class="xref std std-term">attribute</span></a> that returns the value of <code>key</code>
 passed to the constructor, which should be a lookup key in the IANA time
 zone database (e.g. <code>America/New_York</code>, <code>Europe/Paris</code> or
@@ -672,7 +672,7 @@ more user-friendly strings from these keys.</p>
 </dl>
 <h3 id="string-representations">String representations</h3>
 <p>The string representation returned when calling <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> on a
-<a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.zoneinfo"><code class="xref py class docutils literal">ZoneInfo</code></a> object defaults to using the <a class="reference internal" href="zoneinfo.html#py:attribute:zoneinfo.zoneinfo.key"><code class="xref py attribute docutils literal">ZoneInfo.key</code></a> attribute (see
+<a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.ZoneInfo"><code class="xref py class docutils literal">ZoneInfo</code></a> object defaults to using the <a class="reference internal" href="zoneinfo.html#py:attribute:zoneinfo.ZoneInfo.key"><code class="xref py attribute docutils literal">ZoneInfo.key</code></a> attribute (see
 the note on usage in the attribute documentation):</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">zone</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ZoneInfo</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Pacific/Kwajalein<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -755,26 +755,26 @@ read the "magic string" at the beginning.</p>
 <p>These values are not designed to be exposed to end-users; for user
 facing elements, applications should use something like CLDR (the
 Unicode Common Locale Data Repository) to get more user-friendly
-strings. See also the cautionary note on <a class="reference internal" href="zoneinfo.html#py:attribute:zoneinfo.zoneinfo.key"><code class="xref py attribute docutils literal">ZoneInfo.key</code></a>.</p>
+strings. See also the cautionary note on <a class="reference internal" href="zoneinfo.html#py:attribute:zoneinfo.ZoneInfo.key"><code class="xref py attribute docutils literal">ZoneInfo.key</code></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:zoneinfo.reset_tzpath"><code class="sig-name">reset_tzpath(to=None)</code></dt>
-  <dd><p>Sets or resets the time zone search path (<a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.tzpath"><code class="xref py data docutils literal">TZPATH</code></a>) for the module.
-When called with no arguments, <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.tzpath"><code class="xref py data docutils literal">TZPATH</code></a> is set to the default value.</p>
-<p>Calling <code>reset_tzpath</code> will not invalidate the <a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.zoneinfo"><code class="xref py class docutils literal">ZoneInfo</code></a> cache,
+  <dd><p>Sets or resets the time zone search path (<a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a>) for the module.
+When called with no arguments, <a class="reference internal" href="zoneinfo.html#py:data:zoneinfo.TZPATH"><code class="xref py data docutils literal">TZPATH</code></a> is set to the default value.</p>
+<p>Calling <code>reset_tzpath</code> will not invalidate the <a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.ZoneInfo"><code class="xref py class docutils literal">ZoneInfo</code></a> cache,
 and so calls to the primary <code>ZoneInfo</code> constructor will only use the new
 <code>TZPATH</code> in the case of a cache miss.</p>
 <p>The <code>to</code> parameter must be a <a class="reference internal" href="../glossary.html#term-sequence"><span class="xref std std-term">sequence</span></a> of strings or
-<a class="reference internal" href="os.html#py:class:os.pathlike"><code class="xref py class docutils literal">os.PathLike</code></a> and not a string, all of which must be absolute paths.
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> will be raised if something other than an absolute path
+<a class="reference internal" href="os.html#py:class:os.PathLike"><code class="xref py class docutils literal">os.PathLike</code></a> and not a string, all of which must be absolute paths.
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> will be raised if something other than an absolute path
 is passed.</p>
 </dd>
 </dl>
 <h2 id="globals">Globals</h2>
 <dl class="py data">
-  <dt id="py:data:zoneinfo.tzpath"><code class="sig-name">TZPATH</code></dt>
+  <dt id="py:data:zoneinfo.TZPATH"><code class="sig-name">TZPATH</code></dt>
   <dd><p>A read-only sequence representing the time zone search path – when
 constructing a <code>ZoneInfo</code> from a key, the key is joined to each entry in
 the <code>TZPATH</code>, and the first file found is used.</p>
@@ -790,14 +790,14 @@ assigning a long-lived variable to <code>zoneinfo.TZPATH</code>.</p>
 </dl>
 <h2 id="exceptions-and-warnings">Exceptions and warnings</h2>
 <dl class="py exception">
-  <dt id="py:exception:zoneinfo.zoneinfonotfounderror"><em class="property">exception</em> <code class="sig-name">ZoneInfoNotFoundError</code></dt>
-  <dd><p>Raised when construction of a <a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.zoneinfo"><code class="xref py class docutils literal">ZoneInfo</code></a> object fails because the
+  <dt id="py:exception:zoneinfo.ZoneInfoNotFoundError"><em class="property">exception</em> <code class="sig-name">ZoneInfoNotFoundError</code></dt>
+  <dd><p>Raised when construction of a <a class="reference internal" href="zoneinfo.html#py:class:zoneinfo.ZoneInfo"><code class="xref py class docutils literal">ZoneInfo</code></a> object fails because the
 specified key could not be found on the system. This is a subclass of
-<a class="reference internal" href="exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a>.</p>
+<a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:zoneinfo.invalidtzpathwarning"><em class="property">exception</em> <code class="sig-name">InvalidTZPathWarning</code></dt>
+  <dt id="py:exception:zoneinfo.InvalidTZPathWarning"><em class="property">exception</em> <code class="sig-name">InvalidTZPathWarning</code></dt>
   <dd><p>Raised when :envvar:`PYTHONTZPATH` contains an invalid component that will
 be filtered out, such as a relative path.</p>
 </dd>

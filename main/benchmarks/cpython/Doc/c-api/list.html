@@ -270,80 +270,80 @@
 <h1 id="list-objects">List Objects</h1>
 <span id="index-0"></span>
 <dl class="c type">
-  <dt id="c:type:pylistobject"><code class="sig-name">PyListObject</code></dt>
-  <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:pyobject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python list object.</p>
+  <dt id="c:type:PyListObject"><code class="sig-name">PyListObject</code></dt>
+  <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents a Python list object.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pylist_type"><code class="sig-name">PyTypeObject PyList_Type</code></dt>
-  <dd><p>This instance of <a class="reference internal" href="type.html#c:type:pytypeobject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python list type.
+  <dt id="c:member:PyList_Type"><code class="sig-name">PyTypeObject PyList_Type</code></dt>
+  <dd><p>This instance of <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> represents the Python list type.
 This is the same object as <a class="reference internal" href="../library/stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_check"><code class="sig-name">int PyList_Check(PyObject *p)</code></dt>
+  <dt id="c:function:PyList_Check"><code class="sig-name">int PyList_Check(PyObject *p)</code></dt>
   <dd><p>Return true if <em>p</em> is a list object or an instance of a subtype of the list
 type.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_checkexact"><code class="sig-name">int PyList_CheckExact(PyObject *p)</code></dt>
+  <dt id="c:function:PyList_CheckExact"><code class="sig-name">int PyList_CheckExact(PyObject *p)</code></dt>
   <dd><p>Return true if <em>p</em> is a list object, but not an instance of a subtype of
 the list type.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_new"><code class="sig-name">PyObject* PyList_New(Py_ssize_t len)</code></dt>
+  <dt id="c:function:PyList_New"><code class="sig-name">PyObject* PyList_New(Py_ssize_t len)</code></dt>
   <dd><p>Return a new list of length <em>len</em> on success, or <code>NULL</code> on failure.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If <em>len</em> is greater than zero, the returned list object's items are
 set to <code>NULL</code>. Thus you cannot use abstract API functions such as
-<a class="reference internal" href="sequence.html#c:function:pysequence_setitem"><code class="xref c function docutils literal">PySequence_SetItem</code></a> or expose the object to Python code before
-setting all items to a real object with <a class="reference internal" href="list.html#c:function:pylist_setitem"><code class="xref c function docutils literal">PyList_SetItem</code></a> or
-<a class="reference internal" href="list.html#c:function:pylist_set_item"><code class="xref c function docutils literal">PyList_SET_ITEM()</code></a>. The following APIs are safe APIs before
-the list is fully initialized: <a class="reference internal" href="list.html#c:function:pylist_setitem"><code class="xref c function docutils literal">PyList_SetItem()</code></a> and <a class="reference internal" href="list.html#c:function:pylist_set_item"><code class="xref c function docutils literal">PyList_SET_ITEM()</code></a>.</p>
+<a class="reference internal" href="sequence.html#c:function:PySequence_SetItem"><code class="xref c function docutils literal">PySequence_SetItem</code></a> or expose the object to Python code before
+setting all items to a real object with <a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem</code></a> or
+<a class="reference internal" href="list.html#c:function:PyList_SET_ITEM"><code class="xref c function docutils literal">PyList_SET_ITEM()</code></a>. The following APIs are safe APIs before
+the list is fully initialized: <a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem()</code></a> and <a class="reference internal" href="list.html#c:function:PyList_SET_ITEM"><code class="xref c function docutils literal">PyList_SET_ITEM()</code></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_size"><code class="sig-name">Py_ssize_t PyList_Size(PyObject *list)</code></dt>
+  <dt id="c:function:PyList_Size"><code class="sig-name">Py_ssize_t PyList_Size(PyObject *list)</code></dt>
   <dd><span id="index-1"></span>
 <p>Return the length of the list object in <em>list</em>; this is equivalent to
 <code>len(list)</code> on a list object.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_get_size"><code class="sig-name">Py_ssize_t PyList_GET_SIZE(PyObject *list)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="list.html#c:function:pylist_size"><code class="xref c function docutils literal">PyList_Size</code></a>, but without error checking.</p>
+  <dt id="c:function:PyList_GET_SIZE"><code class="sig-name">Py_ssize_t PyList_GET_SIZE(PyObject *list)</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="list.html#c:function:PyList_Size"><code class="xref c function docutils literal">PyList_Size</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_getitemref"><code class="sig-name">PyObject* PyList_GetItemRef(PyObject *list, Py_ssize_t index)</code></dt>
+  <dt id="c:function:PyList_GetItemRef"><code class="sig-name">PyObject* PyList_GetItemRef(PyObject *list, Py_ssize_t index)</code></dt>
   <dd><p>Return the object at position <em>index</em> in the list pointed to by <em>list</em>.  The
 position must be non-negative; indexing from the end of the list is not
 supported.  If <em>index</em> is out of bounds (<code class="code">&lt;0 or &gt;=len(list)</code>),
-return <code>NULL</code> and set an <a class="reference internal" href="../library/exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a> exception.</p>
+return <code>NULL</code> and set an <a class="reference internal" href="../library/exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> exception.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_getitem"><code class="sig-name">PyObject* PyList_GetItem(PyObject *list, Py_ssize_t index)</code></dt>
-  <dd><p>Like <a class="reference internal" href="list.html#c:function:pylist_getitemref"><code class="xref c function docutils literal">PyList_GetItemRef</code></a>, but returns a
+  <dt id="c:function:PyList_GetItem"><code class="sig-name">PyObject* PyList_GetItem(PyObject *list, Py_ssize_t index)</code></dt>
+  <dd><p>Like <a class="reference internal" href="list.html#c:function:PyList_GetItemRef"><code class="xref c function docutils literal">PyList_GetItemRef</code></a>, but returns a
 <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed reference</span></a> instead of a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_get_item"><code class="sig-name">PyObject* PyList_GET_ITEM(PyObject *list, Py_ssize_t i)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="list.html#c:function:pylist_getitem"><code class="xref c function docutils literal">PyList_GetItem</code></a>, but without error checking.</p>
+  <dt id="c:function:PyList_GET_ITEM"><code class="sig-name">PyObject* PyList_GET_ITEM(PyObject *list, Py_ssize_t i)</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem</code></a>, but without error checking.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_setitem"><code class="sig-name">int PyList_SetItem(PyObject *list, Py_ssize_t index, PyObject *item)</code></dt>
+  <dt id="c:function:PyList_SetItem"><code class="sig-name">int PyList_SetItem(PyObject *list, Py_ssize_t index, PyObject *item)</code></dt>
   <dd><p>Set the item at index <em>index</em> in list to <em>item</em>.  Return <code>0</code> on success.
-If <em>index</em> is out of bounds, return <code>-1</code> and set an <a class="reference internal" href="../library/exceptions.html#py:exception:indexerror"><code class="xref py exception docutils literal">IndexError</code></a>
+If <em>index</em> is out of bounds, return <code>-1</code> and set an <a class="reference internal" href="../library/exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a>
 exception.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -353,43 +353,43 @@ an item already in the list at the affected position.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_set_item"><code class="sig-name">void PyList_SET_ITEM(PyObject *list, Py_ssize_t i, PyObject *o)</code></dt>
-  <dd><p>Macro form of <a class="reference internal" href="list.html#c:function:pylist_setitem"><code class="xref c function docutils literal">PyList_SetItem</code></a> without error checking. This is
+  <dt id="c:function:PyList_SET_ITEM"><code class="sig-name">void PyList_SET_ITEM(PyObject *list, Py_ssize_t i, PyObject *o)</code></dt>
+  <dd><p>Macro form of <a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem</code></a> without error checking. This is
 normally only used to fill in new lists where there is no previous content.</p>
 <p>Bounds checking is performed as an assertion if Python is built in
 <a href="../using/configure.html#debug-build">debug mode</a> or <a class="reference internal" href="../using/configure.html#std:cmdoption:--with-assertions"><code class="xref std cmdoption docutils literal">with assertions</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This macro "steals" a reference to <em>item</em>, and, unlike
-<a class="reference internal" href="list.html#c:function:pylist_setitem"><code class="xref c function docutils literal">PyList_SetItem</code></a>, does <em>not</em> discard a reference to any item that
+<a class="reference internal" href="list.html#c:function:PyList_SetItem"><code class="xref c function docutils literal">PyList_SetItem</code></a>, does <em>not</em> discard a reference to any item that
 is being replaced; any reference in <em>list</em> at position <em>i</em> will be
 leaked.</p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_insert"><code class="sig-name">int PyList_Insert(PyObject *list, Py_ssize_t index, PyObject *item)</code></dt>
+  <dt id="c:function:PyList_Insert"><code class="sig-name">int PyList_Insert(PyObject *list, Py_ssize_t index, PyObject *item)</code></dt>
   <dd><p>Insert the item <em>item</em> into list <em>list</em> in front of index <em>index</em>.  Return
 <code>0</code> if successful; return <code>-1</code> and set an exception if unsuccessful.
 Analogous to <code>list.insert(index, item)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_append"><code class="sig-name">int PyList_Append(PyObject *list, PyObject *item)</code></dt>
+  <dt id="c:function:PyList_Append"><code class="sig-name">int PyList_Append(PyObject *list, PyObject *item)</code></dt>
   <dd><p>Append the object <em>item</em> at the end of list <em>list</em>. Return <code>0</code> if
 successful; return <code>-1</code> and set an exception if unsuccessful.  Analogous
 to <code>list.append(item)</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_getslice"><code class="sig-name">PyObject* PyList_GetSlice(PyObject *list, Py_ssize_t low, Py_ssize_t high)</code></dt>
+  <dt id="c:function:PyList_GetSlice"><code class="sig-name">PyObject* PyList_GetSlice(PyObject *list, Py_ssize_t low, Py_ssize_t high)</code></dt>
   <dd><p>Return a list of the objects in <em>list</em> containing the objects <em>between</em> <em>low</em>
 and <em>high</em>.  Return <code>NULL</code> and set an exception if unsuccessful.  Analogous
 to <code>list[low:high]</code>.  Indexing from the end of the list is not supported.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_setslice"><code class="sig-name">int PyList_SetSlice(PyObject *list, Py_ssize_t low, Py_ssize_t high, PyObject *itemlist)</code></dt>
+  <dt id="c:function:PyList_SetSlice"><code class="sig-name">int PyList_SetSlice(PyObject *list, Py_ssize_t low, Py_ssize_t high, PyObject *itemlist)</code></dt>
   <dd><p>Set the slice of <em>list</em> between <em>low</em> and <em>high</em> to the contents of
 <em>itemlist</em>.  Analogous to <code>list[low:high] = itemlist</code>. The <em>itemlist</em> may
 be <code>NULL</code>, indicating the assignment of an empty list (slice deletion).
@@ -398,7 +398,7 @@ list is not supported.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_extend"><code class="sig-name">int PyList_Extend(PyObject *list, PyObject *iterable)</code></dt>
+  <dt id="c:function:PyList_Extend"><code class="sig-name">int PyList_Extend(PyObject *list, PyObject *iterable)</code></dt>
   <dd><p>Extend <em>list</em> with the contents of <em>iterable</em>.  This is the same as
 <code>PyList_SetSlice(list, PY_SSIZE_T_MAX, PY_SSIZE_T_MAX, iterable)</code>
 and analogous to <code>list.extend(iterable)</code> or <code>list += iterable</code>.</p>
@@ -410,7 +410,7 @@ object. Return 0 on success.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_clear"><code class="sig-name">int PyList_Clear(PyObject *list)</code></dt>
+  <dt id="c:function:PyList_Clear"><code class="sig-name">int PyList_Clear(PyObject *list)</code></dt>
   <dd><p>Remove all items from <em>list</em>.  This is the same as
 <code>PyList_SetSlice(list, 0, PY_SSIZE_T_MAX, NULL)</code> and analogous to
 <code>list.clear()</code> or <code>del list[:]</code>.</p>
@@ -422,19 +422,19 @@ object.  Return 0 on success.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_sort"><code class="sig-name">int PyList_Sort(PyObject *list)</code></dt>
+  <dt id="c:function:PyList_Sort"><code class="sig-name">int PyList_Sort(PyObject *list)</code></dt>
   <dd><p>Sort the items of <em>list</em> in place.  Return <code>0</code> on success, <code>-1</code> on
 failure.  This is equivalent to <code>list.sort()</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_reverse"><code class="sig-name">int PyList_Reverse(PyObject *list)</code></dt>
+  <dt id="c:function:PyList_Reverse"><code class="sig-name">int PyList_Reverse(PyObject *list)</code></dt>
   <dd><p>Reverse the items of <em>list</em> in place.  Return <code>0</code> on success, <code>-1</code> on
 failure.  This is the equivalent of <code>list.reverse()</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pylist_astuple"><code class="sig-name">PyObject* PyList_AsTuple(PyObject *list)</code></dt>
+  <dt id="c:function:PyList_AsTuple"><code class="sig-name">PyObject* PyList_AsTuple(PyObject *list)</code></dt>
   <dd><span id="index-2"></span>
 <p>Return a new tuple object containing the contents of <em>list</em>; equivalent to
 <code>tuple(list)</code>.</p>

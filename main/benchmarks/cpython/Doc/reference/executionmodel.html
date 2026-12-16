@@ -280,11 +280,11 @@ for the name.</p>
 scope.  The set of all such scopes visible to a code block is called the block's
 :dfn:`environment`.</p>
 <span id="index-9"></span>
-<p>When a name is not found at all, a <a class="reference internal" href="../library/exceptions.html#py:exception:nameerror"><code class="xref py exception docutils literal">NameError</code></a> exception is raised.
+<p>When a name is not found at all, a <a class="reference internal" href="../library/exceptions.html#py:exception:NameError"><code class="xref py exception docutils literal">NameError</code></a> exception is raised.
 If the current scope is a function scope, and the name refers to a local
 variable that has not yet been bound to a value at the point where the name is
-used, an <a class="reference internal" href="../library/exceptions.html#py:exception:unboundlocalerror"><code class="xref py exception docutils literal">UnboundLocalError</code></a> exception is raised.
-<a class="reference internal" href="../library/exceptions.html#py:exception:unboundlocalerror"><code class="xref py exception docutils literal">UnboundLocalError</code></a> is a subclass of <a class="reference internal" href="../library/exceptions.html#py:exception:nameerror"><code class="xref py exception docutils literal">NameError</code></a>.</p>
+used, an <a class="reference internal" href="../library/exceptions.html#py:exception:UnboundLocalError"><code class="xref py exception docutils literal">UnboundLocalError</code></a> exception is raised.
+<a class="reference internal" href="../library/exceptions.html#py:exception:UnboundLocalError"><code class="xref py exception docutils literal">UnboundLocalError</code></a> is a subclass of <a class="reference internal" href="../library/exceptions.html#py:exception:NameError"><code class="xref py exception docutils literal">NameError</code></a>.</p>
 <p>If a name binding operation occurs anywhere within a code block, all uses of the
 name within the block are treated as references to the current block.  This can
 lead to errors when a name is used within a block before it is bound.  This rule
@@ -307,7 +307,7 @@ in the same block.  If the nearest enclosing scope for a free variable contains
 a global statement, the free variable is treated as a global.</p>
 <p>The :keyword:`nonlocal` statement causes corresponding names to refer
 to previously bound variables in the nearest enclosing function scope.
-<a class="reference internal" href="../library/exceptions.html#py:exception:syntaxerror"><code class="xref py exception docutils literal">SyntaxError</code></a> is raised at compile time if the given name does not
+<a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> is raised at compile time if the given name does not
 exist in any enclosing function scope. <a href="compound_stmts.html#type-params">Type parameters</a>
 cannot be rebound with the :keyword:`!nonlocal` statement.</p>
 <span id="index-10"></span>
@@ -502,7 +502,7 @@ re-entering the offending piece of code from the top).</p>
 <span id="index-15"></span>
 <p>When an exception is not handled at all, the interpreter terminates execution of
 the program, or returns to its interactive main loop.  In either case, it prints
-a stack traceback, except when the exception is <a class="reference internal" href="../library/exceptions.html#py:exception:systemexit"><code class="xref py exception docutils literal">SystemExit</code></a>.</p>
+a stack traceback, except when the exception is <a class="reference internal" href="../library/exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a>.</p>
 <p>Exceptions are identified by class instances.  The :keyword:`except` clause is
 selected depending on the class of the instance: it must reference the class of
 the instance or a <a class="reference internal" href="../glossary.html#term-abstract-base-class"><span class="xref std std-term">non-virtual base class</span></a> thereof.

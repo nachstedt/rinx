@@ -110,12 +110,12 @@
 <li><p>The import system:</p>
 <ul>
 <li><p>Setting <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__cached__"><code class="xref py attribute docutils literal">__cached__</code></a> on a module while
-failing to set <a class="reference internal" href="../library/importlib.html#py:attribute:importlib.machinery.modulespec.cached"><code class="xref py attribute docutils literal">__spec__.cached</code></a>
+failing to set <a class="reference internal" href="../library/importlib.html#py:attribute:importlib.machinery.ModuleSpec.cached"><code class="xref py attribute docutils literal">__spec__.cached</code></a>
 is deprecated. In Python 3.15, <code class="xref py attribute docutils literal">__cached__</code> will cease to be set or
 take into consideration by the import system or standard library. (97879)</p>
 </li>
 <li><p>Setting <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__package__"><code class="xref py attribute docutils literal">__package__</code></a> on a module while
-failing to set <a class="reference internal" href="../library/importlib.html#py:attribute:importlib.machinery.modulespec.parent"><code class="xref py attribute docutils literal">__spec__.parent</code></a>
+failing to set <a class="reference internal" href="../library/importlib.html#py:attribute:importlib.machinery.ModuleSpec.parent"><code class="xref py attribute docutils literal">__spec__.parent</code></a>
 is deprecated. In Python 3.15, <code class="xref py attribute docutils literal">__package__</code> will cease to be set or
 take into consideration by the import system or standard library. (97879)</p>
 </li>
@@ -130,7 +130,7 @@ has been deprecated since Python 3.13.</p>
 </li>
 <li><p><a class="reference internal" href="../library/http.server.html#py:module:http.server" title="http.server: HTTP server and request handlers."><code class="xref py module docutils literal">http.server</code></a>:</p>
 <ul>
-<li><p>The obsolete and rarely used <a class="reference internal" href="../library/http.server.html#py:class:http.server.cgihttprequesthandler"><code class="xref py class docutils literal">CGIHTTPRequestHandler</code></a>
+<li><p>The obsolete and rarely used <a class="reference internal" href="../library/http.server.html#py:class:http.server.CGIHTTPRequestHandler"><code class="xref py class docutils literal">CGIHTTPRequestHandler</code></a>
 has been deprecated since Python 3.13.
 No direct replacement exists.
 <em>Anything</em> is better than CGI to interface
@@ -161,7 +161,7 @@ and <a class="reference internal" href="../library/locale.html#py:function:local
 </li>
 <li><p><a class="reference internal" href="../library/pathlib.html#py:module:pathlib" title="pathlib: Object-oriented filesystem paths"><code class="xref py module docutils literal">pathlib</code></a>:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/pathlib.html#py:method:pathlib.purepath.is_reserved"><code class="xref py method docutils literal">PurePath.is_reserved</code></a>
+<li><p><a class="reference internal" href="../library/pathlib.html#py:method:pathlib.PurePath.is_reserved"><code class="xref py method docutils literal">PurePath.is_reserved</code></a>
 has been deprecated since Python 3.13.
 Use <a class="reference internal" href="../library/os.path.html#py:function:os.path.isreserved"><code class="xref py function docutils literal">os.path.isreserved</code></a> to detect reserved paths on Windows.</p>
 </li>
@@ -194,10 +194,10 @@ ignoring every argument.</p>
 </li>
 <li><p><a class="reference internal" href="../library/types.html#py:module:types" title="types: Names for built-in types."><code class="xref py module docutils literal">types</code></a>:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/types.html#py:class:types.codetype"><code class="xref py class docutils literal">types.CodeType</code></a>: Accessing <a class="reference internal" href="../reference/datamodel.html#py:attribute:codeobject.co_lnotab"><code class="xref py attribute docutils literal">co_lnotab</code></a> was
+<li><p><a class="reference internal" href="../library/types.html#py:class:types.CodeType"><code class="xref py class docutils literal">types.CodeType</code></a>: Accessing <a class="reference internal" href="../reference/datamodel.html#py:attribute:codeobject.co_lnotab"><code class="xref py attribute docutils literal">co_lnotab</code></a> was
 deprecated in <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0626/"><strong>PEP 626</strong></a>
 since 3.10 and was planned to be removed in 3.12,
-but it only got a proper <a class="reference internal" href="../library/exceptions.html#py:exception:deprecationwarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> in 3.12.
+but it only got a proper <a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> in 3.12.
 May be removed in 3.15.
 (Contributed by Nikita Sobolev in 101866.)</p>
 </li>
@@ -206,12 +206,12 @@ May be removed in 3.15.
 <li><p><a class="reference internal" href="../library/typing.html#py:module:typing" title="typing: Support for type hints (see :pep:`484`)."><code class="xref py module docutils literal">typing</code></a>:</p>
 <ul>
 <li><p>The undocumented keyword argument syntax for creating
-<a class="reference internal" href="../library/typing.html#py:class:typing.namedtuple"><code class="xref py class docutils literal">NamedTuple</code></a> classes
+<a class="reference internal" href="../library/typing.html#py:class:typing.NamedTuple"><code class="xref py class docutils literal">NamedTuple</code></a> classes
 (for example, <code>Point = NamedTuple("Point", x=int, y=int)</code>)
 has been deprecated since Python 3.13.
 Use the class-based syntax or the functional syntax instead.</p>
 </li>
-<li><p>When using the functional syntax of <a class="reference internal" href="../library/typing.html#py:class:typing.typeddict"><code class="xref py class docutils literal">TypedDict</code></a>s, failing
+<li><p>When using the functional syntax of <a class="reference internal" href="../library/typing.html#py:class:typing.TypedDict"><code class="xref py class docutils literal">TypedDict</code></a>s, failing
 to pass a value to the <em>fields</em> parameter (<code>TD = TypedDict("TD")</code>) or
 passing <code>None</code> (<code>TD = TypedDict("TD", None)</code>) has been deprecated
 since Python 3.13.
@@ -227,9 +227,9 @@ it has yet to be supported by any major type checker.</p>
 </li>
 <li><p><a class="reference internal" href="../library/wave.html#py:module:wave" title="wave: Provide an interface to the WAV sound format."><code class="xref py module docutils literal">wave</code></a>:</p>
 <ul>
-<li><p>The <a class="reference internal" href="../library/wave.html#py:method:wave.wave_read.getmark"><code class="xref py method docutils literal">getmark</code></a>, <code class="xref py method docutils literal">setmark</code>,
-and <a class="reference internal" href="../library/wave.html#py:method:wave.wave_read.getmarkers"><code class="xref py method docutils literal">getmarkers</code></a> methods of
-the <a class="reference internal" href="../library/wave.html#py:class:wave.wave_read"><code class="xref py class docutils literal">Wave_read</code></a> and <a class="reference internal" href="../library/wave.html#py:class:wave.wave_write"><code class="xref py class docutils literal">Wave_write</code></a> classes
+<li><p>The <a class="reference internal" href="../library/wave.html#py:method:wave.Wave_read.getmark"><code class="xref py method docutils literal">getmark</code></a>, <code class="xref py method docutils literal">setmark</code>,
+and <a class="reference internal" href="../library/wave.html#py:method:wave.Wave_read.getmarkers"><code class="xref py method docutils literal">getmarkers</code></a> methods of
+the <a class="reference internal" href="../library/wave.html#py:class:wave.Wave_read"><code class="xref py class docutils literal">Wave_read</code></a> and <a class="reference internal" href="../library/wave.html#py:class:wave.Wave_write"><code class="xref py class docutils literal">Wave_write</code></a> classes
 have been deprecated since Python 3.13.</p>
 </li>
 </ul>

@@ -427,8 +427,8 @@ repetitions only when the command-line interface is used.  In the
 <p>The module defines three convenience functions and a public class:</p>
 <dl class="py function">
   <dt id="py:function:timeit.timeit"><code class="sig-name">timeit(stmt='pass', setup='pass', timer=&lt;default timer&gt;, number=1000000, globals=None)</code></dt>
-  <dd><p>Create a <a class="reference internal" href="timeit.html#py:class:timeit.timer"><code class="xref py class docutils literal">Timer</code></a> instance with the given statement, <em>setup</em> code and
-<em>timer</em> function and run its <a class="reference internal" href="timeit.html#py:method:timeit.timer.timeit"><code class="xref py method docutils literal">timeit</code></a> method with <em>number</em> executions.
+  <dd><p>Create a <a class="reference internal" href="timeit.html#py:class:timeit.Timer"><code class="xref py class docutils literal">Timer</code></a> instance with the given statement, <em>setup</em> code and
+<em>timer</em> function and run its <a class="reference internal" href="timeit.html#py:method:timeit.Timer.timeit"><code class="xref py method docutils literal">timeit</code></a> method with <em>number</em> executions.
 The optional <em>globals</em> argument specifies a namespace in which to execute the
 code.</p>
 <div class="versionchanged">
@@ -439,8 +439,8 @@ code.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:timeit.repeat"><code class="sig-name">repeat(stmt='pass', setup='pass', timer=&lt;default timer&gt;, repeat=5, number=1000000, globals=None)</code></dt>
-  <dd><p>Create a <a class="reference internal" href="timeit.html#py:class:timeit.timer"><code class="xref py class docutils literal">Timer</code></a> instance with the given statement, <em>setup</em> code and
-<em>timer</em> function and run its <a class="reference internal" href="timeit.html#py:method:timeit.timer.repeat"><code class="xref py method docutils literal">repeat</code></a> method with the given <em>repeat</em>
+  <dd><p>Create a <a class="reference internal" href="timeit.html#py:class:timeit.Timer"><code class="xref py class docutils literal">Timer</code></a> instance with the given statement, <em>setup</em> code and
+<em>timer</em> function and run its <a class="reference internal" href="timeit.html#py:method:timeit.Timer.repeat"><code class="xref py method docutils literal">repeat</code></a> method with the given <em>repeat</em>
 count and <em>number</em> executions.  The optional <em>globals</em> argument specifies a
 namespace in which to execute the code.</p>
 <div class="versionchanged">
@@ -464,7 +464,7 @@ An alternative, time.perf_counter_ns, returns integer nanoseconds.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:timeit.timer"><em class="property">class</em> <code class="sig-name">Timer(stmt='pass', setup='pass', timer=&lt;timer function&gt;, globals=None)</code></dt>
+  <dt id="py:class:timeit.Timer"><em class="property">class</em> <code class="sig-name">Timer(stmt='pass', setup='pass', timer=&lt;timer function&gt;, globals=None)</code></dt>
   <dd><p>Class for timing execution speed of small code snippets.</p>
 <p>The constructor takes a statement to be timed, an additional statement used
 for setup, and a timer function.  Both statements default to <code>'pass'</code>;
@@ -473,20 +473,20 @@ the timer function is platform-dependent (see the module doc string).
 or newlines, as long as they don't contain multi-line string literals.  The
 statement will by default be executed within timeit's namespace; this behavior
 can be controlled by passing a namespace to <em>globals</em>.</p>
-<p>To measure the execution time of the first statement, use the <a class="reference internal" href="timeit.html#py:method:timeit.timer.timeit"><code class="xref py method docutils literal">timeit</code></a>
-method.  The <a class="reference internal" href="timeit.html#py:method:timeit.timer.repeat"><code class="xref py method docutils literal">repeat</code></a> and <a class="reference internal" href="timeit.html#py:method:timeit.timer.autorange"><code class="xref py method docutils literal">autorange</code></a> methods are convenience
-methods to call <a class="reference internal" href="timeit.html#py:method:timeit.timer.timeit"><code class="xref py method docutils literal">timeit</code></a> multiple times.</p>
+<p>To measure the execution time of the first statement, use the <a class="reference internal" href="timeit.html#py:method:timeit.Timer.timeit"><code class="xref py method docutils literal">timeit</code></a>
+method.  The <a class="reference internal" href="timeit.html#py:method:timeit.Timer.repeat"><code class="xref py method docutils literal">repeat</code></a> and <a class="reference internal" href="timeit.html#py:method:timeit.Timer.autorange"><code class="xref py method docutils literal">autorange</code></a> methods are convenience
+methods to call <a class="reference internal" href="timeit.html#py:method:timeit.Timer.timeit"><code class="xref py method docutils literal">timeit</code></a> multiple times.</p>
 <p>The execution time of <em>setup</em> is excluded from the overall timed execution run.</p>
 <p>The <em>stmt</em> and <em>setup</em> parameters can also take objects that are callable
 without arguments.  This will embed calls to them in a timer function that
-will then be executed by <a class="reference internal" href="timeit.html#py:method:timeit.timer.timeit"><code class="xref py method docutils literal">timeit</code></a>.  Note that the timing overhead is a
+will then be executed by <a class="reference internal" href="timeit.html#py:method:timeit.Timer.timeit"><code class="xref py method docutils literal">timeit</code></a>.  Note that the timing overhead is a
 little larger in this case because of the extra function calls.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>The optional <em>globals</em> parameter was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:timeit.timer.timeit"><code class="sig-name">Timer.timeit(number=1000000)</code></dt>
+  <dt id="py:method:timeit.Timer.timeit"><code class="sig-name">Timer.timeit(number=1000000)</code></dt>
   <dd><p>Time <em>number</em> executions of the main statement.  This executes the setup
 statement once, and then returns the time it takes to execute the main
 statement a number of times.  The default timer returns seconds as a float.
@@ -495,7 +495,7 @@ million.  The main statement, the setup statement and the timer function
 to be used are passed to the constructor.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>By default, <a class="reference internal" href="timeit.html#py:method:timeit.timer.timeit"><code class="xref py method docutils literal">timeit</code></a> temporarily turns off <a class="reference internal" href="../glossary.html#term-garbage-collection"><span class="xref std std-term">garbage
+<p>By default, <a class="reference internal" href="timeit.html#py:method:timeit.Timer.timeit"><code class="xref py method docutils literal">timeit</code></a> temporarily turns off <a class="reference internal" href="../glossary.html#term-garbage-collection"><span class="xref std std-term">garbage
 collection</span></a> during the timing.  The advantage of this approach is that
 it makes independent timings more comparable.  The disadvantage is
 that GC may be an important component of the performance of the
@@ -507,12 +507,12 @@ statement in the <em>setup</em> string.  For example:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:timeit.timer.autorange"><code class="sig-name">Timer.autorange(callback=None)</code></dt>
-  <dd><p>Automatically determine how many times to call <a class="reference internal" href="timeit.html#py:method:timeit.timer.timeit"><code class="xref py method docutils literal">timeit</code></a>.</p>
-<p>This is a convenience function that calls <a class="reference internal" href="timeit.html#py:method:timeit.timer.timeit"><code class="xref py method docutils literal">timeit</code></a> repeatedly
+  <dt id="py:method:timeit.Timer.autorange"><code class="sig-name">Timer.autorange(callback=None)</code></dt>
+  <dd><p>Automatically determine how many times to call <a class="reference internal" href="timeit.html#py:method:timeit.Timer.timeit"><code class="xref py method docutils literal">timeit</code></a>.</p>
+<p>This is a convenience function that calls <a class="reference internal" href="timeit.html#py:method:timeit.Timer.timeit"><code class="xref py method docutils literal">timeit</code></a> repeatedly
 so that the total time &gt;= 0.2 second, returning the eventual
 (number of loops, time taken for that number of loops). It calls
-<a class="reference internal" href="timeit.html#py:method:timeit.timer.timeit"><code class="xref py method docutils literal">timeit</code></a> with increasing numbers from the sequence 1, 2, 5,
+<a class="reference internal" href="timeit.html#py:method:timeit.Timer.timeit"><code class="xref py method docutils literal">timeit</code></a> with increasing numbers from the sequence 1, 2, 5,
 10, 20, 50, … until the time taken is at least 0.2 seconds.</p>
 <p>If <em>callback</em> is given and is not <code>None</code>, it will be called after
 each trial with two arguments: <code>callback(number, time_taken)</code>.</p>
@@ -522,12 +522,12 @@ each trial with two arguments: <code>callback(number, time_taken)</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:timeit.timer.repeat"><code class="sig-name">Timer.repeat(repeat=5, number=1000000)</code></dt>
-  <dd><p>Call <a class="reference internal" href="timeit.html#py:method:timeit.timer.timeit"><code class="xref py method docutils literal">timeit</code></a> a few times.</p>
-<p>This is a convenience function that calls the <a class="reference internal" href="timeit.html#py:method:timeit.timer.timeit"><code class="xref py method docutils literal">timeit</code></a> repeatedly,
+  <dt id="py:method:timeit.Timer.repeat"><code class="sig-name">Timer.repeat(repeat=5, number=1000000)</code></dt>
+  <dd><p>Call <a class="reference internal" href="timeit.html#py:method:timeit.Timer.timeit"><code class="xref py method docutils literal">timeit</code></a> a few times.</p>
+<p>This is a convenience function that calls the <a class="reference internal" href="timeit.html#py:method:timeit.Timer.timeit"><code class="xref py method docutils literal">timeit</code></a> repeatedly,
 returning a list of results.  The first argument specifies how many times
-to call <a class="reference internal" href="timeit.html#py:method:timeit.timer.timeit"><code class="xref py method docutils literal">timeit</code></a>.  The second argument specifies the <em>number</em>
-argument for <a class="reference internal" href="timeit.html#py:method:timeit.timer.timeit"><code class="xref py method docutils literal">timeit</code></a>.</p>
+to call <a class="reference internal" href="timeit.html#py:method:timeit.Timer.timeit"><code class="xref py method docutils literal">timeit</code></a>.  The second argument specifies the <em>number</em>
+argument for <a class="reference internal" href="timeit.html#py:method:timeit.Timer.timeit"><code class="xref py method docutils literal">timeit</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>It's tempting to calculate mean and standard deviation from the result
@@ -547,7 +547,7 @@ vector and apply common sense rather than statistics.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:timeit.timer.print_exc"><code class="sig-name">Timer.print_exc(file=None)</code></dt>
+  <dt id="py:method:timeit.Timer.print_exc"><code class="sig-name">Timer.print_exc(file=None)</code></dt>
   <dd><p>Helper to print a traceback from the timed code.</p>
 <p>Typical use:</p>
 <div class="highlight hl-code"><pre>
@@ -654,7 +654,7 @@ took divided by the loop count.</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>41440500499993504</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">timeit</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">timeit</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">text.find(char)<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">setup</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">text = &quot;sample string&quot;; char = &quot;g&quot;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">1<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>7246671520006203</span></span></pre></div>
-<p>The same can be done using the <a class="reference internal" href="timeit.html#py:class:timeit.timer"><code class="xref py class docutils literal">Timer</code></a> class and its methods:</p>
+<p>The same can be done using the <a class="reference internal" href="timeit.html#py:class:timeit.Timer"><code class="xref py class docutils literal">Timer</code></a> class and its methods:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">timeit</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">t</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">timeit</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Timer</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">char in text<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">setup</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">text = &quot;sample string&quot;; char = &quot;g&quot;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>

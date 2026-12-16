@@ -393,12 +393,12 @@ threading API built on top of this module.</p>
   <dd><p>Raised on thread-specific errors.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>This is now a synonym of the built-in <a class="reference internal" href="exceptions.html#py:exception:runtimeerror"><code class="xref py exception docutils literal">RuntimeError</code></a>.</p>
+<p>This is now a synonym of the built-in <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:_thread.locktype"><code class="sig-name">LockType</code></dt>
+  <dt id="py:data:_thread.LockType"><code class="sig-name">LockType</code></dt>
   <dd><p>This is the type of lock objects.</p>
 </dd>
 </dl>
@@ -412,7 +412,7 @@ The optional <em>kwargs</em> argument specifies a dictionary of keyword argument
 <a class="reference internal" href="sys.html#py:function:sys.unraisablehook"><code class="xref py function docutils literal">sys.unraisablehook</code></a> is called to handle the exception. The <em>object</em>
 attribute of the hook argument is <em>function</em>. By default, a stack trace is
 printed and then the thread exits (but other threads continue to run).</p>
-<p>When the function raises a <a class="reference internal" href="exceptions.html#py:exception:systemexit"><code class="xref py exception docutils literal">SystemExit</code></a> exception, it is silently
+<p>When the function raises a <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> exception, it is silently
 ignored.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -430,9 +430,9 @@ ignored.</p>
 A thread can use this function to interrupt the main thread, though
 there is no guarantee that the interruption will happen immediately.</p>
 <p>If given, <em>signum</em> is the number of the signal to simulate.
-If <em>signum</em> is not given, <a class="reference internal" href="signal.html#py:data:signal.sigint"><code class="xref py data docutils literal">signal.SIGINT</code></a> is simulated.</p>
+If <em>signum</em> is not given, <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">signal.SIGINT</code></a> is simulated.</p>
 <p>If the given signal isn't handled by Python (it was set to
-<a class="reference internal" href="signal.html#py:data:signal.sig_dfl"><code class="xref py data docutils literal">signal.SIG_DFL</code></a> or <a class="reference internal" href="signal.html#py:data:signal.sig_ign"><code class="xref py data docutils literal">signal.SIG_IGN</code></a>), this function does
+<a class="reference internal" href="signal.html#py:data:signal.SIG_DFL"><code class="xref py data docutils literal">signal.SIG_DFL</code></a> or <a class="reference internal" href="signal.html#py:data:signal.SIG_IGN"><code class="xref py data docutils literal">signal.SIG_IGN</code></a>), this function does
 nothing.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
@@ -448,7 +448,7 @@ If you want to truly emit the signal, use <a class="reference internal" href="si
 </dl>
 <dl class="py function">
   <dt id="py:function:_thread.exit"><code class="sig-name">exit()</code></dt>
-  <dd><p>Raise the <a class="reference internal" href="exceptions.html#py:exception:systemexit"><code class="xref py exception docutils literal">SystemExit</code></a> exception.  When not caught, this will cause the
+  <dd><p>Raise the <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> exception.  When not caught, this will cause the
 thread to exit silently.</p>
 </dd>
 </dl>
@@ -492,8 +492,8 @@ Its value may be used to uniquely identify this particular thread system-wide
 threads, and must be 0 (use platform or configured default) or a positive
 integer value of at least 32,768 (32 KiB). If <em>size</em> is not specified,
 0 is used.  If changing the thread stack size is
-unsupported, a <a class="reference internal" href="exceptions.html#py:exception:runtimeerror"><code class="xref py exception docutils literal">RuntimeError</code></a> is raised.  If the specified stack size is
-invalid, a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised and the stack size is unmodified.  32 KiB
+unsupported, a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> is raised.  If the specified stack size is
+invalid, a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised and the stack size is unmodified.  32 KiB
 is currently the minimum supported stack size value to guarantee sufficient
 stack space for the interpreter itself.  Note that some platforms may have
 particular restrictions on values for the stack size, such as requiring a
@@ -510,10 +510,10 @@ the suggested approach in the absence of more specific information).</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:_thread.timeout_max"><code class="sig-name">TIMEOUT_MAX</code></dt>
+  <dt id="py:data:_thread.TIMEOUT_MAX"><code class="sig-name">TIMEOUT_MAX</code></dt>
   <dd><p>The maximum value allowed for the <em>timeout</em> parameter of
-<a class="reference internal" href="threading.html#py:method:threading.lock.acquire"><code class="xref py method docutils literal">Lock.acquire</code></a>. Specifying a timeout greater
-than this value will raise an <a class="reference internal" href="exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a>.</p>
+<a class="reference internal" href="threading.html#py:method:threading.Lock.acquire"><code class="xref py method docutils literal">Lock.acquire</code></a>. Specifying a timeout greater
+than this value will raise an <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
 </div>
@@ -573,10 +573,10 @@ necessarily by the same thread.</p>
 <p><strong>Caveats:</strong></p>
 <span id="index-2"></span>
 <ul>
-<li><p>Interrupts always go to the main thread (the <a class="reference internal" href="exceptions.html#py:exception:keyboardinterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>
+<li><p>Interrupts always go to the main thread (the <a class="reference internal" href="exceptions.html#py:exception:KeyboardInterrupt"><code class="xref py exception docutils literal">KeyboardInterrupt</code></a>
 exception will be received by that thread.)</p>
 </li>
-<li><p>Calling <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit</code></a> or raising the <a class="reference internal" href="exceptions.html#py:exception:systemexit"><code class="xref py exception docutils literal">SystemExit</code></a> exception is
+<li><p>Calling <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit</code></a> or raising the <a class="reference internal" href="exceptions.html#py:exception:SystemExit"><code class="xref py exception docutils literal">SystemExit</code></a> exception is
 equivalent to calling <a class="reference internal" href="_thread.html#py:function:_thread.exit"><code class="xref py function docutils literal">_thread.exit</code></a>.</p>
 </li>
 <li><p>When the main thread exits, it is system defined whether the other threads

@@ -441,7 +441,7 @@ Raymond.</p>
   <p class="admonition-title">Note</p>
 <p>Whenever <em>x</em> or <em>y</em> arguments to a function or a method are optional, they
 default to the current cursor location. Whenever <em>attr</em> is optional, it defaults
-to <a class="reference internal" href="curses.html#py:data:curses.a_normal"><code class="xref py data docutils literal">A_NORMAL</code></a>.</p>
+to <a class="reference internal" href="curses.html#py:data:curses.A_NORMAL"><code class="xref py data docutils literal">A_NORMAL</code></a>.</p>
 </div>
 <p>The module <a class="reference internal" href="curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> defines the following functions:</p>
 <dl class="py function">
@@ -502,7 +502,7 @@ containing the R,G,B values for the given color, which will be between
   <dt id="py:function:curses.color_pair"><code class="sig-name">color_pair(pair_number)</code></dt>
   <dd><p>Return the attribute value for displaying text in the specified color pair.
 Only the first 256 color pairs are supported. This
-attribute value can be combined with <a class="reference internal" href="curses.html#py:data:curses.a_standout"><code class="xref py data docutils literal">A_STANDOUT</code></a>, <a class="reference internal" href="curses.html#py:data:curses.a_reverse"><code class="xref py data docutils literal">A_REVERSE</code></a>,
+attribute value can be combined with <a class="reference internal" href="curses.html#py:data:curses.A_STANDOUT"><code class="xref py data docutils literal">A_STANDOUT</code></a>, <a class="reference internal" href="curses.html#py:data:curses.A_REVERSE"><code class="xref py data docutils literal">A_REVERSE</code></a>,
 and the other <code class="xref py data docutils literal">A_*</code> attributes.  <a class="reference internal" href="curses.html#py:function:curses.pair_number"><code class="xref py function docutils literal">pair_number</code></a> is the counterpart
 to this function.</p>
 </dd>
@@ -594,16 +594,16 @@ by the user and has not yet been processed by the program.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.getmouse"><code class="sig-name">getmouse()</code></dt>
-  <dd><p>After <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch</code></a> returns <a class="reference internal" href="curses.html#py:data:curses.key_mouse"><code class="xref py data docutils literal">KEY_MOUSE</code></a> to signal a mouse event, this
+  <dd><p>After <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch</code></a> returns <a class="reference internal" href="curses.html#py:data:curses.KEY_MOUSE"><code class="xref py data docutils literal">KEY_MOUSE</code></a> to signal a mouse event, this
 method should be called to retrieve the queued mouse event, represented as a
 5-tuple <code>(id, x, y, z, bstate)</code>. <em>id</em> is an ID value used to distinguish
 multiple devices, and <em>x</em>, <em>y</em>, <em>z</em> are the event's coordinates.  (<em>z</em> is
 currently unused.)  <em>bstate</em> is an integer value whose bits will be set to
 indicate the type of event, and will be the bitwise OR of one or more of the
 following constants, where <em>n</em> is the button number from 1 to 5:
-<a class="reference internal" href="curses.html#py:data:curses.buttonn_pressed"><code class="xref py data docutils literal">BUTTONn_PRESSED</code></a>, <a class="reference internal" href="curses.html#py:data:curses.buttonn_released"><code class="xref py data docutils literal">BUTTONn_RELEASED</code></a>, <a class="reference internal" href="curses.html#py:data:curses.buttonn_clicked"><code class="xref py data docutils literal">BUTTONn_CLICKED</code></a>,
-<a class="reference internal" href="curses.html#py:data:curses.buttonn_double_clicked"><code class="xref py data docutils literal">BUTTONn_DOUBLE_CLICKED</code></a>, <a class="reference internal" href="curses.html#py:data:curses.buttonn_triple_clicked"><code class="xref py data docutils literal">BUTTONn_TRIPLE_CLICKED</code></a>,
-<a class="reference internal" href="curses.html#py:data:curses.button_shift"><code class="xref py data docutils literal">BUTTON_SHIFT</code></a>, <a class="reference internal" href="curses.html#py:data:curses.button_ctrl"><code class="xref py data docutils literal">BUTTON_CTRL</code></a>, <a class="reference internal" href="curses.html#py:data:curses.button_alt"><code class="xref py data docutils literal">BUTTON_ALT</code></a>.</p>
+<a class="reference internal" href="curses.html#py:data:curses.BUTTONn_PRESSED"><code class="xref py data docutils literal">BUTTONn_PRESSED</code></a>, <a class="reference internal" href="curses.html#py:data:curses.BUTTONn_RELEASED"><code class="xref py data docutils literal">BUTTONn_RELEASED</code></a>, <a class="reference internal" href="curses.html#py:data:curses.BUTTONn_CLICKED"><code class="xref py data docutils literal">BUTTONn_CLICKED</code></a>,
+<a class="reference internal" href="curses.html#py:data:curses.BUTTONn_DOUBLE_CLICKED"><code class="xref py data docutils literal">BUTTONn_DOUBLE_CLICKED</code></a>, <a class="reference internal" href="curses.html#py:data:curses.BUTTONn_TRIPLE_CLICKED"><code class="xref py data docutils literal">BUTTONn_TRIPLE_CLICKED</code></a>,
+<a class="reference internal" href="curses.html#py:data:curses.BUTTON_SHIFT"><code class="xref py data docutils literal">BUTTON_SHIFT</code></a>, <a class="reference internal" href="curses.html#py:data:curses.BUTTON_CTRL"><code class="xref py data docutils literal">BUTTON_CTRL</code></a>, <a class="reference internal" href="curses.html#py:data:curses.BUTTON_ALT"><code class="xref py data docutils literal">BUTTON_ALT</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
 <p>The <code>BUTTON5_*</code> constants are now exposed if they are provided by the
@@ -967,7 +967,7 @@ manipulation routine is called.  It is good practice to call this routine right
 after <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr</code></a>.</p>
 <p><a class="reference internal" href="curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">start_color</code></a> initializes eight basic colors (black, red,  green, yellow,
 blue, magenta, cyan, and white), and two global variables in the <a class="reference internal" href="curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a>
-module, <a class="reference internal" href="curses.html#py:data:curses.colors"><code class="xref py data docutils literal">COLORS</code></a> and <a class="reference internal" href="curses.html#py:data:curses.color_pairs"><code class="xref py data docutils literal">COLOR_PAIRS</code></a>, containing the maximum number
+module, <a class="reference internal" href="curses.html#py:data:curses.COLORS"><code class="xref py data docutils literal">COLORS</code></a> and <a class="reference internal" href="curses.html#py:data:curses.COLOR_PAIRS"><code class="xref py data docutils literal">COLOR_PAIRS</code></a>, containing the maximum number
 of colors and color-pairs the terminal can support.  It also restores the colors
 on the terminal to the values they had when the terminal was just turned on.</p>
 </dd>
@@ -1046,7 +1046,7 @@ example as <code>b'^C'</code>. Printing characters are left as they are.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.update_lines_cols"><code class="sig-name">update_lines_cols()</code></dt>
-  <dd><p>Update the <a class="reference internal" href="curses.html#py:data:curses.lines"><code class="xref py data docutils literal">LINES</code></a> and <a class="reference internal" href="curses.html#py:data:curses.cols"><code class="xref py data docutils literal">COLS</code></a> module variables.
+  <dd><p>Update the <a class="reference internal" href="curses.html#py:data:curses.LINES"><code class="xref py data docutils literal">LINES</code></a> and <a class="reference internal" href="curses.html#py:data:curses.COLS"><code class="xref py data docutils literal">COLS</code></a> module variables.
 Useful for detecting manual screen resize.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -1067,7 +1067,7 @@ Useful for detecting manual screen resize.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.ungetmouse"><code class="sig-name">ungetmouse(id, x, y, z, bstate)</code></dt>
-  <dd><p>Push a <a class="reference internal" href="curses.html#py:data:curses.key_mouse"><code class="xref py data docutils literal">KEY_MOUSE</code></a> event onto the input queue, associating the given
+  <dd><p>Push a <a class="reference internal" href="curses.html#py:data:curses.KEY_MOUSE"><code class="xref py data docutils literal">KEY_MOUSE</code></a> event onto the input queue, associating the given
 state data with it.</p>
 </dd>
 </dl>
@@ -1223,7 +1223,7 @@ in this table:</p>
 </td>
 <td><p>Left side</p>
 </td>
-<td><p><a class="reference internal" href="curses.html#py:data:curses.acs_vline"><code class="xref py data docutils literal">ACS_VLINE</code></a></p>
+<td><p><a class="reference internal" href="curses.html#py:data:curses.ACS_VLINE"><code class="xref py data docutils literal">ACS_VLINE</code></a></p>
 </td>
 </tr>
 <tr>
@@ -1231,7 +1231,7 @@ in this table:</p>
 </td>
 <td><p>Right side</p>
 </td>
-<td><p><a class="reference internal" href="curses.html#py:data:curses.acs_vline"><code class="xref py data docutils literal">ACS_VLINE</code></a></p>
+<td><p><a class="reference internal" href="curses.html#py:data:curses.ACS_VLINE"><code class="xref py data docutils literal">ACS_VLINE</code></a></p>
 </td>
 </tr>
 <tr>
@@ -1239,7 +1239,7 @@ in this table:</p>
 </td>
 <td><p>Top</p>
 </td>
-<td><p><a class="reference internal" href="curses.html#py:data:curses.acs_hline"><code class="xref py data docutils literal">ACS_HLINE</code></a></p>
+<td><p><a class="reference internal" href="curses.html#py:data:curses.ACS_HLINE"><code class="xref py data docutils literal">ACS_HLINE</code></a></p>
 </td>
 </tr>
 <tr>
@@ -1247,7 +1247,7 @@ in this table:</p>
 </td>
 <td><p>Bottom</p>
 </td>
-<td><p><a class="reference internal" href="curses.html#py:data:curses.acs_hline"><code class="xref py data docutils literal">ACS_HLINE</code></a></p>
+<td><p><a class="reference internal" href="curses.html#py:data:curses.ACS_HLINE"><code class="xref py data docutils literal">ACS_HLINE</code></a></p>
 </td>
 </tr>
 <tr>
@@ -1255,7 +1255,7 @@ in this table:</p>
 </td>
 <td><p>Upper-left corner</p>
 </td>
-<td><p><a class="reference internal" href="curses.html#py:data:curses.acs_ulcorner"><code class="xref py data docutils literal">ACS_ULCORNER</code></a></p>
+<td><p><a class="reference internal" href="curses.html#py:data:curses.ACS_ULCORNER"><code class="xref py data docutils literal">ACS_ULCORNER</code></a></p>
 </td>
 </tr>
 <tr>
@@ -1263,7 +1263,7 @@ in this table:</p>
 </td>
 <td><p>Upper-right corner</p>
 </td>
-<td><p><a class="reference internal" href="curses.html#py:data:curses.acs_urcorner"><code class="xref py data docutils literal">ACS_URCORNER</code></a></p>
+<td><p><a class="reference internal" href="curses.html#py:data:curses.ACS_URCORNER"><code class="xref py data docutils literal">ACS_URCORNER</code></a></p>
 </td>
 </tr>
 <tr>
@@ -1271,7 +1271,7 @@ in this table:</p>
 </td>
 <td><p>Bottom-left corner</p>
 </td>
-<td><p><a class="reference internal" href="curses.html#py:data:curses.acs_llcorner"><code class="xref py data docutils literal">ACS_LLCORNER</code></a></p>
+<td><p><a class="reference internal" href="curses.html#py:data:curses.ACS_LLCORNER"><code class="xref py data docutils literal">ACS_LLCORNER</code></a></p>
 </td>
 </tr>
 <tr>
@@ -1279,7 +1279,7 @@ in this table:</p>
 </td>
 <td><p>Bottom-right corner</p>
 </td>
-<td><p><a class="reference internal" href="curses.html#py:data:curses.acs_lrcorner"><code class="xref py data docutils literal">ACS_LRCORNER</code></a></p>
+<td><p><a class="reference internal" href="curses.html#py:data:curses.ACS_LRCORNER"><code class="xref py data docutils literal">ACS_LRCORNER</code></a></p>
 </td>
 </tr>
 </tbody>
@@ -1780,15 +1780,15 @@ character <em>ch</em> with attributes <em>attr</em>.</p>
 <h2 id="constants">Constants</h2>
 <p>The <a class="reference internal" href="curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> module defines the following data members:</p>
 <dl class="py data">
-  <dt id="py:data:curses.err"><code class="sig-name">ERR</code></dt>
+  <dt id="py:data:curses.ERR"><code class="sig-name">ERR</code></dt>
   <dd><p>Some curses routines  that  return  an integer, such as <a class="reference internal" href="curses.html#py:method:curses.window.getch"><code class="xref py method docutils literal">getch</code></a>, return
-<a class="reference internal" href="curses.html#py:data:curses.err"><code class="xref py data docutils literal">ERR</code></a> upon failure.</p>
+<a class="reference internal" href="curses.html#py:data:curses.ERR"><code class="xref py data docutils literal">ERR</code></a> upon failure.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:curses.ok"><code class="sig-name">OK</code></dt>
+  <dt id="py:data:curses.OK"><code class="sig-name">OK</code></dt>
   <dd><p>Some curses routines  that  return  an integer, such as  <a class="reference internal" href="curses.html#py:function:curses.napms"><code class="xref py function docutils literal">napms</code></a>, return
-<a class="reference internal" href="curses.html#py:data:curses.ok"><code class="xref py data docutils literal">OK</code></a> upon success.</p>
+<a class="reference internal" href="curses.html#py:data:curses.OK"><code class="xref py data docutils literal">OK</code></a> upon success.</p>
 </dd>
 </dl>
 <dl class="py data">
@@ -1809,19 +1809,19 @@ is equivalent to <code>curses.ncurses_version.major</code> and so on.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:curses.colors"><code class="sig-name">COLORS</code></dt>
+  <dt id="py:data:curses.COLORS"><code class="sig-name">COLORS</code></dt>
   <dd><p>The maximum number of colors the terminal can support.
 It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">start_color</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:curses.color_pairs"><code class="sig-name">COLOR_PAIRS</code></dt>
+  <dt id="py:data:curses.COLOR_PAIRS"><code class="sig-name">COLOR_PAIRS</code></dt>
   <dd><p>The maximum number of color pairs the terminal can support.
 It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.start_color"><code class="xref py function docutils literal">start_color</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:curses.cols"><code class="sig-name">COLS</code></dt>
+  <dt id="py:data:curses.COLS"><code class="sig-name">COLS</code></dt>
   <dd><p>The width of the screen, i.e., the number of columns.
 It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr</code></a>.
 Updated by <a class="reference internal" href="curses.html#py:function:curses.update_lines_cols"><code class="xref py function docutils literal">update_lines_cols</code></a>, <a class="reference internal" href="curses.html#py:function:curses.resizeterm"><code class="xref py function docutils literal">resizeterm</code></a> and
@@ -1829,7 +1829,7 @@ Updated by <a class="reference internal" href="curses.html#py:function:curses.up
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:curses.lines"><code class="sig-name">LINES</code></dt>
+  <dt id="py:data:curses.LINES"><code class="sig-name">LINES</code></dt>
   <dd><p>The height of the screen, i.e., the number of lines.
 It is defined only after the call to <a class="reference internal" href="curses.html#py:function:curses.initscr"><code class="xref py function docutils literal">initscr</code></a>.
 Updated by <a class="reference internal" href="curses.html#py:function:curses.update_lines_cols"><code class="xref py function docutils literal">update_lines_cols</code></a>, <a class="reference internal" href="curses.html#py:function:curses.resizeterm"><code class="xref py function docutils literal">resizeterm</code></a> and
@@ -1850,7 +1850,7 @@ The exact constants available are system dependent.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_altcharset"><code class="sig-name">A_ALTCHARSET</code></dt>
+  <dt id="py:data:curses.A_ALTCHARSET"><code class="sig-name">A_ALTCHARSET</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1859,7 +1859,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_blink"><code class="sig-name">A_BLINK</code></dt>
+  <dt id="py:data:curses.A_BLINK"><code class="sig-name">A_BLINK</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1868,7 +1868,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_bold"><code class="sig-name">A_BOLD</code></dt>
+  <dt id="py:data:curses.A_BOLD"><code class="sig-name">A_BOLD</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1877,7 +1877,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_dim"><code class="sig-name">A_DIM</code></dt>
+  <dt id="py:data:curses.A_DIM"><code class="sig-name">A_DIM</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1886,7 +1886,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_invis"><code class="sig-name">A_INVIS</code></dt>
+  <dt id="py:data:curses.A_INVIS"><code class="sig-name">A_INVIS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1895,7 +1895,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_italic"><code class="sig-name">A_ITALIC</code></dt>
+  <dt id="py:data:curses.A_ITALIC"><code class="sig-name">A_ITALIC</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1904,7 +1904,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_normal"><code class="sig-name">A_NORMAL</code></dt>
+  <dt id="py:data:curses.A_NORMAL"><code class="sig-name">A_NORMAL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1913,7 +1913,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_protect"><code class="sig-name">A_PROTECT</code></dt>
+  <dt id="py:data:curses.A_PROTECT"><code class="sig-name">A_PROTECT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1922,7 +1922,7 @@ The exact constants available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_reverse"><code class="sig-name">A_REVERSE</code></dt>
+  <dt id="py:data:curses.A_REVERSE"><code class="sig-name">A_REVERSE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1932,7 +1932,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_standout"><code class="sig-name">A_STANDOUT</code></dt>
+  <dt id="py:data:curses.A_STANDOUT"><code class="sig-name">A_STANDOUT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1941,7 +1941,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_underline"><code class="sig-name">A_UNDERLINE</code></dt>
+  <dt id="py:data:curses.A_UNDERLINE"><code class="sig-name">A_UNDERLINE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1950,7 +1950,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_horizontal"><code class="sig-name">A_HORIZONTAL</code></dt>
+  <dt id="py:data:curses.A_HORIZONTAL"><code class="sig-name">A_HORIZONTAL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1959,7 +1959,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_left"><code class="sig-name">A_LEFT</code></dt>
+  <dt id="py:data:curses.A_LEFT"><code class="sig-name">A_LEFT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1968,7 +1968,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_low"><code class="sig-name">A_LOW</code></dt>
+  <dt id="py:data:curses.A_LOW"><code class="sig-name">A_LOW</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1977,7 +1977,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_right"><code class="sig-name">A_RIGHT</code></dt>
+  <dt id="py:data:curses.A_RIGHT"><code class="sig-name">A_RIGHT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1986,7 +1986,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_top"><code class="sig-name">A_TOP</code></dt>
+  <dt id="py:data:curses.A_TOP"><code class="sig-name">A_TOP</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -1995,7 +1995,7 @@ foreground colors</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_vertical"><code class="sig-name">A_VERTICAL</code></dt>
+  <dt id="py:data:curses.A_VERTICAL"><code class="sig-name">A_VERTICAL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2022,7 +2022,7 @@ by some methods.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_attributes"><code class="sig-name">A_ATTRIBUTES</code></dt>
+  <dt id="py:data:curses.A_ATTRIBUTES"><code class="sig-name">A_ATTRIBUTES</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2032,7 +2032,7 @@ attributes</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_chartext"><code class="sig-name">A_CHARTEXT</code></dt>
+  <dt id="py:data:curses.A_CHARTEXT"><code class="sig-name">A_CHARTEXT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2042,7 +2042,7 @@ character</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.a_color"><code class="sig-name">A_COLOR</code></dt>
+  <dt id="py:data:curses.A_COLOR"><code class="sig-name">A_COLOR</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2066,7 +2066,7 @@ The exact keycaps available are system dependent.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_min"><code class="sig-name">KEY_MIN</code></dt>
+  <dt id="py:data:curses.KEY_MIN"><code class="sig-name">KEY_MIN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2075,7 +2075,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_break"><code class="sig-name">KEY_BREAK</code></dt>
+  <dt id="py:data:curses.KEY_BREAK"><code class="sig-name">KEY_BREAK</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2084,7 +2084,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_down"><code class="sig-name">KEY_DOWN</code></dt>
+  <dt id="py:data:curses.KEY_DOWN"><code class="sig-name">KEY_DOWN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2093,7 +2093,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_up"><code class="sig-name">KEY_UP</code></dt>
+  <dt id="py:data:curses.KEY_UP"><code class="sig-name">KEY_UP</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2102,7 +2102,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_left"><code class="sig-name">KEY_LEFT</code></dt>
+  <dt id="py:data:curses.KEY_LEFT"><code class="sig-name">KEY_LEFT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2111,7 +2111,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_right"><code class="sig-name">KEY_RIGHT</code></dt>
+  <dt id="py:data:curses.KEY_RIGHT"><code class="sig-name">KEY_RIGHT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2120,7 +2120,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_home"><code class="sig-name">KEY_HOME</code></dt>
+  <dt id="py:data:curses.KEY_HOME"><code class="sig-name">KEY_HOME</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2129,7 +2129,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_backspace"><code class="sig-name">KEY_BACKSPACE</code></dt>
+  <dt id="py:data:curses.KEY_BACKSPACE"><code class="sig-name">KEY_BACKSPACE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2138,7 +2138,7 @@ The exact keycaps available are system dependent.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_f0"><code class="sig-name">KEY_F0</code></dt>
+  <dt id="py:data:curses.KEY_F0"><code class="sig-name">KEY_F0</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2148,7 +2148,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_fn"><code class="sig-name">KEY_Fn</code></dt>
+  <dt id="py:data:curses.KEY_Fn"><code class="sig-name">KEY_Fn</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2157,7 +2157,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_dl"><code class="sig-name">KEY_DL</code></dt>
+  <dt id="py:data:curses.KEY_DL"><code class="sig-name">KEY_DL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2166,7 +2166,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_il"><code class="sig-name">KEY_IL</code></dt>
+  <dt id="py:data:curses.KEY_IL"><code class="sig-name">KEY_IL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2175,7 +2175,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_dc"><code class="sig-name">KEY_DC</code></dt>
+  <dt id="py:data:curses.KEY_DC"><code class="sig-name">KEY_DC</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2184,7 +2184,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_ic"><code class="sig-name">KEY_IC</code></dt>
+  <dt id="py:data:curses.KEY_IC"><code class="sig-name">KEY_IC</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2193,7 +2193,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_eic"><code class="sig-name">KEY_EIC</code></dt>
+  <dt id="py:data:curses.KEY_EIC"><code class="sig-name">KEY_EIC</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2202,7 +2202,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_clear"><code class="sig-name">KEY_CLEAR</code></dt>
+  <dt id="py:data:curses.KEY_CLEAR"><code class="sig-name">KEY_CLEAR</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2211,7 +2211,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_eos"><code class="sig-name">KEY_EOS</code></dt>
+  <dt id="py:data:curses.KEY_EOS"><code class="sig-name">KEY_EOS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2220,7 +2220,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_eol"><code class="sig-name">KEY_EOL</code></dt>
+  <dt id="py:data:curses.KEY_EOL"><code class="sig-name">KEY_EOL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2229,7 +2229,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sf"><code class="sig-name">KEY_SF</code></dt>
+  <dt id="py:data:curses.KEY_SF"><code class="sig-name">KEY_SF</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2238,7 +2238,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sr"><code class="sig-name">KEY_SR</code></dt>
+  <dt id="py:data:curses.KEY_SR"><code class="sig-name">KEY_SR</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2247,7 +2247,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_npage"><code class="sig-name">KEY_NPAGE</code></dt>
+  <dt id="py:data:curses.KEY_NPAGE"><code class="sig-name">KEY_NPAGE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2256,7 +2256,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_ppage"><code class="sig-name">KEY_PPAGE</code></dt>
+  <dt id="py:data:curses.KEY_PPAGE"><code class="sig-name">KEY_PPAGE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2265,7 +2265,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_stab"><code class="sig-name">KEY_STAB</code></dt>
+  <dt id="py:data:curses.KEY_STAB"><code class="sig-name">KEY_STAB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2274,7 +2274,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_ctab"><code class="sig-name">KEY_CTAB</code></dt>
+  <dt id="py:data:curses.KEY_CTAB"><code class="sig-name">KEY_CTAB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2283,7 +2283,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_catab"><code class="sig-name">KEY_CATAB</code></dt>
+  <dt id="py:data:curses.KEY_CATAB"><code class="sig-name">KEY_CATAB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2292,7 +2292,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_enter"><code class="sig-name">KEY_ENTER</code></dt>
+  <dt id="py:data:curses.KEY_ENTER"><code class="sig-name">KEY_ENTER</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2301,7 +2301,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sreset"><code class="sig-name">KEY_SRESET</code></dt>
+  <dt id="py:data:curses.KEY_SRESET"><code class="sig-name">KEY_SRESET</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2310,7 +2310,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_reset"><code class="sig-name">KEY_RESET</code></dt>
+  <dt id="py:data:curses.KEY_RESET"><code class="sig-name">KEY_RESET</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2319,7 +2319,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_print"><code class="sig-name">KEY_PRINT</code></dt>
+  <dt id="py:data:curses.KEY_PRINT"><code class="sig-name">KEY_PRINT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2328,7 +2328,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_ll"><code class="sig-name">KEY_LL</code></dt>
+  <dt id="py:data:curses.KEY_LL"><code class="sig-name">KEY_LL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2337,7 +2337,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_a1"><code class="sig-name">KEY_A1</code></dt>
+  <dt id="py:data:curses.KEY_A1"><code class="sig-name">KEY_A1</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2346,7 +2346,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_a3"><code class="sig-name">KEY_A3</code></dt>
+  <dt id="py:data:curses.KEY_A3"><code class="sig-name">KEY_A3</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2355,7 +2355,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_b2"><code class="sig-name">KEY_B2</code></dt>
+  <dt id="py:data:curses.KEY_B2"><code class="sig-name">KEY_B2</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2364,7 +2364,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_c1"><code class="sig-name">KEY_C1</code></dt>
+  <dt id="py:data:curses.KEY_C1"><code class="sig-name">KEY_C1</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2373,7 +2373,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_c3"><code class="sig-name">KEY_C3</code></dt>
+  <dt id="py:data:curses.KEY_C3"><code class="sig-name">KEY_C3</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2382,7 +2382,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_btab"><code class="sig-name">KEY_BTAB</code></dt>
+  <dt id="py:data:curses.KEY_BTAB"><code class="sig-name">KEY_BTAB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2391,7 +2391,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_beg"><code class="sig-name">KEY_BEG</code></dt>
+  <dt id="py:data:curses.KEY_BEG"><code class="sig-name">KEY_BEG</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2400,7 +2400,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_cancel"><code class="sig-name">KEY_CANCEL</code></dt>
+  <dt id="py:data:curses.KEY_CANCEL"><code class="sig-name">KEY_CANCEL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2409,7 +2409,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_close"><code class="sig-name">KEY_CLOSE</code></dt>
+  <dt id="py:data:curses.KEY_CLOSE"><code class="sig-name">KEY_CLOSE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2418,7 +2418,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_command"><code class="sig-name">KEY_COMMAND</code></dt>
+  <dt id="py:data:curses.KEY_COMMAND"><code class="sig-name">KEY_COMMAND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2427,7 +2427,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_copy"><code class="sig-name">KEY_COPY</code></dt>
+  <dt id="py:data:curses.KEY_COPY"><code class="sig-name">KEY_COPY</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2436,7 +2436,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_create"><code class="sig-name">KEY_CREATE</code></dt>
+  <dt id="py:data:curses.KEY_CREATE"><code class="sig-name">KEY_CREATE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2445,7 +2445,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_end"><code class="sig-name">KEY_END</code></dt>
+  <dt id="py:data:curses.KEY_END"><code class="sig-name">KEY_END</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2454,7 +2454,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_exit"><code class="sig-name">KEY_EXIT</code></dt>
+  <dt id="py:data:curses.KEY_EXIT"><code class="sig-name">KEY_EXIT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2463,7 +2463,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_find"><code class="sig-name">KEY_FIND</code></dt>
+  <dt id="py:data:curses.KEY_FIND"><code class="sig-name">KEY_FIND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2472,7 +2472,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_help"><code class="sig-name">KEY_HELP</code></dt>
+  <dt id="py:data:curses.KEY_HELP"><code class="sig-name">KEY_HELP</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2481,7 +2481,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_mark"><code class="sig-name">KEY_MARK</code></dt>
+  <dt id="py:data:curses.KEY_MARK"><code class="sig-name">KEY_MARK</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2490,7 +2490,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_message"><code class="sig-name">KEY_MESSAGE</code></dt>
+  <dt id="py:data:curses.KEY_MESSAGE"><code class="sig-name">KEY_MESSAGE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2499,7 +2499,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_move"><code class="sig-name">KEY_MOVE</code></dt>
+  <dt id="py:data:curses.KEY_MOVE"><code class="sig-name">KEY_MOVE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2508,7 +2508,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_next"><code class="sig-name">KEY_NEXT</code></dt>
+  <dt id="py:data:curses.KEY_NEXT"><code class="sig-name">KEY_NEXT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2517,7 +2517,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_open"><code class="sig-name">KEY_OPEN</code></dt>
+  <dt id="py:data:curses.KEY_OPEN"><code class="sig-name">KEY_OPEN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2526,7 +2526,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_options"><code class="sig-name">KEY_OPTIONS</code></dt>
+  <dt id="py:data:curses.KEY_OPTIONS"><code class="sig-name">KEY_OPTIONS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2535,7 +2535,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_previous"><code class="sig-name">KEY_PREVIOUS</code></dt>
+  <dt id="py:data:curses.KEY_PREVIOUS"><code class="sig-name">KEY_PREVIOUS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2544,7 +2544,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_redo"><code class="sig-name">KEY_REDO</code></dt>
+  <dt id="py:data:curses.KEY_REDO"><code class="sig-name">KEY_REDO</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2553,7 +2553,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_reference"><code class="sig-name">KEY_REFERENCE</code></dt>
+  <dt id="py:data:curses.KEY_REFERENCE"><code class="sig-name">KEY_REFERENCE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2562,7 +2562,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_refresh"><code class="sig-name">KEY_REFRESH</code></dt>
+  <dt id="py:data:curses.KEY_REFRESH"><code class="sig-name">KEY_REFRESH</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2571,7 +2571,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_replace"><code class="sig-name">KEY_REPLACE</code></dt>
+  <dt id="py:data:curses.KEY_REPLACE"><code class="sig-name">KEY_REPLACE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2580,7 +2580,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_restart"><code class="sig-name">KEY_RESTART</code></dt>
+  <dt id="py:data:curses.KEY_RESTART"><code class="sig-name">KEY_RESTART</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2589,7 +2589,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_resume"><code class="sig-name">KEY_RESUME</code></dt>
+  <dt id="py:data:curses.KEY_RESUME"><code class="sig-name">KEY_RESUME</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2598,7 +2598,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_save"><code class="sig-name">KEY_SAVE</code></dt>
+  <dt id="py:data:curses.KEY_SAVE"><code class="sig-name">KEY_SAVE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2607,7 +2607,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sbeg"><code class="sig-name">KEY_SBEG</code></dt>
+  <dt id="py:data:curses.KEY_SBEG"><code class="sig-name">KEY_SBEG</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2616,7 +2616,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_scancel"><code class="sig-name">KEY_SCANCEL</code></dt>
+  <dt id="py:data:curses.KEY_SCANCEL"><code class="sig-name">KEY_SCANCEL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2625,7 +2625,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_scommand"><code class="sig-name">KEY_SCOMMAND</code></dt>
+  <dt id="py:data:curses.KEY_SCOMMAND"><code class="sig-name">KEY_SCOMMAND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2634,7 +2634,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_scopy"><code class="sig-name">KEY_SCOPY</code></dt>
+  <dt id="py:data:curses.KEY_SCOPY"><code class="sig-name">KEY_SCOPY</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2643,7 +2643,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_screate"><code class="sig-name">KEY_SCREATE</code></dt>
+  <dt id="py:data:curses.KEY_SCREATE"><code class="sig-name">KEY_SCREATE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2652,7 +2652,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sdc"><code class="sig-name">KEY_SDC</code></dt>
+  <dt id="py:data:curses.KEY_SDC"><code class="sig-name">KEY_SDC</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2661,7 +2661,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sdl"><code class="sig-name">KEY_SDL</code></dt>
+  <dt id="py:data:curses.KEY_SDL"><code class="sig-name">KEY_SDL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2670,7 +2670,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_select"><code class="sig-name">KEY_SELECT</code></dt>
+  <dt id="py:data:curses.KEY_SELECT"><code class="sig-name">KEY_SELECT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2679,7 +2679,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_send"><code class="sig-name">KEY_SEND</code></dt>
+  <dt id="py:data:curses.KEY_SEND"><code class="sig-name">KEY_SEND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2688,7 +2688,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_seol"><code class="sig-name">KEY_SEOL</code></dt>
+  <dt id="py:data:curses.KEY_SEOL"><code class="sig-name">KEY_SEOL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2697,7 +2697,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sexit"><code class="sig-name">KEY_SEXIT</code></dt>
+  <dt id="py:data:curses.KEY_SEXIT"><code class="sig-name">KEY_SEXIT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2706,7 +2706,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sfind"><code class="sig-name">KEY_SFIND</code></dt>
+  <dt id="py:data:curses.KEY_SFIND"><code class="sig-name">KEY_SFIND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2715,7 +2715,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_shelp"><code class="sig-name">KEY_SHELP</code></dt>
+  <dt id="py:data:curses.KEY_SHELP"><code class="sig-name">KEY_SHELP</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2724,7 +2724,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_shome"><code class="sig-name">KEY_SHOME</code></dt>
+  <dt id="py:data:curses.KEY_SHOME"><code class="sig-name">KEY_SHOME</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2733,7 +2733,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sic"><code class="sig-name">KEY_SIC</code></dt>
+  <dt id="py:data:curses.KEY_SIC"><code class="sig-name">KEY_SIC</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2742,7 +2742,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sleft"><code class="sig-name">KEY_SLEFT</code></dt>
+  <dt id="py:data:curses.KEY_SLEFT"><code class="sig-name">KEY_SLEFT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2751,7 +2751,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_smessage"><code class="sig-name">KEY_SMESSAGE</code></dt>
+  <dt id="py:data:curses.KEY_SMESSAGE"><code class="sig-name">KEY_SMESSAGE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2760,7 +2760,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_smove"><code class="sig-name">KEY_SMOVE</code></dt>
+  <dt id="py:data:curses.KEY_SMOVE"><code class="sig-name">KEY_SMOVE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2769,7 +2769,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_snext"><code class="sig-name">KEY_SNEXT</code></dt>
+  <dt id="py:data:curses.KEY_SNEXT"><code class="sig-name">KEY_SNEXT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2778,7 +2778,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_soptions"><code class="sig-name">KEY_SOPTIONS</code></dt>
+  <dt id="py:data:curses.KEY_SOPTIONS"><code class="sig-name">KEY_SOPTIONS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2787,7 +2787,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sprevious"><code class="sig-name">KEY_SPREVIOUS</code></dt>
+  <dt id="py:data:curses.KEY_SPREVIOUS"><code class="sig-name">KEY_SPREVIOUS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2796,7 +2796,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sprint"><code class="sig-name">KEY_SPRINT</code></dt>
+  <dt id="py:data:curses.KEY_SPRINT"><code class="sig-name">KEY_SPRINT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2805,7 +2805,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sredo"><code class="sig-name">KEY_SREDO</code></dt>
+  <dt id="py:data:curses.KEY_SREDO"><code class="sig-name">KEY_SREDO</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2814,7 +2814,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sreplace"><code class="sig-name">KEY_SREPLACE</code></dt>
+  <dt id="py:data:curses.KEY_SREPLACE"><code class="sig-name">KEY_SREPLACE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2823,7 +2823,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sright"><code class="sig-name">KEY_SRIGHT</code></dt>
+  <dt id="py:data:curses.KEY_SRIGHT"><code class="sig-name">KEY_SRIGHT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2832,7 +2832,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_srsume"><code class="sig-name">KEY_SRSUME</code></dt>
+  <dt id="py:data:curses.KEY_SRSUME"><code class="sig-name">KEY_SRSUME</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2841,7 +2841,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_ssave"><code class="sig-name">KEY_SSAVE</code></dt>
+  <dt id="py:data:curses.KEY_SSAVE"><code class="sig-name">KEY_SSAVE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2850,7 +2850,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_ssuspend"><code class="sig-name">KEY_SSUSPEND</code></dt>
+  <dt id="py:data:curses.KEY_SSUSPEND"><code class="sig-name">KEY_SSUSPEND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2859,7 +2859,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_sundo"><code class="sig-name">KEY_SUNDO</code></dt>
+  <dt id="py:data:curses.KEY_SUNDO"><code class="sig-name">KEY_SUNDO</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2868,7 +2868,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_suspend"><code class="sig-name">KEY_SUSPEND</code></dt>
+  <dt id="py:data:curses.KEY_SUSPEND"><code class="sig-name">KEY_SUSPEND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2877,7 +2877,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_undo"><code class="sig-name">KEY_UNDO</code></dt>
+  <dt id="py:data:curses.KEY_UNDO"><code class="sig-name">KEY_UNDO</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2886,7 +2886,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_mouse"><code class="sig-name">KEY_MOUSE</code></dt>
+  <dt id="py:data:curses.KEY_MOUSE"><code class="sig-name">KEY_MOUSE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2895,7 +2895,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_resize"><code class="sig-name">KEY_RESIZE</code></dt>
+  <dt id="py:data:curses.KEY_RESIZE"><code class="sig-name">KEY_RESIZE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2904,7 +2904,7 @@ supported.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.key_max"><code class="sig-name">KEY_MAX</code></dt>
+  <dt id="py:data:curses.KEY_MAX"><code class="sig-name">KEY_MAX</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2914,9 +2914,9 @@ supported.</p>
 </tbody>
 </table>
 <p>On VT100s and their software emulations, such as X terminal emulators, there are
-normally at least four function keys (<a class="reference internal" href="curses.html#py:data:curses.key_fn"><code class="xref py data docutils literal">KEY_F1</code></a>, <a class="reference internal" href="curses.html#py:data:curses.key_fn"><code class="xref py data docutils literal">KEY_F2</code></a>,
-<a class="reference internal" href="curses.html#py:data:curses.key_fn"><code class="xref py data docutils literal">KEY_F3</code></a>, <a class="reference internal" href="curses.html#py:data:curses.key_fn"><code class="xref py data docutils literal">KEY_F4</code></a>) available, and the arrow keys mapped to
-<a class="reference internal" href="curses.html#py:data:curses.key_up"><code class="xref py data docutils literal">KEY_UP</code></a>, <a class="reference internal" href="curses.html#py:data:curses.key_down"><code class="xref py data docutils literal">KEY_DOWN</code></a>, <a class="reference internal" href="curses.html#py:data:curses.key_left"><code class="xref py data docutils literal">KEY_LEFT</code></a> and <a class="reference internal" href="curses.html#py:data:curses.key_right"><code class="xref py data docutils literal">KEY_RIGHT</code></a> in
+normally at least four function keys (<a class="reference internal" href="curses.html#py:data:curses.KEY_Fn"><code class="xref py data docutils literal">KEY_F1</code></a>, <a class="reference internal" href="curses.html#py:data:curses.KEY_Fn"><code class="xref py data docutils literal">KEY_F2</code></a>,
+<a class="reference internal" href="curses.html#py:data:curses.KEY_Fn"><code class="xref py data docutils literal">KEY_F3</code></a>, <a class="reference internal" href="curses.html#py:data:curses.KEY_Fn"><code class="xref py data docutils literal">KEY_F4</code></a>) available, and the arrow keys mapped to
+<a class="reference internal" href="curses.html#py:data:curses.KEY_UP"><code class="xref py data docutils literal">KEY_UP</code></a>, <a class="reference internal" href="curses.html#py:data:curses.KEY_DOWN"><code class="xref py data docutils literal">KEY_DOWN</code></a>, <a class="reference internal" href="curses.html#py:data:curses.KEY_LEFT"><code class="xref py data docutils literal">KEY_LEFT</code></a> and <a class="reference internal" href="curses.html#py:data:curses.KEY_RIGHT"><code class="xref py data docutils literal">KEY_RIGHT</code></a> in
 the obvious way.  If your machine has a PC keyboard, it is safe to expect arrow
 keys and twelve function keys (older PC keyboards may have only ten function
 keys); also, the following keypad mappings are standard:</p>
@@ -2989,7 +2989,7 @@ falls back on a crude printable ASCII approximation.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_bbss"><code class="sig-name">ACS_BBSS</code></dt>
+  <dt id="py:data:curses.ACS_BBSS"><code class="sig-name">ACS_BBSS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -2998,7 +2998,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_block"><code class="sig-name">ACS_BLOCK</code></dt>
+  <dt id="py:data:curses.ACS_BLOCK"><code class="sig-name">ACS_BLOCK</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3007,7 +3007,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_board"><code class="sig-name">ACS_BOARD</code></dt>
+  <dt id="py:data:curses.ACS_BOARD"><code class="sig-name">ACS_BOARD</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3016,7 +3016,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_bsbs"><code class="sig-name">ACS_BSBS</code></dt>
+  <dt id="py:data:curses.ACS_BSBS"><code class="sig-name">ACS_BSBS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3025,7 +3025,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_bssb"><code class="sig-name">ACS_BSSB</code></dt>
+  <dt id="py:data:curses.ACS_BSSB"><code class="sig-name">ACS_BSSB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3034,7 +3034,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_bsss"><code class="sig-name">ACS_BSSS</code></dt>
+  <dt id="py:data:curses.ACS_BSSS"><code class="sig-name">ACS_BSSS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3043,7 +3043,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_btee"><code class="sig-name">ACS_BTEE</code></dt>
+  <dt id="py:data:curses.ACS_BTEE"><code class="sig-name">ACS_BTEE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3052,7 +3052,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_bullet"><code class="sig-name">ACS_BULLET</code></dt>
+  <dt id="py:data:curses.ACS_BULLET"><code class="sig-name">ACS_BULLET</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3061,7 +3061,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_ckboard"><code class="sig-name">ACS_CKBOARD</code></dt>
+  <dt id="py:data:curses.ACS_CKBOARD"><code class="sig-name">ACS_CKBOARD</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3070,7 +3070,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_darrow"><code class="sig-name">ACS_DARROW</code></dt>
+  <dt id="py:data:curses.ACS_DARROW"><code class="sig-name">ACS_DARROW</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3079,7 +3079,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_degree"><code class="sig-name">ACS_DEGREE</code></dt>
+  <dt id="py:data:curses.ACS_DEGREE"><code class="sig-name">ACS_DEGREE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3088,7 +3088,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_diamond"><code class="sig-name">ACS_DIAMOND</code></dt>
+  <dt id="py:data:curses.ACS_DIAMOND"><code class="sig-name">ACS_DIAMOND</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3097,7 +3097,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_gequal"><code class="sig-name">ACS_GEQUAL</code></dt>
+  <dt id="py:data:curses.ACS_GEQUAL"><code class="sig-name">ACS_GEQUAL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3106,7 +3106,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_hline"><code class="sig-name">ACS_HLINE</code></dt>
+  <dt id="py:data:curses.ACS_HLINE"><code class="sig-name">ACS_HLINE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3115,7 +3115,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_lantern"><code class="sig-name">ACS_LANTERN</code></dt>
+  <dt id="py:data:curses.ACS_LANTERN"><code class="sig-name">ACS_LANTERN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3124,7 +3124,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_larrow"><code class="sig-name">ACS_LARROW</code></dt>
+  <dt id="py:data:curses.ACS_LARROW"><code class="sig-name">ACS_LARROW</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3133,7 +3133,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_lequal"><code class="sig-name">ACS_LEQUAL</code></dt>
+  <dt id="py:data:curses.ACS_LEQUAL"><code class="sig-name">ACS_LEQUAL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3142,7 +3142,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_llcorner"><code class="sig-name">ACS_LLCORNER</code></dt>
+  <dt id="py:data:curses.ACS_LLCORNER"><code class="sig-name">ACS_LLCORNER</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3151,7 +3151,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_lrcorner"><code class="sig-name">ACS_LRCORNER</code></dt>
+  <dt id="py:data:curses.ACS_LRCORNER"><code class="sig-name">ACS_LRCORNER</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3160,7 +3160,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_ltee"><code class="sig-name">ACS_LTEE</code></dt>
+  <dt id="py:data:curses.ACS_LTEE"><code class="sig-name">ACS_LTEE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3169,7 +3169,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_nequal"><code class="sig-name">ACS_NEQUAL</code></dt>
+  <dt id="py:data:curses.ACS_NEQUAL"><code class="sig-name">ACS_NEQUAL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3178,7 +3178,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_pi"><code class="sig-name">ACS_PI</code></dt>
+  <dt id="py:data:curses.ACS_PI"><code class="sig-name">ACS_PI</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3187,7 +3187,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_plminus"><code class="sig-name">ACS_PLMINUS</code></dt>
+  <dt id="py:data:curses.ACS_PLMINUS"><code class="sig-name">ACS_PLMINUS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3196,7 +3196,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_plus"><code class="sig-name">ACS_PLUS</code></dt>
+  <dt id="py:data:curses.ACS_PLUS"><code class="sig-name">ACS_PLUS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3205,7 +3205,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_rarrow"><code class="sig-name">ACS_RARROW</code></dt>
+  <dt id="py:data:curses.ACS_RARROW"><code class="sig-name">ACS_RARROW</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3214,7 +3214,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_rtee"><code class="sig-name">ACS_RTEE</code></dt>
+  <dt id="py:data:curses.ACS_RTEE"><code class="sig-name">ACS_RTEE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3223,7 +3223,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_s1"><code class="sig-name">ACS_S1</code></dt>
+  <dt id="py:data:curses.ACS_S1"><code class="sig-name">ACS_S1</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3232,7 +3232,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_s3"><code class="sig-name">ACS_S3</code></dt>
+  <dt id="py:data:curses.ACS_S3"><code class="sig-name">ACS_S3</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3241,7 +3241,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_s7"><code class="sig-name">ACS_S7</code></dt>
+  <dt id="py:data:curses.ACS_S7"><code class="sig-name">ACS_S7</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3250,7 +3250,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_s9"><code class="sig-name">ACS_S9</code></dt>
+  <dt id="py:data:curses.ACS_S9"><code class="sig-name">ACS_S9</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3259,7 +3259,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_sbbs"><code class="sig-name">ACS_SBBS</code></dt>
+  <dt id="py:data:curses.ACS_SBBS"><code class="sig-name">ACS_SBBS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3268,7 +3268,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_sbsb"><code class="sig-name">ACS_SBSB</code></dt>
+  <dt id="py:data:curses.ACS_SBSB"><code class="sig-name">ACS_SBSB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3277,7 +3277,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_sbss"><code class="sig-name">ACS_SBSS</code></dt>
+  <dt id="py:data:curses.ACS_SBSS"><code class="sig-name">ACS_SBSS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3286,7 +3286,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_ssbb"><code class="sig-name">ACS_SSBB</code></dt>
+  <dt id="py:data:curses.ACS_SSBB"><code class="sig-name">ACS_SSBB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3295,7 +3295,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_ssbs"><code class="sig-name">ACS_SSBS</code></dt>
+  <dt id="py:data:curses.ACS_SSBS"><code class="sig-name">ACS_SSBS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3304,7 +3304,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_sssb"><code class="sig-name">ACS_SSSB</code></dt>
+  <dt id="py:data:curses.ACS_SSSB"><code class="sig-name">ACS_SSSB</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3313,7 +3313,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_ssss"><code class="sig-name">ACS_SSSS</code></dt>
+  <dt id="py:data:curses.ACS_SSSS"><code class="sig-name">ACS_SSSS</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3322,7 +3322,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_sterling"><code class="sig-name">ACS_STERLING</code></dt>
+  <dt id="py:data:curses.ACS_STERLING"><code class="sig-name">ACS_STERLING</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3331,7 +3331,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_ttee"><code class="sig-name">ACS_TTEE</code></dt>
+  <dt id="py:data:curses.ACS_TTEE"><code class="sig-name">ACS_TTEE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3340,7 +3340,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_uarrow"><code class="sig-name">ACS_UARROW</code></dt>
+  <dt id="py:data:curses.ACS_UARROW"><code class="sig-name">ACS_UARROW</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3349,7 +3349,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_ulcorner"><code class="sig-name">ACS_ULCORNER</code></dt>
+  <dt id="py:data:curses.ACS_ULCORNER"><code class="sig-name">ACS_ULCORNER</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3358,7 +3358,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_urcorner"><code class="sig-name">ACS_URCORNER</code></dt>
+  <dt id="py:data:curses.ACS_URCORNER"><code class="sig-name">ACS_URCORNER</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3367,7 +3367,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.acs_vline"><code class="sig-name">ACS_VLINE</code></dt>
+  <dt id="py:data:curses.ACS_VLINE"><code class="sig-name">ACS_VLINE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3389,7 +3389,7 @@ falls back on a crude printable ASCII approximation.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.buttonn_pressed"><code class="sig-name">BUTTONn_PRESSED</code></dt>
+  <dt id="py:data:curses.BUTTONn_PRESSED"><code class="sig-name">BUTTONn_PRESSED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3398,7 +3398,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.buttonn_released"><code class="sig-name">BUTTONn_RELEASED</code></dt>
+  <dt id="py:data:curses.BUTTONn_RELEASED"><code class="sig-name">BUTTONn_RELEASED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3407,7 +3407,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.buttonn_clicked"><code class="sig-name">BUTTONn_CLICKED</code></dt>
+  <dt id="py:data:curses.BUTTONn_CLICKED"><code class="sig-name">BUTTONn_CLICKED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3416,7 +3416,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.buttonn_double_clicked"><code class="sig-name">BUTTONn_DOUBLE_CLICKED</code></dt>
+  <dt id="py:data:curses.BUTTONn_DOUBLE_CLICKED"><code class="sig-name">BUTTONn_DOUBLE_CLICKED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3425,7 +3425,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.buttonn_triple_clicked"><code class="sig-name">BUTTONn_TRIPLE_CLICKED</code></dt>
+  <dt id="py:data:curses.BUTTONn_TRIPLE_CLICKED"><code class="sig-name">BUTTONn_TRIPLE_CLICKED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3434,7 +3434,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.button_shift"><code class="sig-name">BUTTON_SHIFT</code></dt>
+  <dt id="py:data:curses.BUTTON_SHIFT"><code class="sig-name">BUTTON_SHIFT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3443,7 +3443,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.button_ctrl"><code class="sig-name">BUTTON_CTRL</code></dt>
+  <dt id="py:data:curses.BUTTON_CTRL"><code class="sig-name">BUTTON_CTRL</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3452,7 +3452,7 @@ falls back on a crude printable ASCII approximation.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.button_alt"><code class="sig-name">BUTTON_ALT</code></dt>
+  <dt id="py:data:curses.BUTTON_ALT"><code class="sig-name">BUTTON_ALT</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3479,7 +3479,7 @@ underlying curses library.</p>
 <tbody>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.color_black"><code class="sig-name">COLOR_BLACK</code></dt>
+  <dt id="py:data:curses.COLOR_BLACK"><code class="sig-name">COLOR_BLACK</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3488,7 +3488,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.color_blue"><code class="sig-name">COLOR_BLUE</code></dt>
+  <dt id="py:data:curses.COLOR_BLUE"><code class="sig-name">COLOR_BLUE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3497,7 +3497,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.color_cyan"><code class="sig-name">COLOR_CYAN</code></dt>
+  <dt id="py:data:curses.COLOR_CYAN"><code class="sig-name">COLOR_CYAN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3506,7 +3506,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.color_green"><code class="sig-name">COLOR_GREEN</code></dt>
+  <dt id="py:data:curses.COLOR_GREEN"><code class="sig-name">COLOR_GREEN</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3515,7 +3515,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.color_magenta"><code class="sig-name">COLOR_MAGENTA</code></dt>
+  <dt id="py:data:curses.COLOR_MAGENTA"><code class="sig-name">COLOR_MAGENTA</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3524,7 +3524,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.color_red"><code class="sig-name">COLOR_RED</code></dt>
+  <dt id="py:data:curses.COLOR_RED"><code class="sig-name">COLOR_RED</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3533,7 +3533,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.color_white"><code class="sig-name">COLOR_WHITE</code></dt>
+  <dt id="py:data:curses.COLOR_WHITE"><code class="sig-name">COLOR_WHITE</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3542,7 +3542,7 @@ underlying curses library.</p>
 </tr>
 <tr>
 <td><dl class="py data">
-  <dt id="py:data:curses.color_yellow"><code class="sig-name">COLOR_YELLOW</code></dt>
+  <dt id="py:data:curses.COLOR_YELLOW"><code class="sig-name">COLOR_YELLOW</code></dt>
   <dd></dd>
 </dl>
 </td>
@@ -3564,7 +3564,7 @@ underlying curses library.</p>
 <p class="directive-error-message">unknown directive type 'sectionauthor'</p>
 <pre class="directive-error-source">.. sectionauthor:: Eric Raymond &lt;esr@thyrsus.com&gt;</pre>
 </div>
-<p>The <a class="reference internal" href="curses.html#py:module:curses.textpad" title="curses.textpad: Emacs-like input editing in a curses window."><code class="xref py module docutils literal">curses.textpad</code></a> module provides a <a class="reference internal" href="curses.html#py:class:curses.textpad.textbox"><code class="xref py class docutils literal">Textbox</code></a> class that handles
+<p>The <a class="reference internal" href="curses.html#py:module:curses.textpad" title="curses.textpad: Emacs-like input editing in a curses window."><code class="xref py module docutils literal">curses.textpad</code></a> module provides a <a class="reference internal" href="curses.html#py:class:curses.textpad.Textbox"><code class="xref py class docutils literal">Textbox</code></a> class that handles
 elementary text editing in a curses window, supporting a set of keybindings
 resembling those of Emacs (thus, also of Netscape Navigator, BBedit 6.x,
 FrameMaker, and many other programs).  The module also provides a
@@ -3584,28 +3584,28 @@ with ASCII  dashes, vertical bars, and plus signs.</p>
 </dl>
 <a id="curses-textpad-objects"></a>
 <h2 id="textbox-objects">Textbox objects</h2>
-<p>You can instantiate a <a class="reference internal" href="curses.html#py:class:curses.textpad.textbox"><code class="xref py class docutils literal">Textbox</code></a> object as follows:</p>
+<p>You can instantiate a <a class="reference internal" href="curses.html#py:class:curses.textpad.Textbox"><code class="xref py class docutils literal">Textbox</code></a> object as follows:</p>
 <dl class="py class">
-  <dt id="py:class:curses.textpad.textbox"><em class="property">class</em> <code class="sig-name">Textbox(win)</code></dt>
+  <dt id="py:class:curses.textpad.Textbox"><em class="property">class</em> <code class="sig-name">Textbox(win)</code></dt>
   <dd><p>Return a textbox widget object.  The <em>win</em> argument should be a curses
 <a href="curses.html#curses-window-objects">window</a> object in which the textbox is to
 be contained. The edit cursor of the textbox is initially located at the
 upper left hand corner of the containing window, with coordinates <code>(0, 0)</code>.
-The instance's <a class="reference internal" href="curses.html#py:attribute:curses.textpad.textbox.stripspaces"><code class="xref py attribute docutils literal">stripspaces</code></a> flag is initially on.</p>
-<p><a class="reference internal" href="curses.html#py:class:curses.textpad.textbox"><code class="xref py class docutils literal">Textbox</code></a> objects have the following methods:</p>
+The instance's <a class="reference internal" href="curses.html#py:attribute:curses.textpad.Textbox.stripspaces"><code class="xref py attribute docutils literal">stripspaces</code></a> flag is initially on.</p>
+<p><a class="reference internal" href="curses.html#py:class:curses.textpad.Textbox"><code class="xref py class docutils literal">Textbox</code></a> objects have the following methods:</p>
 <dl class="py method">
-  <dt id="py:method:curses.textpad.textbox.edit"><code class="sig-name">edit([validator])</code></dt>
+  <dt id="py:method:curses.textpad.Textbox.edit"><code class="sig-name">edit([validator])</code></dt>
   <dd><p>This is the entry point you will normally use.  It accepts editing
 keystrokes until one of the termination keystrokes is entered.  If
 <em>validator</em> is supplied, it must be a function.  It will be called for
 each keystroke entered with the keystroke as a parameter; command dispatch
 is done on the result. This method returns the window contents as a
 string; whether blanks in the window are included is affected by the
-<a class="reference internal" href="curses.html#py:attribute:curses.textpad.textbox.stripspaces"><code class="xref py attribute docutils literal">stripspaces</code></a> attribute.</p>
+<a class="reference internal" href="curses.html#py:attribute:curses.textpad.Textbox.stripspaces"><code class="xref py attribute docutils literal">stripspaces</code></a> attribute.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.textpad.textbox.do_command"><code class="sig-name">do_command(ch)</code></dt>
+  <dt id="py:method:curses.textpad.Textbox.do_command"><code class="sig-name">do_command(ch)</code></dt>
   <dd><p>Process a single command keystroke.  Here are the supported special
 keystrokes:</p>
 <table>
@@ -3716,31 +3716,31 @@ is not possible.  The following synonyms are supported where possible:</p>
 </thead>
 <tbody>
 <tr>
-<td><p><a class="reference internal" href="curses.html#py:data:curses.key_left"><code class="xref py data docutils literal">KEY_LEFT</code></a></p>
+<td><p><a class="reference internal" href="curses.html#py:data:curses.KEY_LEFT"><code class="xref py data docutils literal">KEY_LEFT</code></a></p>
 </td>
 <td><p>:kbd:`Control-B`</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="curses.html#py:data:curses.key_right"><code class="xref py data docutils literal">KEY_RIGHT</code></a></p>
+<td><p><a class="reference internal" href="curses.html#py:data:curses.KEY_RIGHT"><code class="xref py data docutils literal">KEY_RIGHT</code></a></p>
 </td>
 <td><p>:kbd:`Control-F`</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="curses.html#py:data:curses.key_up"><code class="xref py data docutils literal">KEY_UP</code></a></p>
+<td><p><a class="reference internal" href="curses.html#py:data:curses.KEY_UP"><code class="xref py data docutils literal">KEY_UP</code></a></p>
 </td>
 <td><p>:kbd:`Control-P`</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="curses.html#py:data:curses.key_down"><code class="xref py data docutils literal">KEY_DOWN</code></a></p>
+<td><p><a class="reference internal" href="curses.html#py:data:curses.KEY_DOWN"><code class="xref py data docutils literal">KEY_DOWN</code></a></p>
 </td>
 <td><p>:kbd:`Control-N`</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="curses.html#py:data:curses.key_backspace"><code class="xref py data docutils literal">KEY_BACKSPACE</code></a></p>
+<td><p><a class="reference internal" href="curses.html#py:data:curses.KEY_BACKSPACE"><code class="xref py data docutils literal">KEY_BACKSPACE</code></a></p>
 </td>
 <td><p>:kbd:`Control-h`</p>
 </td>
@@ -3752,13 +3752,13 @@ character and move right (with line wrapping).</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:curses.textpad.textbox.gather"><code class="sig-name">gather()</code></dt>
+  <dt id="py:method:curses.textpad.Textbox.gather"><code class="sig-name">gather()</code></dt>
   <dd><p>Return the window contents as a string; whether blanks in the
-window are included is affected by the <a class="reference internal" href="curses.html#py:attribute:curses.textpad.textbox.stripspaces"><code class="xref py attribute docutils literal">stripspaces</code></a> member.</p>
+window are included is affected by the <a class="reference internal" href="curses.html#py:attribute:curses.textpad.Textbox.stripspaces"><code class="xref py attribute docutils literal">stripspaces</code></a> member.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:curses.textpad.textbox.stripspaces"><code class="sig-name">stripspaces</code></dt>
+  <dt id="py:attribute:curses.textpad.Textbox.stripspaces"><code class="sig-name">stripspaces</code></dt>
   <dd><p>This attribute is a flag which controls the interpretation of blanks in
 the window.  When it is on, trailing blanks on each line are ignored; any
 cursor motion that would land the cursor on a trailing blank goes to the

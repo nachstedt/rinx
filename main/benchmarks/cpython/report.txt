@@ -133,7 +133,7 @@ toctree.duplicate-entry: 1
 table.grid.inconsistent-column-boundary: 1
 default-role.unknown-role: 1
 
-Unresolved Domain-Object References (1872):
+Unresolved Domain-Object References (1889):
 -------------------------------------------
    14  Doc/whatsnew/2.4: 'Decimal' (referenced as py:class)
     7  Doc/c-api/buffer: 'PyBUF_WRITABLE' (referenced as c:macro)
@@ -147,6 +147,7 @@ Unresolved Domain-Object References (1872):
     5  Doc/whatsnew/2.4: 'Context' (referenced as py:class)
     4  Doc/c-api/init: 'fork' (referenced as c:function)
     4  Doc/c-api/long: 'PyLongWriter' (referenced as c:type)
+    4  Doc/library/ast: 'ast.expr' (referenced as py:class)
     4  Doc/library/http.cookiejar: 'origin_req_host' (referenced as py:attribute)
     4  Doc/library/lzma: 'FORMAT_XZ' (referenced as py:data)
     4  Doc/library/lzma: 'FORMAT_ALONE' (referenced as py:data)
@@ -227,6 +228,7 @@ Unresolved Domain-Object References (1872):
     3  Doc/whatsnew/2.5: 'Element' (referenced as py:class)
     3  Doc/whatsnew/2.6: 'reduce' (referenced as py:function)
     3  Doc/whatsnew/2.6: 'multiprocessing.Manager' (referenced as py:class)
+    3  Doc/whatsnew/2.6: 'Complex' (referenced as py:class)
     3  Doc/whatsnew/2.6: 'Rational' (referenced as py:class)
     3  Doc/whatsnew/2.6: 'Fraction' (referenced as py:class)
     3  Doc/whatsnew/3.0: 'super' (referenced as py:function)
@@ -673,6 +675,7 @@ Unresolved Domain-Object References (1872):
     1  Doc/howto/annotations: 'type' (referenced as py:function)
     1  Doc/howto/descriptor: 'types.MethodType' (referenced as py:class)
     1  Doc/howto/descriptor: 'dict.fromkeys' (referenced as py:function)
+    1  Doc/howto/descriptor: 'Type' (referenced as py:class)
     1  Doc/howto/enum: 'auto' (referenced as py:function)
     1  Doc/howto/enum: 'Enum._generate_next_value_' (referenced as py:function)
     1  Doc/howto/enum: 'collections.namedtuple' (referenced as py:class)
@@ -712,7 +715,9 @@ Unresolved Domain-Object References (1872):
     1  Doc/library/ast: 'ast.T' (referenced as py:class)
     1  Doc/library/ast: 'T._fields' (referenced as py:attribute)
     1  Doc/library/ast: 'ast.operator' (referenced as py:class)
+    1  Doc/library/ast: 'ast.unaryop' (referenced as py:class)
     1  Doc/library/ast: 'ast.cmpop' (referenced as py:class)
+    1  Doc/library/ast: 'ast.boolop' (referenced as py:class)
     1  Doc/library/ast: 'ast.expr_context' (referenced as py:class)
     1  Doc/library/asyncio-api-index: 'gather' (referenced as py:function)
     1  Doc/library/asyncio-api-index: 'shield' (referenced as py:function)
@@ -1030,6 +1035,12 @@ Unresolved Domain-Object References (1872):
     1  Doc/library/pyexpat: 'NotStandaloneHandler' (referenced as py:attribute)
     1  Doc/library/pyexpat: 'UseForeignDTD' (referenced as py:method)
     1  Doc/library/random: 'getrandbits' (referenced as py:method)
+    1  Doc/library/random: 'random.seed' (referenced as py:method)
+    1  Doc/library/random: 'random.getstate' (referenced as py:method)
+    1  Doc/library/random: 'random.setstate' (referenced as py:method)
+    1  Doc/library/random: 'random.random' (referenced as py:method)
+    1  Doc/library/random: 'random.getrandbits' (referenced as py:method)
+    1  Doc/library/random: 'random.randbytes' (referenced as py:method)
     1  Doc/library/random: 'seed' (referenced as py:method)
     1  Doc/library/random: 'getstate' (referenced as py:method)
     1  Doc/library/random: 'setstate' (referenced as py:method)
@@ -1412,12 +1423,14 @@ Unresolved Domain-Object References (1872):
     1  Doc/whatsnew/2.2: 'snprintf' (referenced as c:function)
     1  Doc/whatsnew/2.2: 'vsnprintf' (referenced as c:function)
     1  Doc/whatsnew/2.2: 'sprintf' (referenced as c:function)
+    1  Doc/whatsnew/2.3: 'Set' (referenced as py:class)
     1  Doc/whatsnew/2.3: 'next' (referenced as py:method)
     1  Doc/whatsnew/2.3: 'str' (referenced as py:function)
     1  Doc/whatsnew/2.3: 'csv.writer' (referenced as py:class)
     1  Doc/whatsnew/2.3: 'range' (referenced as py:function)
     1  Doc/whatsnew/2.3: 'dict' (referenced as py:function)
     1  Doc/whatsnew/2.3: 'fcntl' (referenced as py:function)
+    1  Doc/whatsnew/2.4: 'Set' (referenced as py:class)
     1  Doc/whatsnew/2.4: 'ImmutableSet' (referenced as py:class)
     1  Doc/whatsnew/2.4: 'Template' (referenced as py:class)
     1  Doc/whatsnew/2.4: 'substitute' (referenced as py:method)
@@ -1459,6 +1472,7 @@ Unresolved Domain-Object References (1872):
     1  Doc/whatsnew/2.4: 'StreamReader' (referenced as py:class)
     1  Doc/whatsnew/2.4: 'read' (referenced as py:method)
     1  Doc/whatsnew/2.4: 'deque' (referenced as py:class)
+    1  Doc/whatsnew/2.4: 'Queue' (referenced as py:module)
     1  Doc/whatsnew/2.4: 'use_default_colors' (referenced as py:function)
     1  Doc/whatsnew/2.4: 'HtmlDiff' (referenced as py:class)
     1  Doc/whatsnew/2.4: 'email.FeedParser' (referenced as py:module)
@@ -1555,6 +1569,7 @@ Unresolved Domain-Object References (1872):
     1  Doc/whatsnew/2.5: 'st_birthtime' (referenced as py:attribute)
     1  Doc/whatsnew/2.5: 'st_flags' (referenced as py:attribute)
     1  Doc/whatsnew/2.5: 'pyexpat' (referenced as py:module)
+    1  Doc/whatsnew/2.5: 'Queue' (referenced as py:module)
     1  Doc/whatsnew/2.5: 'join' (referenced as py:method)
     1  Doc/whatsnew/2.5: 'task_done' (referenced as py:method)
     1  Doc/whatsnew/2.5: 'regex' (referenced as py:module)
@@ -1694,6 +1709,7 @@ Unresolved Domain-Object References (1872):
     1  Doc/whatsnew/2.6: 'pyexpat' (referenced as py:module)
     1  Doc/whatsnew/2.6: 'Parser' (referenced as py:class)
     1  Doc/whatsnew/2.6: 'buffer_size' (referenced as py:attribute)
+    1  Doc/whatsnew/2.6: 'Queue' (referenced as py:module)
     1  Doc/whatsnew/2.6: 'PriorityQueue' (referenced as py:class)
     1  Doc/whatsnew/2.6: 'LifoQueue' (referenced as py:class)
     1  Doc/whatsnew/2.6: 'Completer.complete' (referenced as py:method)
@@ -1731,6 +1747,7 @@ Unresolved Domain-Object References (1872):
     1  Doc/whatsnew/2.6: 'Thread' (referenced as py:class)
     1  Doc/whatsnew/2.6: 'ident' (referenced as py:attribute)
     1  Doc/whatsnew/2.6: 'Timer' (referenced as py:class)
+    1  Doc/whatsnew/2.6: 'Tkinter' (referenced as py:module)
     1  Doc/whatsnew/2.6: 'delay' (referenced as py:method)
     1  Doc/whatsnew/2.6: 'tracer' (referenced as py:method)
     1  Doc/whatsnew/2.6: 'speed' (referenced as py:method)
@@ -2012,11 +2029,12 @@ Ambiguous Domain-Object References (0):
 ---------------------------------------
 None found.
 
-Domain-Object Type Mismatches (149):
+Domain-Object Type Mismatches (148):
 ------------------------------------
     6  Doc/c-api/module: 'Py_mod_exec' (c:member -> c:macro)
     5  Doc/library/xmlrpc.client: 'xmlrpc.client.Fault' (py:exception -> py:class)
     4  Doc/extending/extending: 'Py_mod_exec' (c:member -> c:macro)
+    4  Doc/library/decimal: 'decimal.FloatOperation' (py:exception -> py:class)
     4  Doc/library/ssl: 'ssl.SSLError' (py:class -> py:exception)
     4  Doc/whatsnew/3.9: 'ValueError' (py:class -> py:exception)
     3  Doc/c-api/structures: 'Py_REFCNT' (c:macro -> c:function)
@@ -2028,7 +2046,6 @@ Domain-Object Type Mismatches (149):
     3  Doc/library/asyncio-protocol: 'OSError' (py:class -> py:exception)
     3  Doc/library/asyncio-sync: 'asyncio.BrokenBarrierError' (py:class -> py:exception)
     3  Doc/library/concurrent.futures: 'concurrent.futures.interpreter.ExecutionFailed' (py:class -> py:exception)
-    3  Doc/library/decimal: 'decimal.FloatOperation' (py:exception -> py:class)
     3  Doc/library/os: 'OSError' (py:class -> py:exception)
     3  Doc/library/threading: 'threading.BrokenBarrierError' (py:class -> py:exception)
     3  Doc/library/xmlrpc.client: 'xmlrpc.client.ProtocolError' (py:exception -> py:class)
@@ -2092,7 +2109,6 @@ Domain-Object Type Mismatches (149):
     1  Doc/library/asyncio-llapi-index: 'OSError' (py:class -> py:exception)
     1  Doc/library/compression.zstd: 'compression.zstd.ZstdError' (py:class -> py:exception)
     1  Doc/library/concurrent.futures: 'Exception' (py:class -> py:exception)
-    1  Doc/library/decimal: 'Decimal.FloatOperation' (py:exception -> py:class)
     1  Doc/library/decimal: 'decimal.Overflow' (py:exception -> py:class)
     1  Doc/library/email.compat32-message: 'email.errors.InvalidBase64PaddingDefect' (py:class -> py:exception)
     1  Doc/library/email.compat32-message: 'email.errors.InvalidBase64CharactersDefect' (py:class -> py:exception)

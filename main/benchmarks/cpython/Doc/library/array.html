@@ -621,7 +621,7 @@ to add initial items to the array.</p>
 <p>Array objects support the ordinary sequence operations of indexing, slicing,
 concatenation, and multiplication.  When using slice assignment, the assigned
 value must be an array object with the same type code; in all other cases,
-<a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> is raised. Array objects also implement the buffer interface,
+<a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised. Array objects also implement the buffer interface,
 and may be used wherever <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like objects</span></a> are supported.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -664,7 +664,7 @@ documented in <a href="../c-api/buffer.html#bufferobjects">Buffer Protocol</a>.<
 <dl class="py method">
   <dt id="py:method:array.array.byteswap"><code class="sig-name">byteswap()</code></dt>
   <dd><p>"Byteswap" all items of the array.  This is only supported for values which are
-1, 2, 4, or 8 bytes in size; for other types of values, <a class="reference internal" href="exceptions.html#py:exception:runtimeerror"><code class="xref py exception docutils literal">RuntimeError</code></a> is
+1, 2, 4, or 8 bytes in size; for other types of values, <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> is
 raised.  It is useful when reading data from a file written on a machine with a
 different byte order.</p>
 </dd>
@@ -677,7 +677,7 @@ different byte order.</p>
 <dl class="py method">
   <dt id="py:method:array.array.extend"><code class="sig-name">extend(iterable)</code></dt>
   <dd><p>Append items from <em>iterable</em> to the end of the array.  If <em>iterable</em> is another
-array, it must have <em>exactly</em> the same type code; if not, <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> will
+array, it must have <em>exactly</em> the same type code; if not, <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> will
 be raised.  If <em>iterable</em> is not an array, it must be iterable and its elements
 must be the right type to be appended to the array.</p>
 </dd>
@@ -697,7 +697,7 @@ from a file using the <a class="reference internal" href="array.html#py:method:a
   <dt id="py:method:array.array.fromfile"><code class="sig-name">fromfile(f, n)</code></dt>
   <dd><p>Read <em>n</em> items (as machine values) from the <a class="reference internal" href="../glossary.html#term-file-object"><span class="xref std std-term">file object</span></a> <em>f</em> and append
 them to the end of the array.  If less than <em>n</em> items are available,
-<a class="reference internal" href="exceptions.html#py:exception:eoferror"><code class="xref py exception docutils literal">EOFError</code></a> is raised, but the items that were available are still
+<a class="reference internal" href="exceptions.html#py:exception:EOFError"><code class="xref py exception docutils literal">EOFError</code></a> is raised, but the items that were available are still
 inserted into the array.</p>
 </dd>
 </dl>
@@ -710,7 +710,7 @@ a.append(x)</code> except that if there is a type error, the array is unchanged.
 <dl class="py method">
   <dt id="py:method:array.array.fromunicode"><code class="sig-name">fromunicode(s)</code></dt>
   <dd><p>Extends this array with data from the given Unicode string.
-The array must have type code <code>'u'</code> or <code>'w'</code>; otherwise a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised.
+The array must have type code <code>'u'</code> or <code>'w'</code>; otherwise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.
 Use <code>array.frombytes(unicodestring.encode(enc))</code> to append Unicode data to an
 array of some other type.</p>
 </dd>
@@ -720,7 +720,7 @@ array of some other type.</p>
   <dd><p>Return the smallest <em>i</em> such that <em>i</em> is the index of the first occurrence of
 <em>x</em> in the array.  The optional arguments <em>start</em> and <em>stop</em> can be
 specified to search for <em>x</em> within a subsection of the array.  Raise
-<a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if <em>x</em> is not found.</p>
+<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>x</em> is not found.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
 <p>Added optional <em>start</em> and <em>stop</em> parameters.</p>
@@ -782,7 +782,7 @@ the <a class="reference internal" href="array.html#py:method:array.array.tofile"
 <dl class="py method">
   <dt id="py:method:array.array.tounicode"><code class="sig-name">tounicode()</code></dt>
   <dd><p>Convert the array to a Unicode string.  The array must have a type <code>'u'</code> or <code>'w'</code>;
-otherwise a <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> is raised. Use <code>array.tobytes().decode(enc)</code> to
+otherwise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised. Use <code>array.tobytes().decode(enc)</code> to
 obtain a Unicode string from an array of some other type.</p>
 </dd>
 </dl>

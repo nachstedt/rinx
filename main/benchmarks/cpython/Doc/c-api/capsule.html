@@ -319,8 +319,8 @@
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
 </div>
 <dl class="c type">
-  <dt id="c:type:pycapsule"><code class="sig-name">PyCapsule</code></dt>
-  <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:pyobject"><code class="xref c type docutils literal">PyObject</code></a> represents an opaque value, useful for C
+  <dt id="c:type:PyCapsule"><code class="sig-name">PyCapsule</code></dt>
+  <dd><p>This subtype of <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a> represents an opaque value, useful for C
 extension modules which need to pass an opaque value (as a :c:expr:`void*`
 pointer) through Python code to other C code.  It is often used to make a C
 function pointer defined in one module available to other modules, so the
@@ -329,29 +329,29 @@ loaded modules.</p>
 </dd>
 </dl>
 <dl class="c member">
-  <dt id="c:member:pycapsule_type"><code class="sig-name">PyTypeObject PyCapsule_Type</code></dt>
+  <dt id="c:member:PyCapsule_Type"><code class="sig-name">PyTypeObject PyCapsule_Type</code></dt>
   <dd><p>The type object corresponding to capsule objects. This is the same object
-as <a class="reference internal" href="../library/types.html#py:class:types.capsuletype"><code class="xref py class docutils literal">types.CapsuleType</code></a> in the Python layer.</p>
+as <a class="reference internal" href="../library/types.html#py:class:types.CapsuleType"><code class="xref py class docutils literal">types.CapsuleType</code></a> in the Python layer.</p>
 </dd>
 </dl>
 <dl class="c type">
-  <dt id="c:type:pycapsule_destructor"><code class="sig-name">PyCapsule_Destructor</code></dt>
+  <dt id="c:type:PyCapsule_Destructor"><code class="sig-name">PyCapsule_Destructor</code></dt>
   <dd><p>The type of a destructor callback for a capsule.  Defined as:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">typedef</span> <span class="hl-storage hl-type hl-c">void</span> <span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span><span class="hl-keyword hl-operator hl-c">*</span>PyCapsule_Destructor<span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span>PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
-<p>See <a class="reference internal" href="capsule.html#c:function:pycapsule_new"><code class="xref c function docutils literal">PyCapsule_New</code></a> for the semantics of PyCapsule_Destructor
+<p>See <a class="reference internal" href="capsule.html#c:function:PyCapsule_New"><code class="xref c function docutils literal">PyCapsule_New</code></a> for the semantics of PyCapsule_Destructor
 callbacks.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycapsule_checkexact"><code class="sig-name">int PyCapsule_CheckExact(PyObject *p)</code></dt>
-  <dd><p>Return true if its argument is a <a class="reference internal" href="capsule.html#c:type:pycapsule"><code class="xref c type docutils literal">PyCapsule</code></a>.  This function always
+  <dt id="c:function:PyCapsule_CheckExact"><code class="sig-name">int PyCapsule_CheckExact(PyObject *p)</code></dt>
+  <dd><p>Return true if its argument is a <a class="reference internal" href="capsule.html#c:type:PyCapsule"><code class="xref c type docutils literal">PyCapsule</code></a>.  This function always
 succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycapsule_new"><code class="sig-name">PyObject* PyCapsule_New(void *pointer, const char *name, PyCapsule_Destructor destructor)</code></dt>
-  <dd><p>Create a <a class="reference internal" href="capsule.html#c:type:pycapsule"><code class="xref c type docutils literal">PyCapsule</code></a> encapsulating the <em>pointer</em>.  The <em>pointer</em>
+  <dt id="c:function:PyCapsule_New"><code class="sig-name">PyObject* PyCapsule_New(void *pointer, const char *name, PyCapsule_Destructor destructor)</code></dt>
+  <dd><p>Create a <a class="reference internal" href="capsule.html#c:type:PyCapsule"><code class="xref c type docutils literal">PyCapsule</code></a> encapsulating the <em>pointer</em>.  The <em>pointer</em>
 argument may not be <code>NULL</code>.</p>
 <p>On failure, set an exception and return <code>NULL</code>.</p>
 <p>The <em>name</em> string may either be <code>NULL</code> or a pointer to a valid C string.  If
@@ -361,11 +361,11 @@ free it inside the <em>destructor</em>.)</p>
 capsule as its argument when it is destroyed.</p>
 <p>If this capsule will be stored as an attribute of a module, the <em>name</em> should
 be specified as <code>modulename.attributename</code>.  This will enable other modules
-to import the capsule using <a class="reference internal" href="capsule.html#c:function:pycapsule_import"><code class="xref c function docutils literal">PyCapsule_Import</code></a>.</p>
+to import the capsule using <a class="reference internal" href="capsule.html#c:function:PyCapsule_Import"><code class="xref c function docutils literal">PyCapsule_Import</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycapsule_getpointer"><code class="sig-name">void* PyCapsule_GetPointer(PyObject *capsule, const char *name)</code></dt>
+  <dt id="c:function:PyCapsule_GetPointer"><code class="sig-name">void* PyCapsule_GetPointer(PyObject *capsule, const char *name)</code></dt>
   <dd><p>Retrieve the <em>pointer</em> stored in the capsule.  On failure, set an exception
 and return <code>NULL</code>.</p>
 <p>The <em>name</em> parameter must compare exactly to the name stored in the capsule.
@@ -375,34 +375,34 @@ names.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycapsule_getdestructor"><code class="sig-name">PyCapsule_Destructor PyCapsule_GetDestructor(PyObject *capsule)</code></dt>
+  <dt id="c:function:PyCapsule_GetDestructor"><code class="sig-name">PyCapsule_Destructor PyCapsule_GetDestructor(PyObject *capsule)</code></dt>
   <dd><p>Return the current destructor stored in the capsule.  On failure, set an
 exception and return <code>NULL</code>.</p>
 <p>It is legal for a capsule to have a <code>NULL</code> destructor.  This makes a <code>NULL</code>
-return code somewhat ambiguous; use <a class="reference internal" href="capsule.html#c:function:pycapsule_isvalid"><code class="xref c function docutils literal">PyCapsule_IsValid</code></a> or
-<a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+return code somewhat ambiguous; use <a class="reference internal" href="capsule.html#c:function:PyCapsule_IsValid"><code class="xref c function docutils literal">PyCapsule_IsValid</code></a> or
+<a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycapsule_getcontext"><code class="sig-name">void* PyCapsule_GetContext(PyObject *capsule)</code></dt>
+  <dt id="c:function:PyCapsule_GetContext"><code class="sig-name">void* PyCapsule_GetContext(PyObject *capsule)</code></dt>
   <dd><p>Return the current context stored in the capsule.  On failure, set an
 exception and return <code>NULL</code>.</p>
 <p>It is legal for a capsule to have a <code>NULL</code> context.  This makes a <code>NULL</code>
-return code somewhat ambiguous; use <a class="reference internal" href="capsule.html#c:function:pycapsule_isvalid"><code class="xref c function docutils literal">PyCapsule_IsValid</code></a> or
-<a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+return code somewhat ambiguous; use <a class="reference internal" href="capsule.html#c:function:PyCapsule_IsValid"><code class="xref c function docutils literal">PyCapsule_IsValid</code></a> or
+<a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycapsule_getname"><code class="sig-name">const char* PyCapsule_GetName(PyObject *capsule)</code></dt>
+  <dt id="c:function:PyCapsule_GetName"><code class="sig-name">const char* PyCapsule_GetName(PyObject *capsule)</code></dt>
   <dd><p>Return the current name stored in the capsule.  On failure, set an exception
 and return <code>NULL</code>.</p>
 <p>It is legal for a capsule to have a <code>NULL</code> name.  This makes a <code>NULL</code> return
-code somewhat ambiguous; use <a class="reference internal" href="capsule.html#c:function:pycapsule_isvalid"><code class="xref c function docutils literal">PyCapsule_IsValid</code></a> or
-<a class="reference internal" href="exceptions.html#c:function:pyerr_occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
+code somewhat ambiguous; use <a class="reference internal" href="capsule.html#c:function:PyCapsule_IsValid"><code class="xref c function docutils literal">PyCapsule_IsValid</code></a> or
+<a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to disambiguate.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycapsule_import"><code class="sig-name">void* PyCapsule_Import(const char *name, int no_block)</code></dt>
+  <dt id="c:function:PyCapsule_Import"><code class="sig-name">void* PyCapsule_Import(const char *name, int no_block)</code></dt>
   <dd><p>Import a pointer to a C object from a capsule attribute in a module.  The
 <em>name</em> parameter should specify the full name to the attribute, as in
 <code>module.attribute</code>.  The <em>name</em> stored in the capsule must match this
@@ -415,7 +415,7 @@ exception and return <code>NULL</code>.</p>
   <p class="admonition-title">Note</p>
 <p>If <em>name</em> points to an attribute of some submodule or subpackage, this
 submodule or subpackage must be previously imported using other means
-(for example, by using <a class="reference internal" href="import.html#c:function:pyimport_importmodule"><code class="xref c function docutils literal">PyImport_ImportModule</code></a>) for the
+(for example, by using <a class="reference internal" href="import.html#c:function:PyImport_ImportModule"><code class="xref c function docutils literal">PyImport_ImportModule</code></a>) for the
 attribute lookups to succeed.</p>
 </div>
 <div class="versionchanged">
@@ -425,13 +425,13 @@ attribute lookups to succeed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycapsule_isvalid"><code class="sig-name">int PyCapsule_IsValid(PyObject *capsule, const char *name)</code></dt>
+  <dt id="c:function:PyCapsule_IsValid"><code class="sig-name">int PyCapsule_IsValid(PyObject *capsule, const char *name)</code></dt>
   <dd><p>Determines whether or not <em>capsule</em> is a valid capsule.  A valid capsule is
-non-<code>NULL</code>, passes <a class="reference internal" href="capsule.html#c:function:pycapsule_checkexact"><code class="xref c function docutils literal">PyCapsule_CheckExact</code></a>, has a non-<code>NULL</code> pointer
+non-<code>NULL</code>, passes <a class="reference internal" href="capsule.html#c:function:PyCapsule_CheckExact"><code class="xref c function docutils literal">PyCapsule_CheckExact</code></a>, has a non-<code>NULL</code> pointer
 stored in it, and its internal name matches the <em>name</em> parameter.  (See
-<a class="reference internal" href="capsule.html#c:function:pycapsule_getpointer"><code class="xref c function docutils literal">PyCapsule_GetPointer</code></a> for information on how capsule names are
+<a class="reference internal" href="capsule.html#c:function:PyCapsule_GetPointer"><code class="xref c function docutils literal">PyCapsule_GetPointer</code></a> for information on how capsule names are
 compared.)</p>
-<p>In other words, if <a class="reference internal" href="capsule.html#c:function:pycapsule_isvalid"><code class="xref c function docutils literal">PyCapsule_IsValid</code></a> returns a true value, calls to
+<p>In other words, if <a class="reference internal" href="capsule.html#c:function:PyCapsule_IsValid"><code class="xref c function docutils literal">PyCapsule_IsValid</code></a> returns a true value, calls to
 any of the accessors (any function starting with <code>PyCapsule_Get</code>) are
 guaranteed to succeed.</p>
 <p>Return a nonzero value if the object is valid and matches the name passed in.
@@ -439,19 +439,19 @@ Return <code>0</code> otherwise.  This function will not fail.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycapsule_setcontext"><code class="sig-name">int PyCapsule_SetContext(PyObject *capsule, void *context)</code></dt>
+  <dt id="c:function:PyCapsule_SetContext"><code class="sig-name">int PyCapsule_SetContext(PyObject *capsule, void *context)</code></dt>
   <dd><p>Set the context pointer inside <em>capsule</em> to <em>context</em>.</p>
 <p>Return <code>0</code> on success.  Return nonzero and set an exception on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycapsule_setdestructor"><code class="sig-name">int PyCapsule_SetDestructor(PyObject *capsule, PyCapsule_Destructor destructor)</code></dt>
+  <dt id="c:function:PyCapsule_SetDestructor"><code class="sig-name">int PyCapsule_SetDestructor(PyObject *capsule, PyCapsule_Destructor destructor)</code></dt>
   <dd><p>Set the destructor inside <em>capsule</em> to <em>destructor</em>.</p>
 <p>Return <code>0</code> on success.  Return nonzero and set an exception on failure.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycapsule_setname"><code class="sig-name">int PyCapsule_SetName(PyObject *capsule, const char *name)</code></dt>
+  <dt id="c:function:PyCapsule_SetName"><code class="sig-name">int PyCapsule_SetName(PyObject *capsule, const char *name)</code></dt>
   <dd><p>Set the name inside <em>capsule</em> to <em>name</em>.  If non-<code>NULL</code>, the name must
 outlive the capsule.  If the previous <em>name</em> stored in the capsule was not
 <code>NULL</code>, no attempt is made to free it.</p>
@@ -459,7 +459,7 @@ outlive the capsule.  If the previous <em>name</em> stored in the capsule was no
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycapsule_setpointer"><code class="sig-name">int PyCapsule_SetPointer(PyObject *capsule, void *pointer)</code></dt>
+  <dt id="c:function:PyCapsule_SetPointer"><code class="sig-name">int PyCapsule_SetPointer(PyObject *capsule, void *pointer)</code></dt>
   <dd><p>Set the void pointer inside <em>capsule</em> to <em>pointer</em>.  The pointer may not be
 <code>NULL</code>.</p>
 <p>Return <code>0</code> on success.  Return nonzero and set an exception on failure.</p>

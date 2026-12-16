@@ -429,7 +429,7 @@ statement. For more information see also <a href="stdtypes.html#typecontextmanag
 <h2 id="utilities">Utilities</h2>
 <p>Functions and classes provided:</p>
 <dl class="py class">
-  <dt id="py:class:contextlib.abstractcontextmanager"><em class="property">class</em> <code class="sig-name">AbstractContextManager</code></dt>
+  <dt id="py:class:contextlib.AbstractContextManager"><em class="property">class</em> <code class="sig-name">AbstractContextManager</code></dt>
   <dd><p>An <a class="reference internal" href="../glossary.html#term-abstract-base-class"><span class="xref std std-term">abstract base class</span></a> for classes that implement
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">object.__enter__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">object.__exit__</code></a>. A default
 implementation for <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">object.__enter__</code></a> is provided which returns
@@ -441,7 +441,7 @@ returns <code>None</code>. See also the definition of <a href="stdtypes.html#typ
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:contextlib.abstractasynccontextmanager"><em class="property">class</em> <code class="sig-name">AbstractAsyncContextManager</code></dt>
+  <dt id="py:class:contextlib.AbstractAsyncContextManager"><em class="property">class</em> <code class="sig-name">AbstractAsyncContextManager</code></dt>
   <dd><p>An <a class="reference internal" href="../glossary.html#term-abstract-base-class"><span class="xref std std-term">abstract base class</span></a> for classes that implement
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__aenter__"><code class="xref py method docutils literal">object.__aenter__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__aexit__"><code class="xref py method docutils literal">object.__aexit__</code></a>. A default
 implementation for <a class="reference internal" href="../reference/datamodel.html#py:method:object.__aenter__"><code class="xref py method docutils literal">object.__aenter__</code></a> is provided which returns
@@ -497,7 +497,7 @@ suppress it entirely), the generator must reraise that exception. Otherwise the
 generator context manager will indicate to the :keyword:`!with` statement that
 the exception has been handled, and execution will resume with the statement
 immediately following the :keyword:`!with` statement.</p>
-<p><a class="reference internal" href="contextlib.html#py:function:contextlib.contextmanager"><code class="xref py function docutils literal">contextmanager</code></a> uses <a class="reference internal" href="contextlib.html#py:class:contextlib.contextdecorator"><code class="xref py class docutils literal">ContextDecorator</code></a> so the context managers
+<p><a class="reference internal" href="contextlib.html#py:function:contextlib.contextmanager"><code class="xref py function docutils literal">contextmanager</code></a> uses <a class="reference internal" href="contextlib.html#py:class:contextlib.ContextDecorator"><code class="xref py class docutils literal">ContextDecorator</code></a> so the context managers
 it creates can be used as decorators as well as in :keyword:`with` statements.
 When used as a decorator, a new generator instance is implicitly created on
 each function call (this allows the otherwise "one-shot" context managers
@@ -505,7 +505,7 @@ created by <a class="reference internal" href="contextlib.html#py:function:conte
 managers support multiple invocations in order to be used as decorators).</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
-<p>Use of <a class="reference internal" href="contextlib.html#py:class:contextlib.contextdecorator"><code class="xref py class docutils literal">ContextDecorator</code></a>.</p>
+<p>Use of <a class="reference internal" href="contextlib.html#py:class:contextlib.ContextDecorator"><code class="xref py class docutils literal">ContextDecorator</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -718,9 +718,9 @@ thing to do.</p>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
 <p>This context manager is <a href="contextlib.html#reentrant-cms">reentrant</a>.</p>
 <p>If the code within the :keyword:`!with` block raises a
-<a class="reference internal" href="exceptions.html#py:exception:baseexceptiongroup"><code class="xref py exception docutils literal">BaseExceptionGroup</code></a>, suppressed exceptions are removed from the
+<a class="reference internal" href="exceptions.html#py:exception:BaseExceptionGroup"><code class="xref py exception docutils literal">BaseExceptionGroup</code></a>, suppressed exceptions are removed from the
 group.  Any exceptions of the group which are not suppressed are re-raised in
-a new group which is created using the original group's <a class="reference internal" href="exceptions.html#py:method:baseexceptiongroup.derive"><code class="xref py method docutils literal">derive</code></a>
+a new group which is created using the original group's <a class="reference internal" href="exceptions.html#py:method:BaseExceptionGroup.derive"><code class="xref py method docutils literal">derive</code></a>
 method.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -728,7 +728,7 @@ method.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p><code>suppress</code> now supports suppressing exceptions raised as
-part of a <a class="reference internal" href="exceptions.html#py:exception:baseexceptiongroup"><code class="xref py exception docutils literal">BaseExceptionGroup</code></a>.</p>
+part of a <a class="reference internal" href="exceptions.html#py:exception:BaseExceptionGroup"><code class="xref py exception docutils literal">BaseExceptionGroup</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -740,7 +740,7 @@ another file or file-like object.</p>
 is hardwired to stdout.</p>
 <p>For example, the output of <a class="reference internal" href="functions.html#py:function:help"><code class="xref py function docutils literal">help</code></a> normally is sent to <em>sys.stdout</em>.
 You can capture that output in a string by redirecting the output to an
-<a class="reference internal" href="io.html#py:class:io.stringio"><code class="xref py class docutils literal">io.StringIO</code></a> object. The replacement stream is returned from the
+<a class="reference internal" href="io.html#py:class:io.StringIO"><code class="xref py class docutils literal">io.StringIO</code></a> object. The replacement stream is returned from the
 <code>__enter__</code> method and so is available as the target of the
 :keyword:`with` statement:</p>
 <div class="highlight hl-code"><pre>
@@ -794,7 +794,7 @@ working directory upon entering and restores the old one on exit.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:contextlib.contextdecorator"><em class="property">class</em> <code class="sig-name">ContextDecorator()</code></dt>
+  <dt id="py:class:contextlib.ContextDecorator"><em class="property">class</em> <code class="sig-name">ContextDecorator()</code></dt>
   <dd><p>A base class that enables a context manager to also be used as a decorator.</p>
 <p>Context managers inheriting from <code>ContextDecorator</code> have to implement
 <code>__enter__</code> and <code>__exit__</code> as normal. <code>__exit__</code> retains its optional
@@ -866,8 +866,8 @@ explicit :keyword:`!with` statement inside the function should be used.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:contextlib.asynccontextdecorator"><em class="property">class</em> <code class="sig-name">AsyncContextDecorator</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="contextlib.html#py:class:contextlib.contextdecorator"><code class="xref py class docutils literal">ContextDecorator</code></a> but only for asynchronous functions.</p>
+  <dt id="py:class:contextlib.AsyncContextDecorator"><em class="property">class</em> <code class="sig-name">AsyncContextDecorator</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="contextlib.html#py:class:contextlib.ContextDecorator"><code class="xref py class docutils literal">ContextDecorator</code></a> but only for asynchronous functions.</p>
 <p>Example of <code>AsyncContextDecorator</code>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">asyncio</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">run</span></span></span>
@@ -906,7 +906,7 @@ explicit :keyword:`!with` statement inside the function should be used.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:contextlib.exitstack"><em class="property">class</em> <code class="sig-name">ExitStack()</code></dt>
+  <dt id="py:class:contextlib.ExitStack"><em class="property">class</em> <code class="sig-name">ExitStack()</code></dt>
   <dd><p>A context manager that is designed to make it easy to programmatically
 combine other context managers and cleanup functions, especially those
 that are optional or otherwise driven by input data.</p>
@@ -920,7 +920,7 @@ statement as follows:</p>
 <span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> the with statement, even if attempts to open files later
 </span></span>
 <span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> in the list raise an exception</span></span></pre></div>
-<p>The <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> method returns the <a class="reference internal" href="contextlib.html#py:class:contextlib.exitstack"><code class="xref py class docutils literal">ExitStack</code></a> instance, and
+<p>The <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> method returns the <a class="reference internal" href="contextlib.html#py:class:contextlib.ExitStack"><code class="xref py class docutils literal">ExitStack</code></a> instance, and
 performs no additional operations.</p>
 <p>Each instance maintains a stack of registered callbacks that are called in
 reverse order when the instance is closed (either explicitly or implicitly
@@ -943,7 +943,7 @@ stack in application specific ways.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
 <dl class="py method">
-  <dt id="py:method:contextlib.exitstack.enter_context"><code class="sig-name">enter_context(cm)</code></dt>
+  <dt id="py:method:contextlib.ExitStack.enter_context"><code class="sig-name">enter_context(cm)</code></dt>
   <dd><p>Enters a new context manager and adds its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> method to
 the callback stack. The return value is the result of the context
 manager's own <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> method.</p>
@@ -951,13 +951,13 @@ manager's own <a class="reference internal" href="../reference/datamodel.html#py
 would if used directly as part of a :keyword:`with` statement.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
-<p>Raises <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> instead of <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a> if <em>cm</em>
+<p>Raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> instead of <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> if <em>cm</em>
 is not a context manager.</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:contextlib.exitstack.push"><code class="sig-name">push(exit)</code></dt>
+  <dt id="py:method:contextlib.ExitStack.push"><code class="sig-name">push(exit)</code></dt>
   <dd><p>Adds a context manager's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> method to the callback stack.</p>
 <p>As <code>__enter__</code> is <em>not</em> invoked, this method can be used to cover
 part of an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> implementation with a context manager's own
@@ -972,7 +972,7 @@ method to be used as a function decorator.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:contextlib.exitstack.callback"><code class="sig-name">callback(callback, /, *args, **kwds)</code></dt>
+  <dt id="py:method:contextlib.ExitStack.callback"><code class="sig-name">callback(callback, /, *args, **kwds)</code></dt>
   <dd><p>Accepts an arbitrary callback function and arguments and adds it to
 the callback stack.</p>
 <p>Unlike the other methods, callbacks added this way cannot suppress
@@ -982,8 +982,8 @@ method to be used as a function decorator.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:contextlib.exitstack.pop_all"><code class="sig-name">pop_all()</code></dt>
-  <dd><p>Transfers the callback stack to a fresh <a class="reference internal" href="contextlib.html#py:class:contextlib.exitstack"><code class="xref py class docutils literal">ExitStack</code></a> instance
+  <dt id="py:method:contextlib.ExitStack.pop_all"><code class="sig-name">pop_all()</code></dt>
+  <dd><p>Transfers the callback stack to a fresh <a class="reference internal" href="contextlib.html#py:class:contextlib.ExitStack"><code class="xref py class docutils literal">ExitStack</code></a> instance
 and returns it. No callbacks are invoked by this operation - instead,
 they will now be invoked when the new stack is closed (either
 explicitly or implicitly at the end of a :keyword:`with` statement).</p>
@@ -1005,7 +1005,7 @@ operation as follows:</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:contextlib.exitstack.close"><code class="sig-name">close()</code></dt>
+  <dt id="py:method:contextlib.ExitStack.close"><code class="sig-name">close()</code></dt>
   <dd><p>Immediately unwinds the callback stack, invoking callbacks in the
 reverse order of registration. For any context managers and exit
 callbacks registered, the arguments passed in will indicate that no
@@ -1015,38 +1015,38 @@ exception occurred.</p>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:contextlib.asyncexitstack"><em class="property">class</em> <code class="sig-name">AsyncExitStack()</code></dt>
+  <dt id="py:class:contextlib.AsyncExitStack"><em class="property">class</em> <code class="sig-name">AsyncExitStack()</code></dt>
   <dd><p>An <a href="../reference/datamodel.html#async-context-managers">asynchronous context manager</a>, similar
-to <a class="reference internal" href="contextlib.html#py:class:contextlib.exitstack"><code class="xref py class docutils literal">ExitStack</code></a>, that supports combining both synchronous and
+to <a class="reference internal" href="contextlib.html#py:class:contextlib.ExitStack"><code class="xref py class docutils literal">ExitStack</code></a>, that supports combining both synchronous and
 asynchronous context managers, as well as having coroutines for
 cleanup logic.</p>
-<p>The <a class="reference internal" href="contextlib.html#py:method:contextlib.exitstack.close"><code class="xref py method docutils literal">close</code></a> method is not implemented; <a class="reference internal" href="contextlib.html#py:method:contextlib.asyncexitstack.aclose"><code class="xref py method docutils literal">aclose</code></a> must be used
+<p>The <a class="reference internal" href="contextlib.html#py:method:contextlib.ExitStack.close"><code class="xref py method docutils literal">close</code></a> method is not implemented; <a class="reference internal" href="contextlib.html#py:method:contextlib.AsyncExitStack.aclose"><code class="xref py method docutils literal">aclose</code></a> must be used
 instead.</p>
 <dl class="py method">
-  <dt id="py:method:contextlib.asyncexitstack.enter_async_context"><em class="property">async</em> <code class="sig-name">enter_async_context(cm)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="contextlib.html#py:method:contextlib.exitstack.enter_context"><code class="xref py method docutils literal">ExitStack.enter_context</code></a> but expects an asynchronous context
+  <dt id="py:method:contextlib.AsyncExitStack.enter_async_context"><em class="property">async</em> <code class="sig-name">enter_async_context(cm)</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="contextlib.html#py:method:contextlib.ExitStack.enter_context"><code class="xref py method docutils literal">ExitStack.enter_context</code></a> but expects an asynchronous context
 manager.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
-<p>Raises <a class="reference internal" href="exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> instead of <a class="reference internal" href="exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a> if <em>cm</em>
+<p>Raises <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> instead of <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> if <em>cm</em>
 is not an asynchronous context manager.</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:contextlib.asyncexitstack.push_async_exit"><code class="sig-name">push_async_exit(exit)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="contextlib.html#py:method:contextlib.exitstack.push"><code class="xref py method docutils literal">ExitStack.push</code></a> but expects either an asynchronous context manager
+  <dt id="py:method:contextlib.AsyncExitStack.push_async_exit"><code class="sig-name">push_async_exit(exit)</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="contextlib.html#py:method:contextlib.ExitStack.push"><code class="xref py method docutils literal">ExitStack.push</code></a> but expects either an asynchronous context manager
 or a coroutine function.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:contextlib.asyncexitstack.push_async_callback"><code class="sig-name">push_async_callback(callback, /, *args, **kwds)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="contextlib.html#py:method:contextlib.exitstack.callback"><code class="xref py method docutils literal">ExitStack.callback</code></a> but expects a coroutine function.</p>
+  <dt id="py:method:contextlib.AsyncExitStack.push_async_callback"><code class="sig-name">push_async_callback(callback, /, *args, **kwds)</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="contextlib.html#py:method:contextlib.ExitStack.callback"><code class="xref py method docutils literal">ExitStack.callback</code></a> but expects a coroutine function.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:contextlib.asyncexitstack.aclose"><em class="property">async</em> <code class="sig-name">aclose()</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="contextlib.html#py:method:contextlib.exitstack.close"><code class="xref py method docutils literal">ExitStack.close</code></a> but properly handles awaitables.</p>
+  <dt id="py:method:contextlib.AsyncExitStack.aclose"><em class="property">async</em> <code class="sig-name">aclose()</code></dt>
+  <dd><p>Similar to <a class="reference internal" href="contextlib.html#py:method:contextlib.ExitStack.close"><code class="xref py method docutils literal">ExitStack.close</code></a> but properly handles awaitables.</p>
 </dd>
 </dl>
 <p>Continuing the example for <a class="reference internal" href="contextlib.html#py:function:contextlib.asynccontextmanager"><code class="xref py function docutils literal">asynccontextmanager</code></a>:</p>
@@ -1068,7 +1068,7 @@ or a coroutine function.</p>
 <p>This section describes some examples and recipes for making effective use of
 the tools provided by <a class="reference internal" href="contextlib.html#py:module:contextlib" title="contextlib: Utilities for with-statement contexts."><code class="xref py module docutils literal">contextlib</code></a>.</p>
 <h3 id="supporting-a-variable-number-of-context-managers">Supporting a variable number of context managers</h3>
-<p>The primary use case for <a class="reference internal" href="contextlib.html#py:class:contextlib.exitstack"><code class="xref py class docutils literal">ExitStack</code></a> is the one given in the class
+<p>The primary use case for <a class="reference internal" href="contextlib.html#py:class:contextlib.ExitStack"><code class="xref py class docutils literal">ExitStack</code></a> is the one given in the class
 documentation: supporting a variable number of context managers and other
 cleanup operations in a single :keyword:`with` statement. The variability
 may come from the number of context managers needed being driven by user
@@ -1082,14 +1082,14 @@ some of the context managers being optional:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">special</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">acquire_special_resource</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">stack</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">callback</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">release_special_resource</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">special</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Perform operations that use the acquired resources</span></span></pre></div>
-<p>As shown, <a class="reference internal" href="contextlib.html#py:class:contextlib.exitstack"><code class="xref py class docutils literal">ExitStack</code></a> also makes it quite easy to use :keyword:`with`
+<p>As shown, <a class="reference internal" href="contextlib.html#py:class:contextlib.ExitStack"><code class="xref py class docutils literal">ExitStack</code></a> also makes it quite easy to use :keyword:`with`
 statements to manage arbitrary resources that don't natively support the
 context management protocol.</p>
 <h3 id="catching-exceptions-from-enter-methods">Catching exceptions from <code>__enter__</code> methods</h3>
 <p>It is occasionally desirable to catch exceptions from an <code>__enter__</code>
 method implementation, <em>without</em> inadvertently catching exceptions from
 the :keyword:`with` statement body or the context manager's <code>__exit__</code>
-method. By using <a class="reference internal" href="contextlib.html#py:class:contextlib.exitstack"><code class="xref py class docutils literal">ExitStack</code></a> the steps in the context management
+method. By using <a class="reference internal" href="contextlib.html#py:class:contextlib.ExitStack"><code class="xref py class docutils literal">ExitStack</code></a> the steps in the context management
 protocol can be separated slightly in order to allow this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">stack</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">ExitStack</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1105,11 +1105,11 @@ protocol can be separated slightly in order to allow this:</p>
 should be providing a direct resource management interface for use with
 :keyword:`try`/:keyword:`except`/:keyword:`finally` statements, but not
 all APIs are well designed in that regard. When a context manager is the
-only resource management API provided, then <a class="reference internal" href="contextlib.html#py:class:contextlib.exitstack"><code class="xref py class docutils literal">ExitStack</code></a> can make it
+only resource management API provided, then <a class="reference internal" href="contextlib.html#py:class:contextlib.ExitStack"><code class="xref py class docutils literal">ExitStack</code></a> can make it
 easier to handle various situations that can't be handled directly in a
 :keyword:`with` statement.</p>
 <h3 id="cleaning-up-in-an-enter-implementation">Cleaning up in an <code>__enter__</code> implementation</h3>
-<p>As noted in the documentation of <a class="reference internal" href="contextlib.html#py:method:contextlib.exitstack.push"><code class="xref py method docutils literal">ExitStack.push</code></a>, this
+<p>As noted in the documentation of <a class="reference internal" href="contextlib.html#py:method:contextlib.ExitStack.push"><code class="xref py method docutils literal">ExitStack.push</code></a>, this
 method can be useful in cleaning up an already allocated resource if later
 steps in the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> implementation fail.</p>
 <p>Here's an example of doing this for a context manager that accepts resource
@@ -1170,7 +1170,7 @@ using an <code>except</code> clause instead), it looks something like this:</p>
 <p>As with any <code>try</code> statement based code, this can cause problems for
 development and review, because the setup code and the cleanup code can end
 up being separated by arbitrarily long sections of code.</p>
-<p><a class="reference internal" href="contextlib.html#py:class:contextlib.exitstack"><code class="xref py class docutils literal">ExitStack</code></a> makes it possible to instead register a callback for
+<p><a class="reference internal" href="contextlib.html#py:class:contextlib.ExitStack"><code class="xref py class docutils literal">ExitStack</code></a> makes it possible to instead register a callback for
 execution at the end of a <code>with</code> statement, and then later decide to skip
 executing that callback:</p>
 <div class="highlight hl-code"><pre>
@@ -1202,7 +1202,7 @@ even further by means of a small helper class:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cb</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">cancel</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>If the resource cleanup isn't already neatly bundled into a standalone
 function, then it is still possible to use the decorator form of
-<a class="reference internal" href="contextlib.html#py:method:contextlib.exitstack.callback"><code class="xref py method docutils literal">ExitStack.callback</code></a> to declare the resource cleanup in
+<a class="reference internal" href="contextlib.html#py:method:contextlib.ExitStack.callback"><code class="xref py method docutils literal">ExitStack.callback</code></a> to declare the resource cleanup in
 advance:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">contextlib</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">ExitStack</span></span></span>
@@ -1218,12 +1218,12 @@ advance:</p>
 declared this way cannot take any parameters. Instead, any resources to
 be released must be accessed as closure variables.</p>
 <h3 id="using-a-context-manager-as-a-function-decorator">Using a context manager as a function decorator</h3>
-<p><a class="reference internal" href="contextlib.html#py:class:contextlib.contextdecorator"><code class="xref py class docutils literal">ContextDecorator</code></a> makes it possible to use a context manager in
+<p><a class="reference internal" href="contextlib.html#py:class:contextlib.ContextDecorator"><code class="xref py class docutils literal">ContextDecorator</code></a> makes it possible to use a context manager in
 both an ordinary <code>with</code> statement and also as a function decorator.</p>
 <p>For example, it is sometimes useful to wrap functions or groups of statements
 with a logger that can track the time of entry and time of exit.  Rather than
 writing both a function decorator and a context manager for the task,
-inheriting from <a class="reference internal" href="contextlib.html#py:class:contextlib.contextdecorator"><code class="xref py class docutils literal">ContextDecorator</code></a> provides both capabilities in a
+inheriting from <a class="reference internal" href="contextlib.html#py:class:contextlib.ContextDecorator"><code class="xref py class docutils literal">ContextDecorator</code></a> provides both capabilities in a
 single definition:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">contextlib</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">ContextDecorator</span></span></span>
@@ -1306,7 +1306,7 @@ to yield if an attempt is made to use them a second time:</p>
 managers can not only be used in multiple :keyword:`with` statements,
 but may also be used <em>inside</em> a :keyword:`!with` statement that is already
 using the same context manager.</p>
-<p><a class="reference internal" href="threading.html#py:class:threading.rlock"><code class="xref py class docutils literal">threading.RLock</code></a> is an example of a reentrant context manager, as are
+<p><a class="reference internal" href="threading.html#py:class:threading.RLock"><code class="xref py class docutils literal">threading.RLock</code></a> is an example of a reentrant context manager, as are
 <a class="reference internal" href="contextlib.html#py:function:contextlib.suppress"><code class="xref py function docutils literal">suppress</code></a>, <a class="reference internal" href="contextlib.html#py:function:contextlib.redirect_stdout"><code class="xref py function docutils literal">redirect_stdout</code></a>, and <a class="reference internal" href="contextlib.html#py:function:contextlib.chdir"><code class="xref py function docutils literal">chdir</code></a>. Here's a very
 simple example of reentrant use:</p>
 <div class="highlight hl-code"><pre>
@@ -1339,11 +1339,11 @@ reentrant" context managers, since reentrant context managers are also
 reusable). These context managers support being used multiple times, but
 will fail (or otherwise not work correctly) if the specific context manager
 instance has already been used in a containing with statement.</p>
-<p><a class="reference internal" href="threading.html#py:class:threading.lock"><code class="xref py class docutils literal">threading.Lock</code></a> is an example of a reusable, but not reentrant,
+<p><a class="reference internal" href="threading.html#py:class:threading.Lock"><code class="xref py class docutils literal">threading.Lock</code></a> is an example of a reusable, but not reentrant,
 context manager (for a reentrant lock, it is necessary to use
-<a class="reference internal" href="threading.html#py:class:threading.rlock"><code class="xref py class docutils literal">threading.RLock</code></a> instead).</p>
+<a class="reference internal" href="threading.html#py:class:threading.RLock"><code class="xref py class docutils literal">threading.RLock</code></a> instead).</p>
 <p>Another example of a reusable, but not reentrant, context manager is
-<a class="reference internal" href="contextlib.html#py:class:contextlib.exitstack"><code class="xref py class docutils literal">ExitStack</code></a>, as it invokes <em>all</em> currently registered callbacks
+<a class="reference internal" href="contextlib.html#py:class:contextlib.ExitStack"><code class="xref py class docutils literal">ExitStack</code></a>, as it invokes <em>all</em> currently registered callbacks
 when leaving any with statement, regardless of where those callbacks
 were added:</p>
 <div class="highlight hl-code"><pre>
@@ -1376,7 +1376,7 @@ were added:</p>
 multiple with statements works correctly, but attempting to nest them
 will cause the stack to be cleared at the end of the innermost with
 statement, which is unlikely to be desirable behaviour.</p>
-<p>Using separate <a class="reference internal" href="contextlib.html#py:class:contextlib.exitstack"><code class="xref py class docutils literal">ExitStack</code></a> instances instead of reusing a single
+<p>Using separate <a class="reference internal" href="contextlib.html#py:class:contextlib.ExitStack"><code class="xref py class docutils literal">ExitStack</code></a> instances instead of reusing a single
 instance avoids that problem:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">contextlib</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">ExitStack</span></span></span>

@@ -486,101 +486,101 @@ timeout.</p>
 <p>See also the <a href="#examples">Examples</a> section below.</p>
 <h2 id="queue">Queue</h2>
 <dl class="py class">
-  <dt id="py:class:asyncio.queue"><em class="property">class</em> <code class="sig-name">Queue(maxsize=0)</code></dt>
+  <dt id="py:class:asyncio.Queue"><em class="property">class</em> <code class="sig-name">Queue(maxsize=0)</code></dt>
   <dd><p>A first in, first out (FIFO) queue.</p>
 <p>If <em>maxsize</em> is less than or equal to zero, the queue size is
 infinite.  If it is an integer greater than <code>0</code>, then
 <code>await put()</code> blocks when the queue reaches <em>maxsize</em>
-until an item is removed by <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.queue.get"><code class="xref py method docutils literal">get</code></a>.</p>
+until an item is removed by <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.get"><code class="xref py method docutils literal">get</code></a>.</p>
 <p>Unlike the standard library threading <a class="reference internal" href="queue.html#py:module:queue" title="queue: A synchronized queue class."><code class="xref py module docutils literal">queue</code></a>, the size of
 the queue is always known and can be returned by calling the
-<a class="reference internal" href="asyncio-queue.html#py:method:asyncio.queue.qsize"><code class="xref py method docutils literal">qsize</code></a> method.</p>
+<a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.qsize"><code class="xref py method docutils literal">qsize</code></a> method.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
 <p>Removed the <em>loop</em> parameter.</p>
 </div>
 <p>This class is <a href="asyncio-dev.html#asyncio-multithreading">not thread safe</a>.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:asyncio.queue.maxsize"><code class="sig-name">maxsize</code></dt>
+  <dt id="py:attribute:asyncio.Queue.maxsize"><code class="sig-name">maxsize</code></dt>
   <dd><p>Number of items allowed in the queue.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.queue.empty"><code class="sig-name">empty()</code></dt>
+  <dt id="py:method:asyncio.Queue.empty"><code class="sig-name">empty()</code></dt>
   <dd><p>Return <code>True</code> if the queue is empty, <code>False</code> otherwise.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.queue.full"><code class="sig-name">full()</code></dt>
-  <dd><p>Return <code>True</code> if there are <a class="reference internal" href="asyncio-queue.html#py:attribute:asyncio.queue.maxsize"><code class="xref py attribute docutils literal">maxsize</code></a> items in the queue.</p>
+  <dt id="py:method:asyncio.Queue.full"><code class="sig-name">full()</code></dt>
+  <dd><p>Return <code>True</code> if there are <a class="reference internal" href="asyncio-queue.html#py:attribute:asyncio.Queue.maxsize"><code class="xref py attribute docutils literal">maxsize</code></a> items in the queue.</p>
 <p>If the queue was initialized with <code>maxsize=0</code> (the default),
-then <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.queue.full"><code class="xref py method docutils literal">full</code></a> never returns <code>True</code>.</p>
+then <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.full"><code class="xref py method docutils literal">full</code></a> never returns <code>True</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.queue.get"><em class="property">async</em> <code class="sig-name">get()</code></dt>
+  <dt id="py:method:asyncio.Queue.get"><em class="property">async</em> <code class="sig-name">get()</code></dt>
   <dd><p>Remove and return an item from the queue. If queue is empty,
 wait until an item is available.</p>
-<p>Raises <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.queueshutdown"><code class="xref py exception docutils literal">QueueShutDown</code></a> if the queue has been shut down and
+<p>Raises <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.QueueShutDown"><code class="xref py exception docutils literal">QueueShutDown</code></a> if the queue has been shut down and
 is empty, or if the queue has been shut down immediately.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.queue.get_nowait"><code class="sig-name">get_nowait()</code></dt>
+  <dt id="py:method:asyncio.Queue.get_nowait"><code class="sig-name">get_nowait()</code></dt>
   <dd><p>Return an item if one is immediately available, else raise
-<a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.queueempty"><code class="xref py exception docutils literal">QueueEmpty</code></a>.</p>
+<a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.QueueEmpty"><code class="xref py exception docutils literal">QueueEmpty</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.queue.join"><em class="property">async</em> <code class="sig-name">join()</code></dt>
+  <dt id="py:method:asyncio.Queue.join"><em class="property">async</em> <code class="sig-name">join()</code></dt>
   <dd><p>Block until all items in the queue have been received and processed.</p>
 <p>The count of unfinished tasks goes up whenever an item is added
 to the queue. The count goes down whenever a consumer coroutine calls
-<a class="reference internal" href="asyncio-queue.html#py:method:asyncio.queue.task_done"><code class="xref py method docutils literal">task_done</code></a> to indicate that the item was retrieved and all
+<a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.task_done"><code class="xref py method docutils literal">task_done</code></a> to indicate that the item was retrieved and all
 work on it is complete.  When the count of unfinished tasks drops
-to zero, <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.queue.join"><code class="xref py method docutils literal">join</code></a> unblocks.</p>
+to zero, <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.join"><code class="xref py method docutils literal">join</code></a> unblocks.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.queue.put"><em class="property">async</em> <code class="sig-name">put(item)</code></dt>
+  <dt id="py:method:asyncio.Queue.put"><em class="property">async</em> <code class="sig-name">put(item)</code></dt>
   <dd><p>Put an item into the queue. If the queue is full, wait until a
 free slot is available before adding the item.</p>
-<p>Raises <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.queueshutdown"><code class="xref py exception docutils literal">QueueShutDown</code></a> if the queue has been shut down.</p>
+<p>Raises <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.QueueShutDown"><code class="xref py exception docutils literal">QueueShutDown</code></a> if the queue has been shut down.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.queue.put_nowait"><code class="sig-name">put_nowait(item)</code></dt>
+  <dt id="py:method:asyncio.Queue.put_nowait"><code class="sig-name">put_nowait(item)</code></dt>
   <dd><p>Put an item into the queue without blocking.</p>
-<p>If no free slot is immediately available, raise <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.queuefull"><code class="xref py exception docutils literal">QueueFull</code></a>.</p>
+<p>If no free slot is immediately available, raise <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.QueueFull"><code class="xref py exception docutils literal">QueueFull</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.queue.qsize"><code class="sig-name">qsize()</code></dt>
+  <dt id="py:method:asyncio.Queue.qsize"><code class="sig-name">qsize()</code></dt>
   <dd><p>Return the number of items in the queue.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.queue.shutdown"><code class="sig-name">shutdown(immediate=False)</code></dt>
-  <dd><p>Put a <a class="reference internal" href="queue.html#py:class:queue.queue"><code class="xref py class docutils literal">Queue</code></a> instance into a shutdown mode.</p>
+  <dt id="py:method:asyncio.Queue.shutdown"><code class="sig-name">shutdown(immediate=False)</code></dt>
+  <dd><p>Put a <a class="reference internal" href="asyncio-queue.html#py:class:asyncio.Queue"><code class="xref py class docutils literal">Queue</code></a> instance into a shutdown mode.</p>
 <p>The queue can no longer grow.
-Future calls to <a class="reference internal" href="queue.html#py:method:queue.queue.put"><code class="xref py method docutils literal">put</code></a> raise <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.queueshutdown"><code class="xref py exception docutils literal">QueueShutDown</code></a>.
-Currently blocked callers of <a class="reference internal" href="queue.html#py:method:queue.queue.put"><code class="xref py method docutils literal">put</code></a> will be unblocked
-and will raise <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.queueshutdown"><code class="xref py exception docutils literal">QueueShutDown</code></a> in the formerly blocked thread.</p>
+Future calls to <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.put"><code class="xref py method docutils literal">put</code></a> raise <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.QueueShutDown"><code class="xref py exception docutils literal">QueueShutDown</code></a>.
+Currently blocked callers of <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.put"><code class="xref py method docutils literal">put</code></a> will be unblocked
+and will raise <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.QueueShutDown"><code class="xref py exception docutils literal">QueueShutDown</code></a> in the formerly blocked thread.</p>
 <p>If <em>immediate</em> is false (the default), the queue can be wound
-down normally with <a class="reference internal" href="queue.html#py:method:queue.queue.get"><code class="xref py method docutils literal">get</code></a> calls to extract tasks
+down normally with <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.get"><code class="xref py method docutils literal">get</code></a> calls to extract tasks
 that have already been loaded.</p>
-<p>And if <a class="reference internal" href="queue.html#py:method:queue.queue.task_done"><code class="xref py method docutils literal">task_done</code></a> is called for each remaining task, a
-pending <a class="reference internal" href="queue.html#py:method:queue.queue.join"><code class="xref py method docutils literal">join</code></a> will be unblocked normally.</p>
-<p>Once the queue is empty, future calls to <a class="reference internal" href="queue.html#py:method:queue.queue.get"><code class="xref py method docutils literal">get</code></a> will
-raise <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.queueshutdown"><code class="xref py exception docutils literal">QueueShutDown</code></a>.</p>
+<p>And if <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.task_done"><code class="xref py method docutils literal">task_done</code></a> is called for each remaining task, a
+pending <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.join"><code class="xref py method docutils literal">join</code></a> will be unblocked normally.</p>
+<p>Once the queue is empty, future calls to <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.get"><code class="xref py method docutils literal">get</code></a> will
+raise <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.QueueShutDown"><code class="xref py exception docutils literal">QueueShutDown</code></a>.</p>
 <p>If <em>immediate</em> is true, the queue is terminated immediately.
 The queue is drained to be completely empty and the count
 of unfinished tasks is reduced by the number of tasks drained.
-If unfinished tasks is zero, callers of <a class="reference internal" href="queue.html#py:method:queue.queue.join"><code class="xref py method docutils literal">join</code></a>
-are unblocked.  Also, blocked callers of <a class="reference internal" href="queue.html#py:method:queue.queue.get"><code class="xref py method docutils literal">get</code></a>
-are unblocked and will raise <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.queueshutdown"><code class="xref py exception docutils literal">QueueShutDown</code></a> because the
+If unfinished tasks is zero, callers of <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.join"><code class="xref py method docutils literal">join</code></a>
+are unblocked.  Also, blocked callers of <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.get"><code class="xref py method docutils literal">get</code></a>
+are unblocked and will raise <a class="reference internal" href="asyncio-queue.html#py:exception:asyncio.QueueShutDown"><code class="xref py exception docutils literal">QueueShutDown</code></a> because the
 queue is empty.</p>
-<p>Use caution when using <a class="reference internal" href="queue.html#py:method:queue.queue.join"><code class="xref py method docutils literal">join</code></a> with <em>immediate</em> set
+<p>Use caution when using <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.join"><code class="xref py method docutils literal">join</code></a> with <em>immediate</em> set
 to true. This unblocks the join even when no work has been done
 on the tasks, violating the usual invariant for joining a queue.</p>
 <div class="versionadded">
@@ -589,16 +589,16 @@ on the tasks, violating the usual invariant for joining a queue.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:asyncio.queue.task_done"><code class="sig-name">task_done()</code></dt>
+  <dt id="py:method:asyncio.Queue.task_done"><code class="sig-name">task_done()</code></dt>
   <dd><p>Indicate that a formerly enqueued work item is complete.</p>
-<p>Used by queue consumers. For each <a class="reference internal" href="queue.html#py:method:queue.queue.get"><code class="xref py method docutils literal">get</code></a> used to
-fetch a work item, a subsequent call to <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.queue.task_done"><code class="xref py method docutils literal">task_done</code></a> tells the
+<p>Used by queue consumers. For each <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.get"><code class="xref py method docutils literal">get</code></a> used to
+fetch a work item, a subsequent call to <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.task_done"><code class="xref py method docutils literal">task_done</code></a> tells the
 queue that the processing on the work item is complete.</p>
-<p>If a <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.queue.join"><code class="xref py method docutils literal">join</code></a> is currently blocking, it will resume when all
-items have been processed (meaning that a <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.queue.task_done"><code class="xref py method docutils literal">task_done</code></a>
-call was received for every item that had been <a class="reference internal" href="queue.html#py:method:queue.queue.put"><code class="xref py method docutils literal">put</code></a>
+<p>If a <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.join"><code class="xref py method docutils literal">join</code></a> is currently blocking, it will resume when all
+items have been processed (meaning that a <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.task_done"><code class="xref py method docutils literal">task_done</code></a>
+call was received for every item that had been <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.put"><code class="xref py method docutils literal">put</code></a>
 into the queue).</p>
-<p>Raises <a class="reference internal" href="exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> if called more times than there were
+<p>Raises <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if called more times than there were
 items placed in the queue.</p>
 </dd>
 </dl>
@@ -606,8 +606,8 @@ items placed in the queue.</p>
 </dl>
 <h2 id="priority-queue">Priority Queue</h2>
 <dl class="py class">
-  <dt id="py:class:asyncio.priorityqueue"><em class="property">class</em> <code class="sig-name">PriorityQueue</code></dt>
-  <dd><p>A variant of <a class="reference internal" href="asyncio-queue.html#py:class:asyncio.queue"><code class="xref py class docutils literal">Queue</code></a>; retrieves entries in priority order
+  <dt id="py:class:asyncio.PriorityQueue"><em class="property">class</em> <code class="sig-name">PriorityQueue</code></dt>
+  <dd><p>A variant of <a class="reference internal" href="asyncio-queue.html#py:class:asyncio.Queue"><code class="xref py class docutils literal">Queue</code></a>; retrieves entries in priority order
 (lowest first).</p>
 <p>Entries are typically tuples of the form
 <code>(priority_number, data)</code>.</p>
@@ -615,27 +615,27 @@ items placed in the queue.</p>
 </dl>
 <h2 id="lifo-queue">LIFO Queue</h2>
 <dl class="py class">
-  <dt id="py:class:asyncio.lifoqueue"><em class="property">class</em> <code class="sig-name">LifoQueue</code></dt>
-  <dd><p>A variant of <a class="reference internal" href="asyncio-queue.html#py:class:asyncio.queue"><code class="xref py class docutils literal">Queue</code></a> that retrieves most recently added
+  <dt id="py:class:asyncio.LifoQueue"><em class="property">class</em> <code class="sig-name">LifoQueue</code></dt>
+  <dd><p>A variant of <a class="reference internal" href="asyncio-queue.html#py:class:asyncio.Queue"><code class="xref py class docutils literal">Queue</code></a> that retrieves most recently added
 entries first (last in, first out).</p>
 </dd>
 </dl>
 <h2 id="exceptions">Exceptions</h2>
 <dl class="py exception">
-  <dt id="py:exception:asyncio.queueempty"><em class="property">exception</em> <code class="sig-name">QueueEmpty</code></dt>
-  <dd><p>This exception is raised when the <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.queue.get_nowait"><code class="xref py method docutils literal">get_nowait</code></a> method
+  <dt id="py:exception:asyncio.QueueEmpty"><em class="property">exception</em> <code class="sig-name">QueueEmpty</code></dt>
+  <dd><p>This exception is raised when the <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.get_nowait"><code class="xref py method docutils literal">get_nowait</code></a> method
 is called on an empty queue.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:asyncio.queuefull"><em class="property">exception</em> <code class="sig-name">QueueFull</code></dt>
-  <dd><p>Exception raised when the <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.queue.put_nowait"><code class="xref py method docutils literal">put_nowait</code></a> method is called
+  <dt id="py:exception:asyncio.QueueFull"><em class="property">exception</em> <code class="sig-name">QueueFull</code></dt>
+  <dd><p>Exception raised when the <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.put_nowait"><code class="xref py method docutils literal">put_nowait</code></a> method is called
 on a queue that has reached its <em>maxsize</em>.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:asyncio.queueshutdown"><em class="property">exception</em> <code class="sig-name">QueueShutDown</code></dt>
-  <dd><p>Exception raised when <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.queue.put"><code class="xref py method docutils literal">put</code></a> or <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.queue.get"><code class="xref py method docutils literal">get</code></a> is
+  <dt id="py:exception:asyncio.QueueShutDown"><em class="property">exception</em> <code class="sig-name">QueueShutDown</code></dt>
+  <dd><p>Exception raised when <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.put"><code class="xref py method docutils literal">put</code></a> or <a class="reference internal" href="asyncio-queue.html#py:method:asyncio.Queue.get"><code class="xref py method docutils literal">get</code></a> is
 called on a queue which has been shut down.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>

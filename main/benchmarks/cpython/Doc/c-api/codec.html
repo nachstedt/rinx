@@ -274,14 +274,14 @@
       <a id="codec-registry"></a>
 <h1 id="codec-registry-and-support-functions">Codec registry and support functions</h1>
 <dl class="c function">
-  <dt id="c:function:pycodec_register"><code class="sig-name">int PyCodec_Register(PyObject *search_function)</code></dt>
+  <dt id="c:function:PyCodec_Register"><code class="sig-name">int PyCodec_Register(PyObject *search_function)</code></dt>
   <dd><p>Register a new codec search function.</p>
 <p>As a side effect, this tries to load the <code class="xref py module docutils literal">encodings</code> package, if not yet
 done, to make sure that it is always first in the list of search functions.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_unregister"><code class="sig-name">int PyCodec_Unregister(PyObject *search_function)</code></dt>
+  <dt id="c:function:PyCodec_Unregister"><code class="sig-name">int PyCodec_Unregister(PyObject *search_function)</code></dt>
   <dd><p>Unregister a codec search function and clear the registry's cache.
 If the search function is not registered, do nothing.
 Return 0 on success. Raise an exception and return -1 on error.</p>
@@ -291,74 +291,74 @@ Return 0 on success. Raise an exception and return -1 on error.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_knownencoding"><code class="sig-name">int PyCodec_KnownEncoding(const char *encoding)</code></dt>
+  <dt id="c:function:PyCodec_KnownEncoding"><code class="sig-name">int PyCodec_KnownEncoding(const char *encoding)</code></dt>
   <dd><p>Return <code>1</code> or <code>0</code> depending on whether there is a registered codec for
 the given <em>encoding</em>.  This function always succeeds.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_encode"><code class="sig-name">PyObject* PyCodec_Encode(PyObject *object, const char *encoding, const char *errors)</code></dt>
+  <dt id="c:function:PyCodec_Encode"><code class="sig-name">PyObject* PyCodec_Encode(PyObject *object, const char *encoding, const char *errors)</code></dt>
   <dd><p>Generic codec based encoding API.</p>
 <p><em>object</em> is passed through the encoder function found for the given
 <em>encoding</em> using the error handling method defined by <em>errors</em>.  <em>errors</em> may
 be <code>NULL</code> to use the default method defined for the codec.  Raises a
-<a class="reference internal" href="../library/exceptions.html#py:exception:lookuperror"><code class="xref py exception docutils literal">LookupError</code></a> if no encoder can be found.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:LookupError"><code class="xref py exception docutils literal">LookupError</code></a> if no encoder can be found.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_decode"><code class="sig-name">PyObject* PyCodec_Decode(PyObject *object, const char *encoding, const char *errors)</code></dt>
+  <dt id="c:function:PyCodec_Decode"><code class="sig-name">PyObject* PyCodec_Decode(PyObject *object, const char *encoding, const char *errors)</code></dt>
   <dd><p>Generic codec based decoding API.</p>
 <p><em>object</em> is passed through the decoder function found for the given
 <em>encoding</em> using the error handling method defined by <em>errors</em>.  <em>errors</em> may
 be <code>NULL</code> to use the default method defined for the codec.  Raises a
-<a class="reference internal" href="../library/exceptions.html#py:exception:lookuperror"><code class="xref py exception docutils literal">LookupError</code></a> if no decoder can be found.</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:LookupError"><code class="xref py exception docutils literal">LookupError</code></a> if no decoder can be found.</p>
 </dd>
 </dl>
 <h2 id="codec-lookup-api">Codec lookup API</h2>
 <p>In the following functions, the <em>encoding</em> string is looked up converted to all
 lower-case characters, which makes encodings looked up through this mechanism
-effectively case-insensitive.  If no codec is found, a <a class="reference internal" href="../library/exceptions.html#py:exception:keyerror"><code class="xref py exception docutils literal">KeyError</code></a> is set
+effectively case-insensitive.  If no codec is found, a <a class="reference internal" href="../library/exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> is set
 and <code>NULL</code> returned.</p>
 <dl class="c function">
-  <dt id="c:function:pycodec_encoder"><code class="sig-name">PyObject* PyCodec_Encoder(const char *encoding)</code></dt>
+  <dt id="c:function:PyCodec_Encoder"><code class="sig-name">PyObject* PyCodec_Encoder(const char *encoding)</code></dt>
   <dd><p>Get an encoder function for the given <em>encoding</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_decoder"><code class="sig-name">PyObject* PyCodec_Decoder(const char *encoding)</code></dt>
+  <dt id="c:function:PyCodec_Decoder"><code class="sig-name">PyObject* PyCodec_Decoder(const char *encoding)</code></dt>
   <dd><p>Get a decoder function for the given <em>encoding</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_incrementalencoder"><code class="sig-name">PyObject* PyCodec_IncrementalEncoder(const char *encoding, const char *errors)</code></dt>
-  <dd><p>Get an <a class="reference internal" href="../library/codecs.html#py:class:codecs.incrementalencoder"><code class="xref py class docutils literal">IncrementalEncoder</code></a> object for the given <em>encoding</em>.</p>
+  <dt id="c:function:PyCodec_IncrementalEncoder"><code class="sig-name">PyObject* PyCodec_IncrementalEncoder(const char *encoding, const char *errors)</code></dt>
+  <dd><p>Get an <a class="reference internal" href="../library/codecs.html#py:class:codecs.IncrementalEncoder"><code class="xref py class docutils literal">IncrementalEncoder</code></a> object for the given <em>encoding</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_incrementaldecoder"><code class="sig-name">PyObject* PyCodec_IncrementalDecoder(const char *encoding, const char *errors)</code></dt>
-  <dd><p>Get an <a class="reference internal" href="../library/codecs.html#py:class:codecs.incrementaldecoder"><code class="xref py class docutils literal">IncrementalDecoder</code></a> object for the given <em>encoding</em>.</p>
+  <dt id="c:function:PyCodec_IncrementalDecoder"><code class="sig-name">PyObject* PyCodec_IncrementalDecoder(const char *encoding, const char *errors)</code></dt>
+  <dd><p>Get an <a class="reference internal" href="../library/codecs.html#py:class:codecs.IncrementalDecoder"><code class="xref py class docutils literal">IncrementalDecoder</code></a> object for the given <em>encoding</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_streamreader"><code class="sig-name">PyObject* PyCodec_StreamReader(const char *encoding, PyObject *stream, const char *errors)</code></dt>
-  <dd><p>Get a <a class="reference internal" href="../library/codecs.html#py:class:codecs.streamreader"><code class="xref py class docutils literal">StreamReader</code></a> factory function for the given <em>encoding</em>.</p>
+  <dt id="c:function:PyCodec_StreamReader"><code class="sig-name">PyObject* PyCodec_StreamReader(const char *encoding, PyObject *stream, const char *errors)</code></dt>
+  <dd><p>Get a <a class="reference internal" href="../library/codecs.html#py:class:codecs.StreamReader"><code class="xref py class docutils literal">StreamReader</code></a> factory function for the given <em>encoding</em>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_streamwriter"><code class="sig-name">PyObject* PyCodec_StreamWriter(const char *encoding, PyObject *stream, const char *errors)</code></dt>
-  <dd><p>Get a <a class="reference internal" href="../library/codecs.html#py:class:codecs.streamwriter"><code class="xref py class docutils literal">StreamWriter</code></a> factory function for the given <em>encoding</em>.</p>
+  <dt id="c:function:PyCodec_StreamWriter"><code class="sig-name">PyObject* PyCodec_StreamWriter(const char *encoding, PyObject *stream, const char *errors)</code></dt>
+  <dd><p>Get a <a class="reference internal" href="../library/codecs.html#py:class:codecs.StreamWriter"><code class="xref py class docutils literal">StreamWriter</code></a> factory function for the given <em>encoding</em>.</p>
 </dd>
 </dl>
 <h2 id="registry-api-for-unicode-encoding-error-handlers">Registry API for Unicode encoding error handlers</h2>
 <dl class="c function">
-  <dt id="c:function:pycodec_registererror"><code class="sig-name">int PyCodec_RegisterError(const char *name, PyObject *error)</code></dt>
+  <dt id="c:function:PyCodec_RegisterError"><code class="sig-name">int PyCodec_RegisterError(const char *name, PyObject *error)</code></dt>
   <dd><p>Register the error handling callback function <em>error</em> under the given <em>name</em>.
 This callback function will be called by a codec when it encounters
 unencodable characters/undecodable bytes and <em>name</em> is specified as the error
 parameter in the call to the encode/decode function.</p>
 <p>The callback gets a single argument, an instance of
-<a class="reference internal" href="../library/exceptions.html#py:exception:unicodeencodeerror"><code class="xref py exception docutils literal">UnicodeEncodeError</code></a>, <a class="reference internal" href="../library/exceptions.html#py:exception:unicodedecodeerror"><code class="xref py exception docutils literal">UnicodeDecodeError</code></a> or
-<a class="reference internal" href="../library/exceptions.html#py:exception:unicodetranslateerror"><code class="xref py exception docutils literal">UnicodeTranslateError</code></a> that holds information about the problematic
+<a class="reference internal" href="../library/exceptions.html#py:exception:UnicodeEncodeError"><code class="xref py exception docutils literal">UnicodeEncodeError</code></a>, <a class="reference internal" href="../library/exceptions.html#py:exception:UnicodeDecodeError"><code class="xref py exception docutils literal">UnicodeDecodeError</code></a> or
+<a class="reference internal" href="../library/exceptions.html#py:exception:UnicodeTranslateError"><code class="xref py exception docutils literal">UnicodeTranslateError</code></a> that holds information about the problematic
 sequence of characters or bytes and their offset in the original string (see
 <a href="exceptions.html#unicodeexceptions">Unicode Exception Objects</a> for functions to extract this information).  The
 callback must either raise the given exception, or return a two-item tuple
@@ -369,40 +369,40 @@ resumed.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_lookuperror"><code class="sig-name">PyObject* PyCodec_LookupError(const char *name)</code></dt>
+  <dt id="c:function:PyCodec_LookupError"><code class="sig-name">PyObject* PyCodec_LookupError(const char *name)</code></dt>
   <dd><p>Lookup the error handling callback function registered under <em>name</em>.  As a
 special case <code>NULL</code> can be passed, in which case the error handling callback
 for "strict" will be returned.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_stricterrors"><code class="sig-name">PyObject* PyCodec_StrictErrors(PyObject *exc)</code></dt>
+  <dt id="c:function:PyCodec_StrictErrors"><code class="sig-name">PyObject* PyCodec_StrictErrors(PyObject *exc)</code></dt>
   <dd><p>Raise <em>exc</em> as an exception.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_ignoreerrors"><code class="sig-name">PyObject* PyCodec_IgnoreErrors(PyObject *exc)</code></dt>
+  <dt id="c:function:PyCodec_IgnoreErrors"><code class="sig-name">PyObject* PyCodec_IgnoreErrors(PyObject *exc)</code></dt>
   <dd><p>Ignore the unicode error, skipping the faulty input.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_replaceerrors"><code class="sig-name">PyObject* PyCodec_ReplaceErrors(PyObject *exc)</code></dt>
+  <dt id="c:function:PyCodec_ReplaceErrors"><code class="sig-name">PyObject* PyCodec_ReplaceErrors(PyObject *exc)</code></dt>
   <dd><p>Replace the unicode encode error with <code>?</code> or <code>U+FFFD</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_xmlcharrefreplaceerrors"><code class="sig-name">PyObject* PyCodec_XMLCharRefReplaceErrors(PyObject *exc)</code></dt>
+  <dt id="c:function:PyCodec_XMLCharRefReplaceErrors"><code class="sig-name">PyObject* PyCodec_XMLCharRefReplaceErrors(PyObject *exc)</code></dt>
   <dd><p>Replace the unicode encode error with XML character references.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_backslashreplaceerrors"><code class="sig-name">PyObject* PyCodec_BackslashReplaceErrors(PyObject *exc)</code></dt>
+  <dt id="c:function:PyCodec_BackslashReplaceErrors"><code class="sig-name">PyObject* PyCodec_BackslashReplaceErrors(PyObject *exc)</code></dt>
   <dd><p>Replace the unicode encode error with backslash escapes (<code>\x</code>, <code>\u</code> and
 <code>\U</code>).</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pycodec_namereplaceerrors"><code class="sig-name">PyObject* PyCodec_NameReplaceErrors(PyObject *exc)</code></dt>
+  <dt id="c:function:PyCodec_NameReplaceErrors"><code class="sig-name">PyObject* PyCodec_NameReplaceErrors(PyObject *exc)</code></dt>
   <dd><p>Replace the unicode encode error with <code>\N{...}</code> escapes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -411,7 +411,7 @@ for "strict" will be returned.</p>
 </dl>
 <h2 id="codec-utility-variables">Codec utility variables</h2>
 <dl class="c member">
-  <dt id="c:member:py_hexdigits"><code class="sig-name">const char *Py_hexdigits</code></dt>
+  <dt id="c:member:Py_hexdigits"><code class="sig-name">const char *Py_hexdigits</code></dt>
   <dd><p>A string constant containing the lowercase hexadecimal digits: <code>"0123456789abcdef"</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>

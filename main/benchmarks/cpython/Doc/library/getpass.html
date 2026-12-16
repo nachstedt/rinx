@@ -392,7 +392,7 @@ typed character is replaced by it. For example, <code>echo_char='*'</code> will
 display asterisks instead of the actual input.</p>
 <p>If echo free input is unavailable getpass() falls back to printing
 a warning message to <em>stream</em> and reading from <code>sys.stdin</code> and
-issuing a <a class="reference internal" href="getpass.html#py:exception:getpass.getpasswarning"><code class="xref py exception docutils literal">GetPassWarning</code></a>.</p>
+issuing a <a class="reference internal" href="getpass.html#py:exception:getpass.GetPassWarning"><code class="xref py exception docutils literal">GetPassWarning</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>If you call getpass from within IDLE, the input may be done in the
@@ -414,8 +414,8 @@ the input.</p>
 </dd>
 </dl>
 <dl class="py exception">
-  <dt id="py:exception:getpass.getpasswarning"><em class="property">exception</em> <code class="sig-name">GetPassWarning</code></dt>
-  <dd><p>A <a class="reference internal" href="exceptions.html#py:exception:userwarning"><code class="xref py exception docutils literal">UserWarning</code></a> subclass issued when password input may be echoed.</p>
+  <dt id="py:exception:getpass.GetPassWarning"><em class="property">exception</em> <code class="sig-name">GetPassWarning</code></dt>
+  <dd><p>A <a class="reference internal" href="exceptions.html#py:exception:UserWarning"><code class="xref py exception docutils literal">UserWarning</code></a> subclass issued when password input may be echoed.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -425,12 +425,12 @@ the input.</p>
 :envvar:`USER`, :envvar:`!LNAME` and :envvar:`USERNAME`, in order, and
 returns the value of the first one which is set to a non-empty string.  If
 none are set, the login name from the password database is returned on
-systems which support the <a class="reference internal" href="pwd.html#py:module:pwd" title="pwd: The password database (getpwnam() and friends). (Unix)"><code class="xref py module docutils literal">pwd</code></a> module, otherwise, an <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>
+systems which support the <a class="reference internal" href="pwd.html#py:module:pwd" title="pwd: The password database (getpwnam() and friends). (Unix)"><code class="xref py module docutils literal">pwd</code></a> module, otherwise, an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>
 is raised.</p>
 <p>In general, this function should be preferred over <a class="reference internal" href="os.html#py:function:os.getlogin"><code class="xref py function docutils literal">os.getlogin</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Previously, various exceptions beyond just <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> were raised.</p>
+<p>Previously, various exceptions beyond just <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> were raised.</p>
 </div>
 </dd>
 </dl>

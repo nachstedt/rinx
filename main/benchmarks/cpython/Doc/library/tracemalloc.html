@@ -394,13 +394,13 @@ total size, number and average size of allocated memory blocks</p>
 </ul>
 <p>To trace most memory blocks allocated by Python, the module should be started
 as early as possible by setting the :envvar:`PYTHONTRACEMALLOC` environment
-variable to <code>1</code>, or by using <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-x"><code class="xref std cmdoption docutils literal">-X</code></a> <code>tracemalloc</code> command line
+variable to <code>1</code>, or by using <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X</code></a> <code>tracemalloc</code> command line
 option. The <a class="reference internal" href="tracemalloc.html#py:function:tracemalloc.start"><code class="xref py function docutils literal">tracemalloc.start</code></a> function can be called at runtime to
 start tracing Python memory allocations.</p>
 <p>By default, a trace of an allocated memory block only stores the most recent
 frame (1 frame). To store 25 frames at startup: set the
 :envvar:`PYTHONTRACEMALLOC` environment variable to <code>25</code>, or use the
-<a class="reference internal" href="../using/cmdline.html#std:cmdoption:-x"><code class="xref std cmdoption docutils literal">-X</code></a> <code>tracemalloc=25</code> command line option.</p>
+<a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X</code></a> <code>tracemalloc=25</code> command line option.</p>
 <h2 id="examples">Examples</h2>
 <h3 id="display-the-top-10">Display the top 10</h3>
 <p>Display the 10 files allocating the most memory:</p>
@@ -434,7 +434,7 @@ frame (1 frame). To store 25 frames at startup: set the
 <p>We can see that Python loaded <code>4855 KiB</code> data (bytecode and constants) from
 modules and that the <a class="reference internal" href="collections.html#py:module:collections" title="collections: Container datatypes"><code class="xref py module docutils literal">collections</code></a> module allocated <code>244 KiB</code> to build
 <a href="#" class="broken-link"><code class="xref py class docutils literal">namedtuple</code></a> types.</p>
-<p>See <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.snapshot.statistics"><code class="xref py method docutils literal">Snapshot.statistics</code></a> for more options.</p>
+<p>See <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.Snapshot.statistics"><code class="xref py method docutils literal">Snapshot.statistics</code></a> for more options.</p>
 <h3 id="compute-differences">Compute differences</h3>
 <p>Take two snapshots and display the differences:</p>
 <div class="highlight hl-code"><pre>
@@ -472,8 +472,8 @@ tests, when the previous snapshot was taken. Similarly, the <a class="reference 
 module has cached <code>940 KiB</code> of Python source code to format tracebacks, all
 of it since the previous snapshot.</p>
 <p>If the system has little free memory, snapshots can be written on disk using
-the <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.snapshot.dump"><code class="xref py method docutils literal">Snapshot.dump</code></a> method to analyze the snapshot offline. Then use the
-<a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.snapshot.load"><code class="xref py method docutils literal">Snapshot.load</code></a> method reload the snapshot.</p>
+the <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.Snapshot.dump"><code class="xref py method docutils literal">Snapshot.dump</code></a> method to analyze the snapshot offline. Then use the
+<a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.Snapshot.load"><code class="xref py method docutils literal">Snapshot.load</code></a> method reload the snapshot.</p>
 <h3 id="get-the-traceback-of-a-memory-block">Get the traceback of a memory block</h3>
 <p>Code to display the traceback of the biggest memory block:</p>
 <div class="highlight hl-code"><pre>
@@ -608,7 +608,7 @@ ignoring <code>&lt;frozen importlib._bootstrap&gt;</code> and <code>&lt;unknown&
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">_b32tab2</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">b</span></span> <span class="hl-meta hl-expression hl-generator hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-generator hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">a</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">_b32tab</span></span> <span class="hl-meta hl-expression hl-generator hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-generator hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">b</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">_b32tab</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">6220</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">other</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-constant hl-numeric hl-float hl-decimal hl-python">3602<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>8</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">KiB</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Total</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">allocated</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">size</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-constant hl-numeric hl-float hl-decimal hl-python">5303<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>1</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">KiB</span></span></span></pre></div>
-<p>See <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.snapshot.statistics"><code class="xref py method docutils literal">Snapshot.statistics</code></a> for more options.</p>
+<p>See <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.Snapshot.statistics"><code class="xref py method docutils literal">Snapshot.statistics</code></a> for more options.</p>
 <h4 id="record-the-current-and-peak-size-of-all-traced-memory-blocks">Record the current and peak size of all traced memory blocks</h4>
 <p>The following code computes two sums like <code>0 + 1 + 2 + ...</code> inefficiently, by
 creating a list of those numbers. This list consumes a lot of memory
@@ -659,7 +659,7 @@ could optimise (by removing the unnecessary call to <a class="reference internal
 <dl class="py function">
   <dt id="py:function:tracemalloc.get_object_traceback"><code class="sig-name">get_object_traceback(obj)</code></dt>
   <dd><p>Get the traceback where the Python object <em>obj</em> was allocated.
-Return a <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.traceback"><code class="xref py class docutils literal">Traceback</code></a> instance, or <code>None</code> if the <a class="reference internal" href="tracemalloc.html#py:module:tracemalloc" title="tracemalloc: Trace memory allocations."><code class="xref py module docutils literal">tracemalloc</code></a>
+Return a <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Traceback"><code class="xref py class docutils literal">Traceback</code></a> instance, or <code>None</code> if the <a class="reference internal" href="tracemalloc.html#py:module:tracemalloc" title="tracemalloc: Trace memory allocations."><code class="xref py module docutils literal">tracemalloc</code></a>
 module is not tracing memory allocations or did not trace the allocation of
 the object.</p>
 <p>See also <a class="reference internal" href="gc.html#py:function:gc.get_referrers"><code class="xref py function docutils literal">gc.get_referrers</code></a> and <a class="reference internal" href="sys.html#py:function:sys.getsizeof"><code class="xref py function docutils literal">sys.getsizeof</code></a> functions.</p>
@@ -716,15 +716,15 @@ allocators. Collected tracebacks of traces will be limited to <em>nframe</em>
 frames. By default, a trace of a memory block only stores the most recent
 frame: the limit is <code>1</code>. <em>nframe</em> must be greater or equal to <code>1</code>.</p>
 <p>You can still read the original number of total frames that composed the
-traceback by looking at the <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.traceback.total_nframe"><code class="xref py attribute docutils literal">Traceback.total_nframe</code></a> attribute.</p>
+traceback by looking at the <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Traceback.total_nframe"><code class="xref py attribute docutils literal">Traceback.total_nframe</code></a> attribute.</p>
 <p>Storing more than <code>1</code> frame is only useful to compute statistics grouped
 by <code>'traceback'</code> or to compute cumulative statistics: see the
-<a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.snapshot.compare_to"><code class="xref py method docutils literal">Snapshot.compare_to</code></a> and <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.snapshot.statistics"><code class="xref py method docutils literal">Snapshot.statistics</code></a> methods.</p>
+<a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.Snapshot.compare_to"><code class="xref py method docutils literal">Snapshot.compare_to</code></a> and <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.Snapshot.statistics"><code class="xref py method docutils literal">Snapshot.statistics</code></a> methods.</p>
 <p>Storing more frames increases the memory and CPU overhead of the
 <a class="reference internal" href="tracemalloc.html#py:module:tracemalloc" title="tracemalloc: Trace memory allocations."><code class="xref py module docutils literal">tracemalloc</code></a> module. Use the <a class="reference internal" href="tracemalloc.html#py:function:tracemalloc.get_tracemalloc_memory"><code class="xref py function docutils literal">get_tracemalloc_memory</code></a> function
 to measure how much memory is used by the <a class="reference internal" href="tracemalloc.html#py:module:tracemalloc" title="tracemalloc: Trace memory allocations."><code class="xref py module docutils literal">tracemalloc</code></a> module.</p>
 <p>The :envvar:`PYTHONTRACEMALLOC` environment variable
-(<code>PYTHONTRACEMALLOC=NFRAME</code>) and the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-x"><code class="xref std cmdoption docutils literal">-X</code></a> <code>tracemalloc=NFRAME</code>
+(<code>PYTHONTRACEMALLOC=NFRAME</code>) and the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X</code></a> <code>tracemalloc=NFRAME</code>
 command line option can be used to start tracing at startup.</p>
 <p>See also <a class="reference internal" href="tracemalloc.html#py:function:tracemalloc.stop"><code class="xref py function docutils literal">stop</code></a>, <a class="reference internal" href="tracemalloc.html#py:function:tracemalloc.is_tracing"><code class="xref py function docutils literal">is_tracing</code></a> and <a class="reference internal" href="tracemalloc.html#py:function:tracemalloc.get_traceback_limit"><code class="xref py function docutils literal">get_traceback_limit</code></a>
 functions.</p>
@@ -744,7 +744,7 @@ functions.</p>
 <dl class="py function">
   <dt id="py:function:tracemalloc.take_snapshot"><code class="sig-name">take_snapshot()</code></dt>
   <dd><p>Take a snapshot of traces of memory blocks allocated by Python. Return a new
-<a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.snapshot"><code class="xref py class docutils literal">Snapshot</code></a> instance.</p>
+<a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Snapshot"><code class="xref py class docutils literal">Snapshot</code></a> instance.</p>
 <p>The snapshot does not include memory blocks allocated before the
 <a class="reference internal" href="tracemalloc.html#py:module:tracemalloc" title="tracemalloc: Trace memory allocations."><code class="xref py module docutils literal">tracemalloc</code></a> module started to trace memory allocations.</p>
 <p>Tracebacks of traces are limited to <a class="reference internal" href="tracemalloc.html#py:function:tracemalloc.get_traceback_limit"><code class="xref py function docutils literal">get_traceback_limit</code></a> frames. Use
@@ -756,21 +756,21 @@ snapshot, see the <a class="reference internal" href="tracemalloc.html#py:functi
 </dl>
 <h3 id="domainfilter">DomainFilter</h3>
 <dl class="py class">
-  <dt id="py:class:tracemalloc.domainfilter"><em class="property">class</em> <code class="sig-name">DomainFilter(inclusive: bool, domain: int)</code></dt>
+  <dt id="py:class:tracemalloc.DomainFilter"><em class="property">class</em> <code class="sig-name">DomainFilter(inclusive: bool, domain: int)</code></dt>
   <dd><p>Filter traces of memory blocks by their address space (domain).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.domainfilter.inclusive"><code class="sig-name">inclusive</code></dt>
+  <dt id="py:attribute:tracemalloc.DomainFilter.inclusive"><code class="sig-name">inclusive</code></dt>
   <dd><p>If <em>inclusive</em> is <code>True</code> (include), match memory blocks allocated
-in the address space <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.domainfilter.domain"><code class="xref py attribute docutils literal">domain</code></a>.</p>
+in the address space <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.DomainFilter.domain"><code class="xref py attribute docutils literal">domain</code></a>.</p>
 <p>If <em>inclusive</em> is <code>False</code> (exclude), match memory blocks not allocated
-in the address space <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.domainfilter.domain"><code class="xref py attribute docutils literal">domain</code></a>.</p>
+in the address space <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.DomainFilter.domain"><code class="xref py attribute docutils literal">domain</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.domainfilter.domain"><code class="sig-name">domain</code></dt>
+  <dt id="py:attribute:tracemalloc.DomainFilter.domain"><code class="sig-name">domain</code></dt>
   <dd><p>Address space of a memory block (<code>int</code>). Read-only property.</p>
 </dd>
 </dl>
@@ -778,7 +778,7 @@ in the address space <a class="reference internal" href="tracemalloc.html#py:att
 </dl>
 <h3 id="filter">Filter</h3>
 <dl class="py class">
-  <dt id="py:class:tracemalloc.filter"><em class="property">class</em> <code class="sig-name">Filter(inclusive: bool, filename_pattern: str, lineno: int=None, all_frames: bool=False, domain: int=None)</code></dt>
+  <dt id="py:class:tracemalloc.Filter"><em class="property">class</em> <code class="sig-name">Filter(inclusive: bool, filename_pattern: str, lineno: int=None, all_frames: bool=False, domain: int=None)</code></dt>
   <dd><p>Filter on traces of memory blocks.</p>
 <p>See the <a class="reference internal" href="fnmatch.html#py:function:fnmatch.fnmatch"><code class="xref py function docutils literal">fnmatch.fnmatch</code></a> function for the syntax of
 <em>filename_pattern</em>. The <code>'.pyc'</code> file extension is
@@ -800,42 +800,42 @@ replaced with <code>'.py'</code>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Added the <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.filter.domain"><code class="xref py attribute docutils literal">domain</code></a> attribute.</p>
+<p>Added the <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Filter.domain"><code class="xref py attribute docutils literal">domain</code></a> attribute.</p>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.filter.domain"><code class="sig-name">domain</code></dt>
+  <dt id="py:attribute:tracemalloc.Filter.domain"><code class="sig-name">domain</code></dt>
   <dd><p>Address space of a memory block (<code>int</code> or <code>None</code>).</p>
 <p>tracemalloc uses the domain <code>0</code> to trace memory allocations made by
 Python. C extensions can use other domains to trace other resources.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.filter.inclusive"><code class="sig-name">inclusive</code></dt>
+  <dt id="py:attribute:tracemalloc.Filter.inclusive"><code class="sig-name">inclusive</code></dt>
   <dd><p>If <em>inclusive</em> is <code>True</code> (include), only match memory blocks allocated
-in a file with a name matching <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.filter.filename_pattern"><code class="xref py attribute docutils literal">filename_pattern</code></a> at line number
-<a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.filter.lineno"><code class="xref py attribute docutils literal">lineno</code></a>.</p>
+in a file with a name matching <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Filter.filename_pattern"><code class="xref py attribute docutils literal">filename_pattern</code></a> at line number
+<a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Filter.lineno"><code class="xref py attribute docutils literal">lineno</code></a>.</p>
 <p>If <em>inclusive</em> is <code>False</code> (exclude), ignore memory blocks allocated in
-a file with a name matching <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.filter.filename_pattern"><code class="xref py attribute docutils literal">filename_pattern</code></a> at line number
-<a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.filter.lineno"><code class="xref py attribute docutils literal">lineno</code></a>.</p>
+a file with a name matching <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Filter.filename_pattern"><code class="xref py attribute docutils literal">filename_pattern</code></a> at line number
+<a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Filter.lineno"><code class="xref py attribute docutils literal">lineno</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.filter.lineno"><code class="sig-name">lineno</code></dt>
+  <dt id="py:attribute:tracemalloc.Filter.lineno"><code class="sig-name">lineno</code></dt>
   <dd><p>Line number (<code>int</code>) of the filter. If <em>lineno</em> is <code>None</code>, the filter
 matches any line number.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.filter.filename_pattern"><code class="sig-name">filename_pattern</code></dt>
+  <dt id="py:attribute:tracemalloc.Filter.filename_pattern"><code class="sig-name">filename_pattern</code></dt>
   <dd><p>Filename pattern of the filter (<code>str</code>). Read-only property.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.filter.all_frames"><code class="sig-name">all_frames</code></dt>
+  <dt id="py:attribute:tracemalloc.Filter.all_frames"><code class="sig-name">all_frames</code></dt>
   <dd><p>If <em>all_frames</em> is <code>True</code>, all frames of the traceback are checked. If
 <em>all_frames</em> is <code>False</code>, only the most recent frame is checked.</p>
 <p>This attribute has no effect if the traceback limit is <code>1</code>.  See the
-<a class="reference internal" href="tracemalloc.html#py:function:tracemalloc.get_traceback_limit"><code class="xref py function docutils literal">get_traceback_limit</code></a> function and <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.snapshot.traceback_limit"><code class="xref py attribute docutils literal">Snapshot.traceback_limit</code></a>
+<a class="reference internal" href="tracemalloc.html#py:function:tracemalloc.get_traceback_limit"><code class="xref py function docutils literal">get_traceback_limit</code></a> function and <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Snapshot.traceback_limit"><code class="xref py attribute docutils literal">Snapshot.traceback_limit</code></a>
 attribute.</p>
 </dd>
 </dl>
@@ -843,16 +843,16 @@ attribute.</p>
 </dl>
 <h3 id="frame">Frame</h3>
 <dl class="py class">
-  <dt id="py:class:tracemalloc.frame"><em class="property">class</em> <code class="sig-name">Frame</code></dt>
+  <dt id="py:class:tracemalloc.Frame"><em class="property">class</em> <code class="sig-name">Frame</code></dt>
   <dd><p>Frame of a traceback.</p>
-<p>The <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.traceback"><code class="xref py class docutils literal">Traceback</code></a> class is a sequence of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.frame"><code class="xref py class docutils literal">Frame</code></a> instances.</p>
+<p>The <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Traceback"><code class="xref py class docutils literal">Traceback</code></a> class is a sequence of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Frame"><code class="xref py class docutils literal">Frame</code></a> instances.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.frame.filename"><code class="sig-name">filename</code></dt>
+  <dt id="py:attribute:tracemalloc.Frame.filename"><code class="sig-name">filename</code></dt>
   <dd><p>Filename (<code>str</code>).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.frame.lineno"><code class="sig-name">lineno</code></dt>
+  <dt id="py:attribute:tracemalloc.Frame.lineno"><code class="sig-name">lineno</code></dt>
   <dd><p>Line number (<code>int</code>).</p>
 </dd>
 </dl>
@@ -860,51 +860,51 @@ attribute.</p>
 </dl>
 <h3 id="snapshot">Snapshot</h3>
 <dl class="py class">
-  <dt id="py:class:tracemalloc.snapshot"><em class="property">class</em> <code class="sig-name">Snapshot</code></dt>
+  <dt id="py:class:tracemalloc.Snapshot"><em class="property">class</em> <code class="sig-name">Snapshot</code></dt>
   <dd><p>Snapshot of traces of memory blocks allocated by Python.</p>
 <p>The <a class="reference internal" href="tracemalloc.html#py:function:tracemalloc.take_snapshot"><code class="xref py function docutils literal">take_snapshot</code></a> function creates a snapshot instance.</p>
 <dl class="py method">
-  <dt id="py:method:tracemalloc.snapshot.compare_to"><code class="sig-name">compare_to(old_snapshot: Snapshot, key_type: str, cumulative: bool=False)</code></dt>
+  <dt id="py:method:tracemalloc.Snapshot.compare_to"><code class="sig-name">compare_to(old_snapshot: Snapshot, key_type: str, cumulative: bool=False)</code></dt>
   <dd><p>Compute the differences with an old snapshot. Get statistics as a sorted
-list of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.statisticdiff"><code class="xref py class docutils literal">StatisticDiff</code></a> instances grouped by <em>key_type</em>.</p>
-<p>See the <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.snapshot.statistics"><code class="xref py method docutils literal">Snapshot.statistics</code></a> method for <em>key_type</em> and <em>cumulative</em>
+list of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.StatisticDiff"><code class="xref py class docutils literal">StatisticDiff</code></a> instances grouped by <em>key_type</em>.</p>
+<p>See the <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.Snapshot.statistics"><code class="xref py method docutils literal">Snapshot.statistics</code></a> method for <em>key_type</em> and <em>cumulative</em>
 parameters.</p>
 <p>The result is sorted from the biggest to the smallest by: absolute value
-of <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.statisticdiff.size_diff"><code class="xref py attribute docutils literal">StatisticDiff.size_diff</code></a>, <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.statisticdiff.size"><code class="xref py attribute docutils literal">StatisticDiff.size</code></a>, absolute
-value of <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.statisticdiff.count_diff"><code class="xref py attribute docutils literal">StatisticDiff.count_diff</code></a>, <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.statistic.count"><code class="xref py attribute docutils literal">Statistic.count</code></a> and
-then by <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.statisticdiff.traceback"><code class="xref py attribute docutils literal">StatisticDiff.traceback</code></a>.</p>
+of <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.StatisticDiff.size_diff"><code class="xref py attribute docutils literal">StatisticDiff.size_diff</code></a>, <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.StatisticDiff.size"><code class="xref py attribute docutils literal">StatisticDiff.size</code></a>, absolute
+value of <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.StatisticDiff.count_diff"><code class="xref py attribute docutils literal">StatisticDiff.count_diff</code></a>, <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Statistic.count"><code class="xref py attribute docutils literal">Statistic.count</code></a> and
+then by <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.StatisticDiff.traceback"><code class="xref py attribute docutils literal">StatisticDiff.traceback</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tracemalloc.snapshot.dump"><code class="sig-name">dump(filename)</code></dt>
+  <dt id="py:method:tracemalloc.Snapshot.dump"><code class="sig-name">dump(filename)</code></dt>
   <dd><p>Write the snapshot into a file.</p>
-<p>Use <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.snapshot.load"><code class="xref py method docutils literal">load</code></a> to reload the snapshot.</p>
+<p>Use <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.Snapshot.load"><code class="xref py method docutils literal">load</code></a> to reload the snapshot.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tracemalloc.snapshot.filter_traces"><code class="sig-name">filter_traces(filters)</code></dt>
-  <dd><p>Create a new <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.snapshot"><code class="xref py class docutils literal">Snapshot</code></a> instance with a filtered <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.snapshot.traces"><code class="xref py attribute docutils literal">traces</code></a>
-sequence, <em>filters</em> is a list of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.domainfilter"><code class="xref py class docutils literal">DomainFilter</code></a> and
-<a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.filter"><code class="xref py class docutils literal">Filter</code></a> instances.  If <em>filters</em> is an empty list, return a new
-<a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.snapshot"><code class="xref py class docutils literal">Snapshot</code></a> instance with a copy of the traces.</p>
+  <dt id="py:method:tracemalloc.Snapshot.filter_traces"><code class="sig-name">filter_traces(filters)</code></dt>
+  <dd><p>Create a new <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Snapshot"><code class="xref py class docutils literal">Snapshot</code></a> instance with a filtered <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Snapshot.traces"><code class="xref py attribute docutils literal">traces</code></a>
+sequence, <em>filters</em> is a list of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.DomainFilter"><code class="xref py class docutils literal">DomainFilter</code></a> and
+<a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Filter"><code class="xref py class docutils literal">Filter</code></a> instances.  If <em>filters</em> is an empty list, return a new
+<a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Snapshot"><code class="xref py class docutils literal">Snapshot</code></a> instance with a copy of the traces.</p>
 <p>All inclusive filters are applied at once, a trace is ignored if no
 inclusive filters match it. A trace is ignored if at least one exclusive
 filter matches it.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p><a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.domainfilter"><code class="xref py class docutils literal">DomainFilter</code></a> instances are now also accepted in <em>filters</em>.</p>
+<p><a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.DomainFilter"><code class="xref py class docutils literal">DomainFilter</code></a> instances are now also accepted in <em>filters</em>.</p>
 </div>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tracemalloc.snapshot.load"><em class="property">classmethod</em> <code class="sig-name">load(filename)</code></dt>
+  <dt id="py:method:tracemalloc.Snapshot.load"><em class="property">classmethod</em> <code class="sig-name">load(filename)</code></dt>
   <dd><p>Load a snapshot from a file.</p>
-<p>See also <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.snapshot.dump"><code class="xref py method docutils literal">dump</code></a>.</p>
+<p>See also <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.Snapshot.dump"><code class="xref py method docutils literal">dump</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:tracemalloc.snapshot.statistics"><code class="sig-name">statistics(key_type: str, cumulative: bool=False)</code></dt>
-  <dd><p>Get statistics as a sorted list of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.statistic"><code class="xref py class docutils literal">Statistic</code></a> instances grouped
+  <dt id="py:method:tracemalloc.Snapshot.statistics"><code class="sig-name">statistics(key_type: str, cumulative: bool=False)</code></dt>
+  <dd><p>Get statistics as a sorted list of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Statistic"><code class="xref py class docutils literal">Statistic</code></a> instances grouped
 by <em>key_type</em>:</p>
 <table>
 <thead>
@@ -941,21 +941,21 @@ all frames of the traceback of a trace, not only the most recent frame.
 The cumulative mode can only be used with <em>key_type</em> equals to
 <code>'filename'</code> and <code>'lineno'</code>.</p>
 <p>The result is sorted from the biggest to the smallest by:
-<a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.statistic.size"><code class="xref py attribute docutils literal">Statistic.size</code></a>, <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.statistic.count"><code class="xref py attribute docutils literal">Statistic.count</code></a> and then by
-<a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.statistic.traceback"><code class="xref py attribute docutils literal">Statistic.traceback</code></a>.</p>
+<a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Statistic.size"><code class="xref py attribute docutils literal">Statistic.size</code></a>, <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Statistic.count"><code class="xref py attribute docutils literal">Statistic.count</code></a> and then by
+<a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Statistic.traceback"><code class="xref py attribute docutils literal">Statistic.traceback</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.snapshot.traceback_limit"><code class="sig-name">traceback_limit</code></dt>
-  <dd><p>Maximum number of frames stored in the traceback of <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.snapshot.traces"><code class="xref py attribute docutils literal">traces</code></a>:
+  <dt id="py:attribute:tracemalloc.Snapshot.traceback_limit"><code class="sig-name">traceback_limit</code></dt>
+  <dd><p>Maximum number of frames stored in the traceback of <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Snapshot.traces"><code class="xref py attribute docutils literal">traces</code></a>:
 result of the <a class="reference internal" href="tracemalloc.html#py:function:tracemalloc.get_traceback_limit"><code class="xref py function docutils literal">get_traceback_limit</code></a> when the snapshot was taken.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.snapshot.traces"><code class="sig-name">traces</code></dt>
+  <dt id="py:attribute:tracemalloc.Snapshot.traces"><code class="sig-name">traces</code></dt>
   <dd><p>Traces of all memory blocks allocated by Python: sequence of
-<a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.trace"><code class="xref py class docutils literal">Trace</code></a> instances.</p>
-<p>The sequence has an undefined order. Use the <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.snapshot.statistics"><code class="xref py method docutils literal">Snapshot.statistics</code></a>
+<a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Trace"><code class="xref py class docutils literal">Trace</code></a> instances.</p>
+<p>The sequence has an undefined order. Use the <a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.Snapshot.statistics"><code class="xref py method docutils literal">Snapshot.statistics</code></a>
 method to get a sorted list of statistics.</p>
 </dd>
 </dl>
@@ -963,23 +963,23 @@ method to get a sorted list of statistics.</p>
 </dl>
 <h3 id="statistic">Statistic</h3>
 <dl class="py class">
-  <dt id="py:class:tracemalloc.statistic"><em class="property">class</em> <code class="sig-name">Statistic</code></dt>
+  <dt id="py:class:tracemalloc.Statistic"><em class="property">class</em> <code class="sig-name">Statistic</code></dt>
   <dd><p>Statistic on memory allocations.</p>
-<p><a href="#" class="broken-link"><code class="xref py function docutils literal">Snapshot.statistics</code></a> returns a list of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.statistic"><code class="xref py class docutils literal">Statistic</code></a> instances.</p>
-<p>See also the <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.statisticdiff"><code class="xref py class docutils literal">StatisticDiff</code></a> class.</p>
+<p><a href="#" class="broken-link"><code class="xref py function docutils literal">Snapshot.statistics</code></a> returns a list of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Statistic"><code class="xref py class docutils literal">Statistic</code></a> instances.</p>
+<p>See also the <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.StatisticDiff"><code class="xref py class docutils literal">StatisticDiff</code></a> class.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.statistic.count"><code class="sig-name">count</code></dt>
+  <dt id="py:attribute:tracemalloc.Statistic.count"><code class="sig-name">count</code></dt>
   <dd><p>Number of memory blocks (<code>int</code>).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.statistic.size"><code class="sig-name">size</code></dt>
+  <dt id="py:attribute:tracemalloc.Statistic.size"><code class="sig-name">size</code></dt>
   <dd><p>Total size of memory blocks in bytes (<code>int</code>).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.statistic.traceback"><code class="sig-name">traceback</code></dt>
-  <dd><p>Traceback where the memory block was allocated, <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.traceback"><code class="xref py class docutils literal">Traceback</code></a>
+  <dt id="py:attribute:tracemalloc.Statistic.traceback"><code class="sig-name">traceback</code></dt>
+  <dd><p>Traceback where the memory block was allocated, <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Traceback"><code class="xref py class docutils literal">Traceback</code></a>
 instance.</p>
 </dd>
 </dl>
@@ -987,40 +987,40 @@ instance.</p>
 </dl>
 <h3 id="statisticdiff">StatisticDiff</h3>
 <dl class="py class">
-  <dt id="py:class:tracemalloc.statisticdiff"><em class="property">class</em> <code class="sig-name">StatisticDiff</code></dt>
+  <dt id="py:class:tracemalloc.StatisticDiff"><em class="property">class</em> <code class="sig-name">StatisticDiff</code></dt>
   <dd><p>Statistic difference on memory allocations between an old and a new
-<a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.snapshot"><code class="xref py class docutils literal">Snapshot</code></a> instance.</p>
-<p><a href="#" class="broken-link"><code class="xref py function docutils literal">Snapshot.compare_to</code></a> returns a list of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.statisticdiff"><code class="xref py class docutils literal">StatisticDiff</code></a>
-instances. See also the <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.statistic"><code class="xref py class docutils literal">Statistic</code></a> class.</p>
+<a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Snapshot"><code class="xref py class docutils literal">Snapshot</code></a> instance.</p>
+<p><a href="#" class="broken-link"><code class="xref py function docutils literal">Snapshot.compare_to</code></a> returns a list of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.StatisticDiff"><code class="xref py class docutils literal">StatisticDiff</code></a>
+instances. See also the <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Statistic"><code class="xref py class docutils literal">Statistic</code></a> class.</p>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.statisticdiff.count"><code class="sig-name">count</code></dt>
+  <dt id="py:attribute:tracemalloc.StatisticDiff.count"><code class="sig-name">count</code></dt>
   <dd><p>Number of memory blocks in the new snapshot (<code>int</code>): <code>0</code> if
 the memory blocks have been released in the new snapshot.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.statisticdiff.count_diff"><code class="sig-name">count_diff</code></dt>
+  <dt id="py:attribute:tracemalloc.StatisticDiff.count_diff"><code class="sig-name">count_diff</code></dt>
   <dd><p>Difference of number of memory blocks between the old and the new
 snapshots (<code>int</code>): <code>0</code> if the memory blocks have been allocated in
 the new snapshot.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.statisticdiff.size"><code class="sig-name">size</code></dt>
+  <dt id="py:attribute:tracemalloc.StatisticDiff.size"><code class="sig-name">size</code></dt>
   <dd><p>Total size of memory blocks in bytes in the new snapshot (<code>int</code>):
 <code>0</code> if the memory blocks have been released in the new snapshot.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.statisticdiff.size_diff"><code class="sig-name">size_diff</code></dt>
+  <dt id="py:attribute:tracemalloc.StatisticDiff.size_diff"><code class="sig-name">size_diff</code></dt>
   <dd><p>Difference of total size of memory blocks in bytes between the old and
 the new snapshots (<code>int</code>): <code>0</code> if the memory blocks have been
 allocated in the new snapshot.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.statisticdiff.traceback"><code class="sig-name">traceback</code></dt>
-  <dd><p>Traceback where the memory blocks were allocated, <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.traceback"><code class="xref py class docutils literal">Traceback</code></a>
+  <dt id="py:attribute:tracemalloc.StatisticDiff.traceback"><code class="sig-name">traceback</code></dt>
+  <dd><p>Traceback where the memory blocks were allocated, <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Traceback"><code class="xref py class docutils literal">Traceback</code></a>
 instance.</p>
 </dd>
 </dl>
@@ -1028,29 +1028,29 @@ instance.</p>
 </dl>
 <h3 id="trace">Trace</h3>
 <dl class="py class">
-  <dt id="py:class:tracemalloc.trace"><em class="property">class</em> <code class="sig-name">Trace</code></dt>
+  <dt id="py:class:tracemalloc.Trace"><em class="property">class</em> <code class="sig-name">Trace</code></dt>
   <dd><p>Trace of a memory block.</p>
-<p>The <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.snapshot.traces"><code class="xref py attribute docutils literal">Snapshot.traces</code></a> attribute is a sequence of <a class="reference internal" href="trace.html#py:class:trace.trace"><code class="xref py class docutils literal">Trace</code></a>
+<p>The <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Snapshot.traces"><code class="xref py attribute docutils literal">Snapshot.traces</code></a> attribute is a sequence of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Trace"><code class="xref py class docutils literal">Trace</code></a>
 instances.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Added the <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.trace.domain"><code class="xref py attribute docutils literal">domain</code></a> attribute.</p>
+<p>Added the <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Trace.domain"><code class="xref py attribute docutils literal">domain</code></a> attribute.</p>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.trace.domain"><code class="sig-name">domain</code></dt>
+  <dt id="py:attribute:tracemalloc.Trace.domain"><code class="sig-name">domain</code></dt>
   <dd><p>Address space of a memory block (<code>int</code>). Read-only property.</p>
 <p>tracemalloc uses the domain <code>0</code> to trace memory allocations made by
 Python. C extensions can use other domains to trace other resources.</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.trace.size"><code class="sig-name">size</code></dt>
+  <dt id="py:attribute:tracemalloc.Trace.size"><code class="sig-name">size</code></dt>
   <dd><p>Size of the memory block in bytes (<code>int</code>).</p>
 </dd>
 </dl>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.trace.traceback"><code class="sig-name">traceback</code></dt>
-  <dd><p>Traceback where the memory block was allocated, <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.traceback"><code class="xref py class docutils literal">Traceback</code></a>
+  <dt id="py:attribute:tracemalloc.Trace.traceback"><code class="sig-name">traceback</code></dt>
+  <dd><p>Traceback where the memory block was allocated, <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Traceback"><code class="xref py class docutils literal">Traceback</code></a>
 instance.</p>
 </dd>
 </dl>
@@ -1058,8 +1058,8 @@ instance.</p>
 </dl>
 <h3 id="traceback">Traceback</h3>
 <dl class="py class">
-  <dt id="py:class:tracemalloc.traceback"><em class="property">class</em> <code class="sig-name">Traceback</code></dt>
-  <dd><p>Sequence of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.frame"><code class="xref py class docutils literal">Frame</code></a> instances sorted from the oldest frame to the
+  <dt id="py:class:tracemalloc.Traceback"><em class="property">class</em> <code class="sig-name">Traceback</code></dt>
+  <dd><p>Sequence of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Frame"><code class="xref py class docutils literal">Frame</code></a> instances sorted from the oldest frame to the
 most recent frame.</p>
 <p>A traceback contains at least <code>1</code> frame. If the <code>tracemalloc</code> module
 failed to get a frame, the filename <code>"&lt;unknown&gt;"</code> at line number <code>0</code> is
@@ -1067,16 +1067,16 @@ used.</p>
 <p>When a snapshot is taken, tracebacks of traces are limited to
 <a class="reference internal" href="tracemalloc.html#py:function:tracemalloc.get_traceback_limit"><code class="xref py function docutils literal">get_traceback_limit</code></a> frames. See the <a class="reference internal" href="tracemalloc.html#py:function:tracemalloc.take_snapshot"><code class="xref py function docutils literal">take_snapshot</code></a> function.
 The original number of frames of the traceback is stored in the
-<a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.traceback.total_nframe"><code class="xref py attribute docutils literal">Traceback.total_nframe</code></a> attribute. That allows to know if a traceback
+<a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Traceback.total_nframe"><code class="xref py attribute docutils literal">Traceback.total_nframe</code></a> attribute. That allows to know if a traceback
 has been truncated by the traceback limit.</p>
-<p>The <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.trace.traceback"><code class="xref py attribute docutils literal">Trace.traceback</code></a> attribute is an instance of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.traceback"><code class="xref py class docutils literal">Traceback</code></a>
+<p>The <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Trace.traceback"><code class="xref py attribute docutils literal">Trace.traceback</code></a> attribute is an instance of <a class="reference internal" href="tracemalloc.html#py:class:tracemalloc.Traceback"><code class="xref py class docutils literal">Traceback</code></a>
 instance.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
 <p>Frames are now sorted from the oldest to the most recent, instead of most recent to oldest.</p>
 </div>
 <dl class="py attribute">
-  <dt id="py:attribute:tracemalloc.traceback.total_nframe"><code class="sig-name">total_nframe</code></dt>
+  <dt id="py:attribute:tracemalloc.Traceback.total_nframe"><code class="sig-name">total_nframe</code></dt>
   <dd><p>Total number of frames that composed the traceback before truncation.
 This attribute can be set to <code>None</code> if the information is not
 available.</p>
@@ -1084,10 +1084,10 @@ available.</p>
 </dl>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
-<p>The <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.traceback.total_nframe"><code class="xref py attribute docutils literal">Traceback.total_nframe</code></a> attribute was added.</p>
+<p>The <a class="reference internal" href="tracemalloc.html#py:attribute:tracemalloc.Traceback.total_nframe"><code class="xref py attribute docutils literal">Traceback.total_nframe</code></a> attribute was added.</p>
 </div>
 <dl class="py method">
-  <dt id="py:method:tracemalloc.traceback.format"><code class="sig-name">format(limit=None, most_recent_first=False)</code></dt>
+  <dt id="py:method:tracemalloc.Traceback.format"><code class="sig-name">format(limit=None, most_recent_first=False)</code></dt>
   <dd><p>Format the traceback as a list of lines. Use the <a class="reference internal" href="linecache.html#py:module:linecache" title="linecache: Provides random access to individual lines from text files."><code class="xref py module docutils literal">linecache</code></a> module to
 retrieve lines from the source code. If <em>limit</em> is set, format the <em>limit</em>
 most recent frames if <em>limit</em> is positive. Otherwise, format the
@@ -1095,7 +1095,7 @@ most recent frames if <em>limit</em> is positive. Otherwise, format the
 of the formatted frames is reversed, returning the most recent frame first
 instead of last.</p>
 <p>Similar to the <a class="reference internal" href="traceback.html#py:function:traceback.format_tb"><code class="xref py function docutils literal">traceback.format_tb</code></a> function, except that
-<a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.traceback.format"><code class="xref py method docutils literal">format</code></a> does not include newlines.</p>
+<a class="reference internal" href="tracemalloc.html#py:method:tracemalloc.Traceback.format"><code class="xref py method docutils literal">format</code></a> does not include newlines.</p>
 <p>Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Traceback (most recent call first):<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>

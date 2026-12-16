@@ -434,18 +434,18 @@
 <p><strong>Source code:</strong> :source:`Lib/site.py`</p>
 <hr />
 <p><strong>This module is automatically imported during initialization.</strong> The automatic
-import can be suppressed using the interpreter's <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-S</code></a> option.</p>
+import can be suppressed using the interpreter's <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-S"><code class="xref std cmdoption docutils literal">-S</code></a> option.</p>
 <span id="index-0"></span>
 <p>Importing this module normally appends site-specific paths to the module search path
 and adds <a href="constants.html#site-consts">callables</a>, including <a class="reference internal" href="functions.html#py:function:help"><code class="xref py function docutils literal">help</code></a> to the built-in
-namespace. However, Python startup option <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-S</code></a> blocks this and this module
+namespace. However, Python startup option <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-S"><code class="xref std cmdoption docutils literal">-S</code></a> blocks this and this module
 can be safely imported with no automatic modifications to the module search path
 or additions to the builtins.  To explicitly trigger the usual site-specific
 additions, call the <a class="reference internal" href="site.html#py:function:site.main"><code class="xref py function docutils literal">main</code></a> function.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>Importing the module used to trigger paths manipulation even when using
-<a class="reference internal" href="../using/cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-S</code></a>.</p>
+<a class="reference internal" href="../using/cmdline.html#std:cmdoption:-S"><code class="xref std cmdoption docutils literal">-S</code></a>.</p>
 </div>
 <span id="index-1"></span>
 <p>It starts by constructing up to four directories from a head and a tail part.
@@ -476,7 +476,7 @@ identified by the "t" suffix in the version-specific directory name, such as
 now done during the <a href="sys_path_init.html#sys-path-init">path initialization</a>. As a result,
 under <a href="sys_path_init.html#sys-path-init-virtual-environments">Virtual Environments</a>, <a class="reference internal" href="sys.html#py:data:sys.prefix"><code class="xref py data docutils literal">sys.prefix</code></a> and
 <a class="reference internal" href="sys.html#py:data:sys.exec_prefix"><code class="xref py data docutils literal">sys.exec_prefix</code></a> no longer depend on the <a class="reference internal" href="site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> initialization,
-and are therefore unaffected by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-S</code></a>.</p>
+and are therefore unaffected by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-S"><code class="xref std cmdoption docutils literal">-S</code></a>.</p>
 </div>
 <a id="site-virtual-environments-configuration"></a>
 <p>When running under a <a href="sys_path_init.html#sys-path-init-virtual-environments">virtual environment</a>,
@@ -546,8 +546,8 @@ not mentioned in either path configuration file.</p>
 <p>After these path manipulations, an attempt is made to import a module named
 <a class="reference internal" href="site.html#py:module:sitecustomize" title="sitecustomize"><code class="xref py module docutils literal">sitecustomize</code></a>, which can perform arbitrary site-specific customizations.
 It is typically created by a system administrator in the site-packages
-directory.  If this import fails with an <a class="reference internal" href="exceptions.html#py:exception:importerror"><code class="xref py exception docutils literal">ImportError</code></a> or its subclass
-exception, and the exception's <a class="reference internal" href="exceptions.html#py:attribute:importerror.name"><code class="xref py attribute docutils literal">name</code></a>
+directory.  If this import fails with an <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> or its subclass
+exception, and the exception's <a class="reference internal" href="exceptions.html#py:attribute:ImportError.name"><code class="xref py attribute docutils literal">name</code></a>
 attribute equals to <code>'sitecustomize'</code>,
 it is silently ignored.  If Python is started without output streams available, as
 with :file:`pythonw.exe` on Windows (which is used by default to start IDLE),
@@ -560,10 +560,10 @@ causes a silent and perhaps mysterious failure of the process.</p>
 </dl>
 <p>After this, an attempt is made to import a module named <a class="reference internal" href="site.html#py:module:usercustomize" title="usercustomize"><code class="xref py module docutils literal">usercustomize</code></a>,
 which can perform arbitrary user-specific customizations, if
-<a class="reference internal" href="site.html#py:data:site.enable_user_site"><code class="xref py data docutils literal">ENABLE_USER_SITE</code></a> is true.  This file is intended to be created in the
+<a class="reference internal" href="site.html#py:data:site.ENABLE_USER_SITE"><code class="xref py data docutils literal">ENABLE_USER_SITE</code></a> is true.  This file is intended to be created in the
 user site-packages directory (see below), which is part of <code>sys.path</code> unless
-disabled by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-s</code></a>.  If this import fails with an <a class="reference internal" href="exceptions.html#py:exception:importerror"><code class="xref py exception docutils literal">ImportError</code></a> or
-its subclass exception, and the exception's <a class="reference internal" href="exceptions.html#py:attribute:importerror.name"><code class="xref py attribute docutils literal">name</code></a>
+disabled by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-s</code></a>.  If this import fails with an <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> or
+its subclass exception, and the exception's <a class="reference internal" href="exceptions.html#py:attribute:ImportError.name"><code class="xref py attribute docutils literal">name</code></a>
 attribute equals to <code>'usercustomize'</code>, it is silently ignored.</p>
 <p>Note that for some non-Unix systems, <code>sys.prefix</code> and <code>sys.exec_prefix</code> are
 empty, and the path manipulations are skipped; however the import of
@@ -572,7 +572,7 @@ empty, and the path manipulations are skipped; however the import of
 <h2 id="readline-configuration">Readline configuration</h2>
 <p>On systems that support <a class="reference internal" href="readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a>, this module will also import and
 configure the <a class="reference internal" href="rlcompleter.html#py:module:rlcompleter" title="rlcompleter: Python identifier completion, suitable for the GNU readline library."><code class="xref py module docutils literal">rlcompleter</code></a> module, if Python is started in
-<a href="../tutorial/interpreter.html#tut-interactive">interactive mode</a> and without the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-S</code></a> option.
+<a href="../tutorial/interpreter.html#tut-interactive">interactive mode</a> and without the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-S"><code class="xref std cmdoption docutils literal">-S</code></a> option.
 The default behavior is enable tab-completion and to use
 :file:`~/.python_history` as the history save file.  To disable it, delete (or
 override) the <a class="reference internal" href="sys.html#py:data:sys.__interactivehook__"><code class="xref py data docutils literal">sys.__interactivehook__</code></a> attribute in your
@@ -584,12 +584,12 @@ override) the <a class="reference internal" href="sys.html#py:data:sys.__interac
 </div>
 <h2 id="module-contents">Module contents</h2>
 <dl class="py data">
-  <dt id="py:data:site.prefixes"><code class="sig-name">PREFIXES</code></dt>
+  <dt id="py:data:site.PREFIXES"><code class="sig-name">PREFIXES</code></dt>
   <dd><p>A list of prefixes for site-packages directories.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:site.enable_user_site"><code class="sig-name">ENABLE_USER_SITE</code></dt>
+  <dt id="py:data:site.ENABLE_USER_SITE"><code class="sig-name">ENABLE_USER_SITE</code></dt>
   <dd><p>Flag showing the status of the user site-packages directory.  <code>True</code> means
 that it is enabled and was added to <code>sys.path</code>.  <code>False</code> means that it
 was disabled by user request (with <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-s</code></a> or
@@ -599,7 +599,7 @@ administrator.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:site.user_site"><code class="sig-name">USER_SITE</code></dt>
+  <dt id="py:data:site.USER_SITE"><code class="sig-name">USER_SITE</code></dt>
   <dd><p>Path to the user site-packages for the running Python.  Can be <code>None</code> if
 <a class="reference internal" href="site.html#py:function:site.getusersitepackages"><code class="xref py function docutils literal">getusersitepackages</code></a> hasn't been called yet.  Default value is
 :file:`~/.local/lib/python{X.Y}[t]/site-packages` for UNIX and non-framework
@@ -611,7 +611,7 @@ will be processed.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:site.user_base"><code class="sig-name">USER_BASE</code></dt>
+  <dt id="py:data:site.USER_BASE"><code class="sig-name">USER_BASE</code></dt>
   <dd><p>Path to the base directory for the user site-packages.  Can be <code>None</code> if
 <a class="reference internal" href="site.html#py:function:site.getuserbase"><code class="xref py function docutils literal">getuserbase</code></a> hasn't been called yet.  Default value is
 :file:`~/.local` for UNIX and macOS non-framework builds,
@@ -626,7 +626,7 @@ See also :envvar:`PYTHONUSERBASE`.</p>
   <dt id="py:function:site.main"><code class="sig-name">main()</code></dt>
   <dd><p>Adds all the standard site-specific directories to the module search
 path.  This function is called automatically when this module is imported,
-unless the Python interpreter was started with the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-s"><code class="xref std cmdoption docutils literal">-S</code></a> flag.</p>
+unless the Python interpreter was started with the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-S"><code class="xref std cmdoption docutils literal">-S</code></a> flag.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>This function used to be called unconditionally.</p>
@@ -649,7 +649,7 @@ used in <a class="reference internal" href="site.html#py:module:sitecustomize" t
 </dl>
 <dl class="py function">
   <dt id="py:function:site.getuserbase"><code class="sig-name">getuserbase()</code></dt>
-  <dd><p>Return the path of the user base directory, <a class="reference internal" href="site.html#py:data:site.user_base"><code class="xref py data docutils literal">USER_BASE</code></a>.  If it is not
+  <dd><p>Return the path of the user base directory, <a class="reference internal" href="site.html#py:data:site.USER_BASE"><code class="xref py data docutils literal">USER_BASE</code></a>.  If it is not
 initialized yet, this function will also set it, respecting
 :envvar:`PYTHONUSERBASE`.</p>
 <div class="versionadded">
@@ -660,9 +660,9 @@ initialized yet, this function will also set it, respecting
 <dl class="py function">
   <dt id="py:function:site.getusersitepackages"><code class="sig-name">getusersitepackages()</code></dt>
   <dd><p>Return the path of the user-specific site-packages directory,
-<a class="reference internal" href="site.html#py:data:site.user_site"><code class="xref py data docutils literal">USER_SITE</code></a>.  If it is not initialized yet, this function will also set
-it, respecting <a class="reference internal" href="site.html#py:data:site.user_base"><code class="xref py data docutils literal">USER_BASE</code></a>.  To determine if the user-specific
-site-packages was added to <code>sys.path</code> <a class="reference internal" href="site.html#py:data:site.enable_user_site"><code class="xref py data docutils literal">ENABLE_USER_SITE</code></a> should be
+<a class="reference internal" href="site.html#py:data:site.USER_SITE"><code class="xref py data docutils literal">USER_SITE</code></a>.  If it is not initialized yet, this function will also set
+it, respecting <a class="reference internal" href="site.html#py:data:site.USER_BASE"><code class="xref py data docutils literal">USER_BASE</code></a>.  To determine if the user-specific
+site-packages was added to <code>sys.path</code> <a class="reference internal" href="site.html#py:data:site.ENABLE_USER_SITE"><code class="xref py data docutils literal">ENABLE_USER_SITE</code></a> should be
 used.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -680,8 +680,8 @@ $ python -m site --user-site
 </div>
 <p>If it is called without arguments, it will print the contents of
 <a class="reference internal" href="sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> on the standard output, followed by the value of
-<a class="reference internal" href="site.html#py:data:site.user_base"><code class="xref py data docutils literal">USER_BASE</code></a> and whether the directory exists, then the same thing for
-<a class="reference internal" href="site.html#py:data:site.user_site"><code class="xref py data docutils literal">USER_SITE</code></a>, and finally the value of <a class="reference internal" href="site.html#py:data:site.enable_user_site"><code class="xref py data docutils literal">ENABLE_USER_SITE</code></a>.</p>
+<a class="reference internal" href="site.html#py:data:site.USER_BASE"><code class="xref py data docutils literal">USER_BASE</code></a> and whether the directory exists, then the same thing for
+<a class="reference internal" href="site.html#py:data:site.USER_SITE"><code class="xref py data docutils literal">USER_SITE</code></a>, and finally the value of <a class="reference internal" href="site.html#py:data:site.ENABLE_USER_SITE"><code class="xref py data docutils literal">ENABLE_USER_SITE</code></a>.</p>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:site.--user-base"><code class="sig-name">--user-base</code></dt>
   <dd><p>Print the path to the user base directory.</p>

@@ -334,7 +334,7 @@ implemented in C.  In particular, it's not possible to subclass built-in types,
 so you can't just subclass, say, lists in order to add a single useful method to
 them. The <code class="xref py module docutils literal">UserList</code> module provides a class that supports all of the
 methods of lists and that can be subclassed further, but there's lots of C code
-that expects a regular Python list and won't accept a <a class="reference internal" href="../library/collections.html#py:class:collections.userlist"><code class="xref py class docutils literal">UserList</code></a>
+that expects a regular Python list and won't accept a <a class="reference internal" href="../library/collections.html#py:class:collections.UserList"><code class="xref py class docutils literal">UserList</code></a>
 instance.</p>
 <p>Python 2.2 fixes this, and in the process adds some exciting new capabilities.
 A brief summary:</p>
@@ -654,7 +654,7 @@ attributes  to a particular set of names.  An example will make this clear:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Traceback</span></span></span> </span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">most</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">recent</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">call</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">last</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python">  <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">File</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">&lt;stdin&gt;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">line</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span>, <span class="hl-keyword hl-operator hl-logical hl-python">in</span> ?</span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">AttributeError</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">C<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">object</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">has</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">no</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">attribute</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">newattr<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
-<p>Note how you get an <a class="reference internal" href="../library/exceptions.html#py:exception:attributeerror"><code class="xref py exception docutils literal">AttributeError</code></a> on the attempt to assign to an
+<p>Note how you get an <a class="reference internal" href="../library/exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> on the attempt to assign to an
 attribute not listed in <a href="#" class="broken-link"><code class="xref py attribute docutils literal">__slots__</code></a>.</p>
 <a id="sect-rellinks"></a>
 <h3 id="related-links">Related Links</h3>
@@ -704,13 +704,13 @@ signal that the iterator is done.</p>
 <p>Python classes can define an <code class="xref py method docutils literal">__iter__</code> method, which should create and
 return a new iterator for the object; if the object is its own iterator, this
 method can just return <code>self</code>.  In particular, iterators will usually be their
-own iterators.  Extension types implemented in C can implement a <a class="reference internal" href="../c-api/typeobj.html#c:member:pytypeobject.tp_iter"><code class="xref c member docutils literal">tp_iter</code></a>
+own iterators.  Extension types implemented in C can implement a <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_iter"><code class="xref c member docutils literal">tp_iter</code></a>
 function in order to return an iterator, and extension types that want to behave
-as iterators can define a <a class="reference internal" href="../c-api/typeobj.html#c:member:pytypeobject.tp_iternext"><code class="xref c member docutils literal">tp_iternext</code></a> function.</p>
+as iterators can define a <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_iternext"><code class="xref c member docutils literal">tp_iternext</code></a> function.</p>
 <p>So, after all this, what do iterators actually do?  They have one required
 method, <a href="#" class="broken-link"><code class="xref py method docutils literal">next</code></a>, which takes no arguments and returns the next value.  When
 there are no more values to be returned, calling <a href="#" class="broken-link"><code class="xref py method docutils literal">next</code></a> should raise the
-<a class="reference internal" href="../library/exceptions.html#py:exception:stopiteration"><code class="xref py exception docutils literal">StopIteration</code></a> exception. :</p>
+<a class="reference internal" href="../library/exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a> exception. :</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">L</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">iter</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">L</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -730,7 +730,7 @@ there are no more values to be returned, calling <a href="#" class="broken-link"
 <p>In 2.2, Python's :keyword:`for` statement no longer expects a sequence; it
 expects something for which <a class="reference internal" href="../library/functions.html#py:function:iter"><code class="xref py function docutils literal">iter</code></a> will return an iterator. For backward
 compatibility and convenience, an iterator is automatically constructed for
-sequences that don't implement <code class="xref py method docutils literal">__iter__</code> or a <a class="reference internal" href="../c-api/typeobj.html#c:member:pytypeobject.tp_iter"><code class="xref c member docutils literal">tp_iter</code></a> slot, so
+sequences that don't implement <code class="xref py method docutils literal">__iter__</code> or a <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_iter"><code class="xref c member docutils literal">tp_iter</code></a> slot, so
 <code>for i in [1,2,3]</code> will still work.  Wherever the Python interpreter loops
 over a sequence, it's been changed to use the iterator protocol.  This means you
 can do things like this:</p>
@@ -842,7 +842,7 @@ generate_ints(3)</code>.</p>
 without a value, and signals the end of the procession of values; afterwards the
 generator cannot return any further values. :keyword:`!return` with a value, such
 as <code>return 5</code>, is a syntax error inside a generator function.  The end of the
-generator's results can also be indicated by raising <a class="reference internal" href="../library/exceptions.html#py:exception:stopiteration"><code class="xref py exception docutils literal">StopIteration</code></a>
+generator's results can also be indicated by raising <a class="reference internal" href="../library/exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a>
 manually, or by just letting the flow of execution fall off the bottom of the
 function.</p>
 <p>You could achieve the effect of generators manually by writing your own class
@@ -905,14 +905,14 @@ becoming an annoyance.  For example, on platforms that support files larger than
 integer. However, there were various bits of Python that expected plain integers
 and would raise an error if a long integer was provided instead.  For example,
 in Python 1.5, only regular integers could be used as a slice index, and
-<code>'abc'[1L:]</code> would raise a <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception with the message 'slice
+<code>'abc'[1L:]</code> would raise a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception with the message 'slice
 index must be int'.</p>
 <p>Python 2.2 will shift values from short to long integers as required. The 'L'
 suffix is no longer needed to indicate a long integer literal, as now the
 compiler will choose the appropriate type.  (Using the 'L' suffix will be
 discouraged in future 2.x versions of Python, triggering a warning in Python
 2.4, and probably dropped in Python 3.0.)  Many operations that used to raise an
-<a class="reference internal" href="../library/exceptions.html#py:exception:overflowerror"><code class="xref py exception docutils literal">OverflowError</code></a> will now return a long integer as their result.  For
+<a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> will now return a long integer as their result.  For
 example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1234567890123</span></span>
@@ -973,7 +973,7 @@ The default meaning of <code>/</code> will not change until Python 3.0.</p>
 </li>
 <li><p>Classes can define methods called <a class="reference internal" href="../reference/datamodel.html#py:method:object.__truediv__"><code class="xref py method docutils literal">__truediv__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__floordiv__"><code class="xref py method docutils literal">__floordiv__</code></a>
 to overload the two division operators.  At the C level, there are also slots in
-the <a class="reference internal" href="../c-api/typeobj.html#c:type:pynumbermethods"><code class="xref c type docutils literal">PyNumberMethods</code></a> structure so extension types can define the two
+the <a class="reference internal" href="../c-api/typeobj.html#c:type:PyNumberMethods"><code class="xref c type docutils literal">PyNumberMethods</code></a> structure so extension types can define the two
 operators.</p>
 </li>
 <li><p>Python 2.2 supports some command-line arguments for testing whether code will
@@ -1003,7 +1003,7 @@ support.)</p>
 Unicode characters from U+000000 to U+110000, so the range of legal values for
 the <code class="xref py function docutils literal">unichr</code> function is expanded accordingly.  Using an interpreter
 compiled to use UCS-2 (a "narrow Python"), values greater than 65535 will still
-cause <code class="xref py function docutils literal">unichr</code> to raise a <a class="reference internal" href="../library/exceptions.html#py:exception:valueerror"><code class="xref py exception docutils literal">ValueError</code></a> exception. This is all
+cause <code class="xref py function docutils literal">unichr</code> to raise a <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> exception. This is all
 described in <span class="target" id="index-14"></span><a class="pep reference external" href="https://peps.python.org/pep-0261/"><strong>PEP 261</strong></a>, "Support for 'wide' Unicode characters"; consult it for
 further details.</p>
 <p>Another change is simpler to explain. Since their introduction, Unicode strings
@@ -1066,7 +1066,7 @@ doesn't work:</p>
 <span class="hl-source hl-python">        <span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">g</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span>
 <span class="hl-source hl-python">    <span class="hl-constant hl-language hl-python">...</span></span></pre></div>
-<p>The function <code class="xref py function docutils literal">g</code> will always raise a <a class="reference internal" href="../library/exceptions.html#py:exception:nameerror"><code class="xref py exception docutils literal">NameError</code></a> exception, because
+<p>The function <code class="xref py function docutils literal">g</code> will always raise a <a class="reference internal" href="../library/exceptions.html#py:exception:NameError"><code class="xref py exception docutils literal">NameError</code></a> exception, because
 the binding of the name <code>g</code> isn't in either its local namespace or in the
 module-level namespace.  This isn't much of a problem in practice (how often do
 you recursively define interior functions like this?), but this also made using
@@ -1105,7 +1105,7 @@ module import *</code> and <code>exec</code> make it impossible for the compiler
 figure this out, because they add names to the local namespace that are
 unknowable at compile time. Therefore, if a function contains function
 definitions or :keyword:`lambda` expressions with free variables, the compiler
-will flag this by raising a <a class="reference internal" href="../library/exceptions.html#py:exception:syntaxerror"><code class="xref py exception docutils literal">SyntaxError</code></a> exception.</p>
+will flag this by raising a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> exception.</p>
 <p>To make the preceding explanation a bit clearer, here's an example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span>
@@ -1238,10 +1238,10 @@ to use <code class="xref py data docutils literal">ascii_letters</code> instead.
 Fred L. Drake, Jr.)</p>
 </li>
 <li><p>The <a class="reference internal" href="../library/mimetypes.html#py:module:mimetypes" title="mimetypes: Mapping of filename extensions to MIME types."><code class="xref py module docutils literal">mimetypes</code></a> module now makes it easier to use alternative MIME-type
-databases by the addition of a <a class="reference internal" href="../library/mimetypes.html#py:class:mimetypes.mimetypes"><code class="xref py class docutils literal">MimeTypes</code></a> class, which takes a list of
+databases by the addition of a <a class="reference internal" href="../library/mimetypes.html#py:class:mimetypes.MimeTypes"><code class="xref py class docutils literal">MimeTypes</code></a> class, which takes a list of
 filenames to be parsed.  (Contributed by Fred L. Drake, Jr.)</p>
 </li>
-<li><p>A <a class="reference internal" href="../library/threading.html#py:class:threading.timer"><code class="xref py class docutils literal">Timer</code></a> class was added to the <a class="reference internal" href="../library/threading.html#py:module:threading" title="threading: Thread-based parallelism."><code class="xref py module docutils literal">threading</code></a> module that allows
+<li><p>A <a class="reference internal" href="../library/threading.html#py:class:threading.Timer"><code class="xref py class docutils literal">Timer</code></a> class was added to the <a class="reference internal" href="../library/threading.html#py:module:threading" title="threading: Thread-based parallelism."><code class="xref py module docutils literal">threading</code></a> module that allows
 scheduling an activity to happen at some future time.  (Contributed by Itamar
 Shtull-Trauring.)</p>
 </li>
@@ -1256,16 +1256,16 @@ code, none of the changes described here will affect you very much.</p>
 at much higher speeds than Python-based functions and should reduce the overhead
 of profiling and tracing.  This  will be of interest to authors of development
 environments for Python.  Two new C functions were added to Python's API,
-<a class="reference internal" href="../c-api/init.html#c:function:pyeval_setprofile"><code class="xref c function docutils literal">PyEval_SetProfile</code></a> and <a class="reference internal" href="../c-api/init.html#c:function:pyeval_settrace"><code class="xref c function docutils literal">PyEval_SetTrace</code></a>. The existing
+<a class="reference internal" href="../c-api/init.html#c:function:PyEval_SetProfile"><code class="xref c function docutils literal">PyEval_SetProfile</code></a> and <a class="reference internal" href="../c-api/init.html#c:function:PyEval_SetTrace"><code class="xref c function docutils literal">PyEval_SetTrace</code></a>. The existing
 <a class="reference internal" href="../library/sys.html#py:function:sys.setprofile"><code class="xref py function docutils literal">sys.setprofile</code></a> and <a class="reference internal" href="../library/sys.html#py:function:sys.settrace"><code class="xref py function docutils literal">sys.settrace</code></a> functions still exist, and have
 simply been changed to use the new C-level interface.  (Contributed by Fred L.
 Drake, Jr.)</p>
 </li>
 <li><p>Another low-level API, primarily of interest to implementers of Python
-debuggers and development tools, was added. <a class="reference internal" href="../c-api/init.html#c:function:pyinterpreterstate_head"><code class="xref c function docutils literal">PyInterpreterState_Head</code></a> and
-<a class="reference internal" href="../c-api/init.html#c:function:pyinterpreterstate_next"><code class="xref c function docutils literal">PyInterpreterState_Next</code></a> let a caller walk through all the existing
-interpreter objects; <a class="reference internal" href="../c-api/init.html#c:function:pyinterpreterstate_threadhead"><code class="xref c function docutils literal">PyInterpreterState_ThreadHead</code></a> and
-<a class="reference internal" href="../c-api/init.html#c:function:pythreadstate_next"><code class="xref c function docutils literal">PyThreadState_Next</code></a> allow looping over all the thread states for a given
+debuggers and development tools, was added. <a class="reference internal" href="../c-api/init.html#c:function:PyInterpreterState_Head"><code class="xref c function docutils literal">PyInterpreterState_Head</code></a> and
+<a class="reference internal" href="../c-api/init.html#c:function:PyInterpreterState_Next"><code class="xref c function docutils literal">PyInterpreterState_Next</code></a> let a caller walk through all the existing
+interpreter objects; <a class="reference internal" href="../c-api/init.html#c:function:PyInterpreterState_ThreadHead"><code class="xref c function docutils literal">PyInterpreterState_ThreadHead</code></a> and
+<a class="reference internal" href="../c-api/init.html#c:function:PyThreadState_Next"><code class="xref c function docutils literal">PyThreadState_Next</code></a> allow looping over all the thread states for a given
 interpreter.  (Contributed by David Beazley.)</p>
 </li>
 <li><p>The C-level interface to the garbage collector has been changed to make it
@@ -1276,22 +1276,22 @@ still compile but will <em>not</em> participate in garbage collection, so updati
 for 2.2 should be considered fairly high priority.</p>
 <p>To upgrade an extension module to the new API, perform the following steps:</p>
 </li>
-<li><p>Rename <code class="xref c macro docutils literal">Py_TPFLAGS_GC</code> to <a class="reference internal" href="../c-api/typeobj.html#c:macro:py_tpflags_have_gc"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a>.</p>
+<li><p>Rename <code class="xref c macro docutils literal">Py_TPFLAGS_GC</code> to <a class="reference internal" href="../c-api/typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a>.</p>
 </li>
 <li><dl>
-<dt>Use <a class="reference internal" href="../c-api/gcsupport.html#c:macro:pyobject_gc_new"><code class="xref c function docutils literal">PyObject_GC_New</code></a> or <a class="reference internal" href="../c-api/gcsupport.html#c:macro:pyobject_gc_newvar"><code class="xref c function docutils literal">PyObject_GC_NewVar</code></a> to allocate</dt>
-<dd><p>objects, and <a class="reference internal" href="../c-api/gcsupport.html#c:function:pyobject_gc_del"><code class="xref c function docutils literal">PyObject_GC_Del</code></a> to deallocate them.</p>
+<dt>Use <a class="reference internal" href="../c-api/gcsupport.html#c:macro:PyObject_GC_New"><code class="xref c function docutils literal">PyObject_GC_New</code></a> or <a class="reference internal" href="../c-api/gcsupport.html#c:macro:PyObject_GC_NewVar"><code class="xref c function docutils literal">PyObject_GC_NewVar</code></a> to allocate</dt>
+<dd><p>objects, and <a class="reference internal" href="../c-api/gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del</code></a> to deallocate them.</p>
 </dd>
 </dl>
 </li>
-<li><p>Rename <code class="xref c function docutils literal">PyObject_GC_Init</code> to <a class="reference internal" href="../c-api/gcsupport.html#c:function:pyobject_gc_track"><code class="xref c function docutils literal">PyObject_GC_Track</code></a> and
-<code class="xref c function docutils literal">PyObject_GC_Fini</code> to <a class="reference internal" href="../c-api/gcsupport.html#c:function:pyobject_gc_untrack"><code class="xref c function docutils literal">PyObject_GC_UnTrack</code></a>.</p>
+<li><p>Rename <code class="xref c function docutils literal">PyObject_GC_Init</code> to <a class="reference internal" href="../c-api/gcsupport.html#c:function:PyObject_GC_Track"><code class="xref c function docutils literal">PyObject_GC_Track</code></a> and
+<code class="xref c function docutils literal">PyObject_GC_Fini</code> to <a class="reference internal" href="../c-api/gcsupport.html#c:function:PyObject_GC_UnTrack"><code class="xref c function docutils literal">PyObject_GC_UnTrack</code></a>.</p>
 </li>
 <li><p>Remove <code class="xref c macro docutils literal">PyGC_HEAD_SIZE</code> from object size calculations.</p>
 </li>
 <li><p>Remove calls to <code class="xref c function docutils literal">PyObject_AS_GC</code> and <code class="xref c function docutils literal">PyObject_FROM_GC</code>.</p>
 </li>
-<li><p>A new <code>et</code> format sequence was added to <a class="reference internal" href="../c-api/arg.html#c:function:pyarg_parsetuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>; <code>et</code>
+<li><p>A new <code>et</code> format sequence was added to <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_ParseTuple"><code class="xref c function docutils literal">PyArg_ParseTuple</code></a>; <code>et</code>
 takes both a parameter and an encoding name, and converts the parameter to the
 given encoding if the parameter turns out to be a Unicode string, or leaves it
 alone if it's an 8-bit string, assuming it to already be in the desired
@@ -1300,26 +1300,26 @@ encoding.  This differs from the <code>es</code> format character, which assumes
 specified new encoding. (Contributed by M.-A. Lemburg, and used for the MBCS
 support on Windows described in the following section.)</p>
 </li>
-<li><p>A different argument parsing function, <a class="reference internal" href="../c-api/arg.html#c:function:pyarg_unpacktuple"><code class="xref c function docutils literal">PyArg_UnpackTuple</code></a>, has been
+<li><p>A different argument parsing function, <a class="reference internal" href="../c-api/arg.html#c:function:PyArg_UnpackTuple"><code class="xref c function docutils literal">PyArg_UnpackTuple</code></a>, has been
 added that's simpler and presumably faster.  Instead of specifying a format
 string, the caller simply gives the minimum and maximum number of arguments
 expected, and a set of pointers to :c:expr:`PyObject*` variables that will be
 filled in with argument values.</p>
 </li>
-<li><p>Two new flags <a class="reference internal" href="../c-api/structures.html#c:macro:meth_noargs"><code class="xref c macro docutils literal">METH_NOARGS</code></a> and <a class="reference internal" href="../c-api/structures.html#c:macro:meth_o"><code class="xref c macro docutils literal">METH_O</code></a> are available in method
+<li><p>Two new flags <a class="reference internal" href="../c-api/structures.html#c:macro:METH_NOARGS"><code class="xref c macro docutils literal">METH_NOARGS</code></a> and <a class="reference internal" href="../c-api/structures.html#c:macro:METH_O"><code class="xref c macro docutils literal">METH_O</code></a> are available in method
 definition tables to simplify implementation of methods with no arguments or a
 single untyped argument. Calling such methods is more efficient than calling a
-corresponding method that uses <a class="reference internal" href="../c-api/structures.html#c:macro:meth_varargs"><code class="xref c macro docutils literal">METH_VARARGS</code></a>.  Also, the old
+corresponding method that uses <a class="reference internal" href="../c-api/structures.html#c:macro:METH_VARARGS"><code class="xref c macro docutils literal">METH_VARARGS</code></a>.  Also, the old
 <code class="xref c macro docutils literal">METH_OLDARGS</code> style of writing C methods is  now officially deprecated.</p>
 </li>
-<li><p>Two new wrapper functions, <a class="reference internal" href="../c-api/conversion.html#c:function:pyos_snprintf"><code class="xref c function docutils literal">PyOS_snprintf</code></a> and <a class="reference internal" href="../c-api/conversion.html#c:function:pyos_vsnprintf"><code class="xref c function docutils literal">PyOS_vsnprintf</code></a>
+<li><p>Two new wrapper functions, <a class="reference internal" href="../c-api/conversion.html#c:function:PyOS_snprintf"><code class="xref c function docutils literal">PyOS_snprintf</code></a> and <a class="reference internal" href="../c-api/conversion.html#c:function:PyOS_vsnprintf"><code class="xref c function docutils literal">PyOS_vsnprintf</code></a>
 were added to provide  cross-platform implementations for the relatively new
 <a href="#" class="broken-link"><code class="xref c function docutils literal">snprintf</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">vsnprintf</code></a> C lib APIs. In contrast to the standard
 <a href="#" class="broken-link"><code class="xref c function docutils literal">sprintf</code></a> and <code class="xref c function docutils literal">vsprintf</code> functions, the Python versions check the
 bounds of the buffer used to protect against buffer overruns. (Contributed by
 M.-A. Lemburg.)</p>
 </li>
-<li><p>The <a class="reference internal" href="../c-api/tuple.html#c:function:_pytuple_resize"><code class="xref c function docutils literal">_PyTuple_Resize</code></a> function has lost an unused parameter, so now it
+<li><p>The <a class="reference internal" href="../c-api/tuple.html#c:function:_PyTuple_Resize"><code class="xref c function docutils literal">_PyTuple_Resize</code></a> function has lost an unused parameter, so now it
 takes 2 parameters instead of 3.  The third argument was never used, and can
 simply be discarded when porting code from earlier versions to Python 2.2.</p>
 </li>
@@ -1350,12 +1350,12 @@ left commented out in :file:`setup.py`.  People who want to experiment with
 these modules can uncomment them manually.</p>
 </li>
 <li><p>Keyword arguments passed to built-in functions that don't take them now cause a
-<a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception to be raised, with the message "<em>function</em> takes no
+<a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception to be raised, with the message "<em>function</em> takes no
 keyword arguments".</p>
 </li>
 <li><p>Weak references, added in Python 2.1 as an extension module, are now part of
 the core because they're used in the implementation of new-style classes.  The
-<a class="reference internal" href="../library/exceptions.html#py:exception:referenceerror"><code class="xref py exception docutils literal">ReferenceError</code></a> exception has therefore moved from the <a class="reference internal" href="../library/weakref.html#py:module:weakref" title="weakref: Support for weak references and weak dictionaries."><code class="xref py module docutils literal">weakref</code></a>
+<a class="reference internal" href="../library/exceptions.html#py:exception:ReferenceError"><code class="xref py exception docutils literal">ReferenceError</code></a> exception has therefore moved from the <a class="reference internal" href="../library/weakref.html#py:module:weakref" title="weakref: Support for weak references and weak dictionaries."><code class="xref py module docutils literal">weakref</code></a>
 module to become a built-in exception.</p>
 </li>
 <li><p>A new script, :file:`Tools/scripts/cleanfuture.py` by Tim Peters,
@@ -1427,7 +1427,7 @@ using the <a class="reference internal" href="../library/sys.html#py:function:sy
 floating-point numbers are supplied. <code>pow(x, y, z)</code> returns <code>(x**y) % z</code>,
 but this is never useful for floating-point numbers, and the final result varies
 unpredictably depending on the platform.  A call such as <code>pow(2.0, 8.0, 7.0)</code>
-will now raise a <a class="reference internal" href="../library/exceptions.html#py:exception:typeerror"><code class="xref py exception docutils literal">TypeError</code></a> exception.</p>
+will now raise a <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> exception.</p>
 </li>
 </ul>
 <h2 id="acknowledgements">Acknowledgements</h2>

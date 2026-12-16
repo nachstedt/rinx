@@ -377,7 +377,7 @@ ever possible.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>Operations in this module now raise <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> where <a class="reference internal" href="exceptions.html#py:exception:ioerror"><code class="xref py exception docutils literal">IOError</code></a>
+<p>Operations in this module now raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> where <a class="reference internal" href="exceptions.html#py:exception:IOError"><code class="xref py exception docutils literal">IOError</code></a>
 was raised.</p>
 </div>
 <a id="msvcrt-files"></a>
@@ -385,7 +385,7 @@ was raised.</p>
 <dl class="py function">
   <dt id="py:function:msvcrt.locking"><code class="sig-name">locking(fd, mode, nbytes)</code></dt>
   <dd><p>Lock part of a file based on file descriptor <em>fd</em> from the C runtime. Raises
-<a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> on failure. The locked region of the file extends from the
+<a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> on failure. The locked region of the file extends from the
 current file position for <em>nbytes</em> bytes, and may continue beyond the end of the
 file. <em>mode</em> must be one of the <code class="xref py data docutils literal">LK_*</code> constants listed below. Multiple
 regions in a file may be locked at the same time, but may not overlap. Adjacent
@@ -397,40 +397,40 @@ regions are not merged; they must be unlocked individually.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.lk_lock"><code class="sig-name">LK_LOCK</code></dt>
-  <dt id="py:data:msvcrt.lk_rlck"><code class="sig-name">LK_RLCK</code></dt>
+  <dt id="py:data:msvcrt.LK_LOCK"><code class="sig-name">LK_LOCK</code></dt>
+  <dt id="py:data:msvcrt.LK_RLCK"><code class="sig-name">LK_RLCK</code></dt>
   <dd><p>Locks the specified bytes. If the bytes cannot be locked, the program
 immediately tries again after 1 second. If, after 10 attempts, the bytes cannot
-be locked, <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> is raised.</p>
+be locked, <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is raised.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.lk_nblck"><code class="sig-name">LK_NBLCK</code></dt>
-  <dt id="py:data:msvcrt.lk_nbrlck"><code class="sig-name">LK_NBRLCK</code></dt>
-  <dd><p>Locks the specified bytes. If the bytes cannot be locked, <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> is
+  <dt id="py:data:msvcrt.LK_NBLCK"><code class="sig-name">LK_NBLCK</code></dt>
+  <dt id="py:data:msvcrt.LK_NBRLCK"><code class="sig-name">LK_NBRLCK</code></dt>
+  <dd><p>Locks the specified bytes. If the bytes cannot be locked, <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is
 raised.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.lk_unlck"><code class="sig-name">LK_UNLCK</code></dt>
+  <dt id="py:data:msvcrt.LK_UNLCK"><code class="sig-name">LK_UNLCK</code></dt>
   <dd><p>Unlocks the specified bytes, which must have been previously locked.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:msvcrt.setmode"><code class="sig-name">setmode(fd, flags)</code></dt>
   <dd><p>Set the line-end translation mode for the file descriptor <em>fd</em>. To set it to
-text mode, <em>flags</em> should be <a class="reference internal" href="os.html#py:data:os.o_text"><code class="xref py data docutils literal">os.O_TEXT</code></a>; for binary, it should be
-<a class="reference internal" href="os.html#py:data:os.o_binary"><code class="xref py data docutils literal">os.O_BINARY</code></a>.</p>
+text mode, <em>flags</em> should be <a class="reference internal" href="os.html#py:data:os.O_TEXT"><code class="xref py data docutils literal">os.O_TEXT</code></a>; for binary, it should be
+<a class="reference internal" href="os.html#py:data:os.O_BINARY"><code class="xref py data docutils literal">os.O_BINARY</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:msvcrt.open_osfhandle"><code class="sig-name">open_osfhandle(handle, flags)</code></dt>
   <dd><p>Create a C runtime file descriptor from the file handle <em>handle</em>. The <em>flags</em>
-parameter should be a bitwise OR of <a class="reference internal" href="os.html#py:data:os.o_append"><code class="xref py data docutils literal">os.O_APPEND</code></a>,
-<a class="reference internal" href="os.html#py:data:os.o_rdonly"><code class="xref py data docutils literal">os.O_RDONLY</code></a>, <a class="reference internal" href="os.html#py:data:os.o_text"><code class="xref py data docutils literal">os.O_TEXT</code></a> and <a class="reference internal" href="os.html#py:data:os.o_noinherit"><code class="xref py data docutils literal">os.O_NOINHERIT</code></a>.
+parameter should be a bitwise OR of <a class="reference internal" href="os.html#py:data:os.O_APPEND"><code class="xref py data docutils literal">os.O_APPEND</code></a>,
+<a class="reference internal" href="os.html#py:data:os.O_RDONLY"><code class="xref py data docutils literal">os.O_RDONLY</code></a>, <a class="reference internal" href="os.html#py:data:os.O_TEXT"><code class="xref py data docutils literal">os.O_TEXT</code></a> and <a class="reference internal" href="os.html#py:data:os.O_NOINHERIT"><code class="xref py data docutils literal">os.O_NOINHERIT</code></a>.
 The returned file descriptor may be used as a parameter
 to <a class="reference internal" href="os.html#py:function:os.fdopen"><code class="xref py function docutils literal">os.fdopen</code></a> to create a file object.</p>
-<p>The file descriptor is inheritable by default. Pass <a class="reference internal" href="os.html#py:data:os.o_noinherit"><code class="xref py data docutils literal">os.O_NOINHERIT</code></a>
+<p>The file descriptor is inheritable by default. Pass <a class="reference internal" href="os.html#py:data:os.O_NOINHERIT"><code class="xref py data docutils literal">os.O_NOINHERIT</code></a>
 flag to make it non inheritable.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -440,7 +440,7 @@ flag to make it non inheritable.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:msvcrt.get_osfhandle"><code class="sig-name">get_osfhandle(fd)</code></dt>
-  <dd><p>Return the file handle for the file descriptor <em>fd</em>. Raises <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a> if
+  <dd><p>Return the file handle for the file descriptor <em>fd</em>. Raises <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if
 <em>fd</em> is not recognized.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -508,44 +508,44 @@ it will be the next character read by <a class="reference internal" href="msvcrt
 <dl class="py function">
   <dt id="py:function:msvcrt.heapmin"><code class="sig-name">heapmin()</code></dt>
   <dd><p>Force the <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> heap to clean itself up and return unused blocks to
-the operating system. On failure, this raises <a class="reference internal" href="exceptions.html#py:exception:oserror"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+the operating system. On failure, this raises <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:msvcrt.set_error_mode"><code class="sig-name">set_error_mode(mode)</code></dt>
   <dd><p>Changes the location where the C runtime writes an error message for an error
 that might end the program. <em>mode</em> must be one of the <code class="xref py data docutils literal">OUT_*</code>
-constants listed below  or <a class="reference internal" href="msvcrt.html#py:data:msvcrt.report_errmode"><code class="xref py data docutils literal">REPORT_ERRMODE</code></a>. Returns the old setting
+constants listed below  or <a class="reference internal" href="msvcrt.html#py:data:msvcrt.REPORT_ERRMODE"><code class="xref py data docutils literal">REPORT_ERRMODE</code></a>. Returns the old setting
 or -1 if an error occurs. Only available in
 <a href="../using/configure.html#debug-build">debug build of Python</a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.out_to_default"><code class="sig-name">OUT_TO_DEFAULT</code></dt>
+  <dt id="py:data:msvcrt.OUT_TO_DEFAULT"><code class="sig-name">OUT_TO_DEFAULT</code></dt>
   <dd><p>Error sink is determined by the app's type. Only available in
 <a href="../using/configure.html#debug-build">debug build of Python</a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.out_to_stderr"><code class="sig-name">OUT_TO_STDERR</code></dt>
+  <dt id="py:data:msvcrt.OUT_TO_STDERR"><code class="sig-name">OUT_TO_STDERR</code></dt>
   <dd><p>Error sink is a standard error. Only available in
 <a href="../using/configure.html#debug-build">debug build of Python</a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.out_to_msgbox"><code class="sig-name">OUT_TO_MSGBOX</code></dt>
+  <dt id="py:data:msvcrt.OUT_TO_MSGBOX"><code class="sig-name">OUT_TO_MSGBOX</code></dt>
   <dd><p>Error sink is a message box. Only available in
 <a href="../using/configure.html#debug-build">debug build of Python</a>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.report_errmode"><code class="sig-name">REPORT_ERRMODE</code></dt>
+  <dt id="py:data:msvcrt.REPORT_ERRMODE"><code class="sig-name">REPORT_ERRMODE</code></dt>
   <dd><p>Report the current error mode value. Only available in
 <a href="../using/configure.html#debug-build">debug build of Python</a>.</p>
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.crtsetreportmode"><code class="sig-name">CrtSetReportMode(type, mode)</code></dt>
+  <dt id="py:function:msvcrt.CrtSetReportMode"><code class="sig-name">CrtSetReportMode(type, mode)</code></dt>
   <dd><p>Specifies the destination or destinations for a specific report type
 generated by <code class="xref c function docutils literal">_CrtDbgReport</code> in the MS VC++ runtime. <em>type</em> must be
 one of the <code class="xref py data docutils literal">CRT_*</code> constants listed below. <em>mode</em> must be one of the
@@ -554,8 +554,8 @@ one of the <code class="xref py data docutils literal">CRT_*</code> constants li
 </dd>
 </dl>
 <dl class="py function">
-  <dt id="py:function:msvcrt.crtsetreportfile"><code class="sig-name">CrtSetReportFile(type, file)</code></dt>
-  <dd><p>After you use <a class="reference internal" href="msvcrt.html#py:function:msvcrt.crtsetreportmode"><code class="xref py function docutils literal">CrtSetReportMode</code></a> to specify <a class="reference internal" href="msvcrt.html#py:data:msvcrt.crtdbg_mode_file"><code class="xref py data docutils literal">CRTDBG_MODE_FILE</code></a>,
+  <dt id="py:function:msvcrt.CrtSetReportFile"><code class="sig-name">CrtSetReportFile(type, file)</code></dt>
+  <dd><p>After you use <a class="reference internal" href="msvcrt.html#py:function:msvcrt.CrtSetReportMode"><code class="xref py function docutils literal">CrtSetReportMode</code></a> to specify <a class="reference internal" href="msvcrt.html#py:data:msvcrt.CRTDBG_MODE_FILE"><code class="xref py data docutils literal">CRTDBG_MODE_FILE</code></a>,
 you can specify the file handle to receive the message text. <em>type</em> must be
 one of the <code class="xref py data docutils literal">CRT_*</code> constants listed below. <em>file</em> should be the file
 handle your want specified. Only available in
@@ -563,55 +563,55 @@ handle your want specified. Only available in
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.crt_warn"><code class="sig-name">CRT_WARN</code></dt>
+  <dt id="py:data:msvcrt.CRT_WARN"><code class="sig-name">CRT_WARN</code></dt>
   <dd><p>Warnings, messages, and information that doesn't need immediate attention.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.crt_error"><code class="sig-name">CRT_ERROR</code></dt>
+  <dt id="py:data:msvcrt.CRT_ERROR"><code class="sig-name">CRT_ERROR</code></dt>
   <dd><p>Errors, unrecoverable problems, and issues that require immediate attention.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.crt_assert"><code class="sig-name">CRT_ASSERT</code></dt>
+  <dt id="py:data:msvcrt.CRT_ASSERT"><code class="sig-name">CRT_ASSERT</code></dt>
   <dd><p>Assertion failures.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.crtdbg_mode_debug"><code class="sig-name">CRTDBG_MODE_DEBUG</code></dt>
+  <dt id="py:data:msvcrt.CRTDBG_MODE_DEBUG"><code class="sig-name">CRTDBG_MODE_DEBUG</code></dt>
   <dd><p>Writes the message to the debugger's output window.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.crtdbg_mode_file"><code class="sig-name">CRTDBG_MODE_FILE</code></dt>
-  <dd><p>Writes the message to a user-supplied file handle. <a class="reference internal" href="msvcrt.html#py:function:msvcrt.crtsetreportfile"><code class="xref py function docutils literal">CrtSetReportFile</code></a>
+  <dt id="py:data:msvcrt.CRTDBG_MODE_FILE"><code class="sig-name">CRTDBG_MODE_FILE</code></dt>
+  <dd><p>Writes the message to a user-supplied file handle. <a class="reference internal" href="msvcrt.html#py:function:msvcrt.CrtSetReportFile"><code class="xref py function docutils literal">CrtSetReportFile</code></a>
 should be called to define the specific file or stream to use as
 the destination.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.crtdbg_mode_wndw"><code class="sig-name">CRTDBG_MODE_WNDW</code></dt>
+  <dt id="py:data:msvcrt.CRTDBG_MODE_WNDW"><code class="sig-name">CRTDBG_MODE_WNDW</code></dt>
   <dd><p>Creates a message box to display the message along with the <code>Abort</code>,
 <code>Retry</code>, and <code>Ignore</code> buttons.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.crtdbg_report_mode"><code class="sig-name">CRTDBG_REPORT_MODE</code></dt>
+  <dt id="py:data:msvcrt.CRTDBG_REPORT_MODE"><code class="sig-name">CRTDBG_REPORT_MODE</code></dt>
   <dd><p>Returns current <em>mode</em> for the specified <em>type</em>.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.crt_assembly_version"><code class="sig-name">CRT_ASSEMBLY_VERSION</code></dt>
+  <dt id="py:data:msvcrt.CRT_ASSEMBLY_VERSION"><code class="sig-name">CRT_ASSEMBLY_VERSION</code></dt>
   <dd><p>The CRT Assembly version, from the :file:`crtassem.h` header file.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.vc_assembly_publickeytoken"><code class="sig-name">VC_ASSEMBLY_PUBLICKEYTOKEN</code></dt>
+  <dt id="py:data:msvcrt.VC_ASSEMBLY_PUBLICKEYTOKEN"><code class="sig-name">VC_ASSEMBLY_PUBLICKEYTOKEN</code></dt>
   <dd><p>The VC Assembly public key token, from the :file:`crtassem.h` header file.</p>
 </dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:msvcrt.libraries_assembly_name_prefix"><code class="sig-name">LIBRARIES_ASSEMBLY_NAME_PREFIX</code></dt>
+  <dt id="py:data:msvcrt.LIBRARIES_ASSEMBLY_NAME_PREFIX"><code class="sig-name">LIBRARIES_ASSEMBLY_NAME_PREFIX</code></dt>
   <dd><p>The Libraries Assembly name prefix, from the :file:`crtassem.h` header file.</p>
 </dd>
 </dl>

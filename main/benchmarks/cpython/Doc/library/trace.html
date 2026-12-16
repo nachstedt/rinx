@@ -423,8 +423,8 @@ the <a class="reference internal" href="trace.html#std:cmdoption:trace.-t"><code
   <dt id="std:cmdoption:trace.-c"><a id="std:cmdoption:trace.--count"></a><code class="sig-name">-c, --count</code></dt>
   <dd><p>Produce a set of annotated listing files upon program completion that shows
 how many times each statement was executed.  See also
-<a class="reference internal" href="trace.html#std:cmdoption:trace.-c"><code class="xref std cmdoption docutils literal">--coverdir</code></a>, <a class="reference internal" href="trace.html#std:cmdoption:trace.-f"><code class="xref std cmdoption docutils literal">--file</code></a> and
-<a class="reference internal" href="trace.html#std:cmdoption:trace.-r"><code class="xref std cmdoption docutils literal">--no-report</code></a> below.</p>
+<a class="reference internal" href="trace.html#std:cmdoption:trace.-C"><code class="xref std cmdoption docutils literal">--coverdir</code></a>, <a class="reference internal" href="trace.html#std:cmdoption:trace.-f"><code class="xref std cmdoption docutils literal">--file</code></a> and
+<a class="reference internal" href="trace.html#std:cmdoption:trace.-R"><code class="xref std cmdoption docutils literal">--no-report</code></a> below.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
@@ -445,7 +445,7 @@ execute any code.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-t"><a id="std:cmdoption:trace.--trackcalls"></a><code class="sig-name">-T, --trackcalls</code></dt>
+  <dt id="std:cmdoption:trace.-T"><a id="std:cmdoption:trace.--trackcalls"></a><code class="sig-name">-T, --trackcalls</code></dt>
   <dd><p>Display the calling relationships exposed by running the program.</p>
 </dd>
 </dl>
@@ -457,7 +457,7 @@ used with the <a class="reference internal" href="trace.html#std:cmdoption:trace
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-c"><a id="std:cmdoption:trace.--coverdir"></a><code class="sig-name">-C, --coverdir=&lt;dir&gt;</code></dt>
+  <dt id="std:cmdoption:trace.-C"><a id="std:cmdoption:trace.--coverdir"></a><code class="sig-name">-C, --coverdir=&lt;dir&gt;</code></dt>
   <dd><p>Directory where the report files go.  The coverage report for
 <code>package.module</code> is written to file :file:`{dir}/{package}/{module}.cover`.</p>
 </dd>
@@ -475,7 +475,7 @@ summary to stdout for each file processed.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:trace.-r"><a id="std:cmdoption:trace.--no-report"></a><code class="sig-name">-R, --no-report</code></dt>
+  <dt id="std:cmdoption:trace.-R"><a id="std:cmdoption:trace.--no-report"></a><code class="sig-name">-R, --no-report</code></dt>
   <dd><p>Do not generate annotated listings.  This is useful if you intend to make
 several runs with <a class="reference internal" href="trace.html#std:cmdoption:trace.-c"><code class="xref std cmdoption docutils literal">--count</code></a>, and then produce a single set of
 annotated listings at the end.</p>
@@ -504,7 +504,7 @@ The argument can be a list of directories separated by <a class="reference inter
 <a id="trace-api"></a>
 <h2 id="programmatic-interface">Programmatic Interface</h2>
 <dl class="py class">
-  <dt id="py:class:trace.trace"><em class="property">class</em> <code class="sig-name">Trace(count=1, trace=1, countfuncs=0, countcallers=0, ignoremods=(), ignoredirs=(), infile=None, outfile=None, timing=False)</code></dt>
+  <dt id="py:class:trace.Trace"><em class="property">class</em> <code class="sig-name">Trace(count=1, trace=1, countfuncs=0, countcallers=0, ignoremods=(), ignoredirs=(), infile=None, outfile=None, timing=False)</code></dt>
   <dd><p>Create an object to trace execution of a single statement or expression.  All
 parameters are optional.  <em>count</em> enables counting of line numbers.  <em>trace</em>
 enables line execution tracing.  <em>countfuncs</em> enables listing of the
@@ -516,14 +516,14 @@ information.  <em>outfile</em> is the name of the file in which to write updated
 count information.  <em>timing</em> enables a timestamp relative to when tracing was
 started to be displayed.</p>
 <dl class="py method">
-  <dt id="py:method:trace.trace.run"><code class="sig-name">run(cmd)</code></dt>
+  <dt id="py:method:trace.Trace.run"><code class="sig-name">run(cmd)</code></dt>
   <dd><p>Execute the command and gather statistics from the execution with
 the current tracing parameters.  <em>cmd</em> must be a string or code object,
 suitable for passing into <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:trace.trace.runctx"><code class="sig-name">runctx(cmd, globals=None, locals=None)</code></dt>
+  <dt id="py:method:trace.Trace.runctx"><code class="sig-name">runctx(cmd, globals=None, locals=None)</code></dt>
   <dd><p>Execute the command and gather statistics from the execution with the
 current tracing parameters, in the defined global and local
 environments.  If not defined, <em>globals</em> and <em>locals</em> default to empty
@@ -531,32 +531,32 @@ dictionaries.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:trace.trace.runfunc"><code class="sig-name">runfunc(func, /, *args, **kwds)</code></dt>
-  <dd><p>Call <em>func</em> with the given arguments under control of the <a class="reference internal" href="trace.html#py:class:trace.trace"><code class="xref py class docutils literal">Trace</code></a>
+  <dt id="py:method:trace.Trace.runfunc"><code class="sig-name">runfunc(func, /, *args, **kwds)</code></dt>
+  <dd><p>Call <em>func</em> with the given arguments under control of the <a class="reference internal" href="trace.html#py:class:trace.Trace"><code class="xref py class docutils literal">Trace</code></a>
 object with the current tracing parameters.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:trace.trace.results"><code class="sig-name">results()</code></dt>
-  <dd><p>Return a <a class="reference internal" href="trace.html#py:class:trace.coverageresults"><code class="xref py class docutils literal">CoverageResults</code></a> object that contains the cumulative
+  <dt id="py:method:trace.Trace.results"><code class="sig-name">results()</code></dt>
+  <dd><p>Return a <a class="reference internal" href="trace.html#py:class:trace.CoverageResults"><code class="xref py class docutils literal">CoverageResults</code></a> object that contains the cumulative
 results of all previous calls to <code>run</code>, <code>runctx</code> and <code>runfunc</code>
-for the given <a class="reference internal" href="trace.html#py:class:trace.trace"><code class="xref py class docutils literal">Trace</code></a> instance.  Does not reset the accumulated
+for the given <a class="reference internal" href="trace.html#py:class:trace.Trace"><code class="xref py class docutils literal">Trace</code></a> instance.  Does not reset the accumulated
 trace results.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <dl class="py class">
-  <dt id="py:class:trace.coverageresults"><em class="property">class</em> <code class="sig-name">CoverageResults</code></dt>
-  <dd><p>A container for coverage results, created by <a class="reference internal" href="trace.html#py:method:trace.trace.results"><code class="xref py method docutils literal">Trace.results</code></a>.  Should
+  <dt id="py:class:trace.CoverageResults"><em class="property">class</em> <code class="sig-name">CoverageResults</code></dt>
+  <dd><p>A container for coverage results, created by <a class="reference internal" href="trace.html#py:method:trace.Trace.results"><code class="xref py method docutils literal">Trace.results</code></a>.  Should
 not be created directly by the user.</p>
 <dl class="py method">
-  <dt id="py:method:trace.coverageresults.update"><code class="sig-name">update(other)</code></dt>
-  <dd><p>Merge in data from another <a class="reference internal" href="trace.html#py:class:trace.coverageresults"><code class="xref py class docutils literal">CoverageResults</code></a> object.</p>
+  <dt id="py:method:trace.CoverageResults.update"><code class="sig-name">update(other)</code></dt>
+  <dd><p>Merge in data from another <a class="reference internal" href="trace.html#py:class:trace.CoverageResults"><code class="xref py class docutils literal">CoverageResults</code></a> object.</p>
 </dd>
 </dl>
 <dl class="py method">
-  <dt id="py:method:trace.coverageresults.write_results"><code class="sig-name">write_results(show_missing=True, summary=False, coverdir=None, *, ignore_missing_files=False)</code></dt>
+  <dt id="py:method:trace.CoverageResults.write_results"><code class="sig-name">write_results(show_missing=True, summary=False, coverdir=None, *, ignore_missing_files=False)</code></dt>
   <dd><p>Write coverage results.  Set <em>show_missing</em> to show lines that had no
 hits.  Set <em>summary</em> to include in the output the coverage summary per
 module.  <em>coverdir</em> specifies the directory into which the coverage
@@ -564,7 +564,7 @@ result files will be output.  If <code>None</code>, the results for each source
 file are placed in its directory.</p>
 <p>If <em>ignore_missing_files</em> is <code>True</code>, coverage counts for files that no
 longer exist are silently ignored. Otherwise, a missing file will
-raise a <a class="reference internal" href="exceptions.html#py:exception:filenotfounderror"><code class="xref py exception docutils literal">FileNotFoundError</code></a>.</p>
+raise a <a class="reference internal" href="exceptions.html#py:exception:FileNotFoundError"><code class="xref py exception docutils literal">FileNotFoundError</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
 <p>Added <em>ignore_missing_files</em> parameter.</p>

@@ -661,12 +661,12 @@ a file or file-like object.</p>
   <dt id="py:function:hashlib.file_digest"><code class="sig-name">file_digest(fileobj, digest, /)</code></dt>
   <dd><p>Return a digest object that has been updated with contents of file object.</p>
 <p><em>fileobj</em> must be a file-like object opened for reading in binary mode.
-It accepts file objects from  builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>, <a class="reference internal" href="io.html#py:class:io.bytesio"><code class="xref py class docutils literal">BytesIO</code></a>
+It accepts file objects from  builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>, <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">BytesIO</code></a>
 instances, SocketIO objects from <a class="reference internal" href="socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">socket.socket.makefile</code></a>, and
 similar. <em>fileobj</em> must be opened in blocking mode, otherwise a
-<a class="reference internal" href="exceptions.html#py:exception:blockingioerror"><code class="xref py exception docutils literal">BlockingIOError</code></a> may be raised.</p>
+<a class="reference internal" href="exceptions.html#py:exception:BlockingIOError"><code class="xref py exception docutils literal">BlockingIOError</code></a> may be raised.</p>
 <p>The function may bypass Python's I/O and use the file descriptor
-from <a class="reference internal" href="io.html#py:method:io.iobase.fileno"><code class="xref py method docutils literal">fileno</code></a> directly. <em>fileobj</em> must be assumed to be
+from <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> directly. <em>fileobj</em> must be assumed to be
 in an unknown state after this function returns or raises. It is up to
 the caller to close <em>fileobj</em>.</p>
 <p><em>digest</em> must either be a hash algorithm name as a <em>str</em>, a hash
@@ -696,7 +696,7 @@ True</pre></div>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>Now raises a <a class="reference internal" href="exceptions.html#py:exception:blockingioerror"><code class="xref py exception docutils literal">BlockingIOError</code></a> if the file is opened in non-blocking
+<p>Now raises a <a class="reference internal" href="exceptions.html#py:exception:BlockingIOError"><code class="xref py exception docutils literal">BlockingIOError</code></a> if the file is opened in non-blocking
 mode. Previously, spurious null bytes were added to the digest.</p>
 </div>
 </dd>
@@ -885,38 +885,38 @@ one (<code>False</code> for sequential mode).</p>
 hashing.</p>
 <h3 id="constants">Constants</h3>
 <dl class="py data">
-  <dt id="py:data:hashlib.blake2b.salt_size"><code class="sig-name">blake2b.SALT_SIZE</code></dt>
+  <dt id="py:data:hashlib.blake2b.SALT_SIZE"><code class="sig-name">blake2b.SALT_SIZE</code></dt>
   <dd></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:hashlib.blake2s.salt_size"><code class="sig-name">blake2s.SALT_SIZE</code></dt>
+  <dt id="py:data:hashlib.blake2s.SALT_SIZE"><code class="sig-name">blake2s.SALT_SIZE</code></dt>
   <dd></dd>
 </dl>
 <p>Salt length (maximum length accepted by constructors).</p>
 <dl class="py data">
-  <dt id="py:data:hashlib.blake2b.person_size"><code class="sig-name">blake2b.PERSON_SIZE</code></dt>
+  <dt id="py:data:hashlib.blake2b.PERSON_SIZE"><code class="sig-name">blake2b.PERSON_SIZE</code></dt>
   <dd></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:hashlib.blake2s.person_size"><code class="sig-name">blake2s.PERSON_SIZE</code></dt>
+  <dt id="py:data:hashlib.blake2s.PERSON_SIZE"><code class="sig-name">blake2s.PERSON_SIZE</code></dt>
   <dd></dd>
 </dl>
 <p>Personalization string length (maximum length accepted by constructors).</p>
 <dl class="py data">
-  <dt id="py:data:hashlib.blake2b.max_key_size"><code class="sig-name">blake2b.MAX_KEY_SIZE</code></dt>
+  <dt id="py:data:hashlib.blake2b.MAX_KEY_SIZE"><code class="sig-name">blake2b.MAX_KEY_SIZE</code></dt>
   <dd></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:hashlib.blake2s.max_key_size"><code class="sig-name">blake2s.MAX_KEY_SIZE</code></dt>
+  <dt id="py:data:hashlib.blake2s.MAX_KEY_SIZE"><code class="sig-name">blake2s.MAX_KEY_SIZE</code></dt>
   <dd></dd>
 </dl>
 <p>Maximum key size.</p>
 <dl class="py data">
-  <dt id="py:data:hashlib.blake2b.max_digest_size"><code class="sig-name">blake2b.MAX_DIGEST_SIZE</code></dt>
+  <dt id="py:data:hashlib.blake2b.MAX_DIGEST_SIZE"><code class="sig-name">blake2b.MAX_DIGEST_SIZE</code></dt>
   <dd></dd>
 </dl>
 <dl class="py data">
-  <dt id="py:data:hashlib.blake2s.max_digest_size"><code class="sig-name">blake2s.MAX_DIGEST_SIZE</code></dt>
+  <dt id="py:data:hashlib.blake2s.MAX_DIGEST_SIZE"><code class="sig-name">blake2s.MAX_DIGEST_SIZE</code></dt>
   <dd></dd>
 </dl>
 <p>Maximum digest size that the hash function can output.</p>

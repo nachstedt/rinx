@@ -406,7 +406,7 @@ is a memory leak if a cyclic isolate progresses through all of these stages; it 
 vanish once all objects are cleared, if not sooner.  A cyclic isolate can
 vanish either because the reference cycle is broken or because the objects are
 no longer isolated due to finalizer resurrection (see
-<a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a>).</p>
+<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a>).</p>
 <ol class="arabic period" start="0">
 <li><p><strong>Reachable</strong> (not yet a cyclic isolate): All objects are in their normal,
 reachable state.  A reference cycle could exist, but an external reference
@@ -438,26 +438,26 @@ a subset of its referents.  <span class="target" id="index-0"></span><a class="p
 <li><p><strong>Leaked:</strong> If a cyclic isolate still exists after all objects in the group
 have been finalized and cleared, then the objects remain indefinitely
 uncollectable (see <a class="reference internal" href="../library/gc.html#py:data:gc.garbage"><code class="xref py data docutils literal">gc.garbage</code></a>).  It is a bug if a cyclic isolate
-reaches this stage—it means the <a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> methods
+reaches this stage—it means the <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> methods
 of the participating objects have failed to break the reference cycle as
 required.</p>
 </li>
 </ol>
-<p>If <a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> did not exist, then Python would have no
+<p>If <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> did not exist, then Python would have no
 way to safely break a reference cycle.  Simply destroying an object in a cyclic
 isolate would result in a dangling pointer, triggering undefined behavior when
 an object referencing the destroyed object is itself destroyed.  The clearing
 step makes object destruction a two-phase process: first
-<a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> is called to partially destroy the objects
+<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> is called to partially destroy the objects
 enough to detangle them from each other, then
-<a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> is called to complete the destruction.</p>
+<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> is called to complete the destruction.</p>
 <p>Unlike clearing, finalization is not a phase of destruction.  A finalized
 object must still behave properly by continuing to fulfill its design
 contracts.  An object's finalizer is allowed to execute arbitrary Python code,
 and is even allowed to prevent the impending destruction by adding a reference.
 The finalizer is only related to destruction by call order—if it runs, it runs
-before destruction, which starts with <a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> (if
-called) and concludes with <a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a>.</p>
+before destruction, which starts with <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> (if
+called) and concludes with <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a>.</p>
 <p>The finalization step is not necessary to safely reclaim the objects in a
 cyclic isolate, but its existence makes it easier to design types that behave
 in a sane manner when objects are cleared.  Clearing an object might
@@ -481,36 +481,36 @@ objects, but not to or from non-finalized objects.</p>
 <p>Without any reference cycles, an object can be simply destroyed once its last
 reference is deleted; the finalization and clearing steps are not necessary to
 safely reclaim unused objects.  However, it can be useful to automatically call
-<a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a> and <a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a>
+<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a>
 before destruction anyway because type design is simplified when all objects
 always experience the same series of events regardless of whether they
 participated in a cyclic isolate.  Python currently only calls
-<a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a> and <a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> as
+<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a> and <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_clear"><code class="xref c member docutils literal">tp_clear</code></a> as
 needed to destroy a cyclic isolate; this may change in a future version.</p>
 <h2 id="functions">Functions</h2>
 <p>To allocate and free memory, see <a href="allocation.html#allocating-objects">Allocating Objects on the Heap</a>.</p>
 <dl class="c function">
-  <dt id="c:function:pyobject_callfinalizer"><code class="sig-name">void PyObject_CallFinalizer(PyObject *op)</code></dt>
-  <dd><p>Finalizes the object as described in <a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a>.
-Call this function (or <a class="reference internal" href="lifecycle.html#c:function:pyobject_callfinalizerfromdealloc"><code class="xref c function docutils literal">PyObject_CallFinalizerFromDealloc</code></a>) instead
-of calling <a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a> directly because this
+  <dt id="c:function:PyObject_CallFinalizer"><code class="sig-name">void PyObject_CallFinalizer(PyObject *op)</code></dt>
+  <dd><p>Finalizes the object as described in <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a>.
+Call this function (or <a class="reference internal" href="lifecycle.html#c:function:PyObject_CallFinalizerFromDealloc"><code class="xref c function docutils literal">PyObject_CallFinalizerFromDealloc</code></a>) instead
+of calling <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a> directly because this
 function may deduplicate multiple calls to <code class="xref c member docutils literal">tp_finalize</code>.
 Currently, calls are only deduplicated if the type supports garbage
-collection (i.e., the <a class="reference internal" href="typeobj.html#c:macro:py_tpflags_have_gc"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> flag is set); this may
+collection (i.e., the <a class="reference internal" href="typeobj.html#c:macro:Py_TPFLAGS_HAVE_GC"><code class="xref c macro docutils literal">Py_TPFLAGS_HAVE_GC</code></a> flag is set); this may
 change in the future.</p>
 </dd>
 </dl>
 <dl class="c function">
-  <dt id="c:function:pyobject_callfinalizerfromdealloc"><code class="sig-name">int PyObject_CallFinalizerFromDealloc(PyObject *op)</code></dt>
-  <dd><p>Same as <a class="reference internal" href="lifecycle.html#c:function:pyobject_callfinalizer"><code class="xref c function docutils literal">PyObject_CallFinalizer</code></a> but meant to be called at the
-beginning of the object's destructor (<a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a>).
+  <dt id="c:function:PyObject_CallFinalizerFromDealloc"><code class="sig-name">int PyObject_CallFinalizerFromDealloc(PyObject *op)</code></dt>
+  <dd><p>Same as <a class="reference internal" href="lifecycle.html#c:function:PyObject_CallFinalizer"><code class="xref c function docutils literal">PyObject_CallFinalizer</code></a> but meant to be called at the
+beginning of the object's destructor (<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a>).
 There must not be any references to the object.  If the object's finalizer
 resurrects the object, this function returns -1; no further destruction
 should happen.  Otherwise, this function returns 0 and destruction can
 continue normally.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="typeobj.html#c:member:pytypeobject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> for example code.</p>
+<p><a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a> for example code.</p>
 </div>
 </dd>
 </dl>
