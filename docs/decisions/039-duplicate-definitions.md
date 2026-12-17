@@ -78,9 +78,18 @@ signatures split into junk names, external targets indexed project-wide
   editor shows it; the analysis records the name as contested with its
   document the one claimant, so `:ref:` reports `link.ambiguous-target` as for
   a cross-document clash, and the index phase does not warn a second time.
-  The renderer writes the name's anchor `id` once. Glossary terms, equation
-  labels, domain objects and entity ids defined twice in one document are
-  still last-wins (#479).
+  The renderer writes the name's anchor `id` once.
+- So do a glossary term, an equation label, a domain object and an entity id
+  defined twice in one document (#479). The indexing walk records every
+  definition under the key the index names it by (`DefinitionSpans`), after
+  scope qualification and `:no-index:`, and a key recorded twice is
+  contested by its document alone. Several signatures of one name in one
+  directive are one definition, as in Sphinx's `ObjectDescription.run`. A
+  domain object's key needs `rinx_scope`, which the parser may not depend on.
+  So the warnings, at each later definition under the family's code, come
+  from `rinx_analyzer::report_duplicate_definitions`, which `rinx parse` and
+  the language server both call with the parse's source map. The index
+  phase warns only about a name several documents claim.
 
 ## Alternatives considered
 

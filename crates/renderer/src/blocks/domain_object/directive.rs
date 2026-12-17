@@ -55,10 +55,12 @@ pub(crate) fn render_domain_object(
         let sig_escaped = html_escape::encode_text(signature_text);
         // `no_index` means no cross-reference target — omit the `id`
         // entirely rather than emitting a dangling anchor.
-        if obj.no_index() {
+        // An overload's later signature, or a name described twice, has
+        // its `id` on the first `<dt>` already.
+        let anchor = rinx_ast::domain_object_anchor(object_type, qualified_name);
+        if obj.no_index() || !ctx.claim_anchor_id(&anchor) {
             let _ = write!(html, "  <dt>");
         } else {
-            let anchor = rinx_ast::domain_object_anchor(object_type, qualified_name);
             let id_attr = html_escape::encode_double_quoted_attribute(&anchor);
             let _ = write!(html, "  <dt id=\"{id_attr}\">");
         }

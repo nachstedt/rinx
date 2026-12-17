@@ -408,8 +408,9 @@ diagnostic_codes! {
     /// while parsing — the parser deliberately never inspects the LaTeX, since
     /// only the renderer knows the math backend.
     MathInvalidLatex => "math.invalid-latex",
-    /// An equation label another document gives its own equation too. Neither
-    /// equation can be referenced until one label is changed.
+    /// An equation label another document gives its own equation too, or its
+    /// own document gives two equations. Neither equation can be referenced,
+    /// nor is numbered, until one label is changed.
     MathDuplicateLabel => "math.duplicate-label",
 
     // --- `.. code-block::` / `.. code::` / `.. highlight::` ----------------
@@ -592,12 +593,15 @@ diagnostic_codes! {
     /// on the order the definitions were read in. Repeating one URL under one
     /// name is fine.
     TargetDuplicateName => "target.duplicate-name",
-    /// A glossary term another document defines too. Neither definition is
-    /// reached by `:term:` until one is removed.
+    /// A glossary term another document defines too, or its own document
+    /// defines twice. Neither definition is reached by `:term:` until one is
+    /// removed.
     GlossaryDuplicateTerm => "glossary.duplicate-term",
     /// A domain object (a function, class, option, …) another document
-    /// describes too. Neither description is a target until all but one are
-    /// marked `:no-index:`, as Sphinx advises.
+    /// describes too, or its own document describes twice. Neither
+    /// description is a target until all but one are marked `:no-index:`, as
+    /// Sphinx advises. Several signatures of one name in one directive are
+    /// one description.
     ObjectDuplicateDescription => "object.duplicate-description",
 
     // --- `.. contents::` -----------------------------------------------------
@@ -741,9 +745,10 @@ diagnostic_codes! {
     /// links to it resolve: what is broken is a naming convention, which a
     /// migrating project may want to silence on its own.
     EntityIdPatternMismatch => "entity.id-pattern-mismatch",
-    /// Two entities in the project claiming one id. Found by the index phase,
-    /// which is the first to see every document. Neither entity is indexed
-    /// until one id is changed.
+    /// Two entities in the project claiming one id: found by the parse when
+    /// one document declares both, else by the index phase, which is the
+    /// first to see every document. Neither entity is indexed until one id is
+    /// changed.
     EntityDuplicateId => "entity.duplicate-id",
     /// A relation or role naming an entity that no document declares.
     EntityUnknownTarget => "entity.unknown-target",

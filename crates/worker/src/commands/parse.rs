@@ -54,7 +54,16 @@ pub(super) fn process_parse(
     inputs: &ParseInputs<'_>,
     diagrams: DiagramSupport,
 ) -> Result<String> {
-    let mut doc = parser::parse(path, rst_content, &inputs.ctx()).document;
+    let parser::Parsed {
+        document: mut doc,
+        source_map,
+    } = parser::parse(path, rst_content, &inputs.ctx());
+    // A glossary term, equation label, domain object or entity id written
+    // twice: found by the analysis, whose scope qualification the parser
+    // lacks, and placed with this parse's source map, which no later
+    // phase has.
+    let duplicates = rinx_analyzer::report_duplicate_definitions(&doc, &source_map);
+    doc.diagnostics.extend(duplicates);
     // Stamped here rather than inside the parser: it identifies the *build's*
     // schema, and only the worker knows which file that came from. The index
     // phase compares it against its own.
@@ -237,6 +246,20 @@ mod tests {
             },
             diagrams,
         )
+    }
+
+    #[test]
+    fn test_process_parse_keeps_a_warning_on_a_glossary_term_defined_twice() {
+        // Given
+        let rst = ".. glossary::\n\n   foo\n      First.\n\n   foo\n      Second.\n";
+
+        // When
+        let json = parse_with_diagrams(rst, DiagramSupport::Disabled).unwrap();
+
+        // Then — in the `.ast`, as every other parse warning is
+        let doc: ast::Document = serde_json::from_str(&json).unwrap();
+        let codes: Vec<&str> = doc.diagnostics.iter().map(|d| d.code.as_str()).collect();
+        assert_eq!(codes, ["glossary.duplicate-term"]);
     }
 
     #[test]

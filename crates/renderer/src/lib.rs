@@ -227,6 +227,9 @@ pub(crate) struct RenderCtx<'a> {
     /// The explicit target names whose anchor `id` the page already holds —
     /// see [`RenderCtx::claim_target_id`].
     pub target_ids: &'a mut std::collections::BTreeSet<TargetName>,
+    /// The anchor `id`s of glossary terms, equations, domain objects and
+    /// entities the page already holds — see [`RenderCtx::claim_anchor_id`].
+    pub anchor_ids: &'a mut std::collections::BTreeSet<String>,
     /// `numfig`'s settings and this page's caption numbers.
     pub numbering: &'a numbering::Numbering<'a>,
     /// The names every domain object on the page is qualified to, and the
@@ -247,6 +250,15 @@ impl RenderCtx<'_> {
         name: Option<&'n TargetName>,
     ) -> Option<&'n TargetName> {
         name.filter(|name| self.target_ids.insert((*name).clone()))
+    }
+
+    /// Whether no glossary term, equation, domain object or entity of the
+    /// page carries `id` yet — and from now on one does. A name the document
+    /// defines twice is reported where it is parsed, and defines nothing
+    /// (`docs/decisions/039-duplicate-definitions.md`); its later definitions
+    /// render without the `id` the first one already wrote.
+    pub(crate) fn claim_anchor_id(&mut self, id: &str) -> bool {
+        self.anchor_ids.insert(id.to_string())
     }
 }
 
@@ -394,6 +406,7 @@ pub fn render_with_page_assets(
         contents_backlinks: &mut contents_backlinks,
         contents_id_allocator: &mut contents_id_allocator,
         target_ids: &mut std::collections::BTreeSet::new(),
+        anchor_ids: &mut std::collections::BTreeSet::new(),
         scopes: &scopes,
     };
 
@@ -798,6 +811,59 @@ Para.
         // Then
         assert_eq!(html.matches("id=\"dup\"").count(), 1, "{html}");
         assert!(html.starts_with("<a id=\"dup\"></a>"), "{html}");
+    }
+    #[test]
+    fn test_render_writes_each_definition_id_once_when_a_name_is_defined_twice() {
+        // Given — a glossary term, an equation label, a domain object and a
+        // command-line option, each defined twice in the document.
+        let source = "\
+.. glossary::
+
+   foo
+      First.
+
+   foo
+      Second.
+
+.. math::
+   :label: eq1
+
+   a = b
+
+.. math::
+   :label: eq1
+
+   c = d
+
+.. py:function:: f(a)
+                 f(a, b)
+
+.. py:function:: f()
+
+.. option:: -v, --verbose
+
+.. option:: -v
+";
+        let doc =
+            rinx_parser::parse("page.rst", source, &rinx_parser::ParseCtx::default()).document;
+
+        // When
+        let html = render(&doc, &ProjectIndex::default(), &doc.path).html;
+
+        // Then
+        for id in [
+            "term-foo",
+            "equation-eq1",
+            "py:function:f",
+            "std:cmdoption:-v",
+            "std:cmdoption:--verbose",
+        ] {
+            assert_eq!(
+                html.matches(&format!("id=\"{id}\"")).count(),
+                1,
+                "{id}: {html}"
+            );
+        }
     }
     #[test]
     fn test_render_formats_transition_node_as_horizontal_rule() {

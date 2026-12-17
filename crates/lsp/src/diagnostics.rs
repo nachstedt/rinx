@@ -96,13 +96,16 @@ pub fn parse_source(
     let text = rinx_parser::universal_newlines(text).into_owned();
     let (
         Parsed {
-            document,
+            mut document,
             source_map,
         },
         reads,
     ) = parse_configured(uri, doc_path, source_root, settings, open, |name, ctx| {
         rinx_parser::parse(name, &text, ctx)
     });
+    // What `rinx parse` adds to the parser's own warnings, so the two agree.
+    let duplicates = rinx_analyzer::report_duplicate_definitions(&document, &source_map);
+    document.diagnostics.extend(duplicates);
     let undeclared = settings
         .declarations
         .as_ref()
@@ -699,6 +702,25 @@ mod tests {
             epilog: Some(Splice::unnamed(epilog.to_string())),
             ..ParseSettings::default()
         }
+    }
+
+    #[test]
+    fn test_parse_source_reports_a_domain_object_described_twice() {
+        // When
+        let diagnostics = own_diagnostics(
+            &uri("file:///docs/api.rst"),
+            ".. py:function:: f()\n\n.. py:function:: f()\n",
+        );
+
+        // Then — at the later description, as `rinx parse` reports it
+        assert_eq!(diagnostics.len(), 1, "{diagnostics:?}");
+        assert_eq!(
+            diagnostics[0].code,
+            Some(lsp_types::NumberOrString::String(
+                "object.duplicate-description".to_string()
+            ))
+        );
+        assert_eq!(diagnostics[0].range.start, lsp_types::Position::new(2, 0));
     }
 
     #[test]

@@ -23,6 +23,13 @@ incompatible ways.
 - `target.duplicate-name` also warns when one document defines an explicit
   target name twice — two labels, a label and a `:name:`, or one name given
   two URLs — at the later definition, as docutils does.
+- A glossary term, equation label, domain object or entity id defined twice
+  in one document is warned at the later definition
+  (`glossary.duplicate-term`, `math.duplicate-label`,
+  `object.duplicate-description`, `entity.duplicate-id`), as Sphinx does. As
+  for a name two documents define, it defines nothing: references to it
+  report `link.ambiguous-target` instead of linking the last definition, and
+  the page writes its anchor `id` only once.
 
 ### Changed
 

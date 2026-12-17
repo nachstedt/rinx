@@ -12,14 +12,25 @@ use std::collections::BTreeMap;
 use rinx_ast::{BlockId, Document, Named, SourceMap, Span};
 use rinx_index::{DefinitionKey, DefinitionSite, DefinitionSites, NameRange};
 
-/// The spans met so far, by what the index names each definition: its own,
-/// and its name's when it has one — looked up in the source map of the
-/// parse, which a build, holding a document read from a `.ast`, does not
-/// have.
+/// Every definition met so far, by what the index names it, in the order
+/// the walk met them: where each was written, and its name's characters
+/// when it has one. Both are looked up in the source map of the parse,
+/// which a build, holding a document read from a `.ast`, does not have —
+/// a definition is recorded all the same, so a key recorded twice is a
+/// name the document defines twice in every phase alike.
 #[derive(Debug, Default)]
 pub(crate) struct DefinitionSpans<'m> {
     source_map: Option<&'m SourceMap>,
-    spans: BTreeMap<DefinitionKey, (Span, Option<Span>)>,
+    definitions: BTreeMap<DefinitionKey, Vec<Placement>>,
+}
+
+/// Where one definition was written, as far as the parse placed it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct Placement {
+    /// The definition's own lines.
+    pub(crate) span: Option<Span>,
+    /// Its name's characters within them.
+    pub(crate) name: Option<Span>,
 }
 
 impl<'m> DefinitionSpans<'m> {
@@ -28,7 +39,7 @@ impl<'m> DefinitionSpans<'m> {
     pub(crate) fn new(source_map: Option<&'m SourceMap>) -> Self {
         Self {
             source_map,
-            spans: BTreeMap::new(),
+            definitions: BTreeMap::new(),
         }
     }
 
@@ -44,16 +55,12 @@ impl<'m> DefinitionSpans<'m> {
         self.source_map?.block_lines(block?)
     }
 
-    /// Records where `key` was defined. A definition the parser gave no span
-    /// records nothing, and a later one under the same key wins, as a later
-    /// insertion into the index's own maps does.
+    /// Records a definition of `key`, written at `span`.
     pub(crate) fn record(&mut self, key: DefinitionKey, span: Option<Span>) {
-        if let Some(span) = span {
-            self.spans.insert(key, (span, None));
-        }
+        self.record_at(key, span, None);
     }
 
-    /// Records where `key` was defined, as [`Self::record`] does, and where
+    /// Records a definition of `key`, as [`Self::record`] does, and where
     /// its `name` was written within that.
     pub(crate) fn record_named<T>(
         &mut self,
@@ -65,22 +72,41 @@ impl<'m> DefinitionSpans<'m> {
         self.record_at(key, span, name);
     }
 
-    /// Records where `key` was defined, as [`Self::record`] does, and where
+    /// Records a definition of `key`, as [`Self::record`] does, and where
     /// its name was written within that (`name`), for a definition whose
     /// spans were already looked up.
     pub(crate) fn record_at(&mut self, key: DefinitionKey, span: Option<Span>, name: Option<Span>) {
-        if let Some(span) = span {
-            self.spans.insert(key, (span, name));
-        }
+        self.definitions
+            .entry(key)
+            .or_default()
+            .push(Placement { span, name });
     }
 
-    /// The sites of `doc`'s definitions, each naming the fragment it was
-    /// written in by its path rather than by `doc`'s file id, which means
-    /// nothing outside `doc`. A span naming a file `doc` does not list is
-    /// dropped: there would be nowhere to lead.
+    /// Every key recorded more than once, with all its definitions in the
+    /// order they were recorded: what the document defines twice.
+    pub(crate) fn duplicates(&self) -> Vec<(DefinitionKey, Vec<Placement>)> {
+        self.definitions
+            .iter()
+            .filter(|(_, placements)| placements.len() > 1)
+            .map(|(key, placements)| (key.clone(), placements.clone()))
+            .collect()
+    }
+
+    /// The sites of `doc`'s definitions, each the first definition of its
+    /// key the parse placed — a name defined twice leads to where it was
+    /// defined first. Each names the fragment it was written in by its path
+    /// rather than by `doc`'s file id, which means nothing outside `doc`. A
+    /// span naming a file `doc` does not list is dropped: there would be
+    /// nowhere to lead.
     pub(crate) fn into_sites(self, doc: &Document) -> DefinitionSites {
         let mut sites = DefinitionSites::default();
-        for (key, (span, name)) in self.spans {
+        for (key, placements) in self.definitions {
+            let Some((span, name)) = placements
+                .into_iter()
+                .find_map(|placement| placement.span.map(|span| (span, placement.name)))
+            else {
+                continue;
+            };
             let file = match span.file {
                 None => None,
                 Some(_) => match doc.span_path(Some(span)) {
@@ -159,7 +185,7 @@ mod tests {
     }
 
     #[test]
-    fn test_record_keeps_the_later_span_of_a_key_recorded_twice() {
+    fn test_record_keeps_the_first_span_of_a_key_recorded_twice() {
         // Given
         let mut spans = DefinitionSpans::new(None);
 
@@ -172,8 +198,72 @@ mod tests {
         let sites = spans.into_sites(&doc);
         assert_eq!(
             sites.get(&label("install")).map(|site| site.start.line),
+            Some(2)
+        );
+    }
+
+    #[test]
+    fn test_record_leads_to_the_first_placed_definition_of_a_key() {
+        // Given
+        let mut spans = DefinitionSpans::new(None);
+
+        // When
+        spans.record(label("install"), None);
+        spans.record(label("install"), Some(span(9)));
+
+        // Then
+        let doc = Document::new("guide.rst".to_string(), vec![]);
+        let sites = spans.into_sites(&doc);
+        assert_eq!(
+            sites.get(&label("install")).map(|site| site.start.line),
             Some(9)
         );
+    }
+
+    #[test]
+    fn test_duplicates_lists_every_definition_of_a_key_recorded_twice() {
+        // Given
+        let mut spans = DefinitionSpans::new(None);
+        spans.record_at(label("install"), Some(span(2)), Some(span(3)));
+        spans.record(label("setup"), Some(span(4)));
+        spans.record(label("install"), None);
+        spans.record(label("install"), Some(span(9)));
+
+        // When
+        let duplicates = spans.duplicates();
+
+        // Then
+        assert_eq!(
+            duplicates,
+            vec![(
+                label("install"),
+                vec![
+                    Placement {
+                        span: Some(span(2)),
+                        name: Some(span(3)),
+                    },
+                    Placement {
+                        span: None,
+                        name: None,
+                    },
+                    Placement {
+                        span: Some(span(9)),
+                        name: None,
+                    },
+                ],
+            )]
+        );
+    }
+
+    #[test]
+    fn test_duplicates_is_empty_when_every_key_is_recorded_once() {
+        // Given
+        let mut spans = DefinitionSpans::new(None);
+        spans.record(label("install"), Some(span(2)));
+        spans.record(label("setup"), None);
+
+        // When / Then
+        assert!(spans.duplicates().is_empty());
     }
 
     #[test]

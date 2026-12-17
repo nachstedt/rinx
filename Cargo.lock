@@ -1043,6 +1043,7 @@ dependencies = [
  "rinx_entity",
  "rinx_filter",
  "rinx_index",
+ "rinx_parser",
  "rinx_scope",
  "rinx_toctree",
  "serde_json",

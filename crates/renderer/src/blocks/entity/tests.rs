@@ -226,6 +226,38 @@ fn test_entity_anchor_is_one_spelling_shared_by_both_ends() {
 }
 
 #[test]
+fn test_an_entity_id_declared_twice_is_anchored_once() {
+    // Given
+    let doc = Document::new(
+        "specs/boot".to_string(),
+        vec![
+            Node::directive(Directive::Entity(Box::new(requirement()))),
+            Node::directive(Directive::Entity(Box::new(requirement()))),
+        ],
+    );
+
+    // When
+    let html = crate::render_with_assets(
+        &doc,
+        &index(),
+        "specs/boot",
+        &crate::config::SiteConfig::default(),
+        &EmbeddedAssets::new(),
+        &schema(),
+        &crate::blocks::EntityTemplates::new(),
+    )
+    .html;
+
+    // Then
+    assert_eq!(html.matches("id=\"entity-REQ_001\"").count(), 1, "{html}");
+    assert_eq!(
+        html.matches("class=\"entity entity-req\"").count(),
+        2,
+        "{html}"
+    );
+}
+
+#[test]
 fn test_an_entity_carries_its_id_as_an_anchor() {
     // Given / When
     let html = render(requirement(), &index());

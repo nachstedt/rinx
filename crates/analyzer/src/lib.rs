@@ -13,6 +13,7 @@
 mod declarations;
 mod definition_spans;
 mod document_analysis;
+mod document_duplicates;
 mod document_index;
 mod domain_object_index;
 mod duplicate_definitions;
@@ -32,6 +33,7 @@ pub use declarations::{
     required_declarations, undeclared_assets,
 };
 pub use document_analysis::DocumentAnalysis;
+pub use document_duplicates::report_duplicate_definitions;
 pub use document_index::analyze;
 // `normalize_path` lives in `rinx_ast`, which is the only crate both
 // its callers — toctree entry resolution and image URI resolution — are

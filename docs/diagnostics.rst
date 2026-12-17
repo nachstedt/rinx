@@ -673,8 +673,9 @@ renderer knows the math backend.
 math.duplicate-label
 ~~~~~~~~~~~~~~~~~~~~
 
-An equation label another document gives its own equation too. Neither equation
-can be referenced until one label is changed.
+An equation label another document gives its own equation too, or its own
+document gives two equations. Neither equation can be referenced, nor is
+numbered, until one label is changed.
 
 code-block
 ----------
@@ -1006,8 +1007,8 @@ glossary
 glossary.duplicate-term
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-A glossary term another document defines too. Neither definition is reached by
-``:term:`` until one is removed.
+A glossary term another document defines too, or its own document defines
+twice. Neither definition is reached by ``:term:`` until one is removed.
 
 object
 ------
@@ -1015,9 +1016,10 @@ object
 object.duplicate-description
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A domain object (a function, class, option, …) another document describes too.
-Neither description is a target until all but one are marked ``:no-index:``, as
-Sphinx advises.
+A domain object (a function, class, option, …) another document describes too,
+or its own document describes twice. Neither description is a target until all
+but one are marked ``:no-index:``, as Sphinx advises. Several signatures of one
+name in one directive are one description.
 
 contents
 --------
@@ -1281,9 +1283,9 @@ want to silence on its own.
 entity.duplicate-id
 ~~~~~~~~~~~~~~~~~~~
 
-Two entities in the project claiming one id. Found by the index phase, which is
-the first to see every document. Neither entity is indexed until one id is
-changed.
+Two entities in the project claiming one id: found by the parse when one
+document declares both, else by the index phase, which is the first to see
+every document. Neither entity is indexed until one id is changed.
 
 entity.unknown-target
 ~~~~~~~~~~~~~~~~~~~~~

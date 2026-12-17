@@ -11,7 +11,7 @@
 
 use rinx_ast::{
     Diagnostic, DiagnosticCode, ExplicitTarget, Node, SourceMap, Span, duplicate_explicit_targets,
-    explicit_targets,
+    explicit_targets, where_defined,
 };
 
 /// One `target.duplicate-name` warning on every definition of a name
@@ -51,30 +51,10 @@ pub(super) fn report_duplicate_targets(
     diagnostics
 }
 
-/// Where `first` stands, as told to a reader of the file `here` is in: its
-/// line, and its file when that is another one. Empty when it has no place.
-fn where_defined(first: Option<Span>, here: Option<Span>, source_files: &[String]) -> String {
-    let Some(first) = first else {
-        return String::new();
-    };
-    let line = first.start.line;
-    if first.file == here.and_then(|span| span.file) {
-        return format!(" on line {line}");
-    }
-    match first.file {
-        Some(file) => match source_files.get(file.index()) {
-            Some(path) => format!(" on line {line} of '{path}'"),
-            None => format!(" on line {line} of an included file"),
-        },
-        None => format!(" on line {line} of the document"),
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::ParseCtx;
-    use rinx_ast::{FileId, Position};
 
     /// The `(line, message)` of every `target.duplicate-name` `input`'s
     /// parse reports.
@@ -92,10 +72,6 @@ mod tests {
                 )
             })
             .collect()
-    }
-
-    fn line(number: u32) -> Span {
-        Span::new(Position::new(number, 1), Position::new(number, 9))
     }
 
     #[test]
@@ -162,37 +138,5 @@ mod tests {
     fn test_reports_nothing_for_distinct_names() {
         // When / Then
         assert!(duplicates_in(".. _a:\n\nOne.\n\n.. _b:\n\nTwo.\n").is_empty());
-    }
-
-    #[test]
-    fn test_where_defined_names_the_line_in_the_same_file() {
-        // When / Then
-        assert_eq!(
-            where_defined(Some(line(3)), Some(line(9)), &[]),
-            " on line 3"
-        );
-        assert_eq!(where_defined(None, Some(line(9)), &[]), "");
-    }
-
-    #[test]
-    fn test_where_defined_names_another_file() {
-        // Given
-        let files = ["shared.rst".to_string()];
-        let included = line(2).with_file(Some(FileId::new(0)));
-        let unknown = line(2).with_file(Some(FileId::new(5)));
-
-        // When / Then
-        assert_eq!(
-            where_defined(Some(included), Some(line(9)), &files),
-            " on line 2 of 'shared.rst'"
-        );
-        assert_eq!(
-            where_defined(Some(unknown), Some(line(9)), &files),
-            " on line 2 of an included file"
-        );
-        assert_eq!(
-            where_defined(Some(line(4)), Some(included), &files),
-            " on line 4 of the document"
-        );
     }
 }
