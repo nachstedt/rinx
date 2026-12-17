@@ -42,6 +42,9 @@ incompatible ways.
 
 ### Fixed
 
+- A label written directly before a section of the same name, such as
+  `.. _Sec:` before `Sec`, no longer writes the section's HTML `id` a second
+  time: the heading carries it, as in docutils.
 - A paragraph ending in a `::` after a space or on a line of its own drops the
   whole `::`, as in docutils, instead of keeping a `:`.
 - A paragraph ending in an escaped `\::` keeps both colons and introduces no
