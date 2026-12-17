@@ -22,42 +22,13 @@
 //! two ways is exactly the drift that function exists to prevent.
 
 use anyhow::{Context, Result};
-use base64::Engine as _;
-use base64::engine::general_purpose::STANDARD as BASE64;
 use rinx_ast as ast;
-use rinx_renderer::EmbeddedAssets;
+use rinx_renderer::{EmbeddedAssets, IMAGE_MEDIA_TYPES, image_data_uri, image_media_type};
 use std::fs;
 use std::io::ErrorKind;
 use std::path::Path;
 
 use super::cli_args::flag_value;
-
-/// The media types an image may be embedded as, by file extension.
-///
-/// A closed list rather than a guess: a `data:` URI carries its own media type
-/// and a browser trusts it, so emitting one for a file whose type we do not
-/// actually know would render a broken image with no way to find out why.
-/// Anything not listed is reported and linked instead.
-const MEDIA_TYPES: &[(&str, &str)] = &[
-    ("svg", "image/svg+xml"),
-    ("png", "image/png"),
-    ("jpg", "image/jpeg"),
-    ("jpeg", "image/jpeg"),
-    ("gif", "image/gif"),
-    ("webp", "image/webp"),
-    ("avif", "image/avif"),
-    ("ico", "image/x-icon"),
-    ("bmp", "image/bmp"),
-];
-
-/// The media type for `path`'s extension, if it names one this build embeds.
-fn media_type(path: &Path) -> Option<&'static str> {
-    let extension = path.extension()?.to_str()?.to_lowercase();
-    MEDIA_TYPES
-        .iter()
-        .find(|(suffix, _)| *suffix == extension)
-        .map(|(_, media_type)| *media_type)
-}
 
 /// Reads `path` and returns it as a `data:` URI, or `None` when there is no
 /// file at `path`.
@@ -73,12 +44,12 @@ fn media_type(path: &Path) -> Option<&'static str> {
 /// Returns an error when the extension names no known media type, whether or
 /// not the file exists, or when the file exists but cannot be read.
 pub(crate) fn embed_image(path: &Path) -> Result<Option<String>> {
-    let media_type = media_type(path).with_context(|| {
+    image_media_type(path).with_context(|| {
         format!(
             "cannot embed '{}': its extension names no image type this build knows \
              (expected one of {})",
             path.display(),
-            MEDIA_TYPES
+            IMAGE_MEDIA_TYPES
                 .iter()
                 .map(|(suffix, _)| *suffix)
                 .collect::<Vec<_>>()
@@ -93,10 +64,7 @@ pub(crate) fn embed_image(path: &Path) -> Result<Option<String>> {
                 .with_context(|| format!("cannot read '{}' to embed it", path.display()));
         }
     };
-    Ok(Some(format!(
-        "data:{media_type};base64,{}",
-        BASE64.encode(bytes)
-    )))
+    Ok(image_data_uri(path, &bytes))
 }
 
 /// Builds the embedded-asset table for one document.
@@ -163,47 +131,6 @@ mod tests {
         fs::create_dir_all(path.parent().expect("has a parent")).expect("should create dir");
         fs::write(&path, bytes).expect("should write fixture");
         dir
-    }
-
-    #[test]
-    fn test_media_type_maps_every_known_extension() {
-        for (suffix, expected) in MEDIA_TYPES {
-            // Given
-            let path = PathBuf::from(format!("logo.{suffix}"));
-
-            // When
-            let found = media_type(&path);
-
-            // Then
-            assert_eq!(found, Some(*expected));
-        }
-    }
-
-    #[test]
-    fn test_media_type_ignores_extension_case() {
-        // Given
-        let path = PathBuf::from("LOGO.PNG");
-
-        // When / Then
-        assert_eq!(media_type(&path), Some("image/png"));
-    }
-
-    #[test]
-    fn test_media_type_rejects_an_unknown_extension() {
-        // Given
-        let path = PathBuf::from("logo.tiff");
-
-        // When / Then
-        assert_eq!(media_type(&path), None);
-    }
-
-    #[test]
-    fn test_media_type_rejects_a_file_with_no_extension() {
-        // Given
-        let path = PathBuf::from("logo");
-
-        // When / Then
-        assert_eq!(media_type(&path), None);
     }
 
     #[test]

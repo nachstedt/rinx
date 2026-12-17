@@ -205,6 +205,10 @@ struct ManifestLibrary {
     allowed_docs: Vec<String>,
     #[serde(default)]
     images: Vec<String>,
+    /// Where each of its `images` a rule generated lies, by its path in the
+    /// workspace.
+    #[serde(default)]
+    generated_images: BTreeMap<String, ManifestFile>,
     #[serde(default)]
     downloads: Vec<String>,
     #[serde(default)]
@@ -281,8 +285,9 @@ impl ManifestFile {
 
 /// What a site of `libraries` bundles: every library's images and
 /// downloads, by their paths in the workspace — the source root, which a
-/// document's asset resolves against.
-fn bundled_files(libraries: &[ManifestLibrary]) -> BundledFiles {
+/// document's asset resolves against — and where under `roots` each
+/// generated image lies.
+fn bundled_files(libraries: &[ManifestLibrary], roots: &BazelRoots) -> BundledFiles {
     BundledFiles {
         images: libraries
             .iter()
@@ -293,6 +298,11 @@ fn bundled_files(libraries: &[ManifestLibrary]) -> BundledFiles {
             .iter()
             .flat_map(|library| &library.downloads)
             .map(PathBuf::from)
+            .collect(),
+        locations: libraries
+            .iter()
+            .flat_map(|library| &library.generated_images)
+            .map(|(image, file)| (PathBuf::from(image), file.path(roots)))
             .collect(),
     }
 }
@@ -364,7 +374,7 @@ impl Reader<'_> {
     fn project(&mut self, manifest: &Path, parsed: Manifest) -> BazelReading {
         let site = self.site_config(&parsed.site.config);
         let schema = self.schema(parsed.site.entity_schema.as_ref());
-        let bundled = Arc::new(bundled_files(&parsed.libraries));
+        let bundled = Arc::new(bundled_files(&parsed.libraries, self.roots));
         let mut listing = Listing::default();
         let mut sources = Vec::new();
         let mut libraries = Vec::new();
@@ -924,6 +934,7 @@ mod tests {
         let bundled = BundledFiles {
             images: [PathBuf::from("a/logo.png")].into_iter().collect(),
             downloads: [PathBuf::from("b/data.csv")].into_iter().collect(),
+            ..BundledFiles::default()
         };
         for doc_path in ["a/index.rst", "b/index.rst"] {
             let declared = model.parse_settings(Some(doc_path)).declarations.as_ref();
@@ -932,6 +943,40 @@ mod tests {
                 Some(&bundled)
             );
         }
+    }
+
+    #[test]
+    fn test_the_site_locates_each_generated_image_under_the_execution_root() {
+        // Given — an image a rule generated, which only the execution root holds
+        let text = manifest(
+            vec![library(
+                "//a:docs",
+                &["a/index.rst"],
+                json!({
+                    "images": ["a/chart.svg"],
+                    "generated_images": {
+                        "a/chart.svg": {"generated": "bazel-out/k8-fastbuild/bin/a/chart.svg"}
+                    },
+                }),
+            )],
+            json!({}),
+        );
+
+        // When
+        let model = read(&text, &[CONFIG]).model;
+
+        // Then
+        let declared = model
+            .parse_settings(Some("a/index.rst"))
+            .declarations
+            .as_ref();
+        assert_eq!(
+            declared.map(|declared| declared.bundled.locations.clone()),
+            Some(BTreeMap::from([(
+                PathBuf::from("a/chart.svg"),
+                PathBuf::from("/cache/execroot/_main/bazel-out/k8-fastbuild/bin/a/chart.svg"),
+            )]))
+        );
     }
 
     #[test]

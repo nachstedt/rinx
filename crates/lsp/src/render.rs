@@ -23,7 +23,6 @@
 //! `strict_links`, and the images it bundles, which a `:loading: embed`
 //! finds. Every other project embeds the images lying in its source tree.
 
-use std::collections::BTreeSet;
 use std::path::Path;
 
 use rinx_ast::{Diagnostic, Document, Reported};
@@ -114,7 +113,7 @@ pub(crate) fn images_on_disk(document: &Document, exists: &dyn Fn(&Path) -> bool
             .into_iter()
             .filter(|path| exists(path))
             .collect(),
-        downloads: BTreeSet::new(),
+        ..BundledFiles::default()
     }
 }
 
@@ -271,7 +270,7 @@ mod tests {
         let index = index_of(&[("index.rst", EMBEDDING)]);
         let bundled = BundledFiles {
             images: std::collections::BTreeSet::from([std::path::PathBuf::from("logo.png")]),
-            downloads: std::collections::BTreeSet::new(),
+            ..BundledFiles::default()
         };
         let settings = RenderSettings {
             bundled: Some(&bundled),
@@ -303,7 +302,7 @@ mod tests {
             found,
             BundledFiles {
                 images: BTreeSet::from([PathBuf::from("guide/logo.png")]),
-                downloads: BTreeSet::new(),
+                ..BundledFiles::default()
             }
         );
     }

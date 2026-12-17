@@ -902,6 +902,7 @@ impl ServerState {
             bundled: bundled.as_deref(),
             source_root: &source_root,
             resources: resource_root.map(|address| ResourceRoot::new(address, &self.folders)),
+            read_image: &|path: &Path| std::fs::read(path),
             source_lines: source_map,
         };
         render_preview(document, project.project_index(), &settings, &read)

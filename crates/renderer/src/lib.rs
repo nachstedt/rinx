@@ -42,7 +42,7 @@ mod written_reference;
 
 pub use blocks::{EntityTemplates, load_entity_templates};
 pub use broken_link::{BrokenLink, BrokenLinkKind, ObjectTypeMismatch};
-pub use embedded_assets::EmbeddedAssets;
+pub use embedded_assets::{EmbeddedAssets, IMAGE_MEDIA_TYPES, image_data_uri, image_media_type};
 pub use empty_listing_error::EmptyListingError;
 pub use highlight::{HighlightError, HighlightErrorKind, HighlightedConstruct};
 pub use image_error::ImageError;

@@ -19,6 +19,7 @@ rinx_toctree.workspace = true
 rinx_scope.workspace = true
 rinx_uml.workspace = true
 anyhow = "1.0.102"
+base64 = "0.23"
 html-escape = "0.3.0"
 math-core = "0.9"
 minijinja = "2"

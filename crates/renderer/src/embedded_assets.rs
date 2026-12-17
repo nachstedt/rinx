@@ -16,7 +16,49 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD as BASE64;
 use serde::{Deserialize, Serialize};
+
+/// The media types an image may be embedded as, by file extension.
+///
+/// A closed list rather than a guess: a `data:` URI carries its own media type
+/// and a browser trusts it, so emitting one for a file whose type we do not
+/// actually know would render a broken image with no way to find out why.
+/// Anything not listed is reported and linked instead.
+pub const IMAGE_MEDIA_TYPES: &[(&str, &str)] = &[
+    ("svg", "image/svg+xml"),
+    ("png", "image/png"),
+    ("jpg", "image/jpeg"),
+    ("jpeg", "image/jpeg"),
+    ("gif", "image/gif"),
+    ("webp", "image/webp"),
+    ("avif", "image/avif"),
+    ("ico", "image/x-icon"),
+    ("bmp", "image/bmp"),
+];
+
+/// The media type for `path`'s extension, if it names one an image may be
+/// embedded as.
+#[must_use]
+pub fn image_media_type(path: &Path) -> Option<&'static str> {
+    let extension = path.extension()?.to_str()?.to_lowercase();
+    IMAGE_MEDIA_TYPES
+        .iter()
+        .find(|(suffix, _)| *suffix == extension)
+        .map(|(_, media_type)| *media_type)
+}
+
+/// The image at `path`, holding `bytes`, as a `data:` URI — `None` when its
+/// extension names no media type an image may be embedded as.
+///
+/// The one encoding both the build's embed action and the editor's preview
+/// write an image with, so the two cannot draw it differently.
+#[must_use]
+pub fn image_data_uri(path: &Path, bytes: &[u8]) -> Option<String> {
+    let media_type = image_media_type(path)?;
+    Some(format!("data:{media_type};base64,{}", BASE64.encode(bytes)))
+}
 
 /// The embeddable assets one document needs, keyed by resolved project path.
 ///
@@ -75,6 +117,74 @@ fn path_key(path: &Path) -> String {
 mod tests {
     use super::*;
     use std::path::PathBuf;
+
+    #[test]
+    fn test_image_media_type_maps_every_known_extension() {
+        for (suffix, expected) in IMAGE_MEDIA_TYPES {
+            // Given
+            let path = PathBuf::from(format!("logo.{suffix}"));
+
+            // When
+            let found = image_media_type(&path);
+
+            // Then
+            assert_eq!(found, Some(*expected));
+        }
+    }
+
+    #[test]
+    fn test_image_media_type_ignores_extension_case() {
+        // Given
+        let path = PathBuf::from("LOGO.PNG");
+
+        // When / Then
+        assert_eq!(image_media_type(&path), Some("image/png"));
+    }
+
+    #[test]
+    fn test_image_media_type_rejects_an_unknown_extension() {
+        // Given
+        let path = PathBuf::from("logo.tiff");
+
+        // When / Then
+        assert_eq!(image_media_type(&path), None);
+    }
+
+    #[test]
+    fn test_image_media_type_rejects_a_file_with_no_extension() {
+        // Given
+        let path = PathBuf::from("logo");
+
+        // When / Then
+        assert_eq!(image_media_type(&path), None);
+    }
+
+    #[test]
+    fn test_image_data_uri_encodes_the_bytes_with_their_media_type() {
+        // Given
+        let path = Path::new("img/logo.svg");
+
+        // When
+        let data_uri = image_data_uri(path, b"<svg/>");
+
+        // Then — `<svg/>` is `PHN2Zy8+` in base64
+        assert_eq!(
+            data_uri.as_deref(),
+            Some("data:image/svg+xml;base64,PHN2Zy8+")
+        );
+    }
+
+    #[test]
+    fn test_image_data_uri_refuses_an_unknown_media_type() {
+        // Given
+        let path = Path::new("logo.tiff");
+
+        // When
+        let data_uri = image_data_uri(path, b"xx");
+
+        // Then
+        assert_eq!(data_uri, None);
+    }
 
     #[test]
     fn test_new_is_empty() {
