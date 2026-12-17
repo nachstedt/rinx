@@ -113,13 +113,8 @@ Inline markup
      - ✅
      -
    * - Inline-markup recognition rules (start/end-string context)
-     - 🔶
-     - - docutils' rule 5 (a marker inside a matching quote pair, e.g.
-         ``"*"``) is not implemented.
-       - A start-string with no end-string (``*foo``) stays text, unreported.
-         docutils warns, and reads markup right after it as if the text started
-         there, so in ``|*x*`` and ``*foo_`` it finds emphasis and a reference
-         that rinx does not.
+     - ✅
+     -
    * - Backslash escapes
      - ✅
      -
@@ -1046,6 +1041,8 @@ Document structure
      - 🔶
      - - ``raw`` substitutions are not supported.
        - ``date`` is refused: it would make the build depend on the clock.
+       - A substitution reference that is also a hyperlink reference
+         (``|name|_``, ``|name|__``) is shown as text.
    * - Footnotes and citations
      - ❌
      -

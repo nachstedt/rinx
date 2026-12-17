@@ -198,8 +198,8 @@ fn render_registry_role(html: &mut String, inline: &rinx_ast::InlineNode, ctx: &
 }
 
 /// Renders a refused role as the parser would have lowered it: an unlinked
-/// `:numref:`, an `:index:`'s title, or any other refused role's source
-/// text.
+/// `:numref:`, an `:index:`'s title, or any other refused role's — or
+/// unclosed start-string's — source text.
 fn render_refused_role(html: &mut String, text: &str, refusal: &rinx_ast::RoleRefusal) {
     match refusal {
         rinx_ast::RoleRefusal::NumberReference(_) => {
@@ -215,7 +215,8 @@ fn render_refused_role(html: &mut String, text: &str, refusal: &rinx_ast::RoleRe
         | rinx_ast::RoleRefusal::MultipleRoles
         | rinx_ast::RoleRefusal::RoleAndReference
         | rinx_ast::RoleRefusal::UnknownRole { .. }
-        | rinx_ast::RoleRefusal::UnsupportedRole { .. } => {
+        | rinx_ast::RoleRefusal::UnsupportedRole { .. }
+        | rinx_ast::RoleRefusal::UnclosedStartString(_) => {
             let _ = write!(html, "{}", html_escape::encode_text(text));
         }
         rinx_ast::RoleRefusal::IndexEntry { title, .. } => {
@@ -581,6 +582,22 @@ mod tests {
 
         // Then
         assert_eq!(html, ":rfc-reference:`&lt;x&gt;`");
+    }
+
+    #[test]
+    fn test_render_refused_role_shows_an_unclosed_start_string_as_written() {
+        // Given
+        let mut html = String::new();
+
+        // When
+        render_refused_role(
+            &mut html,
+            "*",
+            &rinx_ast::RoleRefusal::UnclosedStartString(rinx_ast::StartString::Emphasis),
+        );
+
+        // Then
+        assert_eq!(html, "*");
     }
 
     #[test]
