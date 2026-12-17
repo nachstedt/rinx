@@ -21,8 +21,13 @@ pub(super) fn collect_duplicate_definition_diagnostics(
 ) -> Vec<DocumentDiagnostics> {
     let contested = &index.ambiguous_definitions;
     let mut by_document: BTreeMap<String, Vec<Diagnostic>> = BTreeMap::new();
+    // A name only its own document claims is one that document defines
+    // twice: its parse reported each later definition where it stands.
     let mut report =
         |claimants: &BTreeSet<String>, code: DiagnosticCode, message: &dyn Fn(&str) -> String| {
+            if claimants.len() < 2 {
+                return;
+            }
             for document in claimants {
                 let others = claimants.iter().filter(|other| *other != document);
                 by_document
@@ -39,10 +44,8 @@ pub(super) fn collect_duplicate_definition_diagnostics(
         .keys()
         .map(|id| TargetName::new(id.as_str()))
         .collect();
-    // A label only its own document claims is one that document defines
-    // twice: its parse reported each definition where it stands.
     for (name, claimants) in &contested.targets {
-        if entity_targets.contains(name) || claimants.len() < 2 {
+        if entity_targets.contains(name) {
             continue;
         }
         report(claimants, DiagnosticCode::TargetDuplicateName, &|others| {
@@ -187,6 +190,38 @@ mod tests {
 
         // Then
         assert!(reported.is_empty());
+    }
+
+    #[test]
+    fn test_collect_leaves_every_family_only_its_own_document_claims_to_the_parse() {
+        // Given — a term, an object, an equation label and an entity id one
+        // document defines twice, each reported where it was parsed.
+        let mut index = ProjectIndex::default();
+        let contested = &mut index.ambiguous_definitions;
+        contested
+            .glossary_terms
+            .insert(TargetName::new("bytecode"), claimants(&["a.rst"]));
+        contested
+            .domain_objects
+            .entry(ObjectName::new("f"))
+            .or_default()
+            .insert(
+                ObjectType::Py(PyObjectType::Function),
+                claimants(&["a.rst"]),
+            );
+        contested
+            .equations
+            .insert(TargetName::new("euler"), claimants(&["a.rst"]));
+        contested.entities.insert(
+            EntityId::new("REQ_1").expect("valid id"),
+            claimants(&["a.rst"]),
+        );
+
+        // When
+        let reported = collect_duplicate_definition_diagnostics(&index);
+
+        // Then
+        assert!(reported.is_empty(), "{reported:?}");
     }
 
     #[test]

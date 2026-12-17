@@ -110,8 +110,10 @@ pub(super) fn render_math(
     let _ = write!(html, "<div class=\"{class_names}\"");
     if let Some(name) = label.filter(|_| !nowrap) {
         let id = equation_anchor_id(name);
-        let anchor = html_escape::encode_double_quoted_attribute(&id);
-        let _ = write!(html, " id=\"{anchor}\"");
+        if ctx.claim_anchor_id(&id) {
+            let anchor = html_escape::encode_double_quoted_attribute(&id);
+            let _ = write!(html, " id=\"{anchor}\"");
+        }
     }
     let _ = writeln!(html, ">");
 

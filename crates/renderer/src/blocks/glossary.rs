@@ -15,8 +15,12 @@ pub(super) fn render_glossary(
         for term in &entry.terms {
             let term_escaped = html_escape::encode_text(&term.text);
             let id = rinx_ast::term_id(&term.text);
-            let id_attr = html_escape::encode_double_quoted_attribute(&id);
-            let _ = writeln!(html, "  <dt id=\"{id_attr}\">{term_escaped}</dt>");
+            if ctx.claim_anchor_id(&id) {
+                let id_attr = html_escape::encode_double_quoted_attribute(&id);
+                let _ = writeln!(html, "  <dt id=\"{id_attr}\">{term_escaped}</dt>");
+            } else {
+                let _ = writeln!(html, "  <dt>{term_escaped}</dt>");
+            }
         }
         let _ = write!(html, "  <dd>");
         super::render_nodes(html, &entry.definition, ctx);

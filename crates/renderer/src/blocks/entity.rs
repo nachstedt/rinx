@@ -111,11 +111,20 @@ fn render_builtin(html: &mut String, entity: &EntityBody, ctx: &mut RenderCtx<'_
         ctx.schema,
     );
 
+    // An id declared twice is anchored by its first entity only.
+    let anchor = entity_anchor(entity.id.value().as_str());
+    let id = if ctx.claim_anchor_id(&anchor) {
+        format!(
+            " id=\"{}\"",
+            html_escape::encode_double_quoted_attribute(&anchor)
+        )
+    } else {
+        String::new()
+    };
     let _ = write!(
         html,
-        "<div class=\"entity entity-{}\" id=\"{}\">",
+        "<div class=\"entity entity-{}\"{id}>",
         html_escape::encode_double_quoted_attribute(&entity.type_name),
-        html_escape::encode_double_quoted_attribute(&entity_anchor(entity.id.value().as_str()))
     );
 
     render_header(html, entity, fields.type_label);

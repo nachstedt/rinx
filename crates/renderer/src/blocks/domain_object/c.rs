@@ -41,6 +41,7 @@ pub(super) fn render_cmdoption(
         let line_escaped = html_escape::encode_text(line);
         let mut dt_open = String::from("  <dt");
         let mut secondary_anchors = String::new();
+        let mut dt_has_id = false;
         // `:no-index:` means no cross-reference target, so no anchor at all —
         // as `render_domain_object` omits the `id` for every other type.
         let anchored_names = if obj.no_index() {
@@ -48,13 +49,19 @@ pub(super) fn render_cmdoption(
         } else {
             &qualified_names[..]
         };
-        for (spec_index, qualified_name) in anchored_names.iter().enumerate() {
+        // The first anchor the page does not hold yet goes on the `<dt>`,
+        // the others beside it; a name already anchored gets none.
+        for qualified_name in anchored_names {
             let anchor = rinx_ast::domain_object_anchor(object_type, qualified_name);
+            if !ctx.claim_anchor_id(&anchor) {
+                continue;
+            }
             let id_attr = html_escape::encode_double_quoted_attribute(&anchor);
-            if spec_index == 0 {
-                let _ = write!(dt_open, " id=\"{id_attr}\"");
-            } else {
+            if dt_has_id {
                 let _ = write!(secondary_anchors, "<a id=\"{id_attr}\"></a>");
+            } else {
+                dt_has_id = true;
+                let _ = write!(dt_open, " id=\"{id_attr}\"");
             }
         }
         let _ = writeln!(

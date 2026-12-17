@@ -1,3 +1,5 @@
+use std::collections::BTreeSet;
+
 use rinx_ast::{DomainObjectBody, ObjectName, Span};
 use rinx_index::{DefinitionKey, GenIndexEntry, ModuleEntry, ProjectIndex};
 use rinx_scope::{DefinitionNames, DocumentScopes};
@@ -17,18 +19,26 @@ pub(super) fn index_domain_object(
 ) {
     // `:no-index:` drops the target and the index entry but keeps the body.
     if !obj.no_index() {
+        // A name signed twice in one directive — an overload — is one
+        // definition: Sphinx's `ObjectDescription.run` adds a target only for
+        // the first signature of each name in the block.
+        let mut indexed = BTreeSet::new();
         match &*scopes.definition(obj) {
             // A multi-flag `.. option:: -c, --compress` registers several
             // independently-indexed names sharing one rendered `<dt>`.
             DefinitionNames::Options(lines) => {
                 for qualified_name in lines.iter().flatten() {
-                    index_name(obj, qualified_name, span, doc_path, index, spans);
+                    if indexed.insert(qualified_name) {
+                        index_name(obj, qualified_name, span, doc_path, index, spans);
+                    }
                 }
             }
             DefinitionNames::Object(names) => {
                 for qualified_name in names.as_slice() {
-                    index_name(obj, qualified_name, span, doc_path, index, spans);
-                    record_module(obj, qualified_name, doc_path, index);
+                    if indexed.insert(qualified_name) {
+                        index_name(obj, qualified_name, span, doc_path, index, spans);
+                        record_module(obj, qualified_name, doc_path, index);
+                    }
                 }
             }
         }

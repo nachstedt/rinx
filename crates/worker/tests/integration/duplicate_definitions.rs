@@ -139,3 +139,77 @@ fn test_e2e_no_index_settles_an_object_described_twice() {
     assert!(settled_warnings.is_empty());
     assert!(settled_links.is_empty(), "{settled_links:?}");
 }
+
+#[test]
+fn test_e2e_a_term_equation_and_object_one_document_defines_twice_link_to_neither() {
+    // Given — each written twice in one page, which references all three.
+    let page = "\
+.. glossary::
+
+   foo
+      First.
+
+   foo
+      Second.
+
+.. math::
+   :label: eq1
+
+   a = b
+
+.. math::
+   :label: eq1
+
+   c = d
+
+.. py:function:: f()
+
+.. py:function:: f()
+
+See :term:`foo`, :eq:`eq1` and :py:func:`f`.
+";
+    let parsed = parser::parse("page.rst", page, &parser::ParseCtx::default());
+    let parse_warnings: Vec<(u32, &str)> =
+        analyzer::report_duplicate_definitions(&parsed.document, &parsed.source_map)
+            .iter()
+            .map(|diagnostic| {
+                (
+                    diagnostic.span.map_or(0, |span| span.start.line),
+                    diagnostic.code.as_str(),
+                )
+            })
+            .collect();
+    let docs = vec![parsed.document];
+
+    // When
+    let build = analyzer::build_project_index_reporting(
+        &docs,
+        &analyzer::IndexSettings::new("page"),
+        &rinx_entity::EntitySchema::empty(),
+    );
+    let output = renderer::render(&docs[0], &build.index, &docs[0].path);
+
+    // Then — the parse warns at each later definition, the index phase
+    // does not warn again, and every reference names the one document.
+    assert_eq!(
+        parse_warnings,
+        [
+            (6, "glossary.duplicate-term"),
+            (15, "math.duplicate-label"),
+            (21, "object.duplicate-description"),
+        ]
+    );
+    assert!(duplicate_warnings(&build).is_empty());
+    let kinds: Vec<_> = output.broken_links.iter().map(|link| &link.kind).collect();
+    assert_eq!(
+        kinds,
+        vec![
+            &renderer::BrokenLinkKind::AmbiguousTarget {
+                documents: vec!["page.rst".to_string()],
+            };
+            3
+        ],
+        "{:?}",
+        output.broken_links
+    );
+}

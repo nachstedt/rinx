@@ -12,6 +12,7 @@ use rinx_index::{
 use rinx_scope::DocumentScopes;
 
 use super::definition_spans::DefinitionSpans;
+use super::document_duplicates::contest_duplicates;
 use super::domain_object_index::index_domain_object;
 use super::equation_numbering::number_equations;
 use super::numbering_steps::collect_numbering;
@@ -37,6 +38,19 @@ pub(crate) fn analyze_with_sites(
     doc: &Document,
     source_map: Option<&SourceMap>,
 ) -> (ProjectIndex, DefinitionSites) {
+    let (index, spans) = analyze_with_definitions(doc, source_map);
+    (index, spans.into_sites(doc))
+}
+
+/// [`analyze`]'s index together with every definition the walk recorded, in
+/// the order it met them. A glossary term, equation label, domain object or
+/// entity id the document defines twice is contested in the index
+/// ([`contest_duplicates`]), and its definitions are what the parse warns
+/// about (`crate::report_duplicate_definitions`).
+pub(crate) fn analyze_with_definitions<'m>(
+    doc: &Document,
+    source_map: Option<&'m SourceMap>,
+) -> (ProjectIndex, DefinitionSpans<'m>) {
     let mut index = ProjectIndex::default();
     let mut spans = DefinitionSpans::new(source_map);
     index.documents.insert(doc.path.clone());
@@ -103,8 +117,8 @@ pub(crate) fn analyze_with_sites(
             .equations
             .insert(label, EquationLocation::new(doc.path.clone(), number));
     }
-    let sites = spans.into_sites(doc);
-    (index, sites)
+    contest_duplicates(&spans.duplicates(), &doc.path, &mut index);
+    (index, spans)
 }
 
 /// Records the labels, `:name:`s and entity ids `nodes` define as `:ref:`
@@ -430,14 +444,17 @@ fn index_sectnum(options: &rinx_ast::SectnumOptions, doc_path: &str, index: &mut
 /// [`targets_and_titles_tests`] for the plain target/title/glossary walk,
 /// [`container_tests`] for what is written inside each kind of container,
 /// [`domain_object_tests`] for the scope-qualified domain-object keys,
-/// [`index_entry_tests`] for the `.. index::` directive, and
-/// [`definition_sites_tests`] for where each definition was written.
+/// [`index_entry_tests`] for the `.. index::` directive,
+/// [`definition_sites_tests`] for where each definition was written, and
+/// [`duplicate_definitions_tests`] for a name the document defines twice.
 #[cfg(test)]
 mod container_tests;
 #[cfg(test)]
 mod definition_sites_tests;
 #[cfg(test)]
 mod domain_object_tests;
+#[cfg(test)]
+mod duplicate_definitions_tests;
 #[cfg(test)]
 mod index_entry_tests;
 #[cfg(test)]

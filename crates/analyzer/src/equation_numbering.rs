@@ -24,8 +24,9 @@ use rinx_ast::{Directive, Document, Node, TargetName, walk_nodes};
 /// is theirs to write. Real Sphinx returns before numbering for exactly this
 /// case.
 ///
-/// A label used twice in one document yields two entries; the caller's map
-/// keeps the last, matching how every other duplicate target is resolved.
+/// A label used twice in one document yields two entries, each counted; the
+/// analysis then contests the label, so neither is numbered or referenced
+/// (`docs/decisions/039-duplicate-definitions.md`).
 pub(super) fn number_equations(doc: &Document) -> Vec<(TargetName, usize)> {
     let mut numbered = Vec::new();
     let mut counter = 0;
