@@ -236,6 +236,25 @@ pub(super) fn scan_patterns() -> impl Iterator<Item = (&'static Regex, &'static 
         .chain(std::iter::once((&*NAMED_ROLE_REGEX, "named_role")))
 }
 
+/// Whether a [`scan_patterns`] pattern may match text starting with `c`:
+/// every role and link starts with a colon or a backquote. Lets the scan
+/// skip asking each pattern where none can match.
+pub(super) const fn may_start_scan_pattern(c: char) -> bool {
+    matches!(c, ':' | '`')
+}
+
+/// Every [`scan_patterns`] pattern, in the same order, anchored at the
+/// start of the text it is matched against: what reads a role or link right
+/// where the scan resumed without searching on past it.
+pub(super) fn anchored_scan_patterns() -> &'static [Regex] {
+    static ANCHORED: LazyLock<Vec<Regex>> = LazyLock::new(|| {
+        scan_patterns()
+            .map(|(pattern, _)| Regex::new(&format!(r"\A(?:{})", pattern.as_str())).unwrap())
+            .collect()
+    });
+    &ANCHORED
+}
+
 /// The shape of a role name this scan can match: what [`NAMED_ROLE_REGEX`]
 /// captures, and so what a `.. role::` must name for its role to be usable.
 const ROLE_NAME: &str = "[a-zA-Z][a-zA-Z0-9_-]*";
@@ -448,5 +467,31 @@ mod tests {
         assert!(!is_fixed_role_name("red"));
         assert!(!is_fixed_role_name("subs"));
         assert!(!is_fixed_role_name("titles"));
+    }
+
+    #[test]
+    fn test_anchored_scan_patterns_match_only_at_the_start() {
+        // Given
+        let anchored = anchored_scan_patterns();
+        let (named, _) = scan_patterns().last().unwrap();
+
+        // When / Then — the catch-all role, last in both
+        assert_eq!(anchored.len(), scan_patterns().count());
+        assert!(named.is_match("a :x:`y`"));
+        assert!(!anchored.last().unwrap().is_match("a :x:`y`"));
+        assert_eq!(
+            anchored.last().unwrap().find(":x:`y` b").map(|m| m.end()),
+            Some(6)
+        );
+    }
+
+    #[test]
+    fn test_may_start_scan_pattern_holds_for_every_pattern() {
+        // Given / When / Then — each pattern starts with a literal it allows
+        for (pattern, kind) in scan_patterns() {
+            let first = pattern.as_str().chars().next().unwrap();
+            assert!(may_start_scan_pattern(first), "{kind}: {pattern}");
+        }
+        assert!(!may_start_scan_pattern('*'));
     }
 }

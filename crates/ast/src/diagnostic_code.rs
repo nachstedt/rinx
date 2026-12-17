@@ -468,6 +468,23 @@ diagnostic_codes! {
     /// yet, such as `:kbd:` or `:envvar:`, so the text is shown as written.
     /// The language server reports it as *Information* in a Sphinx project.
     InterpretedUnsupportedRole => "interpreted.unsupported-role",
+    /// A backquote opening interpreted text or a phrase reference that no
+    /// backquote closes, as in `` `foo ``; shown as written, and the text
+    /// after it is read as if it started there.
+    InterpretedUnclosed => "interpreted.unclosed",
+
+    // --- Emphasis, strong emphasis and inline literals -----------------------
+    /// A `*` opening emphasis that no `*` closes, as in `*foo`; shown as
+    /// written, and the text after it is read as if it started there.
+    EmphasisUnclosed => "emphasis.unclosed",
+    /// A `**` opening strong emphasis that no `**` closes, as in `**foo`;
+    /// shown as written, and the text after it is read as if it started
+    /// there.
+    StrongUnclosed => "strong.unclosed",
+    /// A ``` `` ``` opening an inline literal that no ``` `` ``` closes;
+    /// shown as written, and the text after it is read as if it started
+    /// there.
+    LiteralUnclosed => "literal.unclosed",
 
     // --- `:code:` and the roles derived from it -----------------------------
     /// A language with no grammar behind it, so the code was left
@@ -733,6 +750,10 @@ diagnostic_codes! {
     /// refuses this: a substitution may be referenced more than once, but a
     /// name must be unique.
     SubstitutionImageNameNotAllowed => "substitution.image-name-not-allowed",
+    /// A `|` opening a substitution reference that no `|` closes, as in
+    /// `|foo`; shown as written, and the text after it is read as if it
+    /// started there.
+    SubstitutionUnclosed => "substitution.unclosed",
 
     // --- Entities (project-declared types), reported by parse and index ----
     /// An option on an entity directive that its type declares as neither an

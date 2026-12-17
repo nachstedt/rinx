@@ -99,6 +99,7 @@ mod sectnum;
 mod source_map;
 mod spacing;
 mod span;
+mod start_string;
 mod substitution;
 mod suppression;
 mod syntax;
@@ -196,6 +197,7 @@ pub use sectnum::SectnumOptions;
 pub use source_map::{IgnoredRoleUse, SourceMap};
 pub use spacing::{InvalidSpacing, Spacing, SpacingKind, SpacingValue};
 pub use span::{FileId, Position, Span};
+pub use start_string::StartString;
 pub use substitution::{SubstitutionDefinition, SubstitutionKind, TrimSides};
 pub use suppression::{
     Reported, Suppression, SuppressionCodes, SuppressionSite, is_suppressed, retain_reportable,

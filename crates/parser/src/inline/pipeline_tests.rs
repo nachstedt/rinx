@@ -198,8 +198,9 @@ fn test_parse_reads_a_simple_reference_only_in_markup_context() {
 }
 #[test]
 fn test_parse_reads_a_simple_reference_right_after_other_markup() {
-    // Given — the context before the name is the text before the scan's
-    // position, here the closing `*` of emphasis: no delimiter
+    // Given — a delimiter after the emphasis, and an emphasis whose close
+    // a name follows, so it never closes: its start-string is refused, and
+    // the rest is read from there
     let input = "*a*/foo_ and *b*foo_";
 
     // When
@@ -216,7 +217,9 @@ fn test_parse_reads_a_simple_reference_right_after_other_markup() {
                 target: rinx_ast::HyperlinkTarget::Reference(rinx_ast::TargetName::new("foo")),
                 span: Some(at(1, 5, 9))
             },
-            InlineNode::Text(" and *b*foo_".to_string()),
+            InlineNode::Text(" and ".to_string()),
+            InlineNode::Text("*".to_string()),
+            InlineNode::Text("b*foo_".to_string()),
         ])
     );
 }
@@ -506,8 +509,17 @@ fn test_parse_paragraph_rejects_invalid_boundary_markup() {
         content: inlines, ..
     } = &doc.nodes[0]
     {
-        assert_eq!(inlines.len(), 1);
-        assert_eq!(inlines[0], InlineNode::Text("a*text* *text*b".to_string()));
+        // The second `*` opens, but nothing closes it: it is refused, as
+        // in docutils, and shown as written.
+        assert_eq!(
+            inlines,
+            &vec![
+                InlineNode::Text("a*text* ".to_string()),
+                InlineNode::Text("*".to_string()),
+                InlineNode::Text("text*b".to_string()),
+            ]
+        );
+        assert_eq!(doc.diagnostics.len(), 1);
     } else {
         panic!("Expected Paragraph node");
     }

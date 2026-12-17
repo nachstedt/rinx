@@ -775,6 +775,40 @@ A role docutils or Sphinx defines that this build does not implement yet, such
 as ``:kbd:`` or ``:envvar:``, so the text is shown as written. The language
 server reports it as *Information* in a Sphinx project.
 
+interpreted.unclosed
+~~~~~~~~~~~~~~~~~~~~
+
+A backquote opening interpreted text or a phrase reference that no backquote
+closes, as in ```foo``; shown as written, and the text after it is read as if
+it started there.
+
+emphasis
+--------
+
+emphasis.unclosed
+~~~~~~~~~~~~~~~~~
+
+A ``*`` opening emphasis that no ``*`` closes, as in ``*foo``; shown as
+written, and the text after it is read as if it started there.
+
+strong
+------
+
+strong.unclosed
+~~~~~~~~~~~~~~~
+
+A ``**`` opening strong emphasis that no ``**`` closes, as in ``**foo``; shown
+as written, and the text after it is read as if it started there.
+
+literal
+-------
+
+literal.unclosed
+~~~~~~~~~~~~~~~~
+
+A `````` opening an inline literal that no `````` closes; shown as written, and
+the text after it is read as if it started there.
+
 code-role
 ---------
 
@@ -1248,6 +1282,12 @@ substitution.image-name-not-allowed
 A ``:name:`` on an image inside a substitution definition. docutils refuses
 this: a substitution may be referenced more than once, but a name must be
 unique.
+
+substitution.unclosed
+~~~~~~~~~~~~~~~~~~~~~
+
+A ``|`` opening a substitution reference that no ``|`` closes, as in ``|foo``;
+shown as written, and the text after it is read as if it started there.
 
 entity
 ------

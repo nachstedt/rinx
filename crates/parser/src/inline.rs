@@ -3,7 +3,8 @@
 //!
 //! [`text`] drives the scan and owns the entry point; it consults
 //! [`regexes`] for what to look for, [`markup`] for emphasis/strong/literal
-//! spans, [`simple_reference`] for `name_` and `name__`, and [`dispatch`] to
+//! spans, [`simple_reference`] for `name_` and `name__`, keeping what each
+//! found ahead in [`scan_ahead`], and [`dispatch`] to
 //! build a node once something matches — which in
 //! turn hands the domain roles to [`roles`]. [`interpreted`] is text in
 //! backquotes with no role before it: it reads the role written after, or
@@ -30,6 +31,7 @@ mod markup;
 mod punctuation;
 mod regexes;
 mod roles;
+mod scan_ahead;
 mod simple_name;
 mod simple_reference;
 mod source_map;

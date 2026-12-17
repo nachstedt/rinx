@@ -9,12 +9,13 @@
 //! `:index:` entry its type cannot split, interpreted text with two roles or
 //! a role and a reference suffix, a role nothing gives a meaning — belongs
 //! at the role the author wrote. The refusal travels on the node as an
-//! [`InlineNode::RefusedRole`] until this pass reaches it.
+//! [`InlineNode::RefusedRole`] until this pass reaches it. So does a
+//! start-string of other inline markup that no end-string closes.
 
 use rinx_ast::{
     Diagnostic, DiagnosticCode, DiagnosticSubject, DocutilsPepNumber, DocutilsRfcNumber,
     IndexEntryType, InlineNode, Node, NumberFormat, NumberReferenceRefusal, Registry,
-    RegistryTarget, RoleRefusal, Span, for_each_inline_list_mut,
+    RegistryTarget, RoleRefusal, Span, StartString, for_each_inline_list_mut,
 };
 
 use crate::diagnostics::Diagnostics;
@@ -55,7 +56,8 @@ fn lowered(text: String, refusal: &RoleRefusal, span: Option<Span>) -> InlineNod
         | RoleRefusal::MultipleRoles
         | RoleRefusal::RoleAndReference
         | RoleRefusal::UnknownRole { .. }
-        | RoleRefusal::UnsupportedRole { .. } => InlineNode::Text(text),
+        | RoleRefusal::UnsupportedRole { .. }
+        | RoleRefusal::UnclosedStartString(_) => InlineNode::Text(text),
         RoleRefusal::IndexEntry { title, .. } => InlineNode::IndexReference {
             title: title.clone(),
             entries: Vec::new(),
@@ -128,7 +130,37 @@ fn refusal_diagnostic(text: &str, refusal: &RoleRefusal, span: Option<Span>) -> 
             span,
         )
         .about(DiagnosticSubject::Role(name.clone())),
+        RoleRefusal::UnclosedStartString(start_string) => Diagnostic::at(
+            unclosed_start_string_code(*start_string),
+            unclosed_start_string_message(*start_string),
+            span,
+        ),
     }
+}
+
+/// The code a start-string without an end-string is reported as: the
+/// construct it would have opened.
+const fn unclosed_start_string_code(start_string: StartString) -> DiagnosticCode {
+    match start_string {
+        StartString::Emphasis => DiagnosticCode::EmphasisUnclosed,
+        StartString::Strong => DiagnosticCode::StrongUnclosed,
+        StartString::Literal => DiagnosticCode::LiteralUnclosed,
+        StartString::Interpreted => DiagnosticCode::InterpretedUnclosed,
+        StartString::Substitution => DiagnosticCode::SubstitutionUnclosed,
+    }
+}
+
+/// docutils' "Inline … start-string without end-string." warning, naming the
+/// construct as docutils does, but in words rather than its node classes'.
+fn unclosed_start_string_message(start_string: StartString) -> String {
+    let construct = match start_string {
+        StartString::Emphasis => "emphasis",
+        StartString::Strong => "strong emphasis",
+        StartString::Literal => "literal",
+        StartString::Interpreted => "interpreted text or phrase reference",
+        StartString::Substitution => "substitution reference",
+    };
+    format!("inline {construct} start-string without end-string")
 }
 
 /// What an unknown role named `name` is reported as: docutils' wording, and,
@@ -614,5 +646,67 @@ mod tests {
                 "{entry_type:?}"
             );
         }
+    }
+
+    #[test]
+    fn test_reports_an_unclosed_start_string_and_shows_it_as_written() {
+        // Given
+        let at = Span::new(Position::new(1, 3), Position::new(1, 5));
+        let mut nodes = vec![Node::paragraph(vec![InlineNode::RefusedRole {
+            text: "**".to_string(),
+            refusal: RoleRefusal::UnclosedStartString(StartString::Strong),
+            span: Some(at),
+        }])];
+        let mut diagnostics = Diagnostics::default();
+
+        // When
+        report_refused_roles(&mut nodes, &mut diagnostics);
+
+        // Then
+        assert_eq!(
+            nodes,
+            vec![Node::paragraph(vec![InlineNode::Text("**".to_string())])]
+        );
+        let (entries, _, _) = diagnostics.into_parts();
+        assert_eq!(entries.len(), 1);
+        assert_eq!(entries[0].code, DiagnosticCode::StrongUnclosed);
+        assert_eq!(entries[0].span, Some(at));
+        assert_eq!(
+            entries[0].message,
+            "inline strong emphasis start-string without end-string"
+        );
+    }
+
+    #[test]
+    fn test_unclosed_start_string_code_names_each_construct() {
+        // Given / When / Then
+        for (start_string, code) in [
+            (StartString::Emphasis, DiagnosticCode::EmphasisUnclosed),
+            (StartString::Strong, DiagnosticCode::StrongUnclosed),
+            (StartString::Literal, DiagnosticCode::LiteralUnclosed),
+            (
+                StartString::Interpreted,
+                DiagnosticCode::InterpretedUnclosed,
+            ),
+            (
+                StartString::Substitution,
+                DiagnosticCode::SubstitutionUnclosed,
+            ),
+        ] {
+            assert_eq!(unclosed_start_string_code(start_string), code);
+        }
+    }
+
+    #[test]
+    fn test_unclosed_start_string_message_names_the_construct() {
+        // Given / When / Then
+        assert_eq!(
+            unclosed_start_string_message(StartString::Interpreted),
+            "inline interpreted text or phrase reference start-string without end-string"
+        );
+        assert_eq!(
+            unclosed_start_string_message(StartString::Substitution),
+            "inline substitution reference start-string without end-string"
+        );
     }
 }
