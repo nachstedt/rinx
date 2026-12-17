@@ -89,6 +89,9 @@ incompatible ways.
   are recognized only where docutils allows inline markup, so `x=foo_` stays
   text. Roles written after interpreted text and the language server's
   rename apply the same rule to names.
+- In a Jinja-templated document, a warning, hover or go-to-definition to the
+  right of a `{{ … }}` on the same line points at the column it was written
+  at, rather than being off by the length the substitution changed.
 
 ## [0.2.1] - 2026-12-14
 

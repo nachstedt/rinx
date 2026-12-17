@@ -15,6 +15,12 @@
 //! `'static`, and a build that declares its inputs up front wants the list
 //! anyway. It is also what makes a non-literal include name refusable by name.
 //!
+//! **Where does output text resume mid-line?** [`Scan::text_resumes`] lists,
+//! for every line, the columns right after a tag closes with more of the line
+//! still to come. A marker there tells the reader of the rendered text where
+//! that text was written, so a `{{ }}` whose value is shorter or longer than
+//! itself does not shift every column to its right.
+//!
 //! The scanner is not a Jinja parser and does not try to be. It tracks
 //! delimiters, quoted strings and `{% raw %}`, which is everything the two
 //! questions need.
@@ -35,6 +41,14 @@ pub(crate) struct IncludeRef {
 pub(crate) struct Scan {
     /// For each 0-based line, whether it begins inside an unclosed tag.
     pub(crate) line_starts_inside_tag: Vec<bool>,
+    /// For each 0-based line, the 0-based character columns at which output
+    /// text resumes after a tag closed on it, in order.
+    ///
+    /// A tag closing at the end of its line resumes nothing worth naming, and
+    /// one closing inside a `{% set name %}…{% endset %}` capture is left out
+    /// altogether: a marker there would become part of the captured value and
+    /// change what a comparison against it answers.
+    pub(crate) text_resumes: Vec<Vec<usize>>,
     /// Every template this one names, in the order written.
     pub(crate) includes: Vec<IncludeRef>,
 }
@@ -69,14 +83,19 @@ pub(crate) fn scan(text: &str) -> Result<Scan, TemplateError> {
         raw: false,
         tag: String::new(),
         tag_line: 1,
+        line_start: 0,
+        captures: 0,
         scan: Scan {
             line_starts_inside_tag: vec![false],
+            text_resumes: vec![Vec::new()],
             includes: Vec::new(),
         },
     };
     cursor.run()?;
     let mut scan = cursor.scan;
-    scan.line_starts_inside_tag.truncate(text.lines().count());
+    let lines = text.lines().count();
+    scan.line_starts_inside_tag.truncate(lines);
+    scan.text_resumes.truncate(lines);
     Ok(scan)
 }
 
@@ -90,6 +109,10 @@ struct Cursor<'a> {
     raw: bool,
     tag: String,
     tag_line: usize,
+    /// The index of the current line's first character.
+    line_start: usize,
+    /// How many `{% set name %}` captures the cursor is inside.
+    captures: usize,
     scan: Scan,
 }
 
@@ -99,10 +122,7 @@ impl Cursor<'_> {
         while let Some(&current) = self.chars.get(self.index) {
             if current == '\n' {
                 self.index += 1;
-                self.line += 1;
-                self.scan
-                    .line_starts_inside_tag
-                    .push(self.state.inside_tag());
+                self.start_line(self.state.inside_tag());
                 continue;
             }
             match self.state {
@@ -111,6 +131,15 @@ impl Cursor<'_> {
             }
         }
         Ok(())
+    }
+
+    /// Moves to the line beginning at the cursor, which the newline just
+    /// passed has left `inside_tag` or not.
+    fn start_line(&mut self, inside_tag: bool) {
+        self.line += 1;
+        self.line_start = self.index;
+        self.scan.line_starts_inside_tag.push(inside_tag);
+        self.scan.text_resumes.push(Vec::new());
     }
 
     /// One character of ordinary output text: the only thing that matters is a
@@ -188,8 +217,7 @@ impl Cursor<'_> {
         while let Some(&current) = self.chars.get(self.index) {
             self.index += 1;
             if current == '\n' {
-                self.line += 1;
-                self.scan.line_starts_inside_tag.push(true);
+                self.start_line(true);
                 continue;
             }
             self.tag.push(current);
@@ -210,9 +238,29 @@ impl Cursor<'_> {
     fn close_tag(&mut self) -> Result<(), TemplateError> {
         self.index += 2;
         let state = std::mem::replace(&mut self.state, State::Text);
-        if state != State::Block {
-            return Ok(());
+        if state == State::Block {
+            self.act_on_block_tag()?;
         }
+        self.record_text_resume();
+        Ok(())
+    }
+
+    /// Notes that output text resumes at the cursor, unless the line ends
+    /// here or the text is being captured into a value.
+    fn record_text_resume(&mut self) {
+        let line_continues = self.chars.get(self.index).is_some_and(|&next| next != '\n');
+        if !line_continues || self.captures > 0 {
+            return;
+        }
+        let column = self.index - self.line_start;
+        if let Some(resumes) = self.scan.text_resumes.last_mut() {
+            resumes.push(column);
+        }
+    }
+
+    /// Acts on a `{% %}` tag that just closed: `raw` blocks, value captures and
+    /// the names of other templates.
+    fn act_on_block_tag(&mut self) -> Result<(), TemplateError> {
         let tag = std::mem::take(&mut self.tag);
         let mut words = tag.split_whitespace();
         let keyword = words.next().unwrap_or_default();
@@ -224,7 +272,18 @@ impl Cursor<'_> {
             self.raw = false;
             return Ok(());
         }
-        if self.raw || !TEMPLATE_KEYWORDS.contains(&keyword) {
+        if self.raw {
+            return Ok(());
+        }
+        if keyword == "set" && !assigns(&tag) {
+            self.captures += 1;
+            return Ok(());
+        }
+        if keyword == "endset" {
+            self.captures = self.captures.saturating_sub(1);
+            return Ok(());
+        }
+        if !TEMPLATE_KEYWORDS.contains(&keyword) {
             return Ok(());
         }
         let rest = tag.trim().strip_prefix(keyword).unwrap_or_default().trim();
@@ -245,6 +304,24 @@ impl Cursor<'_> {
     fn refuse(&self, kind: TemplateErrorKind) -> TemplateError {
         TemplateError::in_document(kind, Some(self.line))
     }
+}
+
+/// Whether a `set` tag's text assigns with `=` outside a quoted string, as
+/// `{% set x = 1 %}` does, rather than opening a `{% set x %}` capture.
+fn assigns(tag: &str) -> bool {
+    let mut quote = None;
+    let mut escaped = false;
+    for current in tag.chars() {
+        match quote {
+            Some(_) if escaped => escaped = false,
+            Some(_) if current == '\\' => escaped = true,
+            Some(open) if current == open => quote = None,
+            None if matches!(current, '\'' | '"') => quote = Some(current),
+            None if current == '=' => return true,
+            Some(_) | None => {}
+        }
+    }
+    false
 }
 
 /// The contents of `text`'s leading quoted string, if it starts with one.
@@ -440,6 +517,68 @@ mod tests {
         assert_eq!(string_literal("page"), None);
         assert_eq!(string_literal("\"unterminated"), None);
         assert_eq!(string_literal(""), None);
+    }
+
+    #[test]
+    fn test_text_resuming_mid_line_after_any_tag_is_recorded_by_column() {
+        // Given
+        let text = "{{ a }} b {# c #}d\nplain\n{% if x %}e{% endif %}";
+
+        // When
+        let scan = scan(text).expect("scans");
+
+        // Then
+        assert_eq!(
+            scan.text_resumes,
+            vec![vec![7, 17], vec![], vec![10]],
+            "the last tag on line 3 closes at its end and is not recorded"
+        );
+    }
+
+    #[test]
+    fn test_a_tag_closing_at_the_end_of_its_line_resumes_nothing() {
+        // Given
+        let text = "intro {{ a }}\n{% include \"h.rst\" %}\n";
+
+        // When
+        let scan = scan(text).expect("scans");
+
+        // Then
+        assert_eq!(scan.text_resumes, vec![Vec::<usize>::new(), vec![]]);
+    }
+
+    #[test]
+    fn test_a_tag_spanning_lines_records_its_resume_on_the_line_it_closes() {
+        // Given
+        let text = "{{ a ~\n \"b\n\" }}after";
+
+        // When
+        let scan = scan(text).expect("scans");
+
+        // Then
+        assert_eq!(scan.text_resumes, vec![vec![], vec![], vec![4]]);
+    }
+
+    #[test]
+    fn test_text_inside_a_set_capture_records_no_resume() {
+        // Given
+        let text = "{% set x %}{{ a }}b{% endset %}c {% set y = 1 %}d";
+
+        // When
+        let scan = scan(text).expect("scans");
+
+        // Then only the text after the capture ends is recorded
+        assert_eq!(scan.text_resumes, vec![vec![31, 48]]);
+    }
+
+    #[test]
+    fn test_assigns_finds_an_equals_sign_outside_quotes_only() {
+        // Given / When / Then
+        assert!(assigns(" set x = 1 "));
+        assert!(assigns(" set x = \"a\" "));
+        assert!(!assigns(" set x "));
+        assert!(!assigns(" set x | replace(\"a\", \"=\") "));
+        assert!(!assigns(" set x | replace('\\'=', '') "));
     }
 
     #[test]

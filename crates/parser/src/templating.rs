@@ -14,7 +14,8 @@
 
 use rinx_ast::{Diagnostic, DiagnosticCode, FileId, Span};
 use rinx_template::{
-    LoadedTemplate, RenderedSource, TemplateError, TemplateErrorKind, TemplateLoader, render_source,
+    ColumnMap, LoadedTemplate, RenderedSource, TemplateError, TemplateErrorKind, TemplateLoader,
+    render_source,
 };
 
 use crate::context::ParseCtx;
@@ -29,7 +30,17 @@ pub(crate) struct WrittenLine {
     pub(crate) file: Option<FileId>,
 }
 
-/// Where every line of a rendered document was written.
+/// Where one character of the text being parsed was written.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct WrittenPoint {
+    /// The line, and the file it is in.
+    pub(crate) line: WrittenLine,
+    /// The 1-based column within that line.
+    pub(crate) column: u32,
+}
+
+/// Where every line of a rendered document was written, and on it every
+/// column.
 ///
 /// A `Vec` indexed by the rendered line rather than a range map: a Jinja pass
 /// can attribute consecutive rendered lines to arbitrarily distant source
@@ -37,24 +48,33 @@ pub(crate) struct WrittenLine {
 /// every span the parse builds.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct TemplateMap {
-    lines: Vec<WrittenLine>,
+    lines: Vec<(WrittenLine, ColumnMap)>,
 }
 
 impl TemplateMap {
-    /// Where the 1-based `rendered` line was written.
+    /// Where the 1-based `column` of the 1-based `rendered` line was written.
     ///
     /// A line past the end maps to itself in the document. That is
     /// unreachable for a position inside the text — the map has one entry per
     /// line of it — and is the honest answer for the one-past-the-end position
     /// a span at the very end of a document can name.
-    pub(crate) fn written_at(&self, rendered: u32) -> WrittenLine {
+    pub(crate) fn written_at(&self, rendered: u32, column: u32) -> WrittenPoint {
         let index = usize::try_from(rendered)
             .unwrap_or(usize::MAX)
             .wrapping_sub(1);
-        self.lines.get(index).copied().unwrap_or(WrittenLine {
-            line: rendered,
-            file: None,
-        })
+        let Some((line, columns)) = self.lines.get(index) else {
+            return WrittenPoint {
+                line: WrittenLine {
+                    line: rendered,
+                    file: None,
+                },
+                column,
+            };
+        };
+        WrittenPoint {
+            line: *line,
+            column: columns.written_column(column.saturating_sub(1)) + 1,
+        }
     }
 }
 
@@ -111,10 +131,13 @@ fn interned(rendered: RenderedSource, diagnostics: &mut Diagnostics) -> Template
         .collect();
     let lines = rendered
         .lines
-        .iter()
-        .map(|line| WrittenLine {
-            line: line.line,
-            file: line.template.and_then(|index| files.get(index).copied()),
+        .into_iter()
+        .map(|line| {
+            let written = WrittenLine {
+                line: line.line,
+                file: line.template.and_then(|index| files.get(index).copied()),
+            };
+            (written, line.columns)
         })
         .collect();
     TemplatedSource {
@@ -318,6 +341,25 @@ mod tests {
     }
 
     #[test]
+    fn test_a_diagnostic_right_of_a_substitution_names_the_column_it_was_written_at() {
+        // Given a reference written after a `{{ }}` that renders shorter
+        let rst = "{{ release }} see |missing|\n";
+
+        // When
+        let document = parse_templated(&[], rst);
+
+        // Then it is reported at column 19 of the line as written, not at
+        // column 10 of the rendered `3.14 see |missing|`
+        let span = document.diagnostics[0].span.expect("positioned");
+        assert_eq!(
+            document.diagnostics[0].code,
+            DiagnosticCode::SubstitutionUndefined
+        );
+        assert_eq!((span.start.line, span.start.column), (1, 19));
+        assert_eq!((span.end.line, span.end.column), (1, 28));
+    }
+
+    #[test]
     fn test_a_diagnostic_inside_a_template_names_that_template() {
         // Given
         let rst = "{% include \"header.rst\" %}\n\nBody\n";
@@ -382,30 +424,55 @@ mod tests {
     }
 
     #[test]
-    fn test_written_at_falls_back_to_the_line_itself_past_the_end() {
+    fn test_written_at_falls_back_to_the_point_itself_past_the_end() {
         // Given
+        let written = WrittenLine {
+            line: 9,
+            file: None,
+        };
         let map = TemplateMap {
-            lines: vec![WrittenLine {
-                line: 9,
-                file: None,
-            }],
+            lines: vec![(written, ColumnMap::IDENTITY)],
         };
 
         // When / Then
         assert_eq!(
-            map.written_at(1),
-            WrittenLine {
-                line: 9,
-                file: None
+            map.written_at(1, 3),
+            WrittenPoint {
+                line: written,
+                column: 3
             }
         );
         assert_eq!(
-            map.written_at(4),
-            WrittenLine {
-                line: 4,
-                file: None
+            map.written_at(4, 2),
+            WrittenPoint {
+                line: WrittenLine {
+                    line: 4,
+                    file: None
+                },
+                column: 2
             },
             "a position past the text maps to itself"
         );
+    }
+
+    #[test]
+    fn test_written_at_maps_a_column_through_the_lines_column_map() {
+        // Given a rendered map of `{{ name }} see |missing|` with `name` = `x`
+        let loader = FakeFiles::with(&[]);
+        let context = [("name".to_string(), "x".to_string())];
+        let rendered = render_source(
+            "{{ name }} see |missing|\n",
+            &ParseFileTemplates(&ParseCtx::new(Domain::Py, &loader)),
+            &context,
+        )
+        .expect("renders");
+        let map = interned(rendered, &mut Diagnostics::default()).map;
+
+        // When
+        let point = map.written_at(1, 7);
+
+        // Then
+        assert_eq!(point.column, 16);
+        assert_eq!(point.line.line, 1);
     }
 }
