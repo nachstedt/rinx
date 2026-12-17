@@ -21,8 +21,8 @@ use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unk
 use crate::directives::option_value::{Classes, NonEmptyText, Percentage};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, Directive, ImageAlign, LengthOrPercentage, Named, TargetName, Uml,
-    UmlSource,
+    Diagnostic, DiagnosticCode, Directive, ImageAlign, LengthOrPercentage, Named, Span, TargetName,
+    Uml, UmlSource,
 };
 
 use crate::context::ParseCtx;
@@ -123,18 +123,16 @@ pub(super) fn parse_uml(
     let ctx = &invocation.ctx;
     let option_lines = &invocation.options;
     let content = invocation.content();
+    let template_lines = without_trailing_blank_lines(&content.lines);
 
     let mut uml = Uml {
         span: invocation.span,
-        template_span: content
-            .lines
-            .first()
-            .and_then(|first| content.ctx.line_span(0, first)),
+        template_line_spans: written_line_spans(template_lines, &content.ctx),
         // Whatever the spelling, a diagram written inside an entity records
         // the one it sits in: the expander needs it, and this is the only
         // phase that still knows it.
         entity: ctx.enclosing_entity_id.cloned(),
-        ..Uml::new(source, join_template_lines(&content.lines))
+        ..Uml::new(source, template_lines.join("\n"))
     };
 
     read_options(&mut uml, option_lines, diagnostics, ctx);
@@ -145,19 +143,33 @@ pub(super) fn parse_uml(
     Directive::Uml(Box::new(uml))
 }
 
-/// Joins the directive's content back into the text `PlantUML` will read.
+/// The directive's content lines that make up the template `PlantUML` will
+/// read.
 ///
 /// Kept verbatim, blank lines and all: this is a template whose whitespace is
 /// significant to both `PlantUML` and the Jinja expansion, and it is the text a
 /// `:debug:` shows the author. Trailing blank lines go, because
 /// `collect_directive_body` includes the separator before whatever follows the
 /// directive and a diagram must not hash differently for it.
-fn join_template_lines(lines: &[String]) -> String {
+fn without_trailing_blank_lines(lines: &[String]) -> &[String] {
     let end = lines
         .iter()
         .rposition(|line| !line.trim().is_empty())
         .map_or(0, |last| last + 1);
-    lines[..end].join("\n")
+    &lines[..end]
+}
+
+/// Where each of `lines` was written, measured through `ctx` line by line —
+/// so through a `jinja = True` document's template map, which may place
+/// consecutive lines far apart or in another file. Empty when the parse is
+/// positionless: a partial list would pair template lines with wrong spans.
+fn written_line_spans(lines: &[String], ctx: &ParseCtx<'_>) -> Vec<Span> {
+    lines
+        .iter()
+        .enumerate()
+        .map(|(index, line)| ctx.line_span(index, line))
+        .collect::<Option<Vec<_>>>()
+        .unwrap_or_default()
 }
 
 /// Reads a diagram's options: the templated spellings' own, or the plain
@@ -591,21 +603,25 @@ mod tests {
     }
 
     #[test]
-    fn test_the_template_span_is_the_first_template_line() {
+    fn test_each_template_line_records_where_it_was_written() {
         // Given — the body starts two lines below the marker
-        let input = "Intro.\n\n.. plantuml::\n\n   A -> B\n   B -> C\n";
+        let input = "Intro.\n\n.. plantuml::\n\n   A -> B\n   B -> Cee\n";
 
         // When
         let (uml, _) = parse_document(input);
 
-        // Then — line 5, from the template's own indentation to its end
-        let span = uml.template_span.expect("the template has a position");
-        assert_eq!((span.start.line, span.start.column), (5, 4));
-        assert_eq!((span.end.line, span.end.column), (5, 10));
+        // Then — lines 5 and 6, each from the template's own indentation to
+        // that line's end
+        let spans: Vec<_> = uml
+            .template_line_spans
+            .iter()
+            .map(|span| (span.start.line, span.start.column, span.end.column))
+            .collect();
+        assert_eq!(spans, vec![(5, 4, 10), (6, 4, 12)]);
     }
 
     #[test]
-    fn test_the_template_span_skips_the_option_block_and_the_blank_line_after_it() {
+    fn test_the_template_line_spans_skip_the_option_block_and_the_blank_line_after_it() {
         // Given
         let input = ".. needuml::\n   :debug:\n   :caption: Flow\n\n   {{ uml(\"x\") }}\n";
 
@@ -613,13 +629,26 @@ mod tests {
         let (uml, _) = parse_document(input);
 
         // Then
-        let span = uml.template_span.expect("the template has a position");
-        assert_eq!(span.start.line, 5);
+        assert_eq!(uml.template_line_spans.len(), 1);
+        assert_eq!(uml.template_line_spans[0].start.line, 5);
         assert_eq!(uml.template.lines().next(), Some("{{ uml(\"x\") }}"));
     }
 
     #[test]
-    fn test_a_diagram_with_no_template_has_no_template_span() {
+    fn test_the_template_line_spans_leave_out_the_trailing_blank_lines() {
+        // Given — a blank line separates the diagram from the paragraph
+        let input = ".. plantuml::\n\n   A -> B\n\n   B -> C\n\nAfter.\n";
+
+        // When
+        let (uml, _) = parse_document(input);
+
+        // Then — one span per template line, the inner blank one included
+        assert_eq!(uml.template, "A -> B\n\nB -> C");
+        assert_eq!(uml.template_line_spans.len(), 3);
+    }
+
+    #[test]
+    fn test_a_diagram_with_no_template_has_no_template_line_spans() {
         // Given
         let input = ".. plantuml::\n   :debug:\n";
 
@@ -627,7 +656,40 @@ mod tests {
         let (uml, _) = parse_document(input);
 
         // Then
-        assert_eq!(uml.template_span, None);
+        assert!(uml.template_line_spans.is_empty());
+    }
+
+    #[test]
+    fn test_without_trailing_blank_lines_keeps_inner_blank_lines() {
+        // Given
+        let lines = [
+            "A".to_string(),
+            String::new(),
+            "B".to_string(),
+            "  ".to_string(),
+        ];
+
+        // When / Then
+        assert_eq!(without_trailing_blank_lines(&lines), &lines[..3]);
+    }
+
+    #[test]
+    fn test_without_trailing_blank_lines_of_only_blank_lines_is_empty() {
+        // Given
+        let lines = [String::new(), " ".to_string()];
+
+        // When / Then
+        assert!(without_trailing_blank_lines(&lines).is_empty());
+    }
+
+    #[test]
+    fn test_written_line_spans_is_empty_for_a_positionless_parse() {
+        // Given — generated content, which has no source line
+        let loader = crate::context::RejectParseFiles;
+        let ctx = ParseCtx::new(rinx_ast::Domain::Py, &loader).synthetic();
+
+        // When / Then
+        assert!(written_line_spans(&["A -> B".to_string()], &ctx).is_empty());
     }
 
     #[test]

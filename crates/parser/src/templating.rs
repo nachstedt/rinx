@@ -424,6 +424,48 @@ mod tests {
     }
 
     #[test]
+    fn test_each_line_of_a_diagram_template_names_where_it_was_written() {
+        // Given a diagram body an `{% include %}` renders a line into, so the
+        // template's lines are no longer consecutive lines of one file
+        let rst = ".. needuml::\n\n   A -> B\n{% include \"frag.puml\" %}\n   C -> D\n";
+        let fragment = "   X -> Y\n   Y -> Z";
+
+        // When
+        let document = parse_templated(&[("frag.puml", fragment)], rst);
+
+        // Then
+        let Some(Node::Directive {
+            directive: rinx_ast::Directive::Uml(uml),
+            ..
+        }) = document.nodes.first()
+        else {
+            panic!("a diagram: {:?}", document.nodes);
+        };
+        assert_eq!(uml.template, "A -> B\nX -> Y\nY -> Z\nC -> D");
+        let written: Vec<_> = uml
+            .template_line_spans
+            .iter()
+            .map(|span| {
+                (
+                    document.span_path(Some(*span)),
+                    span.start.line,
+                    span.start.column,
+                    span.end.column,
+                )
+            })
+            .collect();
+        assert_eq!(
+            written,
+            vec![
+                (Some("guide.rst"), 3, 4, 10),
+                (Some("frag.puml"), 1, 4, 10),
+                (Some("frag.puml"), 2, 4, 10),
+                (Some("guide.rst"), 5, 4, 10),
+            ]
+        );
+    }
+
+    #[test]
     fn test_written_at_falls_back_to_the_point_itself_past_the_end() {
         // Given
         let written = WrittenLine {
