@@ -7,7 +7,10 @@ use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::headings::Adornment;
 use crate::indent::{indent_width, strip_indent};
-use rinx_ast::{Node, OptionArgument, OptionArgumentDelimiter, OptionListItem, OptionSpec};
+use rinx_ast::{
+    Diagnostic, DiagnosticCode, Node, OptionArgument, OptionArgumentDelimiter, OptionListItem,
+    OptionSpec,
+};
 
 /// The docutils `option_marker` transition pattern (`parsers/rst/states.py`),
 /// ported character-for-character from its `pats` fragments:
@@ -159,6 +162,73 @@ fn parse_one_option_spec(spec: &str) -> Option<OptionSpec> {
     }
 }
 
+/// One option-list item's description: its lines, dedented, and where they
+/// were written.
+#[derive(Debug, PartialEq, Eq)]
+struct Description {
+    /// The description's lines, each dedented, with no trailing blank line.
+    lines: Vec<String>,
+    /// Index of the description's first line in the list's lines.
+    first_line: usize,
+    /// The column the first line starts at, when it shares the marker's line
+    /// and so sits apart from the lines below it.
+    first_line_column: Option<usize>,
+    /// How many characters were stripped from every line but a hanging first.
+    indent: usize,
+    /// Index of the first line after the item, blank lines it ends with
+    /// included.
+    end: usize,
+}
+
+/// Collects the description of the item whose marker sits on `lines[marker]`,
+/// as docutils' `get_first_known_indented` does: the text after the gap at
+/// `gap_end` (`None` when nothing follows the marker), then every following
+/// line that is blank or indented past `item_indent`, dedented by the least
+/// indent among them. A description starting below its marker skips the blank
+/// lines above it; with no text at all, the line is not an item (`None`).
+fn collect_description(
+    lines: &[&str],
+    marker: usize,
+    item_indent: usize,
+    gap_end: Option<usize>,
+) -> Option<Description> {
+    let end = (marker + 1..lines.len())
+        .find(|&at| {
+            let line = lines[at].trim_end();
+            !line.trim().is_empty() && indent_width(line) <= item_indent
+        })
+        .unwrap_or(lines.len());
+    let indent = lines[marker + 1..end]
+        .iter()
+        .filter(|line| !line.trim().is_empty())
+        .map(|line| indent_width(line))
+        .min();
+    let dedent = |line: &&str| strip_indent(line.trim_end(), indent.unwrap_or(0)).to_string();
+
+    let (first_line, mut description_lines) = if let Some(column) = gap_end {
+        let first = strip_indent(lines[marker].trim_end(), column).to_string();
+        let rest = lines[marker + 1..end].iter().map(dedent);
+        (
+            marker,
+            std::iter::once(first).chain(rest).collect::<Vec<_>>(),
+        )
+    } else {
+        let first = (marker + 1..end).find(|&at| !lines[at].trim().is_empty())?;
+        (first, lines[first..end].iter().map(dedent).collect())
+    };
+    while description_lines.last().is_some_and(String::is_empty) {
+        description_lines.pop();
+    }
+
+    Some(Description {
+        lines: description_lines,
+        first_line,
+        first_line_column: gap_end,
+        indent: indent.or(gap_end).unwrap_or(0),
+        end,
+    })
+}
+
 pub(super) fn try_parse_option_list(
     lines: &[&str],
     start_i: usize,
@@ -186,388 +256,44 @@ pub(super) fn try_parse_option_list(
             Some(_) => break,
         }
 
-        // Where the description's first line sits in the *original*
-        // document, for position rebasing: the marker's own line for Case A
-        // (content follows the gap on the same line), or the next line for
-        // Case B (content starts on its own, more-indented, line) — mirrors
-        // `bullet_list`'s `item_start` and `definition_list`'s
-        // `definition_start` respectively.
-        let item_start = i;
-        let description_start_line;
-        let body_indent;
-        let mut body_lines: Vec<String> = Vec::new();
+        let Some(description) = collect_description(lines, i, item_indent, same_line_desc_col)
+        else {
+            break;
+        };
 
-        if let Some(col) = same_line_desc_col {
-            description_start_line = i;
-            body_indent = col;
-            let first_line = if line.chars().count() > col {
-                strip_indent(line, col).to_string()
-            } else {
-                String::new()
-            };
-            body_lines.push(first_line);
-            i += 1;
-        } else {
-            let Some(next_line) = lines.get(i + 1) else {
-                break;
-            };
-            let next_line_trimmed = next_line.trim_end();
-            if next_line_trimmed.trim().is_empty() {
-                break;
-            }
-            let next_indent = indent_width(next_line_trimmed);
-            if next_indent <= item_indent {
-                break;
-            }
-            description_start_line = i + 1;
-            body_indent = next_indent;
-            i += 1;
+        let body_refs: Vec<&str> = description.lines.iter().map(String::as_str).collect();
+        let item_ctx = match description.first_line_column {
+            Some(column) => ctx.hanging(description.first_line, column, description.indent),
+            None => ctx.nested(description.first_line, description.indent),
         }
-
-        while i < lines.len() {
-            let next_line = lines[i].trim_end();
-            if next_line.trim().is_empty() {
-                body_lines.push(String::new());
-                i += 1;
-                continue;
-            }
-
-            let next_indent = indent_width(next_line);
-            if next_indent >= body_indent {
-                body_lines.push(strip_indent(next_line, body_indent).to_string());
-                i += 1;
-            } else {
-                break;
-            }
-        }
-
-        while body_lines.last().is_some_and(String::is_empty) {
-            body_lines.pop();
-        }
-
-        let body_refs: Vec<&str> = body_lines.iter().map(String::as_str).collect();
-        let item_ctx = ctx
-            .nested(description_start_line, body_indent)
-            .without_section_titles();
-        let description = parse_blocks(&body_refs, adornment_order, diagnostics, &item_ctx);
+        .without_section_titles();
+        let parsed = parse_blocks(&body_refs, adornment_order, diagnostics, &item_ctx);
 
         items.push(OptionListItem {
             options,
-            description,
-            block: ctx.record_block_lines(written_extent(lines, item_start, i - item_start, ctx)),
+            description: parsed,
+            block: ctx.record_block_lines(written_extent(lines, i, description.end - i, ctx)),
         });
+        i = description.end;
     }
 
     if items.is_empty() {
-        None
-    } else {
-        Some((i - start_i, Node::OptionList { items }))
+        return None;
     }
+    if i < lines.len() && !lines[i - 1].trim().is_empty() {
+        diagnostics.push(Diagnostic::at(
+            DiagnosticCode::ListOptionNoBlankLine,
+            "Option list ends without a blank line; unexpected unindent.",
+            // The last line the list consumed: the unindent is what follows it.
+            ctx.line_span(i - 1, lines[i - 1]),
+        ));
+    }
+    Some((i - start_i, Node::OptionList { items }))
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::parse_document;
-    use rinx_ast::InlineNode;
-
-    #[test]
-    fn test_detect_option_marker_rejects_a_bullet_item() {
-        // Given / When / Then — "- text" has a space right after the bullet
-        // char, so it is not a valid short option (no alphanumeric follows).
-        assert!(detect_option_marker("- text").is_none());
-    }
-
-    #[test]
-    fn test_detect_option_marker_rejects_a_plain_paragraph() {
-        // Given / When / Then
-        assert!(detect_option_marker("Just a sentence.").is_none());
-    }
-
-    #[test]
-    fn test_parse_option_list_single_short_flag_no_argument() {
-        // Given
-        let input = "-h  Show this help message.";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        assert_eq!(doc.nodes.len(), 1);
-        if let Node::OptionList { items } = &doc.nodes[0] {
-            assert_eq!(items.len(), 1);
-            assert_eq!(items[0].options.len(), 1);
-            assert_eq!(items[0].options[0].flag, "-h");
-            assert!(items[0].options[0].argument.is_none());
-            if let Node::Paragraph {
-                content: inlines, ..
-            } = &items[0].description[0]
-            {
-                assert_eq!(
-                    inlines[0],
-                    InlineNode::Text("Show this help message.".to_string())
-                );
-            } else {
-                panic!("Expected Paragraph, got {:?}", items[0].description[0]);
-            }
-        } else {
-            panic!("Expected OptionList, got {:?}", doc.nodes[0]);
-        }
-    }
-
-    #[test]
-    fn test_parse_option_list_multiple_synonyms_comma_separated() {
-        // Given
-        let input = "-v, --verbose  Increase verbosity.";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        if let Node::OptionList { items } = &doc.nodes[0] {
-            assert_eq!(items[0].options.len(), 2);
-            assert_eq!(items[0].options[0].flag, "-v");
-            assert_eq!(items[0].options[1].flag, "--verbose");
-        } else {
-            panic!("Expected OptionList, got {:?}", doc.nodes[0]);
-        }
-    }
-
-    #[test]
-    fn test_parse_option_list_space_delimited_argument() {
-        // Given
-        let input = "-o FILE  Write output to FILE.";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        if let Node::OptionList { items } = &doc.nodes[0] {
-            let arg = items[0].options[0]
-                .argument
-                .as_ref()
-                .expect("expected an argument");
-            assert_eq!(arg.text, "FILE");
-            assert_eq!(arg.delimiter, OptionArgumentDelimiter::Space);
-        } else {
-            panic!("Expected OptionList, got {:?}", doc.nodes[0]);
-        }
-    }
-
-    #[test]
-    fn test_parse_option_list_equals_delimited_argument() {
-        // Given
-        let input = "--output=FILE  Write output to FILE.";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        if let Node::OptionList { items } = &doc.nodes[0] {
-            let arg = items[0].options[0]
-                .argument
-                .as_ref()
-                .expect("expected an argument");
-            assert_eq!(items[0].options[0].flag, "--output");
-            assert_eq!(arg.text, "FILE");
-            assert_eq!(arg.delimiter, OptionArgumentDelimiter::Equals);
-        } else {
-            panic!("Expected OptionList, got {:?}", doc.nodes[0]);
-        }
-    }
-
-    #[test]
-    fn test_parse_option_list_adjacent_short_argument() {
-        // Given
-        let input = "-oFILE  Write output to FILE.";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        if let Node::OptionList { items } = &doc.nodes[0] {
-            assert_eq!(items[0].options[0].flag, "-o");
-            let arg = items[0].options[0]
-                .argument
-                .as_ref()
-                .expect("expected an argument");
-            assert_eq!(arg.text, "FILE");
-            assert_eq!(arg.delimiter, OptionArgumentDelimiter::Adjacent);
-        } else {
-            panic!("Expected OptionList, got {:?}", doc.nodes[0]);
-        }
-    }
-
-    #[test]
-    fn test_parse_option_list_bracketed_argument_with_embedded_space() {
-        // Given
-        let input = "-o <value1 value2>  A bracketed placeholder.";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        if let Node::OptionList { items } = &doc.nodes[0] {
-            let arg = items[0].options[0]
-                .argument
-                .as_ref()
-                .expect("expected an argument");
-            assert_eq!(arg.text, "<value1 value2>");
-        } else {
-            panic!("Expected OptionList, got {:?}", doc.nodes[0]);
-        }
-    }
-
-    #[test]
-    fn test_parse_option_list_dos_and_plus_markers() {
-        // Given
-        let input = "/Wall  Enable all warnings.\n+x  Old GNU-style option.";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        if let Node::OptionList { items } = &doc.nodes[0] {
-            assert_eq!(items.len(), 2);
-            assert_eq!(items[0].options[0].flag, "/Wall");
-            assert_eq!(items[1].options[0].flag, "+x");
-        } else {
-            panic!("Expected OptionList, got {:?}", doc.nodes[0]);
-        }
-    }
-
-    #[test]
-    fn test_parse_option_list_description_starts_on_next_line() {
-        // Given — no text follows the marker on its own line.
-        let input = "--long\n    A long option whose description starts below.";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        if let Node::OptionList { items } = &doc.nodes[0] {
-            assert_eq!(items.len(), 1);
-            if let Node::Paragraph {
-                content: inlines, ..
-            } = &items[0].description[0]
-            {
-                assert_eq!(
-                    inlines[0],
-                    InlineNode::Text("A long option whose description starts below.".to_string())
-                );
-            } else {
-                panic!("Expected Paragraph, got {:?}", items[0].description[0]);
-            }
-        } else {
-            panic!("Expected OptionList, got {:?}", doc.nodes[0]);
-        }
-    }
-
-    #[test]
-    fn test_parse_option_list_multi_line_description_continuation() {
-        // Given — a same-line description that wraps onto a further,
-        // aligned line.
-        let input = "-o FILE  Write output to FILE,\n         overwriting any existing file.";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        if let Node::OptionList { items } = &doc.nodes[0] {
-            assert_eq!(items.len(), 1);
-            if let Node::Paragraph {
-                content: inlines, ..
-            } = &items[0].description[0]
-            {
-                assert_eq!(
-                    inlines[0],
-                    InlineNode::Text(
-                        "Write output to FILE,\noverwriting any existing file.".to_string()
-                    )
-                );
-            } else {
-                panic!("Expected Paragraph, got {:?}", items[0].description[0]);
-            }
-        } else {
-            panic!("Expected OptionList, got {:?}", doc.nodes[0]);
-        }
-    }
-
-    #[test]
-    fn test_parse_option_list_multi_paragraph_description() {
-        // Given
-        let input = "--long  Para 1.\n\n        Para 2.";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        if let Node::OptionList { items } = &doc.nodes[0] {
-            assert_eq!(items.len(), 1);
-            assert_eq!(items[0].description.len(), 2);
-            assert!(matches!(items[0].description[0], Node::Paragraph { .. }));
-            assert!(matches!(items[0].description[1], Node::Paragraph { .. }));
-        } else {
-            panic!("Expected OptionList, got {:?}", doc.nodes[0]);
-        }
-    }
-
-    #[test]
-    fn test_parse_option_list_consecutive_items_without_blank_line() {
-        // Given — blank lines between entries are optional.
-        let input = "-h  Show help.\n-v  Show version.";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        assert_eq!(doc.nodes.len(), 1);
-        if let Node::OptionList { items } = &doc.nodes[0] {
-            assert_eq!(items.len(), 2);
-            assert_eq!(items[0].options[0].flag, "-h");
-            assert_eq!(items[1].options[0].flag, "-v");
-        } else {
-            panic!("Expected OptionList, got {:?}", doc.nodes[0]);
-        }
-    }
-
-    #[test]
-    fn test_parse_option_list_ends_before_dedented_paragraph() {
-        // Given
-        let input = "-h  Show help.\n\nNot part of the list.";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        assert_eq!(doc.nodes.len(), 2);
-        assert!(matches!(doc.nodes[0], Node::OptionList { .. }));
-        assert!(matches!(doc.nodes[1], Node::Paragraph { .. }));
-    }
-
-    #[test]
-    fn test_parse_option_list_does_not_fire_on_plain_paragraph() {
-        // Given — two ordinary lines, neither shaped like an option marker.
-        let input = "Line one\nLine two";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        assert_eq!(doc.nodes.len(), 1);
-        assert!(matches!(doc.nodes[0], Node::Paragraph { .. }));
-    }
-
-    #[test]
-    fn test_parse_option_list_does_not_misdetect_a_real_bullet_item() {
-        // Given — a genuine bullet list, which must still parse as one.
-        let input = "- Item 1\n- Item 2";
-
-        // When
-        let doc = parse_document("test.rst", input);
-
-        // Then
-        assert_eq!(doc.nodes.len(), 1);
-        assert!(matches!(doc.nodes[0], Node::BulletList { .. }));
-    }
-}
+mod description_tests;
+#[cfg(test)]
+mod end_tests;
+#[cfg(test)]
+mod marker_tests;

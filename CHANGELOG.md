@@ -11,8 +11,8 @@ incompatible ways.
 
 ### Added
 
-- `list.bullet-no-blank-line` warns when a bullet list ends without a blank
-  line, as docutils does.
+- `list.bullet-no-blank-line` and `list.option-no-blank-line` warn when a
+  bullet or option list ends without a blank line, as docutils does.
 - Quoted literal blocks: unindented lines after a `::` that all start with
   the same punctuation character, such as `>`, are a literal block, as in
   docutils.
@@ -35,6 +35,9 @@ incompatible ways.
 
 ### Fixed
 
+- An option's description continues on lines indented less, or more, than
+  the text after its option, and may start below a blank line, as in
+  docutils; such lines no longer end the option list.
 - The language server places a code block's `:name:` label on its
   `.. code-block::` line rather than its first line of code: go to
   definition lands there, find references lists it as the declaration, and

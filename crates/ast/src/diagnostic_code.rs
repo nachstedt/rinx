@@ -268,6 +268,10 @@ diagnostic_codes! {
     /// An enumerated list ended by a less-indented line directly after it, with no
     /// blank line in between.
     ListEnumeratedNoBlankLine => "list.enumerated-no-blank-line",
+    /// An option list ended by a less-indented line directly after it, with no
+    /// blank line in between, such as `-a  Description` directly over a
+    /// paragraph.
+    ListOptionNoBlankLine => "list.option-no-blank-line",
 
     // --- Literal blocks ------------------------------------------------------
     /// A paragraph ending in `::` followed by neither an indented nor a quoted
