@@ -127,3 +127,27 @@ fn test_an_unusable_scale_is_reported_under_the_callers_code() {
     // Then
     assert_eq!(reported[0].code, DiagnosticCode::EntityBarUnusableScale);
 }
+
+#[test]
+fn test_align_offers_only_the_values_it_reads() {
+    // Given
+    let spec = <ChartFigureOption as crate::directives::options::DirectiveOptions>::OWN
+        .iter()
+        .find(|option| option.name == "align")
+        .expect("an :align: row");
+    let crate::directives::spec::OptionValue::Choice(choices) = spec.value else {
+        panic!("a choice");
+    };
+
+    // When
+    let offered = choices();
+
+    // Then — a chart is a block, which docutils aligns horizontally only
+    assert_eq!(offered, ["left", "center", "right"]);
+    for value in offered {
+        let line = option("align", value);
+        let (read, _) =
+            run(|d, ctx| read_figure_option(&ChartFigureOption::Align, &line, OWNER, d, ctx));
+        assert!(read.is_some(), "{value}");
+    }
+}

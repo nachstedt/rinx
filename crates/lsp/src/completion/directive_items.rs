@@ -25,7 +25,7 @@ use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
 use rinx_parser::{
     DirectiveSpec, EntitySpec, OptionSpec, OptionSupport, OptionValue, directive_spec,
-    directive_specs, domain_directive_specs,
+    directive_specs, domain_directive_specs, substitution_directive_spec,
 };
 
 use super::directive_context::{
@@ -181,13 +181,17 @@ fn with_value_option<R>(
     Some(answer(field.option, &field.target_types))
 }
 
-/// The spec of the directive written as `directive`: a built-in's, a domain
-/// object's or scope directive's, or an entity type's.
+/// The spec of the directive written as `directive`: a substitution
+/// definition's inner directive's, a built-in's, a domain object's or scope
+/// directive's, or an entity type's.
 fn resolve<'s>(
     directive: &WrittenDirective,
     vocabulary: &DirectiveVocabulary<'_>,
     entity_specs: &'s [EntitySpec<'s>],
 ) -> Option<DirectiveSpec<'s>> {
+    if directive.in_substitution {
+        return substitution_directive_spec(&directive.name).copied();
+    }
     directive_spec(&directive.name, vocabulary.domain)
         .copied()
         .or_else(|| {
@@ -596,6 +600,7 @@ mod tests {
             directive: WrittenDirective {
                 name: directive.to_string(),
                 argument: argument.to_string(),
+                in_substitution: false,
             },
             mode,
             typed: String::new(),
@@ -615,6 +620,7 @@ mod tests {
             directive: WrittenDirective {
                 name: directive.to_string(),
                 argument: "REQ_1".to_string(),
+                in_substitution: false,
             },
             option: option.to_string(),
             value: value.to_string(),
@@ -935,6 +941,35 @@ mod tests {
         };
         assert_eq!(edit.range.start.character, 10);
         assert_eq!(edit.range.end.character, 12);
+    }
+
+    #[test]
+    fn test_value_items_of_a_block_picture_s_align_are_the_horizontal_three() {
+        for directive in ["image", "figure"] {
+            // When
+            let labels = labels(&value_context(directive, "align", "", 0));
+
+            // Then — docutils refuses the vertical three outside a substitution
+            assert_eq!(labels, ["left", "center", "right"], "{directive}");
+        }
+    }
+
+    #[test]
+    fn test_value_items_of_a_substitution_image_s_align_are_all_six() {
+        // Given
+        let DirectiveContext::Value(mut context) = value_context("image", "align", "", 0) else {
+            panic!("a value context");
+        };
+        context.directive.in_substitution = true;
+
+        // When
+        let labels = labels(&DirectiveContext::Value(context));
+
+        // Then
+        assert_eq!(
+            labels,
+            ["left", "center", "right", "top", "middle", "bottom"]
+        );
     }
 
     #[test]

@@ -25,8 +25,13 @@ use crate::diagnostics::Diagnostics;
 use crate::indent::unindent_body_lines;
 use crate::inline::{SourceMap, parse_inline_text_mapped};
 
-use super::image::{ImageContext, parse_common_image_options, report_option_conflicts};
-use super::options::{OptionLine, record_option_names, report_unknown_options, scan_option_lines};
+use super::image::{
+    SubstitutionImageOption, parse_substitution_image_options, report_option_conflicts,
+};
+use super::options::{
+    DirectiveOptions, OptionLine, record_option_names, report_unknown_options, scan_option_lines,
+};
+use super::spec::{Arguments, DirectiveSpec};
 
 /// Splits a directive marker's name into a substitution name and the inner
 /// directive it embeds, for `name`s of the form `|substitution text| inner`.
@@ -195,6 +200,19 @@ fn decode_unicode_token(token: &str) -> Option<char> {
 
 const IMAGE_DIRECTIVE: &str = "image";
 
+/// The spec of `.. image::` inside a substitution definition, for an editor
+/// to offer what [`parse_image_kind`] reads: the vertical `:align:` values
+/// a block-level image refuses among them.
+pub(in crate::directives) const SUBSTITUTION_IMAGE_SPEC: DirectiveSpec = DirectiveSpec {
+    names: &[IMAGE_DIRECTIVE],
+    doc: "A picture a substitution reference shows inline.",
+    arguments: Arguments::ONE_TEXT,
+    takes_content: false,
+    content_hint: None,
+    options: <SubstitutionImageOption as DirectiveOptions>::OPTIONS,
+    accepts_further: false,
+};
+
 fn parse_image_kind(
     argument: &str,
     directive_span: Option<Span>,
@@ -206,13 +224,8 @@ fn parse_image_kind(
     let (option_lines, _) = scan_option_lines(&unindented_lines);
     record_option_names(&option_lines, ctx);
     let refs: Vec<&OptionLine> = option_lines.iter().collect();
-    let (common, unrecognized) = parse_common_image_options(
-        &refs,
-        IMAGE_DIRECTIVE,
-        ImageContext::Substitution,
-        diagnostics,
-        ctx,
-    );
+    let (common, unrecognized) =
+        parse_substitution_image_options(&refs, IMAGE_DIRECTIVE, diagnostics, ctx);
     report_unknown_options(&unrecognized, IMAGE_DIRECTIVE, diagnostics, ctx);
 
     if argument.trim().is_empty() {
