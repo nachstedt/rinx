@@ -30,6 +30,12 @@ incompatible ways.
   for a name two documents define, it defines nothing: references to it
   report `link.ambiguous-target` instead of linking the last definition, and
   the page writes its anchor `id` only once.
+- `emphasis.unclosed`, `strong.unclosed`, `literal.unclosed`,
+  `interpreted.unclosed` and `substitution.unclosed` warn about a
+  start-string no end-string closes (`*foo`, ``` ``foo ```, `|foo`), as
+  docutils does. The text after it, and after any other inline construct, is
+  read as if it started there, so `|*x*` and `*foo_` hold emphasis and a
+  reference, and `*x*:sup:`2`` a role.
 
 ### Changed
 
@@ -42,6 +48,9 @@ incompatible ways.
 
 ### Fixed
 
+- A start-string between an opening and its matching closing bracket or
+  quote, as in `"*"` or `(*)`, opens no inline markup, as in docutils, so
+  `"*" and *a*` no longer emphasizes `" and *a`.
 - An explicit target's name ends at a colon followed by a blank, and may be
   escaped or backquoted, as in docutils: `.. _py:mod: url` names `py:mod`
   rather than `py`, so `py:mod_` links to it. `target.malformed` warns at a

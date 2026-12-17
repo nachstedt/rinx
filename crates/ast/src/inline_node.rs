@@ -13,8 +13,10 @@ use crate::link_destination::{HyperlinkTarget, LinkDestination};
 use crate::number_format::NumberFormat;
 use crate::registry_target::{Registry, RegistryTarget};
 use crate::script_position::ScriptPosition;
+use crate::start_string::StartString;
 
-/// Why the parser refused a role — see [`InlineNode::RefusedRole`].
+/// Why the parser refused a role, or the start-string of other inline
+/// markup — see [`InlineNode::RefusedRole`].
 ///
 /// One variant per role that can be refused, each carrying what its own
 /// diagnostic and its own lowering need: the roles share the reporting pass,
@@ -58,6 +60,10 @@ pub enum RoleRefusal {
     /// yet, lowered to its source text as [`Self::UnknownRole`] is. `name`
     /// is the role's name as written.
     UnsupportedRole { name: String },
+    /// A start-string with no end-string after it (`*foo`, ``` ``foo ```),
+    /// lowered to the start-string as docutils' `problematic` node shows it;
+    /// the scan resumed right after it.
+    UnclosedStartString(StartString),
 }
 
 /// Why the parser refused a `:numref:` — see [`RoleRefusal::NumberReference`].
