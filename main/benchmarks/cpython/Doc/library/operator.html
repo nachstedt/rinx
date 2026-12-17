@@ -619,7 +619,7 @@ lookups.  These are useful for making fast field extractors as arguments for
 expect a function argument.</p>
 <dl class="py function">
   <dt id="py:function:operator.attrgetter"><code class="sig-name">attrgetter(attr)</code></dt>
-  <dt id="py:function:operator.attrgetter"><code class="sig-name">attrgetter(*attrs)</code></dt>
+  <dt><code class="sig-name">attrgetter(*attrs)</code></dt>
   <dd><p>Return a callable object that fetches <em>attr</em> from its operand.
 If more than one attribute is requested, returns a tuple of attributes.
 The attribute names can also contain dots. For example:</p>
@@ -655,7 +655,7 @@ returns <code>(b.name.first, b.name.last)</code>.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:operator.itemgetter"><code class="sig-name">itemgetter(item)</code></dt>
-  <dt id="py:function:operator.itemgetter"><code class="sig-name">itemgetter(*items)</code></dt>
+  <dt><code class="sig-name">itemgetter(*items)</code></dt>
   <dd><p>Return a callable object that fetches <em>item</em> from its operand using the
 operand's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a> method.  If multiple items are specified,
 returns a tuple of lookup values.  For example:</p>

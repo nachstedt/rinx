@@ -571,7 +571,6 @@ libraries.</p>
 </dd>
 </dl>
 </div>
-<a id="zipfile-objects"></a>
 <h2 id="zipfile-objects">ZipFile objects</h2>
 <dl class="py class">
   <dt id="py:class:zipfile.ZipFile"><em class="property">class</em> <code class="sig-name">ZipFile(file, mode='r', compression=ZIP_STORED, allowZip64=True, compresslevel=None, *, strict_timestamps=True, metadata_encoding=None)</code></dt>
@@ -967,7 +966,6 @@ it should be no longer than 65535 bytes.  Comments longer than this will be
 truncated.</p>
 </dd>
 </dl>
-<a id="path-objects"></a>
 <h2 id="path-objects">Path objects</h2>
 <dl class="py class">
   <dt id="py:class:zipfile.Path"><em class="property">class</em> <code class="sig-name">Path(root, at='')</code></dt>
@@ -1120,7 +1118,6 @@ exactly one parameter.</p>
 of the latest path object functionality to older Pythons. Use
 <code>zipp.Path</code> in place of <code>zipfile.Path</code> for early access to
 changes.</p>
-<a id="pyzipfile-objects"></a>
 <h2 id="pyzipfile-objects">PyZipFile objects</h2>
 <p>The <a class="reference internal" href="zipfile.html#py:class:zipfile.PyZipFile"><code class="xref py class docutils literal">PyZipFile</code></a> constructor takes the same parameters as the
 <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipFile"><code class="xref py class docutils literal">ZipFile</code></a> constructor, and one additional parameter, <em>optimize</em>.</p>
@@ -1196,7 +1193,6 @@ this:</p>
 </dl>
 </dd>
 </dl>
-<a id="zipinfo-objects"></a>
 <h2 id="zipinfo-objects">ZipInfo objects</h2>
 <p>Instances of the <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipInfo"><code class="xref py class docutils literal">ZipInfo</code></a> class are returned by the <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.getinfo"><code class="xref py method docutils literal">getinfo</code></a> and
 <a class="reference internal" href="zipfile.html#py:method:zipfile.ZipFile.infolist"><code class="xref py method docutils literal">infolist</code></a> methods of <a class="reference internal" href="zipfile.html#py:class:zipfile.ZipFile"><code class="xref py class docutils literal">ZipFile</code></a> objects.  Each object stores

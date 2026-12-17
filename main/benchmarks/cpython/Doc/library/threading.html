@@ -827,7 +827,6 @@ thread local. They are shared across threads:</p>
   <dd><p>A class that represents thread-local data.</p>
 </dd>
 </dl>
-<a id="thread-objects"></a>
 <h3 id="thread-objects">Thread objects</h3>
 <p>The <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">Thread</code></a> class represents an activity that is run in a separate
 thread of control.  There are two ways to specify the activity: by passing a
@@ -1065,7 +1064,6 @@ property instead.</p>
 </dl>
 </dd>
 </dl>
-<a id="lock-objects"></a>
 <h3 id="lock-objects">Lock objects</h3>
 <p>A primitive lock is a synchronization primitive that is not owned by a
 particular thread when locked.  In Python, it is currently the lowest level
@@ -1146,7 +1144,6 @@ to proceed.</p>
 </dl>
 </dd>
 </dl>
-<a id="rlock-objects"></a>
 <h3 id="rlock-objects">RLock objects</h3>
 <p>A reentrant lock is a synchronization primitive that may be acquired multiple
 times by the same thread.  Internally, it uses the concepts of "owning thread"
@@ -1253,7 +1250,6 @@ not acquired.</p>
 </dl>
 </dd>
 </dl>
-<a id="condition-objects"></a>
 <h3 id="condition-objects">Condition objects</h3>
 <p>A condition variable is always associated with some kind of lock; this can be
 passed in or one will be created by default.  Passing one in is useful when
@@ -1421,7 +1417,6 @@ calling thread has not acquired the lock when this method is called, a
 </dl>
 </dd>
 </dl>
-<a id="semaphore-objects"></a>
 <h3 id="semaphore-objects">Semaphore objects</h3>
 <p>This is one of the oldest synchronization primitives in the history of computer
 science, invented by the early Dutch computer scientist Edsger W. Dijkstra (he
@@ -1523,7 +1518,6 @@ when they need to connect to the server:</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">conn</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>The use of a bounded semaphore reduces the chance that a programming error which
 causes the semaphore to be released more than it's acquired will go undetected.</p>
-<a id="event-objects"></a>
 <h3 id="event-objects">Event objects</h3>
 <p>This is one of the simplest mechanisms for communication between threads: one
 thread signals an event and other threads wait for it.</p>
@@ -1578,7 +1572,6 @@ or fractions thereof.</p>
 </dl>
 </dd>
 </dl>
-<a id="timer-objects"></a>
 <h3 id="timer-objects">Timer objects</h3>
 <p>This class represents an action that should be run only after a certain amount
 of time has passed — a timer.  <a class="reference internal" href="threading.html#py:class:threading.Timer"><code class="xref py class docutils literal">Timer</code></a> is a subclass of <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">Thread</code></a>

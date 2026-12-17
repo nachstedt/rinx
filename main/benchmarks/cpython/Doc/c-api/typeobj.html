@@ -1010,7 +1010,6 @@ __delete__</p>
 </tr>
 </tbody>
 </table>
-<a id="sub-slots"></a>
 <h3 id="sub-slots">sub-slots</h3>
 <table>
 <colgroup>
@@ -3902,7 +3901,6 @@ overridden (using <a href="#" class="broken-link"><code class="xref py function 
 </div>
 </dd>
 </dl>
-<a id="static-types"></a>
 <h2 id="static-types">Static Types</h2>
 <p>Traditionally, types defined in C code are <em>static</em>, that is,
 a static <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> structure is defined directly in code
@@ -3922,7 +3920,6 @@ include any subinterpreter-specific state.</p>
 </ul>
 <p>Also, since <a class="reference internal" href="type.html#c:type:PyTypeObject"><code class="xref c type docutils literal">PyTypeObject</code></a> is only part of the <a href="stable.html#limited-c-api">Limited API</a> as an opaque struct, any extension modules using static types must be
 compiled for a specific Python minor version.</p>
-<a id="heap-types"></a>
 <h2 id="heap-types">Heap Types</h2>
 <p>An alternative to <a href="typeobj.html#static-types">static types</a> is <em>heap-allocated types</em>,
 or <em>heap types</em> for short, which correspond closely to classes created by

@@ -492,7 +492,7 @@ argument and returns another value to be used as the sort key.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:functools.lru_cache"><code class="sig-name">@lru_cache(user_function)</code></dt>
-  <dt id="py:function:functools.lru_cache"><code class="sig-name">@lru_cache(maxsize=128, typed=False)</code></dt>
+  <dt><code class="sig-name">@lru_cache(maxsize=128, typed=False)</code></dt>
   <dd><p>Decorator to wrap a function with a memoizing callable that saves up to the
 <em>maxsize</em> most recent calls.  It can save time when an expensive or I/O bound
 function is periodically called with the same arguments.</p>
@@ -1103,7 +1103,6 @@ would have been <code>'wrapper'</code>, and the docstring of the original <code 
 would have been lost.</p>
 </dd>
 </dl>
-<a id="partial-objects"></a>
 <h2 id="partial-objects"><a href="#" class="broken-link"><code class="xref py class docutils literal">partial</code></a> Objects</h2>
 <p><a href="#" class="broken-link"><code class="xref py class docutils literal">partial</code></a> objects are callable objects created by <a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">partial</code></a>. They
 have three read-only attributes:</p>

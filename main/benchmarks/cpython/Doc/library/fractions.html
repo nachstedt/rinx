@@ -370,8 +370,8 @@ a single number, or from a string.</p>
 <span id="index-0"></span>
 <dl class="py class">
   <dt id="py:class:fractions.Fraction"><em class="property">class</em> <code class="sig-name">Fraction(numerator=0, denominator=1)</code></dt>
-  <dt id="py:class:fractions.Fraction"><em class="property">class</em> <code class="sig-name">Fraction(number)</code></dt>
-  <dt id="py:class:fractions.Fraction"><em class="property">class</em> <code class="sig-name">Fraction(string)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">Fraction(number)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">Fraction(string)</code></dt>
   <dd><p>The first version requires that <em>numerator</em> and <em>denominator</em> are instances
 of <a class="reference internal" href="numbers.html#py:class:numbers.Rational"><code class="xref py class docutils literal">numbers.Rational</code></a> and returns a new <a class="reference internal" href="fractions.html#py:class:fractions.Fraction"><code class="xref py class docutils literal">Fraction</code></a> instance
 with a value equal to <code>numerator/denominator</code>.
@@ -578,7 +578,7 @@ also be accessed through the <a class="reference internal" href="math.html#py:fu
 </dl>
 <dl class="py method">
   <dt id="py:method:fractions.Fraction.__round__"><code class="sig-name">__round__()</code></dt>
-  <dt id="py:method:fractions.Fraction.__round__"><code class="sig-name">__round__(ndigits)</code></dt>
+  <dt><code class="sig-name">__round__(ndigits)</code></dt>
   <dd><p>The first version returns the nearest <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> to <code>self</code>,
 rounding half to even. The second version rounds <code>self</code> to the
 nearest multiple of <code>Fraction(1, 10**ndigits)</code> (logically, if

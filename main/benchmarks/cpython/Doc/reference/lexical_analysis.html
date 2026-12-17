@@ -404,11 +404,9 @@ with links to sections that contain more information.</p>
 </tr>
 </tbody>
 </table>
-<a id="line-structure"></a>
 <h2 id="line-structure"><span class="section-number">2.1. </span>Line structure</h2>
 <span id="index-1"></span>
 <p>A Python program is divided into a number of <em>logical lines</em>.</p>
-<a id="logical-lines"></a>
 <h3 id="logical-lines"><span class="section-number">2.1.1. </span>Logical lines</h3>
 <span id="index-2"></span>
 <p>The end of a logical line is represented by the token <a class="reference internal" href="../library/token.html#py:data:token.NEWLINE"><code class="xref py data docutils literal">NEWLINE</code></a>.
@@ -417,7 +415,6 @@ is allowed by the syntax (e.g., between statements in compound statements).
 A logical line is constructed from one or more <em>physical lines</em> by following
 the <a href="lexical_analysis.html#explicit-joining">explicit</a> or <a href="lexical_analysis.html#implicit-joining">implicit</a>
 <em>line joining</em> rules.</p>
-<a id="physical-lines"></a>
 <h3 id="physical-lines"><span class="section-number">2.1.2. </span>Physical lines</h3>
 <p>A physical line is a sequence of characters terminated by one the following
 end-of-line sequences:</p>
@@ -445,7 +442,6 @@ physical line.</p>
 
    newline: &lt;ASCII LF&gt; | &lt;ASCII CR&gt; &lt;ASCII LF&gt; | &lt;ASCII CR&gt;</pre>
 </div>
-<a id="comments"></a>
 <h3 id="comments"><span class="section-number">2.1.3. </span>Comments</h3>
 <span id="index-3"></span>
 <p>A comment starts with a hash character (<code>#</code>) that is not part of a string
@@ -460,10 +456,10 @@ regular expression <code>coding[=:]\s*([-\w.]+)</code>, this comment is processe
 encoding declaration; the first group of this expression names the encoding of
 the source code file. The encoding declaration must appear on a line of its
 own. If it is the second line, the first line must also be a comment-only line.
-The recommended forms of an encoding expression are :</p>
+The recommended forms of an encoding expression are</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> -*- coding: &lt;encoding-name&gt; -*-</span></span></pre></div>
-<p>which is recognized also by GNU Emacs, and :</p>
+<p>which is recognized also by GNU Emacs, and</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> vim:fileencoding=&lt;encoding-name&gt;</span></span></pre></div>
 <p>which is recognized by Bram Moolenaar's VIM.</p>
@@ -522,7 +518,6 @@ continuation lines is not important.  Blank continuation lines are allowed.
 There is no NEWLINE token between implicit continuation lines.  Implicitly
 continued lines can also occur within triple-quoted strings (see below); in that
 case they cannot carry comments.</p>
-<a id="blank-lines"></a>
 <h3 id="blank-lines"><span class="section-number">2.1.7. </span>Blank lines</h3>
 <span id="index-6"></span>
 <p>A logical line that contains only spaces, tabs, formfeeds and possibly a
@@ -532,7 +527,6 @@ depending on the implementation of the read-eval-print loop.
 In the standard interactive interpreter, an entirely blank logical line (that
 is, one containing not even whitespace or a comment) terminates a multi-line
 statement.</p>
-<a id="indentation"></a>
 <h3 id="indentation"><span class="section-number">2.1.8. </span>Indentation</h3>
 <span id="index-7"></span>
 <p>Leading whitespace (spaces and tabs) at the beginning of a logical line is used
@@ -625,7 +619,6 @@ two tokens, <code>+</code> and <code>a</code>, as <code>+a</code> is not a valid
 <h3 id="end-marker"><span class="section-number">2.1.10. </span>End marker</h3>
 <p>At the end of non-interactive input, the lexical analyzer generates an
 <a class="reference internal" href="../library/token.html#py:data:token.ENDMARKER"><code class="xref py data docutils literal">ENDMARKER</code></a> token.</p>
-<a id="other-tokens"></a>
 <h2 id="other-tokens"><span class="section-number">2.2. </span>Other tokens</h2>
 <p>Besides <a class="reference internal" href="../library/token.html#py:data:token.NEWLINE"><code class="xref py data docutils literal">NEWLINE</code></a>, <a class="reference internal" href="../library/token.html#py:data:token.INDENT"><code class="xref py data docutils literal">INDENT</code></a> and <a class="reference internal" href="../library/token.html#py:data:token.DEDENT"><code class="xref py data docutils literal">DEDENT</code></a>,
 the following categories of tokens exist:
@@ -668,7 +661,6 @@ Case is significant.</p>
 </div>
 <p>Note that not all names matched by this grammar are valid; see
 <a href="lexical_analysis.html#lexical-names-nonascii">Non-ASCII characters in names</a> for details.</p>
-<a id="keywords"></a>
 <h3 id="keywords"><span class="section-number">2.3.1. </span>Keywords</h3>
 <span id="index-10"></span>
 <p>The following names are used as reserved words, or <em>keywords</em> of the
@@ -686,7 +678,6 @@ exactly as written here:</p>
    assert     del        global     not        with
    async      elif       if         or         yield</pre>
 </div>
-<a id="soft-keywords"></a>
 <h3 id="soft-keywords"><span class="section-number">2.3.2. </span>Soft Keywords</h3>
 <span id="index-11"></span>
 <div class="versionadded">
@@ -841,7 +832,6 @@ included in the <a class="reference internal" href="../library/unicodedata.html#
 </li>
 </ul>
 </div>
-<a id="literals"></a>
 <h2 id="literals"><span class="section-number">2.4. </span>Literals</h2>
 <span id="index-13"></span>
 <p>Literals are notations for constant values of some built-in types.</p>
@@ -959,7 +949,6 @@ to indicate that an ending quote ends the literal.</p>
 In particular, the prefix (if any) must be immediately followed by the starting
 quote.</p>
 <span id="index-17"></span>
-<a id="escape-sequences"></a>
 <h3 id="escape-sequences"><span class="section-number">2.5.4. </span>Escape sequences</h3>
 <p>Unless an '<code>r</code>' or '<code>R</code>' prefix is present, escape sequences in string and
 bytes literals are interpreted according to rules similar to those used by
@@ -1216,7 +1205,6 @@ backslashes).  Specifically, <em>a raw literal cannot end in a single backslash<
 that a single backslash followed by a newline is interpreted as those two
 characters as part of the literal, <em>not</em> as a line continuation.</p>
 <span id="index-21"></span>
-<a id="f-strings"></a>
 <a id="formatted-string-literals"></a>
 <h3 id="f-strings"><span class="section-number">2.5.7. </span>f-strings</h3>
 <div class="versionadded">
@@ -1372,7 +1360,6 @@ even if they do not include expressions:</p>
 </li>
 </ul>
 </div>
-<a id="t-strings"></a>
 <a id="template-string-literals"></a>
 <h3 id="t-strings"><span class="section-number">2.5.8. </span>t-strings</h3>
 <div class="versionadded">

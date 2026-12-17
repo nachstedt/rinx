@@ -935,7 +935,7 @@ platform-specific "fast-copy" syscalls in order to copy the file more
 efficiently (see 33671).
 "fast-copy" means that the copying operation occurs within the kernel, avoiding
 the use of userspace buffers in Python as in "<code>outfd.write(infd.read())</code>".</p>
-<p>On macOS <a href="#" class="broken-link">fcopyfile</a> is used to copy the file content (not metadata).</p>
+<p>On macOS <a href="http://www.manpagez.com/man/3/copyfile/">fcopyfile</a> is used to copy the file content (not metadata).</p>
 <p>On Linux <a class="reference internal" href="os.html#py:function:os.copy_file_range"><code class="xref py function docutils literal">os.copy_file_range</code></a> or <a class="reference internal" href="os.html#py:function:os.sendfile"><code class="xref py function docutils literal">os.sendfile</code></a> is used.</p>
 <p>On Solaris <a class="reference internal" href="os.html#py:function:os.sendfile"><code class="xref py function docutils literal">os.sendfile</code></a> is used.</p>
 <p>On Windows <a class="reference internal" href="shutil.html#py:function:shutil.copyfile"><code class="xref py function docutils literal">shutil.copyfile</code></a> uses a bigger default buffer size (1 MiB
@@ -981,7 +981,7 @@ name starts with <code>tmp</code>.</p>
 <p>This example shows how to remove a directory tree on Windows where some
 of the files have their read-only bit set. It uses the onexc callback
 to clear the readonly bit and reattempt the remove. Any subsequent failure
-will propagate. :</p>
+will propagate.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">stat</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">shutil</span></span></span></span>
@@ -992,7 +992,6 @@ will propagate. :</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">func</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">path</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">shutil</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rmtree</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">directory</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">onexc</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">remove_readonly</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<a id="archiving-operations"></a>
 <h2 id="archiving-operations">Archiving operations</h2>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -1277,7 +1276,7 @@ is used. <code>fallback</code> defaults to <code>(80, 24)</code> which is the de
 size used by many terminal emulators.</p>
 <p>The value returned is a named tuple of type <a class="reference internal" href="os.html#py:class:os.terminal_size"><code class="xref py class docutils literal">os.terminal_size</code></a>.</p>
 <p>See also: The Single UNIX Specification, Version 2,
-<a href="#" class="broken-link">Other Environment Variables</a>.</p>
+<a href="https://pubs.opengroup.org/onlinepubs/7908799/xbd/envvar.html#tag_002_003">Other Environment Variables</a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>

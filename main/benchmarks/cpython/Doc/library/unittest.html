@@ -953,7 +953,7 @@ or one of its conditional variants, calling <a class="reference internal" href="
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
 <p><a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">TestCase.setUp</code></a> can also skip the test.  This is useful when a resource
 that needs to be set up is not available.</p>
-<p>Expected failures use the <a class="reference internal" href="unittest.html#py:function:unittest.expectedFailure"><code class="xref py function docutils literal">expectedFailure</code></a> decorator. :</p>
+<p>Expected failures use the <a class="reference internal" href="unittest.html#py:function:unittest.expectedFailure"><code class="xref py function docutils literal">expectedFailure</code></a> decorator.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">ExpectedFailureTestCase</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">unittest<span class="hl-punctuation hl-accessor hl-dot hl-python">.</span>TestCase</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">unittest</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-python"><span class="hl-meta hl-generic-name hl-python">expectedFailure</span></span></span></span></span>
@@ -1477,7 +1477,7 @@ with minimum <em>level</em></p>
 </table>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.assertRaises"><code class="sig-name">assertRaises(exception, callable, *args, **kwds)</code></dt>
-  <dt id="py:method:unittest.TestCase.assertRaises"><code class="sig-name">assertRaises(exception, *, msg=None)</code></dt>
+  <dt><code class="sig-name">assertRaises(exception, *, msg=None)</code></dt>
   <dd><p>Test that an exception is raised when <em>callable</em> is called with any
 positional or keyword arguments that are also passed to
 <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises</code></a>.  The test passes if <em>exception</em> is raised, is an
@@ -1517,7 +1517,7 @@ is to perform additional checks on the exception raised:</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.assertRaisesRegex"><code class="sig-name">assertRaisesRegex(exception, regex, callable, *args, **kwds)</code></dt>
-  <dt id="py:method:unittest.TestCase.assertRaisesRegex"><code class="sig-name">assertRaisesRegex(exception, regex, *, msg=None)</code></dt>
+  <dt><code class="sig-name">assertRaisesRegex(exception, regex, *, msg=None)</code></dt>
   <dd><p>Like <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises</code></a> but also tests that <em>regex</em> matches
 on the string representation of the raised exception.  <em>regex</em> may be
 a regular expression object or a string containing a regular expression
@@ -1545,7 +1545,7 @@ suitable for use by <a class="reference internal" href="re.html#py:function:re.s
 </dl>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.assertWarns"><code class="sig-name">assertWarns(warning, callable, *args, **kwds)</code></dt>
-  <dt id="py:method:unittest.TestCase.assertWarns"><code class="sig-name">assertWarns(warning, *, msg=None)</code></dt>
+  <dt><code class="sig-name">assertWarns(warning, *, msg=None)</code></dt>
   <dd><p>Test that a warning is triggered when <em>callable</em> is called with any
 positional or keyword arguments that are also passed to
 <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertWarns"><code class="xref py method docutils literal">assertWarns</code></a>.  The test passes if <em>warning</em> is triggered and
@@ -1584,7 +1584,7 @@ is called.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.assertWarnsRegex"><code class="sig-name">assertWarnsRegex(warning, regex, callable, *args, **kwds)</code></dt>
-  <dt id="py:method:unittest.TestCase.assertWarnsRegex"><code class="sig-name">assertWarnsRegex(warning, regex, *, msg=None)</code></dt>
+  <dt><code class="sig-name">assertWarnsRegex(warning, regex, *, msg=None)</code></dt>
   <dd><p>Like <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertWarns"><code class="xref py method docutils literal">assertWarns</code></a> but also tests that <em>regex</em> matches on the
 message of the triggered warning.  <em>regex</em> may be a regular expression
 object or a string containing a regular expression suitable for use

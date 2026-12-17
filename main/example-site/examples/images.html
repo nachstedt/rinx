@@ -238,6 +238,11 @@
             
           </li>
         
+          <li class="toctree-l2">
+            <a href="images.html#a-generated-image">A generated image</a>
+            
+          </li>
+        
               </ul>
             </details>
             
@@ -440,6 +445,10 @@ nothing is validated, since the file is not part of this project.</p>
 than from this document's own directory, which is what lets a deeply nested
 page name a shared asset without counting <code>../</code> segments.</p>
 <img src="../_images/examples/data/logo.svg" alt="The logo, named from the source root" style="width: 60px" />
+<h2 id="a-generated-image">A generated image</h2>
+<p>An image a build rule writes is declared in <code>images</code> like an authored one and
+named by its path in the workspace, as if it lay beside its source.</p>
+<img src="../_images/examples/data/generated_logo.svg" alt="The logo, copied by a genrule" style="width: 60px" />
 
       
       <nav class="page-relations">

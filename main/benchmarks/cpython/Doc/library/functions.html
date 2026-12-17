@@ -767,8 +767,8 @@ support for top-level <code>await</code>, <code>async for</code>, and <code>asyn
 </dl>
 <dl class="py class">
   <dt id="py:class:complex"><em class="property">class</em> <code class="sig-name">complex(number=0, /)</code></dt>
-  <dt id="py:class:complex"><em class="property">class</em> <code class="sig-name">complex(string, /)</code></dt>
-  <dt id="py:class:complex"><em class="property">class</em> <code class="sig-name">complex(real=0, imag=0)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">complex(string, /)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">complex(real=0, imag=0)</code></dt>
   <dd><p>Convert a single string or number to a complex number, or create a
 complex number from real and imaginary parts.</p>
 <p>Examples:</p>
@@ -867,7 +867,7 @@ See <a class="reference internal" href="stdtypes.html#py:class:dict"><code class
 </dl>
 <dl class="py function">
   <dt id="py:function:dir"><code class="sig-name">dir()</code></dt>
-  <dt id="py:function:dir"><code class="sig-name">dir(object, /)</code></dt>
+  <dt><code class="sig-name">dir(object, /)</code></dt>
   <dd><p>Without arguments, return the list of names in the current local scope.  With an
 argument, attempt to return a list of valid attributes for that object.</p>
 <p>If the object has a method named <a class="reference internal" href="../reference/datamodel.html#py:method:object.__dir__"><code class="xref py method docutils literal">__dir__</code></a>,
@@ -1136,7 +1136,7 @@ elements of <em>iterable</em> for which <em>function</em> is false.</p>
 </dl>
 <dl class="py class">
   <dt id="py:class:float"><em class="property">class</em> <code class="sig-name">float(number=0.0, /)</code></dt>
-  <dt id="py:class:float"><em class="property">class</em> <code class="sig-name">float(string, /)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">float(string, /)</code></dt>
   <dd><span id="index-2"></span>
 <p>Return a floating-point number constructed from a number or a string.</p>
 <p>Examples:</p>
@@ -1234,7 +1234,7 @@ module.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:getattr"><code class="sig-name">getattr(object, name, /)</code></dt>
-  <dt id="py:function:getattr"><code class="sig-name">getattr(object, name, default, /)</code></dt>
+  <dt><code class="sig-name">getattr(object, name, default, /)</code></dt>
   <dd><p>Return the value of the named attribute of <em>object</em>.  <em>name</em> must be a string.
 If the string is the name of one of the object's attributes, the result is the
 value of that attribute.  For example, <code>getattr(x, 'foobar')</code> is equivalent to
@@ -1281,7 +1281,7 @@ truncates the return value based on the bit width of the host machine.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:help"><code class="sig-name">help()</code></dt>
-  <dt id="py:function:help"><code class="sig-name">help(request)</code></dt>
+  <dt><code class="sig-name">help(request)</code></dt>
   <dd><p>Invoke the built-in help system.  (This function is intended for interactive
 use.)  If no argument is given, the interactive help system starts on the
 interpreter console.  If the argument is a string, then the string is looked up
@@ -1351,7 +1351,7 @@ value.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:input"><code class="sig-name">input()</code></dt>
-  <dt id="py:function:input"><code class="sig-name">input(prompt, /)</code></dt>
+  <dt><code class="sig-name">input(prompt, /)</code></dt>
   <dd><p>If the <em>prompt</em> argument is present, it is written to standard output without
 a trailing newline.  The function then reads a line from input, converts it
 to a string (stripping a trailing newline), and returns that.  When EOF is
@@ -1384,7 +1384,7 @@ to provide elaborate line editing and history features.</p>
 </dl>
 <dl class="py class">
   <dt id="py:class:int"><em class="property">class</em> <code class="sig-name">int(number=0, /)</code></dt>
-  <dt id="py:class:int"><em class="property">class</em> <code class="sig-name">int(string, /, base=10)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">int(string, /, base=10)</code></dt>
   <dd><p>Return an integer object constructed from a number or a string, or return
 <code>0</code> if no arguments are given.</p>
 <p>Examples:</p>
@@ -1487,7 +1487,7 @@ exception is raised.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:iter"><code class="sig-name">iter(iterable, /)</code></dt>
-  <dt id="py:function:iter"><code class="sig-name">iter(callable, sentinel, /)</code></dt>
+  <dt><code class="sig-name">iter(callable, sentinel, /)</code></dt>
   <dd><p>Return an <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> object.  The first argument is interpreted very
 differently depending on the presence of the second argument. Without a
 second argument, the single argument must be a collection object which supports the
@@ -1599,8 +1599,8 @@ see <a class="reference internal" href="itertools.html#py:function:itertools.sta
 </dl>
 <dl class="py function">
   <dt id="py:function:max"><code class="sig-name">max(iterable, /, *, key=None)</code></dt>
-  <dt id="py:function:max"><code class="sig-name">max(iterable, /, *, default, key=None)</code></dt>
-  <dt id="py:function:max"><code class="sig-name">max(arg1, arg2, /, *args, key=None)</code></dt>
+  <dt><code class="sig-name">max(iterable, /, *, default, key=None)</code></dt>
+  <dt><code class="sig-name">max(arg1, arg2, /, *args, key=None)</code></dt>
   <dd><p>Return the largest item in an iterable or the largest of two or more
 arguments.</p>
 <p>If one positional argument is provided, it should be an <a class="reference internal" href="../glossary.html#term-iterable"><span class="xref std std-term">iterable</span></a>.
@@ -1635,8 +1635,8 @@ such as <code>sorted(iterable, key=keyfunc, reverse=True)[0]</code> and
 </dl>
 <dl class="py function">
   <dt id="py:function:min"><code class="sig-name">min(iterable, /, *, key=None)</code></dt>
-  <dt id="py:function:min"><code class="sig-name">min(iterable, /, *, default, key=None)</code></dt>
-  <dt id="py:function:min"><code class="sig-name">min(arg1, arg2, /, *args, key=None)</code></dt>
+  <dt><code class="sig-name">min(iterable, /, *, default, key=None)</code></dt>
+  <dt><code class="sig-name">min(arg1, arg2, /, *args, key=None)</code></dt>
   <dd><p>Return the smallest item in an iterable or the smallest of two or more
 arguments.</p>
 <p>If one positional argument is provided, it should be an <a class="reference internal" href="../glossary.html#term-iterable"><span class="xref std std-term">iterable</span></a>.
@@ -1664,7 +1664,7 @@ iterable, key=keyfunc)</code>.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:next"><code class="sig-name">next(iterator, /)</code></dt>
-  <dt id="py:function:next"><code class="sig-name">next(iterator, default, /)</code></dt>
+  <dt><code class="sig-name">next(iterator, default, /)</code></dt>
   <dd><p>Retrieve the next item from the <a class="reference internal" href="../glossary.html#term-iterator"><span class="xref std std-term">iterator</span></a> by calling its
 <a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a> method.  If <em>default</em> is given, it is returned
 if the iterator is exhausted, otherwise <a class="reference internal" href="exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a> is raised.</p>
@@ -2242,7 +2242,7 @@ compilation time, one must manually mangle a private attribute's
 </dl>
 <dl class="py class">
   <dt id="py:class:slice"><em class="property">class</em> <code class="sig-name">slice(stop, /)</code></dt>
-  <dt id="py:class:slice"><em class="property">class</em> <code class="sig-name">slice(start, stop, step=None, /)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">slice(start, stop, step=None, /)</code></dt>
   <dd><p>Return a <a class="reference internal" href="../glossary.html#term-slice"><span class="xref std std-term">slice</span></a> object representing the set of indices specified by
 <code>range(start, stop, step)</code>.  The <em>start</em> and <em>step</em> arguments default to
 <code>None</code>.</p>
@@ -2378,7 +2378,7 @@ using same algorithm as for summation of floats.</p>
 </dl>
 <dl class="py class">
   <dt id="py:class:super"><em class="property">class</em> <code class="sig-name">super()</code></dt>
-  <dt id="py:class:super"><em class="property">class</em> <code class="sig-name">super(type, object_or_type=None, /)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">super(type, object_or_type=None, /)</code></dt>
   <dd><p>Return a proxy object that delegates method calls to a parent or sibling
 class of <em>type</em>.  This is useful for accessing inherited methods that have
 been overridden in a class.</p>
@@ -2459,7 +2459,7 @@ sequence type, as documented in <a href="stdtypes.html#typesseq-tuple">Tuples</a
 </dl>
 <dl class="py class">
   <dt id="py:class:type"><em class="property">class</em> <code class="sig-name">type(object, /)</code></dt>
-  <dt id="py:class:type"><em class="property">class</em> <code class="sig-name">type(name, bases, dict, /, **kwargs)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">type(name, bases, dict, /, **kwargs)</code></dt>
   <dd><span id="index-9"></span>
 <p>With one argument, return the type of an <em>object</em>.  The return value is a
 type object and generally the same object as returned by
@@ -2503,7 +2503,7 @@ longer use the one-argument form to get the type of an object.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:vars"><code class="sig-name">vars()</code></dt>
-  <dt id="py:function:vars"><code class="sig-name">vars(object, /)</code></dt>
+  <dt><code class="sig-name">vars(object, /)</code></dt>
   <dd><p>Return the <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> attribute for a module, class, instance,
 or any other object with a <code class="xref py attribute docutils literal">__dict__</code> attribute.</p>
 <p>Objects such as modules and instances have an updateable <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>
@@ -2650,7 +2650,7 @@ following code:</p>
 <p>Note how <a class="reference internal" href="functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> returns the toplevel module here because this is
 the object that is bound to a name by the :keyword:`import` statement.</p>
 <p>On the other hand, the statement <code>from spam.ham import eggs, sausage as
-saus</code> results in :</p>
+saus</code> results in</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">_temp</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">__import__</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">spam.ham<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">globals</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">locals</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">eggs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">sausage<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">eggs</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">_temp</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">eggs</span></span></span>

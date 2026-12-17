@@ -789,7 +789,7 @@ is to be displayed.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:curses.newwin"><code class="sig-name">newwin(nlines, ncols)</code></dt>
-  <dt id="py:function:curses.newwin"><code class="sig-name">newwin(nlines, ncols, begin_y, begin_x)</code></dt>
+  <dt><code class="sig-name">newwin(nlines, ncols, begin_y, begin_x)</code></dt>
   <dd><p>Return a new <a href="curses.html#curses-window-objects">window</a>, whose left-upper corner
 is at  <code>(begin_y, begin_x)</code>, and whose height/width is  <em>nlines</em>/<em>ncols</em>.</p>
 <p>By default, the window will extend from the  specified position to the lower
@@ -1109,7 +1109,7 @@ the following methods and attributes:</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.addch"><code class="sig-name">window.addch(ch[, attr])</code></dt>
-  <dt id="py:method:curses.window.addch"><code class="sig-name">window.addch(y, x, ch[, attr])</code></dt>
+  <dt><code class="sig-name">window.addch(y, x, ch[, attr])</code></dt>
   <dd><p>Paint character <em>ch</em> at <code>(y, x)</code> with attributes <em>attr</em>, overwriting any
 character previously painted at that location.  By default, the character
 position and attributes are the current settings for the window object.</p>
@@ -1123,7 +1123,7 @@ or pad will cause an exception to be raised after the character is printed.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.addnstr"><code class="sig-name">window.addnstr(str, n[, attr])</code></dt>
-  <dt id="py:method:curses.window.addnstr"><code class="sig-name">window.addnstr(y, x, str, n[, attr])</code></dt>
+  <dt><code class="sig-name">window.addnstr(y, x, str, n[, attr])</code></dt>
   <dd><p>Paint at most <em>n</em> characters of the character string <em>str</em> at
 <code>(y, x)</code> with attributes
 <em>attr</em>, overwriting anything previously on the display.</p>
@@ -1131,7 +1131,7 @@ or pad will cause an exception to be raised after the character is printed.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.addstr"><code class="sig-name">window.addstr(str[, attr])</code></dt>
-  <dt id="py:method:curses.window.addstr"><code class="sig-name">window.addstr(y, x, str[, attr])</code></dt>
+  <dt><code class="sig-name">window.addstr(y, x, str[, attr])</code></dt>
   <dd><p>Paint the character string <em>str</em> at <code>(y, x)</code> with attributes
 <em>attr</em>, overwriting anything previously on the display.</p>
 <div class="admonition note">
@@ -1294,9 +1294,9 @@ in this table:</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.chgat"><code class="sig-name">window.chgat(attr)</code></dt>
-  <dt id="py:method:curses.window.chgat"><code class="sig-name">window.chgat(num, attr)</code></dt>
-  <dt id="py:method:curses.window.chgat"><code class="sig-name">window.chgat(y, x, attr)</code></dt>
-  <dt id="py:method:curses.window.chgat"><code class="sig-name">window.chgat(y, x, num, attr)</code></dt>
+  <dt><code class="sig-name">window.chgat(num, attr)</code></dt>
+  <dt><code class="sig-name">window.chgat(y, x, attr)</code></dt>
+  <dt><code class="sig-name">window.chgat(y, x, num, attr)</code></dt>
   <dd><p>Set the attributes of <em>num</em> characters at the current cursor position, or at
 position <code>(y, x)</code> if supplied. If <em>num</em> is not given or is <code>-1</code>,
 the attribute will be set on all the characters to the end of the line.  This
@@ -1346,7 +1346,7 @@ reflect the current cursor position of the window.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.derwin"><code class="sig-name">window.derwin(begin_y, begin_x)</code></dt>
-  <dt id="py:method:curses.window.derwin"><code class="sig-name">window.derwin(nlines, ncols, begin_y, begin_x)</code></dt>
+  <dt><code class="sig-name">window.derwin(nlines, ncols, begin_y, begin_x)</code></dt>
   <dd><p>An abbreviation for "derive window", <a class="reference internal" href="curses.html#py:method:curses.window.derwin"><code class="xref py method docutils literal">derwin</code></a> is the same as calling
 <a class="reference internal" href="curses.html#py:method:curses.window.subwin"><code class="xref py method docutils literal">subwin</code></a>, except that <em>begin_y</em> and <em>begin_x</em> are relative to the origin
 of the window, rather than relative to the entire screen.  Return a window
@@ -1437,9 +1437,9 @@ parent.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.getstr"><code class="sig-name">window.getstr()</code></dt>
-  <dt id="py:method:curses.window.getstr"><code class="sig-name">window.getstr(n)</code></dt>
-  <dt id="py:method:curses.window.getstr"><code class="sig-name">window.getstr(y, x)</code></dt>
-  <dt id="py:method:curses.window.getstr"><code class="sig-name">window.getstr(y, x, n)</code></dt>
+  <dt><code class="sig-name">window.getstr(n)</code></dt>
+  <dt><code class="sig-name">window.getstr(y, x)</code></dt>
+  <dt><code class="sig-name">window.getstr(y, x, n)</code></dt>
   <dd><p>Read a bytes object from the user, with primitive line editing capacity.
 The maximum value for <em>n</em> is 2047.</p>
 <div class="versionchanged">
@@ -1456,7 +1456,7 @@ upper-left corner.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.hline"><code class="sig-name">window.hline(ch, n)</code></dt>
-  <dt id="py:method:curses.window.hline"><code class="sig-name">window.hline(y, x, ch, n)</code></dt>
+  <dt><code class="sig-name">window.hline(y, x, ch, n)</code></dt>
   <dd><p>Display a horizontal line starting at <code>(y, x)</code> with length <em>n</em> consisting of
 the character <em>ch</em>.</p>
 </dd>
@@ -1491,7 +1491,7 @@ the character proper, and upper bits are the attributes.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.insch"><code class="sig-name">window.insch(ch[, attr])</code></dt>
-  <dt id="py:method:curses.window.insch"><code class="sig-name">window.insch(y, x, ch[, attr])</code></dt>
+  <dt><code class="sig-name">window.insch(y, x, ch[, attr])</code></dt>
   <dd><p>Paint character <em>ch</em> at <code>(y, x)</code> with attributes <em>attr</em>, moving the line from
 position <em>x</em> right by one character.</p>
 </dd>
@@ -1513,7 +1513,7 @@ line.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.insnstr"><code class="sig-name">window.insnstr(str, n[, attr])</code></dt>
-  <dt id="py:method:curses.window.insnstr"><code class="sig-name">window.insnstr(y, x, str, n[, attr])</code></dt>
+  <dt><code class="sig-name">window.insnstr(y, x, str, n[, attr])</code></dt>
   <dd><p>Insert a character string (as many characters as will fit on the line) before
 the character under the cursor, up to <em>n</em> characters.   If <em>n</em> is zero or
 negative, the entire string is inserted. All characters to the right of the
@@ -1523,7 +1523,7 @@ The cursor position does not change (after moving to <em>y</em>, <em>x</em>, if 
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.insstr"><code class="sig-name">window.insstr(str[, attr])</code></dt>
-  <dt id="py:method:curses.window.insstr"><code class="sig-name">window.insstr(y, x, str[, attr])</code></dt>
+  <dt><code class="sig-name">window.insstr(y, x, str[, attr])</code></dt>
   <dd><p>Insert a character string (as many characters as will fit on the line) before
 the character under the cursor.  All characters to the right of the cursor are
 shifted right, with the rightmost characters on the line being lost.  The cursor
@@ -1532,7 +1532,7 @@ position does not change (after moving to <em>y</em>, <em>x</em>, if specified).
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.instr"><code class="sig-name">window.instr([n])</code></dt>
-  <dt id="py:method:curses.window.instr"><code class="sig-name">window.instr(y, x[, n])</code></dt>
+  <dt><code class="sig-name">window.instr(y, x[, n])</code></dt>
   <dd><p>Return a bytes object of characters, extracted from the window starting at the
 current cursor position, or at <em>y</em>, <em>x</em> if specified. Attributes are stripped
 from the characters.  If <em>n</em> is specified, <a class="reference internal" href="curses.html#py:method:curses.window.instr"><code class="xref py method docutils literal">instr</code></a> returns a string
@@ -1708,14 +1708,14 @@ turning off all attributes.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.subpad"><code class="sig-name">window.subpad(begin_y, begin_x)</code></dt>
-  <dt id="py:method:curses.window.subpad"><code class="sig-name">window.subpad(nlines, ncols, begin_y, begin_x)</code></dt>
+  <dt><code class="sig-name">window.subpad(nlines, ncols, begin_y, begin_x)</code></dt>
   <dd><p>Return a sub-window, whose upper-left corner is at <code>(begin_y, begin_x)</code>, and
 whose width/height is <em>ncols</em>/<em>nlines</em>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.subwin"><code class="sig-name">window.subwin(begin_y, begin_x)</code></dt>
-  <dt id="py:method:curses.window.subwin"><code class="sig-name">window.subwin(nlines, ncols, begin_y, begin_x)</code></dt>
+  <dt><code class="sig-name">window.subwin(nlines, ncols, begin_y, begin_x)</code></dt>
   <dd><p>Return a sub-window, whose upper-left corner is at <code>(begin_y, begin_x)</code>, and
 whose width/height is <em>ncols</em>/<em>nlines</em>.</p>
 <p>By default, the sub-window will extend from the specified position to the lower
@@ -1772,7 +1772,7 @@ optimizations.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:curses.window.vline"><code class="sig-name">window.vline(ch, n[, attr])</code></dt>
-  <dt id="py:method:curses.window.vline"><code class="sig-name">window.vline(y, x, ch, n[, attr])</code></dt>
+  <dt><code class="sig-name">window.vline(y, x, ch, n[, attr])</code></dt>
   <dd><p>Display a vertical line starting at <code>(y, x)</code> with length <em>n</em> consisting of the
 character <em>ch</em> with attributes <em>attr</em>.</p>
 </dd>

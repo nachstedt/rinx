@@ -289,8 +289,7 @@
         <a class="next" href="logging-cookbook.html">Logging Cookbook &rarr;</a>
       </nav>
       
-      <a id="logging-howto"></a>
-<h1 id="logging-howto">Logging HOWTO</h1>
+      <h1 id="logging-howto">Logging HOWTO</h1>
 <p>:Author: Vinay Sajip &lt;vinay_sajip at red-dove dot com&gt;</p>
 <a id="logging-basic-tutorial"></a>
 <p>This page contains tutorial information. For links to reference information and a
@@ -1229,7 +1228,6 @@ level acts as a filter in the same way as a logger's level does. If a handler
 decides to actually dispatch an event, the <a class="reference internal" href="../library/logging.html#py:method:logging.Handler.emit"><code class="xref py method docutils literal">emit</code></a> method is used
 to send the message to its destination. Most user-defined subclasses of
 <a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> will need to override this <a class="reference internal" href="../library/logging.html#py:method:logging.Handler.emit"><code class="xref py method docutils literal">emit</code></a>.</p>
-<a id="custom-levels"></a>
 <h3 id="custom-levels">Custom Levels</h3>
 <p>Defining your own levels is possible, but should not be necessary, as the
 existing levels have been chosen on the basis of practical experience.
@@ -1240,7 +1238,6 @@ library authors all define their own custom levels, there is a chance that
 the logging output from such multiple libraries used together will be
 difficult for the using developer to control and/or interpret, because a
 given numeric value might mean different things for different libraries.</p>
-<a id="useful-handlers"></a>
 <h2 id="useful-handlers">Useful Handlers</h2>
 <p>In addition to the base <a class="reference internal" href="../library/logging.html#py:class:logging.Handler"><code class="xref py class docutils literal">Handler</code></a> class, many useful subclasses are
 provided:</p>

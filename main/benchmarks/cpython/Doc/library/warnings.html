@@ -477,7 +477,6 @@ custom implementations.</p>
 <p><a class="reference internal" href="logging.html#py:function:logging.captureWarnings"><code class="xref py function docutils literal">logging.captureWarnings</code></a> allows you to handle all warnings with
 the standard logging infrastructure.</p>
 </div>
-<a id="warning-categories"></a>
 <h2 id="warning-categories">Warning Categories</h2>
 <p>There are a number of built-in exceptions that represent warning categories.
 This categorization is useful to be able to filter out groups of warnings.</p>
@@ -691,7 +690,6 @@ match, or <code>0</code> to match all line numbers.</p>
 class, to turn a warning into an error we simply raise <code>category(message)</code>.</p>
 <p>If a warning is reported and doesn't match any registered filter then the
 "default" action is applied (hence its name).</p>
-<a id="repeated-warning-suppression-criteria"></a>
 <h3 id="repeated-warning-suppression-criteria">Repeated Warning Suppression Criteria</h3>
 <p>The filters that suppress repeated warnings apply the following criteria to determine if a warning is considered a repeat:</p>
 <ul>
@@ -702,7 +700,6 @@ class, to turn a warning into an error we simply raise <code>category(message)</
 <li><p><code>"once"</code>: A warning is considered a repeat if the (<em>message</em>, <em>category</em>) are the same, ignoring the module and line number.</p>
 </li>
 </ul>
-<a id="describing-warning-filters"></a>
 <h3 id="describing-warning-filters">Describing Warning Filters</h3>
 <p>The warnings filter is initialized by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W</code></a> options passed to the Python
 interpreter command line and the :envvar:`PYTHONWARNINGS` environment variable.
@@ -737,7 +734,6 @@ Some examples:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ignore</span></span>,<span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">default</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mymodule</span></span>    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Only report warnings triggered by &quot;mymodule&quot;
 </span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">error</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mymodule</span></span>             <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Convert warnings to errors in &quot;mymodule&quot;</span></span></pre></div>
-<a id="default-warning-filter"></a>
 <h3 id="default-warning-filter">Default Warning Filter</h3>
 <p>By default, Python installs several warning filters, which can be overridden by
 the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-W"><code class="xref std cmdoption docutils literal">-W</code></a> command-line option, the :envvar:`PYTHONWARNINGS` environment

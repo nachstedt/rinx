@@ -326,7 +326,6 @@ resource leaks.</p>
 <p>The buffer protocol is now accessible in Python, see
 <a href="../reference/datamodel.html#python-buffer-protocol">Emulating buffer types</a> and <a class="reference internal" href="../library/stdtypes.html#py:class:memoryview"><code class="xref py class docutils literal">memoryview</code></a>.</p>
 </div>
-<a id="buffer-structure"></a>
 <h2 id="buffer-structure">Buffer structure</h2>
 <p>Buffer structures (or simply "buffers") are useful as a way to expose the
 binary data from another object to the Python programmer.  They can also be
@@ -479,7 +478,6 @@ buffers SHOULD be able to handle up to <code class="xref c macro docutils litera
 Currently set to 64.</p>
 </dd>
 </dl>
-<a id="buffer-request-types"></a>
 <h2 id="buffer-request-types">Buffer request types</h2>
 <p>Buffers are usually obtained by sending a buffer request to an exporting
 object via <a class="reference internal" href="buffer.html#c:function:PyObject_GetBuffer"><code class="xref c function docutils literal">PyObject_GetBuffer</code></a>. Since the complexity of the logical

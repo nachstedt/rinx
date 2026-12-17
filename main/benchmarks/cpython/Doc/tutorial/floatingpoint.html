@@ -233,10 +233,10 @@ actually stored in the machine.</p>
 1/3.  You can approximate that as a base 10 fraction:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>3</span></span></pre></div>
-<p>or, better, :</p>
+<p>or, better,</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>33</span></span></pre></div>
-<p>or, better, :</p>
+<p>or, better,</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>333</span></span></pre></div>
 <p>and so on.  No matter how many digits you're willing to write down, the result
@@ -244,7 +244,7 @@ will never be exactly 1/3, but will be an increasingly better approximation of
 1/3.</p>
 <p>In the same way, no matter how many base 2 digits you're willing to use, the
 decimal value 0.1 cannot be represented exactly as a base 2 fraction.  In base
-2, 1/10 is the infinitely repeating fraction :</p>
+2, 1/10 is the infinitely repeating fraction</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>0001100110011001100110011001100110011001100110011</span><span class="hl-constant hl-language hl-python">...</span></span></pre></div>
 <p>Stop at any finite number of bits, and you get an approximation.  On most
@@ -416,11 +416,10 @@ and almost all platforms map Python floats to IEEE 754 binary64 "double
 precision" values.  IEEE 754 binary64 values contain 53 bits of precision, so
 on input the computer strives to convert 0.1 to the closest fraction it can of
 the form <em>J</em>/2**<em>N</em> where <em>J</em> is an integer containing exactly 53 bits.
-Rewriting
-:</p>
+Rewriting</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">~</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">J</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">N</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span></span></pre></div>
-<p>as :</p>
+<p>as</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">J</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">~</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">N</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10</span></span></pre></div>
 <p>and recalling that <em>J</em> has exactly 53 bits (is <code>&gt;= 2**52</code> but <code>&lt; 2**53</code>),

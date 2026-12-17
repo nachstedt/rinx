@@ -432,11 +432,11 @@ normally after the entire :keyword:`try` statement.
 and the exception occurs in the :keyword:`!try` clause of the inner handler,
 the outer handler will not handle the exception.)</p>
 <p>When an exception has been assigned using <code>as target</code>, it is cleared at the
-end of the :keyword:`!except` clause.  This is as if :</p>
+end of the :keyword:`!except` clause.  This is as if</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-exception hl-catch hl-python"><span class="hl-keyword hl-control hl-exception hl-catch hl-python">except</span> <span class="hl-meta hl-generic-name hl-python">E</span> <span class="hl-keyword hl-control hl-exception hl-catch hl-as hl-python">as</span></span><span class="hl-meta hl-statement hl-exception hl-catch hl-python"> <span class="hl-meta hl-generic-name hl-python">N</span></span><span class="hl-meta hl-statement hl-exception hl-catch hl-python"><span class="hl-punctuation hl-section hl-block hl-exception hl-catch hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">foo</span></span></span></pre></div>
-<p>was translated to :</p>
+<p>was translated to</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-exception hl-catch hl-python"><span class="hl-keyword hl-control hl-exception hl-catch hl-python">except</span> <span class="hl-meta hl-generic-name hl-python">E</span> <span class="hl-keyword hl-control hl-exception hl-catch hl-as hl-python">as</span></span><span class="hl-meta hl-statement hl-exception hl-catch hl-python"> <span class="hl-meta hl-generic-name hl-python">N</span></span><span class="hl-meta hl-statement hl-exception hl-catch hl-python"><span class="hl-punctuation hl-section hl-block hl-exception hl-catch hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
@@ -887,7 +887,6 @@ does for illustration purposes (credits to Raymond Hettinger for a document that
 inspired most of the descriptions). Note that these descriptions are purely for
 illustration purposes and <strong>may not</strong> reflect
 the underlying implementation.  Furthermore, they do not cover all valid forms.</p>
-<a id="or-patterns"></a>
 <h4 id="or-patterns"><span class="section-number">8.6.4.1. </span>OR Patterns</h4>
 <p>An OR pattern is two or more patterns separated by vertical
 bars <code>|</code>.  Syntax:</p>
@@ -903,7 +902,6 @@ until one succeeds.  The OR pattern is then considered successful.  Otherwise,
 if none of the subpatterns succeed, the OR pattern fails.</p>
 <p>In simple terms, <code>P1 | P2 | ...</code> will try to match <code>P1</code>, if it fails it will try to
 match <code>P2</code>, succeeding immediately if any succeeds, failing otherwise.</p>
-<a id="as-patterns"></a>
 <h4 id="as-patterns"><span class="section-number">8.6.4.2. </span>AS Patterns</h4>
 <p>An AS pattern matches an OR pattern on the left of the :keyword:`as`
 keyword against a subject.  Syntax:</p>
@@ -917,7 +915,6 @@ the subject to the name on the right of the as keyword and succeeds.
 <code>capture_pattern</code> cannot be a <code>_</code>.</p>
 <p>In simple terms <code>P as NAME</code> will match with <code>P</code>, and on success it will
 set <code>NAME = &lt;subject&gt;</code>.</p>
-<a id="literal-patterns"></a>
 <h4 id="literal-patterns"><span class="section-number">8.6.4.3. </span>Literal Patterns</h4>
 <p>A literal pattern corresponds to most
 <a href="lexical_analysis.html#literals">literals</a> in Python.  Syntax:</p>
@@ -942,7 +939,6 @@ for expressing <a href="lexical_analysis.html#imaginary">complex numbers</a>; th
 on the left and an imaginary number on the right. E.g. <code>3 + 4j</code>.</p>
 <p>In simple terms, <code>LITERAL</code> will succeed only if <code>&lt;subject&gt; == LITERAL</code>. For
 the singletons <code>None</code>, <code>True</code> and <code>False</code>, the :keyword:`is` operator is used.</p>
-<a id="capture-patterns"></a>
 <h4 id="capture-patterns"><span class="section-number">8.6.4.4. </span>Capture Patterns</h4>
 <p>A capture pattern binds the subject value to a name.
 Syntax:</p>
@@ -961,7 +957,6 @@ established by the assignment expression operator in <span class="target" id="in
 name becomes a local variable in the closest containing function scope unless
 there's an applicable :keyword:`global` or :keyword:`nonlocal` statement.</p>
 <p>In simple terms <code>NAME</code> will always succeed and it will set <code>NAME = &lt;subject&gt;</code>.</p>
-<a id="wildcard-patterns"></a>
 <h4 id="wildcard-patterns"><span class="section-number">8.6.4.5. </span>Wildcard Patterns</h4>
 <p>A wildcard pattern always succeeds (matches anything)
 and binds no name.  Syntax:</p>
@@ -974,7 +969,6 @@ and binds no name.  Syntax:</p>
 but only within patterns.  It is an identifier, as usual, even within
 <code>match</code> subject expressions, <code>guard</code>s, and <code>case</code> blocks.</p>
 <p>In simple terms, <code>_</code> will always succeed.</p>
-<a id="value-patterns"></a>
 <h4 id="value-patterns"><span class="section-number">8.6.4.6. </span>Value Patterns</h4>
 <p>A value pattern represents a named value in Python.
 Syntax:</p>
@@ -997,7 +991,6 @@ interpreter may cache the first value found and reuse it rather than repeat
 the same lookup.  This cache is strictly tied to a given execution of a
 given match statement.</p>
 </div>
-<a id="group-patterns"></a>
 <h4 id="group-patterns"><span class="section-number">8.6.4.7. </span>Group Patterns</h4>
 <p>A group pattern allows users to add parentheses around patterns to
 emphasize the intended grouping.  Otherwise, it has no additional syntax.
@@ -1008,7 +1001,6 @@ Syntax:</p>
    group_pattern: "(" `pattern` ")"</pre>
 </div>
 <p>In simple terms <code>(P)</code> has the same effect as <code>P</code>.</p>
-<a id="sequence-patterns"></a>
 <h4 id="sequence-patterns"><span class="section-number">8.6.4.8. </span>Sequence Patterns</h4>
 <p>A sequence pattern contains several subpatterns to be matched against sequence elements.
 The syntax is similar to the unpacking of a list or tuple.</p>
@@ -1096,7 +1088,6 @@ happens:</p>
 <li><p>… and so on for the corresponding pattern/element.</p>
 </li>
 </ul>
-<a id="mapping-patterns"></a>
 <h4 id="mapping-patterns"><span class="section-number">8.6.4.9. </span>Mapping Patterns</h4>
 <p>A mapping pattern contains one or more key-value patterns.  The syntax is
 similar to the construction of a dictionary.
@@ -1148,7 +1139,6 @@ happens:</p>
 <li><p>… and so on for the corresponding KEY/pattern pair.</p>
 </li>
 </ul>
-<a id="class-patterns"></a>
 <h4 id="class-patterns"><span class="section-number">8.6.4.10. </span>Class Patterns</h4>
 <p>A class pattern represents a class and its positional and keyword arguments
 (if any).  Syntax:</p>
@@ -1324,12 +1314,12 @@ Decorator expressions are evaluated when the function is defined, in the scope
 that contains the function definition.  The result must be a callable, which is
 invoked with the function object as the only argument. The returned value is
 bound to the function name instead of the function object.  Multiple decorators
-are applied in nested fashion. For example, the following code :</p>
+are applied in nested fashion. For example, the following code</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-annotation hl-function hl-python"></span></span><span class="hl-meta hl-annotation hl-function hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">f1</span></span></span></span><span class="hl-meta hl-annotation hl-function hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span><span class="hl-meta hl-annotation hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span></span><span class="hl-meta hl-annotation hl-function hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-python"><span class="hl-meta hl-generic-name hl-python">f2</span></span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">func</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span> <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
-<p>is roughly equivalent to :</p>
+<p>is roughly equivalent to</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">func</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span> <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">func</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">f1</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">f2</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">func</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -1454,11 +1444,11 @@ Class decorators were introduced in <span class="target" id="index-51"></span><a
 gives a list of base classes (see <a href="datamodel.html#metaclasses">Metaclasses</a> for more advanced uses), so
 each item in the list should evaluate to a class object which allows
 subclassing.  Classes without an inheritance list inherit, by default, from the
-base class <a class="reference internal" href="../library/functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a>; hence, :</p>
+base class <a class="reference internal" href="../library/functions.html#py:class:object"><code class="xref py class docutils literal">object</code></a>; hence,</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">Foo</span></span><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
-<p>is equivalent to :</p>
+<p>is equivalent to</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">Foo</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">object</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
@@ -1476,12 +1466,12 @@ after the class is created and only for classes that were defined using
 the definition syntax.</p>
 <p>Class creation can be customized heavily using <a href="datamodel.html#metaclasses">metaclasses</a>.</p>
 <span id="index-29"></span>
-<p>Classes can also be decorated: just like when decorating functions, :</p>
+<p>Classes can also be decorated: just like when decorating functions,</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-annotation hl-function hl-python"></span></span><span class="hl-meta hl-annotation hl-function hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">f1</span></span></span></span><span class="hl-meta hl-annotation hl-function hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span><span class="hl-meta hl-annotation hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span></span><span class="hl-meta hl-annotation hl-function hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-python"><span class="hl-meta hl-generic-name hl-python">f2</span></span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">Foo</span></span><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span> <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
-<p>is roughly equivalent to :</p>
+<p>is roughly equivalent to</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">Foo</span></span><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span> <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Foo</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">f1</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">arg</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">f2</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Foo</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -1530,7 +1520,7 @@ were introduced in <span class="target" id="index-55"></span><a class="pep refer
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
 <span id="index-30"></span>
-<a id="`async def`"></a>
+<a id="async def"></a>
 <h3 id="coroutine-function-definition"><span class="section-number">8.9.1. </span>Coroutine function definition</h3>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'productionlist'</p>
@@ -1557,7 +1547,7 @@ of a coroutine function.</p>
 treated as such inside the body of a coroutine function.</p>
 </div>
 <span id="index-32"></span>
-<a id="`async for`"></a>
+<a id="async for"></a>
 <h3 id="the-keyword-async-for-statement"><span class="section-number">8.9.2. </span>The :keyword:`!async for` statement</h3>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'productionlist'</p>
@@ -1594,7 +1584,7 @@ iterables.</p>
 <p>It is a <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a> to use an <code>async for</code> statement outside the
 body of a coroutine function.</p>
 <span id="index-33"></span>
-<a id="`async with`"></a>
+<a id="async with"></a>
 <h3 id="the-keyword-async-with-statement"><span class="section-number">8.9.3. </span>The :keyword:`!async with` statement</h3>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'productionlist'</p>
@@ -1656,7 +1646,7 @@ and added supporting syntax.</p>
    typevartuple: "*" `identifier` ("=" `expression`)?
    paramspec: "**" `identifier` ("=" `expression`)?</pre>
 </div>
-<p><a href="compound_stmts.html#def">Functions</a> (including <a href="#async def" class="broken-link">coroutines</a>),
+<p><a href="compound_stmts.html#def">Functions</a> (including <a href="compound_stmts.html#async def">coroutines</a>),
 <a href="compound_stmts.html#class">classes</a> and <a href="simple_stmts.html#type">type aliases</a> may
 contain a type parameter list:</p>
 <div class="highlight hl-code"><pre>
@@ -1741,7 +1731,6 @@ sentinel object <a class="reference internal" href="../library/typing.html#py:da
 <span class="hl-source hl-python"><span class="hl-meta hl-group hl-python">   <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">d</span></span>: <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Callable</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">SimpleParamSpec</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">TypeVarWithConstraints</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-tuple hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-group hl-python">   <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">e</span></span>: <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">SimpleTypeVarTuple</span></span><span class="hl-punctuation hl-separator hl-tuple hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-constant hl-language hl-python">...</span></span></pre></div>
-<a id="generic-functions"></a>
 <h3 id="generic-functions"><span class="section-number">8.10.1. </span>Generic functions</h3>
 <p>Generic functions are declared as follows:</p>
 <div class="highlight hl-code"><pre>
@@ -1792,7 +1781,6 @@ as well as for additional flavors of type parameters:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">func</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">decorator</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">TYPE_PARAMS_OF_func</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>The capitalized names like <code>DEFAULT_OF_arg</code> are not actually
 bound at runtime.</p>
-<a id="generic-classes"></a>
 <h3 id="generic-classes"><span class="section-number">8.10.2. </span>Generic classes</h3>
 <p>Generic classes are declared as follows:</p>
 <div class="highlight hl-code"><pre>
@@ -1826,7 +1814,6 @@ by this example:</p>
 <span class="hl-source hl-python">        <span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Bag</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Bag</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">decorator</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">TYPE_PARAMS_OF_Bag</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<a id="generic-type-aliases"></a>
 <h3 id="generic-type-aliases"><span class="section-number">8.10.3. </span>Generic type aliases</h3>
 <p>The :keyword:`type` statement can also be used to create a generic type alias:</p>
 <div class="highlight hl-code"><pre>
@@ -1846,7 +1833,6 @@ this is equivalent to:</p>
 <p>Here, <code>annotation-def</code> (not a real keyword) indicates an
 <a href="executionmodel.html#annotation-scopes">annotation scope</a>. The capitalized names
 like <code>TYPE_PARAMS_OF_ListOrSet</code> are not actually bound at runtime.</p>
-<a id="annotations"></a>
 <h2 id="annotations"><span class="section-number">8.11. </span>Annotations</h2>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>

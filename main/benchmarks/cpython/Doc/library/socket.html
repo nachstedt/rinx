@@ -2116,7 +2116,6 @@ Consult <a class="reference internal" href="socket.html#py:method:socket.socket.
 </div>
 </dd>
 </dl>
-<a id="socket-objects"></a>
 <h2 id="socket-objects">Socket Objects</h2>
 <p>Socket objects have the following methods.  Except for
 <a class="reference internal" href="socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">makefile</code></a>, these correspond to Unix system calls applicable
@@ -2456,7 +2455,7 @@ start of its associated data.</p>
 following function will receive up to <em>maxfds</em> file descriptors,
 returning the message data and a list containing the descriptors
 (while ignoring unexpected conditions such as unrelated control
-messages being received).  See also <a class="reference internal" href="socket.html#py:method:socket.socket.sendmsg"><code class="xref py method docutils literal">sendmsg</code></a>. :</p>
+messages being received).  See also <a class="reference internal" href="socket.html#py:method:socket.socket.sendmsg"><code class="xref py method docutils literal">sendmsg</code></a>.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span></span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">array</span></span></span></span>
 <span class="hl-source hl-python"></span>
@@ -2585,7 +2584,7 @@ an <a class="reference internal" href="exceptions.html#py:exception:InterruptedE
 </dl>
 <dl class="py method">
   <dt id="py:method:socket.socket.sendto"><code class="sig-name">socket.sendto(bytes, address)</code></dt>
-  <dt id="py:method:socket.socket.sendto"><code class="sig-name">socket.sendto(bytes, flags, address)</code></dt>
+  <dt><code class="sig-name">socket.sendto(bytes, flags, address)</code></dt>
   <dd><p>Send data to the socket.  The socket should not be connected to a remote socket,
 since the destination socket is specified by <em>address</em>.  The optional <em>flags</em>
 argument has the same meaning as for <a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">recv</code></a> above.  Return the number of
@@ -2626,7 +2625,7 @@ destination address for the message.  The return value is the
 number of bytes of non-ancillary data sent.</p>
 <p>The following function sends the list of file descriptors <em>fds</em>
 over an <a class="reference internal" href="socket.html#py:data:socket.AF_UNIX"><code class="xref py data docutils literal">AF_UNIX</code></a> socket, on systems which support the
-<a href="#" class="broken-link"><code class="xref py data docutils literal">SCM_RIGHTS</code></a> mechanism.  See also <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg</code></a>. :</p>
+<a href="#" class="broken-link"><code class="xref py data docutils literal">SCM_RIGHTS</code></a> mechanism.  See also <a class="reference internal" href="socket.html#py:method:socket.socket.recvmsg"><code class="xref py method docutils literal">recvmsg</code></a>.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span></span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">array</span></span></span></span>
 <span class="hl-source hl-python"></span>
@@ -2729,7 +2728,7 @@ non-blocking mode. If <code>None</code> is given, the socket is put in blocking 
 </dl>
 <dl class="py method">
   <dt id="py:method:socket.socket.setsockopt"><code class="sig-name">socket.setsockopt(level, optname, value: int | Buffer)</code></dt>
-  <dt id="py:method:socket.socket.setsockopt"><code class="sig-name">socket.setsockopt(level, optname, None, optlen: int)</code></dt>
+  <dt><code class="sig-name">socket.setsockopt(level, optname, None, optlen: int)</code></dt>
   <dd><span id="index-2"></span>
 <p>Set the value of the given socket option (see the Unix manual page
 :manpage:`setsockopt(2)`).  The needed symbolic constants are defined in this
@@ -2861,7 +2860,7 @@ client only needs the sequence <a href="#" class="broken-link"><code class="xref
 note that the server does not <a class="reference internal" href="socket.html#py:method:socket.socket.sendall"><code class="xref py method docutils literal">sendall</code></a>/<a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">recv</code></a> on
 the socket it is listening on but on the new socket returned by
 <a class="reference internal" href="socket.html#py:method:socket.socket.accept"><code class="xref py method docutils literal">accept</code></a>.</p>
-<p>The first two examples support IPv4 only. :</p>
+<p>The first two examples support IPv4 only.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Echo server program
 </span></span>
@@ -2900,7 +2899,7 @@ IPv6. The server side will listen to the first address family available (it
 should listen to both instead). On most of IPv6-ready systems, IPv6 will take
 precedence and the server may not accept IPv4 traffic. The client side will try
 to connect to all the addresses returned as a result of the name resolution, and
-sends traffic to the first one connected successfully. :</p>
+sends traffic to the first one connected successfully.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Echo server program
 </span></span>

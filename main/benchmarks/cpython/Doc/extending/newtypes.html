@@ -320,18 +320,18 @@ information about the various handlers.  We won't go in the order they are
 defined in the structure, because there is a lot of historical baggage that
 impacts the ordering of the fields.  It's often easiest to find an example
 that includes the fields you need and then change the values to suit your new
-type. :</p>
+type.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">const</span> <span class="hl-storage hl-type hl-c">char</span> <span class="hl-keyword hl-operator hl-c">*</span>tp_name<span class="hl-punctuation hl-terminator hl-c">;</span> <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> For printing <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span></pre></div>
 <p>The name of the type – as mentioned in the previous chapter, this will appear in
 various places, almost entirely for diagnostic purposes. Try to choose something
-that will be helpful in such a situation! :</p>
+that will be helpful in such a situation!</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">Py_ssize_t tp_basicsize<span class="hl-punctuation hl-separator hl-c">,</span> tp_itemsize<span class="hl-punctuation hl-terminator hl-c">;</span> <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> For allocation <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span></pre></div>
 <p>These fields tell the runtime how much memory to allocate when new objects of
 this type are created.  Python has some built-in support for variable length
 structures (think: strings, tuples) which is where the <a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_itemsize"><code class="xref c member docutils literal">tp_itemsize</code></a> field
-comes in.  This will be dealt with later. :</p>
+comes in.  This will be dealt with later.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">const</span> <span class="hl-storage hl-type hl-c">char</span> <span class="hl-keyword hl-operator hl-c">*</span>tp_doc<span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>Here you can put a string (or its address) that you want returned when the
@@ -472,7 +472,7 @@ a special case, for which the new value passed to the handler is <code>NULL</cod
 only needs to implement the functions for one pair.  The difference is that one
 pair takes the name of the attribute as a :c:expr:`char*`, while the other
 accepts a :c:expr:`PyObject*`.  Each type can use whichever pair makes more
-sense for the implementation's convenience. :</p>
+sense for the implementation's convenience.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">getattrfunc  tp_getattr<span class="hl-punctuation hl-terminator hl-c">;</span>        <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> char * version <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span>
 <span class="hl-source hl-c">setattrfunc  tp_setattr<span class="hl-punctuation hl-terminator hl-c">;</span></span>
@@ -485,7 +485,6 @@ provide the :c:expr:`PyObject*` version of the attribute management functions.
 The actual need for type-specific attribute handlers almost completely
 disappeared starting with Python 2.2, though there are many examples which have
 not been updated to use some of the new generic mechanism that is available.</p>
-<a id="generic-attribute-management"></a>
 <h3 id="generic-attribute-management"><span class="section-number">3.3.1. </span>Generic Attribute Management</h3>
 <p>Most extension types only use <em>simple</em> attributes.  So, what makes the
 attributes simple?  There are only a couple of conditions that must be met:</p>
@@ -580,7 +579,7 @@ method of a class would be called.</p>
 <a class="reference internal" href="../reference/datamodel.html#py:method:object.__delattr__"><code class="xref py method docutils literal">__delattr__</code></a> method of a class instance would be called.  When an
 attribute should be deleted, the third parameter will be <code>NULL</code>.  Here is an
 example that simply raises an exception; if this were really all you wanted, the
-<a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_setattr"><code class="xref c member docutils literal">tp_setattr</code></a> handler should be set to <code>NULL</code>. :</p>
+<a class="reference internal" href="../c-api/typeobj.html#c:member:PyTypeObject.tp_setattr"><code class="xref c member docutils literal">tp_setattr</code></a> handler should be set to <code>NULL</code>.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-storage hl-modifier hl-c">static</span> <span class="hl-storage hl-type hl-c">int</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">newdatatype_setattr</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">op</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-storage hl-type hl-c">char</span> <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">name</span><span class="hl-punctuation hl-separator hl-c">,</span> PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">v</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-meta hl-function hl-c"></span></span>
@@ -642,7 +641,7 @@ blocks of handlers referenced by the type object.  For newer protocols there are
 additional slots in the main type object, with a flag bit being set to indicate
 that the slots are present and should be checked by the interpreter.  (The flag
 bit does not indicate that the slot values are non-<code>NULL</code>. The flag may be set
-to indicate the presence of a slot, but a slot may still be unfilled.) :</p>
+to indicate the presence of a slot, but a slot may still be unfilled.)</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">PyNumberMethods   <span class="hl-keyword hl-operator hl-c">*</span>tp_as_number<span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c">PySequenceMethods <span class="hl-keyword hl-operator hl-c">*</span>tp_as_sequence<span class="hl-punctuation hl-terminator hl-c">;</span></span>
@@ -652,7 +651,7 @@ mapping object, then you place the address of a structure that implements the C
 type <a class="reference internal" href="../c-api/typeobj.html#c:type:PyNumberMethods"><code class="xref c type docutils literal">PyNumberMethods</code></a>, <a class="reference internal" href="../c-api/typeobj.html#c:type:PySequenceMethods"><code class="xref c type docutils literal">PySequenceMethods</code></a>, or
 <a class="reference internal" href="../c-api/typeobj.html#c:type:PyMappingMethods"><code class="xref c type docutils literal">PyMappingMethods</code></a>, respectively. It is up to you to fill in this
 structure with appropriate values. You can find examples of the use of each of
-these in the :file:`Objects` directory of the Python source distribution. :</p>
+these in the :file:`Objects` directory of the Python source distribution.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">hashfunc tp_hash<span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>This function, if you choose to provide it, should return a hash number for an

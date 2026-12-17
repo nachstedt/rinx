@@ -239,7 +239,7 @@ interpreter.</p>
 <p>The first is done by executing <code>chmod +x scriptfile</code> or perhaps <code>chmod 755
 scriptfile</code>.</p>
 <p>The second can be done in a number of ways.  The most straightforward way is to
-write :</p>
+write</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>!/usr/local/bin/python</span></span></pre></div>
 <p>as the very first line of your file, using the pathname for where the Python
@@ -265,7 +265,7 @@ following hack (due to Alex Rezinsky):</p>
 <span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell"><span class="hl-string hl-quoted hl-double hl-shell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-shell">&quot;</span><span class="hl-punctuation hl-definition hl-string hl-end hl-shell">&quot;</span></span><span class="hl-string hl-quoted hl-double hl-shell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-shell">&quot;</span></span></span></span></span></pre></div>
 </div>
 <p>The minor disadvantage is that this defines the script's __doc__ string.
-However, you can fix that by adding :</p>
+However, you can fix that by adding</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__doc__</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-block hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;&quot;&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-block hl-python"><span class="hl-meta hl-string hl-python"></span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-block hl-python">...Whatever...<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;&quot;&quot;</span></span></span></span></pre></div>
 <h3 id="is-there-a-curses-termcap-package-for-python">Is there a curses/termcap package for Python?</h3>
@@ -283,7 +283,7 @@ currently maintained OSes that fall into this category.</p>
 <code class="xref c function docutils literal">onexit</code>.</p>
 <h3 id="why-don-t-my-signal-handlers-work">Why don't my signal handlers work?</h3>
 <p>The most common problem is that the signal handler is declared with the wrong
-argument list.  It is called as :</p>
+argument list.  It is called as</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">handler</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">signum</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">frame</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>so it should be declared with two parameters:</p>
@@ -304,7 +304,7 @@ surprising and delightful effect of making the program run faster (because local
 variable accesses are faster than global accesses).  Furthermore the program
 should avoid depending on mutating global variables, since this makes testing
 much more difficult to do.</p>
-<p>The "global main logic" of your program may be as simple as :</p>
+<p>The "global main logic" of your program may be as simple as</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">__main__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main_logic</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -317,7 +317,7 @@ surprisingly easy.  You can make coding much more pleasant and fun by writing
 your test functions in parallel with the "production code", since this makes it
 easy to find bugs and even design flaws earlier.</p>
 <p>"Support modules" that are not intended to be the main module of a program may
-include a self-test of the module. :</p>
+include a self-test of the module.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">__main__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">self_test</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -626,7 +626,7 @@ https://wiki.python.org/moin/WebProgramming.</p>
 <h3 id="how-do-i-send-mail-from-a-python-script">How do I send mail from a Python script?</h3>
 <p>Use the standard library module <a class="reference internal" href="../library/smtplib.html#py:module:smtplib" title="smtplib: SMTP protocol client (requires sockets)."><code class="xref py module docutils literal">smtplib</code></a>.</p>
 <p>Here's a very simple interactive mail sender that uses it.  This method will
-work on any host that supports an SMTP listener. :</p>
+work on any host that supports an SMTP listener.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">smtplib</span></span></span></span>
 <span class="hl-source hl-python"></span>

@@ -1018,7 +1018,7 @@ it returns <code>NULL</code>.</p>
 <dl class="c function">
   <dt id="c:function:Py_GetVersion"><code class="sig-name">const char* Py_GetVersion()</code></dt>
   <dd><p>Return the version of this Python interpreter.  This is a string that looks
-something like :</p>
+something like</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>3.0a5+ (py3k:63103M, May 12 2008, 00:53:55) <span class="hl-constant hl-character hl-escape hl-c">\n</span>[GCC 4.2.3]<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span></span></pre></div>
 <span id="index-4"></span>
@@ -1065,7 +1065,7 @@ value.  The value is available to Python code as part of the variable
 <dl class="c function">
   <dt id="c:function:Py_GetBuildInfo"><code class="sig-name">const char* Py_GetBuildInfo()</code></dt>
   <dd><p>Return information about the sequence number and build date and time  of the
-current Python interpreter instance, for example :</p>
+current Python interpreter instance, for example</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>#67, Aug  1 1997, 22:34:28<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span></span></pre></div>
 <span id="index-8"></span>
@@ -1356,7 +1356,6 @@ nature of the <a href="init.html#sub-interpreter-support">"main" interpreter</a>
 thread, where the CPython global runtime was originally initialized.
 The only exception is if <a href="#" class="broken-link"><code class="xref c function docutils literal">exec</code></a> will be called immediately
 after.</p>
-<a id="cautions-regarding-runtime-finalization"></a>
 <h3 id="cautions-regarding-runtime-finalization">Cautions regarding runtime finalization</h3>
 <p>In the late stage of <a class="reference internal" href="../glossary.html#term-interpreter-shutdown"><span class="xref std std-term">interpreter shutdown</span></a>, after attempting to wait for
 non-daemon threads to exit (though this can be interrupted by
@@ -1937,7 +1936,6 @@ reported.</p>
 available (even when threads have not been initialized).</p>
 </dd>
 </dl>
-<a id="sub-interpreter-support"></a>
 <h2 id="sub-interpreter-support">Sub-interpreter support</h2>
 <p>While in most uses, you will only embed a single Python interpreter, there
 are cases where you need to create several independent interpreters in the
@@ -2778,7 +2776,6 @@ state may change immediately after the check.</p>
 </div>
 </dd>
 </dl>
-<a id="python-critical-section-api"></a>
 <h3 id="python-critical-section-api">Python Critical Section API</h3>
 <p>The critical section API provides a deadlock avoidance layer on top of
 per-object locks for <a class="reference internal" href="../glossary.html#term-free-threading"><span class="xref std std-term">free-threaded</span></a> CPython.  They are

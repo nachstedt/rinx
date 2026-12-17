@@ -410,8 +410,8 @@ the metadata of an installed <a href="https://packaging.python.org/en/latest/glo
 such as its entry points
 or its top-level names (<a href="https://packaging.python.org/en/latest/glossary/#term-Import-Package">Import Package</a>s, modules, if any).
 Built in part on Python's import system, this library
-intends to replace similar functionality in the <a href="#" class="broken-link">entry point
-API</a> and <a href="#" class="broken-link">metadata API</a> of <code>pkg_resources</code>. Along with
+intends to replace similar functionality in the <a href="https://setuptools.readthedocs.io/en/latest/pkg_resources.html#entry-points">entry point
+API</a> and <a href="https://setuptools.readthedocs.io/en/latest/pkg_resources.html#metadata-api">metadata API</a> of <code>pkg_resources</code>. Along with
 <a class="reference internal" href="importlib.resources.html#py:module:importlib.resources" title="importlib.resources: Package resource reading, opening, and access"><code class="xref py module docutils literal">importlib.resources</code></a>,
 this package can eliminate the need to use the older and less efficient
 <code>pkg_resources</code> package.</p>
@@ -490,7 +490,6 @@ current Python environment.</p>
 </dl>
 <h2 id="functional-api">Functional API</h2>
 <p>This package provides the following functionality via its public API.</p>
-<a id="entry-points"></a>
 <h3 id="entry-points">Entry points</h3>
 <dl class="py function">
   <dt id="py:function:importlib.metadata.entry_points"><code class="sig-name">entry_points(**select_params)</code></dt>
@@ -752,7 +751,6 @@ function is not reliable with such installs.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
 </div>
-<a id="distributions"></a>
 <h2 id="distributions">Distributions</h2>
 <dl class="py function">
   <dt id="py:function:importlib.metadata.distribution"><code class="sig-name">distribution(distribution_name)</code></dt>

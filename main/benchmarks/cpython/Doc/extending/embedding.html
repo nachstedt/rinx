@@ -221,7 +221,7 @@ necessary information can be found here.</p>
 <p>The simplest form of embedding Python is the use of the very high level
 interface. This interface is intended to execute a Python script without needing
 to interact with the application directly. This can for example be used to
-perform some operation on a file. :</p>
+perform some operation on a file.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-macro hl-c"><span class="hl-keyword hl-control hl-import hl-define hl-c">#define</span></span><span class="hl-meta hl-preprocessor hl-macro hl-c"> <span class="hl-entity hl-name hl-constant hl-preprocessor hl-c">PY_SSIZE_T_CLEAN</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-preprocessor hl-include hl-c"><span class="hl-keyword hl-control hl-import hl-include hl-c">#include</span> <span class="hl-string hl-quoted hl-other hl-lt-gt hl-include hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&lt;</span>Python.h<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&gt;</span></span>
@@ -310,7 +310,6 @@ C routine, when embedding, you call a Python routine.</p>
 versa.  Also, proper use of references and dealing with errors is assumed to be
 understood.  Since these aspects do not differ from extending the interpreter,
 you can refer to earlier chapters for the required information.</p>
-<a id="pure-embedding"></a>
 <h2 id="pure-embedding"><span class="section-number">1.3. </span>Pure Embedding</h2>
 <p>The first program aims to execute a function in a Python script. Like in the
 section about the very high level interface, the Python interpreter does not
@@ -415,7 +414,7 @@ Result of call: 6</pre></div>
 </div>
 <p>Although the program is quite large for its functionality, most of the code is
 for data conversion between Python and C, and for error reporting.  The
-interesting part with respect to embedding Python starts with :</p>
+interesting part with respect to embedding Python starts with</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_Initialize</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c">pName <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyUnicode_DecodeFSDefault</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">argv<span class="hl-meta hl-brackets hl-c"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-c">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">1</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-c">]</span></span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span>
@@ -424,7 +423,7 @@ interesting part with respect to embedding Python starts with :</p>
 <p>After initializing the interpreter, the script is loaded using
 <a class="reference internal" href="../c-api/import.html#c:function:PyImport_Import"><code class="xref c function docutils literal">PyImport_Import</code></a>.  This routine needs a Python string as its argument,
 which is constructed using the <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_DecodeFSDefault"><code class="xref c function docutils literal">PyUnicode_DecodeFSDefault</code></a> data
-conversion routine. :</p>
+conversion routine.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">pFunc <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyObject_GetAttrString</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">pModule<span class="hl-punctuation hl-separator hl-c">,</span> argv<span class="hl-meta hl-brackets hl-c"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-c">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">2</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-c">]</span></span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span>
 <span class="hl-source hl-c"><span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> pFunc is a new reference <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span>

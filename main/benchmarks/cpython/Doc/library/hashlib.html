@@ -407,7 +407,6 @@ and the MD5 algorithm (defined in internet <span class="target" id="index-3"></s
 <p>If you want the adler32 or crc32 hash functions, they are available in
 the <a class="reference internal" href="zlib.html#py:module:zlib" title="zlib: Low-level interface to compression and decompression routines compatible with gzip."><code class="xref py module docutils literal">zlib</code></a> module.</p>
 </div>
-<a id="hash-algorithms"></a>
 <h2 id="hash-algorithms">Hash algorithms</h2>
 <p>There is one constructor method named for each type of :dfn:`hash`.  All return
 a hash object with the same simple interface. For example: use <a class="reference internal" href="hashlib.html#py:function:hashlib.sha256"><code class="xref py function docutils literal">sha256</code></a>
@@ -461,7 +460,7 @@ non-cryptographic one-way compression function.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p>For any of the MD5, SHA1, SHA2, or SHA3 algorithms that the linked
 OpenSSL does not provide we fall back to a verified implementation from
-the <a href="#" class="broken-link">HACL* project</a>.</p>
+the <a href="https://github.com/hacl-star/hacl-star">HACL* project</a>.</p>
 </div>
 <h2 id="usage">Usage</h2>
 <p>To obtain the digest of the byte string <code>b"Nobody inspects the spammish

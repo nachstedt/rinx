@@ -659,7 +659,6 @@ native byte order, <a class="reference internal" href="codecs.html#py:data:codec
 encodings.</p>
 </dd>
 </dl>
-<a id="codec-base-classes"></a>
 <h2 id="codec-base-classes">Codec Base Classes</h2>
 <p>The <a class="reference internal" href="codecs.html#py:module:codecs" title="codecs: Encode and decode data and streams."><code class="xref py module docutils literal">codecs</code></a> module defines a set of base classes which define the
 interfaces for working with codec objects, and can also be used as the basis
@@ -670,7 +669,6 @@ stream reader and writers typically reuse the stateless encoder/decoder to
 implement the file protocols. Codec authors also need to define how the
 codec will handle encoding and decoding errors.</p>
 <a id="surrogateescape"></a>
-<a id="error-handlers"></a>
 <h3 id="error-handlers">Error Handlers</h3>
 <p>To simplify and standardize error handling, codecs may implement different
 error handling schemes by accepting the <em>errors</em> string argument:</p>
@@ -1372,7 +1370,6 @@ will write <code>0xef</code>, <code>0xbb</code>, <code>0xbf</code> as the first 
 decoding <code>utf-8-sig</code> will skip those three bytes if they appear as the first
 three bytes in the file. In UTF-8, the use of the BOM is discouraged and
 should generally be avoided.</p>
-<a id="standard-encodings"></a>
 <h2 id="standard-encodings">Standard Encodings</h2>
 <p>Python comes with a number of codecs built-in, either implemented as C functions
 or with dictionaries as mapping tables. The following table lists the codecs by
@@ -2380,7 +2377,6 @@ by default.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
 <p>"unicode_internal" codec is removed.</p>
 </div>
-<a id="binary-transforms"></a>
 <h3 id="binary-transforms">Binary Transforms</h3>
 <p>The following codecs provide binary transforms: <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>
 to <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> mappings. They are not supported by <a class="reference internal" href="stdtypes.html#py:method:bytes.decode"><code class="xref py method docutils literal">bytes.decode</code></a>
@@ -2497,7 +2493,6 @@ gzip.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>Restoration of the aliases for the binary transforms.</p>
 </div>
-<a id="standalone-codec-functions"></a>
 <h3 id="standalone-codec-functions">Standalone Codec Functions</h3>
 <p>The following functions provide encoding and decoding functionality similar to codecs,
 but are not available as named codecs through <a class="reference internal" href="codecs.html#py:function:codecs.encode"><code class="xref py function docutils literal">codecs.encode</code></a> or <a class="reference internal" href="codecs.html#py:function:codecs.decode"><code class="xref py function docutils literal">codecs.decode</code></a>.
@@ -2520,7 +2515,6 @@ object and <em>length</em> is the number of bytes consumed.</p>
 object and <em>length</em> is the number of bytes consumed.</p>
 </dd>
 </dl>
-<a id="text-transforms"></a>
 <h3 id="text-transforms">Text Transforms</h3>
 <p>The following codec provides a text transform: a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> to <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
 mapping. It is not supported by <a class="reference internal" href="stdtypes.html#py:method:str.encode"><code class="xref py method docutils literal">str.encode</code></a> (which only produces

@@ -750,7 +750,6 @@ dot-notation is used to get and set such attributes.</p>
 <p>Additional information about a function's definition can be retrieved from its
 <a href="datamodel.html#code-objects">code object</a>
 (accessible via the <a class="reference internal" href="datamodel.html#py:attribute:function.__code__"><code class="xref py attribute docutils literal">__code__</code></a> attribute).</p>
-<a id="instance-methods"></a>
 <h4 id="instance-methods"><span class="section-number">3.2.8.2. </span>Instance methods</h4>
 <span id="index-37"></span>
 <p>An instance method object combines a class, a class instance and any
@@ -904,7 +903,6 @@ a built-in method is <code>alist.append()</code>, assuming <em>alist</em> is a l
 this case, the special read-only attribute <code class="xref py attribute docutils literal">__self__</code> is set to the object
 denoted by <em>alist</em>. (The attribute has the same semantics as it does with
 <a class="reference internal" href="datamodel.html#py:attribute:method.__self__"><code class="xref py attribute docutils literal">other instance methods</code></a>.)</p>
-<a id="classes"></a>
 <h4 id="classes"><span class="section-number">3.2.8.8. </span>Classes</h4>
 <p>Classes are callable.  These objects normally act as factories for new
 instances of themselves, but variations are possible for class types that
@@ -1453,7 +1451,6 @@ abstract class.</p>
 <p>A few types used internally by the interpreter are exposed to the user. Their
 definitions may change with future versions of the interpreter, but they are
 mentioned here for completeness.</p>
-<a id="code-objects"></a>
 <h4 id="code-objects"><span class="section-number">3.2.13.1. </span>Code objects</h4>
 <span id="index-57"></span>
 <p>Code objects represent <em>byte-compiled</em> executable Python code, or <a class="reference internal" href="../glossary.html#term-bytecode"><span class="xref std std-term">bytecode</span></a>.
@@ -1758,7 +1755,6 @@ eliminated by the <a class="reference internal" href="../glossary.html#term-byte
 </div>
 </dd>
 </dl>
-<a id="frame-objects"></a>
 <h4 id="frame-objects"><span class="section-number">3.2.13.2. </span>Frame objects</h4>
 <span id="index-61"></span>
 <p>Frame objects represent execution frames.  They may occur in
@@ -1923,7 +1919,6 @@ or suspended.</p>
 </div>
 </dd>
 </dl>
-<a id="traceback-objects"></a>
 <h4 id="traceback-objects"><span class="section-number">3.2.13.3. </span>Traceback objects</h4>
 <span id="index-64"></span>
 <p>Traceback objects represent the stack trace of an <a href="../tutorial/errors.html#tut-errors">exception</a>.
@@ -2661,7 +2656,6 @@ override methods.  This allows individual instances to acquire behaviors that
 differ from other instances of the same class.</p>
 <p>The <a href="#" class="broken-link"><code class="xref py function docutils literal">property</code></a> function is implemented as a data descriptor. Accordingly,
 instances cannot override the behavior of a property.</p>
-<a id="slots"></a>
 <h4 id="slots"><span class="section-number">3.3.2.4. </span>__slots__</h4>
 <p><em>__slots__</em> allow us to explicitly declare data members (like
 properties) and deny the creation of <a class="reference internal" href="datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> and <em>__weakref__</em>
@@ -2807,7 +2801,6 @@ If needed, <a class="reference internal" href="datamodel.html#py:method:object._
 </div>
 </dd>
 </dl>
-<a id="metaclasses"></a>
 <h4 id="metaclasses"><span class="section-number">3.3.3.1. </span>Metaclasses</h4>
 <span id="index-81"></span>
 <p>By default, classes are constructed using <a href="#" class="broken-link"><code class="xref py function docutils literal">type</code></a>. The class body is
@@ -3238,10 +3231,10 @@ optimization and is never required for correctness.</p>
 <span id="index-88"></span>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Slicing is done exclusively with the following three methods.  A call like :</p>
+<p>Slicing is done exclusively with the following three methods.  A call like</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-slice hl-python">:</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">b</span></span></span></pre></div>
-<p>is translated to :</p>
+<p>is translated to</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">slice</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">b</span></span></span></pre></div>
 <p>and so forth.  Missing slice items are always filled in with <code>None</code>.</p>
@@ -3753,7 +3746,6 @@ specific to the implementation of the asynchronous execution framework
   <p class="admonition-title">See also</p>
 <p><span class="target" id="index-114"></span><a class="pep reference external" href="https://peps.python.org/pep-0492/"><strong>PEP 492</strong></a> for additional information about awaitable objects.</p>
 </div>
-<a id="coroutine-objects"></a>
 <h3 id="coroutine-objects"><span class="section-number">3.4.2. </span>Coroutine Objects</h3>
 <p><a class="reference internal" href="../glossary.html#term-coroutine"><span class="xref std std-term">Coroutine objects</span></a> are <a class="reference internal" href="../glossary.html#term-awaitable"><span class="xref std std-term">awaitable</span></a> objects.
 A coroutine's execution can be controlled by calling <a class="reference internal" href="datamodel.html#py:method:object.__await__"><code class="xref py method docutils literal">__await__</code></a> and
@@ -3782,7 +3774,7 @@ iterating over the <code class="xref py method docutils literal">__await__</code
 </dl>
 <dl class="py method">
   <dt id="py:method:coroutine.throw"><code class="sig-name">coroutine.throw(value)</code></dt>
-  <dt id="py:method:coroutine.throw"><code class="sig-name">coroutine.throw(type[, value[, traceback]])</code></dt>
+  <dt><code class="sig-name">coroutine.throw(type[, value[, traceback]])</code></dt>
   <dd><p>Raises the specified exception in the coroutine.  This method delegates
 to the <a class="reference internal" href="expressions.html#py:method:generator.throw"><code class="xref py method docutils literal">throw</code></a> method of the iterator that caused
 the coroutine to suspend, if it has such a method.  Otherwise,

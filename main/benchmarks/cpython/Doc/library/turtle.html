@@ -1093,10 +1093,10 @@ calculated automatically.  May be used to draw regular polygons.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.dot"><code class="sig-name">dot()</code></dt>
-  <dt id="py:function:turtle.dot"><code class="sig-name">dot(size)</code></dt>
-  <dt id="py:function:turtle.dot"><code class="sig-name">dot(color, /)</code></dt>
-  <dt id="py:function:turtle.dot"><code class="sig-name">dot(size, color, /)</code></dt>
-  <dt id="py:function:turtle.dot"><code class="sig-name">dot(size, r, g, b, /)</code></dt>
+  <dt><code class="sig-name">dot(size)</code></dt>
+  <dt><code class="sig-name">dot(color, /)</code></dt>
+  <dt><code class="sig-name">dot(size, color, /)</code></dt>
+  <dt><code class="sig-name">dot(size, r, g, b, /)</code></dt>
   <dd><p>:param size: an integer &gt;= 1 (if given)
 :param color: a colorstring or a numeric color tuple</p>
 <p>Draw a circular dot with diameter <em>size</em>, using <em>color</em>.  If <em>size</em> is
@@ -1412,8 +1412,8 @@ True</pre></div>
 <h4 id="color-control">Color control</h4>
 <dl class="py function">
   <dt id="py:function:turtle.pencolor"><code class="sig-name">pencolor()</code></dt>
-  <dt id="py:function:turtle.pencolor"><code class="sig-name">pencolor(color, /)</code></dt>
-  <dt id="py:function:turtle.pencolor"><code class="sig-name">pencolor(r, g, b, /)</code></dt>
+  <dt><code class="sig-name">pencolor(color, /)</code></dt>
+  <dt><code class="sig-name">pencolor(r, g, b, /)</code></dt>
   <dd><p>Return or set the pencolor.</p>
 <p>Four input formats are allowed:</p>
 <dl>
@@ -1460,8 +1460,8 @@ newly set pencolor.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.fillcolor"><code class="sig-name">fillcolor()</code></dt>
-  <dt id="py:function:turtle.fillcolor"><code class="sig-name">fillcolor(color, /)</code></dt>
-  <dt id="py:function:turtle.fillcolor"><code class="sig-name">fillcolor(r, g, b, /)</code></dt>
+  <dt><code class="sig-name">fillcolor(color, /)</code></dt>
+  <dt><code class="sig-name">fillcolor(r, g, b, /)</code></dt>
   <dd><p>Return or set the fillcolor.</p>
 <p>Four input formats are allowed:</p>
 <dl>
@@ -1502,9 +1502,9 @@ with the newly set fillcolor.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.color"><code class="sig-name">color()</code></dt>
-  <dt id="py:function:turtle.color"><code class="sig-name">color(color, /)</code></dt>
-  <dt id="py:function:turtle.color"><code class="sig-name">color(r, g, b, /)</code></dt>
-  <dt id="py:function:turtle.color"><code class="sig-name">color(pencolor, fillcolor, /)</code></dt>
+  <dt><code class="sig-name">color(color, /)</code></dt>
+  <dt><code class="sig-name">color(r, g, b, /)</code></dt>
+  <dt><code class="sig-name">color(pencolor, fillcolor, /)</code></dt>
   <dd><p>Return or set pencolor and fillcolor.</p>
 <p>Several input formats are allowed.  They use 0 to 3 arguments as
 follows:</p>
@@ -2005,8 +2005,8 @@ Shape class <em>only</em> when using compound shapes like shown above!</p>
 <h3 id="window-control">Window control</h3>
 <dl class="py function">
   <dt id="py:function:turtle.bgcolor"><code class="sig-name">bgcolor()</code></dt>
-  <dt id="py:function:turtle.bgcolor"><code class="sig-name">bgcolor(color, /)</code></dt>
-  <dt id="py:function:turtle.bgcolor"><code class="sig-name">bgcolor(r, g, b, /)</code></dt>
+  <dt><code class="sig-name">bgcolor(color, /)</code></dt>
+  <dt><code class="sig-name">bgcolor(r, g, b, /)</code></dt>
   <dd><p>Return or set the background color of the TurtleScreen.</p>
 <p>Four input formats are allowed:</p>
 <dl>
@@ -2052,7 +2052,7 @@ colormode is either 1.0 or 255 (see <a class="reference internal" href="turtle.h
 <p>Set background image or return name of current backgroundimage.  If <em>picname</em>
 is a filename, set the corresponding image as background.  If <em>picname</em> is
 <code>"nopic"</code>, delete background image, if present.  If <em>picname</em> is <code>None</code>,
-return the filename of the current backgroundimage. :</p>
+return the filename of the current backgroundimage.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">screen</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">bgpic</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">nopic<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
@@ -2280,7 +2280,7 @@ derived from the Turtle method <code>onclick</code>.</p>
   <dd><p>Starts event loop - calling Tkinter's mainloop function.
 Must be the last statement in a turtle graphics program.
 Must <em>not</em> be used if a script is run from within IDLE in -n mode
-(No subprocess) - for interactive use of turtle graphics. :</p>
+(No subprocess) - for interactive use of turtle graphics.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">screen</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">mainloop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </dd>
@@ -2293,7 +2293,7 @@ Must <em>not</em> be used if a script is run from within IDLE in -n mode
 <p>Pop up a dialog window for input of a string. Parameter title is
 the title of the dialog window, prompt is a text mostly describing
 what information to input.
-Return the string input. If the dialog is canceled, return <code>None</code>. :</p>
+Return the string input. If the dialog is canceled, return <code>None</code>.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">screen</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">textinput</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">NIM<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Name of first player:<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </dd>
@@ -2312,7 +2312,7 @@ maxval: maximum value for input.
 The number input must be in the range minval .. maxval if these are
 given. If not, a hint is issued and the dialog remains open for
 correction.
-Return the number input. If the dialog is canceled,  return <code>None</code>. :</p>
+Return the number input. If the dialog is canceled,  return <code>None</code>.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">screen</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">numinput</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Poker<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Your stakes:<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1000</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">minval</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">maxval</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10000</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </dd>
@@ -2406,7 +2406,7 @@ do with a Tkinter Canvas.</p>
   <dd><p>There are four different ways to call this function:</p>
 <ol class="arabic parens" style="counter-reset: rsl 0">
 <li><p><em>name</em> is the name of an image file (PNG, GIF, PGM, and PPM) and <em>shape</em> is <code>None</code>: Install the
-corresponding image shape. :</p>
+corresponding image shape.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">screen</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">register_shape</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">turtle.gif<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="admonition note">
@@ -2416,7 +2416,7 @@ display the heading of the turtle!</p>
 </div>
 </li>
 <li><p><em>name</em> is an arbitrary string and <em>shape</em> is the name of an image file (PNG, GIF, PGM, and PPM): Install the
-corresponding image shape. :</p>
+corresponding image shape.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">screen</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">register_shape</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">turtle<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">turtle.gif<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="admonition note">
@@ -2453,7 +2453,7 @@ Both a shape name and an image file name can be specified.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.window_height"><code class="sig-name">window_height()</code></dt>
-  <dd><p>Return the height of the turtle window. :</p>
+  <dd><p>Return the height of the turtle window.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">screen</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">window_height</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">480</span></span></pre></div>
@@ -2461,7 +2461,7 @@ Both a shape name and an image file name can be specified.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.window_width"><code class="sig-name">window_width()</code></dt>
-  <dd><p>Return the width of the turtle window. :</p>
+  <dd><p>Return the width of the turtle window.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">screen</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">window_width</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">640</span></span></pre></div>
@@ -2878,7 +2878,7 @@ not from within the demo-viewer).</p>
 scripts can be run and viewed using the supplied demo viewer as follows:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">python</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">turtledemo</span></span></span></pre></div>
-<p>Alternatively, you can run the demo scripts individually.  For example, :</p>
+<p>Alternatively, you can run the demo scripts individually.  For example,</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">python</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">turtledemo</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">bytedesign</span></span></span></pre></div>
 <p>The <a class="reference internal" href="turtle.html#py:module:turtledemo" title="turtledemo: A viewer for example turtle scripts"><code class="xref py module docutils literal">turtledemo</code></a> package directory contains:</p>

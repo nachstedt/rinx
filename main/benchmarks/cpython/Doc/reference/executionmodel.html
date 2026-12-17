@@ -336,7 +336,6 @@ This means that the following will fail:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python">    <span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">Nested</span></span><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span> <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">A</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">Alias</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">__value__</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> &lt;type &#39;A.Nested&#39;&gt;</span></span></pre></div>
-<a id="annotation-scopes"></a>
 <h3 id="annotation-scopes"><span class="section-number">4.2.3. </span>Annotation scopes</h3>
 <p><a class="reference internal" href="../glossary.html#term-annotation"><span class="xref std std-term">Annotations</span></a>, <a href="compound_stmts.html#type-params">type parameter lists</a>
 and :keyword:`type` statements
@@ -402,7 +401,6 @@ introduced by <span class="target" id="index-17"></span><a class="pep reference 
 <p>Annotation scopes are now also used for annotations, as specified in
 <span class="target" id="index-18"></span><a class="pep reference external" href="https://peps.python.org/pep-0649/"><strong>PEP 649</strong></a> and <span class="target" id="index-19"></span><a class="pep reference external" href="https://peps.python.org/pep-0749/"><strong>PEP 749</strong></a>.</p>
 </div>
-<a id="lazy-evaluation"></a>
 <h3 id="lazy-evaluation"><span class="section-number">4.2.4. </span>Lazy evaluation</h3>
 <p>Most annotation scopes are <em>lazily evaluated</em>. This includes annotations,
 the values of type aliases created through the :keyword:`type` statement, and
@@ -478,7 +476,6 @@ namespaces of the caller.  Free variables are not resolved in the nearest
 enclosing namespace, but in the global namespace.  [#]_ The <a class="reference internal" href="../library/functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> and
 <a class="reference internal" href="../library/functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a> functions have optional arguments to override the global and local
 namespace.  If only one namespace is specified, it is used for both.</p>
-<a id="exceptions"></a>
 <h2 id="exceptions"><span class="section-number">4.3. </span>Exceptions</h2>
 <span id="index-12"></span>
 <span id="index-13"></span>
@@ -645,7 +642,7 @@ interpreter", which is what regularly runs in threads, executing
 compiled Python code.</p>
 <p>In an ideal world, "Python runtime" would refer to what we currently
 call "interpreter".  However, it's been called "interpreter" at least
-since introduced in 1997 (<a href="#" class="broken-link">CPython:a027efa5b</a>).</p>
+since introduced in 1997 (<a href="https://github.com/python/cpython/commit/a027efa5b">CPython:a027efa5b</a>).</p>
 </div>
 <p>Each interpreter completely encapsulates all of the non-process-global,
 non-thread-specific state needed for the Python runtime to work.

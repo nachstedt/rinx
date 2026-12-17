@@ -427,7 +427,6 @@ the main thread. See the <a href="signal.html#handlers-and-exceptions">note belo
 discussion.</p>
 </li>
 </ul>
-<a id="signals-and-threads"></a>
 <h3 id="signals-and-threads">Signals and threads</h3>
 <p>Python signal handlers are always executed in the main Python thread of the main interpreter,
 even if the signal was received in another thread.  This means that signals
@@ -1163,7 +1162,7 @@ the time spent waiting to open a file; this is useful if the file is for a
 serial device that may not be turned on, which would normally cause the
 <a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open</code></a> to hang indefinitely.  The solution is to set a 5-second alarm
 before opening the file; if the operation takes too long, the alarm signal will
-be sent, and the handler raises an exception. :</p>
+be sent, and the handler raises an exception.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">signal</span></span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span></span></span>
 <span class="hl-source hl-python"></span>

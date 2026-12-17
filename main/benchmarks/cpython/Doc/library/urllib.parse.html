@@ -1070,7 +1070,6 @@ or <code>scheme://host/path</code>). If <em>url</em> is not a wrapped URL, it is
 without changes.</p>
 </dd>
 </dl>
-<a id="url-parsing-security"></a>
 <h2 id="url-parsing-security">URL parsing security</h2>
 <p>The <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlsplit"><code class="xref py function docutils literal">urlsplit</code></a> and <a class="reference internal" href="urllib.parse.html#py:function:urllib.parse.urlparse"><code class="xref py function docutils literal">urlparse</code></a> APIs do not perform <strong>validation</strong> of
 inputs.  They may not raise errors on inputs that other applications consider
@@ -1092,7 +1091,6 @@ While <span class="target" id="index-7"></span><a class="rfc reference external"
 both, but cannot be claimed compliant with either.  The APIs and existing user
 code with expectations on specific behaviors predate both standards leading us
 to be very cautious about making API behavior changes.</p>
-<a id="parsing-ascii-encoded-bytes"></a>
 <h2 id="parsing-ascii-encoded-bytes">Parsing ASCII Encoded Bytes</h2>
 <p>The URL parsing functions were originally designed to operate on character
 strings only. In practice, it is useful to be able to manipulate properly

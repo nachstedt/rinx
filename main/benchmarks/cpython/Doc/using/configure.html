@@ -190,7 +190,6 @@
       </nav>
       
       <h1 id="configure-python"><span class="section-number">3. </span>Configure Python</h1>
-<a id="build-requirements"></a>
 <h2 id="build-requirements"><span class="section-number">3.1. </span>Build Requirements</h2>
 <p>To build CPython, you will need:</p>
 <ul>
@@ -423,7 +422,6 @@ and <a href="https://www.freedesktop.org/wiki/Software/pkg-config/">pkg-config</
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
 <p>Autoconf 2.72 is now used to regenerate :file:`configure`.</p>
 </div>
-<a id="configure-options"></a>
 <h2 id="configure-options"><span class="section-number">3.3. </span>Configure Options</h2>
 <p>List all :file:`configure` script options using:</p>
 <div class="highlight hl-code"><pre>
@@ -1502,7 +1500,7 @@ When this option is enabled, CPython will be built with the compiler options lis
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-universalsdk"><code class="sig-name">--enable-universalsdk=SDKDIR</code></dt>
+  <dt><code class="sig-name">--enable-universalsdk=SDKDIR</code></dt>
   <dd><p>Create a universal binary build. <em>SDKDIR</em> specifies which macOS SDK should
 be used to perform the build (default is no).</p>
 </dd>
@@ -1512,7 +1510,7 @@ be used to perform the build (default is no).</p>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-framework"><code class="sig-name">--enable-framework=INSTALLDIR</code></dt>
+  <dt><code class="sig-name">--enable-framework=INSTALLDIR</code></dt>
   <dd><p>Create a Python.framework rather than a traditional Unix install. Optional
 <em>INSTALLDIR</em> specifies the installation path (default is no).</p>
 </dd>
@@ -1520,7 +1518,7 @@ be used to perform the build (default is no).</p>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:--with-universal-archs"><code class="sig-name">--with-universal-archs=ARCH</code></dt>
   <dd><p>Specify the kind of universal binary that should be created. This option is
-only valid when <a class="reference internal" href="configure.html#std:cmdoption:--enable-universalsdk"><code class="xref std cmdoption docutils literal">--enable-universalsdk</code></a> is set.</p>
+only valid when <a href="#" class="broken-link"><code class="xref std cmdoption docutils literal">--enable-universalsdk</code></a> is set.</p>
 <p>Options:</p>
 <ul>
 <li><p><code>universal2</code> (x86-64 and arm64);</p>
@@ -1549,7 +1547,7 @@ tags used on macOS</a></p>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:--with-framework-name"><code class="sig-name">--with-framework-name=FRAMEWORK</code></dt>
   <dd><p>Specify the name for the python framework on macOS only valid when
-<a class="reference internal" href="configure.html#std:cmdoption:--enable-framework"><code class="xref std cmdoption docutils literal">--enable-framework</code></a> is set (default: <code>Python</code>).</p>
+<a href="#" class="broken-link"><code class="xref std cmdoption docutils literal">--enable-framework</code></a> is set (default: <code>Python</code>).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
@@ -1557,7 +1555,7 @@ tags used on macOS</a></p>
   <dd></dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-app-store-compliance"><code class="sig-name">--with-app-store-compliance=PATCH-FILE</code></dt>
+  <dt><code class="sig-name">--with-app-store-compliance=PATCH-FILE</code></dt>
   <dd><p>The Python standard library contains strings that are known to trigger
 automated inspection tool errors when submitted for distribution by
 the macOS and iOS App Stores. If enabled, this option will apply the list of
@@ -1571,13 +1569,13 @@ file can also be specified. This option is disabled by default.</p>
 <h3 id="ios-options"><span class="section-number">3.3.14. </span>iOS Options</h3>
 <p>See :source:`iOS/README.rst`.</p>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--enable-framework"><code class="sig-name">--enable-framework=INSTALLDIR</code></dt>
+  <dt><code class="sig-name">--enable-framework=INSTALLDIR</code></dt>
   <dd><p>Create a Python.framework. Unlike macOS, the <em>INSTALLDIR</em> argument
 specifying the installation path is mandatory.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
-  <dt id="std:cmdoption:--with-framework-name"><code class="sig-name">--with-framework-name=FRAMEWORK</code></dt>
+  <dt><code class="sig-name">--with-framework-name=FRAMEWORK</code></dt>
   <dd><p>Specify the name for the framework (default: <code>Python</code>).</p>
 </dd>
 </dl>

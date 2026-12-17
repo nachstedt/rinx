@@ -346,6 +346,13 @@ against its external targets, labels and section titles.</p>
 aliases (<code>&lt;name_&gt;</code>), targets may be indirect (<code>.. _a: b_</code>), and
 the text of `` <a href="uri">text</a> `` names a target, all as in docutils.</p>
 </li>
+<li><p>A target's name ends at a colon followed by a blank or the end of
+the line, so <code>.. _py:mod: url</code> names <code>py:mod</code>, as do the escaped
+<code>.. _py\:mod: url</code> and the backquoted <code>.. _`py: mod`: url</code>. A
+<code>.. _</code> line that is no target is reported as <code>target.malformed</code>
+and kept as a paragraph. Blanks after the <code>_</code> are allowed, where
+docutils silently reads the line as a comment.</p>
+</li>
 <li><p>A name one document gives two meanings — two labels, a label and a
 <code>:name:</code>, or two different URLs — is reported as
 <code>target.duplicate-name</code> at the later definition, as docutils'
@@ -1234,7 +1241,19 @@ count in every directive.</p>
 </td>
 <td><p>❌</p>
 </td>
-<td></td>
+<td><ul>
+<li><p>docutils' directive setting a class on the next element is not
+implemented.</p>
+</li>
+<li><p>Under the <code>py</code> default domain a bare <code>.. class::</code> is
+<code>.. py:class::</code>, as in Sphinx: it documents a Python class, without
+a warning. Under <code>c</code> it is reported as <code>directive.unknown</code>.</p>
+</li>
+<li><p><code>.. rst-class::</code>, Sphinx's name for docutils' meaning, is reported
+as <code>directive.unknown</code>.</p>
+</li>
+</ul>
+</td>
 </tr>
 <tr>
 <td><p>Roles rinx does not implement</p>
@@ -1820,7 +1839,8 @@ where Sphinx accepts it and does nothing, it does nothing.</p>
 </td>
 </tr>
 <tr>
-<td><p>A label, term, equation, object or entity defined in two documents</p>
+<td><p>A label, term, equation, object or entity defined in two documents,
+or twice in one</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
@@ -1829,7 +1849,13 @@ where Sphinx accepts it and does nothing, it does nothing.</p>
 warns and links to the definition it read last, which depends on
 the order documents are read in.</p>
 </li>
-<li><p>A reference to it is reported as <code>link.ambiguous-target</code>.</p>
+<li><p>Defined twice in one document, it is warned at each later
+definition, under the same code; only the first writes its anchor
+<code>id</code>. Several signatures of one name in one directive are one
+description, as in Sphinx.</p>
+</li>
+<li><p>A reference to it is reported as <code>link.ambiguous-target</code>, and a
+labelled equation is not numbered.</p>
 </li>
 </ul>
 </td>

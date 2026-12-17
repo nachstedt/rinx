@@ -259,8 +259,7 @@
         <a class="next" href="simple_stmts.html">Simple statements &rarr;</a>
       </nav>
       
-      <a id="expressions"></a>
-<h1 id="expressions"><span class="section-number">6. </span>Expressions</h1>
+      <h1 id="expressions"><span class="section-number">6. </span>Expressions</h1>
 <span id="index-0"></span>
 <p>This chapter explains the meaning of the elements of expressions in Python.</p>
 <p><strong>Syntax Notes:</strong> In this and the following chapters, extended BNF notation will
@@ -290,7 +289,6 @@ implementation for built-in types works as follows:</p>
 <p>Some additional rules apply for certain operators (e.g., a string as a left
 argument to the '%' operator).  Extensions must define their own conversion
 behavior.</p>
-<a id="atoms"></a>
 <h2 id="atoms"><span class="section-number">6.2. </span>Atoms</h2>
 <span id="index-2"></span>
 <p>Atoms are the most basic elements of expressions.  The simplest atoms are
@@ -774,7 +772,7 @@ could receive the value.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:generator.throw"><code class="sig-name">generator.throw(value)</code></dt>
-  <dt id="py:method:generator.throw"><code class="sig-name">generator.throw(type[, value[, traceback]])</code></dt>
+  <dt><code class="sig-name">generator.throw(type[, value[, traceback]])</code></dt>
   <dd><p>Raises an exception at the point where the generator was paused,
 and returns the next value yielded by the generator function.  If the generator
 exits without yielding another value, a <a class="reference internal" href="../library/exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a> exception is
@@ -848,7 +846,6 @@ generator functions:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Don</span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">t forget to clean up when <span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"> is called.</span></span></span></pre></div>
 <p>For examples using <code>yield from</code>, see <a href="../whatsnew/3.3.html#pep-380">PEP 380: Syntax for Delegating to a Subgenerator</a> in "What's New in
 Python."</p>
-<a id="asynchronous-generator-functions"></a>
 <h4 id="asynchronous-generator-functions"><span class="section-number">6.2.9.3. </span>Asynchronous generator functions</h4>
 <p>The presence of a yield expression in a function or method defined using
 :keyword:`async def` further defines the function as an
@@ -941,7 +938,7 @@ because there is no yield expression that could receive the value.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:agen.athrow"><em class="property">async</em> <code class="sig-name">agen.athrow(value)</code></dt>
-  <dt id="py:method:agen.athrow"><em class="property">async</em> <code class="sig-name">agen.athrow(type[, value[, traceback]])</code></dt>
+  <dt><em class="property">async</em> <code class="sig-name">agen.athrow(type[, value[, traceback]])</code></dt>
   <dd><p>Returns an awaitable that raises an exception of type <code>type</code> at the point
 where the asynchronous generator was paused, and returns the next value
 yielded by the generator function as the value of the raised
@@ -975,7 +972,6 @@ generator has already exited due to an exception or normal exit, then
 further calls to <a class="reference internal" href="expressions.html#py:method:agen.aclose"><code class="xref py method docutils literal">aclose</code></a> will return an awaitable that does nothing.</p>
 </dd>
 </dl>
-<a id="primaries"></a>
 <h2 id="primaries"><span class="section-number">6.3. </span>Primaries</h2>
 <span id="index-30"></span>
 <p>Primaries represent the most tightly bound operations of the language. Their
@@ -985,7 +981,6 @@ syntax is:</p>
 <pre class="directive-error-source">.. productionlist:: python-grammar
    primary: `atom` | `attributeref` | `subscription` | `slicing` | `call`</pre>
 </div>
-<a id="attribute-references"></a>
 <h3 id="attribute-references"><span class="section-number">6.3.1. </span>Attribute references</h3>
 <span id="index-31"></span>
 <p>An attribute reference is a primary followed by a period and a name:</p>
@@ -1007,7 +1002,6 @@ returns a value or raises <a class="reference internal" href="../library/excepti
 available.</p>
 <p>If an <a class="reference internal" href="../library/exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> is raised and the object has a <code class="xref py method docutils literal">__getattr__</code>
 method, that method is called as a fallback.</p>
-<a id="subscriptions"></a>
 <h3 id="subscriptions"><span class="section-number">6.3.2. </span>Subscriptions</h3>
 <span id="index-33"></span>
 <span id="index-34"></span>
@@ -1063,7 +1057,6 @@ this method will need to explicitly add that support.</p>
 <p>A <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">string</code></a> is a special kind of sequence whose items are
 <em>characters</em>. A character is not a separate data type but a
 string of exactly one character.</p>
-<a id="slicings"></a>
 <h3 id="slicings"><span class="section-number">6.3.3. </span>Slicings</h3>
 <span id="index-36"></span>
 <span id="index-37"></span>
@@ -1100,7 +1093,6 @@ object (see section <a href="datamodel.html#types">The standard type hierarchy</
 expressions given as lower bound, upper bound and stride, respectively,
 substituting <code>None</code> for missing expressions.</p>
 <span id="index-39"></span>
-<a id="calls"></a>
 <h3 id="calls"><span class="section-number">6.3.4. </span>Calls</h3>
 <p>A call calls a callable object (e.g., a <a class="reference internal" href="../glossary.html#term-function"><span class="xref std std-term">function</span></a>) with a possibly empty
 series of <a class="reference internal" href="../glossary.html#term-argument"><span class="xref std std-term">arguments</span></a>:</p>
@@ -1443,7 +1435,6 @@ must be integers or one of them must be a custom object overriding <a class="ref
 <p>The <code>|</code> operator yields the bitwise (inclusive) OR of its arguments, which
 must be integers or one of them must be a custom object overriding <a class="reference internal" href="datamodel.html#py:method:object.__or__"><code class="xref py method docutils literal">__or__</code></a> or
 <a class="reference internal" href="datamodel.html#py:method:object.__ror__"><code class="xref py method docutils literal">__ror__</code></a> special methods.</p>
-<a id="comparisons"></a>
 <h2 id="comparisons"><span class="section-number">6.10. </span>Comparisons</h2>
 <span id="index-68"></span>
 <p>Unlike C, all comparison operations in Python have the same priority, which is
@@ -1693,7 +1684,6 @@ the desired value.  Because :keyword:`not` has to create a new value, it
 returns a boolean value regardless of the type of its argument
 (for example, <code>not 'foo'</code> produces <code>False</code> rather than <code>''</code>.)</p>
 <span id="index-76"></span>
-<a id="assignment-expressions"></a>
 <h2 id="assignment-expressions"><span class="section-number">6.12. </span>Assignment expressions</h2>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'productionlist'</p>
@@ -1743,7 +1733,6 @@ and can appear as a sub-expression.</p>
 If <em>C</em> is true, <em>x</em> is evaluated and its value is returned; otherwise, <em>y</em> is
 evaluated and its value is returned.</p>
 <p>See <span class="target" id="index-96"></span><a class="pep reference external" href="https://peps.python.org/pep-0308/"><strong>PEP 308</strong></a> for more details about conditional expressions.</p>
-<a id="lambdas"></a>
 <a id="lambda"></a>
 <h2 id="lambdas"><span class="section-number">6.14. </span>Lambdas</h2>
 <span id="index-78"></span>

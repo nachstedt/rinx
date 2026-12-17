@@ -366,7 +366,6 @@ invalidate its cache entry in <a class="reference internal" href="../library/sys
 named module, the two module objects will <em>not</em> be the same. By contrast,
 <a class="reference internal" href="../library/importlib.html#py:function:importlib.reload"><code class="xref py function docutils literal">importlib.reload</code></a> will reuse the <em>same</em> module object, and simply
 reinitialise the module contents by rerunning the module's code.</p>
-<a id="finders-and-loaders"></a>
 <h3 id="finders-and-loaders"><span class="section-number">5.3.2. </span>Finders and loaders</h3>
 <span id="index-5"></span>
 <p>If the named module is not found in <a class="reference internal" href="../library/sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a>, then Python's import
@@ -642,7 +641,6 @@ it's actually a fundamental feature of the import system.  The invariant
 holding is that if you have <code>sys.modules['spam']</code> and
 <code>sys.modules['spam.foo']</code> (as you would after the above import), the latter
 must appear as the <code>foo</code> attribute of the former.</p>
-<a id="module-specs"></a>
 <h3 id="module-specs"><span class="section-number">5.4.3. </span>Module specs</h3>
 <p>The import machinery uses a variety of information about each module
 during import, especially before loading.  Most of the information is

@@ -2071,8 +2071,7 @@ compatibility warning for <a class="reference internal" href="importlib.html#py:
   <dt id="py:method:importlib.util.LazyLoader.factory"><em class="property">classmethod</em> <code class="sig-name">factory(loader)</code></dt>
   <dd><p>A class method which returns a callable that creates a lazy loader. This
 is meant to be used in situations where the loader is passed by class
-instead of by instance.
-:</p>
+instead of by instance.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">suffixes</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">machinery</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">SOURCE_SUFFIXES</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loader</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">machinery</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">SourceFileLoader</span></span></span>
@@ -2085,8 +2084,7 @@ instead of by instance.
 <a id="importlib-examples"></a>
 <h2 id="examples">Examples</h2>
 <h3 id="importing-programmatically">Importing programmatically</h3>
-<p>To programmatically import a module, use <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">importlib.import_module</code></a>.
-:</p>
+<p>To programmatically import a module, use <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">importlib.import_module</code></a>.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span></span></span></span>
 <span class="hl-source hl-python"></span>
@@ -2095,8 +2093,7 @@ instead of by instance.
 <p>If you need to find out if a module can be imported without actually doing the
 import, then you should use <a class="reference internal" href="importlib.html#py:function:importlib.util.find_spec"><code class="xref py function docutils literal">importlib.util.find_spec</code></a>.</p>
 <p>Note that if <code>name</code> is a submodule (contains a dot),
-<a class="reference internal" href="importlib.html#py:function:importlib.util.find_spec"><code class="xref py function docutils literal">importlib.util.find_spec</code></a> will import the parent module.
-:</p>
+<a class="reference internal" href="importlib.html#py:function:importlib.util.find_spec"><code class="xref py function docutils literal">importlib.util.find_spec</code></a> will import the parent module.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">util</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span></span></span>

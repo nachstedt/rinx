@@ -479,7 +479,6 @@ practices.</p>
 <h2 id="specification-for-the-python-type-system">Specification for the Python Type System</h2>
 <p>The canonical, up-to-date specification of the Python type system can be
 found at <a href="https://typing.python.org/en/latest/spec/index.html">Specification for the Python type system</a>.</p>
-<a id="type-aliases"></a>
 <h2 id="type-aliases">Type aliases</h2>
 <p>A type alias is defined using the :keyword:`type` statement, which creates
 an instance of <a class="reference internal" href="typing.html#py:class:typing.TypeAliasType"><code class="xref py class docutils literal">TypeAliasType</code></a>. In this example,
@@ -687,7 +686,6 @@ See <span class="target" id="index-4"></span><a class="pep reference external" h
 <p>The documentation for <a class="reference internal" href="typing.html#py:class:typing.ParamSpec"><code class="xref py class docutils literal">ParamSpec</code></a> and <a href="#" class="broken-link"><code class="xref py class docutils literal">Concatenate</code></a> provides
 examples of usage in <code>Callable</code>.</p>
 </div>
-<a id="generics"></a>
 <h2 id="generics">Generics</h2>
 <p>Since type information about objects kept in containers cannot be statically
 inferred in a generic way, many container classes in the standard library support
@@ -730,7 +728,6 @@ subscription to denote the expected types of container elements.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p>Syntactic support for generics is new in Python 3.12.</p>
 </div>
-<a id="annotating-tuples"></a>
 <h2 id="annotating-tuples">Annotating tuples</h2>
 <p>For most containers in Python, the typing system assumes that all elements in
 the container will be of the same type. For example:</p>
@@ -850,7 +847,6 @@ For example:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">new_non_team_user</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">User</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>       <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Also an error</span></span></pre></div>
 <p><code>type[Any]</code> is equivalent to <a class="reference internal" href="functions.html#py:class:type"><code class="xref py class docutils literal">type</code></a>, which is the root of Python's
 <a href="../reference/datamodel.html#metaclasses">metaclass hierarchy</a>.</p>
-<a id="annotating-generators-and-coroutines"></a>
 <h2 id="annotating-generators-and-coroutines">Annotating generators and coroutines</h2>
 <p>A generator can be annotated using the generic type
 <a class="reference internal" href="collections.abc.html#py:class:collections.abc.Generator"><code class="xref py class docutils literal">Generator[YieldType, SendType, ReturnType]</code></a>.
@@ -4037,7 +4033,6 @@ annotations without raising <a class="reference internal" href="exceptions.html#
 </dd>
 </dl>
 <a id="generic-concrete-collections"></a>
-<a id="deprecated-aliases"></a>
 <h3 id="deprecated-aliases">Deprecated aliases</h3>
 <p>This module defines several deprecated aliases to pre-existing
 standard library classes. These were originally included in the <code class="xref py module docutils literal">typing</code>

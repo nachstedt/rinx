@@ -439,8 +439,7 @@
         <a class="next" href="regex.html">Regular Expression HOWTO &rarr;</a>
       </nav>
       
-      <a id="logging-cookbook"></a>
-<h1 id="logging-cookbook">Logging Cookbook</h1>
+      <h1 id="logging-cookbook">Logging Cookbook</h1>
 <p>:Author: Vinay Sajip &lt;vinay_sajip at red-dove dot com&gt;</p>
 <p>This page contains a number of recipes related to logging, which have been found
 useful in the past. For links to tutorial and reference information, please see
@@ -2256,7 +2255,7 @@ win.</p>
 you to e.g. use a specialized subclass of <a class="reference internal" href="../library/logging.html#py:class:logging.LogRecord"><code class="xref py class docutils literal">LogRecord</code></a>. Library
 developers can set a suitable filter on their loggers, but they would have to
 remember to do this every time they introduced a new logger (which they would
-do simply by adding new packages or modules and doing :</p>
+do simply by adding new packages or modules and doing</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logger</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">logging</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getLogger</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>at module level). It's probably one too many things to think about. Developers

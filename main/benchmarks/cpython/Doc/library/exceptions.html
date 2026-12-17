@@ -453,7 +453,7 @@ shows how we can convert an instance of <code>SomeException</code> into an
 instance of <code>OtherException</code> while preserving the traceback.  Once
 raised, the current frame is pushed onto the traceback of the
 <code>OtherException</code>, as would have happened to the traceback of the
-original <code>SomeException</code> had we allowed it to propagate to the caller. :</p>
+original <code>SomeException</code> had we allowed it to propagate to the caller.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-constant hl-language hl-python">...</span></span>
@@ -681,7 +681,7 @@ the built-in constant.</p>
 </dl>
 <dl class="py exception">
   <dt id="py:exception:OSError"><em class="property">exception</em> <code class="sig-name">OSError([arg])</code></dt>
-  <dt id="py:exception:OSError"><em class="property">exception</em> <code class="sig-name">OSError(errno, strerror[, filename[, winerror[, filename2]]])</code></dt>
+  <dt><em class="property">exception</em> <code class="sig-name">OSError(errno, strerror[, filename[, winerror[, filename2]]])</code></dt>
   <dd><span id="index-4"></span>
 <p>This exception is raised when a system function returns a system-related
 error, including I/O failures such as "file not found" or "disk full"
@@ -1405,7 +1405,7 @@ True</pre></div>
 subclasses that need a different constructor signature need to
 override that rather than <a class="reference internal" href="../reference/datamodel.html#py:method:object.__init__"><code class="xref py method docutils literal">__init__</code></a>. For example, the following
 defines an exception group subclass which accepts an exit_code and
-constructs the group's message from it. :</p>
+constructs the group's message from it.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">Errors</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">ExceptionGroup</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">   <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__new__</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">cls</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">errors</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">exit_code</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>

@@ -1406,7 +1406,6 @@ protocol.</p>
 <p>Once an iterator's <a class="reference internal" href="stdtypes.html#py:method:iterator.__next__"><code class="xref py method docutils literal">__next__</code></a> method raises
 <a class="reference internal" href="exceptions.html#py:exception:StopIteration"><code class="xref py exception docutils literal">StopIteration</code></a>, it must continue to do so on subsequent calls.
 Implementations that do not obey this property are deemed broken.</p>
-<a id="generator-types"></a>
 <h3 id="generator-types">Generator Types</h3>
 <p>Python's <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a>s provide a convenient way to implement the iterator
 protocol.  If a container object's <a class="reference internal" href="../reference/datamodel.html#py:method:object.__iter__"><code class="xref py method docutils literal">__iter__</code></a> method is implemented as a
@@ -2003,7 +2002,7 @@ commonly used for looping a specific number of times in :keyword:`for`
 loops.</p>
 <dl class="py class">
   <dt id="py:class:range"><em class="property">class</em> <code class="sig-name">range(stop, /)</code></dt>
-  <dt id="py:class:range"><em class="property">class</em> <code class="sig-name">range(start, stop, step=1, /)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">range(start, stop, step=1, /)</code></dt>
   <dd><p>The arguments to the range constructor must be integers (either built-in
 <a class="reference internal" href="functions.html#py:class:int"><code class="xref py class docutils literal">int</code></a> or any object that implements the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> special
 method).  If the <em>step</em> argument is omitted, it defaults to <code>1</code>.
@@ -2246,9 +2245,9 @@ of string literals and cannot be combined with the <code>r</code> prefix.</p>
 <span id="index-30"></span>
 <dl class="py class">
   <dt id="py:class:str"><em class="property">class</em> <code class="sig-name">str(*, encoding='utf-8', errors='strict')</code></dt>
-  <dt id="py:class:str"><em class="property">class</em> <code class="sig-name">str(object)</code></dt>
-  <dt id="py:class:str"><em class="property">class</em> <code class="sig-name">str(object, encoding, errors='strict')</code></dt>
-  <dt id="py:class:str"><em class="property">class</em> <code class="sig-name">str(object, *, errors)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">str(object)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">str(object, encoding, errors='strict')</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">str(object, *, errors)</code></dt>
   <dd><p>Return a <a href="stdtypes.html#textseq">string</a> version of <em>object</em>.  If <em>object</em> is not
 provided, returns the empty string.  Otherwise, the behavior of <code>str()</code>
 depends on whether <em>encoding</em> or <em>errors</em> is given, as follows.</p>
@@ -2282,7 +2281,6 @@ sections.  In addition, see the <a href="text.html#stringservices">Text Processi
 </dd>
 </dl>
 <span id="index-32"></span>
-<a id="string-methods"></a>
 <h3 id="string-methods">String Methods</h3>
 <span id="index-33"></span>
 <p>Strings implement all of the <a href="stdtypes.html#typesseq-common">common</a> sequence
@@ -2591,8 +2589,7 @@ property value Numeric_Type=Digit or Numeric_Type=Decimal.</p>
 definition, section <a href="../reference/lexical_analysis.html#identifiers">Names (identifiers and keywords)</a>.</p>
 <p><a class="reference internal" href="keyword.html#py:function:keyword.iskeyword"><code class="xref py function docutils literal">keyword.iskeyword</code></a> can be used to test whether string <code>s</code> is a reserved
 identifier, such as :keyword:`def` and :keyword:`class`.</p>
-<p>Example:
-:</p>
+<p>Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">keyword</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">iskeyword</span></span></span>
 <span class="hl-source hl-python"></span>
@@ -2728,7 +2725,7 @@ string rather than all of a set of characters.  For example:</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:str.maketrans"><em class="property">staticmethod</em> <code class="sig-name">str.maketrans(dict, /)</code></dt>
-  <dt id="py:method:str.maketrans"><em class="property">staticmethod</em> <code class="sig-name">str.maketrans(from, to, remove='', /)</code></dt>
+  <dt><em class="property">staticmethod</em> <code class="sig-name">str.maketrans(from, to, remove='', /)</code></dt>
   <dd><p>This static method returns a translation table usable for <a class="reference internal" href="stdtypes.html#py:method:str.translate"><code class="xref py method docutils literal">str.translate</code></a>.</p>
 <p>If there is only one argument, it must be a dictionary mapping Unicode
 ordinals (integers) or characters (strings of length 1) to Unicode ordinals,
@@ -3584,7 +3581,7 @@ several methods that are only valid when working with ASCII compatible
 data and are closely related to string objects in a variety of other ways.</p>
 <dl class="py class">
   <dt id="py:class:bytes"><em class="property">class</em> <code class="sig-name">bytes(source=b'')</code></dt>
-  <dt id="py:class:bytes"><em class="property">class</em> <code class="sig-name">bytes(source, encoding, errors='strict')</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">bytes(source, encoding, errors='strict')</code></dt>
   <dd><p>Firstly, the syntax for bytes literals is largely the same as that for string
 literals, except that a <code>b</code> prefix is added:</p>
 <ul>
@@ -3648,7 +3645,7 @@ not just spaces.</p>
 hexadecimal representation.</p>
 <dl class="py method">
   <dt id="py:method:bytes.hex"><code class="sig-name">hex(*, bytes_per_sep=1)</code></dt>
-  <dt id="py:method:bytes.hex"><code class="sig-name">hex(sep, bytes_per_sep=1)</code></dt>
+  <dt><code class="sig-name">hex(sep, bytes_per_sep=1)</code></dt>
   <dd><p>Return a string object containing two hexadecimal digits for each
 byte in the instance.</p>
 <div class="highlight hl-code"><pre>
@@ -3694,7 +3691,7 @@ always convert a bytes object into a list of integers using <code>list(b)</code>
 objects.</p>
 <dl class="py class">
   <dt id="py:class:bytearray"><em class="property">class</em> <code class="sig-name">bytearray(source=b'')</code></dt>
-  <dt id="py:class:bytearray"><em class="property">class</em> <code class="sig-name">bytearray(source, encoding, errors='strict')</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">bytearray(source, encoding, errors='strict')</code></dt>
   <dd><p>There is no dedicated literal syntax for bytearray objects, instead
 they are always created by calling the constructor:</p>
 <ul>
@@ -3738,7 +3735,7 @@ not just spaces.</p>
 hexadecimal representation.</p>
 <dl class="py method">
   <dt id="py:method:bytearray.hex"><code class="sig-name">hex(*, bytes_per_sep=1)</code></dt>
-  <dt id="py:method:bytearray.hex"><code class="sig-name">hex(sep, bytes_per_sep=1)</code></dt>
+  <dt><code class="sig-name">hex(sep, bytes_per_sep=1)</code></dt>
   <dd><p>Return a string object containing two hexadecimal digits for each
 byte in the instance.</p>
 <div class="highlight hl-code"><pre>
@@ -5032,7 +5029,7 @@ and the logical array structure.</p>
 <dl class="py method">
   <dt id="py:method:memoryview.tobytes"><code class="sig-name">tobytes(order='C')</code></dt>
   <dd><p>Return the data in the buffer as a bytestring.  This is equivalent to
-calling the <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> constructor on the memoryview. :</p>
+calling the <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> constructor on the memoryview.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">memoryview</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">abc<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">tobytes</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -5055,9 +5052,9 @@ data is converted to C first. <em>order=None</em> is the same as <em>order='C'</
 </dl>
 <dl class="py method">
   <dt id="py:method:memoryview.hex"><code class="sig-name">hex(*, bytes_per_sep=1)</code></dt>
-  <dt id="py:method:memoryview.hex"><code class="sig-name">hex(sep, bytes_per_sep=1)</code></dt>
+  <dt><code class="sig-name">hex(sep, bytes_per_sep=1)</code></dt>
   <dd><p>Return a string object containing two hexadecimal digits for each
-byte in the buffer. :</p>
+byte in the buffer.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">memoryview</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">abc<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">hex</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -5075,7 +5072,7 @@ between bytes in the hex output.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:memoryview.tolist"><code class="sig-name">tolist()</code></dt>
-  <dd><p>Return the data in the buffer as a list of elements. :</p>
+  <dd><p>Return the data in the buffer as a list of elements.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">memoryview</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">abc<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">tolist</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">97</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">98</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">99</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
@@ -5095,7 +5092,7 @@ representations.</p>
 <dl class="py method">
   <dt id="py:method:memoryview.toreadonly"><code class="sig-name">toreadonly()</code></dt>
   <dd><p>Return a readonly version of the memoryview object.  The original
-memoryview object is unchanged. :</p>
+memoryview object is unchanged.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">memoryview</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">bytearray</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">abc<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mm</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">toreadonly</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -5148,7 +5145,7 @@ using the <code>with</code> statement:</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:memoryview.cast"><code class="sig-name">cast(format, /)</code></dt>
-  <dt id="py:method:memoryview.cast"><code class="sig-name">cast(format, shape, /)</code></dt>
+  <dt><code class="sig-name">cast(format, shape, /)</code></dt>
   <dd><p>Cast a memoryview to a new format or shape. <em>shape</em> defaults to
 <code>[byte_length//new_itemsize]</code>, which means that the result view
 will be one-dimensional. The return value is a new memoryview, but
@@ -5674,8 +5671,8 @@ Values that compare equal (such as <code>1</code>, <code>1.0</code>, and <code>T
 can be used interchangeably to index the same dictionary entry.</p>
 <dl class="py class">
   <dt id="py:class:dict"><em class="property">class</em> <code class="sig-name">dict(**kwargs)</code></dt>
-  <dt id="py:class:dict"><em class="property">class</em> <code class="sig-name">dict(mapping, /, **kwargs)</code></dt>
-  <dt id="py:class:dict"><em class="property">class</em> <code class="sig-name">dict(iterable, /, **kwargs)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">dict(mapping, /, **kwargs)</code></dt>
+  <dt><em class="property">class</em> <code class="sig-name">dict(iterable, /, **kwargs)</code></dt>
   <dd><p>Return a new dictionary initialized from an optional positional argument
 and a possibly empty set of keyword arguments.</p>
 <p>Dictionaries can be created by several means:</p>
@@ -5721,7 +5718,7 @@ the following examples all return a dictionary equal to
 <p>Providing keyword arguments as in the first example only works for keys that
 are valid Python identifiers.  Otherwise, any valid keys can be used.</p>
 <p>Dictionaries preserve insertion order.  Note that updating a key does not
-affect the order.  Keys added after deletion are inserted at the end. :</p>
+affect the order.  Keys added after deletion are inserted at the end.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">d</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">one<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">two<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">three<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">four<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">d</span></span></span>
@@ -5862,7 +5859,7 @@ of view objects</a>.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:dict.pop"><code class="sig-name">pop(key, /)</code></dt>
-  <dt id="py:method:dict.pop"><code class="sig-name">pop(key, default, /)</code></dt>
+  <dt><code class="sig-name">pop(key, default, /)</code></dt>
   <dd><p>If <em>key</em> is in the dictionary, remove it and return its value, else return
 <em>default</em>.  If <em>default</em> is not given and <em>key</em> is not in the dictionary,
 a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a> is raised.</p>
@@ -5900,8 +5897,8 @@ with a value of <em>default</em> and return <em>default</em>.  <em>default</em> 
 </dl>
 <dl class="py method">
   <dt id="py:method:dict.update"><code class="sig-name">update(**kwargs)</code></dt>
-  <dt id="py:method:dict.update"><code class="sig-name">update(mapping, /, **kwargs)</code></dt>
-  <dt id="py:method:dict.update"><code class="sig-name">update(iterable, /, **kwargs)</code></dt>
+  <dt><code class="sig-name">update(mapping, /, **kwargs)</code></dt>
+  <dt><code class="sig-name">update(iterable, /, **kwargs)</code></dt>
   <dd><p>Update the dictionary with the key/value pairs from <em>mapping</em> or <em>iterable</em> and <em>kwargs</em>, overwriting
 existing keys.  Return <code>None</code>.</p>
 <p><a class="reference internal" href="stdtypes.html#py:method:dict.update"><code class="xref py method docutils literal">update</code></a> accepts either another object with a <code>keys()</code> method (in
@@ -5944,7 +5941,7 @@ will always return <code>False</code>. This also applies when comparing
 
    .. versionadded:: 3.9</pre>
 </div>
-<p>Dictionaries and dictionary views are reversible. :</p>
+<p>Dictionaries and dictionary views are reversible.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">d</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">one<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">two<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">three<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span> </span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">four<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">d</span></span></span>
@@ -6248,7 +6245,7 @@ exception to disallow mistakes like <code>dict[str][str]</code>:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">TypeError</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">dict</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">str</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">generic</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span></span></pre></div>
 <p>However, such expressions are valid when <a href="typing.html#generics">type variables</a> are
 used.  The index must have as many elements as there are type variable items
-in the <code>GenericAlias</code> object's <a class="reference internal" href="stdtypes.html#py:attribute:genericalias.__args__"><code class="xref py attribute docutils literal">__args__</code></a>. :</p>
+in the <code>GenericAlias</code> object's <a class="reference internal" href="stdtypes.html#py:attribute:genericalias.__args__"><code class="xref py attribute docutils literal">__args__</code></a>.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">typing</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">TypeVar</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Y</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">TypeVar</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Y<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>

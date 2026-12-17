@@ -247,7 +247,6 @@ are private API that can change without notice even in patch releases.
 If you need to use this API, consider reaching out to
 <a href="https://discuss.python.org/c/core-dev/c-api/30">CPython developers</a>
 to discuss adding public API for your use case.</p>
-<a id="unstable-c-api"></a>
 <h2 id="unstable-c-api">Unstable C API</h2>
 <span id="index-0"></span>
 <p>Any API named with the <code>PyUnstable</code> prefix exposes CPython implementation
@@ -257,12 +256,10 @@ However, it will not change in a bugfix release (e.g. from 3.10.0 to 3.10.1).</p
 <p>It is generally intended for specialized, low-level tools like debuggers.</p>
 <p>Projects that use this API are expected to follow
 CPython development and spend extra effort adjusting to changes.</p>
-<a id="stable-application-binary-interface"></a>
 <h2 id="stable-application-binary-interface">Stable Application Binary Interface</h2>
 <p>For simplicity, this document talks about <em>extensions</em>, but the Limited API
 and Stable ABI work the same way for all uses of the API – for example,
 embedding Python.</p>
-<a id="limited-c-api"></a>
 <h3 id="limited-c-api">Limited C API</h3>
 <p>Python 3.2 introduced the <em>Limited API</em>, a subset of Python's C API.
 Extensions that only use the Limited API can be
@@ -284,7 +281,6 @@ compiling with future Python versions.</p>
 <code>0x03020000</code> (Python 3.2, the version that introduced Limited API).</p>
 </dd>
 </dl>
-<a id="stable-abi"></a>
 <h3 id="stable-abi">Stable ABI</h3>
 <p>To enable this, Python provides a <em>Stable ABI</em>: a set of symbols that will
 remain ABI-compatible across Python 3.x versions.</p>

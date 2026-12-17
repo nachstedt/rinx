@@ -375,7 +375,6 @@ to explicitly close them.</p>
 <p>Several functions in this module used to raise a
 <a class="reference internal" href="exceptions.html#py:exception:WindowsError"><code class="xref py exception docutils literal">WindowsError</code></a>, which is now an alias of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </div>
-<a id="functions"></a>
 <h2 id="functions">Functions</h2>
 <p>This module offers the following functions:</p>
 <dl class="py function">
@@ -903,10 +902,8 @@ operating system.</p>
 </div>
 </dd>
 </dl>
-<a id="constants"></a>
 <h2 id="constants">Constants</h2>
 <p>The following constants are defined for use in many <a class="reference internal" href="winreg.html#py:module:winreg" title="winreg: Routines and objects for manipulating the Windows registry. (Windows)"><code class="xref py module docutils literal">winreg</code></a> functions.</p>
-<a id="hkey-constants"></a>
 <h3 id="hkey-constants">HKEY_* Constants</h3>
 <dl class="py data">
   <dt id="py:data:winreg.HKEY_CLASSES_ROOT"><code class="sig-name">HKEY_CLASSES_ROOT</code></dt>
@@ -956,7 +953,6 @@ local computer system.</p>
   <dd><p>This key is not used in versions of Windows after 98.</p>
 </dd>
 </dl>
-<a id="access-rights"></a>
 <h3 id="access-rights">Access Rights</h3>
 <p>For more information, see <a href="https://msdn.microsoft.com/en-us/library/ms724878%28v=VS.85%29.aspx">Registry Key Security and Access</a>.</p>
 <dl class="py data">
@@ -1030,7 +1026,6 @@ the 64-bit registry view. On 32-bit Windows, this constant is ignored.</p>
 the 32-bit registry view. On 32-bit Windows, this constant is ignored.</p>
 </dd>
 </dl>
-<a id="value-types"></a>
 <h3 id="value-types">Value Types</h3>
 <p>For more information, see <a href="https://msdn.microsoft.com/en-us/library/ms724884%28v=VS.85%29.aspx">Registry Value Types</a>.</p>
 <dl class="py data">
@@ -1119,7 +1114,7 @@ object is destroyed.  To guarantee cleanup, you can call either the
 <p>All registry functions in this module return one of these objects.</p>
 <p>All registry functions in this module which accept a handle object also accept
 an integer, however, use of the handle object is encouraged.</p>
-<p>Handle objects provide semantics for <a class="reference internal" href="../reference/datamodel.html#py:method:object.__bool__"><code class="xref py method docutils literal">__bool__</code></a> – thus :</p>
+<p>Handle objects provide semantics for <a class="reference internal" href="../reference/datamodel.html#py:method:object.__bool__"><code class="xref py method docutils literal">__bool__</code></a> – thus</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">handle</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Yes<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
