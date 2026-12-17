@@ -173,20 +173,31 @@ pub enum OptionValue<'a> {
     Uri,
     /// A filter expression over the entity graph.
     Filter,
-    /// A comma-separated list of entity ids: an entity's relation, naming
-    /// the types its targets may have — `None` for every type.
-    EntityIds(Option<&'a [String]>),
+    /// Entity ids: an entity's relation, naming the targets it takes.
+    EntityIds(RelationTargets<'a>),
 }
 
 impl OptionValue<'_> {
-    /// Whether the value is a comma-separated list of items.
+    /// Whether the value is a comma-separated list of items — for a
+    /// relation, only one taking more than one target.
     #[must_use]
     pub const fn is_list(&self) -> bool {
-        matches!(
-            self,
-            Self::TextList | Self::DeclaredList(_) | Self::EntityIds(_)
-        )
+        match self {
+            Self::TextList | Self::DeclaredList(_) => true,
+            Self::EntityIds(targets) => targets.multiple,
+            _ => false,
+        }
     }
+}
+
+/// The targets a relation takes, as its schema declares them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct RelationTargets<'a> {
+    /// The types a target may have — `None` for every type.
+    pub to: Option<&'a [String]>,
+    /// Whether it takes more than one, as a comma-separated list, rather
+    /// than exactly one.
+    pub multiple: bool,
 }
 
 /// The arguments a directive takes, as docutils declares them.
@@ -250,9 +261,27 @@ mod tests {
         // Given / When / Then
         assert!(OptionValue::TextList.is_list());
         assert!(OptionValue::DeclaredList(&[]).is_list());
-        assert!(OptionValue::EntityIds(None).is_list());
+        assert!(
+            OptionValue::EntityIds(RelationTargets {
+                to: None,
+                multiple: true
+            })
+            .is_list()
+        );
         assert!(!OptionValue::Text.is_list());
         assert!(!OptionValue::Declared(&[]).is_list());
+    }
+
+    #[test]
+    fn test_is_list_is_false_for_a_relation_taking_one_target() {
+        // Given
+        let single = RelationTargets {
+            to: None,
+            multiple: false,
+        };
+
+        // When / Then
+        assert!(!OptionValue::EntityIds(single).is_list());
     }
 
     #[test]

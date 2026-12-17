@@ -28,4 +28,6 @@ pub use registry::{
     directive_spec, directive_specs, domain_directive_specs, is_builtin_directive_name,
     substitution_directive_spec,
 };
-pub use vocabulary::{Arguments, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue};
+pub use vocabulary::{
+    Arguments, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue, RelationTargets,
+};
