@@ -40,8 +40,17 @@ cp "$BUILD_FILE" "$BUILD_FILE.bak"
 cp "$DOC_FILE" "$DOC_FILE.bak"
 
 # Drop the declaration. `examples/images.rst` and `examples/figures.rst` still
-# show the file, so the build must fail with it missing from the sandbox.
-sed -i.tmp 's/    images = \["data\/logo.svg"\],//g' "$BUILD_FILE"
+# show the file, so the build must fail with it missing from the sandbox. Only
+# the entry inside `images = [...]` goes: `downloads` names the file as well.
+sed -i.tmp '/^    images = \[/,/^    \],/{/^        "data\/logo.svg",$/d}' "$BUILD_FILE"
+
+# An edit that silently matches nothing would leave the image declared and the
+# build green, so make sure the declaration is really gone.
+if sed -n '/^    images = \[/,/^    \],/p' "$BUILD_FILE" | grep -q '"data/logo.svg"' ||
+    cmp -s "$BUILD_FILE" "$BUILD_FILE.bak"; then
+    echo "ERROR: Could not drop data/logo.svg from images in $BUILD_FILE; update this test."
+    exit 1
+fi
 
 # Bazel does not invalidate an action when an input is merely *removed* — the
 # incremental check only verifies that the inputs still present are unchanged.
