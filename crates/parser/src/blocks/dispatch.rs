@@ -21,7 +21,7 @@ use super::definition_list::try_parse_definition_list;
 use super::doctest_block::try_parse_doctest_block;
 use super::enumerated_list::try_parse_enumerated_list;
 use super::line_block::try_parse_line_block;
-use super::literal_block::collect_literal_block_body;
+use super::literal_block::{collect_literal_block_body, paragraph_before_literal_marker};
 use super::option_list::try_parse_option_list;
 use super::simple_table::try_parse_simple_table;
 use super::splice::parse_spliced;
@@ -477,12 +477,7 @@ fn parse_paragraph(
         }
     }
 
-    // Detect trailing "::" to introduce a literal block
-    let trailing_double_colon = paragraph_text.trim_end().ends_with("::");
-    if trailing_double_colon {
-        let trimmed = paragraph_text.trim_end();
-        // Determine whether the whole paragraph is just "::" (standalone introducer)
-        let only_colon = trimmed.trim() == "::";
+    if let Some(kept) = paragraph_before_literal_marker(&paragraph_text) {
         let lit_start = current_pos_line;
         let (lit_consumed, content) =
             collect_literal_block_body(lines, lit_start, diagnostics, ctx);
@@ -504,13 +499,11 @@ fn parse_paragraph(
             ));
             None
         };
-        if only_colon {
-            // The "::" line itself is suppressed; emit only the literal block
+        if kept.is_empty() {
+            // A bare "::" is suppressed; emit only the literal block
             return (total_consumed, literal_node.into_iter().collect());
         }
-        // Strip trailing "::" → ":" and emit paragraph + literal block
-        let stripped = trimmed[..trimmed.len() - 1].trim_end().to_string();
-        let inlines = parse_inline_text_mapped(&stripped, ctx.default_domain, &map, ctx);
+        let inlines = parse_inline_text_mapped(kept, ctx.default_domain, &map, ctx);
         let paragraph = Node::Paragraph {
             content: inlines,
             block: ctx.record_block_lines(written_extent(lines, i, current_pos_line - i, ctx)),

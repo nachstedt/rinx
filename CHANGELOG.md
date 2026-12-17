@@ -35,6 +35,8 @@ incompatible ways.
 
 ### Fixed
 
+- A paragraph ending in a `::` after a space or on a line of its own drops the
+  whole `::`, as in docutils, instead of keeping a `:`.
 - An option's description continues on lines indented less, or more, than
   the text after its option, and may start below a blank line, as in
   docutils; such lines no longer end the option list.

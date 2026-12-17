@@ -476,6 +476,26 @@ fn test_parse_double_colon_strips_to_single_colon() {
 }
 
 #[test]
+fn test_parse_double_colon_after_a_space_is_dropped_whole() {
+    // Given: the partially minimized form, "::" after a space
+    let input = "Text ::\n\n    code\n";
+    // When
+    let doc = parse_document("test.rst", input);
+    // Then: as in docutils, the paragraph keeps no colon at all
+    assert_eq!(
+        doc.nodes,
+        [
+            Node::paragraph(vec![InlineNode::Text("Text".into())]),
+            Node::LiteralBlock {
+                language: CodeLanguage::Inherit,
+                content: "code".into(),
+                block: None,
+            },
+        ]
+    );
+}
+
+#[test]
 fn test_parse_literal_block_preserves_internal_blank_lines() {
     // Given: blank lines inside the block must be kept
     let input = "Example::\n\n    line one\n\n    line three\n";
