@@ -1,12 +1,30 @@
-//! Literal block bodies — the run introduced by a paragraph ending in `::`,
-//! kept verbatim: either an indented block or, ported from docutils'
-//! `QuotedLiteralBlock`, unindented lines all starting with one quote
-//! character.
+//! Literal blocks — what a paragraph ending in the `::` marker keeps of its
+//! text, and the body the marker introduces, kept verbatim: either an
+//! indented block or, ported from docutils' `QuotedLiteralBlock`, unindented
+//! lines all starting with one quote character.
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::indent::strip_common_indent;
 use rinx_ast::{Diagnostic, DiagnosticCode};
+
+/// The text a paragraph keeps when `text`, its trimmed lines joined by
+/// newlines, ends in the literal-block marker `::`, or `None` when it does
+/// not end in one.
+///
+/// Ported from docutils' `Body.paragraph`: a bare `::` keeps nothing (the
+/// empty string), a `::` after a space or on a line of its own (the
+/// "partially minimized" form) is dropped whole, and one directly after text
+/// becomes `:`. The text kept is a prefix of `text`, so offsets into it stay
+/// valid.
+pub(super) fn paragraph_before_literal_marker(text: &str) -> Option<&str> {
+    let before = text.strip_suffix("::")?;
+    if before.is_empty() || before.ends_with([' ', '\n']) {
+        Some(before.trim_end())
+    } else {
+        Some(&text[..text.len() - 1])
+    }
+}
 
 /// Collects the literal block body following a `::`, starting at `start_index`.
 ///
@@ -144,6 +162,39 @@ mod tests {
 
     fn codes(diagnostics: &Diagnostics) -> Vec<DiagnosticCode> {
         diagnostics.entries().iter().map(|d| d.code).collect()
+    }
+
+    #[test]
+    fn test_paragraph_before_literal_marker_is_none_without_a_marker() {
+        // Given / When / Then
+        assert_eq!(paragraph_before_literal_marker("Text:"), None);
+    }
+
+    #[test]
+    fn test_paragraph_before_literal_marker_reduces_a_marker_after_text_to_a_colon() {
+        // Given / When / Then
+        assert_eq!(paragraph_before_literal_marker("Text::"), Some("Text:"));
+    }
+
+    #[test]
+    fn test_paragraph_before_literal_marker_drops_a_marker_after_a_space_whole() {
+        // Given / When / Then — the partially minimized form
+        assert_eq!(paragraph_before_literal_marker("Text  ::"), Some("Text"));
+    }
+
+    #[test]
+    fn test_paragraph_before_literal_marker_drops_a_marker_on_its_own_line_whole() {
+        // Given / When / Then
+        assert_eq!(
+            paragraph_before_literal_marker("Some\ntext\n::"),
+            Some("Some\ntext")
+        );
+    }
+
+    #[test]
+    fn test_paragraph_before_literal_marker_keeps_nothing_of_a_bare_marker() {
+        // Given / When / Then
+        assert_eq!(paragraph_before_literal_marker("::"), Some(""));
     }
 
     #[test]

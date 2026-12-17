@@ -14,13 +14,18 @@ Plain ``::`` Introduction
 -------------------------
 
 A paragraph ending with ``::`` introduces the following indented block as a
-literal block. The ``::`` is either removed entirely (standalone) or reduced
-to a single ``:`` (when it follows text)::
+literal block. The ``::`` is either removed entirely (standalone, or after a
+space) or reduced to a single ``:`` (when it follows text directly)::
 
     This is verbatim text.
     It preserves all spacing and    gaps.
 
     Blank lines inside the block are also preserved.
+
+A ``::`` after a space, or on a line of its own, is removed entirely — the
+"partially minimized" form, which ends this paragraph without a colon ::
+
+    The paragraph above ends in "form", not "form:".
 
 A standalone ``::`` (with no preceding text) silently introduces the block
 without rendering any paragraph at all:
