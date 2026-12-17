@@ -499,7 +499,13 @@ Directives
 
        ``.. class::`` / ``.. rst-class::``
      - ❌
-     -
+     - - docutils' directive setting a class on the next element is not
+         implemented.
+       - Under the ``py`` default domain a bare ``.. class::`` is
+         ``.. py:class::``, as in Sphinx: it documents a Python class, without
+         a warning. Under ``c`` it is reported as ``directive.unknown``.
+       - ``.. rst-class::``, Sphinx's name for docutils' meaning, is reported
+         as ``directive.unknown``.
    * - Roles rinx does not implement
      - ✅ ℹ️
      - - Shown as the source they were written as, and reported: a role

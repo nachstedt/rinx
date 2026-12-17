@@ -464,4 +464,24 @@ mod tests {
             }
         ));
     }
+
+    #[test]
+    fn test_a_bare_class_directive_under_the_c_domain_is_reported_as_unknown() {
+        // Given — docutils' `.. class::`, which only the `py` domain claims
+        let input = ".. class:: special\n\nA paragraph.";
+
+        // When
+        let parsed = crate::parse("test.rst", input, &crate::ParseCtx::with_domain(Domain::C));
+
+        // Then
+        assert!(matches!(
+            &parsed.document.nodes[0],
+            Node::Directive {
+                directive: Directive::Unknown { name, .. },
+                ..
+            } if name == "class"
+        ));
+        let codes: Vec<_> = parsed.document.diagnostics.iter().map(|d| d.code).collect();
+        assert_eq!(codes, [rinx_ast::DiagnosticCode::DirectiveUnknown]);
+    }
 }
