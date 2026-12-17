@@ -60,12 +60,16 @@ check('the snippet attaches rinx to an .rst buffer', started, vim.bo[buffer].fil
 vim.wait(TIMEOUT, function()
   return #vim.diagnostic.get(buffer) > 0
 end, 50)
-local diagnostics = vim.diagnostic.get(buffer)
+-- The fixture's unfinished last line also warns `interpreted.unclosed`, so
+-- the unknown directive's diagnostic is picked by its code.
+local diagnostics = vim.tbl_filter(function(diagnostic)
+  return diagnostic.code == 'directive.unknown'
+end, vim.diagnostic.get(buffer))
 local first = diagnostics[1] or {}
 check(
   'the unknown directive is underlined',
-  #diagnostics == 1 and first.code == 'directive.unknown' and first.lnum == 9 and first.col == 0,
-  diagnostics
+  #diagnostics == 1 and first.lnum == 9 and first.col == 0,
+  vim.diagnostic.get(buffer)
 )
 
 -- The unknown directive's quick fix writes a `.. noqa:` on the line above it.
