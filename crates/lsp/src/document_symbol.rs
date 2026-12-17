@@ -304,19 +304,7 @@ impl Outline<'_> {
     /// `.. include::` the document wrote that brought its file in — `None`
     /// for no span, or a file no such include brought in.
     fn placed(&self, span: Option<Span>) -> Option<Span> {
-        let span = span?;
-        let Some(file) = span.file else {
-            return Some(span);
-        };
-        let sites = &self.source_map.include_sites;
-        sites
-            .iter()
-            .filter(|site| {
-                site.directive
-                    .is_some_and(|directive| directive.file.is_none())
-            })
-            .find(|site| site.reached_files(sites).contains(&file))
-            .and_then(|site| site.directive)
+        self.source_map.place_in_document(span?)
     }
 
     fn range_of(&self, span: Span) -> Range {
