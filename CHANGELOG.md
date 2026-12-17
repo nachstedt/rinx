@@ -35,6 +35,10 @@ incompatible ways.
 
 ### Fixed
 
+- The language server places a code block's `:name:` label on its
+  `.. code-block::` line rather than its first line of code: go to
+  definition lands there, find references lists it as the declaration, and
+  finding references from that line works, as for every named directive.
 - Completing the `:align:` of a figure, a block-level image or a chart no
   longer offers `top`, `middle` and `bottom`, which only an image inside a
   substitution definition takes; there completion offers all six.

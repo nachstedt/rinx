@@ -176,6 +176,28 @@ fn test_definition_of_a_domain_object_is_its_directive() {
 }
 
 #[test]
+fn test_definition_of_a_code_block_s_label_is_its_directive() {
+    // Given
+    let code = "Code\n====\n\n.. code-block:: python\n   :caption: A listing\n   \
+                :name: listing\n\n   print()\n";
+    let (workspace, mut state) = server_over(
+        "definition_code_block",
+        &[("conf.py", "numfig = True\n"), ("code.rst", code)],
+        "See :numref:`listing`.\n",
+    );
+
+    // When
+    let found = definition_in_notes(&workspace, &mut state, 8);
+
+    // Then — the marker line, not the code's first line
+    let Some(GotoDefinitionResponse::Scalar(location)) = found else {
+        panic!("a location, not {found:?}");
+    };
+    assert_eq!(location.uri, workspace.uri("code.rst"));
+    assert_eq!(location.range.start, Position::new(3, 0));
+}
+
+#[test]
 fn test_definition_of_an_equation_is_the_equation_it_labels() {
     // Given
     let math = "Math\n====\n\n.. math::\n   :label: euler\n\n   e^{i\\pi} = -1\n";

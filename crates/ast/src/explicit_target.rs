@@ -196,7 +196,10 @@ fn directive_target<'a>(
         Directive::DataTable { name, .. } | Directive::Table { name, .. } => {
             (name.as_ref(), TargetSite::Block(block))
         }
-        Directive::CodeBlock(code) => (code.name.as_ref(), TargetSite::Span(code.span)),
+        // Not `code.span`: that is the first line of code, where a
+        // highlighting failure is reported, while the label is the
+        // directive's.
+        Directive::CodeBlock(code) => (code.name.as_ref(), TargetSite::Block(block)),
         Directive::Image(image) => (image.name.as_ref(), TargetSite::Span(image.span)),
         Directive::Figure(figure) => (
             figure.image.name.as_ref(),
@@ -449,6 +452,41 @@ mod tests {
         assert_eq!(definitions.len(), 2);
         assert_eq!(definitions[0].site, TargetSite::Block(None));
         assert_eq!(definitions[1], &targets[2]);
+    }
+
+    #[test]
+    fn test_explicit_targets_sites_a_code_block_s_name_at_its_marker() {
+        // Given — a named code block placed at its marker, whose own span is
+        // its first line of code
+        let mut source_map = SourceMap::default();
+        let marker = source_map.record_block_lines(at(3, 1));
+        let code = crate::CodeBlock {
+            source: crate::CodeBlockSource::CodeBlock,
+            language: crate::CodeLanguage::Inherit,
+            content: "print()".to_string(),
+            caption: None,
+            name: Some(TargetName::new("listing").into()),
+            classes: Vec::new(),
+            linenos: false,
+            lineno_start: None,
+            emphasize_lines: Vec::new(),
+            force: false,
+            span: Some(at(7, 4)),
+        };
+        let nodes = [Node::Directive {
+            directive: Directive::CodeBlock(code),
+            block: Some(marker),
+        }];
+
+        // When
+        let targets = explicit_targets(&nodes);
+
+        // Then — the directive's line, as every other named directive's
+        assert_eq!(targets[0].site, TargetSite::Block(Some(marker)));
+        assert_eq!(
+            targets[0].definition_span(Some(&source_map)),
+            Some(at(3, 1))
+        );
     }
 
     #[test]

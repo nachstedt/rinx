@@ -307,6 +307,44 @@ fn test_references_of_a_code_block_s_name_line_are_its_numrefs() {
 }
 
 #[test]
+fn test_references_of_a_code_block_s_label_declare_it_on_its_marker() {
+    // Given
+    let (workspace, mut state) =
+        named_project("references_code_marker", "See :numref:`listing`.\n");
+
+    // When — with the declaration, on `   :name: listing`
+    let found = references_at(&mut state, workspace.uri("named.rst"), 12, 10, true);
+
+    // Then — the `.. code-block::` line declares it, not `print()`
+    assert_eq!(
+        found,
+        Some(vec![
+            Location::new(workspace.uri("named.rst"), on_line(10, 0, 22)),
+            Location::new(workspace.uri("notes.rst"), on_line(0, 4, 21)),
+        ])
+    );
+}
+
+#[test]
+fn test_references_of_a_code_block_s_marker_are_its_numrefs() {
+    // Given
+    let (workspace, mut state) =
+        named_project("references_code_on_marker", "See :numref:`listing`.\n");
+
+    // When — on `.. code-block:: python`
+    let found = references_at(&mut state, workspace.uri("named.rst"), 10, 5, false);
+
+    // Then
+    assert_eq!(
+        found,
+        Some(vec![Location::new(
+            workspace.uri("notes.rst"),
+            on_line(0, 4, 21)
+        )])
+    );
+}
+
+#[test]
 fn test_references_of_a_math_label_line_are_its_eq_roles() {
     // Given
     let (workspace, mut state) = named_project("references_math_label", "By :eq:`euler`.\n");
