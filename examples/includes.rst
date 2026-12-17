@@ -71,6 +71,14 @@ result from the line it really starts at in the file:
    :lineno-match:
    :emphasize-lines: 3
 
+Either end of a range may be left open: ``14-`` runs to the last line of the
+file, and ``-3`` starts at the first:
+
+.. literalinclude:: shared/greeter.py
+   :language: python
+   :lines: 14-
+   :lineno-match:
+
 The marker comments in the file are the more maintainable way to say the same
 thing, since they survive an edit above them:
 
