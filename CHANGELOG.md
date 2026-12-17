@@ -37,6 +37,8 @@ incompatible ways.
 
 - A paragraph ending in a `::` after a space or on a line of its own drops the
   whole `::`, as in docutils, instead of keeping a `:`.
+- A paragraph ending in an escaped `\::` keeps both colons and introduces no
+  literal block, as in docutils.
 - An option's description continues on lines indented less, or more, than
   the text after its option, and may start below a blank line, as in
   docutils; such lines no longer end the option list.

@@ -496,6 +496,27 @@ fn test_parse_double_colon_after_a_space_is_dropped_whole() {
 }
 
 #[test]
+fn test_parse_escaped_double_colon_introduces_no_literal_block() {
+    // Given: a backslash escaping the first colon of "::"
+    let input = "Text\\::\n\n    code\n";
+    // When
+    let doc = parse_document("test.rst", input);
+    // Then: as in docutils, the paragraph keeps both colons and the indented
+    // line is a block quote
+    assert_eq!(
+        doc.nodes,
+        [
+            Node::paragraph(vec![InlineNode::Text("Text::".into())]),
+            Node::BlockQuote {
+                content: vec![Node::paragraph(vec![InlineNode::Text("code".into())])],
+                attribution: None,
+                block: None,
+            },
+        ]
+    );
+}
+
+#[test]
 fn test_parse_literal_block_preserves_internal_blank_lines() {
     // Given: blank lines inside the block must be kept
     let input = "Example::\n\n    line one\n\n    line three\n";
