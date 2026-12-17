@@ -29,13 +29,13 @@ pub(super) const MARKER: char = '\u{0}';
 /// conjured from an arbitrary string, and the markers can only be removed by
 /// the two `unescape*` functions — which is what keeps a raw marker from
 /// reaching an `InlineNode` and, from there, the rendered HTML.
-pub(super) struct EscapedText(String);
+pub(crate) struct EscapedText(String);
 
 impl EscapedText {
     /// Rewrites every `\X` to `MARKER X`, consuming the escaped character so a
     /// `\\` pair leaves one ordinary backslash behind. A trailing lone
     /// backslash becomes a bare marker, matching docutils.
-    pub(super) fn new(raw: &str) -> Self {
+    pub(crate) fn new(raw: &str) -> Self {
         let mut escaped = String::with_capacity(raw.len());
         let mut chars = raw.chars();
         while let Some(c) = chars.next() {
@@ -53,7 +53,7 @@ impl EscapedText {
 
     /// The escaped form, for the markup-recognition machinery. Byte offsets
     /// into it are interchangeable with offsets into the source text.
-    pub(super) fn as_str(&self) -> &str {
+    pub(crate) fn as_str(&self) -> &str {
         &self.0
     }
 }
@@ -64,7 +64,7 @@ impl EscapedText {
 /// Replaces counting runs of backslashes: `\\*` escapes the backslash, not the
 /// `*`, and that distinction already fell out of [`EscapedText::new`] consuming
 /// each pair, so one lookback is now enough.
-pub(super) fn is_escaped_at(escaped: &str, byte_pos: usize) -> bool {
+pub(crate) fn is_escaped_at(escaped: &str, byte_pos: usize) -> bool {
     escaped[..byte_pos].ends_with(MARKER)
 }
 
@@ -74,7 +74,7 @@ pub(super) fn is_escaped_at(escaped: &str, byte_pos: usize) -> bool {
 /// rule that makes `foo\ *bar*` join the emphasis to `foo` with no gap, and
 /// that lets `\ ` stand for a deliberately empty table cell. Any other marker
 /// simply drops, leaving the character it was protecting.
-pub(super) fn unescape(escaped: &str) -> String {
+pub(crate) fn unescape(escaped: &str) -> String {
     let mut out = String::with_capacity(escaped.len());
     let mut chars = escaped.chars();
     while let Some(c) = chars.next() {

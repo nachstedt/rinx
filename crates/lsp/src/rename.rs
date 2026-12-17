@@ -236,9 +236,8 @@ fn named_reference(chars: &[(Position, char)]) -> Option<NamePlace> {
     let text: String = chars.iter().map(|(_, c)| c).collect();
     let mut start = 0;
     if text.starts_with(".. _") {
-        // The colon the parser ends the target's own name at, as
-        // `try_parse_target` finds it.
-        start = 4 + chars[4..].iter().position(|(_, c)| *c == ':')? + 1;
+        // Past the colon the parser ends the target's own name at.
+        start = rinx_parser::target_destination_start(&text)?;
     }
     start += blanks(&chars[start..]);
     let mut end = chars.len() - blanks_before(&chars[start..]);

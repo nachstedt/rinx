@@ -126,6 +126,22 @@ fn test_use_name_place_finds_a_named_reference_s_name() {
 }
 
 #[test]
+fn test_use_name_place_finds_the_alias_of_a_target_whose_name_holds_a_colon() {
+    // Given
+    let named = UseForm::Named(TargetName::new("install"));
+
+    // When / Then
+    assert_eq!(
+        name_in(&named, ".. _py:docs: install_"),
+        Some("install".to_string())
+    );
+    assert_eq!(
+        name_in(&named, ".. _`py: docs`: install_"),
+        Some("install".to_string())
+    );
+}
+
+#[test]
 fn test_a_bare_reference_gains_backquotes_for_a_name_that_needs_them() {
     // Given
     let named = UseForm::Named(TargetName::new("install"));
