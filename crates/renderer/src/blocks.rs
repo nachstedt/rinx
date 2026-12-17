@@ -8,6 +8,7 @@
 //! [`doctest`], [`glossary`], [`image`], [`figure`], [`line_block`],
 //! [`option_list`], [`tables`], [`directive_error`]
 //! (the two nodes a directive that could not become content degrades to),
+//! [`target_anchor`] (whether a label needs an `<a id>` of its own),
 //! [`contents`] (the
 //! local, single-document table of contents `.. contents::` renders — not to
 //! be confused with the cross-document toctree sidebar markup in `crate::nav`),
@@ -57,6 +58,7 @@ mod table_shell;
 #[cfg(test)]
 mod table_test_support;
 mod tables;
+mod target_anchor;
 mod uml;
 
 pub(crate) use dispatch::{collect_anonymous_targets, render_nodes};

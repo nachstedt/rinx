@@ -813,6 +813,48 @@ Para.
         assert!(html.starts_with("<a id=\"dup\"></a>"), "{html}");
     }
     #[test]
+    fn test_render_writes_a_label_matching_the_next_section_id_once() {
+        // Given — the label and the section's title slug coincide.
+        let source = ".. _Sec:\n\nSec\n---\n\nText.\n";
+        let doc =
+            rinx_parser::parse("page.rst", source, &rinx_parser::ParseCtx::default()).document;
+
+        // When
+        let html = render(&doc, &ProjectIndex::default(), &doc.path).html;
+
+        // Then — the heading carries the id; no separate anchor repeats it.
+        assert_eq!(html.matches("id=\"sec\"").count(), 1, "{html}");
+        assert!(!html.contains("<a id=\"sec\">"), "{html}");
+    }
+    #[test]
+    fn test_render_keeps_the_anchor_of_a_label_differing_from_the_next_section() {
+        // Given — a chain of two labels, only the second matching the title.
+        let source = ".. _intro:\n.. _sec:\n\nSec\n---\n\nText.\n";
+        let doc =
+            rinx_parser::parse("page.rst", source, &rinx_parser::ParseCtx::default()).document;
+
+        // When
+        let html = render(&doc, &ProjectIndex::default(), &doc.path).html;
+
+        // Then
+        assert!(html.contains("<a id=\"intro\"></a>"), "{html}");
+        assert_eq!(html.matches("id=\"sec\"").count(), 1, "{html}");
+    }
+    #[test]
+    fn test_render_keeps_the_anchor_of_a_label_before_a_nested_heading() {
+        // Given — a heading in a directive body is no section and has no id.
+        let source = ".. note::\n\n   .. _sec:\n\n   Sec\n   ---\n\n   Text.\n";
+        let doc =
+            rinx_parser::parse("page.rst", source, &rinx_parser::ParseCtx::default()).document;
+
+        // When
+        let html = render(&doc, &ProjectIndex::default(), &doc.path).html;
+
+        // Then
+        assert_eq!(html.matches("id=\"sec\"").count(), 1, "{html}");
+        assert!(html.contains("<a id=\"sec\"></a>"), "{html}");
+    }
+    #[test]
     fn test_render_writes_each_definition_id_once_when_a_name_is_defined_twice() {
         // Given — a glossary term, an equation label, a domain object and a
         // command-line option, each defined twice in the document.

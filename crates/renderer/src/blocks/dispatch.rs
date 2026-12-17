@@ -28,6 +28,7 @@ use super::math::render_math;
 use super::option_list::render_option_list;
 use super::source_line::{LineExtent, mark_source_lines};
 use super::table_directive::{TableDirectiveParams, render_table_directive};
+use super::target_anchor::render_target_anchor;
 use super::uml::render_uml_directive;
 use crate::RenderCtx;
 use crate::inline::render_inline;
@@ -279,17 +280,16 @@ pub(crate) fn render_nodes_with_paragraph_class(
                 render_paragraph(html, inlines, paragraph_class, ctx);
             }
             Node::Target {
-                name, destination, ..
+                name,
+                destination: None,
+                ..
             } => {
-                if destination.is_none()
-                    && let Some(name) = ctx.claim_target_id(Some(name.value()))
-                {
-                    let escaped_name = html_escape::encode_text(name.as_str());
-                    let _ = writeln!(html, "<a id=\"{escaped_name}\"></a>");
-                }
+                let section_ids = at_top_level.then_some(ctx.section_ids);
+                render_target_anchor(html, name.value(), nodes, index, section_ids, ctx);
             }
-            // Anonymous targets and comments produce no HTML output.
-            Node::AnonymousTarget { .. } | Node::Comment => {}
+            // External targets, anonymous targets and comments produce no
+            // HTML output.
+            Node::Target { .. } | Node::AnonymousTarget { .. } | Node::Comment => {}
             Node::Transition { .. } => {
                 let _ = writeln!(html, "<hr />");
             }
