@@ -63,16 +63,22 @@ The workspace scan may still be running when it is first asked."
                    (buffer-string)))
         (signal (car err) (cdr err))))))
 
+(defun rinx-test--unknown-directive-p (diagnostic)
+  "Whether Flymake's DIAGNOSTIC is the server's `directive.unknown'."
+  (let ((lsp (alist-get 'eglot-lsp-diag (flymake-diagnostic-data diagnostic))))
+    (equal (plist-get lsp :code) "directive.unknown")))
+
 (ert-deftest rinx-eglot-underlines-the-unknown-directive ()
   (rinx-test--with-index
     ;; Flymake starts its backends on an idle timer, which a batch session
     ;; never fires: start them while waiting.
+    ;; The fixture's unfinished last line also warns `interpreted.unclosed`,
+    ;; so the unknown directive's diagnostic is picked by its code.
     (let* ((diagnostics (rinx-test--wait "diagnostics"
                                          (lambda () (flymake-start) (flymake-diagnostics))))
-           (diagnostic (car diagnostics))
-           (lsp (alist-get 'eglot-lsp-diag (flymake-diagnostic-data diagnostic))))
-      (should (= (length diagnostics) 1))
-      (should (equal (plist-get lsp :code) "directive.unknown"))
+           (unknown (seq-filter #'rinx-test--unknown-directive-p diagnostics))
+           (diagnostic (car unknown)))
+      (should (= (length unknown) 1))
       (should (= (line-number-at-pos (flymake-diagnostic-beg diagnostic)) 10)))))
 
 (ert-deftest rinx-eglot-hovers-the-title-a-reference-leads-to ()
