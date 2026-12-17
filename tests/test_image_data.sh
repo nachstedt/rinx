@@ -7,8 +7,9 @@
 #
 # Unlike `parse_data`, an image is not a parse-action input: parsing a document
 # succeeds whether or not the picture exists. The failure comes from the site's
-# `validate_assets` action, and — for a `:loading: embed` image — from the
-# per-document `embed_assets` action that cannot read what was never declared.
+# `validate_assets` action, as a typed `image.undeclared` — also for a
+# `:loading: embed` image, whose per-document `embed_assets` action skips what
+# was never declared rather than failing first with an untyped error.
 
 set -euo pipefail
 
@@ -49,11 +50,15 @@ sed -i.tmp 's/    images = \["data\/logo.svg"\],//g' "$BUILD_FILE"
 echo "" >> "$DOC_FILE"
 echo ".. This comment exists only to force a re-parse; see tests/test_image_data.sh" >> "$DOC_FILE"
 
-if $BAZEL build //examples:site > /dev/null 2>&1; then
+if output=$($BAZEL build //examples:site 2>&1); then
     echo "ERROR: Build succeeded but it should have FAILED with data/logo.svg undeclared."
     exit 1
+elif ! grep -q 'image.undeclared' <<< "$output"; then
+    echo "ERROR: Build failed, but not with image.undeclared:"
+    echo "$output" | tail -20
+    exit 1
 else
-    echo "SUCCESS: Build successfully failed as expected for undeclared images."
+    echo "SUCCESS: Build failed with image.undeclared for the undeclared image."
 fi
 
 exit 0
