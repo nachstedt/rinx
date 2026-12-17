@@ -15,10 +15,16 @@ use rinx_ast::{Diagnostic, DiagnosticCode};
 /// Ported from docutils' `Body.paragraph`: a bare `::` keeps nothing (the
 /// empty string), a `::` after a space or on a line of its own (the
 /// "partially minimized" form) is dropped whole, and one directly after text
-/// becomes `:`. The text kept is a prefix of `text`, so offsets into it stay
-/// valid.
+/// becomes `:`. A `::` after an odd number of backslashes is no marker: the
+/// last backslash escapes its first colon (docutils matches
+/// `(?<!\\)(\\\\)*::$`). The text kept is a prefix of `text`, so offsets
+/// into it stay valid.
 pub(super) fn paragraph_before_literal_marker(text: &str) -> Option<&str> {
     let before = text.strip_suffix("::")?;
+    let backslashes = before.len() - before.trim_end_matches('\\').len();
+    if backslashes % 2 == 1 {
+        return None;
+    }
     if before.is_empty() || before.ends_with([' ', '\n']) {
         Some(before.trim_end())
     } else {
@@ -188,6 +194,22 @@ mod tests {
         assert_eq!(
             paragraph_before_literal_marker("Some\ntext\n::"),
             Some("Some\ntext")
+        );
+    }
+
+    #[test]
+    fn test_paragraph_before_literal_marker_is_none_for_an_escaped_marker() {
+        // Given / When / Then — an odd count of backslashes escapes the marker
+        assert_eq!(paragraph_before_literal_marker("Text\\::"), None);
+        assert_eq!(paragraph_before_literal_marker("Text\\\\\\::"), None);
+    }
+
+    #[test]
+    fn test_paragraph_before_literal_marker_keeps_a_marker_after_an_escaped_backslash() {
+        // Given / When / Then — an even count escapes only backslashes
+        assert_eq!(
+            paragraph_before_literal_marker("Text\\\\::"),
+            Some("Text\\\\:")
         );
     }
 

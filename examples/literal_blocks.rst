@@ -27,6 +27,11 @@ A ``::`` after a space, or on a line of its own, is removed entirely — the
 
     The paragraph above ends in "form", not "form:".
 
+A backslash escapes the marker: this paragraph ends in two colons, and the
+indented line below it is a block quote, not a literal block\::
+
+    This line is quoted text, rendered with *inline markup*.
+
 A standalone ``::`` (with no preceding text) silently introduces the block
 without rendering any paragraph at all:
 
