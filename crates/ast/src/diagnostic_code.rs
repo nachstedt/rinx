@@ -585,6 +585,15 @@ diagnostic_codes! {
     /// does, since the pattern is expanded against the declared documents.
     ToctreeGlobMatchesNoDependency => "toctree.glob-matches-no-dependency",
 
+    // --- Hyperlink targets ---------------------------------------------------
+    /// A `.. _` line that is no hyperlink target: its name is not ended by a
+    /// colon followed by a blank or the end of the line (`.. _name`,
+    /// `.. _a:b`), or opens a backquote it never closes. docutils' "malformed
+    /// hyperlink target". The line stays on the page as a paragraph. A name
+    /// holding such a colon is written escaped (`.. _a\: b: url`) or in
+    /// backquotes (`` .. _`a: b`: url ``).
+    TargetMalformed => "target.malformed",
+
     // --- Definitions several documents claim --------------------------------
     /// A label, `:name:` or other `:ref:` target another document defines too,
     /// or an explicit target name — a label, `:name:`, external target or

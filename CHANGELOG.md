@@ -42,6 +42,10 @@ incompatible ways.
 
 ### Fixed
 
+- An explicit target's name ends at a colon followed by a blank, and may be
+  escaped or backquoted, as in docutils: `.. _py:mod: url` names `py:mod`
+  rather than `py`, so `py:mod_` links to it. `target.malformed` warns at a
+  `.. _` line that is no target.
 - A label written directly before a section of the same name, such as
   `.. _Sec:` before `Sec`, no longer writes the section's HTML `id` a second
   time: the heading carries it, as in docutils.

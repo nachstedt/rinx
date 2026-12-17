@@ -992,6 +992,15 @@ pattern is expanded against the declared documents.
 target
 ------
 
+target.malformed
+~~~~~~~~~~~~~~~~
+
+A ``.. _`` line that is no hyperlink target: its name is not ended by a colon
+followed by a blank or the end of the line (``.. _name``, ``.. _a:b``), or
+opens a backquote it never closes. docutils' "malformed hyperlink target". The
+line stays on the page as a paragraph. A name holding such a colon is written
+escaped (``.. _a\: b: url``) or in backquotes (``.. _`a: b`: url``).
+
 target.duplicate-name
 ~~~~~~~~~~~~~~~~~~~~~
 

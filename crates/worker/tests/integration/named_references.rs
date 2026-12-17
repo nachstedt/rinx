@@ -100,3 +100,32 @@ fn test_e2e_an_alias_to_a_missing_name_is_a_broken_link() {
         "{html}"
     );
 }
+
+#[test]
+fn test_e2e_named_references_reach_targets_whose_names_hold_a_colon() {
+    // Given — a colon followed by no blank stays in the name; an escaped one
+    // and one in backquotes do too.
+    let input = "\
+See py:mod_, `py:class`_ and `py:func`_.
+
+.. _py:mod: https://x.org/mod
+.. _py\\:class: https://x.org/class
+.. _`py:func`: https://x.org/func
+";
+
+    // When
+    let (html, broken) = render(input);
+
+    // Then
+    assert!(broken.is_empty(), "unexpected broken links: {broken:?}");
+    for (uri, text) in [
+        ("mod", "py:mod"),
+        ("class", "py:class"),
+        ("func", "py:func"),
+    ] {
+        assert!(
+            html.contains(&format!("<a href=\"https://x.org/{uri}\">{text}</a>")),
+            "{html}"
+        );
+    }
+}

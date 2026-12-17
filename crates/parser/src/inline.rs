@@ -19,6 +19,8 @@
 //! role-name predicates are re-exported for `.. role::`, which must refuse a
 //! name this scan could never match, or would match as something else, and
 //! `find_role_kind` for a default role, which must be one it can match.
+//! The escape primitives are re-exported for the block-level target parser,
+//! which reads a target's name with the same escapes.
 
 mod dispatch;
 mod escapes;
@@ -53,6 +55,7 @@ mod start_string_pipeline_tests;
 #[cfg(test)]
 mod test_support;
 
+pub(crate) use escapes::{EscapedText, is_escaped_at, unescape};
 pub(crate) use interpreted::find_role_kind;
 pub use interpreted::read_role;
 pub(crate) use link_destination::read_target_destination;

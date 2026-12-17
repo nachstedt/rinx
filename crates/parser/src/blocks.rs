@@ -40,3 +40,4 @@ pub(crate) use dispatch::{parse_blocks, written_extent};
 pub(crate) use dispatch::{
     parse_document, parse_placed, parse_source_map, placed_heading, unplaced, unplaced_node,
 };
+pub use target::target_destination_start;

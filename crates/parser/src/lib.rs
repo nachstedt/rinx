@@ -18,7 +18,7 @@ pub(crate) mod tab_expansion;
 pub(crate) mod templating;
 pub(crate) mod width;
 
-pub use blocks::{Parsed, PrefixParse, parse, parse_prefix};
+pub use blocks::{Parsed, PrefixParse, parse, parse_prefix, target_destination_start};
 #[cfg(test)]
 pub(crate) use blocks::{parse_document, parse_placed, placed_heading, unplaced, unplaced_node};
 pub use context::{LoadedFile, ParseCtx, ParseFileLoader, RejectParseFiles, SplicedText};

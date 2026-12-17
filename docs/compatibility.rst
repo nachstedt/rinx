@@ -96,6 +96,12 @@ Inline markup
        - Embedded URIs may be relative (``<#anchor>``, ``<page.html>``) or
          aliases (``<name_>``), targets may be indirect (``.. _a: b_``), and
          the text of `` `text <uri>`_ `` names a target, all as in docutils.
+       - A target's name ends at a colon followed by a blank or the end of
+         the line, so ``.. _py:mod: url`` names ``py:mod``, as do the escaped
+         ``.. _py\:mod: url`` and the backquoted ``.. _`py: mod`: url``. A
+         ``.. _`` line that is no target is reported as ``target.malformed``
+         and kept as a paragraph. Blanks after the ``_`` are allowed, where
+         docutils silently reads the line as a comment.
        - A name one document gives two meanings — two labels, a label and a
          ``:name:``, or two different URLs — is reported as
          ``target.duplicate-name`` at the later definition, as docutils'
