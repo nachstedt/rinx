@@ -5,7 +5,9 @@
 //! build is strict, and fails on what a library left out — `diagrams = True`,
 //! an `images` or a `downloads` entry. The worker's `parse` and
 //! `validate_assets` actions and the language server both ask these
-//! functions, so the editor underlines exactly what fails the build.
+//! functions, so the editor underlines exactly what fails the build. Which
+//! files a page embeds is answered here too, for the worker's `embed_assets`
+//! action and the language server's render alike.
 //!
 //! None of these is subject to `.. noqa:`: each is a fault of the build file,
 //! which no comment in a document should be able to hide.
@@ -14,8 +16,8 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, Directive, Document, ImageOptions, InlineNode, Node, Span,
-    SubstitutionKind, for_each_inline_list, walk_nodes,
+    Diagnostic, DiagnosticCode, Directive, Document, ImageLoading, ImageOptions, InlineNode, Node,
+    Span, SubstitutionKind, for_each_inline_list, walk_nodes,
 };
 
 /// The files a site bundles, as paths from the source root — what
@@ -99,23 +101,50 @@ pub fn required_declarations(doc: &Document) -> RequiredDeclarations {
 /// in `doc` shows, with where it was written, once per place.
 fn image_paths(doc: &Document) -> Vec<(PathBuf, Option<Span>)> {
     let mut paths = Vec::new();
-    let mut record = |options: &ImageOptions, fallback: Option<Span>| {
+    for_each_image(doc, &mut |options, fallback| {
         if let Some(resolved) = options.uri.resolve(&doc.path) {
             let entry = (resolved, options.span.or(fallback));
             if !paths.contains(&entry) {
                 paths.push(entry);
             }
         }
-    };
+    });
+    paths
+}
+
+/// The project file each picture in `doc` written with `:loading: embed`
+/// shows, once each — the files whose bytes its page inlines.
+///
+/// An external URL is skipped: embedding one would mean fetching it, which
+/// the parser already reports. The build's `embed_assets` action reads these
+/// files; the language server asks which of them it could read.
+#[must_use]
+pub fn embedded_image_paths(doc: &Document) -> Vec<PathBuf> {
+    let mut paths = Vec::new();
+    for_each_image(doc, &mut |options, _| {
+        if options.loading == ImageLoading::Embed
+            && let Some(resolved) = options.uri.resolve(&doc.path)
+            && !paths.contains(&resolved)
+        {
+            paths.push(resolved);
+        }
+    });
+    paths
+}
+
+/// Calls `visit` with each `.. image::`, `.. figure::` and `.. |name| image::`
+/// in `doc`, however deeply nested, and the span standing in for an image
+/// written without its own: a substitution definition's.
+fn for_each_image(doc: &Document, visit: &mut dyn FnMut(&ImageOptions, Option<Span>)) {
     walk_nodes(&doc.nodes, &mut |node| match node {
         Node::Directive {
             directive: Directive::Image(options),
             ..
-        } => record(options, None),
+        } => visit(options, None),
         Node::Directive {
             directive: Directive::Figure(figure),
             ..
-        } => record(&figure.image, None),
+        } => visit(&figure.image, None),
         // A `.. |name| image::` definition names a real image too, subject to
         // the same `images` attribute requirement, used or not.
         Node::Directive {
@@ -123,12 +152,11 @@ fn image_paths(doc: &Document) -> Vec<(PathBuf, Option<Span>)> {
             ..
         } => {
             if let SubstitutionKind::Image(options) = &definition.kind {
-                record(options, definition.span);
+                visit(options, definition.span);
             }
         }
         _ => {}
     });
-    paths
 }
 
 /// The project file each linked `:download:` in `doc` names, with where it
@@ -225,8 +253,8 @@ mod tests {
     use super::*;
     use rinx_ast::{
         AdmonitionKind, AssetUri, EntityFlow, EntityFlowSource, EntityId, EntitySequence,
-        EntitySequenceSource, Figure, ListItem, NonEmptyVector, Position, SubstitutionDefinition,
-        Uml, UmlSource,
+        EntitySequenceSource, Figure, ImageLoading, ListItem, NonEmptyVector, Position,
+        SubstitutionDefinition, Uml, UmlSource,
     };
 
     /// A site bundling exactly the images and downloads listed.
@@ -355,6 +383,103 @@ mod tests {
                 (PathBuf::from("biohazard.png"), Some(span_on(5))),
             ]
         );
+    }
+
+    /// An image of `uri` asking to be embedded.
+    fn embedding(uri: &str) -> ImageOptions {
+        ImageOptions {
+            loading: ImageLoading::Embed,
+            ..ImageOptions::new(AssetUri::new(uri))
+        }
+    }
+
+    #[test]
+    fn test_embedded_image_paths_resolve_against_the_document() {
+        // Given
+        let doc = document(
+            "guide/intro.rst",
+            vec![Node::directive(Directive::Image(Box::new(embedding(
+                "logo.svg",
+            ))))],
+        );
+
+        // When
+        let paths = embedded_image_paths(&doc);
+
+        // Then
+        assert_eq!(paths, [PathBuf::from("guide/logo.svg")]);
+    }
+
+    #[test]
+    fn test_embedded_image_paths_skip_a_linked_image_and_an_external_url() {
+        // Given — fetching a URL would make the build depend on the network
+        let doc = document(
+            "index.rst",
+            vec![
+                Node::directive(Directive::Image(Box::new(image("logo.svg", 1)))),
+                Node::directive(Directive::Image(Box::new(embedding(
+                    "https://example.com/logo.png",
+                )))),
+            ],
+        );
+
+        // When / Then
+        assert!(embedded_image_paths(&doc).is_empty());
+    }
+
+    #[test]
+    fn test_embedded_image_paths_find_a_figure_a_substitution_and_a_nested_image() {
+        // Given — a `.. |name| image::` definition is a real image too, and
+        // an admonition's body is reached only by a full walk
+        let doc = document(
+            "index.rst",
+            vec![
+                Node::directive(Directive::Figure(Box::new(Figure::new(embedding(
+                    "figure.svg",
+                ))))),
+                Node::directive(Directive::SubstitutionDefinition(SubstitutionDefinition {
+                    name: "logo".to_string(),
+                    kind: SubstitutionKind::Image(Box::new(embedding("logo.svg"))),
+                    span: None,
+                })),
+                Node::directive(Directive::Admonition {
+                    kind: AdmonitionKind::Note,
+                    title: None,
+                    collapsible: None,
+                    body: vec![Node::directive(Directive::Image(Box::new(embedding(
+                        "nested.svg",
+                    ))))],
+                }),
+            ],
+        );
+
+        // When
+        let paths = embedded_image_paths(&doc);
+
+        // Then
+        assert_eq!(
+            paths,
+            [
+                PathBuf::from("figure.svg"),
+                PathBuf::from("logo.svg"),
+                PathBuf::from("nested.svg"),
+            ]
+        );
+    }
+
+    #[test]
+    fn test_embedded_image_paths_list_one_image_once() {
+        // Given — the same picture embedded twice, spelled two ways
+        let doc = document(
+            "index.rst",
+            vec![
+                Node::directive(Directive::Image(Box::new(embedding("logo.svg")))),
+                Node::directive(Directive::Image(Box::new(embedding("./logo.svg")))),
+            ],
+        );
+
+        // When / Then — both resolve to the same project path
+        assert_eq!(embedded_image_paths(&doc), [PathBuf::from("logo.svg")]);
     }
 
     #[test]

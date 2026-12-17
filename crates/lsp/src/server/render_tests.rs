@@ -159,6 +159,27 @@ fn lines_for(workspace: &Workspace, replies: &[Message], file: &str) -> Vec<(Str
         .unwrap_or_default()
 }
 
+const EMBEDDING: &str = "Title\n=====\n\n.. image:: logo.svg\n   :loading: embed\n\n.. image:: gone.svg\n   :loading: embed\n";
+
+#[test]
+fn test_an_embedded_image_is_unavailable_only_when_its_file_is_missing() {
+    // Given — a project no Bazel build describes, holding one of the two
+    let (workspace, mut state) = scanned(
+        "render_embedded",
+        &[("index.rst", EMBEDDING), ("logo.svg", "<svg/>")],
+    );
+    handle_notification(&mut state, workspace.open("index.rst", EMBEDDING));
+
+    // When
+    let rendered = render_all(&mut state);
+
+    // Then — the file on disk is embedded, as a build reading the tree would
+    assert_eq!(
+        lines_for(&workspace, &rendered, "index.rst"),
+        [("image.embed-unavailable".to_string(), 6)]
+    );
+}
+
 const TOCTREE: &str = "Home\n====\n\n.. toctree::\n\n   setup\n   gone\n";
 
 #[test]
