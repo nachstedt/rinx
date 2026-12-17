@@ -93,6 +93,26 @@ impl SourceMap {
         self.block_lines.get(id.index()).copied()
     }
 
+    /// Where `span` lies in the document: the span itself when the document
+    /// wrote it, or else the `.. include::` the document wrote that brought
+    /// its file in, directly or through nested includes — `None` for a file
+    /// no such include brought in (`rst_prolog`, `rst_epilog`).
+    #[must_use]
+    pub fn place_in_document(&self, span: Span) -> Option<Span> {
+        let Some(file) = span.file else {
+            return Some(span);
+        };
+        let sites = &self.include_sites;
+        sites
+            .iter()
+            .filter(|site| {
+                site.directive
+                    .is_some_and(|directive| directive.file.is_none())
+            })
+            .find(|site| site.reached_files(sites).contains(&file))
+            .and_then(|site| site.directive)
+    }
+
     /// Records that a `.. noqa:` written before a block would cover `site`.
     pub fn record_suppression_site(&mut self, site: SuppressionSite) {
         self.suppression_sites.push(site);
@@ -108,7 +128,7 @@ impl SourceMap {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::span::Position;
+    use crate::span::{FileId, Position};
     use std::path::Path;
 
     #[test]
@@ -188,6 +208,80 @@ mod tests {
         assert_ne!(first_id, second_id);
         assert_eq!(map.name_span(first_id), Some(first));
         assert_eq!(map.name_span(second_id), Some(second));
+    }
+
+    /// An include site on `line` of `within` (`None` for the document)
+    /// bringing in `file`.
+    fn include_site(within: Option<u32>, line: u32, file: u32) -> IncludeSite {
+        IncludeSite {
+            directive: Some(
+                Span::new(Position::new(line, 1), Position::new(line, 12))
+                    .with_file(within.map(FileId::new)),
+            ),
+            file: FileId::new(file),
+        }
+    }
+
+    /// Lines 1 to 2 of `file` (`None` for the document).
+    fn lines_in(file: Option<u32>) -> Span {
+        Span::new(Position::new(1, 1), Position::new(2, 5)).with_file(file.map(FileId::new))
+    }
+
+    #[test]
+    fn test_place_in_document_keeps_a_span_of_the_document() {
+        // Given
+        let map = SourceMap::default();
+
+        // When
+        let placed = map.place_in_document(lines_in(None));
+
+        // Then
+        assert_eq!(placed, Some(lines_in(None)));
+    }
+
+    #[test]
+    fn test_place_in_document_places_a_fragment_on_its_include() {
+        // Given the document includes file 0 on line 7
+        let map = SourceMap {
+            include_sites: vec![include_site(None, 7, 0)],
+            ..SourceMap::default()
+        };
+
+        // When
+        let placed = map.place_in_document(lines_in(Some(0)));
+
+        // Then
+        assert_eq!(placed, include_site(None, 7, 0).directive);
+    }
+
+    #[test]
+    fn test_place_in_document_places_a_nested_fragment_on_the_documents_include() {
+        // Given the document includes file 0 on line 7, which includes file 1
+        let map = SourceMap {
+            include_sites: vec![include_site(None, 7, 0), include_site(Some(0), 2, 1)],
+            ..SourceMap::default()
+        };
+
+        // When
+        let placed = map.place_in_document(lines_in(Some(1)));
+
+        // Then
+        assert_eq!(placed, include_site(None, 7, 0).directive);
+    }
+
+    #[test]
+    fn test_place_in_document_places_no_file_an_include_did_not_bring_in() {
+        // Given — file 1 is a prolog, which no `.. include::` brought in
+        let map = SourceMap {
+            include_sites: vec![include_site(None, 7, 0)],
+            ..SourceMap::default()
+        };
+
+        // When
+        let placed = map.place_in_document(lines_in(Some(1)));
+
+        // Then
+        assert_eq!(placed, None);
     }
 
     /// Every `.rs` file under `dir`, recursively.

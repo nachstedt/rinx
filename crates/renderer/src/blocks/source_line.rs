@@ -4,8 +4,10 @@
 //! each block the parser placed then carries `data-source-line` on the first
 //! tag it writes — the 0-based line, as an editor counts it — and a literal or
 //! doctest block `data-source-end-line` as well, so a reader can interpolate
-//! through its lines. A block written in another file (an `.. include::`d
-//! fragment, `rst_prolog`) is left unmarked: its lines are not the document's.
+//! through its lines. A block an `.. include::` brought in names the line of
+//! the document's `.. include::`, so the whole fragment maps to that line; one
+//! written in a file no `.. include::` brought in (`rst_prolog`, `rst_epilog`)
+//! is left unmarked, having no line in the document at all.
 //!
 //! The build passes no map — a [`SourceMap`] has no serde impl, so a build
 //! phase holds none — and its pages carry no attribute.
@@ -24,8 +26,9 @@ pub(super) enum LineExtent {
 }
 
 /// Marks the first start tag written in `html` from byte `from` with the
-/// lines `map` records for `block`; nothing without a map, without lines,
-/// for lines in another file, or when no tag was written.
+/// lines `map` records for `block` — for a block an `.. include::` brought in,
+/// that directive's line; nothing without a map, without lines, for lines no
+/// `.. include::` of the document brought in, or when no tag was written.
 pub(super) fn mark_source_lines(
     html: &mut String,
     from: usize,
@@ -36,9 +39,17 @@ pub(super) fn mark_source_lines(
     let Some(lines) = map.zip(block).and_then(|(map, id)| map.block_lines(id)) else {
         return;
     };
-    if lines.file.is_some() {
+    // A block an `.. include::` spliced in names that directive's line, as
+    // nearest the document comes to where it was written; its own lines are
+    // the fragment's, so it names no end line.
+    let extent = if lines.file.is_some() {
+        LineExtent::Start
+    } else {
+        extent
+    };
+    let Some(lines) = map.and_then(|map| map.place_in_document(lines)) else {
         return;
-    }
+    };
     let mut attributes = format!(
         " data-source-line=\"{}\"",
         lines.start.line.saturating_sub(1)
@@ -76,7 +87,7 @@ fn mark_first_tag(html: &mut String, from: usize, attributes: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{FileId, Position, Span};
+    use rinx_ast::{FileId, IncludeSite, Position, Span};
 
     /// A map recording `lines` as its only block.
     fn map_of(lines: Span) -> (SourceMap, BlockId) {
@@ -183,23 +194,61 @@ mod tests {
     }
 
     #[test]
-    fn test_mark_source_lines_marks_nothing_for_lines_in_another_file() {
-        // Given — a block an `.. include::` spliced in
+    fn test_mark_source_lines_marks_nothing_for_a_file_no_include_brought_in() {
+        // Given — a block of the `rst_prolog`, which no `.. include::` wrote
         let mut lines = span(1, 1);
         lines.file = Some(FileId::new(0));
         let (map, id) = map_of(lines);
-        let mut html = "<p>Included</p>".to_string();
+        let mut html = "<p>Prolog</p>".to_string();
 
         // When
         mark_source_lines(&mut html, 0, Some(id), LineExtent::Start, Some(&map));
 
         // Then
-        assert_eq!(html, "<p>Included</p>");
+        assert_eq!(html, "<p>Prolog</p>");
+    }
+
+    #[test]
+    fn test_mark_source_lines_names_the_include_line_for_a_fragments_block() {
+        // Given — a literal block an `.. include::` on line 5 spliced in
+        let mut lines = span(1, 3);
+        lines.file = Some(FileId::new(0));
+        let (mut map, id) = map_of(lines);
+        map.include_sites = vec![IncludeSite {
+            directive: Some(span(5, 5)),
+            file: FileId::new(0),
+        }];
+        let mut html = "<pre>Included</pre>".to_string();
+
+        // When
+        mark_source_lines(&mut html, 0, Some(id), LineExtent::StartAndEnd, Some(&map));
+
+        // Then — its own lines are not the document's, so it names no end
+        assert_eq!(html, "<pre data-source-line=\"4\">Included</pre>");
+    }
+
+    /// A loader reading `fragment.rst` only.
+    struct FragmentFile;
+
+    impl rinx_parser::ParseFileLoader for FragmentFile {
+        fn load(
+            &self,
+            path: &str,
+            _relative_to: Option<&str>,
+        ) -> Result<rinx_parser::LoadedFile, String> {
+            (path == "fragment.rst")
+                .then(|| rinx_parser::LoadedFile {
+                    id: path.to_string(),
+                    text: "Included.\n\n::\n\n   code\n".to_string(),
+                })
+                .ok_or_else(|| format!("cannot read '{path}'"))
+        }
     }
 
     /// The body of `text`'s page, its lines named when `marked`.
     fn page_of(text: &str, marked: bool) -> String {
-        let parsed = rinx_parser::parse("doc.rst", text, &rinx_parser::ParseCtx::default());
+        let ctx = rinx_parser::ParseCtx::new(rinx_ast::Domain::Py, &FragmentFile);
+        let parsed = rinx_parser::parse("doc.rst", text, &ctx);
         let embedded = crate::EmbeddedAssets::new();
         let mut assets = crate::PageAssets::embedding(&embedded);
         assets.source_lines = marked.then_some(&parsed.source_map);
@@ -213,6 +262,23 @@ mod tests {
             &crate::blocks::EntityTemplates::new(),
         )
         .html
+    }
+
+    #[test]
+    fn test_an_included_fragments_blocks_name_the_include_line() {
+        // When
+        let html = page_of("Before.\n\n.. include:: fragment.rst\n\nAfter.\n", true);
+
+        // Then
+        for marked in [
+            "<p data-source-line=\"0\">Before.",
+            "<p data-source-line=\"2\">Included.",
+            "<div data-source-line=\"2\" class=\"highlight",
+            "<p data-source-line=\"4\">After.",
+        ] {
+            assert!(html.contains(marked), "no `{marked}` in {html}");
+        }
+        assert!(!html.contains("data-source-end-line"), "{html}");
     }
 
     const DOCUMENT: &str = "\

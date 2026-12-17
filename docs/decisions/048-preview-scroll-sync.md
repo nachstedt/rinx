@@ -57,9 +57,12 @@ put `data-source-line` — the 0-based line, as an editor counts — on the firs
 start tag each placed block writes, and `data-source-end-line` as well on a
 literal or doctest block, whose lines show one to one. The attribute is
 inserted after the tag's name once the block is written, so no block's
-writer had to change. A tag a nested block marked already keeps its mark,
-and a block written in another file (an `.. include::`d fragment,
-`rst_prolog`) is left unmarked, since its lines are not the document's.
+writer had to change. A tag a nested block marked already keeps its mark.
+A block an `.. include::` brought in names the line of the document's
+`.. include::` (directly or through nested includes), its own lines being the
+fragment's, so the whole fragment maps to that one line; a block of
+`rst_prolog` or `rst_epilog`, which no line of the document wrote, is left
+unmarked.
 
 The build cannot ask: a `SourceMap` has no serde impl, so no build phase
 holds one, and its pages are unchanged by construction. The language
@@ -86,8 +89,10 @@ swallows the reader's next scroll whenever one scrolled nowhere.
 
 ## Consequences
 
-- A page with blocks from an `.. include::` interpolates across them, from
-  the `.. include::`'s neighbours.
+- Scrolling the editor across an `.. include::` line scrolls the preview
+  across the whole fragment it brought in, and a double-click inside the
+  fragment puts the cursor on that line; the fragment's own file is not
+  opened.
 - A directive's first tag names its marker line, so scrolling through a long
   admonition interpolates between its marker and the blocks of its body,
   which carry their own lines.
