@@ -60,7 +60,6 @@ construct, and this is a different construct with a different rule.
 
 - `pep-reference` is a fixed role name, so `.. role:: pep-reference(code)` is
   refused as a built-in name.
-- Role names stay case-sensitive, for the reason ADR-030 gives.
 - `.. role:: x(pep-reference)` cannot derive from it, since custom roles
   derive only from `code`; docutils' `pep_references` setting, which turns
   bare "PEP 8" text into links and which Sphinx leaves off, is not supported.

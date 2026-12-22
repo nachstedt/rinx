@@ -53,6 +53,10 @@ incompatible ways.
 
 ### Fixed
 
+- Directive, role and option names are matched in any letter case, as in
+  docutils and Sphinx: `.. Note::`, ``` :PEP:`8` ```, `:Alt:`. So are the values
+  `:collapsible: Open` and `:backlinks: None`. An `ignored_roles` entry differing
+  from a role rinx implements only in case is therefore refused.
 - A role may have any name docutils allows, such as `:a.b:`, `:é:` or
   `:2py:`: `.. role::` defines it, `ignored_roles` lists it, and an unknown one
   is reported rather than silently shown as text. A name ending in a joiner,

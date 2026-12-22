@@ -101,6 +101,7 @@ mod uml;
 
 pub(super) use dispatch::try_parse_directive;
 pub use entity_spec::EntitySpec;
+pub use marker::directive_spelling;
 pub(super) use marker::opens_directive;
 pub use spec::{
     Arguments, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue, RelationTargets,

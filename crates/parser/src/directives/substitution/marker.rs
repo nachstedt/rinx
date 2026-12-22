@@ -24,9 +24,10 @@ pub(super) enum EmbeddableDirective {
 }
 
 impl EmbeddableDirective {
-    /// The directive written as `name`, if a definition may embed it.
+    /// The directive written as `name`, in any letter case, if a definition
+    /// may embed it.
     pub(super) fn named(name: &str) -> Option<Self> {
-        match name {
+        match name.to_lowercase().as_str() {
             "image" => Some(Self::Image),
             "replace" => Some(Self::Replace),
             "unicode" => Some(Self::Unicode),

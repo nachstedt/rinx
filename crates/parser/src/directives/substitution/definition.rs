@@ -170,9 +170,10 @@ fn parse_definition(
             diagnostics,
         );
     };
+    let spec = embedded_spec(directive);
     let invocation = read_directive_block(
-        inner,
-        embedded_spec(directive),
+        spec.names[0],
+        spec,
         &MarkerLine {
             index: directive_index,
             span,

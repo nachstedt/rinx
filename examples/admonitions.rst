@@ -37,6 +37,10 @@ Standard Admonitions
 .. error::
    An error has occurred.
 
+.. Note::
+   The letter case of a directive's name does not matter, nor does that of an
+   option's or a role's, such as :PEP:`8`.
+
 Generic Admonitions
 -------------------
 

@@ -24,7 +24,8 @@ use super::options::OptionLine;
 /// `indented` block. [`Self::options`] and every position read off
 /// [`Self::lines`] are in that index space, positioned by [`Self::ctx`].
 pub(in crate::directives) struct DirectiveInvocation<'a, 'c> {
-    /// The name, as written before the `::`.
+    /// The directive's name: as written before the `::`, but in the letter case
+    /// its spec lists it in.
     pub(in crate::directives) name: &'a str,
     /// The whole marker line, for a diagnostic about the directive itself.
     pub(in crate::directives) span: Option<Span>,

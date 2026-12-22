@@ -97,9 +97,9 @@ impl<'t> RoleOpening<'t> {
         ))
     }
 
-    /// Whether the role is one of `names`.
+    /// Whether the role is one of `names`, in any letter case.
     fn is_named(self, names: &[&str]) -> bool {
-        names.contains(&self.0)
+        names.iter().any(|name| name.eq_ignore_ascii_case(self.0))
     }
 }
 

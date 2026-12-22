@@ -18,7 +18,7 @@ pub enum ScriptPosition {
 
 impl ScriptPosition {
     /// The position the role `name` sets, or `None` when `name` is none of
-    /// the four. Case-sensitive, as every built-in role name here is.
+    /// the four, in lower case.
     #[must_use]
     pub fn from_role_name(name: &str) -> Option<Self> {
         match name {

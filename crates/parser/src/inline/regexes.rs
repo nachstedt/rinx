@@ -38,6 +38,9 @@ pub(super) static EXTERNAL_PREFIX_REGEX: LazyLock<Regex> =
 /// `role`, and the [`EXTERNAL_PREFIX`] (captured as `external`) for a role
 /// that takes one.
 ///
+/// The name and its domain match in any letter case, as docutils and Sphinx
+/// lower both; the prefix only as it is, as Sphinx reads that one before.
+///
 /// The bare name always matches, whatever the default domain: a bare role its
 /// default domain lacks (`:macro:` in a `py` document) is the handler's to
 /// turn back into text, which needs the domain the pattern cannot know.
@@ -54,11 +57,11 @@ fn role_regex(spec: &RoleSpec) -> Regex {
         String::new()
     } else {
         let domains: Vec<&str> = spec.domains.iter().map(Domain::as_str).collect();
-        format!("(?:(?P<domain>{}):)?", domains.join("|"))
+        format!("(?:(?P<domain>(?i-u:{})):)?", domains.join("|"))
     };
     let names: Vec<String> = spec.names.iter().map(|name| regex::escape(name)).collect();
     Regex::new(&format!(
-        r":{external}{domain}(?P<role>{}):`",
+        r":{external}{domain}(?P<role>(?i-u:{})):`",
         names.join("|")
     ))
     .unwrap()
@@ -241,6 +244,8 @@ pub(super) enum Reads {
 /// Whether one of the fixed-spelling roles this scan implements would match
 /// ``:name:`…` `` before a custom role of that name could — `code` included.
 ///
+/// In any letter case, as roles are matched.
+///
 /// Asked with a sample role rather than of a list of names, so the answer
 /// cannot drift from the table: a role added to [`ROLES`] is
 /// reserved the moment it is.
@@ -398,6 +403,8 @@ mod tests {
     #[test]
     fn test_is_fixed_role_name_leaves_other_names_free() {
         // Given / When / Then
+        assert!(is_fixed_role_name("PEP"));
+        assert!(is_fixed_role_name("Py:Func"));
         assert!(!is_fixed_role_name("python"));
         assert!(!is_fixed_role_name("codex"));
         assert!(!is_fixed_role_name("red"));

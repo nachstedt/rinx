@@ -667,14 +667,20 @@ fn test_parse_reports_a_sphinx_role_rinx_lacks_as_unsupported() {
 }
 
 #[test]
-fn test_parse_names_the_spelling_of_a_role_written_in_another_case() {
+fn test_parse_names_an_unknown_role_as_it_was_written() {
     // Given / When
-    let found = reported("See :PEP:`8`.\n", &[]);
+    let found = reported("See :Pepp:`8`, not :KBD:`x`.\n", &[]);
 
     // Then
-    assert_eq!(found.len(), 1, "{found:?}");
+    let messages: Vec<&str> = found
+        .iter()
+        .map(|(_, message, _)| message.as_str())
+        .collect();
     assert_eq!(
-        found[0].1,
-        "unknown interpreted text role 'PEP'; role names are case-sensitive in rinx, write ':pep:'"
+        messages,
+        [
+            "unknown interpreted text role 'Pepp'",
+            "role 'KBD' is not supported by rinx yet; shown as written",
+        ]
     );
 }

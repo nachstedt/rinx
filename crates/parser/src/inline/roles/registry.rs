@@ -55,11 +55,11 @@ pub(crate) fn handle_registry_match(m_str: &str) -> InlineNode {
 }
 
 /// The registry whose role is named `name`, as [`REGISTRY_ROLE_REGEX`]
-/// captured it.
+/// captured it, in any letter case.
 fn registry_named(name: &str) -> Registry {
     Registry::ALL
         .into_iter()
-        .find(|registry| registry.role_name() == name)
+        .find(|registry| registry.role_name().eq_ignore_ascii_case(name))
         .unwrap_or_else(|| unreachable!("the registry regex matched an unknown name {name:?}"))
 }
 

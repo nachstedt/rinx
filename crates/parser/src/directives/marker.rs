@@ -15,10 +15,11 @@
 use crate::blocks::explicit_markup_text;
 use crate::context::ParseCtx;
 use crate::inline::is_simple_reference_name;
+use rinx_ast::find_spelling;
 
 use super::domains::object_type::resolve_domain_object_type;
 use super::entity_section::declares_section_anywhere;
-use super::mistyped::probably_meant;
+use super::mistyped::{known_directive_names, probably_meant};
 use super::scope::resolve_scope_directive;
 use super::spec::registered_directive;
 use super::substitution::opens_substitution_definition;
@@ -47,7 +48,7 @@ pub(in crate::directives) fn read_directive_marker<'t>(
 ) -> Option<DirectiveMarker<'t>> {
     let marker = split_marker(line)?;
     let is_marker = is_marker_by_its_shape(line, &marker)
-        || is_known_directive(marker.name, ctx)
+        || directive_spelling(marker.name, ctx).is_some()
         || (is_blank_or_end(&line[marker.end..]) && !probably_meant(marker.name, ctx).is_empty());
     is_marker.then_some(marker)
 }
@@ -82,7 +83,20 @@ fn is_blank_or_end(rest: &str) -> bool {
     rest.chars().next().is_none_or(char::is_whitespace)
 }
 
-/// Whether `name` is a directive this build implements, or one the project's
+/// The name the directive written as `written` is known by where `ctx` stands:
+/// one this build implements or the project's schema declares, in any letter
+/// case, as docutils and Sphinx lower a directive's name — see
+/// [`find_spelling`]. `None` when it is none.
+#[must_use]
+pub fn directive_spelling(written: &str, ctx: &ParseCtx<'_>) -> Option<String> {
+    if is_known_directive(written, ctx) {
+        return Some(written.to_string());
+    }
+    let names = known_directive_names(ctx);
+    find_spelling(written, names.iter().map(String::as_str)).map(str::to_string)
+}
+
+/// Whether `name`, exactly so, is a directive this build implements, or one the project's
 /// schema declares.
 pub(super) fn is_known_directive(name: &str, ctx: &ParseCtx<'_>) -> bool {
     registered_directive(name).is_some()
@@ -204,6 +218,23 @@ mod tests {
             assert!(is_known_directive(known, &ctx), "{known}");
         }
         assert!(!is_known_directive("typo", &ctx));
+    }
+
+    #[test]
+    fn test_directive_spelling_answers_with_the_known_name() {
+        // Given
+        let ctx = ParseCtx::with_domain(Domain::Py);
+
+        // When / Then
+        assert_eq!(directive_spelling("note", &ctx).as_deref(), Some("note"));
+        assert_eq!(directive_spelling("NOTE", &ctx).as_deref(), Some("note"));
+        assert_eq!(
+            directive_spelling("C:Function", &ctx).as_deref(),
+            Some("c:function")
+        );
+        assert_eq!(directive_spelling("Typo", &ctx), None);
+        // Bare only in its default domain, as in lower case.
+        assert_eq!(directive_spelling("Macro", &ctx), None);
     }
 
     #[test]

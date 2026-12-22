@@ -57,9 +57,11 @@ const UNSUPPORTED_ROLES: &[(Option<&str>, &[&str])] = &[
     (Some("math"), &["numref"]),
 ];
 
-/// Whether `name`, as written, is a docutils or Sphinx role this build does
+/// Whether `name`, in any letter case, is a docutils or Sphinx role this build does
 /// not implement.
 fn is_unsupported_role(name: &str) -> bool {
+    let lowered = name.to_lowercase();
+    let name = lowered.as_str();
     UNSUPPORTED_ROLES.iter().any(|(domain, names)| {
         let bare = domain.map_or(name, |domain| {
             name.strip_prefix(domain)

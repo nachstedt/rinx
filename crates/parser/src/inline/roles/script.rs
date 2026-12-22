@@ -29,7 +29,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// `:superscript:` role, carrying no classes of its own.
 pub(crate) fn handle_script_match(m_str: &str) -> InlineNode {
     let caps = SCRIPT_ROLE_REGEX.captures(m_str).unwrap();
-    let position = ScriptPosition::from_role_name(&caps["role"])
+    let position = ScriptPosition::from_role_name(&caps["role"].to_ascii_lowercase())
         .expect("the regex matches only the four script role names");
     script_node(position, backquoted_text(m_str), Vec::new())
 }

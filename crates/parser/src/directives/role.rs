@@ -159,9 +159,8 @@ fn read_role_argument<'a>(
         );
         return None;
     }
-    // Both checks ignore case because a custom role's name does: an entity
-    // role spelled `Req` would otherwise lose `:req:` to a `.. role:: req`.
-    if is_fixed_role_name(&name.to_lowercase()) || ctx.schema.has_role_ignoring_case(name) {
+    // Both checks ignore case, as every role's name does.
+    if is_fixed_role_name(name) || ctx.schema.has_role_ignoring_case(name) {
         refuse(
             DiagnosticCode::RoleBuiltinName,
             format!(

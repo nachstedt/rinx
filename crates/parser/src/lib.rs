@@ -26,7 +26,7 @@ pub use context::{LoadedFile, ParseCtx, ParseFileLoader, RejectParseFiles, Splic
 pub use default_role::{DefaultRole, UnknownRole};
 pub use directives::{
     Arguments, DirectiveSpec, EntitySpec, OptionSet, OptionSpec, OptionSupport, OptionValue,
-    RelationTargets, directive_spec, directive_specs, domain_directive_specs,
+    RelationTargets, directive_spec, directive_specs, directive_spelling, domain_directive_specs,
     is_builtin_directive_name, substitution_directive_spec,
 };
 pub use document_roles::{DefinedRole, RolesInForce};

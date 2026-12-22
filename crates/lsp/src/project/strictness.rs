@@ -461,6 +461,23 @@ mod tests {
     }
 
     #[test]
+    fn test_a_directive_in_another_case_is_its_extension_s() {
+        // Given what the parser reports for `.. Automodule::`
+        let document = rinx_parser::parse(
+            "index.rst",
+            ".. Automodule:: spam\n",
+            &rinx_parser::ParseCtx::with_domain(rinx_ast::Domain::Py),
+        )
+        .document;
+
+        // When
+        let judgement = policy(&["sphinx.ext.autodoc"]).judge(&document.diagnostics[0]);
+
+        // Then
+        assert_eq!(judgement.severity, DiagnosticSeverity::INFORMATION);
+    }
+
+    #[test]
     fn test_an_unmodelled_extension_does_not_explain_an_unknown_directive() {
         // Given — nothing says `audit-event` is `pyspecific`'s, or a typo
         let diagnostic = unknown_directive("audit-event");

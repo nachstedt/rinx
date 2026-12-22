@@ -414,6 +414,7 @@ impl<'a> Reader<'a> {
 
     /// The role names `extlinks` defines, its keys — read only when
     /// `extensions` declares the extension, as Sphinx ignores it otherwise.
+    /// In lower case, as docutils registers a role.
     /// What each links to is not read, so a value that is no literal, as
     /// the `SOURCE_URI` of `CPython`'s is, costs nothing: the roles are only told
     /// apart from mistakes.
@@ -429,7 +430,7 @@ impl<'a> Reader<'a> {
         for key in keys {
             match key.as_str() {
                 Some(name) => {
-                    names.insert(name.to_string());
+                    names.insert(name.to_lowercase());
                 }
                 None => self.invalid(
                     key,

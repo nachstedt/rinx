@@ -18,7 +18,8 @@ use crate::explicit_title::split_display_and_target;
 
 use super::super::named_role::written_role_name;
 
-/// Builds an entity reference, or `None` when the role is not declared.
+/// Builds an entity reference, or `None` when the role is not declared. It
+/// names the role as the schema does, whatever letter case it was written in.
 ///
 /// A miss is not a diagnostic: the scan matches any ``:word:`text` `` at
 /// all, including a role the document defined with `.. role::`, the many role
@@ -30,8 +31,7 @@ pub(in crate::inline) fn handle_entity_role_match(
     m_str: &str,
     schema: &EntitySchema,
 ) -> Option<InlineNode> {
-    let role = written_role_name(m_str).to_string();
-    schema.role(&role)?;
+    let role = schema.role(written_role_name(m_str))?.name;
 
     let (display, target) = split_display_and_target(backquoted_text(m_str));
     Some(InlineNode::EntityReference {

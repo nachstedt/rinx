@@ -21,6 +21,7 @@ use super::roles::code::handle_code_match;
 use super::roles::custom::handle_custom_role_match;
 use super::roles::doc::handle_doc_match;
 use super::roles::download::handle_download_match;
+use super::roles::entity::handle_entity_role_match;
 use super::roles::index::handle_index_match;
 use super::roles::math::{handle_eq_match, handle_math_match};
 use super::roles::numref::handle_numref_match;
@@ -169,6 +170,18 @@ fn unknown_role(m_str: &str) -> InlineNode {
     refused_unknown_role(m_str, written_role_name(m_str))
 }
 
+/// The reference of an entity role the schema declares with capitals, written
+/// exactly so. A `:Term:` the project declares is its own, though any other
+/// spelling of it is Sphinx's `:term:`.
+fn capitalized_entity_role(m_str: &str, ctx: &ParseCtx<'_>) -> Option<InlineNode> {
+    let name = written_role_name(m_str);
+    let is_declared = name.contains(char::is_uppercase)
+        && ctx.schema.roles().iter().any(|role| role.name == name);
+    is_declared
+        .then(|| handle_entity_role_match(m_str, ctx.schema))
+        .flatten()
+}
+
 /// Builds the node for one matched role, dispatching on its `kind`.
 fn build_inline_node(
     kind: &str,
@@ -177,13 +190,15 @@ fn build_inline_node(
     default_domain: Domain,
     ctx: &ParseCtx<'_>,
 ) -> InlineNode {
+    if let Some(node) = capitalized_entity_role(m_str, ctx) {
+        return node;
+    }
     match kind {
         // The schema is asked first, so a custom role can never take over an
-        // entity role — `.. role::` refuses such a name, but a document's
-        // role names are case-insensitive where the schema's are not. A role
-        // neither knows shows its text when the library ignores it, and is
-        // refused — shown as the text it was written as — otherwise.
-        "named_role" => super::roles::entity::handle_entity_role_match(m_str, ctx.schema)
+        // entity role, a name `.. role::` refuses. A role neither knows shows
+        // its text when the library ignores it, and is refused — shown as the
+        // text it was written as — otherwise.
+        "named_role" => handle_entity_role_match(m_str, ctx.schema)
             .or_else(|| handle_custom_role_match(m_str, ctx.document_roles()))
             .or_else(|| ignored_role_text(m_str, ctx))
             .unwrap_or_else(|| unknown_role(m_str)),

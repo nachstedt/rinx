@@ -196,8 +196,6 @@ Inline markup
          ``problematic`` node.
        - The PEP index is ``rinx.toml``'s ``pep_base_url``, not a
          ``docutils.conf`` setting.
-       - Role names are case-sensitive, so ``:PEP:`` is not recognized;
-         docutils matches role names case-insensitively.
        - Its index anchor is numbered after the document's ``.. index::``
          anchors rather than in document order among them.
    * - docutils' ``:pep-reference:`` role
@@ -209,8 +207,6 @@ Inline markup
        - The PEP index is ``rinx.toml``'s ``pep_base_url``, and the page is
          always ``pep-%04d``: docutils' ``pep_file_url_template`` cannot be
          changed.
-       - Role names are case-sensitive, so ``:PEP-Reference:`` is not
-         recognized.
    * - ``:rfc:`` role
      - ✅ ℹ️
      - - Only ASCII digits are a number, as for ``:pep:``.
@@ -219,7 +215,6 @@ Inline markup
          ``problematic`` node.
        - The RFC index is ``rinx.toml``'s ``rfc_base_url``, not a
          ``docutils.conf`` setting.
-       - Role names are case-sensitive, so ``:RFC:`` is not recognized.
        - Its index anchor is numbered after the document's ``.. index::``
          anchors, as for ``:pep:``.
    * - ``:cve:`` role
@@ -230,14 +225,12 @@ Inline markup
          Sphinx accepts any target, so a full ``CVE-2024-3094`` links
          ``id=CVE-CVE-2024-3094`` there without a warning; here it is
          refused with a hint to drop the prefix.
-       - Role names are case-sensitive, and the index anchor is numbered as
-         for ``:pep:``.
+       - Its index anchor is numbered as for ``:pep:``.
    * - ``:cwe:`` role
      - ✅ ℹ️
      - - Only ASCII digits are a number, as for ``:pep:``; anything else is
          reported as ``cwe.invalid-number`` and shown as its source text.
-       - Role names are case-sensitive, and the index anchor is numbered as
-         for ``:pep:``.
+       - Its index anchor is numbered as for ``:pep:``.
    * - docutils' ``:rfc-reference:`` role
      - ✅ ℹ️
      - - Only ASCII digits are a number, as for ``:pep:``.
@@ -245,8 +238,6 @@ Inline markup
          ``rfc-reference.invalid-number`` and shown as its source text;
          docutils reports an error and shows a ``problematic`` node.
        - The RFC index is ``rinx.toml``'s ``rfc_base_url``.
-       - Role names are case-sensitive, so ``:RFC-Reference:`` is not
-         recognized.
    * - ``:index:`` role
      - ✅ ℹ️
      - - Its index anchor is numbered after the document's ``.. index::``
@@ -258,24 +249,20 @@ Inline markup
          ``index-role.invalid-seealso`` while parsing, and makes no entry;
          Sphinx warns only while building the index. The text is shown in
          both.
-       - Role names are case-sensitive, so ``:Index:`` is not recognized.
    * - ``:sub:``/``:subscript:`` and ``:sup:``/``:superscript:`` roles
      - ✅ ℹ️
-     - - Role names are case-sensitive, so ``:Sub:`` is not recognized.
-       - A section title holding one shows it as plain text in the
+     - - A section title holding one shows it as plain text in the
          navigation and the page title, as for emphasis; Sphinx keeps the
          markup in its toctree.
    * - Default role (single-backquoted text without a role), and a role
        written after the text (```text`:role:``)
      - ✅ ℹ️
-     - - Role names are case-sensitive, so ```x`:Sub:`` is not recognized.
-       - A role written after the text that rinx does not know is left as
+     - - A role written after the text that rinx does not know is left as
          written; docutils reports it.
        - An unknown library ``default_role`` fails the build; Sphinx warns.
    * - ``:title-reference:``/``:title:``/``:t:`` role
      - ✅ ℹ️
-     - - Role names are case-sensitive, so ``:Title:`` is not recognized.
-       - A section title holding one shows it as plain text in the
+     - - A section title holding one shows it as plain text in the
          navigation and the page title, as for emphasis.
    * - .. _compatibility-semantic-roles:
 
@@ -519,13 +506,21 @@ Directives
          a warning. Under ``c`` it is reported as ``directive.unknown``.
        - ``.. rst-class::``, Sphinx's name for docutils' meaning, is reported
          as ``directive.unknown``.
+   * - Letter case of directive, role and option names
+     - ✅ ℹ️
+     - - Ignored, as in docutils and Sphinx: ``.. Note::``, ``:PEP:`8```.
+       - An entity type, section, field or role an entity schema declares with
+         capitals is found too, and one written exactly as declared always
+         means itself; docutils never finds such a name. When two of them
+         differ only in letter case, any other spelling means the lower-case
+         one, or is reported if there is none.
+       - Also after ``external:``, as in ``:external:Ref:``, which Sphinx
+         reports as unknown.
    * - Roles rinx does not implement
      - ✅ ℹ️
      - - Shown as the source they were written as, and reported: a role
          docutils or Sphinx defines as ``interpreted.unsupported-role``, any
          other as ``interpreted.unknown-role``, as docutils reports it.
-       - Role names are case-sensitive, so ``:PEP:`` is unknown; the warning
-         names the spelling rinx takes.
        - A library's ``rinx_parser.toml`` may list them as ``ignored_roles``,
          which are then shown as their text, as docutils' generic role shows
          it, and not reported.
@@ -544,9 +539,8 @@ Directives
        - ``:language: none`` highlights nothing and adds no ``highlight``
          class; Sphinx adds ``highlight none``.
    * - ``.. default-role::``
-     - ✅ ℹ️
-     - - Built-in role names are case-sensitive, so
-         ``.. default-role:: Any`` is reported as an unknown role.
+     - ✅
+     -
    * - .. _compatibility-meta:
 
        ``.. meta::``
@@ -1052,8 +1046,8 @@ Document structure
      - - ``.. image::logo.png`` and ``.. note  ::``, a directive rinx knows
          without the blank after its ``::`` or with too many before it, are
          read as that directive; docutils silently reads them as comments.
-       - A name that differs from a directive's only in blanks, punctuation or
-         case, as in ``.. code block:: python``, is reported as
+       - A name that differs from a directive's only in blanks or punctuation,
+         as in ``.. code block:: python``, is reported as
          ``directive.unknown`` and shown rather than read as a comment.
    * - Substitutions
      - 🔶

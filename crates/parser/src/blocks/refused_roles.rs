@@ -120,16 +120,16 @@ fn refusal_diagnostic(text: &str, refusal: &RoleRefusal, span: Option<Span>) -> 
         // the subject lets a front end tell which extension the role is from.
         RoleRefusal::UnknownRole { name } => Diagnostic::at(
             DiagnosticCode::InterpretedUnknownRole,
-            unknown_role_message(name),
+            format!("unknown interpreted text role '{name}'"),
             span,
         )
-        .about(DiagnosticSubject::Role(name.clone())),
+        .about(DiagnosticSubject::Role(name.to_lowercase())),
         RoleRefusal::UnsupportedRole { name } => Diagnostic::at(
             DiagnosticCode::InterpretedUnsupportedRole,
             format!("role '{name}' is not supported by rinx yet; shown as written"),
             span,
         )
-        .about(DiagnosticSubject::Role(name.clone())),
+        .about(DiagnosticSubject::Role(name.to_lowercase())),
         RoleRefusal::UnclosedStartString(start_string) => Diagnostic::at(
             unclosed_start_string_code(*start_string),
             unclosed_start_string_message(*start_string),
@@ -161,22 +161,6 @@ fn unclosed_start_string_message(start_string: StartString) -> String {
         StartString::Substitution => "substitution reference",
     };
     format!("inline {construct} start-string without end-string")
-}
-
-/// What an unknown role named `name` is reported as: docutils' wording, and,
-/// when the name differs from a role rinx implements only in case, which
-/// spelling it takes — role names are case-sensitive here, where docutils'
-/// are not.
-fn unknown_role_message(name: &str) -> String {
-    let lowered = name.to_lowercase();
-    if lowered != name && crate::is_fixed_role_name(&lowered) {
-        format!(
-            "unknown interpreted text role '{name}'; role names are case-sensitive in rinx, \
-             write ':{lowered}:'"
-        )
-    } else {
-        format!("unknown interpreted text role '{name}'")
-    }
 }
 
 /// The code an `:index:` role's malformed entry is reported as: the role's
@@ -615,23 +599,6 @@ mod tests {
         assert_eq!(
             entries[0].subject,
             Some(DiagnosticSubject::Role("kbd".to_string()))
-        );
-    }
-
-    #[test]
-    fn test_unknown_role_message_names_the_spelling_only_for_a_case_difference() {
-        // Given / When / Then
-        assert_eq!(
-            unknown_role_message("RFC"),
-            "unknown interpreted text role 'RFC'; role names are case-sensitive in rinx, write ':rfc:'"
-        );
-        assert_eq!(
-            unknown_role_message("gh"),
-            "unknown interpreted text role 'gh'"
-        );
-        assert_eq!(
-            unknown_role_message("Issue"),
-            "unknown interpreted text role 'Issue'"
         );
     }
 

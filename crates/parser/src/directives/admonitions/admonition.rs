@@ -122,7 +122,9 @@ pub(super) fn parse_admonition(
         &invocation.ctx,
     ) {
         match option {
-            AdmonitionOption::Collapsible => collapsible = Some(line.value == "open"),
+            AdmonitionOption::Collapsible => {
+                collapsible = Some(line.value.eq_ignore_ascii_case("open"));
+            }
             AdmonitionOption::Callout(option) => match option {},
         }
     }

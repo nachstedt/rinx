@@ -42,7 +42,7 @@ pub(in crate::directives) fn unknown_directive(
             ),
             span,
         )
-        .about(DiagnosticSubject::Directive(name.clone())),
+        .about(DiagnosticSubject::Directive(name.to_lowercase())),
     );
     Directive::Unknown {
         name,

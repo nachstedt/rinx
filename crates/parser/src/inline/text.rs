@@ -149,7 +149,9 @@ impl<'p> Finders<'p> {
                 },
                 || {
                     let (start, opened) = match pattern.reads {
-                        Reads::RolesNamed { regex, .. } => find_role_opening(regex, text, from),
+                        Reads::RolesNamed { names, regex } => writes_role(names, &text[from..])
+                            .then(|| find_role_opening(regex, text, from))
+                            .flatten(),
                         Reads::AnyRole => find_named_role(text, from),
                     }?;
                     let (end, refusal) = read_role_text(text, opened, closes)?;
@@ -184,6 +186,24 @@ impl<'p> Finders<'p> {
             .into_iter()
             .min_by_key(|(start, end, _)| (*start, std::cmp::Reverse(*end)))
     }
+}
+
+/// Whether `text` holds the end of a role of one of `names`, ``name:` ``, in
+/// any letter case.
+///
+/// Asked before a role's pattern is searched for: a pattern is compiled when
+/// first used, and compiling those of roles a document never writes costs a
+/// `rinx parse` process more than parsing a short document does.
+fn writes_role(names: &[&str], text: &str) -> bool {
+    text.match_indices(":`").any(|(end, _)| {
+        let before = &text.as_bytes()[..end];
+        names.iter().any(|name| {
+            before
+                .len()
+                .checked_sub(name.len())
+                .is_some_and(|start| before[start..].eq_ignore_ascii_case(name.as_bytes()))
+        })
+    })
 }
 
 /// The earliest role `pattern` finds in `text` at or after byte `from`, where
@@ -339,6 +359,19 @@ fn unescape_node(mut node: InlineNode) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_writes_role_looks_for_a_name_before_a_backquote() {
+        // Given
+        let names = ["pep", "rfc"];
+
+        // When / Then
+        assert!(writes_role(&names, "See :pep:`8`."));
+        assert!(writes_role(&names, "é :RFC:`1`"));
+        assert!(!writes_role(&names, "See :ref:`a` and pep:8"));
+        assert!(!writes_role(&names, "p:`x`"));
+        assert!(!writes_role(&names, ""));
+    }
 
     #[test]
     fn test_find_role_opening_skips_a_role_glued_to_a_word() {

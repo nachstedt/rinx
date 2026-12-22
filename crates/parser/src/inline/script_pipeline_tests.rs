@@ -68,20 +68,15 @@ fn test_parse_unescapes_the_text_of_a_script() {
 }
 
 #[test]
-fn test_parse_leaves_a_script_role_in_other_case_as_text() {
-    // Given — role names are case-sensitive
+fn test_parse_reads_a_script_role_in_another_case() {
+    // Given
     let input = "A :Sub:`2` here.";
 
     // When
     let inlines = paragraph(input);
 
     // Then
-    assert!(
-        inlines
-            .iter()
-            .all(|node| !matches!(node, InlineNode::Script { .. })),
-        "{inlines:?}"
-    );
+    assert_eq!(inlines[1], script(ScriptPosition::Subscript, "2", &[]));
 }
 
 #[test]

@@ -1223,10 +1223,10 @@ impl ServerState {
         let index = self.projects.get_mut(&id)?.project_index();
         let name = TargetName::new(&value.value);
         let defines = |defined_in: Option<&String>| defined_in == Some(&doc_path);
-        let key = match value.option.as_str() {
+        let key = match value.option.to_lowercase().as_str() {
             "name" if defines(index.targets.get(&name)) => DefinitionKey::Label(name),
             "label"
-                if value.directive.name == "math"
+                if value.directive.name.eq_ignore_ascii_case("math")
                     && defines(index.equations.get(&name).map(|at| &at.doc_path)) =>
             {
                 DefinitionKey::Equation(name)

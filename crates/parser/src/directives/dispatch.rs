@@ -17,7 +17,7 @@ use super::entity_section::{EntitySectionSite, try_parse_entity_section};
 use super::entity_spec::EntitySpec;
 use super::error_node::unknown_directive;
 use super::invocation::ParseState;
-use super::marker::read_directive_marker;
+use super::marker::{directive_spelling, read_directive_marker};
 use super::marker_syntax::record_marker_syntax;
 use super::mistyped::probably_meant;
 use super::reader::read_directive_block;
@@ -76,7 +76,7 @@ fn read_directive(
 
     let line = lines[i].trim_end();
     let marker = read_directive_marker(line, ctx)?;
-    let name = marker.name.to_string();
+    let name = directive_spelling(marker.name, ctx).unwrap_or_else(|| marker.name.to_string());
     let argument = line[marker.end..].trim().to_string();
 
     let min_indent = indent_width(line);
@@ -170,7 +170,7 @@ fn read_directive(
 
 /// A directive the table has no entry for, as written.
 struct VocabularyDirective<'a, 'c> {
-    /// The name, as written before the `::`.
+    /// The name, as known, or as written when it is not.
     name: &'a str,
     /// What follows the `::`, trimmed.
     argument: &'a str,

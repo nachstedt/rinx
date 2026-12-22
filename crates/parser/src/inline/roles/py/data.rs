@@ -5,7 +5,7 @@ use crate::inline::backquotes::backquoted_text;
 use crate::inline::regexes::{C_MEMBER_ROLE_REGEX, PY_DATA_ROLE_REGEX};
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
-use super::super::target::parse_domain_object_target;
+use super::super::target::{parse_domain_object_target, written_domain};
 
 /// `py`'s `:data:`, also spelled `:const:`.
 pub(crate) const PY_SPEC: RoleSpec = RoleSpec {
@@ -56,11 +56,8 @@ pub(crate) fn handle_member_match(m_str: &str, default_domain: Domain) -> Inline
 /// The reference the role `caps` matched in `m_str` makes: of the object type
 /// its name means in its domain, or text when that domain has no such role.
 fn data_reference(caps: &Captures<'_>, m_str: &str, default_domain: Domain) -> InlineNode {
-    let domain = caps
-        .name("domain")
-        .and_then(|m| m.as_str().parse::<Domain>().ok())
-        .unwrap_or(default_domain);
-    match ObjectType::from_role_name(domain, &caps["role"]) {
+    let domain = written_domain(caps, default_domain);
+    match ObjectType::from_role_name(domain, &caps["role"].to_ascii_lowercase()) {
         Some(object_type) => {
             parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type)
         }
