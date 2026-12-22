@@ -20,4 +20,5 @@ mod layout;
 mod parse;
 mod rows;
 
+pub(super) use borders::is_simple_table_top;
 pub(super) use parse::try_parse_simple_table;

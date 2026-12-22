@@ -48,6 +48,13 @@ incompatible ways.
 
 ### Fixed
 
+- A definition list ends at a line that opens another block, such as a
+  directive, comment, target, list, line block or doctest, as in docutils. The
+  line was read as the next term when an indented line followed it, so a
+  `.. versionchanged::` or `.. index::` between two definitions was shown as
+  text and had no effect.
+- A doctest whose output is indented (`>>> f()` above `    1`) is a doctest
+  block rather than a definition.
 - A flag in a doctest directive's `:options:` that starts with a non-ASCII
   character, such as an em dash (`—ELLIPSIS`), is reported as
   `doctest.flag-missing-sign` rather than crashing the parser.

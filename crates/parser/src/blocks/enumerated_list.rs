@@ -44,4 +44,5 @@ mod list;
 #[cfg(test)]
 mod pipeline_tests;
 
+pub(super) use format::detect_enumerator;
 pub(super) use list::try_parse_enumerated_list;

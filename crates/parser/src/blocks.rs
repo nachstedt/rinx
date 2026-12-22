@@ -14,6 +14,7 @@ mod docinfo;
 mod doctest_block;
 mod duplicate_targets;
 mod enumerated_list;
+mod field_marker;
 mod index_ids;
 mod line_block;
 mod literal_block;
@@ -28,6 +29,8 @@ mod transition;
 
 #[cfg(test)]
 mod block_lines_tests;
+#[cfg(test)]
+mod definition_term_tests;
 #[cfg(test)]
 mod marked_line_tests;
 #[cfg(test)]

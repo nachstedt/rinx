@@ -24,7 +24,7 @@ pub(super) fn is_border_line(line: &str, allow_equals: bool) -> bool {
 ///
 /// Stricter than [`is_border_line`] because a top border must not take a
 /// line of only `+` characters, which is a section adornment or transition.
-pub(super) fn is_grid_table_top(line: &str) -> bool {
+pub(in crate::blocks) fn is_grid_table_top(line: &str) -> bool {
     line.len() >= 5 && line.starts_with("+-") && line.ends_with("-+") && is_border_line(line, false)
 }
 

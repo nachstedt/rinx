@@ -6,14 +6,18 @@ use crate::indent::{indent_width, strip_indent};
 use crate::inline::{SourceMap, parse_inline_text_mapped};
 use rinx_ast::{DefinitionListItem, Node};
 
+use super::block_marker::{ends_definition_list, is_never_a_term};
+use super::field_marker::split_field_marker;
+
 /// Detects whether `lines[i]` is the term of a definition-list entry: a
 /// non-blank line immediately followed (no blank line in between) by a
-/// non-blank line that is *more indented* than it.
+/// non-blank line that is *more indented* than it, unless it opens a block
+/// of another kind ([`is_never_a_term`]).
 ///
 /// Returns `(term_indent, body_indent)` on a match.
 pub(super) fn detect_definition_term(lines: &[&str], i: usize) -> Option<(usize, usize)> {
     let line = lines[i].trim_end();
-    if line.trim().is_empty() {
+    if line.trim().is_empty() || is_never_a_term(line) {
         return None;
     }
     let term_indent = indent_width(line);
@@ -31,6 +35,15 @@ pub(super) fn detect_definition_term(lines: &[&str], i: usize) -> Option<(usize,
     Some((term_indent, body_indent))
 }
 
+/// Parses the definition list starting at `start_i`, if one does.
+///
+/// Every term after the first is held to a stricter rule, as in docutils: a
+/// line that so much as looks like another block's marker ends the list, and
+/// is then read afresh ([`ends_definition_list`]).
+///
+/// Field lists are not supported, so consecutive fields with an indented body
+/// are shown as a definition list, which keeps each body apart. It never
+/// shares a list with real terms: docutils ends either kind at the other.
 pub(super) fn try_parse_definition_list(
     lines: &[&str],
     start_i: usize,
@@ -41,11 +54,16 @@ pub(super) fn try_parse_definition_list(
     let mut items = Vec::new();
     let mut i = start_i;
     let mut list_indent = None;
+    let is_field = |line: &str| split_field_marker(line).is_some();
+    let holds_fields = is_field(lines[start_i]);
 
     while i < lines.len() {
         let line = lines[i].trim_end();
 
         if line.trim().is_empty() {
+            break;
+        }
+        if !items.is_empty() && (ends_definition_list(line) || is_field(line) != holds_fields) {
             break;
         }
 
@@ -253,5 +271,26 @@ mod tests {
             panic!("Expected DefinitionList, got {:?}", doc.nodes[0]);
         }
         assert!(matches!(doc.nodes[1], Node::Paragraph { .. }));
+    }
+
+    #[test]
+    fn test_detect_definition_term_reads_both_indents() {
+        // Given / When / Then
+        assert_eq!(detect_definition_term(&["Term", "   Def"], 0), Some((0, 3)));
+    }
+
+    #[test]
+    fn test_detect_definition_term_rejects_a_line_without_an_indented_one_below() {
+        // Given / When / Then
+        assert_eq!(detect_definition_term(&["Term"], 0), None);
+        assert_eq!(detect_definition_term(&["Term", "", "   Def"], 0), None);
+        assert_eq!(detect_definition_term(&["Term", "Text"], 0), None);
+    }
+
+    #[test]
+    fn test_detect_definition_term_rejects_a_line_opening_another_block() {
+        // Given / When / Then
+        assert_eq!(detect_definition_term(&[".. note::", "   Body"], 0), None);
+        assert_eq!(detect_definition_term(&[">>> f()", "    1"], 0), None);
     }
 }
