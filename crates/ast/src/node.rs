@@ -203,6 +203,31 @@ impl Node {
         )
     }
 
+    /// Whether a target above this node stands for what follows it instead:
+    /// for another internal target, and for a directive that leaves no element
+    /// of its own on the page. Sphinx's `.. program::`,
+    /// `.. py:currentmodule::` and `.. c:namespace::` return no node, and it
+    /// moves an `.. index::` ahead of the targets above it
+    /// (`ReorderConsecutiveTargetAndIndexNodes`). A comment, a
+    /// `.. highlight::` and a substitution definition do leave a node, which
+    /// docutils moves no target past.
+    #[must_use]
+    pub fn hands_targets_on(&self) -> bool {
+        self.is_internal_target()
+            || matches!(
+                self,
+                Self::Directive {
+                    directive: Directive::Index { .. }
+                        | Directive::PyCurrentModule { .. }
+                        | Directive::CNamespace { .. }
+                        | Directive::CNamespacePush { .. }
+                        | Directive::CNamespacePop
+                        | Directive::StdProgram { .. },
+                    ..
+                }
+            )
+    }
+
     /// The lines this node was written over, when the parse recorded them:
     /// its handle into the [`SourceMap`](crate::SourceMap).
     #[must_use]
@@ -273,6 +298,16 @@ mod tests {
         assert!(!named(uri()).is_internal_target());
         assert!(!Node::AnonymousTarget { destination: uri() }.is_internal_target());
         assert!(!Node::Comment.is_internal_target());
+    }
+
+    #[test]
+    fn test_hands_targets_on_past_directives_without_an_element() {
+        // When / Then
+        assert!(Node::AnonymousTarget { destination: None }.hands_targets_on());
+        assert!(Node::directive(Directive::CNamespacePop).hands_targets_on());
+        assert!(Node::directive(Directive::PyCurrentModule { module: None }).hands_targets_on());
+        assert!(!Node::Comment.hands_targets_on());
+        assert!(!Node::directive(Directive::SeeAlso { body: Vec::new() }).hands_targets_on());
     }
 
     #[test]

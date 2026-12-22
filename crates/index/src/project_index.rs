@@ -1,8 +1,8 @@
 use crate::ambiguous_definitions::{AmbiguousDefinitions, merge_claims};
 use crate::{
-    DocumentNumbers, DocumentOutline, DocumentToctree, DomainIndex, ElementNumbers,
-    EntityFieldHistory, EntityRecord, EntityUpdateRecord, EquationLocation, ExternalInventory,
-    GenIndexEntry, GenIndexRedirect, ModuleEntry, NumberingStep, NumrefTarget,
+    AliasedTarget, DefinitionKey, DocumentNumbers, DocumentOutline, DocumentToctree, DomainIndex,
+    ElementNumbers, EntityFieldHistory, EntityRecord, EntityUpdateRecord, EquationLocation,
+    ExternalInventory, GenIndexEntry, GenIndexRedirect, ModuleEntry, NumberingStep, NumrefTarget,
 };
 use rinx_ast::{AttributeValue, EntityId, ObjectName, ObjectType, SectnumOptions, TargetName};
 use serde::{Deserialize, Serialize};
@@ -17,7 +17,8 @@ pub struct ProjectIndex {
     /// External targets (`.. _name: https://…`) are not here: docutils keeps
     /// one local to the document that writes it, so two documents may give
     /// one name different URLs, and the renderer reads them from the
-    /// document itself.
+    /// document itself. A target leading to one of the document's own places
+    /// is here, as in Sphinx ([`Self::target_aliases`]).
     pub targets: BTreeMap<TargetName, String>,
     /// Maps an internal target to the title of the section it labels — the
     /// text a `:ref:` written without an explicit title shows, as in Sphinx.
@@ -37,6 +38,13 @@ pub struct ProjectIndex {
     /// target is, so they cannot disagree. Per-document data, so it merges.
     #[serde(default)]
     pub target_anchors: BTreeMap<TargetName, String>,
+    /// The targets that are aliases (`.. _docs: install_`), each with what it
+    /// leads to in its document. An alias is a target like any other, with
+    /// its title and anchor recorded under its own name; this says which
+    /// definition a reference to it reaches ([`Self::target_definition`]).
+    /// Per-document data, so it merges.
+    #[serde(default)]
+    pub target_aliases: BTreeMap<TargetName, AliasedTarget>,
     /// Maps document paths to their top-level title.
     pub document_titles: BTreeMap<String, String>,
     /// Every document's path, titled or not.
@@ -233,6 +241,16 @@ impl ProjectIndex {
             .map_or(name.as_str(), String::as_str)
     }
 
+    /// The definition a reference to the target `name` reaches: the label
+    /// itself, or what it is an alias of.
+    #[must_use]
+    pub fn target_definition(&self, name: &TargetName) -> DefinitionKey {
+        self.target_aliases.get(name).map_or_else(
+            || DefinitionKey::Label(name.clone()),
+            AliasedTarget::definition,
+        )
+    }
+
     /// The document at `doc_path` (a `.rst` source path), borrowed from the
     /// index, or `None` when this site has no such document.
     #[must_use]
@@ -346,11 +364,14 @@ impl ProjectIndex {
 
         self.target_titles.extend(other.target_titles);
         self.target_anchors.extend(other.target_anchors);
+        self.target_aliases.extend(other.target_aliases);
         self.numref_targets.extend(other.numref_targets);
         self.modules.extend(other.modules);
         self.target_titles
             .retain(|name, _| !contested.targets.contains_key(name));
         self.target_anchors
+            .retain(|name, _| !contested.targets.contains_key(name));
+        self.target_aliases
             .retain(|name, _| !contested.targets.contains_key(name));
         self.numref_targets
             .retain(|name, _| !contested.targets.contains_key(name));
@@ -593,6 +614,47 @@ mod tests {
         assert_eq!(
             stale.target_titles.get(&TargetName::new("intro")),
             Some(&"New title".to_string())
+        );
+    }
+
+    /// The index of `doc_path`, whose `docs` is an alias of `install`.
+    fn index_with_alias(doc_path: &str) -> ProjectIndex {
+        let mut index = ProjectIndex::default();
+        let alias = TargetName::new("docs");
+        index.targets.insert(alias.clone(), doc_path.to_string());
+        index
+            .target_aliases
+            .insert(alias, AliasedTarget::Label(TargetName::new("install")));
+        index
+    }
+
+    #[test]
+    fn test_target_definition_is_what_an_alias_stands_for() {
+        // Given
+        let index = index_with_alias("guide.rst");
+        let install = DefinitionKey::Label(TargetName::new("install"));
+
+        // When / Then
+        assert_eq!(index.target_definition(&TargetName::new("docs")), install);
+        assert_eq!(
+            index.target_definition(&TargetName::new("install")),
+            install
+        );
+    }
+
+    #[test]
+    fn test_merge_carries_aliases_and_drops_a_contested_one() {
+        // Given
+        let mut merged = ProjectIndex::default();
+
+        // When / Then
+        merged.merge(index_with_alias("guide.rst"));
+        assert_eq!(merged.target_aliases.len(), 1);
+        merged.merge(index_with_alias("other.rst"));
+        assert!(merged.target_aliases.is_empty());
+        assert_eq!(
+            merged.ambiguous_definitions.targets[&TargetName::new("docs")].len(),
+            2
         );
     }
 

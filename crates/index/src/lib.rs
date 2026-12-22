@@ -5,6 +5,7 @@
 //! it links into. Pure data, no indexing/traversal logic — see
 //! `rinx_analyzer` for how a `ProjectIndex` gets built.
 
+mod aliased_target;
 mod ambiguous_definitions;
 mod definition_sites;
 mod document_outline;
@@ -24,6 +25,7 @@ mod project_index;
 mod section_numbers;
 mod special_page;
 
+pub use aliased_target::AliasedTarget;
 pub use ambiguous_definitions::AmbiguousDefinitions;
 pub use definition_sites::{DefinitionKey, DefinitionSite, DefinitionSites, NameRange};
 pub use document_outline::{DocumentOutline, DocumentToctree, OutlineSection};

@@ -1,5 +1,6 @@
 //! Pairing a document's anonymous references (`` `text`__ ``) with its
-//! anonymous targets (`__ https://…`, or `.. __:` for what follows it).
+//! anonymous targets (`__ https://…`, or `.. __:` for what follows it, which
+//! may be another target's destination: [`ChainedTargets`]).
 //!
 //! docutils' `AnonymousHyperlinks` transform links the n-th reference of a
 //! document to its n-th target, both counted in the order they are written
@@ -14,7 +15,9 @@
 
 use std::collections::HashMap;
 
-use rinx_ast::{AnchorIdAllocator, Child, InlineNode, LinkDestination, Node, for_each_child};
+use rinx_ast::{
+    AnchorIdAllocator, ChainedTargets, Child, InlineNode, LinkDestination, Node, for_each_child,
+};
 
 /// Where each anonymous reference of a node tree leads, and the anchor of
 /// each internal anonymous target in it.
@@ -36,7 +39,7 @@ impl AnonymousLinks {
     /// taking the ids of the internal targets from `ids`.
     pub(crate) fn of(nodes: &[Node], ids: &mut AnchorIdAllocator) -> Self {
         let mut written = Written::default();
-        written.collect(nodes);
+        written.collect(nodes, &ChainedTargets::of(nodes));
         let mut anchors = HashMap::new();
         let destinations: Vec<LinkDestination> = written
             .targets
@@ -79,20 +82,23 @@ fn address<T>(node: &T) -> usize {
 #[derive(Default)]
 struct Written<'a> {
     references: Vec<usize>,
-    /// Each target's address and the destination it writes, if any.
+    /// Each target's address and the destination it leads to, if any.
     targets: Vec<(usize, Option<&'a LinkDestination>)>,
 }
 
 impl<'a> Written<'a> {
     /// Adds what `nodes` hold. Which containers there are is
     /// [`for_each_child`]'s to say, whose match is exhaustive.
-    fn collect(&mut self, nodes: &'a [Node]) {
+    fn collect(&mut self, nodes: &'a [Node], chained: &ChainedTargets<'a>) {
         for node in nodes {
             if let Node::AnonymousTarget { destination } = node {
-                self.targets.push((address(node), destination.as_ref()));
+                let destination = destination
+                    .as_ref()
+                    .or_else(|| chained.destination_of(node));
+                self.targets.push((address(node), destination));
             }
             for_each_child(node, &mut |child| match child {
-                Child::Nodes(nodes) => self.collect(nodes),
+                Child::Nodes(nodes) => self.collect(nodes, chained),
                 Child::Inline(inlines) => self.references.extend(
                     inlines
                         .iter()
@@ -169,6 +175,7 @@ mod tests {
         let nodes = vec![
             Node::paragraph(vec![reference("a"), reference("b"), reference("c")]),
             Node::AnonymousTarget { destination: None },
+            Node::Comment,
             target("https://b.example"),
             Node::AnonymousTarget { destination: None },
         ];
@@ -188,8 +195,8 @@ mod tests {
             ]
         );
         assert_eq!(links.take_anchor_of(&nodes[1]).as_deref(), Some("target-2"));
-        assert_eq!(links.take_anchor_of(&nodes[2]), None);
-        assert_eq!(links.take_anchor_of(&nodes[3]).as_deref(), Some("target-3"));
+        assert_eq!(links.take_anchor_of(&nodes[3]), None);
+        assert_eq!(links.take_anchor_of(&nodes[4]).as_deref(), Some("target-3"));
     }
 
     #[test]

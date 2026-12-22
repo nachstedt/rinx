@@ -91,6 +91,8 @@ fn test_analyze_with_sites_records_an_internal_target_but_not_an_external_one() 
     let sites = sites_of(
         vec![
             label(&mut map, "install", Some(span_at(3, 13))),
+            // Else `install` would be chained to the URL below.
+            Node::Comment,
             Node::Target {
                 name: TargetName::new("home").into(),
                 destination: Some(LinkDestination::Uri("https://example.org".to_string())),

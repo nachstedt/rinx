@@ -1,9 +1,8 @@
 use std::collections::BTreeSet;
 
 use rinx_ast::{
-    Child, Directive, Document, DocumentAnchors, ExplicitTargetKind, IndexEntry, InlineNode, Named,
-    Node, SourceMap, TargetName, duplicate_explicit_targets, explicit_targets, for_each_child,
-    for_each_inline_list,
+    Child, Directive, Document, DocumentAnchors, IndexEntry, InlineNode, Named, Node, SourceMap,
+    TargetName, duplicate_explicit_targets, explicit_targets, for_each_child, for_each_inline_list,
 };
 use rinx_index::{
     DefinitionKey, DefinitionSites, EntityUpdateRecord, EquationLocation, GenIndexEntry,
@@ -15,6 +14,7 @@ use super::definition_spans::DefinitionSpans;
 use super::document_duplicates::contest_duplicates;
 use super::domain_object_index::index_domain_object;
 use super::equation_numbering::number_equations;
+use super::label_aliases::index_label_aliases;
 use super::numbering_steps::collect_numbering;
 use super::outline::build_document_outline;
 
@@ -115,6 +115,8 @@ pub(crate) fn analyze_with_definitions<'m>(
             .insert(doc.path.clone(), numbering.steps);
     }
     index.numref_targets.extend(numbering.targets);
+    // Once every label's own title, anchor and number subject is recorded.
+    index_label_aliases(&doc.nodes, &anchors, &doc.path, &mut index);
     for (label, number) in number_equations(doc) {
         index
             .equations
@@ -136,7 +138,8 @@ pub(crate) fn analyze_with_definitions<'m>(
 /// (`docs/decisions/039-duplicate-definitions.md`). It still leads an editor
 /// to its first definition. An external target (`.. _name: https://…`) is
 /// local to its document in docutils, so it stays out of the project index:
-/// the renderer reads it from the document it is written in.
+/// the renderer reads it from the document it is written in. An alias of one of the
+/// document's own places is [`index_label_aliases`]' to record.
 fn index_internal_targets(
     nodes: &[Node],
     anchors: &DocumentAnchors,
@@ -149,7 +152,7 @@ fn index_internal_targets(
     let duplicates = duplicate_explicit_targets(&targets);
     let mut placed: BTreeSet<&TargetName> = BTreeSet::new();
     for target in &targets {
-        if matches!(target.kind, ExplicitTargetKind::Destination(_)) {
+        if target.destination().is_some() {
             continue;
         }
         if duplicates.contains_key(&target.name) {
@@ -390,7 +393,8 @@ fn index_glossary(
 /// own `:name:` alike, as Sphinx takes them.
 ///
 /// Follows docutils' `PropagateTargets`: consecutive targets chain onto the
-/// same element, and anything else in between — including a comment, which
+/// same element, across a directive that leaves none
+/// ([`Node::hands_targets_on`]), and anything else in between — including a comment, which
 /// docutils counts as invisible and so will not move a target onto — ends
 /// the chain. A target with a URI names a URL rather than what follows it,
 /// so it ends the chain too. An element with no title leaves its targets
@@ -399,7 +403,7 @@ fn index_glossary(
 fn record_target_titles(nodes: &[Node], index: &mut ProjectIndex) {
     let mut pending: Vec<&TargetName> = Vec::new();
     for node in nodes {
-        if node.is_internal_target() {
+        if node.hands_targets_on() {
             if let Node::Target { name, .. } = node {
                 pending.push(name.value());
             }

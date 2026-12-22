@@ -102,7 +102,8 @@ pub fn enumerable_elements(nodes: &[Node]) -> Vec<EnumerableElement<'_>> {
 /// order they were written.
 ///
 /// A chain of internal targets all name the element after them, an anonymous
-/// one in it naming it without a label; anything else
+/// one in it naming it without a label, across a directive that leaves no
+/// element ([`Node::hands_targets_on`]); anything else
 /// — a target with a URI, a comment, a paragraph — ends the chain, as it ends
 /// docutils' propagation of a target to the next element.
 #[must_use]
@@ -110,7 +111,7 @@ pub fn preceding_labels(siblings: &[Node], index: usize) -> Vec<&TargetName> {
     let mut labels: Vec<&TargetName> = siblings[..index]
         .iter()
         .rev()
-        .take_while(|node| node.is_internal_target())
+        .take_while(|node| node.hands_targets_on())
         .filter_map(|node| match node {
             Node::Target { name, .. } => Some(name.value()),
             _ => None,

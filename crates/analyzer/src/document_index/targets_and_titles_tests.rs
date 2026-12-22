@@ -1271,3 +1271,39 @@ fn test_analyze_registers_a_label_inside_a_block_quote() {
     // Then
     assert_eq!(index.targets[&TargetName::new("quoted")], "page.rst");
 }
+
+#[test]
+fn test_analyze_records_a_title_across_directives_without_an_element() {
+    // Given — each directive between a label and its section, `.. highlight::`
+    // being the one Sphinx leaves a node for
+    let index_of = |directive: &str| {
+        let source = format!(".. _sec:\n\n{directive}\n\nThe Section\n-----------\n");
+        analyze(
+            &rinx_parser::parse("page.rst", &source, &rinx_parser::ParseCtx::default()).document,
+        )
+    };
+    let sec = TargetName::new("sec");
+
+    // When / Then
+    for directive in [
+        ".. index:: entry",
+        ".. program:: tool",
+        ".. py:currentmodule:: pkg",
+        ".. c:namespace:: ns",
+        ".. c:namespace-push:: ns",
+        ".. c:namespace-pop::",
+    ] {
+        let index = index_of(directive);
+        assert_eq!(
+            index.target_titles.get(&sec).map(String::as_str),
+            Some("The Section"),
+            "{directive}"
+        );
+        assert!(index.numref_targets.contains_key(&sec), "{directive}");
+    }
+    assert!(
+        !index_of(".. highlight:: c")
+            .target_titles
+            .contains_key(&sec)
+    );
+}

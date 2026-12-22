@@ -91,6 +91,18 @@ mod tests {
     }
 
     #[test]
+    fn test_reports_a_chained_name_given_a_destination_too() {
+        // When — `a` leads to the very URL below, as docutils also refuses
+        let reported = duplicates_in(
+            ".. _a:\n.. _b: https://one.example\n\nText.\n\n.. _a: https://one.example\n",
+        );
+
+        // Then
+        assert_eq!(reported.len(), 1);
+        assert_eq!(reported[0].0, 6);
+    }
+
+    #[test]
     fn test_reports_a_label_clashing_with_a_name() {
         // When
         let reported = duplicates_in(

@@ -39,6 +39,7 @@ mod asset_uri;
 mod block_id;
 mod button_link;
 mod c_signature;
+mod chained_targets;
 mod chart_color;
 mod chart_value;
 mod children;
@@ -114,6 +115,7 @@ mod toctree;
 mod uml;
 mod version_change_kind;
 mod visit;
+mod written_destinations;
 
 pub use admonition_kind::AdmonitionKind;
 pub use anchor_naming::{entity_anchor, entity_of_anchor, equation_anchor_id};
@@ -121,6 +123,7 @@ pub use asset_uri::AssetUri;
 pub use block_id::BlockId;
 pub use button_link::{ButtonFlag, ButtonLink, ButtonTarget, TextAlign};
 pub use c_signature::{CSignature, NameSource, extract_c_object_name};
+pub use chained_targets::ChainedTargets;
 pub use chart_color::{ChartColor, InvalidChartColor};
 pub use chart_value::ChartValue;
 pub use children::{Child, ChildMut, for_each_child, for_each_child_mut};
@@ -220,3 +223,4 @@ pub use toctree::{NumberedDepth, TocEntry, Toctree, ToctreeFlag, ToctreeOptions}
 pub use uml::{Uml, UmlSource};
 pub use version_change_kind::VersionChangeKind;
 pub use visit::{walk_nodes, walk_nodes_with_siblings};
+pub use written_destinations::WrittenDestinations;

@@ -49,6 +49,21 @@ A target can point at another target in the same way:
 
 so Rust_ leads to the Rust site as well.
 
+A target without a destination, directly above another target, leads where that
+one does:
+
+.. _Cargo's home:
+.. _Cargo: https://doc.rust-lang.org/cargo/
+
+so `Cargo's home`_ and Cargo_ are the same link. Above an alias of a label or a
+section, it is a name for that place, which ``:ref:`` reaches too:
+
+.. _hyperlinks-aliases-top:
+.. _hyperlinks-aliases-start: `External Targets`_
+
+:ref:`hyperlinks-aliases-top` and :ref:`the same section
+<hyperlinks-aliases-start>`.
+
 Phrased and Simple Links
 ========================
 

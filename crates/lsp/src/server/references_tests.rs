@@ -424,3 +424,27 @@ fn test_references_of_a_label_include_its_page_s_named_references() {
         ])
     );
 }
+
+#[test]
+fn test_references_of_a_label_include_roles_and_names_chained_to_it() {
+    // Given — `up` stands for the label through the alias below it, and
+    // `out` for a URL
+    let text = ".. _install:\n\nSee up_ :ref:`docs` :ref:`T <up>` and out_.\n\n\
+                .. _up:\n.. _docs: install_\n\n.. _out:\n.. _url: https://a.example\n";
+    let (workspace, mut state) = server_over("references_chained", &[], text);
+
+    // When — on the label's line
+    let found = references_at(&mut state, workspace.uri("notes.rst"), 0, 6, false);
+
+    // Then — each reference, then the alias target's line
+    let notes = workspace.uri("notes.rst");
+    assert_eq!(
+        found,
+        Some(vec![
+            Location::new(notes.clone(), on_line(2, 4, 7)),
+            Location::new(notes.clone(), on_line(2, 8, 19)),
+            Location::new(notes.clone(), on_line(2, 20, 33)),
+            Location::new(notes, on_line(5, 0, 18)),
+        ])
+    );
+}

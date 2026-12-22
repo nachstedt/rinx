@@ -215,6 +215,27 @@ fn test_rename_rewrites_named_references_and_leaves_one_through_an_alias() {
 }
 
 #[test]
+fn test_rename_leaves_roles_and_references_through_a_chained_alias() {
+    // Given — `up` and `docs` both stand for the label
+    let text = ".. _install:\n\nSee up_, :ref:`docs`, :ref:`T <up>` and :ref:`T <install>`.\n\n\
+                .. _up:\n.. _docs: install_\n";
+    let (workspace, mut state) = server_over("rename_chained", &[], text);
+
+    // When — on the label's name
+    let after = renamed(&workspace, &mut state, 0, 6, "setup");
+
+    // Then
+    assert_eq!(
+        after,
+        texts(&[(
+            "notes.rst",
+            ".. _setup:\n\nSee up_, :ref:`docs`, :ref:`T <up>` and :ref:`T <setup>`.\n\n\
+             .. _up:\n.. _docs: setup_\n"
+        )])
+    );
+}
+
+#[test]
 fn test_rename_rewrites_a_name_and_an_alias_wrapped_over_lines() {
     // Given — the label's name, the alias's destination and, below its name,
     // another alias's wrap onto indented lines
@@ -239,7 +260,7 @@ fn test_rename_rewrites_a_name_and_an_alias_wrapped_over_lines() {
 #[test]
 fn test_rename_rewrites_targets_after_several_spaces() {
     // Given
-    let text = "..  _install:\n\n..   _docs: install_\n\nAnd docs_.\n";
+    let text = "..  _install:\n\nText.\n\n..   _docs: install_\n\nAnd docs_.\n";
     let (workspace, mut state) = server_over("rename_spaced", &[], text);
 
     // When — on the label's name
@@ -250,7 +271,7 @@ fn test_rename_rewrites_targets_after_several_spaces() {
         after,
         texts(&[(
             "notes.rst",
-            "..  _setup:\n\n..   _docs: setup_\n\nAnd docs_.\n"
+            "..  _setup:\n\nText.\n\n..   _docs: setup_\n\nAnd docs_.\n"
         )])
     );
 }

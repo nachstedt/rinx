@@ -9,7 +9,7 @@
 //! refused with the reason; there is no partial rename.
 
 use std::borrow::Cow;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::PathBuf;
 
 use lsp_types::{
@@ -172,6 +172,12 @@ impl ServerState {
                 name: renamed.name().to_string(),
             });
         }
+        let aliases: BTreeSet<TargetName> = project
+            .project_index()
+            .target_aliases
+            .keys()
+            .cloned()
+            .collect();
         let site = project
             .definitions()
             .site(&target.doc_path, &renamed.key())
@@ -219,6 +225,14 @@ impl ServerState {
             }
             let text = text_of(&path)?;
             let place = use_name_place(&use_site.form, &text, use_site.start, use_site.end);
+            // So does a role naming the alias.
+            if use_site.form == UseForm::Role
+                && let Some(written) = place.as_ref().map(|place| place.written.as_str())
+                && !renamed.is_named_by(written)
+                && aliases.contains(&TargetName::new(written))
+            {
+                continue;
+            }
             places.push(checked(
                 &renamed,
                 path,

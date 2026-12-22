@@ -22,8 +22,9 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::anchor_naming::{entity_anchor, equation_anchor_id};
+use crate::chained_targets::ChainedTargets;
 use crate::directive::Directive;
-use crate::explicit_target::{ExplicitTargetKind, explicit_targets};
+use crate::explicit_target::{ExplicitTargetKind, explicit_targets_among};
 use crate::glossary_entry::term_id;
 use crate::inline_lists::for_each_inline_list;
 use crate::inline_node::{InlineNode, inline_plain_text};
@@ -42,6 +43,9 @@ pub struct DocumentAnchors {
     targets: BTreeMap<TargetName, String>,
     /// The labels whose id the section below them carries.
     on_section: BTreeSet<TargetName>,
+    /// The labels chained to a target with a destination, which no place in
+    /// the document stands for.
+    chained: BTreeSet<TargetName>,
     /// Holds every id above, so what is still to be named avoids them.
     allocator: AnchorIdAllocator,
 }
@@ -61,6 +65,7 @@ impl DocumentAnchors {
     pub fn of(nodes: &[Node]) -> Self {
         let mut anchors = Self::default();
         reserve_fixed_ids(nodes, &mut anchors.allocator);
+        let chained = ChainedTargets::of(nodes);
         // The labels standing directly above the node at hand.
         let mut labels_above: Vec<TargetName> = Vec::new();
         for (index, node) in nodes.iter().enumerate() {
@@ -68,8 +73,8 @@ impl DocumentAnchors {
                 let id = anchors.name_section(&inline_plain_text(text), &labels_above);
                 anchors.sections.insert(index, id);
             }
-            let named = anchors.name_targets(node);
-            if node.is_internal_target() {
+            let named = anchors.name_targets(node, &chained);
+            if node.hands_targets_on() {
                 labels_above.extend(named);
             } else {
                 labels_above.clear();
@@ -86,6 +91,23 @@ impl DocumentAnchors {
         &self.sections
     }
 
+    /// The ids of the sections of each title among `nodes`, the document's —
+    /// every title being an implicit target, which stands for nothing when
+    /// two sections have it.
+    #[must_use]
+    pub fn sections_by_title(&self, nodes: &[Node]) -> BTreeMap<TargetName, Vec<SectionId>> {
+        let mut by_title: BTreeMap<TargetName, Vec<SectionId>> = BTreeMap::new();
+        for (index, id) in &self.sections {
+            if let Some(Node::Heading { text, .. }) = nodes.get(*index) {
+                by_title
+                    .entry(TargetName::new(&inline_plain_text(text)))
+                    .or_default()
+                    .push(id.clone());
+            }
+        }
+        by_title
+    }
+
     /// The id the label or `:name:` `name` carries — for a name this document
     /// does not define, the name itself, which is what a label's id is unless
     /// something else took it. An entity's id is [`entity_anchor`]'s.
@@ -94,11 +116,12 @@ impl DocumentAnchors {
         self.targets.get(name).map_or(name.as_str(), String::as_str)
     }
 
-    /// Whether the label `name` needs no anchor of its own, because the
-    /// section below it carries its id.
+    /// Whether the label `name` needs an anchor of its own: not when the
+    /// section below it carries its id, nor when it leads where the target
+    /// below it does.
     #[must_use]
-    pub fn is_on_section(&self, name: &TargetName) -> bool {
-        self.on_section.contains(name)
+    pub fn needs_anchor(&self, name: &TargetName) -> bool {
+        !self.on_section.contains(name) && !self.chained.contains(name)
     }
 
     /// An allocator every id of the document is already taken in, for what
@@ -131,9 +154,13 @@ impl DocumentAnchors {
 
     /// Hands out the ids of the labels and `:name:`s `node` and everything
     /// nested in it define, returning the names given one now.
-    fn name_targets(&mut self, node: &Node) -> Vec<TargetName> {
+    fn name_targets(&mut self, node: &Node, chained: &ChainedTargets<'_>) -> Vec<TargetName> {
         let mut named = Vec::new();
-        for target in explicit_targets(std::slice::from_ref(node)) {
+        for target in explicit_targets_among(std::slice::from_ref(node), chained) {
+            if matches!(target.kind, ExplicitTargetKind::Chained(_)) {
+                self.chained.insert(target.name);
+                continue;
+            }
             if target.kind != ExplicitTargetKind::Internal
                 || self.targets.contains_key(&target.name)
             {
@@ -267,6 +294,29 @@ mod tests {
     }
 
     #[test]
+    fn test_sections_by_title_lists_every_section_of_a_title() {
+        // Given
+        let nodes = vec![
+            heading("Usage"),
+            heading("Getting Started"),
+            heading("Usage"),
+        ];
+
+        // When
+        let by_title = DocumentAnchors::of(&nodes).sections_by_title(&nodes);
+
+        // Then
+        let ids = |title: &str| -> Vec<&str> {
+            by_title[&TargetName::new(title)]
+                .iter()
+                .map(SectionId::as_str)
+                .collect()
+        };
+        assert_eq!(ids("usage"), ["usage", "usage-1"]);
+        assert_eq!(ids("getting started"), ["getting-started"]);
+    }
+
+    #[test]
     fn test_a_label_written_before_a_section_of_its_name_keeps_the_id() {
         // Given
         let nodes = vec![label("setup"), paragraph(), heading("Setup")];
@@ -305,7 +355,28 @@ mod tests {
         // Then
         assert_eq!(anchors.target(&TargetName::new("setup")), "setup");
         assert_eq!(anchors.sections()[&1].as_str(), "setup-1");
-        assert!(!anchors.is_on_section(&TargetName::new("setup")));
+        assert!(anchors.needs_anchor(&TargetName::new("setup")));
+    }
+
+    #[test]
+    fn test_a_label_chained_to_a_destination_takes_no_id() {
+        // Given — the section below would otherwise give way to it
+        let nodes = vec![
+            label("setup"),
+            Node::Target {
+                name: TargetName::new("site").into(),
+                destination: Some(crate::LinkDestination::Uri("https://a.example".to_string())),
+                block: None,
+            },
+            heading("Setup"),
+        ];
+
+        // When
+        let anchors = DocumentAnchors::of(&nodes);
+
+        // Then
+        assert_eq!(anchors.sections()[&2].as_str(), "setup");
+        assert!(!anchors.needs_anchor(&TargetName::new("setup")));
     }
 
     #[test]
@@ -322,7 +393,7 @@ mod tests {
 
         // Then
         assert_eq!(anchors.sections()[&2].as_str(), "sec");
-        assert!(anchors.is_on_section(&TargetName::new("sec")));
+        assert!(!anchors.needs_anchor(&TargetName::new("sec")));
     }
 
     #[test]
@@ -335,8 +406,8 @@ mod tests {
 
         // Then
         assert_eq!(anchors.sections()[&2].as_str(), "sec");
-        assert!(anchors.is_on_section(&TargetName::new("sec")));
-        assert!(!anchors.is_on_section(&TargetName::new("intro")));
+        assert!(!anchors.needs_anchor(&TargetName::new("sec")));
+        assert!(anchors.needs_anchor(&TargetName::new("intro")));
         assert_eq!(anchors.target(&TargetName::new("intro")), "intro");
     }
 
@@ -351,25 +422,16 @@ mod tests {
         // Then
         assert_eq!(section_ids(&nodes), ["setup", "setup-1"]);
         assert_eq!(anchors.target(&TargetName::new("setup")), "setup-1");
-        assert!(anchors.is_on_section(&TargetName::new("setup")));
+        assert!(!anchors.needs_anchor(&TargetName::new("setup")));
     }
 
     #[test]
-    fn test_a_comment_or_external_target_ends_a_label_chain() {
+    fn test_a_comment_ends_a_label_chain() {
         // Given
-        for between in [
-            Node::Comment,
-            Node::Target {
-                name: TargetName::new("ext").into(),
-                destination: Some(crate::LinkDestination::Uri("https://a.example".into())),
-                block: None,
-            },
-        ] {
-            let nodes = vec![label("sec"), between, heading("Sec")];
+        let nodes = vec![label("sec"), Node::Comment, heading("Sec")];
 
-            // When / Then
-            assert_eq!(section_ids(&nodes), ["sec-1"]);
-        }
+        // When / Then
+        assert_eq!(section_ids(&nodes), ["sec-1"]);
     }
 
     #[test]
@@ -383,7 +445,7 @@ mod tests {
         // Then
         assert_eq!(anchors.target(&TargetName::new("sec")), "sec");
         assert_eq!(anchors.sections()[&3].as_str(), "sec-1");
-        assert!(!anchors.is_on_section(&TargetName::new("sec")));
+        assert!(anchors.needs_anchor(&TargetName::new("sec")));
     }
 
     #[test]

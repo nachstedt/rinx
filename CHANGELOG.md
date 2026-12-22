@@ -115,6 +115,16 @@ incompatible ways.
   in docutils, and an anonymous target may be written `__ https://…`. Before,
   the rest of a wrapped URI became a block quote, and the short form was shown
   as text.
+- A target without a destination directly above another target leads where that
+  one does, as in docutils: with `.. _a:` above `.. _b: https://…`, `a_` links
+  the URL instead of its own place on the page, and `a` is no longer a label
+  that `:ref:` or `objects.inv` knows.
+- A label keeps the title and number of the section or figure below it when an
+  `.. index::`, `.. program::`, `.. py:currentmodule::` or `.. c:namespace::`
+  stands between them, as in Sphinx; `:ref:` showed the label's name.
+- `:ref:`, `:numref:` and `:any:` reach an indirect target of a label or
+  section (`.. _a: b_`), and `objects.inv` lists it, as in Sphinx. Two documents
+  defining one such name are therefore reported as `target.duplicate-name`.
 - An anonymous target without a destination, `.. __:` or `__` on a line of its
   own, leads its reference to what follows it, as in docutils, rather than
   being read as a label named `_` or shown as text. `target.malformed` warns at

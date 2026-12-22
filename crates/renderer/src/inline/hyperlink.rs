@@ -53,31 +53,18 @@ pub(super) fn render_inline_hyperlink(
 
 /// Where a named reference passing through `chain` in the page at
 /// `doc_path` leads, when it is a label: the last name, an internal target of
-/// that page — and none of the aliases before it, which would give the name
-/// a second destination and the reference none. `None` for a section, which
+/// that page. `None` for a section, which
 /// is no label, and for every reference the page draws broken.
 pub(crate) fn named_reference_target(
     index: &ProjectIndex,
     chain: &NonEmptyVector<TargetName>,
     doc_path: &str,
 ) -> Option<ReferenceTarget> {
-    let (label, aliases) = chain.as_slice().split_last()?;
-    let own = |name: &TargetName| {
-        index
-            .targets
-            .get(name)
-            .is_some_and(|defined| defined == doc_path)
-            || index
-                .ambiguous_definitions
-                .targets
-                .get(name)
-                .is_some_and(|claimants| claimants.contains(doc_path))
-    };
-    if aliases.iter().any(own)
-        || index
-            .targets
-            .get(label)
-            .is_none_or(|defined| defined != doc_path)
+    let label = chain.as_slice().last()?;
+    if index
+        .targets
+        .get(label)
+        .is_none_or(|defined| defined != doc_path)
     {
         return None;
     }

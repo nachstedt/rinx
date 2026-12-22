@@ -6,7 +6,8 @@
 //! itself. rinx keeps writing a target's `<a id>` before the element — the
 //! counterpart of the empty `<span id>` docutils' HTML writer adds for an
 //! element's further ids — except where a section carries that very id: a
-//! label `.. _Sec:` before the section `Sec`, whose own id is `sec`.
+//! label `.. _Sec:` before the section `Sec`, whose own id is `sec`. A target
+//! chained to one with a destination leads there, so it writes nothing either.
 
 use std::fmt::Write as _;
 
@@ -15,14 +16,14 @@ use rinx_ast::{Node, TargetName};
 use crate::RenderCtx;
 
 /// Renders the label `name`: its `<a id>`, unless the page already holds the
-/// name — from an earlier definition of it — or the section below carries
-/// the id ([`rinx_ast::DocumentAnchors::is_on_section`]).
+/// name — from an earlier definition of it — or it needs none of its
+/// own ([`rinx_ast::DocumentAnchors::needs_anchor`]).
 ///
 /// The name is claimed either way, so a later definition of it writes no
 /// anchor either.
 pub(crate) fn render_target_anchor(html: &mut String, name: &TargetName, ctx: &mut RenderCtx<'_>) {
     if let Some(id) = ctx.claim_target_id(Some(name))
-        && !ctx.anchors.is_on_section(name)
+        && ctx.anchors.needs_anchor(name)
     {
         write_anchor(html, id);
     }
@@ -112,6 +113,23 @@ mod tests {
             html,
             "<p><a href=\"#target-2\">a</a></p>\n\
              <a id=\"target-2\"></a>\n<h1 id=\"target-1\">Target 1</h1>\n"
+        );
+    }
+
+    #[test]
+    fn test_no_anchor_is_written_for_targets_chained_to_a_destination() {
+        // Given / When — both kinds, above a URL and above an alias
+        let html = page(
+            "a_ b_ `x`__ `y`__\n\n.. _a:\n.. __:\n.. _url: https://a.example\n\n\
+             .. _b:\n.. __:\n.. _alias: Sec_\n\nSec\n---\n",
+        );
+
+        // Then
+        assert_eq!(
+            html,
+            "<p><a href=\"https://a.example\">a</a> <a href=\"#sec\">b</a> \
+             <a href=\"https://a.example\">x</a> <a href=\"#sec\">y</a></p>\n\
+             <h1 id=\"sec\">Sec</h1>\n"
         );
     }
 
