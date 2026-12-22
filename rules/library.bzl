@@ -8,15 +8,21 @@ rinx worker binary and propagates them via RinxInfo.
 load("//:providers.bzl", "RinxInfo")
 load("//rules:lsp_manifest.bzl", "lsp_file", "lsp_label")
 
-def _relocated_image_args(image):
-    """The `embed_assets` arguments locating an image, if it needs any.
+def _relocated_args(flag, file):
+    """The arguments locating a file for the worker, if it needs any.
 
-    A document names an image by its `short_path`. A source file lies there
-    in the sandbox, but a generated one lies below `bazel-out/`.
+    A document names a file by its `short_path`. A source file lies there in
+    the sandbox, but a generated one lies below `bazel-out/`.
     """
-    if image.path == image.short_path:
+    if file.path == file.short_path:
         return None
-    return ["--image", image.short_path, image.path]
+    return [flag, file.short_path, file.path]
+
+def _relocated_image_args(image):
+    return _relocated_args("--image", image)
+
+def _relocated_parse_file_args(file):
+    return _relocated_args("--parse-file", file)
 
 def _rinx_library_impl(ctx):
     worker = ctx.executable._worker
@@ -72,6 +78,12 @@ def _rinx_library_impl(ctx):
     parse_config = ctx.file.parse_config
     parse_config_args = ["--parse-config", parse_config.path] if parse_config else []
     parse_config_inputs = [parse_config] if parse_config else []
+
+    # Where the parser finds what a rule generated. The schema is among them
+    # because the paths in its `[import_keys]` are relative to it.
+    parse_file_args = ctx.actions.args()
+    parse_file_args.add_all(ctx.files.parse_data + schema_inputs, map_each = _relocated_parse_file_args)
+
     ast_files = []
     doctest_plans = []
     embed_sidecars = []
@@ -95,7 +107,7 @@ def _rinx_library_impl(ctx):
                 "--input", src.path,
                 "--output", ast_raw.path,
                 "--default-domain", ctx.attr.default_domain,
-            ] + schema_args + diagram_args + jinja_args + default_role_args + splice_args + parse_config_args,
+            ] + schema_args + diagram_args + jinja_args + default_role_args + splice_args + parse_config_args + [parse_file_args],
             # `parse_data` files join the parse action's inputs because the
             # parser genuinely reads them: `.. csv-table::`'s `:file:`, and the
             # sources `.. include::`/`.. literalinclude::` splice into the
@@ -200,13 +212,15 @@ def _rinx_library_impl(ctx):
     # rather than in the site, because only the library sees its attributes;
     # a string, because a depset's elements must be hashable.
     generated_images = [f for f in ctx.files.images if not f.is_source]
+    generated_parse_data = [f for f in ctx.files.parse_data if not f.is_source]
     lsp_library = json.encode(struct(
         label = lsp_label(ctx.label),
         srcs = [lsp_file(src) for src in ctx.files.srcs],
         parse_data = [f.short_path for f in ctx.files.parse_data],
-        images = [f.short_path for f in ctx.files.images],
-        # A generated image exists only under the execution root, which the
+        # A generated file exists only under the execution root, which the
         # server cannot find from its short path alone.
+        generated_parse_data = {f.short_path: lsp_file(f) for f in generated_parse_data},
+        images = [f.short_path for f in ctx.files.images],
         generated_images = {f.short_path: lsp_file(f) for f in generated_images},
         downloads = [f.short_path for f in ctx.files.downloads],
         deps = [lsp_label(dep.label) for dep in ctx.attr.deps],
@@ -254,7 +268,7 @@ def _rinx_library_impl(ctx):
             ),
             lsp_inputs = depset(
                 ctx.files.srcs + schema_inputs + splice_inputs + parse_config_inputs +
-                generated_images,
+                generated_images + generated_parse_data,
                 transitive = [dep[RinxInfo].lsp_inputs for dep in ctx.attr.deps],
             ),
         ),
@@ -269,7 +283,7 @@ rinx_library = rule(
         ),
         "parse_data": attr.label_list(
             allow_files = True,
-            doc = "Files this library's documents read *at parse time*: the data behind `.. csv-table::`'s `:file:` option, and the sources spliced in by `.. include::` and `.. literalinclude::`. Paths in the document resolve relative to the file the directive was written in (the document, or an including fragment), or to the source root with a leading `/`; declaring the file here is what puts it in the parse action's sandbox. An `.rst` included this way must NOT also appear in `srcs` — that would additionally publish it as a page of its own.",
+            doc = "Files this library's documents read *at parse time*: the data behind `.. csv-table::`'s `:file:` option, and the sources spliced in by `.. include::` and `.. literalinclude::`. Paths in the document resolve relative to the file the directive was written in (the document, or an including fragment), or to the source root with a leading `/`; declaring the file here is what puts it in the parse action's sandbox. A file a rule generates is named by its path in the workspace too, as if it lay beside its source. An `.rst` included this way must NOT also appear in `srcs` — that would additionally publish it as a page of its own.",
         ),
         "images": attr.label_list(
             allow_files = True,

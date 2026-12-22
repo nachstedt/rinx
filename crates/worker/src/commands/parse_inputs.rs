@@ -218,6 +218,7 @@ pub(super) fn jinja_from_args(args: &[String]) -> Result<Option<Vec<(String, Str
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::commands::relocated_files::RelocatedFiles;
 
     fn args(values: &[&str]) -> Vec<String> {
         values.iter().map(ToString::to_string).collect()
@@ -342,7 +343,7 @@ mod tests {
                 text: ".. |b| replace:: B\n".to_string(),
             }),
         };
-        let files = super::super::parse_files::DocumentRelativeFiles::for_document("doc.rst");
+        let files = no_files();
         let inputs = ParseInputs {
             default_domain: ast::Domain::Py,
             default_role: &rinx_parser::DefaultRole::TITLE_REFERENCE,
@@ -411,7 +412,7 @@ mod tests {
     }
 
     fn no_files() -> DocumentRelativeFiles {
-        DocumentRelativeFiles::for_document("doc.rst")
+        DocumentRelativeFiles::for_document("doc.rst", RelocatedFiles::default())
     }
 
     #[test]

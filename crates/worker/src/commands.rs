@@ -13,7 +13,8 @@
 //! [`render`] share — each filtering through `rinx_ast::retain_reportable`
 //! first, the `.. noqa:` filter the language server shares — and
 //! [`parse_files`] the filesystem loader that resolves `.. csv-table::`'s
-//! `:file:` option for both of them. [`entity_json_schema`] and
+//! `:file:` option for both of them. [`relocated_files`] locates what a Bazel
+//! rule generated for it and [`embed_assets`]. [`entity_json_schema`] and
 //! [`diagnostic_codes_rst`] are developer tooling, regenerating checked-in
 //! files, [`needs_schema`] converts a sphinx-needs configuration into an
 //! entity schema for a project migrating to the build, and [`init`] writes
@@ -37,6 +38,7 @@ mod needs_schema;
 mod parse;
 mod parse_files;
 mod parse_inputs;
+mod relocated_files;
 mod render;
 mod validate_assets;
 mod validate_toctree;

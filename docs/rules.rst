@@ -40,6 +40,8 @@ document that a ``rinx_site`` renders, not HTML.
        ``.. literalinclude::`` splice in, and the templates a Jinja
        ``{% include %}`` reads. A path resolves relative to the file the
        directive is written in, or to the source root with a leading ``/``.
+       A file a Bazel rule generates is named by its path in the workspace,
+       as if it lay beside its source.
        An ``.rst`` file included this way must not also be in ``srcs``, or it
        is published as a page of its own too.
    * - ``images``

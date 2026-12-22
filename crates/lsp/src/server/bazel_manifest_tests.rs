@@ -340,6 +340,48 @@ fn test_an_include_the_library_does_not_declare_is_refused_as_in_the_build() {
 }
 
 #[test]
+fn test_a_mistake_in_a_generated_fragment_is_shown_in_the_generated_file() {
+    // Given `part.rst`, lying below the execution root only
+    let text = "Title\n=====\n\n.. include:: part.rst\n";
+    let generated = "bazel-out/k8-fastbuild/bin/a/part.rst";
+    let workspace = bazel_workspace(
+        "bazel_generated_parse_data",
+        &[
+            ("a/index.rst", text),
+            (generated, "\n.. nonsense::\n"),
+            (
+                "site.lsp_manifest.json",
+                &manifest(
+                    "//:site",
+                    vec![library(
+                        "//a:docs",
+                        &["a/index.rst"],
+                        &serde_json::json!({
+                            "parse_data": ["a/part.rst"],
+                            "generated_parse_data": {"a/part.rst": {"generated": generated}},
+                        }),
+                    )],
+                ),
+            ),
+        ],
+    );
+    let (mut state, _) = scanned_with(
+        &workspace,
+        ManifestSource::Granted(vec![workspace.root.join("site.lsp_manifest.json")]),
+    );
+
+    // When
+    let opened = handle_notification(&mut state, workspace.open("a/index.rst", text));
+
+    // Then
+    assert_eq!(
+        workspace.codes_for(&opened, generated),
+        Some(vec!["directive.unknown".to_string()])
+    );
+    assert_eq!(workspace.codes_for(&opened, "a/part.rst"), None);
+}
+
+#[test]
 fn test_a_prolog_mistake_is_shown_in_the_prolog() {
     // Given
     let workspace = bazel_workspace(

@@ -43,6 +43,8 @@ use rinx_renderer::config::SiteConfig;
 use rinx_toctree::DeclaredDocuments;
 use serde::Deserialize;
 
+use crate::files::DeclaredReads;
+
 use super::declarations::{BuildDeclarations, BundledFiles};
 use super::discover::DiscoveredProject;
 use super::intersphinx::{IntersphinxEntry, IntersphinxSettings, InventorySource};
@@ -200,6 +202,10 @@ struct ManifestLibrary {
     deps: Vec<String>,
     #[serde(default)]
     parse_data: Vec<String>,
+    /// Where each of its `parse_data` a rule generated lies, by its path in
+    /// the workspace; the group builds them with the manifest.
+    #[serde(default)]
+    generated_parse_data: BTreeMap<String, ManifestFile>,
     /// The documents its toctrees may name, without their `.rst`.
     #[serde(default)]
     allowed_docs: Vec<String>,
@@ -259,11 +265,11 @@ impl ManifestFile {
         }
     }
 
-    /// The name `rinx_library` gives the document in this file — its path
-    /// in the workspace, under `bazel-out/<configuration>/bin/` for a
+    /// The file's path in the workspace, which is the name `rinx_library`
+    /// gives a document and what a path written in it resolves against: under `bazel-out/<configuration>/bin/` for a
     /// generated one — or `None` for one of another repository, which is
     /// no file of this workspace.
-    fn doc_path(&self) -> Option<String> {
+    fn workspace_path(&self) -> Option<String> {
         let name = match self {
             Self::Source(path) => path.as_str(),
             Self::Generated(path) => {
@@ -381,7 +387,7 @@ impl Reader<'_> {
         for library in parsed.libraries {
             let index = libraries.len();
             for src in &library.srcs {
-                let Some(doc_path) = src.doc_path() else {
+                let Some(doc_path) = src.workspace_path() else {
                     continue;
                 };
                 let path = src.path(self.roots);
@@ -474,13 +480,20 @@ impl Reader<'_> {
         let import_keys = library
             .entity_schema
             .as_ref()
-            .map(|file| schema.resolved_import_keys(file.as_written()))
+            .map(|file| {
+                let written_in = file.workspace_path();
+                schema.resolved_import_keys(written_in.as_deref().unwrap_or(file.as_written()))
+            })
             .unwrap_or_default();
-        let parse_data: BTreeSet<PathBuf> = library
-            .parse_data
-            .iter()
-            .map(|path| join(&self.roots.workspace, path))
-            .collect();
+        let in_workspace = |path: &String| join(&self.roots.workspace, path);
+        let parse_data = DeclaredReads::new(
+            library.parse_data.iter().map(in_workspace).collect(),
+            library
+                .generated_parse_data
+                .iter()
+                .map(|(path, file)| (in_workspace(path), file.path(self.roots)))
+                .collect(),
+        );
         LibraryModel {
             parse: ParseSettings {
                 domain,
@@ -507,7 +520,7 @@ impl Reader<'_> {
             documents: library
                 .srcs
                 .iter()
-                .filter_map(ManifestFile::doc_path)
+                .filter_map(ManifestFile::workspace_path)
                 .collect(),
             deps: library.deps,
             label: library.label,
@@ -812,8 +825,61 @@ mod tests {
         assert_ne!(b.default_role, DefaultRole::TITLE_REFERENCE);
         assert_eq!(
             b.parse_data,
-            Some([PathBuf::from("/work/b/data.csv")].into_iter().collect())
+            Some(DeclaredReads::new(
+                [PathBuf::from("/work/b/data.csv")].into_iter().collect(),
+                BTreeMap::new()
+            ))
         );
+    }
+
+    #[test]
+    fn test_a_library_locates_what_a_rule_generated() {
+        // Given a generated file among the `parse_data`, and a generated schema
+        let schema = "bazel-out/k8-fastbuild/bin/a/entities.toml";
+        let text = manifest(
+            vec![library(
+                "//a:docs",
+                &["a/index.rst"],
+                json!({
+                    "parse_data": ["a/rows.csv"],
+                    "generated_parse_data": {
+                        "a/rows.csv": {"generated": "bazel-out/k8-fastbuild/bin/a/rows.csv"},
+                    },
+                    "entity_schema": {"generated": schema},
+                }),
+            )],
+            json!({}),
+        );
+
+        // When
+        let model = read(
+            &text,
+            &[
+                CONFIG,
+                (
+                    &format!("/cache/execroot/_main/{schema}"),
+                    "[import_keys]\nup = \"up.json\"\n",
+                ),
+            ],
+        )
+        .model;
+
+        // Then — and the schema's keys resolve beside its path in the workspace
+        let settings = model.parse_settings(Some("a/index.rst"));
+        let rows = PathBuf::from("/work/a/rows.csv");
+        assert_eq!(
+            settings.parse_data,
+            Some(DeclaredReads::new(
+                [rows.clone()].into_iter().collect(),
+                [(
+                    rows,
+                    PathBuf::from("/cache/execroot/_main/bazel-out/k8-fastbuild/bin/a/rows.csv")
+                )]
+                .into_iter()
+                .collect()
+            ))
+        );
+        assert_eq!(settings.import_keys["up"], "/a/up.json");
     }
 
     #[test]
@@ -1427,17 +1493,17 @@ mod tests {
     }
 
     #[test]
-    fn test_doc_path_strips_the_output_directory_of_a_generated_file() {
+    fn test_workspace_path_strips_the_output_directory_of_a_generated_file() {
         assert_eq!(
-            ManifestFile::Generated("bazel-out/k8-opt/bin/a/b.rst".to_string()).doc_path(),
+            ManifestFile::Generated("bazel-out/k8-opt/bin/a/b.rst".to_string()).workspace_path(),
             Some("a/b.rst".to_string())
         );
         assert_eq!(
-            ManifestFile::Generated("elsewhere/b.rst".to_string()).doc_path(),
+            ManifestFile::Generated("elsewhere/b.rst".to_string()).workspace_path(),
             None
         );
         assert_eq!(
-            ManifestFile::Source("a/b.rst".to_string()).doc_path(),
+            ManifestFile::Source("a/b.rst".to_string()).workspace_path(),
             Some("a/b.rst".to_string())
         );
     }

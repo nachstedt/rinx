@@ -11,8 +11,10 @@ use rinx_entity::EntitySchema;
 use rinx_renderer::EntityTemplates;
 use std::collections::BTreeMap;
 use std::fs;
+use std::path::Path;
 
 use super::cli_args::{flag_value_opt, flag_values_opt};
+use super::relocated_files::RelocatedFiles;
 
 /// Reads the schema named by an optional `--entity-schema` flag.
 ///
@@ -44,8 +46,8 @@ pub(super) fn parse_entity_schema(text: &str, path: &str) -> Result<EntitySchema
         .map_err(|errors| anyhow!("Invalid entity schema '{path}':\n{errors}"))
 }
 
-/// The schema's import keys, resolved against wherever `--entity-schema`
-/// pointed.
+/// The schema's import keys, resolved against the project path of the file
+/// `--entity-schema` pointed to, which `relocated` knows for a generated one.
 ///
 /// Reads the flag a second time rather than being handed the path, so a caller
 /// that already has an [`EntitySchema`] cannot pass a location it was not
@@ -53,9 +55,13 @@ pub(super) fn parse_entity_schema(text: &str, path: &str) -> Result<EntitySchema
 pub(super) fn import_keys_from_args(
     args: &[String],
     schema: &EntitySchema,
+    relocated: &RelocatedFiles,
 ) -> BTreeMap<String, String> {
     flag_value_opt(args, "--entity-schema")
-        .map(|path| schema.resolved_import_keys(&path))
+        .map(|path| {
+            let project_path = relocated.project_path_of(Path::new(&path));
+            schema.resolved_import_keys(&project_path.to_string_lossy())
+        })
         .unwrap_or_default()
 }
 
@@ -72,7 +78,7 @@ pub(super) fn import_keys_from_args(
 /// Returns an error when a named file cannot be read.
 pub(super) fn load_entity_templates(args: &[String]) -> Result<EntityTemplates> {
     let paths = flag_values_opt(args, "--entity-templates");
-    rinx_renderer::load_entity_templates(paths.iter().map(std::path::Path::new), |path| {
+    rinx_renderer::load_entity_templates(paths.iter().map(Path::new), |path| {
         fs::read_to_string(path)
     })
     .map_err(|(path, error)| {
@@ -176,6 +182,30 @@ mod tests {
         // When the keys are read
         // Then there are none: without the flag there is no schema to have
         // declared any, so there is no path to resolve against either
-        assert!(import_keys_from_args(&args, &EntitySchema::empty()).is_empty());
+        assert!(
+            import_keys_from_args(&args, &EntitySchema::empty(), &RelocatedFiles::default())
+                .is_empty()
+        );
+    }
+
+    #[test]
+    fn test_import_keys_from_args_resolve_beside_a_generated_schemas_project_path() {
+        // Given a schema a rule generated, and one lying at its project path
+        let generated = "bazel-out/bin/docs/entities.toml";
+        let args: Vec<String> = ["--parse-file", "docs/entities.toml", generated]
+            .map(String::from)
+            .to_vec();
+        let relocated = RelocatedFiles::from_args(&args, "--parse-file").unwrap();
+        let schema =
+            parse_entity_schema("[import_keys]\nup = \"up.json\"\n", "entities.toml").unwrap();
+
+        for path in [generated, "docs/entities.toml"] {
+            // When
+            let args = ["--entity-schema", path].map(String::from);
+            let keys = import_keys_from_args(&args, &schema, &relocated);
+
+            // Then
+            assert_eq!(keys["up"], "/docs/up.json", "{path}");
+        }
     }
 }

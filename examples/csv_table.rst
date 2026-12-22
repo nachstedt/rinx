@@ -206,11 +206,18 @@ keeps it in the field text:
 
 Reads the data from a file instead of the directive body. The path resolves
 relative to this document, and the file must be declared in the library's
-``csv_data`` attribute in ``BUILD.bazel`` so it reaches the parse action:
+``parse_data`` attribute in ``BUILD.bazel`` so it reaches the parse action:
 
 .. csv-table:: Fruits, from a file
    :header: Fruit, Colour
    :file: data/fruits.csv
+
+A file a Bazel rule generates is declared the same way, and named by its path
+in the workspace, as if it lay beside its source:
+
+.. csv-table:: Fruits, from a file a genrule wrote
+   :header: Fruit, Colour
+   :file: data/generated_harvest.csv
 
 Ragged Rows
 -----------

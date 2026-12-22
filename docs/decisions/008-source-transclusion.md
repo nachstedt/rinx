@@ -151,6 +151,11 @@ section quietly missing.
   csv data, included reStructuredText, literal-included sources. It replaced
   `csv_data` outright rather than being added beside it — the project is
   pre-1.0 and one honest name beats two overlapping ones.
+- A declared file a Bazel rule generates lies below `bazel-out/` in the parse
+  action's sandbox, not at the project path a document names. `rinx_library`
+  locates each with `--parse-file <project path> <file>`; the file's id stays its
+  project path, so the output directory never reaches the `.ast`. The language
+  server finds it through the manifest's `generated_parse_data`.
 - An `.rst` reached by `.. include::` must **not** also appear in `srcs`, which
   would publish it as a page of its own as well as splicing it in.
 - A `.. toctree::` written *inside* an included fragment still needs its

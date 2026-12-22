@@ -21,9 +21,15 @@
 //! declares, since nothing else reaches the build's parse action. Such a
 //! loader refuses any other file — even one open in the editor — so an
 //! undeclared `.. include::` fails here as it fails there.
+//!
+//! A declared file a Bazel rule generates is written by its path in the
+//! workspace but lies under the execution root. It is loaded, and named to the
+//! parser, by where it lies, so what is found in it is shown in the file that
+//! exists; the paths written *in* it still resolve against the workspace.
 
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
 use rinx_parser::{LoadedFile, ParseFileLoader};
@@ -54,13 +60,64 @@ pub fn reads_at_or_under(reads: &BTreeSet<PathBuf>, path: &Path) -> bool {
         .is_some_and(|read| read.starts_with(path))
 }
 
+/// The files a Bazel library's documents may read — its `parse_data`.
+///
+/// A declared directory declares every file in it, as it puts them all in the
+/// build's sandbox.
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+pub struct DeclaredReads {
+    /// Every declared file or directory, by its absolute path in the
+    /// workspace.
+    declared: BTreeSet<PathBuf>,
+    /// Where each of them a rule generated lies.
+    generated: BTreeMap<PathBuf, PathBuf>,
+}
+
+impl DeclaredReads {
+    /// The files at `declared`, those in `generated` lying where it says.
+    #[must_use]
+    pub fn new(declared: BTreeSet<PathBuf>, generated: BTreeMap<PathBuf, PathBuf>) -> Self {
+        Self {
+            declared,
+            generated,
+        }
+    }
+
+    /// Where the file named `path` in the workspace lies, or `None` when it
+    /// is not declared.
+    fn locate(&self, path: &Path) -> Option<PathBuf> {
+        let declared = path
+            .ancestors()
+            .find(|ancestor| self.declared.contains(*ancestor))?;
+        Some(match self.generated.get(declared) {
+            Some(location) => rebased(path, declared, location)?,
+            None => path.to_path_buf(),
+        })
+    }
+
+    /// The path in the workspace of the file lying at `location`.
+    fn workspace_path_of(&self, location: &Path) -> PathBuf {
+        self.generated
+            .iter()
+            .find_map(|(path, generated)| rebased(location, generated, path))
+            .unwrap_or_else(|| location.to_path_buf())
+    }
+}
+
+/// `path` with its prefix `from` replaced by `to`, or `None` when it does not
+/// start with `from`.
+fn rebased(path: &Path, from: &Path, to: &Path) -> Option<PathBuf> {
+    let rest = path.strip_prefix(from).ok()?;
+    Some(to.components().chain(rest.components()).collect())
+}
+
 /// Reads paths relative to the document at an absolute filesystem path,
 /// open buffers first and the disk second.
 pub struct WorkspaceFiles<'a> {
     document: PathBuf,
     source_root: Option<PathBuf>,
     open: &'a DocumentStore,
-    declared: Option<&'a BTreeSet<PathBuf>>,
+    declared: Option<&'a DeclaredReads>,
     reads: RefCell<FileReads>,
 }
 
@@ -86,7 +143,7 @@ impl<'a> WorkspaceFiles<'a> {
     /// This loader, reading only the files in `declared` when it is given —
     /// a Bazel library's `parse_data`.
     #[must_use]
-    pub fn restricted_to(self, declared: Option<&'a BTreeSet<PathBuf>>) -> Self {
+    pub fn restricted_to(self, declared: Option<&'a DeclaredReads>) -> Self {
         Self { declared, ..self }
     }
 
@@ -119,28 +176,44 @@ impl ParseFileLoader for WorkspaceFiles<'_> {
             // A directive inside an included fragment resolves against that
             // fragment, whose id is the absolute path this loader returned
             // for it.
-            let anchor = relative_to.map_or_else(|| self.document.to_string_lossy(), Into::into);
-            rinx_ast::resolve_from_document(path, &anchor)
+            let anchor = relative_to.map_or_else(|| self.document.clone(), PathBuf::from);
+            let anchor = match self.declared {
+                Some(declared) => declared.workspace_path_of(&anchor),
+                None => anchor,
+            };
+            rinx_ast::resolve_from_document(path, &anchor.to_string_lossy())
         };
-        let id = resolved.to_string_lossy().into_owned();
-        if self
-            .declared
-            .is_some_and(|declared| !declared.contains(&resolved))
-        {
-            self.reads.borrow_mut().paths.insert(resolved);
-            return Err(format!(
-                "cannot read '{id}': it is not in the library's parse_data attribute, so it \
+        let written = resolved.to_string_lossy();
+        let located = match self.declared {
+            Some(declared) => declared.locate(&resolved),
+            None => Some(resolved.clone()),
+        };
+        let Some(location) = located else {
+            let message = format!(
+                "cannot read '{written}': it is not in the library's parse_data attribute, so it \
                  does not reach the build's parse action"
-            ));
-        }
-        let read = self.read(&resolved);
+            );
+            self.reads.borrow_mut().paths.insert(resolved);
+            return Err(message);
+        };
+        let read = self.read(&location);
         let mut reads = self.reads.borrow_mut();
-        reads.paths.insert(resolved.clone());
-        let text = read.map_err(|error| format!("cannot read '{id}': {error}"))?;
+        reads.paths.insert(location.clone());
+        let text = read.map_err(|error| {
+            if location != resolved && error.kind() == ErrorKind::NotFound {
+                format!(
+                    "cannot read '{written}': a Bazel rule generates it, and it is not built yet \
+                     — build the library to create it"
+                )
+            } else {
+                format!("cannot read '{written}': {error}")
+            }
+        })?;
+        let id = location.to_string_lossy().into_owned();
         // Lines are counted as the editor counts them, so a position inside
         // the file lands on the line the editor shows.
         let text = rinx_parser::universal_newlines(&text).into_owned();
-        reads.texts.insert(resolved, text.clone());
+        reads.texts.insert(location, text.clone());
         Ok(LoadedFile { id, text })
     }
 
@@ -167,6 +240,121 @@ mod tests {
             std::fs::write(target, contents).expect("write temp file");
         }
         dir
+    }
+
+    /// `files` declared, each lying in the workspace.
+    fn declaring(files: &[PathBuf]) -> DeclaredReads {
+        DeclaredReads::new(files.iter().cloned().collect(), BTreeMap::new())
+    }
+
+    /// `name` in `dir` declared, and generated at `out/<name>`.
+    fn generating(dir: &Path, names: &[&str]) -> DeclaredReads {
+        DeclaredReads::new(
+            names.iter().map(|name| dir.join(name)).collect(),
+            names
+                .iter()
+                .map(|name| (dir.join(name), dir.join("out").join(name)))
+                .collect(),
+        )
+    }
+
+    #[test]
+    fn test_load_reads_a_generated_file_where_it_lies() {
+        // Given a generated fragment naming a generated file and a source one
+        let dir = temp_directory(
+            "generated",
+            &[
+                ("out/gen/part.rst", "Part.\n"),
+                ("out/gen/rows.csv", "a\n"),
+                ("gen/source.csv", "b\n"),
+            ],
+        );
+        let open = DocumentStore::default();
+        let mut declared = generating(&dir, &["gen/part.rst", "gen/rows.csv"]);
+        declared.declared.insert(dir.join("gen/source.csv"));
+        let loader = WorkspaceFiles::for_document(&dir.join("index.rst"), None, &open)
+            .restricted_to(Some(&declared));
+
+        // When
+        let part = loader.load("gen/part.rst", None).expect("the fragment");
+        let rows = loader
+            .load("rows.csv", Some(&part.id))
+            .expect("generated beside it");
+        let source = loader
+            .load("source.csv", Some(&part.id))
+            .expect("a source file beside it");
+
+        // Then — each is named by the file that exists
+        assert_eq!(part.id, dir.join("out/gen/part.rst").to_string_lossy());
+        assert_eq!(rows.text, "a\n");
+        assert_eq!(source.id, dir.join("gen/source.csv").to_string_lossy());
+        assert_eq!(
+            loader.into_reads().paths,
+            BTreeSet::from([
+                dir.join("gen/source.csv"),
+                dir.join("out/gen/part.rst"),
+                dir.join("out/gen/rows.csv"),
+            ])
+        );
+    }
+
+    #[test]
+    fn test_load_says_that_a_generated_file_is_not_built_yet() {
+        // Given
+        let dir = temp_directory("not_built", &[]);
+        let open = DocumentStore::default();
+        let declared = generating(&dir, &["data.csv"]);
+        let loader = WorkspaceFiles::for_document(&dir.join("index.rst"), None, &open)
+            .restricted_to(Some(&declared));
+
+        // When
+        let error = loader.load("data.csv", None).err().expect("an error");
+
+        // Then — and building it later changes the parse
+        assert!(error.contains("not built yet"), "{error}");
+        assert!(!error.contains("parse_data"), "{error}");
+        assert!(
+            loader
+                .into_reads()
+                .paths
+                .contains(&dir.join("out/data.csv"))
+        );
+    }
+
+    #[test]
+    fn test_locate_finds_a_file_in_a_declared_directory() {
+        // Given a source directory and a generated one
+        let mut declared = generating(Path::new("/work"), &["made"]);
+        declared.declared.insert(PathBuf::from("/work/data"));
+
+        // When / Then
+        for (path, location) in [
+            ("/work/data/a.csv", Some("/work/data/a.csv")),
+            ("/work/made/x/a.csv", Some("/work/out/made/x/a.csv")),
+            ("/work/database/a.csv", None),
+        ] {
+            assert_eq!(
+                declared.locate(Path::new(path)),
+                location.map(PathBuf::from),
+                "{path}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_workspace_path_of_is_the_reverse_of_locate() {
+        // Given
+        let declared = generating(Path::new("/work"), &["made"]);
+
+        // When / Then
+        for (location, path) in [
+            ("/work/out/made", "/work/made"),
+            ("/work/out/made/a.rst", "/work/made/a.rst"),
+            ("/work/other.rst", "/work/other.rst"),
+        ] {
+            let found = declared.workspace_path_of(Path::new(location));
+            assert_eq!(found.to_string_lossy(), path);
+        }
     }
 
     #[test]
@@ -239,7 +427,7 @@ mod tests {
         // Given
         let dir = temp_directory("declared", &[("data.csv", "a\n")]);
         let open = DocumentStore::default();
-        let declared: BTreeSet<PathBuf> = [dir.join("data.csv")].into_iter().collect();
+        let declared = declaring(&[dir.join("data.csv")]);
         let loader = WorkspaceFiles::for_document(&dir.join("index.rst"), None, &open)
             .restricted_to(Some(&declared));
 
@@ -255,7 +443,7 @@ mod tests {
         // Given — the file exists, but the library does not declare it
         let dir = temp_directory("undeclared", &[("data.csv", "a\n")]);
         let open = DocumentStore::default();
-        let declared = BTreeSet::new();
+        let declared = DeclaredReads::default();
         let loader = WorkspaceFiles::for_document(&dir.join("index.rst"), None, &open)
             .restricted_to(Some(&declared));
 
@@ -282,7 +470,7 @@ mod tests {
             1,
             "Part.\n".to_string(),
         );
-        let declared = BTreeSet::new();
+        let declared = DeclaredReads::default();
         let loader = WorkspaceFiles::for_document(&dir.join("index.rst"), None, &open)
             .restricted_to(Some(&declared));
 

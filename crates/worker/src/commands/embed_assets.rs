@@ -24,54 +24,28 @@
 use anyhow::{Context, Result};
 use rinx_ast as ast;
 use rinx_renderer::{EmbeddedAssets, IMAGE_MEDIA_TYPES, image_data_uri, image_media_type};
-use std::collections::BTreeMap;
 use std::fs;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
 use super::artifact_json::read_artifact;
-use super::cli_args::{flag_groups, flag_value};
+use super::cli_args::flag_value;
+use super::relocated_files::RelocatedFiles;
 
 /// Where the images a document may embed lie on disk.
-///
-/// A document names an image by its project path. An authored one lies there,
-/// but one a Bazel rule generates lies below `bazel-out/`, so the build says
-/// where. Only the project path becomes a sidecar key: the output directory's
-/// name must not reach a file other actions are keyed on.
 #[derive(Debug, Clone, Default)]
 pub(super) struct ImageLocations {
-    /// The directory project paths resolve against — the build action's
+    /// The directory every path resolves against — the build action's
     /// working directory, which under Bazel is the sandbox root.
     base_dir: PathBuf,
-    /// The images lying elsewhere than at their project path, by that path.
-    relocated: BTreeMap<PathBuf, PathBuf>,
+    /// The images a rule generated.
+    relocated: RelocatedFiles,
 }
 
 impl ImageLocations {
-    /// Reads every `--image <project path> <file>` the build passed — once
-    /// per image not lying at its project path.
-    ///
-    /// # Errors
-    ///
-    /// When a flag is followed by fewer than two values.
-    fn from_args(args: &[String]) -> Result<Self> {
-        let relocated = flag_groups(args, "--image", 2)?
-            .into_iter()
-            .map(|group| (PathBuf::from(&group[0]), PathBuf::from(&group[1])))
-            .collect();
-        Ok(Self {
-            base_dir: PathBuf::from("."),
-            relocated,
-        })
-    }
-
     /// The file holding the image at `project_path`.
     fn locate(&self, project_path: &Path) -> PathBuf {
-        let file = self
-            .relocated
-            .get(project_path)
-            .map_or(project_path, PathBuf::as_path);
-        self.base_dir.join(file)
+        self.base_dir.join(self.relocated.locate(project_path))
     }
 }
 
@@ -140,7 +114,10 @@ pub(super) fn process_embed_assets(
 pub(crate) fn cmd_embed_assets(args: &[String]) -> Result<()> {
     let input = flag_value(args, "--input")?;
     let output = flag_value(args, "--output")?;
-    let images = ImageLocations::from_args(args)?;
+    let images = ImageLocations {
+        base_dir: PathBuf::from("."),
+        relocated: RelocatedFiles::from_args(args, "--image")?,
+    };
 
     let ast_json =
         fs::read_to_string(&input).with_context(|| format!("Error reading '{input}'"))?;
@@ -184,47 +161,12 @@ mod tests {
     fn images_in(base_dir: PathBuf) -> ImageLocations {
         ImageLocations {
             base_dir,
-            relocated: BTreeMap::new(),
+            relocated: RelocatedFiles::default(),
         }
     }
 
     fn strings(values: &[&str]) -> Vec<String> {
         values.iter().map(|value| (*value).to_string()).collect()
-    }
-
-    #[test]
-    fn test_image_locations_from_args_reads_every_image() {
-        // Given
-        let args = strings(&[
-            "--input",
-            "docs/index.ast",
-            "--image",
-            "docs/a.svg",
-            "bazel-out/bin/docs/a.svg",
-            "--image",
-            "docs/b.svg",
-            "bazel-out/bin/docs/b.svg",
-        ]);
-
-        // When
-        let images = ImageLocations::from_args(&args).expect("should read");
-
-        // Then
-        for name in ["docs/a.svg", "docs/b.svg"] {
-            assert_eq!(
-                images.locate(Path::new(name)),
-                Path::new("./bazel-out/bin").join(name)
-            );
-        }
-    }
-
-    #[test]
-    fn test_image_locations_from_args_refuses_an_image_without_its_file() {
-        // Given
-        let args = strings(&["--image", "docs/a.svg"]);
-
-        // When / Then
-        assert!(ImageLocations::from_args(&args).is_err());
     }
 
     #[test]
@@ -328,10 +270,11 @@ mod tests {
         let json = serde_json::to_string(&doc).expect("should serialize");
         let images = ImageLocations {
             base_dir: dir,
-            relocated: BTreeMap::from([(
-                PathBuf::from("docs/chart.svg"),
-                PathBuf::from("bazel-out/bin/docs/chart.svg"),
-            )]),
+            relocated: RelocatedFiles::from_args(
+                &strings(&["--image", "docs/chart.svg", "bazel-out/bin/docs/chart.svg"]),
+                "--image",
+            )
+            .expect("should read"),
         };
 
         // When

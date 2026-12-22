@@ -518,6 +518,7 @@ fn code_description(code: DiagnosticCode) -> Option<CodeDescription> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::files::DeclaredReads;
     use lsp_types::DiagnosticSeverity;
     /// Parses `text`, the content of the document at `uri`, and converts what the
     /// parser reported — [`parse_source`] then [`diagnose_source`], for a
@@ -1247,7 +1248,8 @@ mod tests {
                     .map(|(name, value)| ((*name).to_string(), (*value).to_string()))
                     .collect(),
             ),
-            parse_data: parse_data.map(|files| files.iter().cloned().collect()),
+            parse_data: parse_data
+                .map(|files| DeclaredReads::new(files.iter().cloned().collect(), BTreeMap::new())),
             ..ParseSettings::default()
         }
     }

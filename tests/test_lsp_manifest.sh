@@ -50,6 +50,9 @@ check(libraries["//examples/entities:docs"]["entity_schema"] == {"source": "exam
 check(libraries["//examples/jinja:docs"]["jinja"], "the jinja library is not recorded as templated")
 check("examples/shared/parameters.rst" in libraries["//examples:root_docs"]["parse_data"],
       "root_docs' parse_data is not recorded")
+check(set(libraries["//examples:root_docs"]["generated_parse_data"]) ==
+      {"examples/data/generated_harvest.csv", "examples/team_a/generated_note.rst"},
+      "root_docs' generated parse_data is not located")
 check(set(libraries["//examples:root_docs"]["generated_images"]) == {"examples/data/generated_logo.svg"},
       "root_docs' generated image is not located")
 check(manifest["site"]["entity_schema"] == {"source": "examples/entities/entities.toml"},

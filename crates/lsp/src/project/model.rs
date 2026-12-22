@@ -23,6 +23,8 @@ use rinx_parser::{DefaultRole, ParserConfig};
 use rinx_renderer::config::SiteConfig;
 use unicode_normalization::UnicodeNormalization;
 
+use crate::files::DeclaredReads;
+
 use super::conf_facts::ConfFacts;
 use super::declarations::BuildDeclarations;
 use super::exclusion::Exclusion;
@@ -92,8 +94,8 @@ pub struct ParseSettings {
     /// a `/`-rooted path the source root resolves — `needs_import_keys`.
     pub import_keys: BTreeMap<String, String>,
     /// The only files a directive may read, when the build declares them —
-    /// a library's `parse_data`, absolute — and `None` when any file may be.
-    pub parse_data: Option<BTreeSet<PathBuf>>,
+    /// a library's `parse_data` — and `None` when any file may be.
+    pub parse_data: Option<DeclaredReads>,
     /// The names a Jinja template may read, when the document is rendered as
     /// one before it is parsed — a Bazel library's `jinja_context`, given
     /// `jinja = True` — and `None` when it is not: always outside a Bazel

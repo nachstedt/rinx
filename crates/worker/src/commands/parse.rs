@@ -13,6 +13,7 @@ use super::parse_inputs::{
     ParseInputs, default_role_from_args, jinja_from_args, parser_config_from_args,
     splices_from_args,
 };
+use super::relocated_files::RelocatedFiles;
 
 /// Whether the library a document belongs to opted in to diagrams.
 ///
@@ -148,9 +149,10 @@ pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
     // Paths a directive names resolve against the document's own directory,
     // which under Bazel is the sandbox location of the declared source — see
     // `parse_files`.
-    let parse_files = DocumentRelativeFiles::for_document(&input);
+    let relocated = RelocatedFiles::from_args(args, "--parse-file")?;
     let schema = load_entity_schema(args)?;
-    let import_keys = import_keys_from_args(args, &schema);
+    let import_keys = import_keys_from_args(args, &schema, &relocated);
+    let parse_files = DocumentRelativeFiles::for_document(&input, relocated);
     let jinja = jinja_from_args(args)?;
     let default_role = default_role_from_args(args, &schema)?;
     let splices = splices_from_args(args)?;
@@ -198,7 +200,7 @@ mod tests {
     /// A loader rooted at a directory holding no CSV files, for the tests
     /// whose input has no `:file:` option.
     fn no_parse_files() -> DocumentRelativeFiles {
-        DocumentRelativeFiles::for_document("index.rst")
+        DocumentRelativeFiles::for_document("index.rst", RelocatedFiles::default())
     }
 
     #[test]
