@@ -24,16 +24,12 @@ use crate::files::{FileReads, WorkspaceFiles};
 use crate::include_summary::summarize_includes;
 use crate::position::{PositionEncoding, to_lsp_range};
 use crate::project::{Judgement, ParseSettings, Splice, Strictness, undeclared_uses};
+use crate::published_docs::PublishedPage;
 use crate::render::RenderFindings;
 use crate::uri::{file_path, file_uri};
 
 /// What every published diagnostic names as its producer.
 pub(crate) const SOURCE: &str = "rinx";
-
-/// The documentation page listing every diagnostic code, generated from
-/// `DiagnosticCode::ALL` by `rinx diagnostic_codes_rst`. The `latest/` build,
-/// since the server cannot know which published version it matches.
-const CODE_DOCS: &str = "https://nachstedt.github.io/rinx/latest/diagnostics.html";
 
 /// What parsing one open document found, file by file.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -509,13 +505,13 @@ pub(crate) fn to_lsp_diagnostic(
     }
 }
 
-/// Where `code` is documented: its section of [`CODE_DOCS`], whose id is the
-/// one the page's heading — the bare code — gets from [`section_slug`].
+/// Where `code` is documented: its section of the published page, whose id is
+/// the one the page's heading — the bare code — gets from [`section_slug`].
 ///
 /// `None` only if that address were not a URI, which a test rules out for
 /// every code.
 fn code_description(code: DiagnosticCode) -> Option<CodeDescription> {
-    let href = format!("{CODE_DOCS}#{}", section_slug(code.as_str()));
+    let href = PublishedPage::Diagnostics.section_url(&section_slug(code.as_str()));
     href.parse().ok().map(|href| CodeDescription { href })
 }
 
@@ -1524,7 +1520,7 @@ mod tests {
         assert_eq!(
             description.map(|description| description.href.as_str().to_string()),
             Some(
-                "https://nachstedt.github.io/rinx/latest/diagnostics.html#directive-unknown"
+                "https://nachstedt.github.io/rinx/latest/docs/diagnostics.html#directive-unknown"
                     .to_string()
             )
         );
