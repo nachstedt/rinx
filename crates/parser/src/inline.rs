@@ -79,5 +79,5 @@ pub use regexes::role_specs;
 pub use roles::spec::{ExternalPrefix, RoleSpec};
 pub use simple_name::is_simple_reference_name;
 pub(super) use source_map::SourceMap;
-pub(super) use text::parse_inline_text_mapped;
+pub(super) use text::{parse_inline_text_mapped, parse_named_inline_text};
 pub use unknown_role::unsupported_role_names;

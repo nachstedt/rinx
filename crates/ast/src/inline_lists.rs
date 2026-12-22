@@ -134,6 +134,9 @@ macro_rules! inline_list_walker {
                 Directive::GridItem(item) => $walk(& $($m)? item.body, visit),
                 Directive::Glossary { entries, .. } => {
                     for entry in entries {
+                        for term in & $($m)? entry.terms {
+                            visit(& $($m)? term.text);
+                        }
                         $walk(& $($m)? entry.definition, visit);
                     }
                 }
@@ -256,7 +259,10 @@ inline_list_walker!(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{AssetUri, DefinitionListItem, Figure, ImageOptions, inline_plain_text};
+    use crate::{
+        AssetUri, DefinitionListItem, Figure, GlossaryEntry, GlossaryTerm, ImageOptions,
+        inline_plain_text,
+    };
 
     fn text(value: &str) -> Vec<InlineNode> {
         vec![InlineNode::Text(value.to_string())]
@@ -288,22 +294,31 @@ mod tests {
                 block: None,
             },
             Node::directive(Directive::Figure(Box::new(outer))),
+            Node::directive(Directive::Glossary {
+                entries: vec![GlossaryEntry {
+                    terms: vec![GlossaryTerm::unplaced("glossary term")],
+                    definition: vec![Node::paragraph(text("its definition"))],
+                }],
+                sorted: false,
+            }),
         ]
     }
 
-    const EXPECTED: [&str; 6] = [
+    const EXPECTED: [&str; 8] = [
         "title",
         "term",
         "definition",
         "line",
         "outer caption",
         "inner caption",
+        "glossary term",
+        "its definition",
     ];
 
     #[test]
     fn test_for_each_inline_list_reaches_nested_and_directive_inline_content() {
-        // Given a heading, a definition term, a nested line and a figure
-        // caption in a legend
+        // Given a heading, a definition term, a nested line, a figure
+        // caption in a legend and a glossary term
         let nodes = nested_document();
 
         // When

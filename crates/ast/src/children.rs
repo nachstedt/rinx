@@ -19,6 +19,7 @@ use crate::directive::Directive;
 use crate::inline_node::InlineNode;
 use crate::line_block::LineBlockItem;
 use crate::node::Node;
+use crate::table::TableRow;
 
 /// One list a node holds directly — see [`for_each_child`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -41,12 +42,12 @@ pub enum ChildMut<'a> {
 }
 
 /// Declares one child walker, taking its nodes by `&` or, with a trailing
-/// `mut`, by `&mut`. `$child` names the list type passed, and `$iter` and
-/// `$body` the matching iterator and domain-object-body accessor.
+/// `mut`, by `&mut`. `$child` names the list type passed, and `$body` the
+/// matching domain-object-body accessor.
 macro_rules! child_walker {
     (
         $(#[$meta:meta])*
-        $walk:ident, $line_block:ident, $directive:ident, $child:ident, $iter:ident, $body:ident
+        $walk:ident, $line_block:ident, $rows:ident, $directive:ident, $child:ident, $body:ident
         $(, $m:tt)?
     ) => {
         $(#[$meta])*
@@ -78,11 +79,8 @@ macro_rules! child_walker {
                     body_rows,
                     ..
                 } => {
-                    for row in header_rows.$iter().chain(body_rows.$iter()) {
-                        for cell in & $($m)? row.cells {
-                            visit($child::Nodes(& $($m)? cell.content));
-                        }
-                    }
+                    $rows(header_rows, visit);
+                    $rows(body_rows, visit);
                 }
                 Node::BlockQuote {
                     content,
@@ -117,6 +115,15 @@ macro_rules! child_walker {
                 match item {
                     LineBlockItem::Line(inlines) => visit($child::Inline(inlines)),
                     LineBlockItem::Nested(nested) => $line_block(nested, visit),
+                }
+            }
+        }
+
+        /// Passes the content of every cell of `rows` to `visit`.
+        fn $rows<'a>(rows: &'a $($m)? [TableRow], visit: &mut impl FnMut($child<'a>)) {
+            for row in rows {
+                for cell in & $($m)? row.cells {
+                    visit($child::Nodes(& $($m)? cell.content));
                 }
             }
         }
@@ -174,6 +181,9 @@ macro_rules! child_walker {
                 Directive::ButtonLink(button) => visit($child::Inline(& $($m)? button.label)),
                 Directive::Glossary { entries, .. } => {
                     for entry in entries {
+                        for term in & $($m)? entry.terms {
+                            visit($child::Inline(& $($m)? term.text));
+                        }
                         visit($child::Nodes(& $($m)? entry.definition));
                     }
                 }
@@ -181,11 +191,7 @@ macro_rules! child_walker {
                     if let Some(title) = title {
                         visit($child::Inline(title));
                     }
-                    for row in rows {
-                        for cell in & $($m)? row.cells {
-                            visit($child::Nodes(& $($m)? cell.content));
-                        }
-                    }
+                    $rows(rows, visit);
                 }
                 Directive::Table {
                     title,
@@ -196,11 +202,8 @@ macro_rules! child_walker {
                     if let Some(title) = title {
                         visit($child::Inline(title));
                     }
-                    for row in header_rows.$iter().chain(body_rows.$iter()) {
-                        for cell in & $($m)? row.cells {
-                            visit($child::Nodes(& $($m)? cell.content));
-                        }
-                    }
+                    $rows(header_rows, visit);
+                    $rows(body_rows, visit);
                 }
                 Directive::DomainObject { object: body, .. } => {
                     visit($child::Nodes(body.$body()));
@@ -274,9 +277,9 @@ child_walker!(
     /// quote's content applies to its attribution, as it is read.
     for_each_child,
     for_each_line,
+    for_each_cell,
     for_each_directive_child,
     Child,
-    iter,
     body
 );
 
@@ -285,9 +288,9 @@ child_walker!(
     /// rewrite what every container holds in place.
     for_each_child_mut,
     for_each_line_mut,
+    for_each_cell_mut,
     for_each_directive_child_mut,
     ChildMut,
-    iter_mut,
     body_mut,
     mut
 );
@@ -324,6 +327,23 @@ mod tests {
 
         // When / Then — in the order a reader meets them
         assert_eq!(children_of(&node), ["2 nodes", "author"]);
+    }
+
+    #[test]
+    fn test_for_each_child_passes_every_term_of_a_glossary_entry_before_its_definition() {
+        // Given
+        let node = Node::directive(Directive::Glossary {
+            entries: vec![crate::glossary_entry::GlossaryEntry {
+                terms: ["first", "second"]
+                    .map(crate::glossary_entry::GlossaryTerm::unplaced)
+                    .into(),
+                definition: vec![Node::Transition { block: None }],
+            }],
+            sorted: false,
+        });
+
+        // When / Then
+        assert_eq!(children_of(&node), ["first", "second", "1 nodes"]);
     }
 
     #[test]

@@ -372,7 +372,7 @@ fn index_glossary(
     spans: &mut DefinitionSpans<'_>,
 ) {
     for term in entries.iter().flat_map(|entry| &entry.terms) {
-        let name = TargetName::new(&term.text);
+        let name = TargetName::new(&term.name);
         index
             .glossary_terms
             .insert(name.clone(), doc_path.to_string());

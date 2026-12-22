@@ -595,7 +595,7 @@ fn test_parse_bodyless_index_directive_inside_glossary_does_not_swallow_followin
         panic!("Expected Glossary directive, got {:?}", doc.nodes[0]);
     };
     assert_eq!(entries.len(), 1);
-    assert_eq!(entries[0].terms[0].text, "magic method");
+    assert_eq!(entries[0].terms[0].name, "magic method");
     assert_eq!(entries[0].terms.len(), 1);
     // The definition must contain the Index directive AND the paragraph
     // as two separate sibling nodes — not one node with the paragraph's

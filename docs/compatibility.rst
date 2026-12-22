@@ -967,8 +967,9 @@ Standard (``std``)
      - ✅
      -
    * - ``.. glossary::`` and ``:term:``
-     - ✅
-     -
+     - 🔶
+     - - Terms are not listed in the general index, so a term's index key
+         (``term : key``) has no effect.
    * - .. _compatibility-envvar:
 
        ``.. envvar::`` and ``:envvar:``

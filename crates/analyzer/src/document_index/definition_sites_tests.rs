@@ -147,12 +147,12 @@ fn test_analyze_with_sites_records_each_glossary_term() {
             entries: vec![GlossaryEntry {
                 terms: vec![
                     GlossaryTerm {
-                        text: "API".to_string(),
                         block: Some(map.record_block_lines(span_at(3, 6))),
+                        ..GlossaryTerm::unplaced("API")
                     },
                     GlossaryTerm {
-                        text: "Interface".to_string(),
                         block: Some(map.record_block_lines(span_at(4, 12))),
+                        ..GlossaryTerm::unplaced("Interface")
                     },
                 ],
                 definition: vec![],

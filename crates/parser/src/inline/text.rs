@@ -3,7 +3,7 @@
 //! markers off the nodes on the way out.
 
 use regex::Regex;
-use rinx_ast::{Domain, InlineNode, RoleRefusal};
+use rinx_ast::{Domain, InlineNode, RoleRefusal, inline_plain_text};
 
 use super::anchored::{AnchoredPatterns, RoleOpening};
 use super::dispatch::handle_inline_match;
@@ -35,6 +35,40 @@ use crate::context::ParseCtx;
 /// `start`/`end` below are exactly it, and the escape rewrite is deliberately
 /// length-preserving so they still address the original text.
 pub(crate) fn parse_inline_text_mapped(
+    raw_text: &str,
+    default_domain: Domain,
+    map: &SourceMap,
+    ctx: &ParseCtx<'_>,
+) -> Vec<InlineNode> {
+    scan_inline_text(raw_text, default_domain, map, ctx)
+        .into_iter()
+        .map(|node| unescape_node(typeset_node(node)))
+        .collect()
+}
+
+/// [`parse_inline_text_mapped`], also returning the text the nodes hold as it
+/// was written, for a text that names something.
+///
+/// It lacks smart typography, which docutils applies long after Sphinx took
+/// the name: `a -- b` shows a dash and is still named `a -- b`.
+pub(crate) fn parse_named_inline_text(
+    raw_text: &str,
+    default_domain: Domain,
+    map: &SourceMap,
+    ctx: &ParseCtx<'_>,
+) -> (Vec<InlineNode>, String) {
+    let scanned = scan_inline_text(raw_text, default_domain, map, ctx);
+    let written: Vec<InlineNode> = scanned.iter().cloned().map(unescape_node).collect();
+    let shown = scanned
+        .into_iter()
+        .map(|node| unescape_node(typeset_node(node)))
+        .collect();
+    (shown, inline_plain_text(&written))
+}
+
+/// The nodes of [`parse_inline_text_mapped`], their text still holding escape
+/// markers and no smart typography.
+fn scan_inline_text(
     raw_text: &str,
     default_domain: Domain,
     map: &SourceMap,
@@ -84,20 +118,18 @@ pub(crate) fn parse_inline_text_mapped(
             }
         };
         if start > text_start {
-            inlines.push(unescape_node(InlineNode::Text(apply_smart_typography(
-                &paragraph_text[text_start..start],
-            ))));
+            inlines.push(InlineNode::Text(
+                paragraph_text[text_start..start].to_string(),
+            ));
         }
         record_inline_syntax(&paragraph_text[start..end], &node, start, map, ctx);
         let span = map.span(start, end, ctx);
-        inlines.push(unescape_node(node).with_span(span));
+        inlines.push(node.with_span(span));
         text_start = end;
         from = end;
     }
     if text_start < paragraph_text.len() {
-        inlines.push(unescape_node(InlineNode::Text(apply_smart_typography(
-            &paragraph_text[text_start..],
-        ))));
+        inlines.push(InlineNode::Text(paragraph_text[text_start..].to_string()));
     }
     inlines
 }
@@ -244,6 +276,21 @@ struct RoleMatch {
     refusal: Option<RoleRefusal>,
 }
 
+/// Applies smart typography to the text of a node that is prose.
+///
+/// Every other text is code, or a name something else is looked up by.
+fn typeset_node(mut node: InlineNode) -> InlineNode {
+    if let InlineNode::Text(text)
+    | InlineNode::Emphasis(text)
+    | InlineNode::Strong(text)
+    | InlineNode::Script { text, .. }
+    | InlineNode::TitleReference(text) = &mut node
+    {
+        *text = apply_smart_typography(text);
+    }
+    node
+}
+
 /// Strips escape markers from every text field of a node on its way out of
 /// [`parse_inline_text_mapped`].
 ///
@@ -359,6 +406,49 @@ fn unescape_node(mut node: InlineNode) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rinx_ast::ScriptPosition;
+
+    #[test]
+    fn test_typeset_node_typesets_prose_only() {
+        // Given
+        let text = || "1--2".to_string();
+        let script = |text| InlineNode::Script {
+            position: ScriptPosition::Superscript,
+            text,
+            classes: Vec::new(),
+        };
+
+        // When / Then
+        for prose in [
+            InlineNode::Text,
+            InlineNode::Emphasis,
+            InlineNode::Strong,
+            InlineNode::TitleReference,
+            script,
+        ] {
+            assert_eq!(typeset_node(prose(text())), prose("1\u{2013}2".to_string()));
+        }
+        for code in [InlineNode::Literal, InlineNode::Program] {
+            assert_eq!(typeset_node(code(text())), code(text()));
+        }
+    }
+
+    #[test]
+    fn test_parse_named_inline_text_names_what_was_written() {
+        // Given
+        let raw = r"*a* -- **b--c** ``d\`` \*e |f| :ref:`g <h>`";
+
+        // When
+        let (nodes, name) =
+            parse_named_inline_text(raw, Domain::Py, &SourceMap::none(), &ParseCtx::default());
+
+        // Then — markup and escapes gone, typography only in what is shown
+        assert_eq!(name, r"a -- b--c d\ *e f g");
+        assert_eq!(
+            inline_plain_text(&nodes),
+            "a \u{2013} b\u{2013}c d\\ *e f g"
+        );
+    }
 
     #[test]
     fn test_writes_role_looks_for_a_name_before_a_backquote() {

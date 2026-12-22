@@ -7,6 +7,7 @@ use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use crate::headings::Adornment;
 use crate::indent::{common_indent, unindent_body_lines};
+use crate::inline::{SourceMap, parse_named_inline_text};
 use rinx_ast::{Directive, GlossaryTerm, Node};
 
 use super::options::{DirectiveOptions, classify_options, directive_options};
@@ -37,6 +38,28 @@ fn parse_definition_body(
     let dedented = unindent_body_lines(&def_refs);
     let def_ctx = ctx.nested(body_start + definition_start, common_indent(&def_refs));
     parse_blocks(&dedented, adornment_order, diagnostics, &def_ctx)
+}
+
+/// Parses the term `line`, the line `index` of the glossary's body.
+fn parse_term(line: &str, index: usize, ctx: &ParseCtx<'_>) -> GlossaryTerm {
+    let written = without_index_key(line);
+    let map = SourceMap::single_line(written, index, 0);
+    let (text, name) = parse_named_inline_text(written, ctx.default_domain, &map, ctx);
+    GlossaryTerm {
+        name,
+        text,
+        block: ctx.record_block_lines(ctx.line_span(index, line.trim_end())),
+    }
+}
+
+/// `line` up to the ` : ` its index key follows, as Sphinx splits it: before
+/// markup is read, so one inside a literal counts too. The key only says
+/// which letter of the general index a term is filed under, where this build
+/// lists no terms.
+fn without_index_key(line: &str) -> &str {
+    let line = line.trim_end();
+    line.split_once(" : ")
+        .map_or(line, |(term, _)| term.trim_end())
 }
 
 directive_options! {
@@ -148,10 +171,7 @@ pub(super) fn parse_glossary(
                 definition_lines.clear();
                 in_definition = false;
             }
-            current_terms.push(GlossaryTerm {
-                text: line.trim().to_string(),
-                block: ctx.record_block_lines(ctx.line_span(body_start + offset, line.trim_end())),
-            });
+            current_terms.push(parse_term(line, body_start + offset, ctx));
         }
     }
 
@@ -171,30 +191,13 @@ pub(super) fn parse_glossary(
         });
     }
 
-    // Sort alphabetically by the first term (case-insensitive) if :sorted: was set.
-    if sorted {
-        entries.sort_by(|a, b| {
-            let a_key = a
-                .terms
-                .first()
-                .map(|term| term.text.to_lowercase())
-                .unwrap_or_default();
-            let b_key = b
-                .terms
-                .first()
-                .map(|term| term.text.to_lowercase())
-                .unwrap_or_default();
-            a_key.cmp(&b_key)
-        });
-    }
-
     Directive::Glossary { entries, sorted }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::Domain;
+    use rinx_ast::{Domain, InlineNode};
 
     #[test]
     fn test_parse_glossary_parses_a_single_term_and_definition() {
@@ -221,7 +224,7 @@ mod tests {
             let terms: Vec<&str> = entries[0]
                 .terms
                 .iter()
-                .map(|term| term.text.as_str())
+                .map(|term| term.name.as_str())
                 .collect();
             assert_eq!(terms, ["term"]);
             assert!(!sorted);
@@ -251,7 +254,7 @@ mod tests {
             .flat_map(|entry| &entry.terms)
             .map(|term| {
                 (
-                    term.text.as_str(),
+                    term.name.as_str(),
                     term.block.and_then(|id| map.block_lines(id)),
                 )
             })
@@ -268,6 +271,37 @@ mod tests {
                 ("API", at(5, 7)),
                 ("interface", at(6, 13)),
                 ("ABI", at(9, 7))
+            ]
+        );
+    }
+
+    #[test]
+    fn test_without_index_key_ends_the_term_at_a_colon_between_blanks() {
+        // Given / When / Then
+        for (line, term) in [
+            ("term", "term"),
+            ("term : t", "term"),
+            ("term  :  t : u", "term"),
+            ("term :", "term :"),
+            ("a: b", "a: b"),
+            ("std::x :y", "std::x :y"),
+        ] {
+            assert_eq!(without_index_key(line), term, "{line:?}");
+        }
+    }
+
+    #[test]
+    fn test_parse_term_keeps_the_markup_beside_the_name() {
+        // Given / When
+        let term = parse_term("*big* a -- b : key", 0, &ParseCtx::default());
+
+        // Then
+        assert_eq!(term.name, "big a -- b");
+        assert_eq!(
+            term.text,
+            [
+                InlineNode::Emphasis("big".to_string()),
+                InlineNode::Text(" a \u{2013} b".to_string()),
             ]
         );
     }

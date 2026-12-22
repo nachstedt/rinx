@@ -1,6 +1,9 @@
 use serde::{Deserialize, Serialize};
 
+use unicode_normalization::UnicodeNormalization;
+
 use crate::block_id::BlockId;
+use crate::inline_node::{InlineNode, inline_plain_text};
 use crate::node::Node;
 
 /// A single entry in a `.. glossary::` directive.
@@ -15,11 +18,41 @@ pub struct GlossaryEntry {
     pub definition: Vec<Node>,
 }
 
+impl GlossaryEntry {
+    /// What `:sorted:` orders the entries by: the first term as shown,
+    /// lowercased and decomposed, so an accented letter follows its base.
+    ///
+    /// Sphinx sorts before smart typography, so its dashes and ellipses are
+    /// spelled out again: `a -- b` precedes `a b`, though a dash follows
+    /// every letter.
+    #[must_use]
+    pub fn sort_key(&self) -> String {
+        let shown = self
+            .terms
+            .first()
+            .map(|term| inline_plain_text(&term.text))
+            .unwrap_or_default();
+        shown
+            .replace('\u{2014}', "---")
+            .replace('\u{2013}', "--")
+            .replace('\u{2026}', "...")
+            .to_lowercase()
+            .nfd()
+            .collect()
+    }
+}
+
 /// One term of a [`GlossaryEntry`], with the line it was written on.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GlossaryTerm {
-    /// The term as written, classifier and index key already stripped.
-    pub text: String,
+    /// What the term is called: its text without markup, by which `:term:`
+    /// finds it and from which its anchor is made.
+    ///
+    /// Not derivable from [`Self::text`], since Sphinx takes it before
+    /// substitutions and smart typography: `|name|` is called `name`.
+    pub name: String,
+    /// The term as shown, its index key (`term : key`) stripped.
+    pub text: Vec<InlineNode>,
     /// The term's line, which a `:term:` reference's definition is, as the
     /// parse's source map records it (`docs/decisions/045-definition-spans.md`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -30,9 +63,11 @@ impl GlossaryTerm {
     /// A term written nowhere in particular — a fixture's, or one whose
     /// position is not known.
     #[must_use]
-    pub fn unplaced(text: impl Into<String>) -> Self {
+    pub fn unplaced(name: impl Into<String>) -> Self {
+        let name = name.into();
         Self {
-            text: text.into(),
+            text: vec![InlineNode::Text(name.clone())],
+            name,
             block: None,
         }
     }
@@ -63,7 +98,28 @@ pub fn term_id(term: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::inline_node::InlineNode;
+
+    #[test]
+    fn test_sort_key_folds_the_first_term_as_shown() {
+        // Given
+        let entry = GlossaryEntry {
+            terms: vec![
+                GlossaryTerm {
+                    name: "x".to_string(),
+                    text: vec![
+                        InlineNode::Emphasis("É".to_string()),
+                        InlineNode::Text(" \u{2013} B\u{2026}".to_string()),
+                    ],
+                    block: None,
+                },
+                GlossaryTerm::unplaced("a"),
+            ],
+            definition: vec![],
+        };
+
+        // When / Then
+        assert_eq!(entry.sort_key(), "e\u{301} -- b...");
+    }
 
     #[test]
     fn test_term_id_single_word() {

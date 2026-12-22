@@ -157,7 +157,7 @@ fn term_spellings(document: &Document) -> BTreeMap<TargetName, String> {
         } = node
         {
             for term in entries.iter().flat_map(|entry| &entry.terms) {
-                spellings.insert(TargetName::new(&term.text), term.text.clone());
+                spellings.insert(TargetName::new(&term.name), term.name.clone());
             }
         }
     });
@@ -195,7 +195,7 @@ Guide
 
 .. glossary::
 
-   Build
+   *Build*
       What rinx does.
 
 .. py:class:: pkg.Greeter
@@ -210,7 +210,8 @@ Guide
         let mut symbols = symbols_of(text);
         symbols.sort_by(|(a, _), (b, _)| a.cmp(b));
 
-        // Then — a term and a domain object as their definitions spelled them
+        // Then — a term and a domain object as their definitions spelled them,
+        // the term without its markup
         assert_eq!(
             symbols,
             [

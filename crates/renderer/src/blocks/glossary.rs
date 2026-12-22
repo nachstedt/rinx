@@ -3,24 +3,35 @@
 use std::fmt::Write as _;
 
 use crate::RenderCtx;
+use crate::inline::render_inlines;
 
-/// Renders a `glossary` directive as a definition list (`<dl>`).
+/// Renders a `glossary` directive as a definition list (`<dl>`), in the order
+/// of the terms when `sorted`.
+///
+/// The parser keeps the written order, by which anonymous references are
+/// paired with their targets.
 pub(super) fn render_glossary(
     html: &mut String,
     entries: &[rinx_ast::GlossaryEntry],
+    sorted: bool,
     ctx: &mut RenderCtx<'_>,
 ) {
+    let mut entries: Vec<_> = entries.iter().collect();
+    if sorted {
+        entries.sort_by_cached_key(|entry| entry.sort_key());
+    }
     let _ = writeln!(html, "<dl class=\"glossary\">");
     for entry in entries {
         for term in &entry.terms {
-            let term_escaped = html_escape::encode_text(&term.text);
-            let id = rinx_ast::term_id(&term.text);
+            let id = rinx_ast::term_id(&term.name);
             if ctx.claim_anchor_id(&id) {
                 let id_attr = html_escape::encode_double_quoted_attribute(&id);
-                let _ = writeln!(html, "  <dt id=\"{id_attr}\">{term_escaped}</dt>");
+                let _ = write!(html, "  <dt id=\"{id_attr}\">");
             } else {
-                let _ = writeln!(html, "  <dt>{term_escaped}</dt>");
+                let _ = write!(html, "  <dt>");
             }
+            render_inlines(html, &term.text, ctx);
+            let _ = writeln!(html, "</dt>");
         }
         let _ = write!(html, "  <dd>");
         super::render_nodes(html, &entry.definition, ctx);
@@ -120,6 +131,31 @@ mod tests {
         assert!(result.contains("<dt id=\"term-term-1\">term 1</dt>"));
         assert!(result.contains("<dt id=\"term-term-2\">term 2</dt>"));
         assert_eq!(result.matches("<dd>").count(), 1);
+    }
+    #[test]
+    fn test_render_glossary_sorts_the_entries_only_when_asked() {
+        // Given
+        let entries: Vec<rinx_ast::GlossaryEntry> = ["b", "Ab", "aa"]
+            .map(|name| rinx_ast::GlossaryEntry {
+                terms: vec![rinx_ast::GlossaryTerm::unplaced(name)],
+                definition: vec![],
+            })
+            .into();
+        let order = |sorted| {
+            let directive = Directive::Glossary {
+                entries: entries.clone(),
+                sorted,
+            };
+            let doc = Document::new("g.rst".to_string(), vec![Node::directive(directive)]);
+            let html = render_doc(&doc);
+            let mut names = ["b", "Ab", "aa"];
+            names.sort_by_key(|name| html.find(&format!(">{name}</dt>")).unwrap());
+            names
+        };
+
+        // When / Then
+        assert_eq!(order(false), ["b", "Ab", "aa"]);
+        assert_eq!(order(true), ["aa", "Ab", "b"]);
     }
     #[test]
     fn test_render_glossary_escapes_html_in_terms() {
