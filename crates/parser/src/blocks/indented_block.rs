@@ -11,7 +11,7 @@ use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::headings::Adornment;
 use crate::indent::{common_indent, indent_width, strip_indent};
-use rinx_ast::{Diagnostic, DiagnosticCode, Node};
+use rinx_ast::{Diagnostic, DiagnosticCode, Node, Span};
 
 use super::parse_blocks;
 
@@ -154,20 +154,65 @@ pub(super) fn report_missing_blank_line(
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) {
-    let last = end - 1;
-    if end < lines.len() && !lines[last].trim().is_empty() {
-        diagnostics.push(Diagnostic::at(
+    if ends_without_blank_line(lines, end) {
+        // The last line consumed: the unindent is what follows it.
+        let last = end - 1;
+        diagnostics.push(missing_blank_line(
             code,
-            format!("{construct} ends without a blank line; unexpected unindent."),
-            // The last line consumed: the unindent is what follows it.
+            construct,
             ctx.line_span(last, lines[last]),
         ));
     }
 }
 
+/// Whether text follows directly on a block ending before `lines[end]`, which
+/// takes at least one line.
+pub(super) fn ends_without_blank_line(lines: &[&str], end: usize) -> bool {
+    let is_written = |at: usize| lines.get(at).is_some_and(|line| !line.trim().is_empty());
+    is_written(end - 1) && is_written(end)
+}
+
+/// docutils' warning that a `construct` ends without a blank line, at `span`.
+pub(super) fn missing_blank_line(
+    code: DiagnosticCode,
+    construct: &str,
+    span: Option<Span>,
+) -> Diagnostic {
+    Diagnostic::at(
+        code,
+        format!("{construct} ends without a blank line; unexpected unindent."),
+        span,
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_ends_without_blank_line_needs_text_on_both_sides() {
+        // Given / When / Then
+        assert!(ends_without_blank_line(&["  a", "b"], 1));
+        assert!(!ends_without_blank_line(&["  a", ""], 1));
+        assert!(!ends_without_blank_line(&["", "b"], 1));
+        assert!(!ends_without_blank_line(&["  a"], 1));
+    }
+
+    #[test]
+    fn test_missing_blank_line_names_the_construct() {
+        // Given / When
+        let diagnostic = missing_blank_line(
+            DiagnosticCode::LiteralBlockNoBlankLine,
+            "Literal block",
+            None,
+        );
+
+        // Then
+        assert_eq!(
+            diagnostic.message,
+            "Literal block ends without a blank line; unexpected unindent."
+        );
+    }
 
     #[test]
     fn test_starting_at_dedents_by_the_least_indented_line() {

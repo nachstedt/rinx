@@ -13,7 +13,11 @@ incompatible ways.
 
 - `list.bullet-no-blank-line`, `list.option-no-blank-line` and
   `list.definition-no-blank-line` warn when a bullet, option or definition
-  list ends without a blank line, as docutils does.
+  list ends without a blank line, as docutils does;
+  `explicit-markup.no-blank-line` and `literal-block.no-blank-line` do so for
+  a directive, comment or target and for a literal block.
+- `paragraph.unexpected-indentation` warns when an indented line directly
+  follows the second or a later line of a paragraph.
 - Quoted literal blocks: unindented lines after a `::` that all start with
   the same punctuation character, such as `>`, are a literal block, as in
   docutils.
@@ -54,6 +58,14 @@ incompatible ways.
 
 ### Fixed
 
+- An indented line directly below a paragraph's second or later line ends the
+  paragraph, as in docutils: it is read as a block quote, with any list or
+  directive in it, or as the literal block a `::` introduces. It used to be
+  joined to the paragraph.
+- The text after the version of a `.. versionchanged::` and its siblings is
+  always one paragraph, as in Sphinx. Lines of it indented unevenly were read
+  as a definition list, and it was lost when the version stood on the line
+  below the marker.
 - An indented block whose first line is indented further than a later one is
   read whole, dedented by its least indented line, as in docutils: a literal
   block, definition, block quote, glossary definition, entity section, or the

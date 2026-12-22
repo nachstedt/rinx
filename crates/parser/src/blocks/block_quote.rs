@@ -441,9 +441,8 @@ mod tests {
     fn test_try_parse_block_quote_treats_inconsistent_attribution_lines_as_plain_content() {
         // Given — the two continuation lines' indents (0, then 3) don't
         // match each other, so this isn't a valid attribution shape and
-        // every line stays ordinary quote content, re-joined by the
-        // recursive parse into one paragraph exactly as it would be without
-        // any attribution-like marker at all.
+        // every line stays ordinary quote content, whose last line is
+        // indented without a blank line before it.
         let lines = [
             "    Quoted text.",
             "",
@@ -453,7 +452,7 @@ mod tests {
         ];
 
         // When
-        let (_, nodes, _) = parse(&lines);
+        let (_, nodes, diagnostics) = parse(&lines);
 
         // Then
         let Node::BlockQuote {
@@ -465,7 +464,18 @@ mod tests {
             panic!("expected a block quote");
         };
         assert_eq!(attribution, &None);
-        assert_eq!(content.len(), 2);
+        assert!(matches!(
+            content[..],
+            [
+                Node::Paragraph { .. },
+                Node::Paragraph { .. },
+                Node::BlockQuote { .. }
+            ]
+        ));
+        assert_eq!(
+            diagnostics[0].code,
+            DiagnosticCode::ParagraphUnexpectedIndentation
+        );
     }
 
     #[test]

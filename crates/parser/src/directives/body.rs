@@ -141,6 +141,16 @@ impl<'t> MarkerText<'t> {
         }
     }
 
+    /// The text from its first written character on.
+    pub(in crate::directives) fn trim_start(&self) -> Self {
+        let text = self.text.trim_start();
+        let leading = &self.text[..self.text.len() - text.len()];
+        Self {
+            text,
+            column: self.column + leading.chars().count(),
+        }
+    }
+
     /// Splits off the first whitespace-delimited word, returning it and the
     /// text after it — how a version change separates its version from the
     /// explanation Sphinx lets follow it on the same line.
@@ -150,11 +160,11 @@ impl<'t> MarkerText<'t> {
             .find(char::is_whitespace)
             .unwrap_or(self.text.len());
         let (word, rest) = self.text.split_at(word_end);
-        let leading = rest.len() - rest.trim_start().len();
         let rest = Self {
-            text: rest.trim_start(),
-            column: self.column + self.text[..word_end + leading].chars().count(),
-        };
+            text: rest,
+            column: self.column + word.chars().count(),
+        }
+        .trim_start();
         (word, rest)
     }
 }
@@ -208,6 +218,24 @@ pub(super) fn join_body_lines(body_lines: &[&str]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_marker_text_trim_start_moves_its_column() {
+        // Given
+        let text = MarkerText {
+            text: "  é a",
+            column: 3,
+        };
+
+        // When / Then
+        assert_eq!(
+            text.trim_start(),
+            MarkerText {
+                text: "é a",
+                column: 5
+            }
+        );
+    }
 
     // --- join_body_lines unit tests ---
 

@@ -1,11 +1,12 @@
 //! `.. versionadded::`, `.. versionchanged::` and `.. deprecated::`.
 
 use crate::diagnostics::Diagnostics;
-use crate::directives::body::{DirectiveContent, MarkerText};
+use crate::directives::body::MarkerText;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
 use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
 use crate::headings::Adornment;
-use rinx_ast::{Directive, VersionChangeKind};
+use crate::inline::{SourceMap, parse_inline_text_mapped};
+use rinx_ast::{Directive, Node, VersionChangeKind};
 
 /// This directive's entry in the table of directives this build implements.
 pub(in crate::directives) const VERSION_CHANGE_SPEC: DirectiveSpec = DirectiveSpec {
@@ -23,11 +24,11 @@ pub(in crate::directives) const VERSION_CHANGE_SPEC: DirectiveSpec = DirectiveSp
 };
 
 /// Interprets a version change: the first word after the `::` is the version,
-/// and only the rest — Sphinx's optional second argument — is content.
+/// and the rest of the argument Sphinx's optional second one, the explanation.
 pub(in crate::directives) fn interpret_version_change(
     input: &DirectiveInvocation<'_, '_>,
     state: &mut ParseState<'_>,
-) -> Vec<rinx_ast::Node> {
+) -> Vec<Node> {
     let Ok(kind) = input.name.parse::<rinx_ast::VersionChangeKind>() else {
         return unknown(input, state);
     };
@@ -39,11 +40,11 @@ pub(in crate::directives) fn interpret_version_change(
     ))
 }
 
-/// Parses a version change whose marker line named `version`, with the rest of
-/// that line, if any, already the first line of `content`.
+/// Parses a version change: its version, its explanation as a paragraph, and
+/// its content.
 ///
 /// Reads no options, as Sphinx declares none: a field-looking line here is
-/// content.
+/// part of the explanation.
 pub(super) fn parse_version_change(
     kind: VersionChangeKind,
     invocation: &DirectiveInvocation<'_, '_>,
@@ -55,43 +56,64 @@ pub(super) fn parse_version_change(
         "" => "unknown".to_string(),
         version => version.to_string(),
     };
+    let mut body = Vec::from_iter(parse_explanation(invocation));
+    body.extend(invocation.content().parse(adornment_order, diagnostics));
     Directive::VersionChange {
         kind,
         version,
-        body: explanation_and_content(invocation).parse(adornment_order, diagnostics),
+        body,
     }
 }
 
 /// The version change's second argument — the explanation Sphinx lets follow
-/// the version — and its content, as one positioned slice.
+/// the version — as the paragraph Sphinx makes of it, or `None` when only the
+/// version was written.
 ///
-/// Sphinx parses the explanation as a paragraph of its own above the content,
-/// and the explanation is the rest of the argument block, so it is exactly
-/// the block's lines with the version cut off the first: that keeps every
-/// line where it was written, the version's line included.
-fn explanation_and_content<'c>(invocation: &DirectiveInvocation<'_, 'c>) -> DirectiveContent<'c> {
-    let marker_text = invocation.lines.first().map_or("", String::as_str);
-    if marker_text.is_empty() {
-        return invocation.content();
+/// An argument is text, never a block, so a line of it may be indented further
+/// than the others, or start like a list item, without ending the paragraph.
+fn parse_explanation(invocation: &DirectiveInvocation<'_, '_>) -> Option<Node> {
+    let ctx = &invocation.ctx;
+    let mut text = String::new();
+    let mut map = SourceMap::none();
+    let mut first_line = None;
+    for index in invocation.argument_lines.clone() {
+        let line = MarkerText {
+            text: invocation.lines[index].trim_end(),
+            column: 0,
+        };
+        let written = if index == invocation.argument_lines.start {
+            line.split_first_word().1
+        } else {
+            line.trim_start()
+        };
+        if written.text.is_empty() {
+            continue;
+        }
+        first_line.get_or_insert((index, written.column));
+        if !text.is_empty() {
+            text.push('\n');
+        }
+        map.push(text.len(), written.text, index, written.column);
+        text.push_str(written.text);
     }
-    let (_, explanation) = MarkerText {
-        text: marker_text,
-        column: 0,
-    }
-    .split_first_word();
-    let mut lines = invocation.lines.clone();
-    lines[0] = explanation.text.to_string();
-    DirectiveContent {
-        lines,
-        ctx: invocation.ctx.hanging(0, explanation.column, 0),
-    }
+    let (first, column) = first_line?;
+    let last = invocation.argument_lines.end - 1;
+    let width = invocation.lines[last].trim_end().chars().count();
+    let extent = ctx
+        .position(first, column)
+        .zip(ctx.position(last, width))
+        .map(|(start, end)| start.to(end));
+    Some(Node::Paragraph {
+        content: parse_inline_text_mapped(&text, ctx.default_domain, &map, ctx),
+        block: ctx.record_block_lines(extent),
+    })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::parse_document;
-    use rinx_ast::{InlineNode, Node};
+    use rinx_ast::InlineNode;
 
     fn only_version_change(input: &str) -> (VersionChangeKind, String, Vec<Node>) {
         let doc = parse_document("test.rst", input);
@@ -221,5 +243,73 @@ mod tests {
 
         // Then
         assert_eq!(body.len(), 1);
+    }
+    #[test]
+    fn test_parse_version_change_keeps_an_indented_explanation_line_in_the_paragraph() {
+        // Given — an argument's lines, with the version on the marker line or
+        // below it, and lines that would start or end a block anywhere else
+        for (input, text) in [
+            (
+                ".. versionchanged:: 3.4\n   One.\n   Two\n     lines.\n",
+                "One.\nTwo\nlines.",
+            ),
+            (
+                ".. versionchanged:: 3.4 One\n   two\n     lines.\n",
+                "One\ntwo\nlines.",
+            ),
+            (
+                ".. versionchanged::\n   3.4 One\n     line.\n",
+                "One\nline.",
+            ),
+            (
+                ".. versionchanged:: 3.4\n   One\n     line.\n",
+                "One\nline.",
+            ),
+            (".. versionchanged:: 3.4\n   - One.\n", "- One."),
+        ] {
+            // When
+            let doc = parse_document("test.rst", input);
+            let (_, version, body) = only_version_change(input);
+
+            // Then
+            assert_eq!(version, "3.4", "for {input:?}");
+            assert_eq!(
+                body,
+                [Node::paragraph(vec![InlineNode::Text(text.to_string())])],
+                "for {input:?}"
+            );
+            assert_eq!(doc.diagnostics, [], "for {input:?}");
+        }
+    }
+
+    #[test]
+    fn test_parse_version_change_places_its_explanation_where_it_was_written() {
+        // Given
+        for (input, start, end) in [
+            (
+                ".. versionadded:: 3.1 Some\n   text\n\n   Body.",
+                (1, 23),
+                (2, 8),
+            ),
+            (".. versionadded:: 3.1\n   Some text", (2, 4), (2, 13)),
+        ] {
+            // When
+            let (doc, map) = crate::parse_placed("test.rst", input);
+
+            // Then
+            let Node::Directive {
+                directive: Directive::VersionChange { body, .. },
+                ..
+            } = &doc.nodes[0]
+            else {
+                panic!("expected a version change, found {:?}", doc.nodes);
+            };
+            let span = body[0]
+                .block()
+                .and_then(|id| map.block_lines(id))
+                .expect("the paragraph records its lines");
+            assert_eq!((span.start.line, span.start.column), start, "for {input:?}");
+            assert_eq!((span.end.line, span.end.column), end, "for {input:?}");
+        }
     }
 }
