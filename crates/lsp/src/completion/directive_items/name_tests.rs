@@ -17,6 +17,9 @@ fn test_name_items_offer_every_directive_by_each_spelling() {
         "py:function",
         "c:function",
         "option",
+        "std:option",
+        "glossary",
+        "std:glossary",
         "currentmodule",
         "c:namespace",
         "req",
@@ -27,12 +30,11 @@ fn test_name_items_offer_every_directive_by_each_spelling() {
             "no `{expected}`"
         );
     }
-    assert_eq!(
-        labels.iter().filter(|label| *label == "function").count(),
-        1
-    );
+    for once in ["function", "option", "glossary"] {
+        assert_eq!(labels.iter().filter(|label| *label == once).count(), 1);
+    }
     assert!(!labels.iter().any(|label| label == "namespace"));
-    assert!(!labels.iter().any(|label| label == "std:option"));
+    assert!(!labels.iter().any(|label| label == "std:toctree"));
 }
 
 #[test]

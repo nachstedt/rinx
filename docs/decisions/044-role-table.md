@@ -68,5 +68,3 @@ checks both directions against the handlers.
 - Roles a schema declares or a document defines with `.. role::` have no
   spec: a schema or a document says what they are, and completion reads them
   from there (roadmap #26).
-- `:std:ref:`, `:std:term:` and `:std:option:`, which Sphinx accepts, are not
-  spellings here; adding `Domain::Std` to their specs would make them so.

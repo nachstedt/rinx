@@ -29,6 +29,8 @@ use super::vocabulary::DirectiveSpec;
 pub(crate) struct RegisteredDirective {
     /// Its names and purpose.
     pub(crate) spec: &'static DirectiveSpec<'static>,
+    /// The domain its names may also be qualified with, if it is of one.
+    domain: Option<Domain>,
     /// Turns its invocation into nodes.
     pub(crate) interpret: Interpret,
 }
@@ -36,9 +38,37 @@ pub(crate) struct RegisteredDirective {
 /// The signature every directive's `interpret_*` shares.
 pub(crate) type Interpret = fn(&DirectiveInvocation<'_, '_>, &mut ParseState<'_>) -> Vec<Node>;
 
-/// The [`RegisteredDirective`] pairing `spec` with `interpret`.
+/// The [`RegisteredDirective`] pairing `spec` with `interpret`, of no domain.
 const fn entry(spec: &'static DirectiveSpec<'static>, interpret: Interpret) -> RegisteredDirective {
-    RegisteredDirective { spec, interpret }
+    RegisteredDirective {
+        spec,
+        domain: None,
+        interpret,
+    }
+}
+
+/// The [`RegisteredDirective`] pairing `spec` with `interpret`, of the `std`
+/// domain: read bare whatever the default domain, and as `std:name`.
+const fn std_entry(
+    spec: &'static DirectiveSpec<'static>,
+    interpret: Interpret,
+) -> RegisteredDirective {
+    RegisteredDirective {
+        spec,
+        domain: Some(Domain::Std),
+        interpret,
+    }
+}
+
+impl RegisteredDirective {
+    /// Whether it is written as `name`, bare or qualified with its domain.
+    fn is_written_as(&self, name: &str) -> bool {
+        let bare_name = match (name.split_once(':'), self.domain) {
+            (Some((prefix, bare_name)), Some(domain)) if prefix == domain.as_str() => bare_name,
+            _ => name,
+        };
+        self.spec.names.contains(&bare_name)
+    }
 }
 
 /// Every directive this build implements.
@@ -94,7 +124,7 @@ const DIRECTIVES: &[RegisteredDirective] = &[
     // `.. highlight::`.
     entry(&code_block::HIGHLIGHT_SPEC, code_block::interpret_highlight),
     // `.. glossary::`.
-    entry(&glossary::SPEC, glossary::interpret_glossary),
+    std_entry(&glossary::SPEC, glossary::interpret_glossary),
     // `.. list-table::`.
     entry(
         &data_table::LIST_TABLE_SPEC,
@@ -150,20 +180,26 @@ const DIRECTIVES: &[RegisteredDirective] = &[
     entry(&uml::TEMPLATED_SPEC, uml::interpret_uml),
 ];
 
-/// Every directive this build implements whose names are fixed, in the
-/// registry's order.
+/// Every directive of no domain this build implements, in the registry's
+/// order: written by its bare names alone.
 pub fn directive_specs() -> impl Iterator<Item = &'static DirectiveSpec<'static>> {
-    DIRECTIVES.iter().map(|directive| directive.spec)
+    DIRECTIVES
+        .iter()
+        .filter(|directive| directive.domain.is_none())
+        .map(|directive| directive.spec)
 }
 
-/// Every directive whose name is resolved against the default domain — the
-/// domain objects, then the scope directives — with the domain its names are
-/// qualified in: `None` for a `std` one, written bare whatever the default
-/// domain (`.. option::`), else written bare in that domain and qualified in
-/// any other (`.. function::`, `.. py:function::`).
-pub fn domain_directive_specs()
--> impl Iterator<Item = (Option<Domain>, &'static DirectiveSpec<'static>)> {
-    object_directive_specs().chain(scope_directive_specs())
+/// Every directive of a domain — the domain objects, the scope directives,
+/// then the registry's — with that domain. Its names may always be qualified
+/// with it (`.. py:function::`, `.. std:option::`), and are written bare where
+/// it is the default domain, or anywhere when it is `std`.
+pub fn domain_directive_specs() -> impl Iterator<Item = (Domain, &'static DirectiveSpec<'static>)> {
+    let registered = DIRECTIVES
+        .iter()
+        .filter_map(|directive| directive.domain.map(|domain| (domain, directive.spec)));
+    object_directive_specs()
+        .chain(scope_directive_specs())
+        .chain(registered)
 }
 
 /// The directive written as `name`, or `None` when no entry of the table
@@ -172,7 +208,7 @@ pub fn domain_directive_specs()
 pub(crate) fn registered_directive(name: &str) -> Option<&'static RegisteredDirective> {
     DIRECTIVES
         .iter()
-        .find(|directive| directive.spec.names.contains(&name))
+        .find(|directive| directive.is_written_as(name))
 }
 
 /// The spec of the directive written as `name` where `default_domain` is the
@@ -528,17 +564,18 @@ mod tests {
     }
 
     #[test]
-    fn test_domain_directive_specs_list_the_objects_then_the_scope_directives() {
+    fn test_domain_directive_specs_list_the_objects_the_scope_directives_and_the_glossary() {
         // Given / When
-        let specs: Vec<(Option<Domain>, &str)> = domain_directive_specs()
+        let specs: Vec<(Domain, &str)> = domain_directive_specs()
             .map(|(domain, spec)| (domain, spec.names[0]))
             .collect();
 
         // Then
-        assert_eq!(specs.first(), Some(&(None, "option")));
-        assert!(specs.contains(&(Some(Domain::Py), "function")));
-        assert!(specs.contains(&(Some(Domain::C), "function")));
-        assert_eq!(specs.last(), Some(&(Some(Domain::C), "namespace-pop")));
+        assert_eq!(specs.first(), Some(&(Domain::Std, "option")));
+        assert!(specs.contains(&(Domain::Py, "function")));
+        assert!(specs.contains(&(Domain::C, "function")));
+        assert!(specs.contains(&(Domain::C, "namespace-pop")));
+        assert_eq!(specs.last(), Some(&(Domain::Std, "glossary")));
     }
 
     #[test]
@@ -587,6 +624,32 @@ mod tests {
             directive_spec("needtable", Domain::C).map(|spec| spec.names),
             Some(entity_table::SPEC.names)
         );
+    }
+
+    #[test]
+    fn test_directive_spec_reads_a_std_directive_bare_or_qualified_with_std() {
+        // Given — every directive of Sphinx's `StandardDomain` this build has
+        for name in ["option", "cmdoption", "program", "glossary"] {
+            for default_domain in [Domain::Py, Domain::C] {
+                // When
+                let bare = directive_spec(name, default_domain).map(|spec| spec.names);
+                let qualified =
+                    directive_spec(&format!("std:{name}"), default_domain).map(|spec| spec.names);
+
+                // Then
+                assert!(bare.is_some(), "`{name}`");
+                assert_eq!(qualified, bare, "`std:{name}`");
+            }
+            assert!(directive_spec(&format!("c:{name}"), Domain::C).is_none());
+        }
+    }
+
+    #[test]
+    fn test_directive_spec_answers_nothing_for_a_domainless_directive_qualified() {
+        // Given / When / Then — Sphinx registers these outside every domain
+        for name in ["std:toctree", "std:index", "std:note", "std:code-block"] {
+            assert!(directive_spec(name, Domain::Py).is_none(), "`{name}`");
+        }
     }
 
     #[test]

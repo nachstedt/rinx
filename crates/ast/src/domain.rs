@@ -11,11 +11,9 @@ pub enum Domain {
     Py,
     C,
     /// The "standard" domain: constructs with no language affiliation (e.g.
-    /// `.. option::`/`:option:`). Unlike `Py`/`C`, std-domain directives and
-    /// roles are recognized unconditionally by the parser, independent of a
-    /// library's `default_domain` attribute — this variant exists only so
-    /// `ObjectType`'s `domain:objtype` keys and (de)serialization stay
-    /// uniform across all three domains, not to gate dispatch.
+    /// `.. option::`/`:option:`). Unlike `Py`/`C`, its directives and roles
+    /// are read bare whatever a library's `default_domain` attribute says,
+    /// as well as qualified (`.. std:option::`).
     Std,
 }
 

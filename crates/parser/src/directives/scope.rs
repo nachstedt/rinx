@@ -121,42 +121,34 @@ const NAMESPACE_POP_SPEC: DirectiveSpec = scope_spec(
     Arguments::NONE,
 );
 
-/// Every scope directive: the domain its name is qualified in — `None` for
-/// `.. program::`, which is `std`-domain and bypasses `default_domain`
-/// entirely, exactly like `.. option::`/`.. cmdoption::` (see
-/// `resolve_domain_object_type`) — and what it moves, spelled by its spec.
-const SCOPE_DIRECTIVES: &[(Option<Domain>, ScopeDirective)] = &[
-    (None, ScopeDirective::Program),
-    (Some(Domain::Py), ScopeDirective::CurrentModule),
-    (Some(Domain::C), ScopeDirective::Namespace),
-    (Some(Domain::C), ScopeDirective::NamespacePush),
-    (Some(Domain::C), ScopeDirective::NamespacePop),
+/// Every scope directive: the domain its name is qualified in, and what it
+/// moves, spelled by its spec.
+const SCOPE_DIRECTIVES: &[(Domain, ScopeDirective)] = &[
+    (Domain::Std, ScopeDirective::Program),
+    (Domain::Py, ScopeDirective::CurrentModule),
+    (Domain::C, ScopeDirective::Namespace),
+    (Domain::C, ScopeDirective::NamespacePush),
+    (Domain::C, ScopeDirective::NamespacePop),
 ];
 
-/// Which scope directive `name` spells under `default_domain`: an unqualified
-/// row by its name alone, any other through [`split_domain_qualified_name`].
+/// Which scope directive `name` spells under `default_domain`.
 pub(super) fn resolve_scope_directive(
     name: &str,
     default_domain: Domain,
 ) -> Option<ScopeDirective> {
-    let find = |domain: Option<Domain>, name: &str| {
+    find_in_domain(name, default_domain, |domain, name| {
         SCOPE_DIRECTIVES
             .iter()
             .find(|&&(row_domain, scope)| {
                 row_domain == domain && scope.spec().names.contains(&name)
             })
             .map(|&(_, scope)| scope)
-    };
-    if let Some(scope) = find(None, name) {
-        return Some(scope);
-    }
-    let (domain, bare_name) = split_domain_qualified_name(name, default_domain)?;
-    find(Some(domain), bare_name)
+    })
 }
 
 /// Every scope directive: the domain its name is qualified in, and its spec.
 pub(super) fn scope_directive_specs()
--> impl Iterator<Item = (Option<Domain>, &'static DirectiveSpec<'static>)> {
+-> impl Iterator<Item = (Domain, &'static DirectiveSpec<'static>)> {
     SCOPE_DIRECTIVES
         .iter()
         .map(|&(domain, scope)| (domain, scope.spec()))
@@ -183,21 +175,26 @@ fn parse_c_namespace_argument(argument: &str) -> Option<String> {
     }
 }
 
-/// Splits a directive name into its domain and bare name — either an
-/// explicit `domain:name` form (e.g. `py:function`), or a bare name (e.g.
-/// `function`) resolved via `default_domain`. Shared by
-/// [`resolve_domain_object_type`] and [`resolve_scope_directive`], so both
-/// obey the same domain rules: a bare `.. currentmodule::` under a `c`
-/// default domain, or an explicit `.. c:currentmodule::`, must not match the
-/// `py`-only arm that consumes it, and likewise a bare `.. namespace::`
-/// under a `py` default domain must not match the `c`-only arms.
-pub(super) fn split_domain_qualified_name(
+/// What `find` answers for the directive written as `name`: asked in the
+/// domain an explicit `domain:name` form (e.g. `py:function`) names, or, for a
+/// bare name, in `default_domain` and then in `std`, whose directives Sphinx
+/// reads bare whatever the default domain.
+///
+/// Every domain object and scope directive is looked up through it, so all
+/// obey the same rules: a bare `.. currentmodule::` under a `c` default
+/// domain, or an explicit `.. c:currentmodule::`, is no directive.
+///
+/// Sphinx also looks a *qualified* name up in `std`, so that it reads
+/// `.. c:option::` as `.. option::`. That is deliberately not reproduced: the
+/// name claims a domain that has no such directive.
+pub(super) fn find_in_domain<T>(
     name: &str,
     default_domain: Domain,
-) -> Option<(Domain, &str)> {
+    find: impl Fn(Domain, &str) -> Option<T>,
+) -> Option<T> {
     match name.split_once(':') {
-        Some((domain_str, rest)) => Some((domain_str.parse::<Domain>().ok()?, rest)),
-        None => Some((default_domain, name)),
+        Some((domain, bare_name)) => find(domain.parse().ok()?, bare_name),
+        None => find(default_domain, name).or_else(|| find(Domain::Std, name)),
     }
 }
 
@@ -550,6 +547,29 @@ mod tests {
             resolve_scope_directive("program", Domain::C),
             Some(ScopeDirective::Program)
         );
+        assert_eq!(
+            resolve_scope_directive("std:program", Domain::C),
+            Some(ScopeDirective::Program)
+        );
+        assert_eq!(resolve_scope_directive("c:program", Domain::C), None);
+    }
+
+    #[test]
+    fn test_find_in_domain_looks_a_bare_name_up_in_the_default_domain_then_in_std() {
+        // Given
+        let find = |domain: Domain, name: &str| match (domain, name) {
+            (Domain::C, "both") => Some("c"),
+            (Domain::Std, "both" | "standard") => Some("std"),
+            _ => None,
+        };
+
+        // When / Then
+        assert_eq!(find_in_domain("both", Domain::C, find), Some("c"));
+        assert_eq!(find_in_domain("both", Domain::Py, find), Some("std"));
+        assert_eq!(find_in_domain("standard", Domain::C, find), Some("std"));
+        assert_eq!(find_in_domain("std:standard", Domain::C, find), Some("std"));
+        assert_eq!(find_in_domain("c:standard", Domain::C, find), None);
+        assert_eq!(find_in_domain("rust:both", Domain::C, find), None);
     }
 
     #[test]

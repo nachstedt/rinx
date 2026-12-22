@@ -33,7 +33,7 @@ fn test_e2e_download_links_relative_absolute_and_titled_files() {
 - :download:`script.py`
 - :download:`../data/table.csv`
 - :download:`/shared/tool.sh`
-- :std:download:`The table <../data/table.csv>`
+- :download:`The table <../data/table.csv>`
 ",
     );
 

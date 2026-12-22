@@ -53,6 +53,8 @@ const UNSUPPORTED_ROLES: &[(Option<&str>, &[&str])] = &[
     (Some("std"), &["envvar", "keyword", "token", "confval"]),
     (Some("py"), &["obj", "deco", "type"]),
     (Some("c"), &["expr", "texpr", "enum", "enumerator"]),
+    // `:eq:` by another name.
+    (Some("math"), &["numref"]),
 ];
 
 /// Whether `name`, as written, is a docutils or Sphinx role this build does
@@ -116,6 +118,7 @@ mod tests {
         assert!(is_unsupported_role("envvar"));
         assert!(is_unsupported_role("std:envvar"));
         assert!(is_unsupported_role("c:expr"));
+        assert!(is_unsupported_role("math:numref"));
         assert!(!is_unsupported_role("py:expr"));
         assert!(!is_unsupported_role("std:kbd"));
         assert!(!is_unsupported_role("issue"));

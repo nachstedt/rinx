@@ -803,7 +803,8 @@ flag; ``.. program::`` sets the "current program" flags are scoped under, so
 the same flag name (e.g. ``-h``) can be documented once per tool without
 colliding. Neither is gated by this library's ``default_domain`` the way
 ``py``/``c`` directives are — both are recognized unconditionally, and
-neither affects the ``py``/``c`` scope state used above on this page.
+neither affects the ``py``/``c`` scope state used above on this page. Each
+may also be spelled with its domain, as ``.. std:option::``.
 
 .. program:: greet
 
@@ -825,6 +826,11 @@ neither affects the ``py``/``c`` scope state used above on this page.
 
    Show a short help message and exit. Still under the ``greet`` program
    set above: indexed as ``greet.-h``.
+
+.. std:option:: -v
+
+   Greet verbosely. Spelled with its domain, and otherwise the same: indexed
+   as ``greet.-v``, and referenced as :option:`-v` or :std:option:`-v`.
 
 :option:`-h` and :option:`--config` both resolve here, against the ambient
 ``.. program:: greet`` in effect at this point in the document — the same
