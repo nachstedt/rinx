@@ -14,6 +14,28 @@ fn test_option_items_list_a_directive_s_options_and_its_groups() {
 }
 
 #[test]
+fn test_option_items_offer_a_name_for_a_block_picture_but_not_for_a_substitution_s() {
+    // Given
+    let block = option_context("image", "a.png", None);
+    let mut in_substitution = option_context("image", "a.png", None);
+    if let DirectiveContext::Option(option) = &mut in_substitution {
+        option.directive.in_substitution = true;
+    }
+
+    // When
+    let block = labels(&block);
+    let in_substitution = labels(&in_substitution);
+
+    // Then — a substitution may be used more than once, a name may not
+    assert!(block.iter().any(|label| label == "name"), "{block:?}");
+    assert!(in_substitution.iter().any(|label| label == "alt"));
+    assert!(
+        !in_substitution.iter().any(|label| label == "name"),
+        "{in_substitution:?}"
+    );
+}
+
+#[test]
 fn test_option_items_leave_out_an_option_already_written_by_any_spelling() {
     // Given
     let mut context = option_context("py:function", "f()", None);

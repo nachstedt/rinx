@@ -369,6 +369,21 @@ fn test_completion_lists_a_choice_option_s_values() {
 }
 
 #[test]
+fn test_completion_offers_no_name_for_a_substitution_s_image() {
+    // Given / When
+    let labels = labels_at(
+        "complete_substitution_option",
+        &[("index.rst", "")],
+        ("index.rst", ".. |logo| image:: a.png\n   :\n"),
+        (1, 4),
+    );
+
+    // Then — the parser refuses one there
+    assert!(labels.iter().any(|label| label == "alt"), "{labels:?}");
+    assert!(!labels.iter().any(|label| label == "name"), "{labels:?}");
+}
+
+#[test]
 fn test_completion_lists_the_fields_of_the_types_an_update_matches() {
     // Given — a requirement type with a status, and a spec type without one
     let conf = "extensions = ['sphinx_needs']\n\

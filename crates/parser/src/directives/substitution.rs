@@ -202,7 +202,7 @@ const IMAGE_DIRECTIVE: &str = "image";
 
 /// The spec of `.. image::` inside a substitution definition, for an editor
 /// to offer what [`parse_image_kind`] reads: the vertical `:align:` values
-/// a block-level image refuses among them.
+/// a block-level image refuses among them, and no `:name:`.
 pub(in crate::directives) const SUBSTITUTION_IMAGE_SPEC: DirectiveSpec = DirectiveSpec {
     names: &[IMAGE_DIRECTIVE],
     doc: "A picture a substitution reference shows inline.",
@@ -245,6 +245,7 @@ fn parse_image_kind(
 
 #[cfg(test)]
 mod tests {
+    use super::super::spec::{OptionSupport, OptionValue, substitution_directive_spec};
     use super::*;
     use rinx_ast::{Domain, ImageAlign, InlineNode};
 
@@ -538,6 +539,53 @@ mod tests {
                 .collect::<Vec<_>>(),
             vec![DiagnosticCode::SubstitutionImageNameNotAllowed]
         );
+    }
+
+    /// Values an author would give an option completion offers as `value`:
+    /// each word of a choice, or one the kind describes.
+    fn sample_values(value: OptionValue<'_>) -> Vec<&'static str> {
+        match value {
+            OptionValue::Choice(words) => words(),
+            OptionValue::Flag => vec![""],
+            OptionValue::Integer => vec!["50"],
+            OptionValue::Length => vec!["20px"],
+            _ => vec!["sample"],
+        }
+    }
+
+    #[test]
+    fn test_every_option_a_substitution_s_spec_offers_is_accepted_there() {
+        for inner in ["image", "replace", "unicode"] {
+            let Some(spec) = substitution_directive_spec(inner) else {
+                continue;
+            };
+            for option in spec.option_specs() {
+                // Given — an option completion offers
+                assert_eq!(option.support, OptionSupport::Supported);
+                for value in sample_values(option.value) {
+                    for name in option.names() {
+                        let line = format!("   :{name}: {value}");
+                        // `:scale:` has an effect only beside a dimension
+                        let mut body = vec![line.as_str()];
+                        if name == "scale" {
+                            body.push("   :width: 20px");
+                        }
+
+                        // When
+                        let (_, diagnostics) =
+                            dispatch(&format!("|sub| {inner}"), "logo.png", &body).unwrap();
+
+                        // Then
+                        let reported: Vec<&str> = diagnostics
+                            .entries()
+                            .iter()
+                            .map(|diagnostic| diagnostic.message.as_str())
+                            .collect();
+                        assert!(reported.is_empty(), "{inner} `{line}`: {reported:?}");
+                    }
+                }
+            }
+        }
     }
 
     #[test]
