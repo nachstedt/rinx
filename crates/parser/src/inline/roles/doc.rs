@@ -8,7 +8,7 @@
 use rinx_ast::{Domain, InlineNode, InventorySelector};
 
 use crate::explicit_title::split_optional_title;
-use crate::inline::regexes::DOC_ROLE_REGEX;
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:doc:`, also spelled `:std:doc:`.
@@ -28,8 +28,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// `/`-absolute, because resolving it needs the referencing document's path,
 /// which the renderer has.
 pub(crate) fn handle_doc_match(m_str: &str) -> InlineNode {
-    let caps = DOC_ROLE_REGEX.captures(m_str).unwrap();
-    let content = &caps["target"];
+    let content = backquoted_text(m_str);
     if let Some(text) = content.strip_prefix('!') {
         return InlineNode::DocReference {
             display: None,

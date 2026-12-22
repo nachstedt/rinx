@@ -9,7 +9,7 @@
 use rinx_ast::{InlineNode, InventorySelector};
 
 use crate::explicit_title::split_optional_title;
-use crate::inline::regexes::ANY_ROLE_REGEX;
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// The role this module reads, as the role table lists it.
@@ -27,8 +27,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// looked up. A `~` gets no such treatment: Sphinx's `:any:` does not shorten
 /// (it looks `~pkg.run` up verbatim, and finds nothing), so neither does this.
 pub(crate) fn handle_any_match(m_str: &str) -> InlineNode {
-    let caps = ANY_ROLE_REGEX.captures(m_str).unwrap();
-    let content = &caps["target"];
+    let content = backquoted_text(m_str);
     let (link, content) = match content.strip_prefix('!') {
         Some(rest) => (false, rest),
         None => (true, content),

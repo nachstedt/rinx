@@ -35,7 +35,7 @@ moved into `std_/` beside `:option:` to get a home.
 `external` capture, the `domain` capture over the spec's domains, the `role`
 capture over its names — so a role is matched by exactly the names it is
 listed under. `ROLES` is the one list pairing spec, pattern and `kind`;
-`scan_patterns` chains it with the links and the catch-all `named_role`, in
+`scan_patterns` chains it with the catch-all `named_role`, in
 the order the scan always used. `role_specs()` is public, for completion.
 
 ### A bare name depends on the default domain

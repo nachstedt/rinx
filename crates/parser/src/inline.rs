@@ -9,12 +9,15 @@
 //! matches — which in turn hands the domain roles to [`roles`].
 //! [`interpreted`] is text in backquotes with no role before it: it reads the
 //! role written after, or the default role, and builds the node through that
-//! same dispatch.
+//! same dispatch. It also decides which backquote closes any of these, a
+//! role's text included; [`backquotes`] reads what stands between the two,
+//! and [`phrase_reference`] builds a reference written `` `like this`_ ``.
 //! [`escapes`], [`punctuation`], [`simple_name`] and [`typography`] are the
 //! text-level primitives the rest is phrased in; [`simple_name`]'s predicate
 //! is re-exported for an editor deciding whether a name needs backquotes.
 //! [`link_destination`] reads what an embedded reference or a hyperlink
-//! target leads to, and is re-exported for the block-level target parser.
+//! target leads to, by [`uri`]'s reading of what a URI is, and is re-exported
+//! for the block-level target parser.
 //! [`source_map`] is what lets a matched role report where it was written:
 //! block-level parsing reflows text before the scan sees it, so the mapping
 //! back to the `.rst` has to be recorded while that reflow happens. The two
@@ -25,11 +28,13 @@
 //! which reads a target's name with the same escapes.
 
 mod anchored;
+mod backquotes;
 mod dispatch;
 mod escapes;
 mod interpreted;
 mod link_destination;
 mod markup;
+mod phrase_reference;
 mod punctuation;
 mod regexes;
 mod roles;
@@ -41,9 +46,12 @@ mod syntax;
 mod text;
 mod typography;
 mod unknown_role;
+mod uri;
 
 #[cfg(test)]
 mod code_pipeline_tests;
+#[cfg(test)]
+mod end_string_pipeline_tests;
 #[cfg(test)]
 mod index_pipeline_tests;
 #[cfg(test)]

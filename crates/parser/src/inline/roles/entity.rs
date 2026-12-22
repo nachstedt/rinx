@@ -11,6 +11,7 @@
 //! declared role adds is the type check on the link, and the spelling an
 //! existing sphinx-needs project already writes.
 
+use crate::inline::backquotes::backquoted_text;
 use rinx_ast::InlineNode;
 use rinx_entity::EntitySchema;
 
@@ -36,7 +37,7 @@ pub(in crate::inline) fn handle_entity_role_match(
     let role = caps["role"].to_string();
     schema.role(&role)?;
 
-    let (display, target) = split_display_and_target(&caps["target"]);
+    let (display, target) = split_display_and_target(backquoted_text(m_str));
     Some(InlineNode::EntityReference {
         role,
         target,

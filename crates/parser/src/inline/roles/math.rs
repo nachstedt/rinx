@@ -13,7 +13,7 @@
 
 use rinx_ast::InlineNode;
 
-use crate::inline::regexes::{EQ_ROLE_REGEX, MATH_ROLE_REGEX};
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:math:`, as the role table lists it.
@@ -39,9 +39,8 @@ pub(crate) const EQ_SPEC: RoleSpec = RoleSpec {
 /// present at this point and are turned back into backslashes later, by
 /// `unescape_node`'s verbatim branch.
 pub(crate) fn handle_math_match(m_str: &str) -> InlineNode {
-    let caps = MATH_ROLE_REGEX.captures(m_str).unwrap();
     InlineNode::Math {
-        latex: caps["latex"].to_string(),
+        latex: backquoted_text(m_str).to_string(),
         span: None,
     }
 }
@@ -52,9 +51,8 @@ pub(crate) fn handle_math_match(m_str: &str) -> InlineNode {
 /// looked up, not content, and surrounding whitespace would silently break the
 /// lookup.
 pub(crate) fn handle_eq_match(m_str: &str) -> InlineNode {
-    let caps = EQ_ROLE_REGEX.captures(m_str).unwrap();
     InlineNode::EquationReference {
-        label: caps["label"].trim().to_string(),
+        label: backquoted_text(m_str).trim().to_string(),
         span: None,
     }
 }

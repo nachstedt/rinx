@@ -12,8 +12,8 @@ use rinx_ast::{IndexEntry, IndexEntryType, InlineNode, InvalidIndexEntry, RoleRe
 
 use crate::directives::index_directive::{parse_index_line, parse_typed_entry, strip_main_prefix};
 use crate::explicit_title::split_optional_title;
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::escapes::unescape;
-use crate::inline::regexes::INDEX_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:index:`, which indexes the place it is written and shows its text. No
@@ -33,8 +33,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// reports at this role's span and lowers to the title with no entries —
 /// Sphinx warns and still shows the text.
 pub(crate) fn handle_index_match(m_str: &str) -> InlineNode {
-    let caps = INDEX_ROLE_REGEX.captures(m_str).unwrap();
-    let (display, target) = split_optional_title(&caps["content"]);
+    let (display, target) = split_optional_title(backquoted_text(m_str));
     let (title, written) = IndexRoleTarget::read(display.as_deref(), &target);
     match written.entries() {
         Ok(entries) => InlineNode::IndexReference {

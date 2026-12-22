@@ -9,8 +9,8 @@
 
 use rinx_ast::{DocutilsRfcNumber, InlineNode, RoleRefusal};
 
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::escapes::unescape;
-use crate::inline::regexes::RFC_REFERENCE_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// docutils' `:rfc-reference:`, `:rfc:`'s plain sibling, for the same reason
@@ -30,8 +30,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// least 1, and becomes an [`InlineNode::RefusedRole`] showing the role's
 /// source.
 pub(crate) fn handle_rfc_reference_match(m_str: &str) -> InlineNode {
-    let caps = RFC_REFERENCE_ROLE_REGEX.captures(m_str).unwrap();
-    let target = unescape(&caps["target"]);
+    let target = unescape(backquoted_text(m_str));
     match DocutilsRfcNumber::parse(&target) {
         Ok(number) => InlineNode::DocutilsRfcReference { number, span: None },
         Err(_) => InlineNode::RefusedRole {

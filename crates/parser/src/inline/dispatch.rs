@@ -1,23 +1,16 @@
-//! Turning one matched role or link into its [`InlineNode`]: the `kind`
+//! Turning one matched role into its [`InlineNode`]: the `kind`
 //! dispatch.
 //!
 //! The explicit-title (`Display text <target>`) split every role that supports
 //! one shares used to live here; it moved to [`crate::explicit_title`] once
 //! `.. toctree::` needed the same syntax on its entry lines.
 
-use rinx_ast::{
-    Domain, HyperlinkTarget, InlineNode, InventoryName, InventorySelector, LinkDestination,
-    TargetName,
-};
+use rinx_ast::{Domain, InlineNode, InventoryName, InventorySelector};
 
 use crate::context::ParseCtx;
 
-use super::escapes::unescape;
-use super::link_destination::read_link_destination;
-use super::regexes::{
-    ANONYMOUS_PHRASED_REGEX, EMBEDDED_URI_REGEX, EXTERNAL_PREFIX_REGEX, NAMED_ROLE_REGEX,
-    PHRASED_LINK_REGEX,
-};
+use super::backquotes::backquoted_text;
+use super::regexes::{EXTERNAL_PREFIX_REGEX, NAMED_ROLE_REGEX};
 use super::roles::any::handle_any_match;
 use super::roles::c::macro_::handle_macro_match;
 use super::roles::c::struct_::handle_struct_match;
@@ -167,7 +160,7 @@ fn apply_inventory_selector(node: InlineNode, selector: InventorySelector) -> In
 fn ignored_role_text(m_str: &str, ctx: &ParseCtx<'_>) -> Option<InlineNode> {
     let caps = NAMED_ROLE_REGEX.captures(m_str)?;
     ctx.ignores_role(&caps["role"])
-        .then(|| InlineNode::Text(caps["target"].to_string()))
+        .then(|| InlineNode::Text(backquoted_text(m_str).to_string()))
 }
 
 /// A ``:name:`target` `` whose name no role answers to, refused so the
@@ -179,7 +172,7 @@ fn unknown_role(m_str: &str) -> InlineNode {
     refused_unknown_role(m_str, &name)
 }
 
-/// Builds the node for one matched role or link, dispatching on its `kind`.
+/// Builds the node for one matched role, dispatching on its `kind`.
 fn build_inline_node(
     kind: &str,
     m_str: &str,
@@ -227,61 +220,8 @@ fn build_inline_node(
         "script" => handle_script_match(m_str),
         "title-reference" => handle_title_reference_match(m_str),
         "eq" => handle_eq_match(m_str),
-        "phrased" => handle_phrased_link_match(m_str),
-        "anon_phrased" => {
-            let caps = ANONYMOUS_PHRASED_REGEX.captures(m_str).unwrap();
-            let text_full = &caps["text"];
-            if let Some((text, destination)) = read_embedded_destination(text_full) {
-                InlineNode::AnonymousHyperlink {
-                    text,
-                    target: destination,
-                }
-            } else {
-                InlineNode::AnonymousReference {
-                    text: text_full.to_string(),
-                    span: None,
-                }
-            }
-        }
         _ => unreachable!(),
     }
-}
-
-/// Builds the hyperlink for a matched `` `text <destination>`_ `` or
-/// `` `name`_ ``: an embedded destination is the target, else the phrase
-/// names one.
-fn handle_phrased_link_match(m_str: &str) -> InlineNode {
-    let caps = PHRASED_LINK_REGEX.captures(m_str).unwrap();
-    let text_full = &caps["text"];
-    if let Some((text, destination)) = read_embedded_destination(text_full) {
-        InlineNode::Hyperlink {
-            text,
-            target: HyperlinkTarget::Embedded(destination),
-            span: None,
-        }
-    } else {
-        InlineNode::Hyperlink {
-            text: text_full.to_string(),
-            target: HyperlinkTarget::Reference(TargetName::new(&unescape(text_full))),
-            span: None,
-        }
-    }
-}
-
-/// The text and destination of a phrase ending in an embedded `<…>`, still
-/// escaped as the scan holds it, or `None` when the phrase embeds none.
-///
-/// A phrase that is nothing but its destination shows the destination as its
-/// text — the URI, or the name an alias points at.
-fn read_embedded_destination(phrase: &str) -> Option<(String, LinkDestination)> {
-    let embedded = EMBEDDED_URI_REGEX.captures(phrase)?;
-    let written = &embedded["uri"];
-    let destination = read_link_destination(written);
-    let text = match embedded.name("text") {
-        Some(text) => text.as_str().trim().to_string(),
-        None => written.trim().trim_end_matches('_').to_string(),
-    };
-    Some((text, destination))
 }
 
 #[cfg(test)]
@@ -410,115 +350,5 @@ mod tests {
             &ParseCtx::with_domain(Domain::Py),
         );
         assert_eq!(result, InlineNode::Program("curl".to_string()));
-    }
-    #[test]
-    fn test_handle_inline_match_phrased_with_embedded_uri() {
-        let result = handle_inline_match(
-            "phrased",
-            "`text <http://uri>`_",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
-        assert_eq!(
-            result,
-            InlineNode::Hyperlink {
-                text: "text".to_string(),
-                target: rinx_ast::HyperlinkTarget::Embedded(rinx_ast::LinkDestination::Uri(
-                    "http://uri".to_string()
-                )),
-                span: None
-            }
-        );
-    }
-    #[test]
-    fn test_handle_inline_match_phrased_without_uri() {
-        let result = handle_inline_match(
-            "phrased",
-            "`just text`_",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
-        assert_eq!(
-            result,
-            InlineNode::Hyperlink {
-                text: "just text".to_string(),
-                target: rinx_ast::HyperlinkTarget::Reference(rinx_ast::TargetName::new(
-                    "just text"
-                )),
-                span: None
-            }
-        );
-    }
-    #[test]
-    fn test_handle_inline_match_anon_phrased_with_embedded_uri() {
-        let result = handle_inline_match(
-            "anon_phrased",
-            "`text <http://uri>`__",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
-        assert_eq!(
-            result,
-            InlineNode::AnonymousHyperlink {
-                text: "text".to_string(),
-                target: rinx_ast::LinkDestination::Uri("http://uri".to_string()),
-            }
-        );
-    }
-    #[test]
-    fn test_handle_inline_match_anon_phrased_without_uri() {
-        let result = handle_inline_match(
-            "anon_phrased",
-            "`anon text`__",
-            None,
-            Domain::Py,
-            &ParseCtx::with_domain(Domain::Py),
-        );
-        assert_eq!(
-            result,
-            InlineNode::AnonymousReference {
-                text: "anon text".to_string(),
-                span: None,
-            }
-        );
-    }
-
-    #[test]
-    fn test_handle_phrased_link_match_links_an_embedded_uri() {
-        // Given / When
-        let node = handle_phrased_link_match("`Rust <https://rust-lang.org>`_");
-
-        // Then
-        assert_eq!(
-            node,
-            InlineNode::Hyperlink {
-                text: "Rust".to_string(),
-                target: rinx_ast::HyperlinkTarget::Embedded(rinx_ast::LinkDestination::Uri(
-                    "https://rust-lang.org".to_string()
-                )),
-                span: None,
-            }
-        );
-    }
-
-    #[test]
-    fn test_handle_phrased_link_match_names_a_target_without_a_uri() {
-        // Given / When
-        let node = handle_phrased_link_match("`my target`_");
-
-        // Then
-        assert_eq!(
-            node,
-            InlineNode::Hyperlink {
-                text: "my target".to_string(),
-                target: rinx_ast::HyperlinkTarget::Reference(rinx_ast::TargetName::new(
-                    "my target"
-                )),
-                span: None,
-            }
-        );
     }
 }

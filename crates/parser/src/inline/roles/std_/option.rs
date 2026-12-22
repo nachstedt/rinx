@@ -1,7 +1,7 @@
 use rinx_ast::{Domain, InlineNode};
 
 use crate::explicit_title::split_display_and_target;
-use crate::inline::regexes::OPTION_ROLE_REGEX;
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
 /// `:option:`, also spelled `:std:option:`.
@@ -18,8 +18,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// [`super::super::py::func::handle_func_match`] and friends, this takes no
 /// `default_domain` parameter.
 pub(crate) fn handle_option_match(m_str: &str) -> InlineNode {
-    let caps = OPTION_ROLE_REGEX.captures(m_str).unwrap();
-    let (display, target) = split_display_and_target(&caps["content"]);
+    let (display, target) = split_display_and_target(backquoted_text(m_str));
     InlineNode::OptionReference {
         display,
         target,

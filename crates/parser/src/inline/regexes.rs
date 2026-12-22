@@ -1,4 +1,4 @@
-//! The role and link regexes [`super::text::parse_inline_text`] scans with,
+//! The role regexes [`super::text::parse_inline_text`] scans with,
 //! plus the table pairing each one with the `kind` tag
 //! [`super::dispatch::handle_inline_match`] dispatches on.
 //!
@@ -31,16 +31,19 @@ const EXTERNAL_PREFIX: &str = r"(?:external(?:\+[^:`<>\s+]+)?:)?";
 pub(super) static EXTERNAL_PREFIX_REGEX: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^:external(?:\+(?P<inventory>[^:`<>\s+]+))?:").unwrap());
 
-/// The pattern matching every spelling `spec` lists, written as
-/// ``:name:`text` ``, with its text captured as `body`: the bare name or the
-/// name qualified with one of its domains (captured as `domain`), the name
-/// itself captured as `role`, and the [`EXTERNAL_PREFIX`] (captured as
-/// `external`) for a role that takes one.
+/// The pattern matching every spelling `spec` lists, up to and including the
+/// backquote that opens the role's text: the bare name or the name qualified
+/// with one of its domains (captured as `domain`), the name itself captured as
+/// `role`, and the [`EXTERNAL_PREFIX`] (captured as `external`) for a role
+/// that takes one.
 ///
 /// The bare name always matches, whatever the default domain: a bare role its
 /// default domain lacks (`:macro:` in a `py` document) is the handler's to
 /// turn back into text, which needs the domain the pattern cannot know.
-fn role_regex(spec: &RoleSpec, body: &str) -> Regex {
+///
+/// The text is no part of the pattern: which backquote closes it is
+/// [`super::interpreted::read_role_text`]'s to say.
+fn role_regex(spec: &RoleSpec) -> Regex {
     let external = if spec.external.is_read() {
         format!("(?P<external>{EXTERNAL_PREFIX})")
     } else {
@@ -54,79 +57,49 @@ fn role_regex(spec: &RoleSpec, body: &str) -> Regex {
     };
     let names: Vec<String> = spec.names.iter().map(|name| regex::escape(name)).collect();
     Regex::new(&format!(
-        r":{external}{domain}(?P<role>{}):`(?P<{body}>[^`]+)`",
+        r":{external}{domain}(?P<role>{}):`",
         names.join("|")
     ))
     .unwrap()
 }
 
-pub(super) static REF_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&ref_::SPEC, "target"));
-pub(super) static ANY_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&any::SPEC, "target"));
-pub(super) static DOC_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&doc::SPEC, "target"));
-pub(super) static NUMREF_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&numref::SPEC, "target"));
+pub(super) static REF_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&ref_::SPEC));
+pub(super) static ANY_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&any::SPEC));
+pub(super) static DOC_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&doc::SPEC));
+pub(super) static NUMREF_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&numref::SPEC));
 pub(super) static DOWNLOAD_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&download::SPEC, "target"));
+    LazyLock::new(|| role_regex(&download::SPEC));
 pub(super) static PROGRAM_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&program::SPEC, "name"));
-pub(super) static TERM_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&term::SPEC, "content"));
-pub(super) static OPTION_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&option::SPEC, "content"));
-pub(super) static MATH_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&math::MATH_SPEC, "latex"));
-pub(super) static CODE_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&code::SPEC, "code"));
+    LazyLock::new(|| role_regex(&program::SPEC));
+pub(super) static TERM_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&term::SPEC));
+pub(super) static OPTION_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&option::SPEC));
+pub(super) static MATH_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&math::MATH_SPEC));
+pub(super) static CODE_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&code::SPEC));
 pub(super) static REGISTRY_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&registry::SPEC, "target"));
+    LazyLock::new(|| role_regex(&registry::SPEC));
 pub(super) static PEP_REFERENCE_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&pep_reference::SPEC, "target"));
+    LazyLock::new(|| role_regex(&pep_reference::SPEC));
 pub(super) static RFC_REFERENCE_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&rfc_reference::SPEC, "target"));
-pub(super) static INDEX_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&index::SPEC, "content"));
-pub(super) static SCRIPT_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&script::SPEC, "text"));
+    LazyLock::new(|| role_regex(&rfc_reference::SPEC));
+pub(super) static INDEX_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&index::SPEC));
+pub(super) static SCRIPT_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&script::SPEC));
 pub(super) static TITLE_REFERENCE_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&title_reference::SPEC, "text"));
-pub(super) static EQ_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&math::EQ_SPEC, "label"));
-pub(super) static FUNC_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&func::SPEC, "name"));
-pub(super) static MOD_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&mod_::SPEC, "name"));
+    LazyLock::new(|| role_regex(&title_reference::SPEC));
+pub(super) static EQ_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&math::EQ_SPEC));
+pub(super) static FUNC_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&func::SPEC));
+pub(super) static MOD_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&mod_::SPEC));
 pub(super) static PY_DATA_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&data::PY_SPEC, "name"));
+    LazyLock::new(|| role_regex(&data::PY_SPEC));
 pub(super) static C_MEMBER_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&data::C_SPEC, "name"));
-pub(super) static METH_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&meth::SPEC, "name"));
-pub(super) static CLASS_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&class::SPEC, "name"));
-pub(super) static ATTR_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&attr::SPEC, "name"));
-pub(super) static EXC_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&exc::SPEC, "name"));
-pub(super) static MACRO_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&macro_::SPEC, "name"));
-pub(super) static STRUCT_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&struct_::SPEC, "name"));
-pub(super) static UNION_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&union::SPEC, "name"));
-pub(super) static TYPE_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| role_regex(&type_::SPEC, "name"));
-pub(super) static PHRASED_LINK_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"`(?P<text>[^`]+)`_").unwrap());
-/// The embedded destination ending a phrase: `` `text <destination>`_ ``, or
-/// a phrase that is nothing but one, `` `<destination>`_ ``. The text may wrap
-/// over lines, and must be separated from the `<` by whitespace, as docutils
-/// requires.
-pub(super) static EMBEDDED_URI_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?s)^(?:(?P<text>.*?)\s+)?<(?P<uri>[^<>]+)>$").unwrap());
-pub(super) static ANONYMOUS_PHRASED_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"`(?P<text>[^`]+)`__").unwrap());
+    LazyLock::new(|| role_regex(&data::C_SPEC));
+pub(super) static METH_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&meth::SPEC));
+pub(super) static CLASS_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&class::SPEC));
+pub(super) static ATTR_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&attr::SPEC));
+pub(super) static EXC_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&exc::SPEC));
+pub(super) static MACRO_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&macro_::SPEC));
+pub(super) static STRUCT_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&struct_::SPEC));
+pub(super) static UNION_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&union::SPEC));
+pub(super) static TYPE_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| role_regex(&type_::SPEC));
 
 /// One role of the table: its spec, the pattern built from it, and the
 /// `kind` tag [`handle_inline_match`] dispatches it on.
@@ -204,18 +177,9 @@ const fn role(
     }
 }
 
-/// The phrased hyperlink references, which the scan tries after the roles.
-/// They are no roles, so they have no spec. The simple ones, `name_`, are no
-/// pattern at all: whether one starts depends on the text before the scan's
-/// position, which [`super::simple_reference`] reads.
-static LINKS: &[(&LazyLock<Regex>, &str)] = &[
-    (&ANONYMOUS_PHRASED_REGEX, "anon_phrased"),
-    (&PHRASED_LINK_REGEX, "phrased"),
-];
-
 /// Every pattern tried by [`parse_inline_text`], with the `kind` tag
-/// [`handle_inline_match`] dispatches on: the roles, the links, and last the
-/// catch-all [`NAMED_ROLE_REGEX`].
+/// [`handle_inline_match`] dispatches on: the roles, and last the catch-all
+/// [`NAMED_ROLE_REGEX`].
 ///
 /// The order matters only among equally-placed matches: the scan picks the
 /// earliest (then longest) match, and among those the first pattern here.
@@ -234,17 +198,12 @@ pub(super) fn scan_patterns() -> impl Iterator<Item = ScanPattern> {
         kind: role.kind,
         reads: Reads::RolesNamed(role.spec.names),
     });
-    let links = LINKS.iter().map(|&(regex, kind)| ScanPattern {
-        regex,
-        kind,
-        reads: Reads::Link,
-    });
     let named = ScanPattern {
         regex: &NAMED_ROLE_REGEX,
         kind: "named_role",
         reads: Reads::AnyRole,
     };
-    roles.chain(links).chain(std::iter::once(named))
+    roles.chain(std::iter::once(named))
 }
 
 /// One pattern of [`scan_patterns`].
@@ -261,16 +220,14 @@ pub(super) enum Reads {
     RolesNamed(&'static [&'static str]),
     /// ``:name:`text` `` for any name.
     AnyRole,
-    /// A hyperlink reference, which opens with a backquote.
-    Link,
 }
 
 /// The shape of a role name this scan can match: what [`NAMED_ROLE_REGEX`]
 /// captures, and so what a `.. role::` must name for its role to be usable.
 const ROLE_NAME: &str = "[a-zA-Z][a-zA-Z0-9_-]*";
 
-/// Any ``:name:`target` `` role, for the roles whose names are not fixed: the
-/// entity roles a schema declares, the roles a document defines with
+/// Any ``:name:` `` opening a role's text, for the roles whose names are not
+/// fixed: the entity roles a schema declares, the roles a document defines with
 /// `.. role::`, and the roles a library's parse configuration ignores — and
 /// every role nothing gives a meaning, which is reported.
 ///
@@ -282,12 +239,8 @@ const ROLE_NAME: &str = "[a-zA-Z][a-zA-Z0-9_-]*";
 /// Deliberately one static pattern rather than a regex compiled per project:
 /// the role names are configurable, but their *syntax* is not, so matching the
 /// shape here and checking the name afterwards keeps this table static.
-pub(super) static NAMED_ROLE_REGEX: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(&format!(
-        r":(?P<role>{ROLE_NAME}(?::{ROLE_NAME})*):`(?P<target>[^`]+)`"
-    ))
-    .unwrap()
-});
+pub(super) static NAMED_ROLE_REGEX: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(&format!(r":(?P<role>{ROLE_NAME}(?::{ROLE_NAME})*):`")).unwrap());
 
 /// Whether `name` could be written as a role this scan recognizes.
 pub(crate) fn is_writable_role_name(name: &str) -> bool {

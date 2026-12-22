@@ -1,11 +1,11 @@
-//! Reading a role or link right where the scan resumed, without searching on
+//! Reading a role right where the scan resumed, without searching on
 //! past it: each [`scan_patterns`] pattern anchored at the start of the text.
 //!
 //! An anchored pattern is a second copy to compile, since [`Regex`] cannot
 //! match "only here" itself. Compiling every copy costs a `rinx parse`
 //! process, which Bazel starts once per document, more than parsing a short
-//! document does. So a copy is compiled only once its role, or a link's
-//! backquote, is written where the scan resumed: most documents need none.
+//! document does. So a copy is compiled only once its role is written where the
+//! scan resumed: most documents need none.
 //!
 //! [`scan_patterns`]: super::regexes::scan_patterns
 
@@ -40,7 +40,7 @@ impl AnchoredPatterns {
         &self,
         index: usize,
         pattern: &ScanPattern,
-        opening: Option<Opening<'_>>,
+        opening: Option<RoleOpening<'_>>,
         rest: &'t str,
     ) -> Option<Match<'t>> {
         if !opening?.may_be_read_by(pattern.reads) {
@@ -62,26 +62,17 @@ impl AnchoredPatterns {
     }
 }
 
-/// What a text begins with, as far as it decides which patterns could match
-/// there.
+/// The name of the role a text begins with, ``:name:` ``, less any domain or
+/// `external:` prefix: what decides which patterns could match there.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum Opening<'t> {
-    /// ``:name:` ``, with the name less any domain or `external:` prefix.
-    Role(&'t str),
-    /// A backquote.
-    Backquote,
-}
+pub(super) struct RoleOpening<'t>(&'t str);
 
-impl<'t> Opening<'t> {
-    /// The opening `rest` begins with, or `None` when no role or link can
-    /// start there.
+impl<'t> RoleOpening<'t> {
+    /// The role `rest` begins with, or `None` when none can start there.
     ///
     /// Reads no further than a role's prefix can reach, so asking it at every
     /// step of the scan does not cost the rest of the paragraph each time.
     pub(super) fn read(rest: &'t str) -> Option<Self> {
-        if rest.starts_with('`') {
-            return Some(Self::Backquote);
-        }
         let mut name = rest.strip_prefix(':')?;
         // An inventory's name may hold what no role's can.
         if let Some(inventory) = name.strip_prefix("external+") {
@@ -97,7 +88,7 @@ impl<'t> Opening<'t> {
             return None;
         }
         let qualified = name[..end].strip_suffix(':')?;
-        Some(Self::Role(
+        Some(Self(
             qualified
                 .rsplit_once(':')
                 .map_or(qualified, |(_, bare)| bare),
@@ -105,11 +96,9 @@ impl<'t> Opening<'t> {
     }
 
     fn may_be_read_by(self, reads: Reads) -> bool {
-        match (self, reads) {
-            (Self::Role(name), Reads::RolesNamed(names)) => names.contains(&name),
-            (Self::Role(_), Reads::AnyRole) | (Self::Backquote, Reads::Link) => true,
-            (Self::Role(_), Reads::Link)
-            | (Self::Backquote, Reads::RolesNamed(_) | Reads::AnyRole) => false,
+        match reads {
+            Reads::RolesNamed(names) => names.contains(&self.0),
+            Reads::AnyRole => true,
         }
     }
 }
@@ -130,7 +119,7 @@ mod tests {
     /// The kind and end of every pattern `anchored` matches at the start of
     /// `rest`.
     fn matches_at_start(anchored: &AnchoredPatterns, rest: &str) -> Vec<(&'static str, usize)> {
-        let opening = Opening::read(rest);
+        let opening = RoleOpening::read(rest);
         scan_patterns()
             .enumerate()
             .filter_map(|(index, pattern)| {
@@ -142,7 +131,7 @@ mod tests {
 
     #[test]
     fn test_find_matches_what_each_pattern_finds_at_the_start() {
-        // Given — every spelling of every role, each link, and near misses
+        // Given — every spelling of every role, and near misses
         let mut texts: Vec<String> = ROLES
             .iter()
             .flat_map(|role| {
@@ -158,8 +147,6 @@ mod tests {
         texts.extend(
             [
                 "`x`_ y",
-                "`x`__ y",
-                "`x` `y`_",
                 ":my-role_2:`x`",
                 ":cpp:func:`x`",
                 ":external+a b:ref:`x`",
@@ -198,7 +185,7 @@ mod tests {
             (": a definition of `x`", vec![]),
             (":sup:`2`", vec!["script", "named_role"]),
             (":mine:`x`", vec!["named_role"]),
-            ("`x`_", vec!["anon_phrased", "phrased"]),
+            ("`x`_", vec![]),
         ] {
             let anchored = AnchoredPatterns::new();
 
@@ -228,24 +215,24 @@ mod tests {
             (":external:py:func:`x`", "func"),
             (":external+a.b*:pep-reference:`x`", "pep-reference"),
         ] {
-            assert_eq!(Opening::read(rest), Some(Opening::Role(name)), "{rest}");
+            assert_eq!(RoleOpening::read(rest), Some(RoleOpening(name)), "{rest}");
         }
-        assert_eq!(Opening::read("`x"), Some(Opening::Backquote));
     }
 
     #[test]
-    fn test_opening_read_refuses_where_neither_can_start() {
+    fn test_opening_read_refuses_where_no_role_can_start() {
         // Given / When / Then
         for rest in [
             "",
             "x",
+            "`x`",
             ": x",
             ":ref: `x`",
             ":ref",
             ":ref`x`",
             ":external+a`x`",
         ] {
-            assert_eq!(Opening::read(rest), None, "{rest}");
+            assert_eq!(RoleOpening::read(rest), None, "{rest}");
         }
     }
 
@@ -255,13 +242,9 @@ mod tests {
         let named = Reads::RolesNamed(&["sup"]);
 
         // When / Then
-        assert!(Opening::Role("sup").may_be_read_by(named));
-        assert!(!Opening::Role("ref").may_be_read_by(named));
-        assert!(Opening::Role("ref").may_be_read_by(Reads::AnyRole));
-        assert!(!Opening::Role("ref").may_be_read_by(Reads::Link));
-        assert!(Opening::Backquote.may_be_read_by(Reads::Link));
-        assert!(!Opening::Backquote.may_be_read_by(Reads::AnyRole));
-        assert!(!Opening::Backquote.may_be_read_by(named));
+        assert!(RoleOpening("sup").may_be_read_by(named));
+        assert!(!RoleOpening("ref").may_be_read_by(named));
+        assert!(RoleOpening("ref").may_be_read_by(Reads::AnyRole));
     }
 
     #[test]

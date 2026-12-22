@@ -10,6 +10,7 @@
 use rinx_ast::{Domain, InlineNode, NumberFormat, NumberReferenceRefusal, RoleRefusal};
 
 use crate::explicit_title::split_optional_title;
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::escapes::unescape;
 use crate::inline::regexes::NUMREF_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
@@ -39,7 +40,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 /// the way out, as for every other role.
 pub(crate) fn handle_numref_match(m_str: &str) -> InlineNode {
     let caps = NUMREF_ROLE_REGEX.captures(m_str).unwrap();
-    let content = &caps["target"];
+    let content = backquoted_text(m_str);
     if !caps["external"].is_empty() {
         return refused(content, NumberReferenceRefusal::External);
     }
@@ -76,10 +77,11 @@ fn unlinked(text: &str) -> InlineNode {
     }
 }
 
-/// A reference the whole-document pass will report, then show as `text`.
+/// A reference the whole-document pass will report, then show as `text`,
+/// unescaped here because it is no source, as other refusals show.
 fn refused(text: &str, refusal: NumberReferenceRefusal) -> InlineNode {
     InlineNode::RefusedRole {
-        text: text.to_string(),
+        text: unescape(text),
         refusal: RoleRefusal::NumberReference(refusal),
         span: None,
     }
@@ -88,6 +90,18 @@ fn refused(text: &str, refusal: NumberReferenceRefusal) -> InlineNode {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_refused_unescapes_the_text_it_shows() {
+        // Given / When
+        let node = refused("a\0*", NumberReferenceRefusal::External);
+
+        // Then
+        assert!(
+            matches!(&node, InlineNode::RefusedRole { text, .. } if text == "a*"),
+            "{node:?}"
+        );
+    }
 
     fn numref(title: Option<&str>, target: &str) -> InlineNode {
         InlineNode::NumberReference {

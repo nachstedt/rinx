@@ -7,12 +7,17 @@
 //! `.. default-role:: py:func` is exactly ``:py:func:`x` ``, and a default role
 //! can be any role this build knows, including a schema's or one a
 //! `.. role::` defined, without a list of its own to drift from that table.
+//!
+//! Which backquote closes interpreted text is decided here for every form of
+//! it: a role written before the text and a phrase reference close where bare
+//! text does.
 
 use rinx_ast::{Domain, InlineNode, RoleRefusal};
 
 use super::dispatch::handle_inline_match;
-use super::escapes::{is_escaped_at, unescape};
+use super::escapes::{MARKER, is_escaped_at};
 use super::markup::{InlineMarkup, opening_search_start};
+use super::phrase_reference::{ReferenceSuffix, phrase_reference};
 use super::punctuation::{can_follow_end_string, may_open_markup_at};
 use super::regexes::scan_patterns;
 use super::roles::custom::handle_custom_role_match;
@@ -56,8 +61,8 @@ pub(super) enum Trailer {
     None,
     /// `:role:`, the role written after the text.
     Role(String),
-    /// `_` or `__`: the backquotes were a hyperlink reference's.
-    Reference,
+    /// `_` or `__`: the backquotes are a hyperlink reference's.
+    Reference(ReferenceSuffix),
     /// A role and then `_` or `__`, which cannot both apply.
     RoleAndReference,
 }
@@ -78,7 +83,12 @@ pub(super) fn read_trailer(after: &str) -> Option<(Trailer, usize)> {
         readings.push((Trailer::Role(role.to_string()), role_end));
     }
     for underscores in (1..=leading_underscores(after)).rev() {
-        readings.push((Trailer::Reference, underscores));
+        let suffix = if underscores == 1 {
+            ReferenceSuffix::Named
+        } else {
+            ReferenceSuffix::Anonymous
+        };
+        readings.push((Trailer::Reference(suffix), underscores));
     }
     readings.push((Trailer::None, 0));
     readings
@@ -98,37 +108,79 @@ fn ends_markup(rest: &str) -> bool {
     rest.chars().next().is_none_or(can_follow_end_string)
 }
 
+/// Whether interpreted text may end right after `before`: not after
+/// whitespace, unless that is escaped, nor after an escape, which would make
+/// the backquote text.
+fn ends_interpreted_text(before: &str) -> bool {
+    let mut chars = before.char_indices().rev();
+    chars.next().is_some_and(|(position, last)| {
+        !(last == MARKER || last.is_whitespace()) || is_escaped_at(before, position)
+    })
+}
+
 /// Every backquote in `text` that could close interpreted text, with what
-/// follows it: not preceded by whitespace, not escaped, and followed by
-/// something [`read_trailer`] accepts.
+/// follows it: written where [`ends_interpreted_text`] lets it end, and
+/// followed by something [`read_trailer`] accepts.
 ///
 /// Computed once per scan, as [`super::markup`] does for its markers, so a
 /// failed opener never rescans the text.
 pub(super) fn find_interpreted_closes(text: &str) -> Vec<(usize, Trailer, usize)> {
     text.match_indices('`')
         .map(|(position, _)| position)
-        .filter(|&position| {
-            text[..position]
-                .chars()
-                .next_back()
-                .is_some_and(|c| !c.is_whitespace())
-                && !is_escaped_at(text, position)
-        })
+        .filter(|&position| ends_interpreted_text(&text[..position]))
         .filter_map(|position| {
             read_trailer(&text[position + 1..]).map(|(trailer, length)| (position, trailer, length))
         })
         .collect()
 }
 
-/// Interpreted text opening with the backquote at `start_pos`, as the end
-/// byte offset and what was found, or `None` when it opens none. The scan
-/// resumed at `from` (see [`super::markup::read_start_string`]).
+/// The first of `closes` at or after byte `position`.
+fn first_close(
+    closes: &[(usize, Trailer, usize)],
+    position: usize,
+) -> Option<&(usize, Trailer, usize)> {
+    closes.get(closes.partition_point(|(close, _, _)| *close < position))
+}
+
+/// Whether the backquote ending `text` at byte `after`, a role's, opens the
+/// role's text: not before whitespace, nor before another backquote, which
+/// would make both an inline literal's.
+pub(super) fn opens_role_text(text: &str, after: usize) -> bool {
+    text[after..]
+        .chars()
+        .next()
+        .is_some_and(|c| c != '`' && !c.is_whitespace())
+}
+
+/// Where the role whose text starts at byte `after` of `text` — see
+/// [`opens_role_text`] — ends, and why it is refused when what is written
+/// after its closing backquote is something a role cannot also have: docutils
+/// allows a role in one place only, and a role and a link not at all. `None`
+/// when no backquote closes it.
+pub(super) fn read_role_text(
+    text: &str,
+    after: usize,
+    closes: &[(usize, Trailer, usize)],
+) -> Option<(usize, Option<RoleRefusal>)> {
+    let first_inner = text[after..].chars().next()?;
+    let (close, trailer, length) = first_close(closes, after + first_inner.len_utf8())?;
+    let refusal = match trailer {
+        Trailer::None => None,
+        Trailer::Role(_) => Some(RoleRefusal::MultipleRoles),
+        Trailer::Reference(_) | Trailer::RoleAndReference => Some(RoleRefusal::RoleAndReference),
+    };
+    Some((close + 1 + length, refusal))
+}
+
+/// Interpreted text or a phrase reference opening with the backquote at
+/// `start_pos`, as the end byte offset and what was found, or `None` when it
+/// opens none. The scan resumed at `from` (see
+/// [`super::markup::read_start_string`]).
 ///
-/// None when a role is written right before the backquote — the role table
-/// reads that, a role this build does not know included — or
-/// when the first close ends a hyperlink reference, which the role table
-/// reads too. A role together with a reference is refused here, so the text
-/// is reported rather than half-read.
+/// None when a role is written right before the backquote: the role table
+/// reads that, a role this build does not know included. A role together
+/// with a reference is refused here, so the text is reported rather than
+/// half-read.
 pub(super) fn try_match_interpreted(
     text: &str,
     from: usize,
@@ -139,8 +191,7 @@ pub(super) fn try_match_interpreted(
         return None;
     }
     let search_pos = opening_search_start(text, from, start_pos, 1)?;
-    let index = closes.partition_point(|(position, _, _)| *position < search_pos);
-    let (close, trailer, length) = closes.get(index)?;
+    let (close, trailer, length) = first_close(closes, search_pos)?;
     let body = text[start_pos + 1..*close].to_string();
     let end = close + 1 + length;
     let markup = match trailer {
@@ -152,7 +203,7 @@ pub(super) fn try_match_interpreted(
             body,
             suffix_role: Some(role.clone()),
         },
-        Trailer::Reference => return None,
+        Trailer::Reference(suffix) => InlineMarkup::Node(phrase_reference(&body, *suffix)),
         Trailer::RoleAndReference => InlineMarkup::Node(refused(
             &text[start_pos..end],
             RoleRefusal::RoleAndReference,
@@ -176,26 +227,12 @@ pub(super) fn is_prefix_role(text: &str, from: usize, position: usize) -> bool {
     text.get(from..position).and_then(prefix_role_start) == Some(0)
 }
 
-/// A role whose trailer the scan refused, as the source text it is shown as.
+/// Markup the scan refused, as the source text it is shown as.
 pub(super) fn refused(source: &str, refusal: RoleRefusal) -> InlineNode {
     InlineNode::RefusedRole {
-        text: unescape(source),
+        text: source.to_string(),
         refusal,
         span: None,
-    }
-}
-
-/// What a role written before its text is followed by, as the refusal and the
-/// bytes of `after` it takes when it is a second role or a reference suffix:
-/// docutils allows a role in one place only, and a role and a link not at
-/// all.
-pub(super) fn prefix_role_trailer(after: &str) -> Option<(RoleRefusal, usize)> {
-    match read_trailer(after)? {
-        (Trailer::None, _) => None,
-        (Trailer::Role(_), length) => Some((RoleRefusal::MultipleRoles, length)),
-        (Trailer::Reference | Trailer::RoleAndReference, length) => {
-            Some((RoleRefusal::RoleAndReference, length))
-        }
     }
 }
 
@@ -224,19 +261,17 @@ pub(super) fn handle_interpreted_text(
 }
 
 /// The node ``:role:`body` `` would be, or `None` when no role answers to
-/// that spelling — or when `body` holds something only the bare form could
-/// (an escaped backquote), so the rewrite no longer reads as one role.
+/// that spelling, or `body` is empty.
 fn dispatch_as_role(
     role: &str,
     body: &str,
     default_domain: Domain,
     ctx: &ParseCtx<'_>,
 ) -> Option<InlineNode> {
-    let spelled = spell_role(role, body);
-    let kind = matching_role_kind(&spelled, ctx)?;
+    let kind = matching_role_kind(role, body, ctx)?;
     Some(handle_inline_match(
         kind,
-        &spelled,
+        &spell_role(role, body),
         None,
         default_domain,
         ctx,
@@ -258,7 +293,7 @@ pub fn read_role(role: &str, body: &str, ctx: &ParseCtx<'_>) -> Option<InlineNod
 /// The `kind` tag of the role `name` is in the role table, or `None` when no
 /// role answers to it: what makes a name a valid default role.
 pub(crate) fn find_role_kind(name: &str, ctx: &ParseCtx<'_>) -> Option<&'static str> {
-    matching_role_kind(&spell_role(name, "x"), ctx)
+    matching_role_kind(name, "x", ctx)
 }
 
 /// ``:role:`body` ``, the spelling the role table reads.
@@ -266,21 +301,27 @@ fn spell_role(role: &str, body: &str) -> String {
     format!(":{role}:`{body}`")
 }
 
-/// The first role table entry matching all of `spelled`, as the scan picks
-/// among equally-placed matches. A name only the catch-all shape matched
-/// counts only if the schema declares it or the document has defined it by
-/// now: otherwise it would stay text, which is not a role.
-fn matching_role_kind(spelled: &str, ctx: &ParseCtx<'_>) -> Option<&'static str> {
+/// The first role table entry matching `role` written before `body`, as the
+/// scan picks among equally-placed matches, or `None` when `body` is empty. A
+/// name only the catch-all shape matched counts only if the schema declares it
+/// or the document has defined it by now: otherwise it would stay text, which
+/// is not a role.
+fn matching_role_kind(role: &str, body: &str, ctx: &ParseCtx<'_>) -> Option<&'static str> {
+    if body.is_empty() {
+        return None;
+    }
+    let spelled = spell_role(role, body);
+    let body_start = spelled.len() - body.len() - 1;
     let kind = scan_patterns().find_map(|pattern| {
         pattern
             .regex
-            .find(spelled)
-            .is_some_and(|m| m.start() == 0 && m.end() == spelled.len())
+            .find(&spelled)
+            .is_some_and(|m| m.start() == 0 && m.end() == body_start)
             .then_some(pattern.kind)
     })?;
     let known = kind != "named_role"
-        || handle_entity_role_match(spelled, ctx.schema).is_some()
-        || handle_custom_role_match(spelled, ctx.document_roles()).is_some();
+        || handle_entity_role_match(&spelled, ctx.schema).is_some()
+        || handle_custom_role_match(&spelled, ctx.document_roles()).is_some();
     known.then_some(kind)
 }
 
@@ -358,8 +399,14 @@ mod tests {
     #[test]
     fn test_read_trailer_reads_both_reference_suffixes() {
         // Given / When / Then
-        assert_eq!(read_trailer("_ rest"), Some((Trailer::Reference, 1)));
-        assert_eq!(read_trailer("__."), Some((Trailer::Reference, 2)));
+        assert_eq!(
+            read_trailer("_ rest"),
+            Some((Trailer::Reference(ReferenceSuffix::Named), 1))
+        );
+        assert_eq!(
+            read_trailer("__."),
+            Some((Trailer::Reference(ReferenceSuffix::Anonymous), 2))
+        );
     }
 
     #[test]
@@ -464,13 +511,77 @@ mod tests {
     }
 
     #[test]
-    fn test_try_match_interpreted_leaves_a_reference_to_the_role_table() {
+    fn test_try_match_interpreted_reads_a_phrase_reference() {
         // Given
-        let text = "`link`_ and `x`";
+        let text = "`link`__ and `x`";
         let closes = find_interpreted_closes(text);
 
+        // When
+        let found = try_match_interpreted(text, 0, 0, &closes);
+
+        // Then
+        assert_eq!(
+            found,
+            Some((
+                8,
+                InlineMarkup::Node(InlineNode::AnonymousReference {
+                    text: "link".to_string(),
+                    span: None,
+                })
+            ))
+        );
+    }
+
+    #[test]
+    fn test_first_close_starts_at_the_position() {
+        // Given
+        let closes = find_interpreted_closes("`a` `b`");
+
         // When / Then
-        assert_eq!(try_match_interpreted(text, 0, 0, &closes), None);
+        assert_eq!(first_close(&closes, 2), Some(&(2, Trailer::None, 0)));
+        assert_eq!(first_close(&closes, 3), Some(&(6, Trailer::None, 0)));
+        assert_eq!(first_close(&closes, 7), None);
+    }
+
+    #[test]
+    fn test_opens_role_text_needs_text_right_after_the_backquote() {
+        // Given / When / Then
+        assert!(opens_role_text(":t:`x`", 4));
+        assert!(!opens_role_text(":t:` x`", 4));
+        assert!(!opens_role_text(":t:``x``", 4));
+        assert!(!opens_role_text(":t:`", 4));
+    }
+
+    #[test]
+    fn test_read_role_text_ends_at_the_first_backquote_that_closes() {
+        // Given / When / Then
+        for (text, expected) in [
+            (":t:`a ` b` c`", Some((10, None))),
+            (
+                ":t:`a`:sup: x",
+                Some((11, Some(RoleRefusal::MultipleRoles))),
+            ),
+            (":t:`a`__", Some((8, Some(RoleRefusal::RoleAndReference)))),
+            (
+                ":t:`a`:sup:_",
+                Some((12, Some(RoleRefusal::RoleAndReference))),
+            ),
+            (":t:`a`s", None),
+            (":t:`", None),
+        ] {
+            let closes = find_interpreted_closes(text);
+            assert_eq!(read_role_text(text, 4, &closes), expected, "{text}");
+        }
+    }
+
+    #[test]
+    fn test_ends_interpreted_text_after_an_escaped_space_only() {
+        // Given / When / Then
+        assert!(ends_interpreted_text("`a"));
+        assert!(ends_interpreted_text("`a\0 "));
+        assert!(!ends_interpreted_text("`a "));
+        assert!(!ends_interpreted_text("`a\0"));
+        assert!(!ends_interpreted_text(""));
     }
 
     #[test]
@@ -570,39 +681,18 @@ mod tests {
     }
 
     #[test]
-    fn test_refused_unescapes_the_source_it_shows() {
-        // Given
-        let text = crate::inline::escapes::EscapedText::new(r":ref:`\*`_");
-
-        // When
-        let node = refused(text.as_str(), RoleRefusal::RoleAndReference);
+    fn test_refused_shows_the_source() {
+        // Given / When
+        let node = refused(":ref:`x`_", RoleRefusal::RoleAndReference);
 
         // Then
         assert_eq!(
             node,
             InlineNode::RefusedRole {
-                text: ":ref:`*`_".to_string(),
+                text: ":ref:`x`_".to_string(),
                 refusal: RoleRefusal::RoleAndReference,
                 span: None,
             }
-        );
-    }
-
-    #[test]
-    fn test_prefix_role_trailer_refuses_a_second_role_or_a_reference() {
-        // Given / When / Then
-        assert_eq!(prefix_role_trailer(" x"), None);
-        assert_eq!(
-            prefix_role_trailer(":sup: x"),
-            Some((RoleRefusal::MultipleRoles, 5))
-        );
-        assert_eq!(
-            prefix_role_trailer("__"),
-            Some((RoleRefusal::RoleAndReference, 2))
-        );
-        assert_eq!(
-            prefix_role_trailer(":sup:_"),
-            Some((RoleRefusal::RoleAndReference, 6))
         );
     }
 
@@ -639,7 +729,14 @@ mod tests {
     fn test_matching_role_kind_prefers_the_first_table_entry() {
         // Given — `:sub:` also has the catch-all's shape
         // When / Then
-        assert_eq!(matching_role_kind(":sub:`2`", &ctx()), Some("script"));
+        assert_eq!(matching_role_kind("sub", "2", &ctx()), Some("script"));
+    }
+
+    #[test]
+    fn test_matching_role_kind_reads_a_role_around_any_text_but_none() {
+        // Given / When / Then
+        assert_eq!(matching_role_kind("sub", "a ` b", &ctx()), Some("script"));
+        assert_eq!(matching_role_kind("sub", "", &ctx()), None);
     }
 
     #[test]

@@ -11,6 +11,7 @@
 use rinx_ast::{InlineNode, Registry, RegistryTarget, RoleRefusal};
 
 use crate::explicit_title::split_optional_title;
+use crate::inline::backquotes::backquoted_text;
 use crate::inline::escapes::unescape;
 use crate::inline::regexes::REGISTRY_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
@@ -36,7 +37,7 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 pub(crate) fn handle_registry_match(m_str: &str) -> InlineNode {
     let caps = REGISTRY_ROLE_REGEX.captures(m_str).unwrap();
     let registry = registry_named(&caps["role"]);
-    let (display, target) = split_optional_title(&caps["target"]);
+    let (display, target) = split_optional_title(backquoted_text(m_str));
     let target = unescape(&target);
     match RegistryTarget::parse(registry, &target) {
         Ok(target) => InlineNode::RegistryReference {
