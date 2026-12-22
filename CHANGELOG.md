@@ -115,6 +115,12 @@ incompatible ways.
   in docutils, and an anonymous target may be written `__ https://…`. Before,
   the rest of a wrapped URI became a block quote, and the short form was shown
   as text.
+- An anonymous target without a destination, `.. __:` or `__` on a line of its
+  own, leads its reference to what follows it, as in docutils, rather than
+  being read as a label named `_` or shown as text. `target.malformed` warns at
+  a target name starting with an underscore (`.. __a: url`), which is written
+  `` .. _`_a`: url ``. A target directly below a malformed one is read rather
+  than joined to its text.
 - An anonymous reference pairs with its target by the order both are written,
   as in docutils. A target in a figure's legend, an entity's section or an
   `.. entity-update::` was not counted. A reference the page shows out of

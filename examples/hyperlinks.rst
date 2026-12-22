@@ -122,5 +122,16 @@ The dots and the colon may be left out: this is `Example 3`__.
 
 __ https://example.com/three
 
+Without a destination, an anonymous target leads to what follows it, as a label
+does: `the next paragraph`__ and `the one after it`__.
+
+.. __:
+
+This paragraph is where the first of these links leads.
+
+__
+
+And this one is where the second does.
+
 You can also use embedded URIs anonymously: `Google Search <https://google.com>`__.
 These do not consume targets from the list above.

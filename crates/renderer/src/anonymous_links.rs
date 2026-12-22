@@ -1,5 +1,5 @@
 //! Pairing a document's anonymous references (`` `text`__ ``) with its
-//! anonymous targets (`__ https://…`).
+//! anonymous targets (`__ https://…`, or `.. __:` for what follows it).
 //!
 //! docutils' `AnonymousHyperlinks` transform links the n-th reference of a
 //! document to its n-th target, both counted in the order they are written
@@ -14,28 +14,45 @@
 
 use std::collections::HashMap;
 
-use rinx_ast::{Child, InlineNode, LinkDestination, Node, for_each_child};
+use rinx_ast::{AnchorIdAllocator, Child, InlineNode, LinkDestination, Node, for_each_child};
 
-/// Where each anonymous reference of a node tree leads.
+/// Where each anonymous reference of a node tree leads, and the anchor of
+/// each internal anonymous target in it.
 ///
-/// Looked up by the reference itself — its address, so the nodes this was
-/// computed from must be the very ones rendered, not a copy.
+/// Looked up by the reference or target itself — its address, so the nodes
+/// this was computed from must be the very ones rendered, not a copy.
 #[derive(Debug, Default)]
 pub(crate) struct AnonymousLinks {
     destinations: HashMap<usize, LinkDestination>,
+    anchors: HashMap<usize, String>,
 }
 
+/// What an internal target's id is numbered after: `target-1`, as docutils
+/// makes it of the element's name.
+const ANCHOR_PREFIX: &str = "target";
+
 impl AnonymousLinks {
-    /// Pairs the anonymous references and targets found anywhere in `nodes`.
-    pub(crate) fn of(nodes: &[Node]) -> Self {
+    /// Pairs the anonymous references and targets found anywhere in `nodes`,
+    /// taking the ids of the internal targets from `ids`.
+    pub(crate) fn of(nodes: &[Node], ids: &mut AnchorIdAllocator) -> Self {
         let mut written = Written::default();
         written.collect(nodes);
+        let mut anchors = HashMap::new();
+        let destinations: Vec<LinkDestination> = written
+            .targets
+            .into_iter()
+            .map(|(target, destination)| {
+                destination.cloned().unwrap_or_else(|| {
+                    let id = ids.allocate_numbered(ANCHOR_PREFIX);
+                    let link = LinkDestination::Uri(format!("#{id}"));
+                    anchors.insert(target, id);
+                    link
+                })
+            })
+            .collect();
         Self {
-            destinations: written
-                .references
-                .into_iter()
-                .zip(written.targets.into_iter().cloned())
-                .collect(),
+            destinations: written.references.into_iter().zip(destinations).collect(),
+            anchors,
         }
     }
 
@@ -44,11 +61,17 @@ impl AnonymousLinks {
     pub(crate) fn destination_of(&self, reference: &InlineNode) -> Option<&LinkDestination> {
         self.destinations.get(&address(reference))
     }
+
+    /// The id the internal target `target` is to be written with, the first
+    /// time it is asked for: a page holds an id once.
+    pub(crate) fn take_anchor_of(&mut self, target: &Node) -> Option<String> {
+        self.anchors.remove(&address(target))
+    }
 }
 
-/// The key a reference is looked up by.
-fn address(reference: &InlineNode) -> usize {
-    std::ptr::from_ref(reference) as usize
+/// The key a reference or target is looked up by.
+fn address<T>(node: &T) -> usize {
+    std::ptr::from_ref(node) as usize
 }
 
 /// The anonymous references and targets of a node tree, each in the order
@@ -56,7 +79,8 @@ fn address(reference: &InlineNode) -> usize {
 #[derive(Default)]
 struct Written<'a> {
     references: Vec<usize>,
-    targets: Vec<&'a LinkDestination>,
+    /// Each target's address and the destination it writes, if any.
+    targets: Vec<(usize, Option<&'a LinkDestination>)>,
 }
 
 impl<'a> Written<'a> {
@@ -65,7 +89,7 @@ impl<'a> Written<'a> {
     fn collect(&mut self, nodes: &'a [Node]) {
         for node in nodes {
             if let Node::AnonymousTarget { destination } = node {
-                self.targets.push(destination);
+                self.targets.push((address(node), destination.as_ref()));
             }
             for_each_child(node, &mut |child| match child {
                 Child::Nodes(nodes) => self.collect(nodes),
@@ -93,8 +117,13 @@ mod tests {
 
     fn target(uri: &str) -> Node {
         Node::AnonymousTarget {
-            destination: LinkDestination::Uri(uri.to_string()),
+            destination: Some(LinkDestination::Uri(uri.to_string())),
         }
+    }
+
+    /// [`AnonymousLinks::of`] in a document holding no other id.
+    fn links_of(nodes: &[Node]) -> AnonymousLinks {
+        AnonymousLinks::of(nodes, &mut AnchorIdAllocator::new())
     }
 
     /// Where `links` leads each reference in the paragraph `node`.
@@ -125,13 +154,53 @@ mod tests {
         ];
 
         // When
-        let links = AnonymousLinks::of(&nodes);
+        let links = links_of(&nodes);
 
         // Then
         assert_eq!(
             destinations(&links, &nodes[0]),
             [Some("https://a.example"), Some("https://b.example")]
         );
+    }
+
+    #[test]
+    fn test_of_leads_a_target_without_a_destination_to_its_anchor() {
+        // Given — the id the first would get is another element's
+        let nodes = vec![
+            Node::paragraph(vec![reference("a"), reference("b"), reference("c")]),
+            Node::AnonymousTarget { destination: None },
+            target("https://b.example"),
+            Node::AnonymousTarget { destination: None },
+        ];
+        let mut ids = AnchorIdAllocator::new();
+        ids.reserve("target-1");
+
+        // When
+        let mut links = AnonymousLinks::of(&nodes, &mut ids);
+
+        // Then
+        assert_eq!(
+            destinations(&links, &nodes[0]),
+            [
+                Some("#target-2"),
+                Some("https://b.example"),
+                Some("#target-3")
+            ]
+        );
+        assert_eq!(links.take_anchor_of(&nodes[1]).as_deref(), Some("target-2"));
+        assert_eq!(links.take_anchor_of(&nodes[2]), None);
+        assert_eq!(links.take_anchor_of(&nodes[3]).as_deref(), Some("target-3"));
+    }
+
+    #[test]
+    fn test_take_anchor_of_gives_an_anchor_once() {
+        // Given
+        let nodes = vec![Node::AnonymousTarget { destination: None }];
+        let mut links = links_of(&nodes);
+
+        // When / Then
+        assert!(links.take_anchor_of(&nodes[0]).is_some());
+        assert_eq!(links.take_anchor_of(&nodes[0]), None);
     }
 
     #[test]
@@ -148,7 +217,7 @@ mod tests {
         ];
 
         // When
-        let links = AnonymousLinks::of(&nodes);
+        let links = links_of(&nodes);
 
         // Then
         assert_eq!(
@@ -166,7 +235,7 @@ mod tests {
         ];
 
         // When
-        let links = AnonymousLinks::of(&nodes);
+        let links = links_of(&nodes);
 
         // Then
         assert_eq!(
@@ -190,7 +259,7 @@ mod tests {
         ];
 
         // When
-        let links = AnonymousLinks::of(&nodes);
+        let links = links_of(&nodes);
 
         // Then
         assert_eq!(

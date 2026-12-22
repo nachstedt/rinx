@@ -1,6 +1,7 @@
 //! Hyperlink target parsing: the named `.. _label: destination` form and the
 //! anonymous one, `.. __: destination` or `__ destination` for short. A
-//! destination is a URI, or another target's name (`.. _a: b_`).
+//! destination is a URI, or another target's name (`.. _a: b_`); a target of
+//! either form without one leads to what follows it.
 //!
 //! A target takes the indented lines below it up to a blank one, and both its
 //! name and its destination may wrap over them.
@@ -41,10 +42,13 @@ pub(super) fn try_parse_target(
     }
     let (consumed, text) = target_block(lines, i);
 
-    if let Some(start) = anonymous_destination_start(&text)
-        && let Some(destination) = read_destination(&text[start..])
-    {
-        return Some((consumed, Node::AnonymousTarget { destination }));
+    if let Some(start) = anonymous_destination_start(&text) {
+        return Some((
+            consumed,
+            Node::AnonymousTarget {
+                destination: read_destination(&text[start..]),
+            },
+        ));
     }
     if !opens_target(&text) {
         return None;
@@ -144,12 +148,16 @@ struct NamedTargetParts {
 /// Blanks after the `_` and before the colon are skipped, deliberately more
 /// lenient than docutils: it reads `.. _ name:` as a comment, silently
 /// discarding what was evidently meant as a label.
+///
+/// An underscore opens no name, unless escaped or in backquotes: it is an
+/// anonymous target's (`.. __:`), so `.. __a: url` is malformed, as in
+/// docutils.
 fn split_named_target(block: &str) -> Option<NamedTargetParts> {
     let escaped = EscapedText::new(block);
     let text = escaped.as_str();
     let marker_end = marker_end(text)?;
     let start = marker_end + text[marker_end..].find(|c: char| c == '\n' || !c.is_whitespace())?;
-    if text[start..].starts_with('\n') {
+    if text[start..].starts_with(['\n', MARKER]) {
         None
     } else if text[start..].starts_with('`') {
         split_backquoted_name(text, start + 1)
@@ -470,18 +478,6 @@ mod tests {
         );
     }
 
-    /// The destination of every anonymous target `input` parses to.
-    fn anonymous_targets(input: &str) -> Vec<rinx_ast::LinkDestination> {
-        let parsed = parse_with_map("test.rst", input);
-        let mut found = Vec::new();
-        rinx_ast::walk_nodes(&parsed.document.nodes, &mut |node| {
-            if let Node::AnonymousTarget { destination } = node {
-                found.push(destination.clone());
-            }
-        });
-        found
-    }
-
     /// A destination naming the target `name`.
     fn alias(name: &str) -> rinx_ast::LinkDestination {
         rinx_ast::LinkDestination::Name(rinx_ast::TargetName::new(name))
@@ -550,26 +546,6 @@ mod tests {
     }
 
     #[test]
-    fn test_parse_joins_an_anonymous_targets_destination() {
-        // Given — both ways to write one
-        for marker in [".. __:", "__"] {
-            // When / Then
-            assert_eq!(
-                anonymous_targets(&format!("{marker} https://x.org/\n   path\n")),
-                vec![uri("https://x.org/path")]
-            );
-            assert_eq!(
-                anonymous_targets(&format!("{marker}\n   https://x.org/\n   path\n")),
-                vec![uri("https://x.org/path")]
-            );
-            assert_eq!(
-                anonymous_targets(&format!("{marker} `the other\n   target`_\n")),
-                vec![alias("the other target")]
-            );
-        }
-    }
-
-    #[test]
     fn test_parse_ends_a_target_at_a_blank_or_unindented_line() {
         // Given — a block quote after a blank line, and a paragraph below
         for input in [".. _a:\n\n   Quote.\n", ".. _a:\nText.\n"] {
@@ -580,35 +556,6 @@ mod tests {
             assert_eq!(targets(input), vec![("a".to_string(), None)]);
             assert_eq!(parsed.document.nodes.len(), 2, "for {input:?}");
         }
-    }
-
-    #[test]
-    fn test_parse_reads_consecutive_short_anonymous_targets() {
-        // When / Then
-        assert_eq!(
-            anonymous_targets("__ https://x.org\n__ other_\n"),
-            vec![uri("https://x.org"), alias("other")]
-        );
-    }
-
-    #[test]
-    fn test_parse_reads_no_short_anonymous_target_without_a_blank_or_a_destination() {
-        // When / Then
-        for input in [
-            "__init__ x\n",
-            "__\n",
-            "___ x\n",
-            "Text\n__ https://x.org\n",
-        ] {
-            assert!(anonymous_targets(input).is_empty(), "for {input:?}");
-        }
-    }
-
-    #[test]
-    fn test_parse_reports_an_anonymous_target_without_a_blank_after_its_colon() {
-        // When / Then
-        assert!(anonymous_targets(".. __:https://x.org\n").is_empty());
-        assert_eq!(malformed_lines(".. __:https://x.org\n"), vec![1]);
     }
 
     #[test]
@@ -645,6 +592,45 @@ mod tests {
         assert_eq!(
             name_spans(&parsed),
             vec![Some(Span::new(Position::new(1, 7), Position::new(2, 7)))]
+        );
+    }
+
+    #[test]
+    fn test_parse_reports_a_name_opening_with_an_underscore() {
+        // When / Then
+        for input in [
+            ".. __w: https://x.org\n",
+            ".. __w:\n",
+            ".. __ w: https://x.org\n",
+            ".. _ _w: https://x.org\n",
+        ] {
+            assert!(targets(input).is_empty(), "for {input:?}");
+            assert_eq!(malformed_lines(input), vec![1], "for {input:?}");
+        }
+    }
+
+    #[test]
+    fn test_parse_reads_an_escaped_or_backquoted_leading_underscore_into_the_name() {
+        // When / Then
+        for input in [".. _\\_w: https://x.org\n", ".. _`_w`: https://x.org\n"] {
+            assert_eq!(
+                targets(input),
+                vec![("_w".to_string(), Some(uri("https://x.org")))],
+                "for {input:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_parse_reads_the_target_below_a_malformed_one() {
+        // When
+        let input = ".. __w: https://x.org\n   more\n.. _a: https://y.org\n";
+
+        // Then
+        assert_eq!(malformed_lines(input), vec![1]);
+        assert_eq!(
+            targets(input),
+            vec![("a".to_string(), Some(uri("https://y.org")))]
         );
     }
 

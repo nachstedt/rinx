@@ -29,6 +29,8 @@ mod target;
 mod transition;
 
 #[cfg(test)]
+mod anonymous_target_tests;
+#[cfg(test)]
 mod block_lines_tests;
 #[cfg(test)]
 mod definition_term_tests;
