@@ -35,12 +35,21 @@ local function request(method, params)
   end
 end
 
+--- Whether `result` is empty, or a completion list empty so far: while the
+--- workspace scan runs, a completion of what it has yet to find is a list
+--- without items, marked incomplete for the client to ask again.
+local function is_unanswered(result)
+  return result == nil
+    or vim.tbl_isempty(result)
+    or (result.isIncomplete == true and vim.tbl_isempty(result.items))
+end
+
 --- `request`, asked again until it answers: the workspace scan may still run.
 local function request_until_answered(method, params)
   local result
   vim.wait(TIMEOUT, function()
     result = request(method, params)
-    return result ~= nil and not vim.tbl_isempty(result)
+    return not is_unanswered(result)
   end, 100)
   return result
 end
