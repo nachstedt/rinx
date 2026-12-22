@@ -39,6 +39,8 @@ mod definition_term_tests;
 #[cfg(test)]
 mod explicit_markup_pipeline_tests;
 #[cfg(test)]
+mod field_list_pipeline_tests;
+#[cfg(test)]
 mod indented_block_pipeline_tests;
 #[cfg(test)]
 mod letter_case_pipeline_tests;

@@ -68,6 +68,17 @@ pub(super) fn parse_paragraph(
             break;
         }
 
+        if ends_field_list(lines, i, current_pos_line) {
+            report_missing_blank_line(
+                DiagnosticCode::ListFieldNoBlankLine,
+                "Field list",
+                lines,
+                current_pos_line,
+                diagnostics,
+                ctx,
+            );
+            break;
+        }
         if starts_block_below_refused(lines, i, current_pos_line)
             && detect_adornment(lines, current_pos_line).is_some()
         {
@@ -141,15 +152,21 @@ fn may_hold_indented_line(lines: &[&str], start: usize, at: usize) -> bool {
         || (at == start + 1 && is_long_adornment(first))
 }
 
+/// Whether the text from `lines[start]` on is a field list, shown as a
+/// paragraph for want of support, that ends above the unindented `lines[at]`:
+/// docutils ends one at any such line that is no further field.
+fn ends_field_list(lines: &[&str], start: usize, at: usize) -> bool {
+    let is_field = |line: &str| split_field_marker(line).is_some();
+    is_field(lines[start])
+        && lines.get(at).is_some_and(|line| {
+            !line.trim().is_empty() && !line.starts_with([' ', '\t']) && !is_field(line)
+        })
+}
+
 /// Whether docutils starts a new block at `lines[at]`, although no blank line
 /// ends the text from `lines[start]` on, because that text is no paragraph
-/// but a block shown as one: a field, whose list is not supported and ends at
-/// the first unindented line, or an overline without a title or underline.
+/// but a block shown as one: an overline without a title or underline.
 fn starts_block_below_refused(lines: &[&str], start: usize, at: usize) -> bool {
-    if split_field_marker(lines[start].trim_end()).is_some() {
-        let above = lines[at - 1];
-        return above.starts_with([' ', '\t']) || split_field_marker(above.trim_end()).is_some();
-    }
     find_malformed_overline(lines, start)
         .is_some_and(|malformed| at == start + malformed.line_count())
 }
@@ -270,7 +287,6 @@ mod tests {
     #[test]
     fn test_starts_block_below_refused_only_where_docutils_starts_one() {
         // Given
-        let field = ["T", ":a: x", ":b: y", "    z", "c", "d"];
         let untitled = ["====", "a", "b", "c"];
         let adjacent = ["====", "----", "a", "b"];
         let starts = |lines: &[&str], start: usize| -> Vec<usize> {
@@ -280,10 +296,24 @@ mod tests {
         };
 
         // When / Then
-        assert_eq!(starts(&field, 1), [2, 3, 4]);
         assert_eq!(starts(&untitled, 0), [3]);
         assert_eq!(starts(&adjacent, 0), [2]);
         assert!(starts(&["a", "b", "c"], 0).is_empty());
+    }
+
+    #[test]
+    fn test_ends_field_list_only_at_an_unindented_line_that_is_no_field() {
+        // Given
+        let lines = ["T", ":a: x", ":b: y", "    z", "", "====", "d"];
+        let ends = |start: usize| -> Vec<usize> {
+            (start + 1..=lines.len())
+                .filter(|at| ends_field_list(&lines, start, *at))
+                .collect()
+        };
+
+        // When / Then — text, not being a field list, never ends as one
+        assert_eq!(ends(1), [5, 6]);
+        assert!(ends(0).is_empty());
     }
 
     #[test]

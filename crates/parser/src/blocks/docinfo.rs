@@ -1,58 +1,69 @@
 //! The document-level field list Sphinx calls file-wide metadata.
 //!
 //! Deliberately *not* general field-list support, which is its own unimplemented
-//! feature: only a contiguous run of `:name: value` lines at the very top of a
-//! document is read, and only as raw strings. That is exactly where Sphinx
-//! requires `:orphan:`, the one field that currently means anything, so this is
-//! the minimum that makes `:orphan:` work rather than a half-built version of a
-//! construct that deserves a proper implementation.
+//! feature: only the field list a document opens with is read, and only as raw
+//! strings. That is exactly where Sphinx requires `:orphan:`, the one field that
+//! currently means anything, so this is the minimum that makes `:orphan:` work
+//! rather than a half-built version of a construct that deserves a proper
+//! implementation.
 //!
-//! The lines are *consumed*, so they no longer reach the block parser and no
-//! longer render as a stray paragraph — which is what they did before.
+//! The lines are *consumed*, bodies included, so they never reach the block
+//! parser: Sphinx takes its metadata off the page as well. Only an abstract and
+//! a dedication stay on it.
 
 use std::collections::BTreeMap;
+use std::ops::Range;
 
 use super::field_marker::split_field_marker;
+use super::indented_block::IndentedBlock;
 
-/// Splits a document's leading metadata field list off its content, returning
-/// the fields and the number of lines they occupied.
+/// The field list a document opens with.
+#[derive(Debug, Default, PartialEq, Eq)]
+pub(super) struct DocumentMetadata {
+    /// Each field's body as written, dedented; the last of a name wins, as in
+    /// Sphinx.
+    pub(super) fields: BTreeMap<String, String>,
+    /// The lines of each field docutils shows on the page, above the
+    /// document's own content, rather than taking off it.
+    pub(super) displayed: Vec<Range<usize>>,
+    /// Index of the first line after the list, blank lines it ends with
+    /// included; zero when the document opens with none.
+    pub(super) end: usize,
+}
+
+/// Reads the field list `lines`, a whole document's, open with.
 ///
-/// Leading blank lines are allowed before the block (and counted), since an
-/// author may well start a file with one. A comment, a directive or any prose
-/// ends the block: metadata must come first or not at all.
-pub(super) fn split_document_metadata(lines: &[&str]) -> (BTreeMap<String, String>, usize) {
-    let mut fields = BTreeMap::new();
-
-    // Skip blank lines ahead of the block, but only keep them if a field
-    // actually follows — otherwise the document simply starts with blanks.
-    let first_content = lines.iter().position(|line| !line.trim().is_empty());
-    let Some(start) = first_content else {
-        return (fields, 0);
-    };
-
-    let mut index = start;
-    while index < lines.len() {
-        let line = lines[index];
-        // An indented line is a field's continuation or something else
-        // entirely; either way this simple reader stops rather than guessing.
-        if line.starts_with(char::is_whitespace) {
-            break;
-        }
-        let trimmed = line.trim();
-        if trimmed.is_empty() {
-            break;
-        }
-        let Some((name, value)) = split_field_marker(trimmed) else {
+/// Blank lines may precede it and separate its fields, and a field's body is
+/// every line below its marker that is blank or indented. A comment, a
+/// directive or any prose ends the list: metadata must come first or not at
+/// all.
+pub(super) fn read_document_metadata(lines: &[&str]) -> DocumentMetadata {
+    let mut metadata = DocumentMetadata::default();
+    while let Some(marker) = (metadata.end..lines.len()).find(|&at| !lines[at].trim().is_empty()) {
+        let line = lines[marker].trim_end();
+        let Some((name, value)) = split_field_marker(line) else {
             break;
         };
-        fields.insert(name.to_string(), value.trim().to_string());
-        index += 1;
+        let text = value.trim_start();
+        let column = (!text.is_empty()).then(|| line.chars().count() - text.chars().count());
+        let body = IndentedBlock::after_marker(lines, marker, 0, column);
+        if is_displayed(name) && !body.lines.is_empty() {
+            metadata.displayed.push(marker..body.end);
+        }
+        metadata
+            .fields
+            .insert(name.to_string(), body.lines.join("\n"));
+        metadata.end = body.end;
     }
+    metadata
+}
 
-    if fields.is_empty() {
-        return (BTreeMap::new(), 0);
-    }
-    (fields, index)
+/// Whether docutils' `DocInfo` transform makes a topic of the field `name`,
+/// which Sphinx leaves on the page when it takes the others off.
+fn is_displayed(name: &str) -> bool {
+    ["abstract", "dedication"]
+        .iter()
+        .any(|topic| name.eq_ignore_ascii_case(topic))
 }
 
 #[cfg(test)]
@@ -65,11 +76,11 @@ mod tests {
         let lines = vec![":orphan:", "", "Title", "====="];
 
         // When
-        let (fields, consumed) = split_document_metadata(&lines);
+        let DocumentMetadata { fields, end, .. } = read_document_metadata(&lines);
 
         // Then
         assert_eq!(fields.get("orphan"), Some(&String::new()));
-        assert_eq!(consumed, 1);
+        assert_eq!(end, 2);
     }
 
     #[test]
@@ -78,11 +89,11 @@ mod tests {
         let lines = vec![":tocdepth: 2", "", "Title"];
 
         // When
-        let (fields, consumed) = split_document_metadata(&lines);
+        let DocumentMetadata { fields, end, .. } = read_document_metadata(&lines);
 
         // Then
         assert_eq!(fields.get("tocdepth"), Some(&"2".to_string()));
-        assert_eq!(consumed, 1);
+        assert_eq!(end, 2);
     }
 
     #[test]
@@ -91,11 +102,11 @@ mod tests {
         let lines = vec![":orphan:", ":tocdepth: 2", "", "Title"];
 
         // When
-        let (fields, consumed) = split_document_metadata(&lines);
+        let DocumentMetadata { fields, end, .. } = read_document_metadata(&lines);
 
         // Then
         assert_eq!(fields.len(), 2);
-        assert_eq!(consumed, 2);
+        assert_eq!(end, 3);
     }
 
     #[test]
@@ -104,11 +115,11 @@ mod tests {
         let lines = vec!["", "", ":orphan:", "", "Title"];
 
         // When
-        let (fields, consumed) = split_document_metadata(&lines);
+        let DocumentMetadata { fields, end, .. } = read_document_metadata(&lines);
 
         // Then — the blanks are consumed with the block.
         assert!(fields.contains_key("orphan"));
-        assert_eq!(consumed, 3);
+        assert_eq!(end, 4);
     }
 
     #[test]
@@ -118,11 +129,11 @@ mod tests {
         let lines = vec!["Title", "=====", "", ":orphan:"];
 
         // When
-        let (fields, consumed) = split_document_metadata(&lines);
+        let DocumentMetadata { fields, end, .. } = read_document_metadata(&lines);
 
         // Then
         assert!(fields.is_empty());
-        assert_eq!(consumed, 0);
+        assert_eq!(end, 0);
     }
 
     #[test]
@@ -131,11 +142,11 @@ mod tests {
         let lines = vec!["Title", "====="];
 
         // When
-        let (fields, consumed) = split_document_metadata(&lines);
+        let DocumentMetadata { fields, end, .. } = read_document_metadata(&lines);
 
         // Then
         assert!(fields.is_empty());
-        assert_eq!(consumed, 0);
+        assert_eq!(end, 0);
     }
 
     #[test]
@@ -144,11 +155,11 @@ mod tests {
         let lines = vec![".. note::", "", "   Hi"];
 
         // When
-        let (fields, consumed) = split_document_metadata(&lines);
+        let DocumentMetadata { fields, end, .. } = read_document_metadata(&lines);
 
         // Then
         assert!(fields.is_empty());
-        assert_eq!(consumed, 0);
+        assert_eq!(end, 0);
     }
 
     #[test]
@@ -157,11 +168,11 @@ mod tests {
         let lines = vec!["   :orphan:", "", "Title"];
 
         // When
-        let (fields, consumed) = split_document_metadata(&lines);
+        let DocumentMetadata { fields, end, .. } = read_document_metadata(&lines);
 
         // Then
         assert!(fields.is_empty());
-        assert_eq!(consumed, 0);
+        assert_eq!(end, 0);
     }
 
     #[test]
@@ -170,11 +181,11 @@ mod tests {
         let lines = vec![":oops", "", "Title"];
 
         // When
-        let (fields, consumed) = split_document_metadata(&lines);
+        let DocumentMetadata { fields, end, .. } = read_document_metadata(&lines);
 
         // Then
         assert!(fields.is_empty());
-        assert_eq!(consumed, 0);
+        assert_eq!(end, 0);
     }
 
     #[test]
@@ -184,11 +195,11 @@ mod tests {
         let lines = vec![r":func:`spawn`", "", "More prose."];
 
         // When
-        let (fields, consumed) = split_document_metadata(&lines);
+        let DocumentMetadata { fields, end, .. } = read_document_metadata(&lines);
 
         // Then
         assert!(fields.is_empty(), "{fields:?}");
-        assert_eq!(consumed, 0);
+        assert_eq!(end, 0);
     }
 
     #[test]
@@ -197,7 +208,7 @@ mod tests {
         let lines = vec![": oops: value"];
 
         // When
-        let (fields, _) = split_document_metadata(&lines);
+        let DocumentMetadata { fields, .. } = read_document_metadata(&lines);
 
         // Then
         assert!(fields.is_empty());
@@ -209,11 +220,11 @@ mod tests {
         let lines: Vec<&str> = vec![];
 
         // When
-        let (fields, consumed) = split_document_metadata(&lines);
+        let DocumentMetadata { fields, end, .. } = read_document_metadata(&lines);
 
         // Then
         assert!(fields.is_empty());
-        assert_eq!(consumed, 0);
+        assert_eq!(end, 0);
     }
 
     #[test]
@@ -222,10 +233,84 @@ mod tests {
         let lines = vec!["", "  ", ""];
 
         // When
-        let (fields, consumed) = split_document_metadata(&lines);
+        let DocumentMetadata { fields, end, .. } = read_document_metadata(&lines);
 
         // Then
         assert!(fields.is_empty());
-        assert_eq!(consumed, 0);
+        assert_eq!(end, 0);
+    }
+
+    /// The body [`read_document_metadata`] reads for the field `a` of `lines`,
+    /// and the line it goes on at.
+    fn body_of_a(lines: &[&str]) -> (String, usize) {
+        let metadata = read_document_metadata(lines);
+        (metadata.fields["a"].clone(), metadata.end)
+    }
+
+    #[test]
+    fn test_reads_a_body_below_the_marker() {
+        // Given / When / Then — directly below, and past a blank line
+        assert_eq!(body_of_a(&[":a:", "   x", "T"]), ("x".to_string(), 2));
+        assert_eq!(body_of_a(&[":a:", "", "  x", "T"]), ("x".to_string(), 3));
+    }
+
+    #[test]
+    fn test_dedents_a_body_by_its_least_indented_line_below_the_marker() {
+        // Given — lines indented more and less than the text beside the marker
+        let lines = [":a: x", "      y", "", " z", "", "T"];
+
+        // When / Then
+        assert_eq!(body_of_a(&lines), ("x\n     y\n\nz".to_string(), 5));
+    }
+
+    #[test]
+    fn test_measures_the_marker_in_characters() {
+        // Given / When
+        let metadata = read_document_metadata(&[":ä:  ö"]);
+
+        // Then
+        assert_eq!(metadata.fields["ä"], "ö");
+    }
+
+    #[test]
+    fn test_goes_on_past_blank_lines_between_fields() {
+        // Given / When
+        let metadata = read_document_metadata(&[":a:", "", ":b: y", "", "Text"]);
+
+        // Then
+        assert_eq!(metadata.fields.len(), 2);
+        assert_eq!(metadata.end, 4);
+    }
+
+    #[test]
+    fn test_keeps_the_last_of_two_fields_of_one_name() {
+        // Given / When / Then
+        assert_eq!(body_of_a(&[":a: x", ":a: y"]), ("y".to_string(), 2));
+    }
+
+    #[test]
+    fn test_displays_only_an_abstract_and_a_dedication_with_a_body() {
+        // Given
+        let lines = [
+            ":a: x",
+            ":Abstract:",
+            "   y",
+            "",
+            ":dedication: z",
+            ":abstract:",
+        ];
+
+        // When
+        let metadata = read_document_metadata(&lines);
+
+        // Then
+        assert_eq!(metadata.displayed, [1..4, 4..5]);
+    }
+
+    #[test]
+    fn test_is_displayed_ignores_case() {
+        // Given / When / Then
+        assert!(is_displayed("Abstract") && is_displayed("dedication"));
+        assert!(!is_displayed("orphan") && !is_displayed("abstracts"));
     }
 }
