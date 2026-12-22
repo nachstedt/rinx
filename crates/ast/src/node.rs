@@ -57,6 +57,10 @@ pub enum Node {
     /// target, leading to what follows as `.. _name:` does.
     AnonymousTarget {
         destination: Option<LinkDestination>,
+        /// Where the target was written, as the parse's source map records
+        /// it: an alias (`.. __: name_`) uses the label it names there.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        block: Option<BlockId>,
     },
     BulletList {
         bullet: char,
@@ -199,7 +203,10 @@ impl Node {
             Self::Target {
                 destination: None,
                 ..
-            } | Self::AnonymousTarget { destination: None }
+            } | Self::AnonymousTarget {
+                destination: None,
+                ..
+            }
         )
     }
 
@@ -237,14 +244,14 @@ impl Node {
             | Self::Paragraph { block, .. }
             | Self::Directive { block, .. }
             | Self::Target { block, .. }
+            | Self::AnonymousTarget { block, .. }
             | Self::Table { block, .. }
             | Self::LiteralBlock { block, .. }
             | Self::DoctestBlock { block, .. }
             | Self::Transition { block }
             | Self::BlockQuote { block, .. }
             | Self::LineBlock { block, .. } => *block,
-            Self::AnonymousTarget { .. }
-            | Self::BulletList { .. }
+            Self::BulletList { .. }
             | Self::EnumeratedList { .. }
             | Self::DefinitionList { .. }
             | Self::OptionList { .. }
@@ -254,21 +261,21 @@ impl Node {
 
     /// Where this node's [`Self::block`] is kept, for the parser to record
     /// it — `None` for a node that is never placed: a list, whose items are,
-    /// and the nodes that render nothing.
+    /// and a comment.
     pub fn block_mut(&mut self) -> Option<&mut Option<BlockId>> {
         match self {
             Self::Heading { block, .. }
             | Self::Paragraph { block, .. }
             | Self::Directive { block, .. }
             | Self::Target { block, .. }
+            | Self::AnonymousTarget { block, .. }
             | Self::Table { block, .. }
             | Self::LiteralBlock { block, .. }
             | Self::DoctestBlock { block, .. }
             | Self::Transition { block }
             | Self::BlockQuote { block, .. }
             | Self::LineBlock { block, .. } => Some(block),
-            Self::AnonymousTarget { .. }
-            | Self::BulletList { .. }
+            Self::BulletList { .. }
             | Self::EnumeratedList { .. }
             | Self::DefinitionList { .. }
             | Self::OptionList { .. }
@@ -294,16 +301,34 @@ mod tests {
 
         // When / Then
         assert!(named(None).is_internal_target());
-        assert!(Node::AnonymousTarget { destination: None }.is_internal_target());
+        assert!(
+            Node::AnonymousTarget {
+                destination: None,
+                block: None
+            }
+            .is_internal_target()
+        );
         assert!(!named(uri()).is_internal_target());
-        assert!(!Node::AnonymousTarget { destination: uri() }.is_internal_target());
+        assert!(
+            !Node::AnonymousTarget {
+                destination: uri(),
+                block: None
+            }
+            .is_internal_target()
+        );
         assert!(!Node::Comment.is_internal_target());
     }
 
     #[test]
     fn test_hands_targets_on_past_directives_without_an_element() {
         // When / Then
-        assert!(Node::AnonymousTarget { destination: None }.hands_targets_on());
+        assert!(
+            Node::AnonymousTarget {
+                destination: None,
+                block: None
+            }
+            .hands_targets_on()
+        );
         assert!(Node::directive(Directive::CNamespacePop).hands_targets_on());
         assert!(Node::directive(Directive::PyCurrentModule { module: None }).hands_targets_on());
         assert!(!Node::Comment.hands_targets_on());

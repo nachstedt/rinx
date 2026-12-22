@@ -384,7 +384,10 @@ mod tests {
         // Given
         let nodes = vec![
             label("sec"),
-            Node::AnonymousTarget { destination: None },
+            Node::AnonymousTarget {
+                destination: None,
+                block: None,
+            },
             heading("Sec"),
         ];
 

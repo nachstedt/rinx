@@ -91,7 +91,7 @@ impl<'a> Written<'a> {
     /// [`for_each_child`]'s to say, whose match is exhaustive.
     fn collect(&mut self, nodes: &'a [Node], chained: &ChainedTargets<'a>) {
         for node in nodes {
-            if let Node::AnonymousTarget { destination } = node {
+            if let Node::AnonymousTarget { destination, .. } = node {
                 let destination = destination
                     .as_ref()
                     .or_else(|| chained.destination_of(node));
@@ -124,6 +124,7 @@ mod tests {
     fn target(uri: &str) -> Node {
         Node::AnonymousTarget {
             destination: Some(LinkDestination::Uri(uri.to_string())),
+            block: None,
         }
     }
 
@@ -174,10 +175,16 @@ mod tests {
         // Given — the id the first would get is another element's
         let nodes = vec![
             Node::paragraph(vec![reference("a"), reference("b"), reference("c")]),
-            Node::AnonymousTarget { destination: None },
+            Node::AnonymousTarget {
+                destination: None,
+                block: None,
+            },
             Node::Comment,
             target("https://b.example"),
-            Node::AnonymousTarget { destination: None },
+            Node::AnonymousTarget {
+                destination: None,
+                block: None,
+            },
         ];
         let mut ids = AnchorIdAllocator::new();
         ids.reserve("target-1");
@@ -202,7 +209,10 @@ mod tests {
     #[test]
     fn test_take_anchor_of_gives_an_anchor_once() {
         // Given
-        let nodes = vec![Node::AnonymousTarget { destination: None }];
+        let nodes = vec![Node::AnonymousTarget {
+            destination: None,
+            block: None,
+        }];
         let mut links = links_of(&nodes);
 
         // When / Then
@@ -259,6 +269,7 @@ mod tests {
                 InlineNode::AnonymousHyperlink {
                     text: "embedded".to_string(),
                     target: LinkDestination::Uri("https://embedded.example".to_string()),
+                    span: None,
                 },
                 reference("a"),
             ]),

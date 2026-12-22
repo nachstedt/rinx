@@ -182,6 +182,10 @@ fn test_parse_reads_an_anonymous_embedded_uri_ending_in_an_underscore_as_a_uri()
         vec![InlineNode::AnonymousHyperlink {
             text: "x".to_string(),
             target: LinkDestination::Uri("https://example.org/foo_".to_string()),
+            span: Some(rinx_ast::Span::new(
+                rinx_ast::Position::new(1, 1),
+                rinx_ast::Position::new(1, 33)
+            )),
         }]
     );
 }

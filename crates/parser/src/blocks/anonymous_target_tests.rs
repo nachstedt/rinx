@@ -1,7 +1,7 @@
 //! What the block parser reads as an anonymous target, in both of its forms:
 //! `.. __: destination` and `__ destination`.
 
-use rinx_ast::{DiagnosticCode, LinkDestination, Node, TargetName, walk_nodes};
+use rinx_ast::{DiagnosticCode, LinkDestination, Node, Position, Span, TargetName, walk_nodes};
 
 use super::dispatch::parse_document;
 
@@ -20,7 +20,7 @@ fn anonymous_targets(input: &str) -> Vec<Option<LinkDestination>> {
     let document = parse_document("test.rst", input);
     let mut found = Vec::new();
     walk_nodes(&document.nodes, &mut |node| {
-        if let Node::AnonymousTarget { destination } = node {
+        if let Node::AnonymousTarget { destination, .. } = node {
             found.push(destination.clone());
         }
     });
@@ -89,7 +89,10 @@ fn test_parse_reads_an_anonymous_target_without_a_destination_as_internal() {
             matches!(
                 document.nodes.as_slice(),
                 [
-                    Node::AnonymousTarget { destination: None },
+                    Node::AnonymousTarget {
+                        destination: None,
+                        ..
+                    },
                     Node::Paragraph { .. }
                 ]
             ),
@@ -108,4 +111,28 @@ fn test_parse_reads_several_internal_anonymous_targets_without_a_duplicate_name(
     // Then
     assert_eq!(anonymous_targets(input), vec![None, None]);
     assert!(parse_document("test.rst", input).diagnostics.is_empty());
+}
+
+#[test]
+fn test_parse_records_the_lines_of_an_anonymous_target() {
+    // Given — both forms, one nested and wrapped
+    let input = ".. __: install_\n\n.. note::\n\n   __ `the\n      guide`_\n";
+
+    // When
+    let (document, map) = crate::parse_placed("test.rst", input);
+
+    // Then
+    let mut lines = Vec::new();
+    walk_nodes(&document.nodes, &mut |node| {
+        if let Node::AnonymousTarget { block, .. } = node {
+            lines.push(block.and_then(|id| map.block_lines(id)));
+        }
+    });
+    assert_eq!(
+        lines,
+        [
+            Some(Span::new(Position::new(1, 1), Position::new(1, 16))),
+            Some(Span::new(Position::new(5, 4), Position::new(6, 14))),
+        ]
+    );
 }

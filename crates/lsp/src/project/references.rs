@@ -189,6 +189,9 @@ pub enum UseForm {
     /// definition directly when that is the definition's name, and through
     /// the aliases its page writes otherwise.
     Named(TargetName),
+    /// An anonymous reference, `` `text`__ ``, which writes no name: its
+    /// target's alias, a use of its own, does.
+    Anonymous,
     /// One id among others on a relation option's line, which the span
     /// holds only the line of.
     RelationId(EntityId),
@@ -203,6 +206,7 @@ impl UseForm {
             WrittenUse::Reference { .. } => Self::Role,
             WrittenUse::TocEntry { .. } => Self::TocEntry,
             WrittenUse::NamedReference { chain, .. } => Self::Named(chain.first().clone()),
+            WrittenUse::AnonymousReference { .. } => Self::Anonymous,
         }
     }
 }

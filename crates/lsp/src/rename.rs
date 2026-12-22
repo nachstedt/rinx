@@ -141,8 +141,9 @@ impl NamePlace {
 }
 
 /// Where the name stands in a use written as `form` from `start` to `end` of
-/// `text` — `None` for a `.. toctree::` entry, which names a document, and
-/// where the text holds no such construct there.
+/// `text` — `None` for a `.. toctree::` entry, which names a document, for an
+/// anonymous reference, which writes no name, and where the text holds no such
+/// construct there.
 #[must_use]
 pub fn use_name_place(
     form: &UseForm,
@@ -155,7 +156,7 @@ pub fn use_name_place(
         UseForm::Named(_) => named_reference(&chars_between(text, start, end)),
         UseForm::RelationId(id) => relation_id(text, start.line, id),
         UseForm::Name => whole(&chars_between(text, start, end)),
-        UseForm::TocEntry => None,
+        UseForm::TocEntry | UseForm::Anonymous => None,
     }
 }
 
@@ -230,21 +231,23 @@ fn role_target(chars: &[(Position, char)]) -> Option<NamePlace> {
 }
 
 /// The name a named reference `chars` hold is written as: in `name_`, in
-/// `` `name`_ ``, in the alias of `` `text <name_>`_ ``, or after the colon
-/// of an alias target `.. _a: name_`.
+/// `` `name`_ ``, in the alias of `` `text <name_>`_ `` or
+/// `` `text <name_>`__ ``, or as the destination of an alias target,
+/// `.. _a: name_`, `.. __: name_` or `__ name_`.
 fn named_reference(chars: &[(Position, char)]) -> Option<NamePlace> {
     let text: String = chars.iter().map(|(_, c)| c).collect();
-    let mut start = 0;
-    if text.starts_with(".. ") {
-        // Past the colon the parser ends the target's own name at.
-        start = rinx_parser::target_destination_start(&text)?;
-    }
+    // Past an alias target's own name or marker, as the parser reads it.
+    let mut start = rinx_parser::target_destination_start(&text).unwrap_or(0);
     start += blanks(&chars[start..]);
     let mut end = chars.len() - blanks_before(&chars[start..]);
     if end <= start || chars[end - 1].1 != '_' {
         return None;
     }
     end -= 1;
+    // The second underscore of an anonymous reference embedding its alias.
+    if text.ends_with("`__") {
+        end -= 1;
+    }
     if !(chars[start].1 == '`' && chars[end - 1].1 == '`' && end - start >= 2) {
         return place(chars, start..end, true);
     }

@@ -247,7 +247,8 @@ fn test_parse_creates_anonymous_target_node() {
         Node::AnonymousTarget {
             destination: Some(rinx_ast::LinkDestination::Uri(
                 "https://example.com".to_string()
-            ))
+            )),
+            block: None,
         }
     );
 }
@@ -293,7 +294,8 @@ fn test_parse_creates_anonymous_hyperlink_with_embedded_uri() {
             inlines[1],
             InlineNode::AnonymousHyperlink {
                 text: "Google".to_string(),
-                target: rinx_ast::LinkDestination::Uri("https://google.com".to_string())
+                target: rinx_ast::LinkDestination::Uri("https://google.com".to_string()),
+                span: Some(at(1, 5, 36)),
             }
         );
     } else {
@@ -1237,6 +1239,7 @@ fn test_parse_reads_an_anonymous_embedded_alias() {
         InlineNode::AnonymousHyperlink {
             text: "the guide".to_string(),
             target: rinx_ast::LinkDestination::Name(rinx_ast::TargetName::new("guide")),
+            span: Some(at(1, 5, 27)),
         }
     );
 }

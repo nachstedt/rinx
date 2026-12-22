@@ -190,7 +190,9 @@ pub(crate) fn render_nodes_with_paragraph_class(
             } => {
                 render_target_anchor(html, name.value(), ctx);
             }
-            Node::AnonymousTarget { destination: None } => {
+            Node::AnonymousTarget {
+                destination: None, ..
+            } => {
                 render_anonymous_target_anchor(html, node, ctx);
             }
             // External targets and comments produce no HTML output.

@@ -464,6 +464,7 @@ fn test_render_domain_object_resolves_nested_anonymous_hyperlink_in_body() {
                 destination: Some(rinx_ast::LinkDestination::Uri(
                     "https://example.com".to_string(),
                 )),
+                block: None,
             },
         ],
     );

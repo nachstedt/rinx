@@ -1190,6 +1190,7 @@ Para.
                             destination: Some(rinx_ast::LinkDestination::Uri(
                                 "https://example.com/".to_string(),
                             )),
+                            block: None,
                         }],
                         block: None,
                     }],
@@ -1230,11 +1231,13 @@ Para.
                     destination: Some(rinx_ast::LinkDestination::Uri(
                         "https://first.com".to_string(),
                     )),
+                    block: None,
                 },
                 Node::AnonymousTarget {
                     destination: Some(rinx_ast::LinkDestination::Uri(
                         "https://second.com".to_string(),
                     )),
+                    block: None,
                 },
             ],
         );
@@ -1257,6 +1260,7 @@ Para.
                     InlineNode::AnonymousHyperlink {
                         text: "Embedded".to_string(),
                         target: rinx_ast::LinkDestination::Uri("https://embedded.com".to_string()),
+                        span: None,
                     },
                     InlineNode::Text(" then ".to_string()),
                     InlineNode::AnonymousReference {
@@ -1268,6 +1272,7 @@ Para.
                     destination: Some(rinx_ast::LinkDestination::Uri(
                         "https://target.com".to_string(),
                     )),
+                    block: None,
                 },
             ],
         );

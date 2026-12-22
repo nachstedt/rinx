@@ -12,14 +12,15 @@
 //! each document it holds no parse of.
 
 use rinx_ast::{
-    Child, Directive, Document, HyperlinkTarget, InlineNode, LinkDestination, Node, NonEmptyVector,
-    SourceMap, Span, TargetName, TocEntry, WrittenDestinations, explicit_targets, for_each_child,
-    walk_nodes,
+    AnchorIdAllocator, Child, Directive, Document, HyperlinkTarget, InlineNode, LinkDestination,
+    Node, NonEmptyVector, SourceMap, Span, TargetName, TocEntry, WrittenDestinations,
+    explicit_targets, for_each_child, walk_nodes,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
 use rinx_scope::{DocumentScopes, Scope};
 
+use crate::anonymous_links::AnonymousLinks;
 use crate::config::SiteConfig;
 use crate::numbering::Numbering;
 use crate::resolution::{DomainObjectResolver, EntityResolver, OptionResolver};
@@ -38,10 +39,18 @@ pub enum WrittenUse {
     },
     /// An entry of a `.. toctree::`.
     TocEntry { entry: TocEntry, span: Span },
-    /// A named reference — `name_`, `` `text <name_>`_ ``, or an alias
-    /// target's `.. _a: name_` — with the names it passes through in its own
+    /// A named reference — `name_`, `` `text <name_>`_ `` or
+    /// `` `text <name_>`__ ``, or an alias target's `.. _a: name_` or
+    /// `.. __: name_` — with the names it passes through in its own
     /// document, from the one written to the one it lands on.
     NamedReference {
+        chain: NonEmptyVector<TargetName>,
+        span: Span,
+    },
+    /// An anonymous reference, `` `text`__ ``, whose target is an alias: it
+    /// writes no name itself, and passes through `chain` from the name the
+    /// target writes.
+    AnonymousReference {
         chain: NonEmptyVector<TargetName>,
         span: Span,
     },
@@ -55,15 +64,16 @@ impl WrittenUse {
         match self {
             Self::Reference { span, .. }
             | Self::TocEntry { span, .. }
-            | Self::NamedReference { span, .. } => *span,
+            | Self::NamedReference { span, .. }
+            | Self::AnonymousReference { span, .. } => *span,
         }
     }
 }
 
-/// Every cross-reference, named reference and `.. toctree::` entry written
-/// in `doc` with a span, in document order — those spliced in from an
-/// `.. include::`d fragment included, since the including document resolves
-/// them.
+/// Every cross-reference, named or anonymous reference and `.. toctree::`
+/// entry written in `doc` with a span, in document order — those spliced in
+/// from an `.. include::`d fragment included, since the including document
+/// resolves them.
 ///
 /// An alias target's line is found in `source_map`, which only the process
 /// that parsed `doc` has.
@@ -76,6 +86,9 @@ impl WrittenUse {
 pub fn written_uses(doc: &Document, source_map: &SourceMap) -> Vec<WrittenUse> {
     let scopes = DocumentScopes::of(&doc.nodes);
     let written = WrittenDestinations::of(&explicit_targets(&doc.nodes));
+    // Which target an anonymous reference is paired with is all that is asked;
+    // the ids of the internal ones are the page's, not this list's.
+    let anonymous = AnonymousLinks::of(&doc.nodes, &mut AnchorIdAllocator::new());
     let named = |name: &TargetName, span: Option<Span>| {
         Some(WrittenUse::NamedReference {
             chain: written.alias_chain(name)?,
@@ -88,6 +101,10 @@ pub fn written_uses(doc: &Document, source_map: &SourceMap) -> Vec<WrittenUse> {
             destination: Some(LinkDestination::Name(name)),
             block,
             ..
+        }
+        | Node::AnonymousTarget {
+            destination: Some(LinkDestination::Name(name)),
+            block,
         } = node
         {
             uses.extend(named(name, block.and_then(|id| source_map.block_lines(id))));
@@ -113,7 +130,22 @@ pub fn written_uses(doc: &Document, source_map: &SourceMap) -> Vec<WrittenUse> {
                             | HyperlinkTarget::Embedded(LinkDestination::Name(name)),
                         span,
                         ..
+                    }
+                    | InlineNode::AnonymousHyperlink {
+                        target: LinkDestination::Name(name),
+                        span,
+                        ..
                     } => named(name, *span),
+                    InlineNode::AnonymousReference { span, .. } => {
+                        let Some(LinkDestination::Name(name)) = anonymous.destination_of(inline)
+                        else {
+                            return None;
+                        };
+                        Some(WrittenUse::AnonymousReference {
+                            chain: written.alias_chain(name)?,
+                            span: (*span)?,
+                        })
+                    }
                     _ => written_reference(inline, &scopes),
                 }));
             }
@@ -191,13 +223,16 @@ impl<'a> UseResolver<'a> {
                 .into_iter()
                 .collect(),
             WrittenUse::TocEntry { entry, .. } => self.resolver.toc_entry_targets(entry),
-            WrittenUse::NamedReference { chain, .. } => crate::inline::named_reference_target(
-                self.resolver.index,
-                chain,
-                self.resolver.doc_path,
-            )
-            .into_iter()
-            .collect(),
+            WrittenUse::NamedReference { chain, .. }
+            | WrittenUse::AnonymousReference { chain, .. } => {
+                crate::inline::named_reference_target(
+                    self.resolver.index,
+                    chain,
+                    self.resolver.doc_path,
+                )
+                .into_iter()
+                .collect()
+            }
         }
     }
 }
@@ -283,7 +318,7 @@ mod tests {
             .into_iter()
             .map(|written| match written {
                 WrittenUse::Reference { scope, .. } => scope,
-                WrittenUse::TocEntry { .. } | WrittenUse::NamedReference { .. } => None,
+                _ => None,
             })
             .collect();
         assert_eq!(scopes, vec![Some(pkg), None]);
@@ -460,6 +495,63 @@ mod tests {
         assert_eq!(
             named_chains(text),
             vec![vec!["a", "install"], vec!["install"]]
+        );
+    }
+
+    #[test]
+    fn test_written_uses_lists_every_anonymous_form_of_an_alias() {
+        // Given — an embedded alias, and both forms of an anonymous target
+        let text = "`the guide <docs_>`__\n\n.. __: install_\n\n__ `install`_\n\n\
+                    .. _docs: install_\n";
+
+        // When / Then
+        assert_eq!(
+            named_chains(text),
+            vec![
+                vec!["docs", "install"],
+                vec!["install"],
+                vec!["install"],
+                vec!["install"],
+            ]
+        );
+        assert_eq!(use_lines(text), vec![1, 3, 5, 7]);
+    }
+
+    #[test]
+    fn test_written_uses_leads_an_anonymous_reference_through_its_target() {
+        // Given — the first is paired with a URL, the second with an alias,
+        // the third with a target above one, the fourth with a place, and
+        // the fifth with nothing
+        let text = "`a`__ `b`__ `c`__ `d`__ `e`__\n\n__ https://a.example\n\n__ docs_\n\n\
+                    __\n.. _docs: install_\n\n__\n\nText.\n";
+
+        // When
+        let chains: Vec<(u32, Vec<String>)> = uses_of(&rinx_parser::parse(
+            "index.rst",
+            text,
+            &rinx_parser::ParseCtx::default(),
+        ))
+        .into_iter()
+        .filter_map(|written| match written {
+            WrittenUse::AnonymousReference { chain, span } => Some((
+                span.start.column,
+                chain
+                    .as_slice()
+                    .iter()
+                    .map(|name| name.as_str().to_string())
+                    .collect(),
+            )),
+            _ => None,
+        })
+        .collect();
+
+        // Then
+        assert_eq!(
+            chains,
+            vec![
+                (7, vec!["docs".to_string(), "install".to_string()]),
+                (13, vec!["install".to_string()]),
+            ]
         );
     }
 
