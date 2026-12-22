@@ -1,21 +1,22 @@
-use crate::blocks::{parse_blocks, written_extent};
+use crate::blocks::written_extent;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::headings::Adornment;
-use crate::indent::{indent_width, strip_indent};
+use crate::indent::indent_width;
 use crate::inline::{SourceMap, parse_inline_text_mapped};
-use rinx_ast::{DefinitionListItem, Node};
+use rinx_ast::{DefinitionListItem, DiagnosticCode, Node};
 
 use super::block_marker::{ends_definition_list, is_never_a_term};
 use super::field_marker::split_field_marker;
+use super::indented_block::{IndentedBlock, report_missing_blank_line};
 
 /// Detects whether `lines[i]` is the term of a definition-list entry: a
 /// non-blank line immediately followed (no blank line in between) by a
 /// non-blank line that is *more indented* than it, unless it opens a block
 /// of another kind ([`is_never_a_term`]).
 ///
-/// Returns `(term_indent, body_indent)` on a match.
-pub(super) fn detect_definition_term(lines: &[&str], i: usize) -> Option<(usize, usize)> {
+/// Returns the term's indent on a match.
+pub(super) fn detect_definition_term(lines: &[&str], i: usize) -> Option<usize> {
     let line = lines[i].trim_end();
     if line.trim().is_empty() || is_never_a_term(line) {
         return None;
@@ -27,12 +28,7 @@ pub(super) fn detect_definition_term(lines: &[&str], i: usize) -> Option<(usize,
     if next_line.trim().is_empty() {
         return None;
     }
-    let body_indent = indent_width(next_line);
-    if body_indent <= term_indent {
-        return None;
-    }
-
-    Some((term_indent, body_indent))
+    (indent_width(next_line) > term_indent).then_some(term_indent)
 }
 
 /// Parses the definition list starting at `start_i`, if one does.
@@ -43,7 +39,8 @@ pub(super) fn detect_definition_term(lines: &[&str], i: usize) -> Option<(usize,
 ///
 /// Field lists are not supported, so consecutive fields with an indented body
 /// are shown as a definition list, which keeps each body apart. It never
-/// shares a list with real terms: docutils ends either kind at the other.
+/// shares a list with real terms: docutils ends either kind at the other. Nor
+/// is its end reported, since the field below it may have no body to show.
 pub(super) fn try_parse_definition_list(
     lines: &[&str],
     start_i: usize,
@@ -67,7 +64,7 @@ pub(super) fn try_parse_definition_list(
             break;
         }
 
-        let Some((term_indent, body_indent)) = detect_definition_term(lines, i) else {
+        let Some(term_indent) = detect_definition_term(lines, i) else {
             break;
         };
 
@@ -81,60 +78,33 @@ pub(super) fn try_parse_definition_list(
         let term = parse_inline_text_mapped(
             line.trim(),
             ctx.default_domain,
-            &SourceMap::single_line(
-                line.trim(),
-                i,
-                line.chars().take_while(|c| c.is_whitespace()).count(),
-            ),
+            &SourceMap::single_line(line.trim(), i, term_indent),
             ctx,
         );
-        i += 1;
-        // The definition's first line, before `i` walks past the body.
-        let definition_start = i;
-
-        let mut body_lines = Vec::new();
-        while i < lines.len() {
-            let next_line = lines[i].trim_end();
-            if next_line.trim().is_empty() {
-                body_lines.push(String::new());
-                i += 1;
-                continue;
-            }
-
-            let next_indent = indent_width(next_line);
-            if next_indent >= body_indent {
-                body_lines.push(strip_indent(next_line, body_indent).to_string());
-                i += 1;
-            } else {
-                break;
-            }
-        }
-
-        // Remove trailing empty lines to keep the definition body clean.
-        while body_lines.last().is_some_and(String::is_empty) {
-            body_lines.pop();
-        }
-
-        let body_refs: Vec<&str> = body_lines.iter().map(String::as_str).collect();
-        let definition_ctx = ctx
-            .nested(definition_start, body_indent)
-            .without_section_titles();
-        let definition = parse_blocks(&body_refs, adornment_order, diagnostics, &definition_ctx);
-
-        // From the term's line, as an editor reads the entry.
-        let term_line = definition_start - 1;
+        let definition = IndentedBlock::starting_at(lines, i + 1, term_indent);
         items.push(DefinitionListItem {
             term,
-            definition,
-            block: ctx.record_block_lines(written_extent(lines, term_line, i - term_line, ctx)),
+            definition: definition.parse(adornment_order, diagnostics, ctx),
+            // From the term's line, as an editor reads the entry.
+            block: ctx.record_block_lines(written_extent(lines, i, definition.end - i, ctx)),
         });
+        i = definition.end;
     }
 
     if items.is_empty() {
-        None
-    } else {
-        Some((i - start_i, Node::DefinitionList { items }))
+        return None;
     }
+    if !holds_fields {
+        report_missing_blank_line(
+            DiagnosticCode::ListDefinitionNoBlankLine,
+            "Definition list",
+            lines,
+            i,
+            diagnostics,
+            ctx,
+        );
+    }
+    Some((i - start_i, Node::DefinitionList { items }))
 }
 
 #[cfg(test)]
@@ -274,9 +244,9 @@ mod tests {
     }
 
     #[test]
-    fn test_detect_definition_term_reads_both_indents() {
+    fn test_detect_definition_term_reads_the_term_indent() {
         // Given / When / Then
-        assert_eq!(detect_definition_term(&["Term", "   Def"], 0), Some((0, 3)));
+        assert_eq!(detect_definition_term(&["Term", "   Def"], 0), Some(0));
     }
 
     #[test]

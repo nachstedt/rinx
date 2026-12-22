@@ -6,7 +6,7 @@ use crate::diagnostics::Diagnostics;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use crate::headings::Adornment;
-use crate::indent::{indent_width, unindent_body_lines};
+use crate::indent::{common_indent, unindent_body_lines};
 use rinx_ast::{Directive, GlossaryTerm, Node};
 
 use super::options::{DirectiveOptions, classify_options, directive_options};
@@ -22,6 +22,9 @@ use super::options::{DirectiveOptions, classify_options, directive_options};
 /// indentation here, the same way every other multi-line body in this crate
 /// dedents before recursing, keeps a definition's ordinary indentation from
 /// reading as a quote.
+///
+/// Sphinx strips the first line's indentation instead, which cuts characters
+/// off a line indented less; the least indentation loses none.
 fn parse_definition_body(
     definition_lines: &[String],
     body_start: usize,
@@ -31,14 +34,9 @@ fn parse_definition_body(
     ctx: &ParseCtx<'_>,
 ) -> Vec<Node> {
     let def_refs: Vec<&str> = definition_lines.iter().map(String::as_str).collect();
-    let definition_indent = def_refs
-        .iter()
-        .find(|line| !line.trim().is_empty())
-        .map_or(0, |line| indent_width(line));
     let dedented = unindent_body_lines(&def_refs);
-    let dedented_refs: Vec<&str> = dedented.iter().map(String::as_str).collect();
-    let def_ctx = ctx.nested(body_start + definition_start, definition_indent);
-    parse_blocks(&dedented_refs, adornment_order, diagnostics, &def_ctx)
+    let def_ctx = ctx.nested(body_start + definition_start, common_indent(&def_refs));
+    parse_blocks(&dedented, adornment_order, diagnostics, &def_ctx)
 }
 
 directive_options! {

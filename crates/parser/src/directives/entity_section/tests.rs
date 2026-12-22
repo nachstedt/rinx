@@ -129,3 +129,25 @@ fn test_a_section_name_is_inert_without_a_schema() {
         vec![rinx_ast::DiagnosticCode::DirectiveUnknown],
     );
 }
+
+#[test]
+fn test_a_section_loses_no_text_left_of_its_first_line() {
+    // Given — the second line's text starts where the first is indented
+    let rst = ".. rationale::\n\n       Quoted.\n\n     Because.\n";
+
+    // When
+    let doc = parse(rst);
+
+    // Then
+    let Some(Node::Directive {
+        directive: Directive::EntitySection { body, .. },
+        ..
+    }) = doc.nodes.first()
+    else {
+        panic!("expected a section");
+    };
+    let [Node::BlockQuote { .. }, Node::Paragraph { content, .. }] = body.as_slice() else {
+        panic!("expected a quote and a paragraph, found {body:?}");
+    };
+    assert_eq!(content, &[rinx_ast::InlineNode::Text("Because.".into())]);
+}

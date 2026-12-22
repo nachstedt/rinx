@@ -13,7 +13,7 @@
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::indent::{indent_width, strip_indent};
+use crate::indent::{common_indent, indent_width, strip_indent};
 use crate::inline::{SourceMap, parse_inline_text_mapped};
 use rinx_ast::{Diagnostic, DiagnosticCode, InlineNode, LineBlockItem, Node};
 
@@ -91,8 +91,8 @@ pub(super) fn try_parse_line_block(
 /// Collects one logical item starting at the marker line `lines[i]`
 /// (`line` is that same line, already right-trimmed), whose text begins at
 /// `text_start_col`. Continuation lines — physical lines that aren't
-/// themselves a marker, indented at least as far as `text_start_col` — join
-/// the same item, dedented to that column and re-joined with `\n`, matching
+/// themselves a marker, indented past the marker — join the same item,
+/// dedented by the indentation they share and re-joined with `\n`, matching
 /// docutils' `get_first_known_indented` call in `line_block_line`: a long
 /// verse line wrapped onto several physical lines is still one logical line.
 ///
@@ -115,24 +115,26 @@ fn collect_line_block_item(
         Some(text_start_col - 2)
     };
 
-    let mut raw_lines: Vec<(usize, &str)> = vec![(i, strip_indent(line, text_start_col))];
-    let mut j = i + 1;
-    while j < lines.len() {
-        let next = lines[j].trim_end();
-        if next.trim().is_empty() || indent_width(next) < text_start_col {
-            break;
-        }
-        raw_lines.push((j, strip_indent(next, text_start_col)));
-        j += 1;
-    }
+    let marker_indent = indent_width(line);
+    let end = (i + 1..lines.len())
+        .find(|&at| {
+            let next = lines[at].trim_end();
+            next.is_empty() || indent_width(next) <= marker_indent
+        })
+        .unwrap_or(lines.len());
+    let continuation_indent = common_indent(&lines[i + 1..end]);
 
-    let mut text = String::new();
+    let first = strip_indent(line, text_start_col);
+    let mut text = first.to_string();
     let mut map = SourceMap::none();
-    for (offset, (line_idx, stripped)) in raw_lines.iter().enumerate() {
-        if offset > 0 {
+    map.push(0, first, i, text_start_col);
+    for (at, next) in lines.iter().enumerate().take(end).skip(i + 1) {
+        let stripped = strip_indent(next.trim_end(), continuation_indent);
+        // docutils drops the empty text beside a bare `|`.
+        if !text.is_empty() {
             text.push('\n');
         }
-        map.push(text.len(), stripped, *line_idx, text_start_col);
+        map.push(text.len(), stripped, at, continuation_indent);
         text.push_str(stripped);
     }
     let content = if text.is_empty() {
@@ -141,7 +143,7 @@ fn collect_line_block_item(
         parse_inline_text_mapped(&text, ctx.default_domain, &map, ctx)
     };
 
-    (j - i, RawItem { indent, content })
+    (end - i, RawItem { indent, content })
 }
 
 /// Resolves every item's inherited indent: the first item's `None` (a bare

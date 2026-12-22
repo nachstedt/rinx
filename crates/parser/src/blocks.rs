@@ -16,6 +16,7 @@ mod duplicate_targets;
 mod enumerated_list;
 mod explicit_markup;
 pub(crate) mod field_marker;
+mod indented_block;
 mod index_ids;
 mod line_block;
 mod literal_block;
@@ -36,6 +37,8 @@ mod block_lines_tests;
 mod definition_term_tests;
 #[cfg(test)]
 mod explicit_markup_pipeline_tests;
+#[cfg(test)]
+mod indented_block_pipeline_tests;
 #[cfg(test)]
 mod letter_case_pipeline_tests;
 #[cfg(test)]

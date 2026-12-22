@@ -21,7 +21,7 @@
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::indent::{indent_width, strip_indent};
+use crate::indent::{common_indent, strip_indent};
 use rinx_ast::{Diagnostic, DiagnosticCode};
 
 use super::body::{DirectiveBody, MarkerLine};
@@ -43,7 +43,7 @@ pub(in crate::directives) fn read_directive_block<'a, 'c>(
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'c>,
 ) -> DirectiveInvocation<'a, 'c> {
-    let indent = shared_indent(&body.lines);
+    let indent = common_indent(&body.lines);
     let lines = block_lines(marker, body, indent);
     let block_ctx = ctx
         .hanging(marker.index, marker.argument.column, indent)
@@ -105,18 +105,6 @@ fn block_lines(marker: &MarkerLine<'_>, body: &DirectiveBody<'_>, indent: usize)
         }
     }));
     lines
-}
-
-/// The indentation every non-blank line of `lines` shares — docutils strips
-/// the smallest one from a directive's block, so lines indented deeper, such
-/// as further signatures aligned under the first, keep the difference.
-fn shared_indent(lines: &[&str]) -> usize {
-    lines
-        .iter()
-        .filter(|line| !line.trim().is_empty())
-        .map(|line| indent_width(line))
-        .min()
-        .unwrap_or(0)
 }
 
 /// Where a block's arguments, options and content lie.
@@ -591,16 +579,6 @@ mod tests {
             .filter_map(|d| d.span.map(|span| span.start))
             .collect();
         assert_eq!(starts, [Position::new(2, 4), Position::new(4, 4)]);
-    }
-
-    #[test]
-    fn test_shared_indent_is_the_smallest_indentation_of_a_non_blank_line() {
-        // Given / When / Then — further signatures aligned deeper than options
-        assert_eq!(
-            shared_indent(&["           AF_INET", "", "   :no-index:"]),
-            3
-        );
-        assert_eq!(shared_indent(&["", ""]), 0);
     }
 
     #[test]

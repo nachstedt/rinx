@@ -2,15 +2,16 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
-use crate::blocks::{parse_blocks, written_extent};
+use crate::blocks::written_extent;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::headings::Adornment;
 use crate::indent::{indent_width, strip_indent};
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, Node, OptionArgument, OptionArgumentDelimiter, OptionListItem,
-    OptionSpec,
+    DiagnosticCode, Node, OptionArgument, OptionArgumentDelimiter, OptionListItem, OptionSpec,
 };
+
+use super::indented_block::{IndentedBlock, report_missing_blank_line};
 
 /// The docutils `option_marker` transition pattern (`parsers/rst/states.py`),
 /// ported character-for-character from its `pats` fragments:
@@ -162,73 +163,6 @@ fn parse_one_option_spec(spec: &str) -> Option<OptionSpec> {
     }
 }
 
-/// One option-list item's description: its lines, dedented, and where they
-/// were written.
-#[derive(Debug, PartialEq, Eq)]
-struct Description {
-    /// The description's lines, each dedented, with no trailing blank line.
-    lines: Vec<String>,
-    /// Index of the description's first line in the list's lines.
-    first_line: usize,
-    /// The column the first line starts at, when it shares the marker's line
-    /// and so sits apart from the lines below it.
-    first_line_column: Option<usize>,
-    /// How many characters were stripped from every line but a hanging first.
-    indent: usize,
-    /// Index of the first line after the item, blank lines it ends with
-    /// included.
-    end: usize,
-}
-
-/// Collects the description of the item whose marker sits on `lines[marker]`,
-/// as docutils' `get_first_known_indented` does: the text after the gap at
-/// `gap_end` (`None` when nothing follows the marker), then every following
-/// line that is blank or indented past `item_indent`, dedented by the least
-/// indent among them. A description starting below its marker skips the blank
-/// lines above it; with no text at all, the line is not an item (`None`).
-fn collect_description(
-    lines: &[&str],
-    marker: usize,
-    item_indent: usize,
-    gap_end: Option<usize>,
-) -> Option<Description> {
-    let end = (marker + 1..lines.len())
-        .find(|&at| {
-            let line = lines[at].trim_end();
-            !line.trim().is_empty() && indent_width(line) <= item_indent
-        })
-        .unwrap_or(lines.len());
-    let indent = lines[marker + 1..end]
-        .iter()
-        .filter(|line| !line.trim().is_empty())
-        .map(|line| indent_width(line))
-        .min();
-    let dedent = |line: &&str| strip_indent(line.trim_end(), indent.unwrap_or(0)).to_string();
-
-    let (first_line, mut description_lines) = if let Some(column) = gap_end {
-        let first = strip_indent(lines[marker].trim_end(), column).to_string();
-        let rest = lines[marker + 1..end].iter().map(dedent);
-        (
-            marker,
-            std::iter::once(first).chain(rest).collect::<Vec<_>>(),
-        )
-    } else {
-        let first = (marker + 1..end).find(|&at| !lines[at].trim().is_empty())?;
-        (first, lines[first..end].iter().map(dedent).collect())
-    };
-    while description_lines.last().is_some_and(String::is_empty) {
-        description_lines.pop();
-    }
-
-    Some(Description {
-        lines: description_lines,
-        first_line,
-        first_line_column: gap_end,
-        indent: indent.or(gap_end).unwrap_or(0),
-        end,
-    })
-}
-
 pub(super) fn try_parse_option_list(
     lines: &[&str],
     start_i: usize,
@@ -256,18 +190,12 @@ pub(super) fn try_parse_option_list(
             Some(_) => break,
         }
 
-        let Some(description) = collect_description(lines, i, item_indent, same_line_desc_col)
-        else {
+        let description = IndentedBlock::after_marker(lines, i, item_indent, same_line_desc_col);
+        // A marker with no description at all is no item.
+        if description.lines.is_empty() {
             break;
-        };
-
-        let body_refs: Vec<&str> = description.lines.iter().map(String::as_str).collect();
-        let item_ctx = match description.first_line_column {
-            Some(column) => ctx.hanging(description.first_line, column, description.indent),
-            None => ctx.nested(description.first_line, description.indent),
         }
-        .without_section_titles();
-        let parsed = parse_blocks(&body_refs, adornment_order, diagnostics, &item_ctx);
+        let parsed = description.parse(adornment_order, diagnostics, ctx);
 
         items.push(OptionListItem {
             options,
@@ -280,14 +208,14 @@ pub(super) fn try_parse_option_list(
     if items.is_empty() {
         return None;
     }
-    if i < lines.len() && !lines[i - 1].trim().is_empty() {
-        diagnostics.push(Diagnostic::at(
-            DiagnosticCode::ListOptionNoBlankLine,
-            "Option list ends without a blank line; unexpected unindent.",
-            // The last line the list consumed: the unindent is what follows it.
-            ctx.line_span(i - 1, lines[i - 1]),
-        ));
-    }
+    report_missing_blank_line(
+        DiagnosticCode::ListOptionNoBlankLine,
+        "Option list",
+        lines,
+        i,
+        diagnostics,
+        ctx,
+    );
     Some((i - start_i, Node::OptionList { items }))
 }
 

@@ -269,6 +269,10 @@ diagnostic_codes! {
     /// blank line in between, such as `-a  Description` directly over a
     /// paragraph.
     ListOptionNoBlankLine => "list.option-no-blank-line",
+    /// A definition list ended by a line directly after it that is no further
+    /// term, with no blank line in between, such as a paragraph directly below
+    /// a definition.
+    ListDefinitionNoBlankLine => "list.definition-no-blank-line",
 
     // --- Literal blocks ------------------------------------------------------
     /// A paragraph ending in `::` followed by neither an indented nor a quoted
