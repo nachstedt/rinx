@@ -24,6 +24,7 @@ use rinx_ast::{
 use rinx_entity::{EntitySchema, EntityType};
 
 use crate::default_role::DefaultRole;
+use crate::document_head::DocumentHead;
 use crate::document_roles::DocumentRoles;
 use crate::line_shifts::LineShifts;
 use crate::parser_config::ParserConfig;
@@ -243,6 +244,10 @@ pub struct ParseCtx<'a> {
     /// [`crate::parse`], which owns one table per document; a context
     /// built without it defines no roles and keeps the configured default.
     document_roles: Option<&'a DocumentRoles>,
+    /// The head of the document, where a field list is its metadata; `None`
+    /// inside a container, whose field lists never are. State like
+    /// [`Self::document_roles`], and set by [`crate::parse`] the same way.
+    document_head: Option<&'a DocumentHead>,
     /// Where the document's markup is recorded as it is read — the blocks an
     /// editor folds and the names it colours. State like
     /// [`Self::document_roles`], and set by [`crate::parse`] the same
@@ -354,6 +359,7 @@ impl<'a> ParseCtx<'a> {
             config: ParserConfig::empty_ref(),
             configured_default_role: &DefaultRole::TITLE_REFERENCE,
             document_roles: None,
+            document_head: None,
             syntax: None,
             prolog: None,
             epilog: None,
@@ -387,6 +393,23 @@ impl<'a> ParseCtx<'a> {
             document_roles: Some(roles),
             ..*self
         }
+    }
+
+    /// The same context, its lines standing at `head` of the document while
+    /// that is open, or at none.
+    #[must_use]
+    pub(crate) fn with_document_head(&self, head: Option<&'a DocumentHead>) -> Self {
+        Self {
+            document_head: head,
+            ..*self
+        }
+    }
+
+    /// The head of the document this context's lines stand at, or `None`
+    /// inside a container.
+    #[must_use]
+    pub(crate) const fn document_head(&self) -> Option<&'a DocumentHead> {
+        self.document_head
     }
 
     /// The same context, recording the document's markup into `syntax`.
@@ -657,10 +680,14 @@ impl<'a> ParseCtx<'a> {
     }
 
     /// The context for a container's content, in which a section title may
-    /// not stand: docutils' default for every nested parse.
+    /// not stand: docutils' default for every nested parse. Nor is a field
+    /// list in there the document's metadata.
     #[must_use]
     pub(crate) fn without_section_titles(&self) -> Self {
-        self.with_section_titles(SectionTitles::Forbidden)
+        Self {
+            document_head: None,
+            ..self.with_section_titles(SectionTitles::Forbidden)
+        }
     }
 
     /// The context for a table cell's content, before whose blocks no
@@ -834,6 +861,7 @@ impl<'a> ParseCtx<'a> {
             config: self.config,
             configured_default_role: self.configured_default_role,
             document_roles: self.document_roles,
+            document_head: self.document_head,
             syntax: self.syntax,
             // A fragment is text of the document that includes it, which was
             // decorated once already.
@@ -1228,6 +1256,27 @@ mod tests {
 
         // Then
         assert_eq!(body.section_titles(), SectionTitles::Forbidden);
+    }
+
+    #[test]
+    fn test_only_a_container_leaves_the_head_of_the_document() {
+        // Given
+        let head = DocumentHead::default();
+        let base = ParseCtx::with_domain(Domain::Py);
+
+        // When
+        let ctx = base.with_document_head(Some(&head));
+
+        // Then
+        assert!(base.document_head().is_none());
+        assert!(ctx.nested(2, 0).document_head().is_some());
+        assert!(ctx.spliced(FileId::new(0)).document_head().is_some());
+        assert!(
+            ctx.included(FileId::new(0), "part.rst", &[])
+                .document_head()
+                .is_some()
+        );
+        assert!(ctx.without_section_titles().document_head().is_none());
     }
 
     #[test]

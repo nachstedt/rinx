@@ -1,3 +1,5 @@
+.. A comment, such as a licence header, may stand above the metadata.
+
 :orphan:
 
 Deliberately Unreferenced

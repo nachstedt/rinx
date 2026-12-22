@@ -18,7 +18,9 @@ called from `RSTParser.decorate`):
 
 - **The prolog goes after the docinfo.** The leading lines matching a field
   (`:orphan:`, `:tocdepth: 2`) stay first, so they are still metadata. A blank
-  line is inserted after the docinfo and after the prolog.
+  line is inserted after the docinfo and after the prolog. Fields below a
+  comment do not count as leading here: the prolog goes above the comment, and
+  the fields are metadata only if the prolog shows nothing.
 - **The epilog goes after the last line**, after a blank line.
 - **Positions name the text, not the document.** The inserted lines carry the
   source `<rst_prolog>` or `<rst_epilog>` and their line within the text, so a

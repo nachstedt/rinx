@@ -139,7 +139,7 @@ pub(in crate::directives) fn parse_if_builder(
         return Vec::new();
     }
 
-    let content = invocation.content_with_enclosing_titles();
+    let content = invocation.spliced_content();
     if content.lines.iter().all(|line| line.trim().is_empty()) {
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::IfBuilderEmptyBody,

@@ -144,3 +144,125 @@ fn test_field_list_that_goes_on_or_ends_cleanly_is_not_reported() {
         assert_eq!(reported(&doc), [], "for {input:?}");
     }
 }
+
+/// `above`, then a blank line and a leading field list with text below it.
+fn above_fields(above: &str) -> String {
+    format!("{above}\n\n:orphan:\n:a: b\n   c\n\nText.")
+}
+
+#[test]
+fn test_fields_below_blocks_the_reader_never_sees_are_metadata() {
+    // Given — what docutils' `DocInfo` transform passes over
+    for above in [
+        ".. A licence header.",
+        "..\n   A licence\n\n   header.\n\n.. Another",
+        "..",
+        ".. noqa: toctree.orphan-document",
+        ".. _label:",
+        ".. _uri: https://example.com",
+        "__ https://example.com",
+        ".. |name| replace:: text",
+        ".. index:: term",
+        ".. role:: custom",
+        ".. default-role:: math",
+        ".. sectnum::",
+        ".. py:module:: m",
+        ".. py:currentmodule:: m",
+        ".. c:namespace:: n",
+        ".. program:: p",
+        ".. testsetup::\n\n   x = 1",
+        ".. raw:: html\n\n   <b>",
+        ".. meta::\n   :description: x",
+    ] {
+        // When
+        let doc = parse_document("test.rst", &above_fields(above));
+
+        // Then
+        assert_eq!(
+            metadata(&doc),
+            [("a", "b\nc"), ("orphan", "")],
+            "for {above:?}"
+        );
+        let paragraphs = doc
+            .nodes
+            .iter()
+            .filter(|node| matches!(node, Node::Paragraph { .. }))
+            .count();
+        assert_eq!(paragraphs, 1, "for {above:?}: {:?}", doc.nodes);
+    }
+}
+
+#[test]
+fn test_fields_below_content_are_no_metadata() {
+    // Given / When / Then — a title among it, which Sphinx does not promote
+    for above in [
+        "Title\n=====",
+        "Text.",
+        ".. note:: x",
+        ".. contents::",
+        ".. highlight:: c",
+        ".. toctree::\n   :hidden:",
+        ".. py:module:: m\n\n   Text.",
+        ".. only:: html\n\n   Text.",
+        "   :b: quoted",
+        "* :b: x",
+        ".. note::\n\n   :b: x",
+        ".. comment\n\nText.",
+    ] {
+        let doc = parse_document("test.rst", &above_fields(above));
+        assert_eq!(metadata(&doc), [], "for {above:?}");
+    }
+}
+
+#[test]
+fn test_only_the_first_field_list_is_metadata() {
+    // Given
+    let input = ":a: x\n\n.. comment\n\n:orphan:\n\nText.";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    assert_eq!(metadata(&doc), [("a", "x")]);
+    assert_eq!(doc.nodes.len(), 3);
+}
+
+#[test]
+fn test_fields_below_a_comment_are_reported_where_written() {
+    // Given — an unclosed emphasis in an abstract, and a title directly below
+    let input = ".. comment\n\n:orphan:\n:abstract: *x\nTitle\n=====";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    assert_eq!(
+        reported(&doc),
+        [
+            (DiagnosticCode::ListFieldNoBlankLine, 4),
+            (DiagnosticCode::EmphasisUnclosed, 4)
+        ]
+    );
+    assert!(matches!(
+        doc.nodes[..],
+        [Node::Comment, Node::Paragraph { .. }, Node::Heading { .. }]
+    ));
+}
+
+#[test]
+fn test_noqa_above_the_fields_covers_them_and_no_more() {
+    // Given
+    let input = ".. noqa: list.field-no-blank-line\n\n:orphan:\nTitle\n=====\n\n:b: x\nText";
+
+    // When
+    let doc = parse_document("test.rst", input);
+
+    // Then
+    let kept = rinx_ast::retain_reportable(&doc.diagnostics, &doc.suppressions);
+    assert!(doc.metadata.contains_key("orphan"));
+    assert_eq!(
+        kept.map(|d| d.span.expect("positioned").start.line)
+            .collect::<Vec<_>>(),
+        [7]
+    );
+}

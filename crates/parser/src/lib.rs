@@ -6,6 +6,7 @@ pub(crate) mod context;
 pub(crate) mod default_role;
 pub(crate) mod diagnostics;
 pub(crate) mod directives;
+pub(crate) mod document_head;
 pub(crate) mod document_roles;
 pub(crate) mod entity_schema;
 pub(crate) mod explicit_title;

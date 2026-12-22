@@ -378,6 +378,92 @@ mod tests {
     }
 
     #[test]
+    fn test_fields_below_a_comment_are_metadata_unless_the_prolog_shows_content() {
+        // Given — Sphinx inserts the prolog above the comment
+        let rst = ".. comment
+
+:orphan:
+
+Text.
+";
+        for (prolog, is_metadata) in [(".. |a| replace:: b", true), ("Banner.", false)] {
+            // When
+            let document = parse_decorated(prolog, rst, "", NO_FILES);
+
+            // Then
+            assert_eq!(
+                document.metadata.contains_key("orphan"),
+                is_metadata,
+                "for {prolog:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_leading_fields_are_metadata_above_any_prolog() {
+        // Given / When
+        let document = parse_decorated(
+            "Banner.",
+            "
+:orphan:
+
+Text.
+",
+            "",
+            NO_FILES,
+        );
+
+        // Then
+        assert!(document.metadata.contains_key("orphan"));
+        assert_eq!(document.nodes.len(), 2);
+    }
+
+    #[test]
+    fn test_metadata_is_read_below_and_inside_an_include() {
+        // Given — a file showing nothing, one holding the fields, one with text
+        let files = [
+            (
+                "names.txt",
+                ".. |a| replace:: b
+",
+            ),
+            (
+                "fields.txt",
+                ".. comment
+
+:inner: x
+Text
+",
+            ),
+            (
+                "text.txt", "Text.
+",
+            ),
+        ];
+        for (file, expected) in [
+            ("names.txt", Some("orphan")),
+            ("fields.txt", Some("inner")),
+            ("text.txt", None),
+        ] {
+            let rst = format!(
+                ".. include:: {file}
+
+:orphan:
+
+Text.
+"
+            );
+
+            // When
+            let document = parse_decorated("", &rst, "", &files);
+
+            // Then
+            let names: Vec<&str> = document.metadata.keys().map(String::as_str).collect();
+            assert_eq!(names, expected.into_iter().collect::<Vec<_>>(), "{file}");
+        }
+    }
+
+    #[test]
     fn test_a_templated_document_keeps_its_positions_and_its_prolog_is_not_rendered() {
         // Given
         let loader = FakeFiles(HashMap::new());

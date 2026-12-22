@@ -5,6 +5,7 @@
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::try_parse_directive;
+use crate::document_head::DocumentHead;
 use crate::document_roles::{DocumentRoles, RolesInForce};
 use crate::headings::{Adornment, try_parse_heading};
 use crate::syntax_recorder::SyntaxRecorder;
@@ -198,10 +199,6 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     let ctx = &tabbed_ctx;
     let input = vertical_whitespace_as_spaces(&expansion.text);
     let all_lines: Vec<&str> = input.lines().collect();
-    // The document's leading field list is metadata, not content: consuming it
-    // here keeps it out of the block parser, where it would otherwise render as
-    // stray text.
-    let metadata = read_document_metadata(&all_lines);
     let document_ctx = ctx.for_document(path);
     // One table per document: Sphinx forgets a `.. role::` when the document
     // ends, and it applies only from its definition onwards, which the
@@ -210,31 +207,38 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     let syntax = SyntaxRecorder::default();
     let roles_ctx = document_ctx.with_document_roles(&document_roles);
     let whole_ctx = roles_ctx.with_syntax_recorder(&syntax);
-    let ctx = &whole_ctx.nested(metadata.end, 0);
+    let head = DocumentHead::default();
+    let whole_ctx = whole_ctx.with_document_head(Some(&head));
 
     let mut adornment_order: Vec<Adornment> = Vec::new();
 
     let mut nodes = Vec::new();
-    if metadata.end > 0 {
-        report_missing_blank_line(
-            DiagnosticCode::ListFieldNoBlankLine,
-            "Field list",
-            &all_lines,
-            metadata.end,
+    // Fields the document opens with are read ahead of the prolog, which
+    // Sphinx inserts below them. Fields below a comment are read by
+    // `parse_blocks`, as Sphinx inserts the prolog above the comment.
+    let first = all_lines
+        .iter()
+        .take_while(|line| line.trim().is_empty())
+        .count();
+    let mut start = 0;
+    if let Some((consumed, shown)) = try_parse_metadata(
+        &all_lines,
+        first,
+        &mut adornment_order,
+        &mut diagnostics,
+        &whole_ctx,
+    ) {
+        resolve_block_suppressions(
+            &mut Vec::new(),
             &mut diagnostics,
             &whole_ctx,
+            first,
+            consumed,
         );
+        nodes.extend(shown);
+        start = first + consumed;
     }
-    // Shown as any other field list is while none is supported, and above the
-    // prolog, which Sphinx inserts below the metadata.
-    for field in &metadata.displayed {
-        nodes.extend(parse_blocks(
-            &all_lines[field.clone()],
-            &mut adornment_order,
-            &mut diagnostics,
-            &whole_ctx.nested(field.start, 0),
-        ));
-    }
+    let ctx = &whole_ctx.nested(start, 0);
 
     // `rst_prolog` and `rst_epilog`, each a segment of its own around the
     // document's lines, sharing its adornment order and role table — see
@@ -246,7 +250,7 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
         ctx,
     ));
     nodes.extend(parse_blocks(
-        &all_lines[metadata.end..],
+        &all_lines[start..],
         &mut adornment_order,
         &mut diagnostics,
         ctx,
@@ -279,7 +283,7 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     let mut doc = Document::new(path.to_string(), nodes);
     doc.diagnostics = entries;
     doc.suppressions = suppressions;
-    doc.metadata = metadata.fields;
+    doc.metadata = head.into_fields();
     doc.source_files = source_files;
     let mut source_map = syntax.into_source_map();
     source_map.include_sites = include_sites;
@@ -354,8 +358,14 @@ pub(crate) fn parse_blocks(
         }
 
         let (consumed, mut new_nodes) =
-            try_parse_construct(lines, i, &nodes, adornment_order, diagnostics, ctx)
+            try_parse_metadata(lines, i, adornment_order, diagnostics, ctx)
+                .or_else(|| {
+                    try_parse_construct(lines, i, &nodes, adornment_order, diagnostics, ctx)
+                })
                 .unwrap_or_else(|| parse_paragraph(lines, i, diagnostics, ctx));
+        if let Some(head) = ctx.document_head() {
+            head.pass(&new_nodes);
+        }
         let end = i + consumed;
         report_explicit_markup_end(lines, i..end, end - 1, diagnostics, ctx);
         resolve_block_suppressions(&mut pending_noqa, diagnostics, ctx, i, consumed);
@@ -365,6 +375,47 @@ pub(crate) fn parse_blocks(
         i += consumed;
     }
     nodes
+}
+
+/// Reads the field list at line `i` as the document's metadata, when nothing
+/// above it has ended the head of the document, returning the lines consumed
+/// and the nodes of the fields that stay on the page.
+///
+/// Those are shown as any other field list is while none is supported.
+fn try_parse_metadata(
+    lines: &[&str],
+    i: usize,
+    adornment_order: &mut Vec<Adornment>,
+    diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
+) -> Option<(usize, Vec<Node>)> {
+    let head = ctx.document_head().filter(|head| head.is_open())?;
+    let lines = &lines[i..];
+    let metadata = read_document_metadata(lines);
+    if metadata.end == 0 {
+        return None;
+    }
+    head.end_with_fields(metadata.fields);
+
+    let ctx = &ctx.nested(i, 0);
+    report_missing_blank_line(
+        DiagnosticCode::ListFieldNoBlankLine,
+        "Field list",
+        lines,
+        metadata.end,
+        diagnostics,
+        ctx,
+    );
+    let mut shown = Vec::new();
+    for field in metadata.displayed {
+        shown.extend(parse_blocks(
+            &lines[field.clone()],
+            adornment_order,
+            diagnostics,
+            &ctx.nested(field.start, 0),
+        ));
+    }
+    Some((metadata.end, shown))
 }
 
 /// Tries every block construct in turn, in the order the RST grammar requires,

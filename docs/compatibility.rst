@@ -314,8 +314,8 @@ Block-level elements
      - - Term classifiers (``term : classifier``) are not supported.
    * - Field lists
      - 🔶
-     - - Only a document's leading field list is read, and only ``:orphan:``
-         is interpreted.
+     - - Only a document's leading field list, which may stand below comments
+         and targets, is read, and only ``:orphan:`` is interpreted.
        - Field lists are shown as text, and so are a leading ``:abstract:`` and
          ``:dedication:``, which docutils makes topics of.
    * - Option lists

@@ -23,12 +23,12 @@ pub struct Document {
     /// time, long after the comment that excuses it was parsed.
     #[serde(default)]
     pub suppressions: Vec<Suppression>,
-    /// The document-level field list written before the title, if any —
-    /// Sphinx's file-wide metadata.
+    /// The document-level field list written before the title and any other
+    /// content, if any — Sphinx's file-wide metadata.
     ///
-    /// Deliberately *not* general field-list support: only a contiguous run of
-    /// `:name: value` lines at the very top of a document is read, values stay
-    /// raw strings, and nothing renders it. That is where Sphinx requires
+    /// Deliberately *not* general field-list support: only the field list at
+    /// the head of a document is read, below at most comments and other blocks
+    /// that show nothing, values stay raw strings, and nothing renders it. That is where Sphinx requires
     /// `:orphan:`, which is the one field that currently means anything, so
     /// this is the minimum needed rather than a half-built version of a
     /// construct that deserves its own implementation.

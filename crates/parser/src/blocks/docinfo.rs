@@ -1,11 +1,13 @@
 //! The document-level field list Sphinx calls file-wide metadata.
 //!
 //! Deliberately *not* general field-list support, which is its own unimplemented
-//! feature: only the field list a document opens with is read, and only as raw
-//! strings. That is exactly where Sphinx requires `:orphan:`, the one field that
+//! feature: only the field list at the head of a document is read, and only as
+//! raw strings. That is exactly where Sphinx requires `:orphan:`, the one field that
 //! currently means anything, so this is the minimum that makes `:orphan:` work
 //! rather than a half-built version of a construct that deserves a proper
 //! implementation.
+//!
+//! What may stand above it is [`crate::document_head`]'s to say.
 //!
 //! The lines are *consumed*, bodies included, so they never reach the block
 //! parser: Sphinx takes its metadata off the page as well. Only an abstract and
@@ -17,7 +19,7 @@ use std::ops::Range;
 use super::field_marker::split_field_marker;
 use super::indented_block::IndentedBlock;
 
-/// The field list a document opens with.
+/// The field list at the head of a document.
 #[derive(Debug, Default, PartialEq, Eq)]
 pub(super) struct DocumentMetadata {
     /// Each field's body as written, dedented; the last of a name wins, as in
@@ -27,16 +29,15 @@ pub(super) struct DocumentMetadata {
     /// document's own content, rather than taking off it.
     pub(super) displayed: Vec<Range<usize>>,
     /// Index of the first line after the list, blank lines it ends with
-    /// included; zero when the document opens with none.
+    /// included; zero when there is none.
     pub(super) end: usize,
 }
 
-/// Reads the field list `lines`, a whole document's, open with.
+/// Reads the field list `lines`, from the head of a document, open with.
 ///
 /// Blank lines may precede it and separate its fields, and a field's body is
 /// every line below its marker that is blank or indented. A comment, a
-/// directive or any prose ends the list: metadata must come first or not at
-/// all.
+/// directive or any prose ends the list.
 pub(super) fn read_document_metadata(lines: &[&str]) -> DocumentMetadata {
     let mut metadata = DocumentMetadata::default();
     while let Some(marker) = (metadata.end..lines.len()).find(|&at| !lines[at].trim().is_empty()) {
