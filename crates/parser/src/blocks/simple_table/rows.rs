@@ -1,6 +1,6 @@
 use super::borders::{ColumnSpan, is_span_line, parse_column_spans};
-use crate::blocks::parse_blocks;
-use crate::blocks::table::{NormalizedCell, normalize_cell_lines};
+use crate::blocks::table::CellArea;
+use crate::column_line::ColumnLine;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::headings::Adornment;
@@ -10,7 +10,7 @@ use rinx_ast::{Diagnostic, DiagnosticCode, Span, TableCell, TableRow};
 /// cell-content parsing needs. Mirrors [`super::table`]'s `GridCtx`.
 pub(super) struct SimpleTableCtx<'a> {
     /// The character grid of the table's lines, indentation already stripped.
-    pub(super) grid: &'a [Vec<char>],
+    pub(super) grid: &'a [ColumnLine],
     /// The table's own column layout, taken from the top border.
     pub(super) columns: &'a [ColumnSpan],
     /// Document line index of the table's top border, so diagnostics can name
@@ -32,7 +32,7 @@ impl SimpleTableCtx<'_> {
     /// this module has, and it is exact.
     fn line_span(&self, offset: usize) -> Option<Span> {
         let line = self.start_i + offset;
-        let width = self.grid.get(offset).map_or(0, Vec::len);
+        let width = self.grid.get(offset).map_or(0, ColumnLine::char_count);
         Some(
             self.parse_ctx
                 .position(line, self.indent)?
@@ -48,16 +48,6 @@ impl SimpleTableCtx<'_> {
             .expect("a simple table top border has at least two columns")
             .end
     }
-
-    /// Slices `[from, to)` out of the table line at `offset`, clamped to that
-    /// line's length — table lines are ragged, since trailing whitespace is
-    /// stripped.
-    fn slice(&self, offset: usize, from: usize, to: usize) -> String {
-        let row = &self.grid[offset];
-        let from = from.min(row.len());
-        let to = to.min(row.len()).max(from);
-        row[from..to].iter().collect()
-    }
 }
 
 /// Derives a row's column layout from the span line that terminates it
@@ -69,10 +59,10 @@ impl SimpleTableCtx<'_> {
 /// Deviation from docutils: it *widens* its rightmost column when a cell
 /// overflows the border and reports that width in the table's `colspec`s. We
 /// emit no column widths at all, and instead always slice the rightmost
-/// column to the end of the line (see [`extract_cell_lines`]), which yields
+/// column to the end of the line (see [`build_row`]), which yields
 /// the same cell text without the bookkeeping.
 fn row_columns_from_span(ctx: &mut SimpleTableCtx<'_>, offset: usize) -> Option<Vec<ColumnSpan>> {
-    let columns = parse_column_spans(&ctx.grid[offset].iter().collect::<String>());
+    let columns = parse_column_spans(&line_text(&ctx.grid[offset]));
     let last = columns
         .last()
         .expect("a span line starts with `-`, so it has at least one run");
@@ -93,7 +83,7 @@ fn row_columns_from_span(ctx: &mut SimpleTableCtx<'_>, offset: usize) -> Option<
 /// its cell and would silently vanish when the row is sliced.
 ///
 /// The rightmost column is deliberately unchecked: text there may overflow
-/// past the border, which is legal and is picked up by [`extract_cell_lines`].
+/// past the border, which is legal and is picked up by [`build_row`].
 fn check_column_margins(
     ctx: &mut SimpleTableCtx<'_>,
     start: usize,
@@ -105,7 +95,7 @@ fn check_column_margins(
             continue;
         };
         for offset in start..end {
-            if !ctx.slice(offset, column.end, next.start).trim().is_empty() {
+            if !ctx.grid[offset].is_blank(column.end, next.start) {
                 let span = ctx.line_span(offset);
                 ctx.diagnostics.push(Diagnostic::at(
                     DiagnosticCode::TableSimpleTextInMargin,
@@ -167,27 +157,9 @@ fn resolve_colspans(
     Some(colspans)
 }
 
-/// Slices one cell's character rectangle out of the row's lines and
-/// normalizes it. `unbounded` marks the row's rightmost cell, whose text may
-/// run past the table's right edge.
-fn extract_cell_lines(
-    ctx: &SimpleTableCtx<'_>,
-    start: usize,
-    end: usize,
-    column: ColumnSpan,
-    unbounded: bool,
-) -> NormalizedCell {
-    let lines = (start..end)
-        .map(|offset| {
-            let to = if unbounded {
-                ctx.grid[offset].len()
-            } else {
-                column.end
-            };
-            ctx.slice(offset, column.start, to)
-        })
-        .collect();
-    normalize_cell_lines(lines)
+/// The whole text of a table line, its indentation stripped.
+fn line_text(line: &ColumnLine) -> String {
+    line.text(0, line.width())
 }
 
 /// docutils' `parse_row`: turns the accumulated lines `[start, end)` into a
@@ -207,22 +179,17 @@ fn build_row(
     let colspans = resolve_colspans(ctx, &columns, span_line.unwrap_or(start))?;
 
     let last_index = columns.len() - 1;
+    let unindented = ctx.parse_ctx.nested(0, ctx.indent);
     let mut cells = Vec::with_capacity(columns.len());
     for (index, (column, colspan)) in columns.iter().zip(colspans).enumerate() {
-        let cell = extract_cell_lines(ctx, start, end, *column, index == last_index);
-        let content_refs: Vec<&str> = cell.lines.iter().map(String::as_str).collect();
-        // Where this cell's first content character sits in the document: the
-        // row's first line past the blank lines normalization dropped, and the
-        // table's indent plus the column's own start and stripped margin.
-        let nested = ctx
-            .parse_ctx
-            .nested(
-                ctx.start_i + start + cell.first_line_offset,
-                ctx.indent + column.start + cell.column_offset,
-            )
-            .without_section_titles()
-            .in_table_cell();
-        let content = parse_blocks(&content_refs, ctx.adornment_order, ctx.diagnostics, &nested);
+        // The rightmost cell's text may run past the table's right edge.
+        let cell = CellArea {
+            lines: &ctx.grid[start..end],
+            first_line: ctx.start_i + start,
+            left: column.start,
+            right: (index != last_index).then_some(column.end),
+        };
+        let content = cell.parse(ctx.adornment_order, ctx.diagnostics, &unindented);
         cells.push(TableCell {
             colspan,
             rowspan: 1,
@@ -248,16 +215,12 @@ pub(super) fn build_rows(
     let mut text_found = false;
 
     for offset in 1..row_count {
-        let line: String = ctx.grid[offset].iter().collect();
+        let line = line_text(&ctx.grid[offset]);
         if is_span_line(&line) {
             rows.push((start, build_row(ctx, start, offset, Some(offset))?));
             start = offset + 1;
             text_found = false;
-        } else if !ctx
-            .slice(offset, first_column.start, first_column.end)
-            .trim()
-            .is_empty()
-        {
+        } else if !ctx.grid[offset].is_blank(first_column.start, first_column.end) {
             if text_found && offset != start {
                 rows.push((start, build_row(ctx, start, offset, None)?));
             }
@@ -295,7 +258,7 @@ mod tests {
         rows: &[&str],
         body: impl FnOnce(&mut SimpleTableCtx<'_>) -> T,
     ) -> (T, Diagnostics) {
-        let grid: Vec<Vec<char>> = rows.iter().map(|row| row.chars().collect()).collect();
+        let grid: Vec<ColumnLine> = rows.iter().map(|row| ColumnLine::new(row)).collect();
         let columns = parse_column_spans(rows[0]);
         let mut adornment_order = Vec::new();
         let mut diagnostics = Diagnostics::default();
@@ -335,16 +298,6 @@ mod tests {
         let span = span.expect("a document-rooted context always yields a span");
         assert_eq!(span.start.line, 12);
         assert_eq!(span.start.column, 1);
-    }
-
-    #[test]
-    fn test_slice_clamps_to_a_short_line() {
-        // Given a table line shorter than the column being sliced — trailing
-        // whitespace is stripped, so table lines are ragged
-        let (text, _) = with_ctx(&["-----  -----", "1"], |ctx| ctx.slice(1, 7, 12));
-
-        // Then
-        assert_eq!(text, "");
     }
 
     #[test]
@@ -478,27 +431,25 @@ mod tests {
         assert!(diagnostics.is_empty());
     }
 
-    // --- extract_cell_lines ---
-
     #[test]
-    fn test_extract_cell_lines_slices_and_normalizes_a_bounded_cell() {
-        // Given a two-line cell in the first column
-        let (cell, _) = with_ctx(&["-----  -----", "1      a", "2      b"], |ctx| {
-            extract_cell_lines(ctx, 1, 3, ColumnSpan { start: 0, end: 5 }, false)
+    fn test_check_column_margins_rejects_a_wide_character_reaching_into_the_gap() {
+        // Given a first column of three, holding two characters of two each
+        let (result, diagnostics) = with_ctx(&["---  --", "漢字 b"], |ctx| {
+            let columns = ctx.columns.to_vec();
+            check_column_margins(ctx, 1, 2, &columns)
         });
 
-        // Then
-        assert_eq!(cell.lines, vec!["1".to_string(), "2".to_string()]);
+        // Then — as in docutils
+        assert!(result.is_none());
+        assert_eq!(diagnostics[0].code, DiagnosticCode::TableSimpleTextInMargin);
     }
 
     #[test]
-    fn test_extract_cell_lines_reads_an_unbounded_cell_to_end_of_line() {
-        // Given a last-column cell whose text overflows the border
-        let (cell, _) = with_ctx(&["-----  -----", "1      overflowing text"], |ctx| {
-            extract_cell_lines(ctx, 1, 2, ColumnSpan { start: 7, end: 12 }, true)
-        });
+    fn test_line_text_is_the_line_as_written() {
+        // Given
+        let line = ColumnLine::new("漢e\u{301} b");
 
-        // Then
-        assert_eq!(cell.lines, vec!["overflowing text".to_string()]);
+        // When / Then
+        assert_eq!(line_text(&line), "漢e\u{301} b");
     }
 }

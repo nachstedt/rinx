@@ -3,7 +3,7 @@ Grid Tables
 
 Grid tables use "ASCII art" made of ``+``, ``-``, ``=``, and ``|`` to lay out
 rows and columns. Every ``+``/``|`` column boundary must line up in the same
-character position across all rows — a table whose boundaries are misaligned
+column across all rows — a table whose boundaries are misaligned
 is rejected as malformed.
 
 Simple Table with a Header
@@ -90,3 +90,18 @@ text is plain text, even right below or above a column boundary:
 +-------------+----+----------+
 | Addition    | +  | a + b    |
 +-------------+----+----------+
+
+Wide and Combining Characters
+-----------------------------
+
+Borders line up by display column: a wide East Asian character takes two
+columns, and a combining character, such as the accent in "Café" below,
+takes none:
+
++----------+----------------+
+| Word     | Meaning        |
++==========+================+
+| 漢字     | Kanji          |
++----------+----------------+
+| Café     | Coffee house   |
++----------+----------------+

@@ -215,7 +215,7 @@ diagnostic_codes! {
     TransitionAtDocumentEnd => "transition.at-document-end",
 
     // --- Grid tables -------------------------------------------------------
-    /// A grid table line indented differently from the table's top border.
+    /// A grid table line indented further than the table's top border.
     TableGridInconsistentIndent => "table.grid.inconsistent-indent",
     /// A grid table line whose width differs from the top border's, usually a
     /// misaligned `+` or `|` column boundary.
@@ -229,6 +229,9 @@ diagnostic_codes! {
     /// A grid table whose `+`, `-` and `|` borders do not close into cells,
     /// usually because one is misaligned or interrupted.
     TableGridInconsistentColumnBoundary => "table.grid.inconsistent-column-boundary",
+    /// A grid table ended at its bottom border by a line directly after it,
+    /// with no blank line in between.
+    TableGridNoBlankLine => "table.grid.no-blank-line",
 
     // --- Simple tables -----------------------------------------------------
     /// A simple table line indented less than the table's top border.
@@ -252,6 +255,9 @@ diagnostic_codes! {
     /// continuation and drops — start the row with an escaped space (a
     /// backslash, then a space) instead.
     TableSimpleEmptyFirstCell => "table.simple.empty-first-cell",
+    /// A simple table ended at its bottom border by a line directly after it,
+    /// with no blank line in between.
+    TableSimpleNoBlankLine => "table.simple.no-blank-line",
 
     // --- Lists -------------------------------------------------------------
     /// Adjacent bullet lists with different bullet characters and no blank line

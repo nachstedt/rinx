@@ -294,7 +294,7 @@ table
 table.grid.inconsistent-indent
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A grid table line indented differently from the table's top border.
+A grid table line indented further than the table's top border.
 
 table.grid.width-mismatch
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -322,6 +322,12 @@ table.grid.inconsistent-column-boundary
 
 A grid table whose ``+``, ``-`` and ``|`` borders do not close into cells,
 usually because one is misaligned or interrupted.
+
+table.grid.no-blank-line
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+A grid table ended at its bottom border by a line directly after it, with no
+blank line in between.
 
 table.simple.under-indented
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -365,6 +371,12 @@ table.simple.empty-first-cell
 A simple table line with an empty first cell, which docutils reads as a
 continuation and drops — start the row with an escaped space (a backslash, then
 a space) instead.
+
+table.simple.no-blank-line
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A simple table ended at its bottom border by a line directly after it, with no
+blank line in between.
 
 list
 ----

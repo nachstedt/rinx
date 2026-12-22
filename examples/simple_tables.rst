@@ -83,3 +83,15 @@ Short  Wide
 1      This sentence is considerably longer than the border above it.
 2      So is this one.
 =====  ====
+
+Wide Characters
+---------------
+
+As in a grid table, a wide East Asian character takes two columns:
+
+====  =======
+Word  Meaning
+====  =======
+漢字  Kanji
+仮名  Kana
+====  =======

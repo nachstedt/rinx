@@ -15,8 +15,9 @@ use super::table::is_grid_table_top;
 /// Whether `line` opens a construct that docutils tries before `text` in
 /// `Body.initial_transitions`, and that stands on one line with a column-0
 /// line directly below it: a bullet item, an option-list item with its
-/// description on the same line, a line-block line, a doctest block, or a grid
-/// table, whose second line may hold only `|` characters.
+/// description on the same line, a line-block line, a doctest block, a grid
+/// table, whose second line may hold only `|` characters, or a simple table,
+/// whose second line may be a run of `-`.
 ///
 /// Only `text` looks for a section underline, so such a line is never a
 /// section title: `- Title` over `=======` is a one-item bullet list followed
@@ -29,6 +30,7 @@ pub(crate) fn opens_marked_block(line: &str) -> bool {
         || match_line_block_marker(line).is_some()
         || opens_doctest_block(line)
         || is_grid_table_top(line)
+        || is_simple_table_top(line)
 }
 
 /// Whether `line`, above a line indented further, opens a block docutils
@@ -42,7 +44,6 @@ pub(super) fn is_never_a_term(line: &str) -> bool {
     opens_marked_block(line)
         || detect_option_marker(line).is_some()
         || opens_explicit_markup(line)
-        || is_simple_table_top(line)
         || is_long_adornment(line)
 }
 
@@ -110,9 +111,10 @@ mod tests {
     }
 
     #[test]
-    fn test_opens_marked_block_accepts_a_grid_table_top() {
+    fn test_opens_marked_block_accepts_a_table_top() {
         // Given / When / Then
         assert!(opens_marked_block("+---+---+"));
+        assert!(opens_marked_block("===  ==="));
     }
 
     #[test]
