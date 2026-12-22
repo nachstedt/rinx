@@ -48,6 +48,9 @@ incompatible ways.
 
 ### Fixed
 
+- A flag in a doctest directive's `:options:` that starts with a non-ASCII
+  character, such as an em dash (`—ELLIPSIS`), is reported as
+  `doctest.flag-missing-sign` rather than crashing the parser.
 - A start-string between an opening and its matching closing bracket or
   quote, as in `"*"` or `(*)`, opens no inline markup, as in docutils, so
   `"*" and *a*` no longer emphasizes `" and *a`.

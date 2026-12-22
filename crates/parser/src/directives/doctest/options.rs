@@ -162,21 +162,20 @@ fn parse_flag_list(
     let mut flags = Vec::new();
 
     for token in value.replace(',', " ").split_whitespace() {
-        let (sign, flag_name) = token.split_at(1);
-        let enabled = match sign {
-            "+" => true,
-            "-" => false,
-            _ => {
-                diagnostics.push(Diagnostic::at(
-                    DiagnosticCode::DoctestFlagMissingSign,
-                    format!(
-                        "{}: doctest option '{token}' must start with '+' or '-'",
-                        kind.as_name()
-                    ),
-                    span,
-                ));
-                continue;
-            }
+        let signed = token
+            .strip_prefix('+')
+            .map(|name| (true, name))
+            .or_else(|| token.strip_prefix('-').map(|name| (false, name)));
+        let Some((enabled, flag_name)) = signed else {
+            diagnostics.push(Diagnostic::at(
+                DiagnosticCode::DoctestFlagMissingSign,
+                format!(
+                    "{}: doctest option '{token}' must start with '+' or '-'",
+                    kind.as_name()
+                ),
+                span,
+            ));
+            continue;
         };
 
         match DocTestFlagName::from_doctest_name(flag_name) {
@@ -285,6 +284,37 @@ mod tests {
                 .message
                 .contains("must start with '+' or '-'")
         );
+    }
+
+    #[test]
+    fn test_reports_a_flag_starting_with_a_multibyte_character_and_keeps_the_rest() {
+        // Given — an em dash typed for a `-`.
+        let body = ["   :options: —ELLIPSIS, —, +SKIP", "", "   >>> f()"];
+
+        for kind in [
+            DocTestDirectiveKind::Doctest,
+            DocTestDirectiveKind::TestOutput,
+        ] {
+            // When
+            let (directive, diagnostics) = parse(kind, "", &body);
+
+            // Then
+            let (DocTestBlock::Interactive { flags, .. } | DocTestBlock::Output { flags, .. }) =
+                block_of(directive)
+            else {
+                panic!("expected a block that takes flags");
+            };
+            assert_eq!(flags, vec![DocTestFlag::enable(DocTestFlagName::Skip)]);
+            let messages: Vec<&str> = diagnostics.iter().map(|d| d.message.as_str()).collect();
+            let name = kind.as_name();
+            assert_eq!(
+                messages,
+                [
+                    format!("{name}: doctest option '—ELLIPSIS' must start with '+' or '-'"),
+                    format!("{name}: doctest option '—' must start with '+' or '-'"),
+                ]
+            );
+        }
     }
 
     #[test]
