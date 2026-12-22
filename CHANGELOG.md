@@ -252,6 +252,10 @@ incompatible ways.
   `id`s and general-index anchors from the original, changes the page's
   highlight language or reports its broken links a second time, and one holding
   the updated entity itself no longer crashes `rinx render`.
+- With `show_entity_updates = false`, a broken link or other mistake in an
+  `.. entity-update::`'s justification is reported at its own line, where a
+  `.. noqa:` covers it, whether or not an entity's `template` shows it. It was
+  reported for the page of the entity, or not at all.
 - An entity type's `template` gets an `anchor` of its own
   (`entity-REQ_001-1`) for a second entity declared under one id in a document,
   so a template writing `id="{{ anchor }}"` no longer puts the id on the page

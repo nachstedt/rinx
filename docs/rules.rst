@@ -226,7 +226,8 @@ freely.
        default.
    * - ``show_entity_updates``
      - Whether ``.. entity-update::`` renders a visible box of the changes it
-       makes. On by default.
+       makes. On by default. A broken link in the justification is reported
+       either way.
    * - ``numfig``
      - Whether captioned figures, tables and code blocks are numbered, and
        ``:numref:`` can show those numbers. Off by default, as in Sphinx.
