@@ -1019,6 +1019,14 @@ include.invalid-tab-width
 
 A ``:tab-width:`` that is not an integer.
 
+include.conflicting-options
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Two options that contradict each other, on ``.. include::`` or
+``.. literalinclude::``: ``:start-after:`` with ``:start-at:``, ``:diff:`` with
+one selecting or numbering lines. Sphinx refuses the directive; here it is
+shown without the option the message names as ignored.
+
 literalinclude
 --------------
 

@@ -45,6 +45,12 @@ incompatible ways.
   reference, and `*x*:sup:`2`` a role.
 - `heading.no-blank-line` warns about a section title directly below the text of
   a paragraph, which docutils reads as text without a word.
+- `include.conflicting-options` warns when two options of
+  `.. literalinclude::` contradict each other, such as `:start-after:` and
+  `:start-at:` or `:diff:` and `:lines:`, which Sphinx refuses, and when
+  `.. include::` has both `:literal:` and `:code:`. The message names the option
+  that is ignored. It replaces `literalinclude.lineno-match-unusable` for
+  `:lineno-match:` with `:diff:`.
 
 ### Changed
 
@@ -90,6 +96,9 @@ incompatible ways.
 - `.. literalinclude::` keeps the selected lines' indentation unless
   `:dedent:` is given, and blank lines at their edges, as Sphinx does, so
   `:lineno-match:` numbers them right.
+- `:start-after:`, `:end-before:`, `:start-at:`, `:end-at:`, `:prepend:` and
+  `:append:` written without a value are reported and ignored. An empty
+  `:start-after:` of `.. literalinclude::` used to drop the first line silently.
 - `:emphasize-lines:` accepts open-ended ranges (`3-`, `-5`), as Sphinx does.
 - The field list a document opens with is read whole, as in Sphinx: a field's
   body may stand below its marker, and blank lines may separate the fields, so

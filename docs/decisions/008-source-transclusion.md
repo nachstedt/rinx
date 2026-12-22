@@ -173,5 +173,8 @@ section quietly missing.
   unsupported.
 - `:encoding:` accepts UTF-8 and its ASCII subset only, matching the limit
   `.. csv-table::` already had.
-- `:lineno-match:` is refused on a `:diff:` or a discontinuous `:lines:`, since
-  neither has a single line to number from.
+- `:lineno-match:` is refused on a discontinuous `:lines:`, which has no single
+  line to number from.
+- Of two options that contradict each other (Sphinx's `INVALID_OPTIONS_PAIR`,
+  and `:literal:` with `:code:`), one applies and the other is reported as
+  `include.conflicting-options`, where Sphinx shows nothing at all.

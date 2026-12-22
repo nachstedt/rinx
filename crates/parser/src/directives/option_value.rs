@@ -195,6 +195,23 @@ impl OptionValueType for MultilineText {
     }
 }
 
+/// Text over several lines that must not be empty: docutils'
+/// `unchanged_required`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(in crate::directives) struct NonEmptyMultilineText(pub(in crate::directives) String);
+
+impl OptionValueType for NonEmptyMultilineText {
+    const VALUE: OptionValue<'static> = OptionValue::Text;
+
+    fn read(line: &OptionLine, _ctx: &ParseCtx<'_>) -> Result<Self, String> {
+        if line.value.is_empty() {
+            Err("needs a value, so the option was ignored".to_string())
+        } else {
+            Ok(Self(line.multiline_value()))
+        }
+    }
+}
+
 /// Text that must not be empty.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(in crate::directives) struct NonEmptyText(pub(in crate::directives) String);

@@ -22,8 +22,9 @@ use rinx_ast::{
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
+use crate::directives::conflicting_options::{ConflictingPair, drop_conflicting_options};
 use crate::directives::error_node::{malformed_directive, malformed_node};
-use crate::directives::option_value::MultilineText;
+use crate::directives::option_value::NonEmptyMultilineText;
 use crate::directives::options::{
     DirectiveOptions, OptionLine, classify_options, directive_options,
 };
@@ -39,6 +40,37 @@ use crate::tab_expansion::{TabWidth, expand_tabs};
 
 /// The directive name, used throughout this module's diagnostics.
 const DIRECTIVE: &str = "literalinclude";
+
+/// The options that contradict each other: Sphinx's
+/// `LiteralIncludeReader.INVALID_OPTIONS_PAIR`, with which of the two applies.
+///
+/// **Deliberate deviation from Sphinx:** it shows nothing over such a pair.
+/// A `:diff:` shows a patch, in which there is nothing left to select or to
+/// number by the file, and `:lineno-match:` gives way to a number the author
+/// typed and to added lines, which have no number in the file.
+///
+/// The `:diff:` rows come first, so an option it rules out is reported for it
+/// rather than for an option it rules out as well.
+const CONFLICTING_OPTIONS: &[ConflictingPair] = &[
+    conflicting("diff", "pyobject"),
+    conflicting("diff", "lineno-start"),
+    conflicting("diff", "lineno-match"),
+    conflicting("diff", "lines"),
+    conflicting("diff", "start-after"),
+    conflicting("diff", "end-before"),
+    conflicting("diff", "start-at"),
+    conflicting("diff", "end-at"),
+    conflicting("lineno-start", "lineno-match"),
+    conflicting("append", "lineno-match"),
+    conflicting("prepend", "lineno-match"),
+    conflicting("start-after", "start-at"),
+    conflicting("end-before", "end-at"),
+];
+
+/// The pair of which `kept` applies and `ignored` does not.
+const fn conflicting(kept: &'static str, ignored: &'static str) -> ConflictingPair {
+    ConflictingPair { kept, ignored }
+}
 
 /// The options only this directive has, as written.
 #[derive(Default)]
@@ -178,9 +210,9 @@ directive_options! {
         /// `:encoding:`.
         Encoding(String) => (["encoding"], "The file's text encoding."),
         /// `:prepend:`.
-        Prepend(MultilineText) => (["prepend"], "Lines shown before the file's."),
+        Prepend(NonEmptyMultilineText) => (["prepend"], "Lines shown before the file's."),
         /// `:append:`.
-        Append(MultilineText) => (["append"], "Lines shown after the file's."),
+        Append(NonEmptyMultilineText) => (["append"], "Lines shown after the file's."),
         /// `:diff:`.
         Diff => (["diff"], Path, "A file to show the difference to, as a patch."),
         /// `:pyobject:`.
@@ -190,13 +222,13 @@ directive_options! {
         /// `:lines:`.
         Lines(String) => (["lines"], "The lines to show, as numbers and ranges, counted between the markers if any are given."),
         /// `:start-after:`.
-        StartAfter(MultilineText) => (["start-after"], "Shows the file from below the first line holding this text."),
+        StartAfter(NonEmptyMultilineText) => (["start-after"], "Shows the file from below the first line holding this text."),
         /// `:end-before:`.
-        EndBefore(MultilineText) => (["end-before"], "Shows the file up to above the next line holding this text."),
+        EndBefore(NonEmptyMultilineText) => (["end-before"], "Shows the file up to above the next line holding this text."),
         /// `:start-at:`.
-        StartAt(MultilineText) => (["start-at"], "Shows the file from the first line holding this text."),
+        StartAt(NonEmptyMultilineText) => (["start-at"], "Shows the file from the first line holding this text."),
         /// `:end-at:`.
-        EndAt(MultilineText) => (["end-at"], "Shows the file up to the next line holding this text."),
+        EndAt(NonEmptyMultilineText) => (["end-at"], "Shows the file up to the next line holding this text."),
         /// `:tab-width:`.
         TabWidth(i32) => (["tab-width"], IncludeInvalidTabWidth, "How many columns apart the tab stops are; tabs are kept unless written.");
         Common(CommonCodeOption),
@@ -205,7 +237,7 @@ directive_options! {
 }
 
 /// Reads the options of a `.. literalinclude::`: the ones it shares with
-/// `.. code-block::` and its own.
+/// `.. code-block::` and its own, without those another one rules out.
 fn parse_options(
     option_lines: &[OptionLine],
     diagnostics: &mut Diagnostics,
@@ -213,8 +245,10 @@ fn parse_options(
 ) -> (CodeBlockOptions, LiteralIncludeOptions) {
     let mut shared = CodeBlockOptions::empty();
     let mut options = LiteralIncludeOptions::default();
+    let written =
+        classify_options::<LiteralIncludeOption>(option_lines, DIRECTIVE, diagnostics, ctx);
     for (option, line) in
-        classify_options::<LiteralIncludeOption>(option_lines, DIRECTIVE, diagnostics, ctx)
+        drop_conflicting_options(written, CONFLICTING_OPTIONS, DIRECTIVE, diagnostics, ctx)
     {
         match option {
             LiteralIncludeOption::Language(value) => options.language = Some(value),
@@ -337,10 +371,7 @@ fn with_tab_width(text: String, tab_width: Option<i32>) -> String {
 }
 
 /// Resolves `:lineno-match:` against the selection, or keeps an explicit
-/// `:lineno-start:`.
-///
-/// The two are alternative ways of saying the same thing, so a document that
-/// writes both gets the explicit one — an author who typed a number meant it.
+/// `:lineno-start:`; [`CONFLICTING_OPTIONS`] has left at most one of the two.
 fn resolve_lineno_start(
     options: &LiteralIncludeOptions,
     read: &ReadContent,
@@ -348,18 +379,17 @@ fn resolve_lineno_start(
     diagnostics: &mut Diagnostics,
     span: Option<Span>,
 ) -> Option<NonZeroU32> {
-    if explicit.is_some() || !options.lineno_match {
+    if !options.lineno_match {
         return explicit;
     }
     // A selection that is one contiguous run knows the line it began at; a
-    // `:diff:` or a `:lines: 1,5` does not, and there is no honest number to
-    // invent for it.
+    // `:lines: 1,5` does not, and there is no honest number to invent for it.
     if read.first_line.is_none() {
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::LiteralIncludeLinenoMatchUnusable,
             format!(
                 "{DIRECTIVE}: :lineno-match: needs one continuous run of lines to number from, \
-                 which a :diff: or a discontinuous :lines: does not give it"
+                 which a discontinuous :lines: does not give it"
             ),
             span,
         ));
@@ -665,7 +695,7 @@ mod tests {
     #[test]
     fn test_an_explicit_lineno_start_wins_over_lineno_match() {
         // Given both, which say the same thing two ways
-        let (directive, _) = parse(
+        let (directive, diagnostics) = parse(
             "example.py",
             &[
                 "   :lines: 4-5",
@@ -676,6 +706,95 @@ mod tests {
 
         // Then — an author who typed a number meant it
         assert_eq!(block(directive).lineno_start, NonZeroU32::new(100));
+        assert_eq!(
+            codes(&diagnostics),
+            vec![DiagnosticCode::IncludeConflictingOptions]
+        );
+    }
+
+    /// An option line writing `name` with a value that reads.
+    fn option_line(name: &str) -> String {
+        let value = match name {
+            "lineno-match" => "",
+            "lineno-start" => "7",
+            "lines" => "4-5",
+            "diff" => "example.py",
+            "start-after" | "start-at" => "import",
+            _ => "return",
+        };
+        format!("   :{name}: {value}")
+    }
+
+    #[test]
+    fn test_every_conflicting_pair_is_reported_and_shown_as_the_kept_option_alone() {
+        for ConflictingPair { kept, ignored } in CONFLICTING_OPTIONS {
+            // Given
+            let (kept_line, ignored_line) = (option_line(kept), option_line(ignored));
+            let (alone, quiet) = parse("example.py", &[&kept_line]);
+            assert_eq!(codes(&quiet), vec![], "{kept}");
+
+            // When
+            for lines in [[&kept_line, &ignored_line], [&ignored_line, &kept_line]] {
+                let (directive, diagnostics) = parse("example.py", &lines.map(String::as_str));
+
+                // Then
+                assert_eq!(directive, alone, "{kept} and {ignored}");
+                assert_eq!(
+                    codes(&diagnostics),
+                    vec![DiagnosticCode::IncludeConflictingOptions]
+                );
+                assert!(
+                    diagnostics[0]
+                        .message
+                        .contains(&format!(":{kept}: and :{ignored}:")),
+                    "{}",
+                    diagnostics[0].message
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn test_conflicting_options_are_options_of_the_directive() {
+        for pair in CONFLICTING_OPTIONS {
+            for name in [pair.kept, pair.ignored] {
+                // Given / When / Then
+                assert!(
+                    LITERAL_INCLUDE_SPEC
+                        .options
+                        .iter()
+                        .any(|option| option.is_spelled(name)),
+                    "{name}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn test_an_option_without_its_value_rules_nothing_out() {
+        for name in [
+            "start-after",
+            "end-before",
+            "start-at",
+            "end-at",
+            "prepend",
+            "append",
+        ] {
+            // Given an option Sphinx requires a value for
+            let empty = format!("   :{name}:");
+
+            // When
+            let (directive, diagnostics) = parse("example.py", &[&empty, "   :lineno-match:"]);
+
+            // Then
+            assert_eq!(
+                codes(&diagnostics),
+                vec![DiagnosticCode::DirectiveEmptyOptionValue]
+            );
+            let block = block(directive);
+            assert_eq!(block.content, EXAMPLE.trim_end_matches('\n'));
+            assert_eq!(block.lineno_start, NonZeroU32::new(1));
+        }
     }
 
     #[test]
