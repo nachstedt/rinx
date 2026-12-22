@@ -486,12 +486,21 @@ impl Reader<'_> {
             })
             .unwrap_or_default();
         let in_workspace = |path: &String| join(&self.roots.workspace, path);
+        // A generated document is read where it lies, but the paths written
+        // in it resolve against its path in the workspace.
+        let generated_documents = library.srcs.iter().filter_map(|src| match src {
+            ManifestFile::Generated(_) => {
+                Some((in_workspace(&src.workspace_path()?), src.path(self.roots)))
+            }
+            ManifestFile::Source(_) => None,
+        });
         let parse_data = DeclaredReads::new(
             library.parse_data.iter().map(in_workspace).collect(),
             library
                 .generated_parse_data
                 .iter()
                 .map(|(path, file)| (in_workspace(path), file.path(self.roots)))
+                .chain(generated_documents)
                 .collect(),
         );
         LibraryModel {

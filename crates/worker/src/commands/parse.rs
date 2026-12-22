@@ -4,6 +4,7 @@ use anyhow::{Context, Result, anyhow};
 use rinx_ast as ast;
 use rinx_parser as parser;
 use std::fs;
+use std::path::Path;
 
 use super::cli_args::{flag_value, flag_value_opt};
 use super::diagnostics::{WarningOrigin, format_error_diagnostic, report_diagnostic};
@@ -146,16 +147,19 @@ pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
     let default_domain = parse_default_domain_flag(args)?;
 
     let rst = fs::read_to_string(&input).with_context(|| format!("Error reading '{input}'"))?;
-    // Paths a directive names resolve against the document's own directory,
-    // which under Bazel is the sandbox location of the declared source — see
-    // `parse_files`.
     let relocated = RelocatedFiles::from_args(args, "--parse-file")?;
+    // The document's name everywhere from here on, and what the paths its
+    // directives name resolve against. A generated one lies elsewhere.
+    let doc_path = relocated
+        .project_path_of(Path::new(&input))
+        .to_string_lossy()
+        .into_owned();
     let schema = load_entity_schema(args)?;
     let import_keys = import_keys_from_args(args, &schema, &relocated);
-    let parse_files = DocumentRelativeFiles::for_document(&input, relocated);
     let jinja = jinja_from_args(args)?;
     let default_role = default_role_from_args(args, &schema)?;
-    let splices = splices_from_args(args)?;
+    let splices = splices_from_args(args, &relocated)?;
+    let parse_files = DocumentRelativeFiles::for_document(&doc_path, relocated);
     let config = parser_config_from_args(args)?;
     let inputs = ParseInputs {
         default_domain,
@@ -168,7 +172,7 @@ pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
         config: &config,
     };
     dump_rendered_source(args, &rst, &inputs)?;
-    let json = process_parse(&input, &rst, &inputs, DiagramSupport::from_args(args))?;
+    let json = process_parse(&doc_path, &rst, &inputs, DiagramSupport::from_args(args))?;
 
     // A file that could not be read means a whole table or section is missing
     // from the page, so the build fails rather than shipping the gap — the
@@ -178,10 +182,10 @@ pub(crate) fn cmd_parse(args: &[String]) -> Result<()> {
     let failures = parse_files.failures();
     if !failures.is_empty() {
         for failure in &failures {
-            eprintln!("error: {input}: {failure}");
+            eprintln!("error: {doc_path}: {failure}");
         }
         return Err(anyhow!(
-            "{input}: {} file(s) named by a directive could not be read",
+            "{doc_path}: {} file(s) named by a directive could not be read",
             failures.len()
         ));
     }

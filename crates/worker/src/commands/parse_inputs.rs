@@ -15,9 +15,11 @@ use rinx_ast as ast;
 use rinx_entity::EntitySchema;
 use rinx_parser::{DefaultRole, ParseCtx, ParserConfig, SplicedText, load_parser_config};
 use std::collections::BTreeMap;
+use std::path::Path;
 
 use super::cli_args::{flag_value_opt, flag_values_opt};
 use super::parse_files::{DocumentRelativeFiles, parse_ctx};
+use super::relocated_files::RelocatedFiles;
 
 /// The parse-time configuration one subcommand run works under.
 pub(super) struct ParseInputs<'a> {
@@ -50,7 +52,7 @@ pub(super) struct ParseInputs<'a> {
 /// diagnostics name.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct SplicedFile {
-    /// The path the file was read from, as `rinx_library` passed it.
+    /// The file's project path.
     pub path: String,
     /// Its contents.
     pub text: String,
@@ -132,19 +134,26 @@ pub(super) fn default_role_from_args(
 }
 
 /// Reads the files the `--rst-prolog` and `--rst-epilog` flags name, which
-/// `rinx_library`'s `rst_prolog` and `rst_epilog` attributes pass.
+/// `rinx_library`'s `rst_prolog` and `rst_epilog` attributes pass, each named
+/// by its project path, which `relocated` knows for a generated one.
 ///
 /// # Errors
 ///
 /// Fails when a named file cannot be read: every document of the library is
 /// parsed with it, so a build without it would be wrong everywhere at once.
-pub(super) fn splices_from_args(args: &[String]) -> Result<DocumentSplices> {
+pub(super) fn splices_from_args(
+    args: &[String],
+    relocated: &RelocatedFiles,
+) -> Result<DocumentSplices> {
     let read = |flag: &str, attribute: &str| {
         flag_value_opt(args, flag)
             .map(|path| {
                 std::fs::read_to_string(&path)
                     .map(|text| SplicedFile {
-                        path: path.clone(),
+                        path: relocated
+                            .project_path_of(Path::new(&path))
+                            .to_string_lossy()
+                            .into_owned(),
                         text,
                     })
                     .map_err(|error| {
@@ -218,7 +227,6 @@ pub(super) fn jinja_from_args(args: &[String]) -> Result<Option<Vec<(String, Str
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::commands::relocated_files::RelocatedFiles;
 
     fn args(values: &[&str]) -> Vec<String> {
         values.iter().map(ToString::to_string).collect()
@@ -282,7 +290,7 @@ mod tests {
     #[test]
     fn test_splices_from_args_reads_neither_without_the_flags() {
         // When
-        let splices = splices_from_args(&[]).unwrap();
+        let splices = splices_from_args(&[], &RelocatedFiles::default()).unwrap();
 
         // Then
         assert_eq!(splices, DocumentSplices::default());
@@ -301,8 +309,11 @@ mod tests {
         let epilog = epilog.to_str().unwrap();
 
         // When
-        let splices =
-            splices_from_args(&args(&["--rst-prolog", prolog, "--rst-epilog", epilog])).unwrap();
+        let splices = splices_from_args(
+            &args(&["--rst-prolog", prolog, "--rst-epilog", epilog]),
+            &RelocatedFiles::default(),
+        )
+        .unwrap();
 
         // Then
         assert_eq!(
@@ -323,8 +334,11 @@ mod tests {
     #[test]
     fn test_splices_from_args_fails_naming_the_attribute_of_a_missing_file() {
         // When
-        let error = splices_from_args(&args(&["--rst-epilog", "/nonexistent/epilog.rst"]))
-            .expect_err("a missing epilog must fail");
+        let error = splices_from_args(
+            &args(&["--rst-epilog", "/nonexistent/epilog.rst"]),
+            &RelocatedFiles::default(),
+        )
+        .expect_err("a missing epilog must fail");
 
         // Then
         assert!(error.to_string().contains("`rst_epilog`"), "{error}");

@@ -17,7 +17,7 @@ mod duplicate_definitions;
 mod entity_import;
 mod entity_update;
 mod entity_update_justification;
-mod generated_parse_data;
+mod generated_files;
 mod lsp;
 mod lsp_client;
 mod lsp_parity;

@@ -25,7 +25,8 @@
 //! A declared file a Bazel rule generates is written by its path in the
 //! workspace but lies under the execution root. It is loaded, and named to the
 //! parser, by where it lies, so what is found in it is shown in the file that
-//! exists; the paths written *in* it still resolve against the workspace.
+//! exists; the paths written *in* it still resolve against the workspace. So
+//! do those written in a document a rule generates.
 
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
@@ -69,12 +70,14 @@ pub struct DeclaredReads {
     /// Every declared file or directory, by its absolute path in the
     /// workspace.
     declared: BTreeSet<PathBuf>,
-    /// Where each of them a rule generated lies.
+    /// Where each file a rule generated lies: those declared, and the
+    /// library's own documents, which being here does not declare.
     generated: BTreeMap<PathBuf, PathBuf>,
 }
 
 impl DeclaredReads {
-    /// The files at `declared`, those in `generated` lying where it says.
+    /// The files at `declared`; one in `generated`, or a document of the
+    /// library in it, lies where that says.
     #[must_use]
     pub fn new(declared: BTreeSet<PathBuf>, generated: BTreeMap<PathBuf, PathBuf>) -> Self {
         Self {
@@ -185,6 +188,10 @@ impl ParseFileLoader for WorkspaceFiles<'_> {
         };
         let written = resolved.to_string_lossy();
         let located = match self.declared {
+            // The document itself is always in its parse action's sandbox.
+            Some(declared) if resolved == declared.workspace_path_of(&self.document) => {
+                Some(self.document.clone())
+            }
             Some(declared) => declared.locate(&resolved),
             None => Some(resolved.clone()),
         };
@@ -296,6 +303,56 @@ mod tests {
                 dir.join("out/gen/rows.csv"),
             ])
         );
+    }
+
+    #[test]
+    fn test_a_generated_document_reads_beside_its_path_in_the_workspace() {
+        // Given a generated document, which no `parse_data` declares, and a
+        // source file declared beside its path in the workspace
+        let dir = temp_directory(
+            "generated_document",
+            &[
+                ("out/gen/index.rst", "Made.\n"),
+                ("gen/part.rst", "Part.\n"),
+            ],
+        );
+        let open = DocumentStore::default();
+        let declared = DeclaredReads::new(
+            BTreeSet::from([dir.join("gen/part.rst")]),
+            BTreeMap::from([(dir.join("gen/index.rst"), dir.join("out/gen/index.rst"))]),
+        );
+        let document = dir.join("out/gen/index.rst");
+        let loader =
+            WorkspaceFiles::for_document(&document, None, &open).restricted_to(Some(&declared));
+        let sibling = dir.join("gen/sibling.rst");
+        let other =
+            WorkspaceFiles::for_document(&sibling, None, &open).restricted_to(Some(&declared));
+
+        // When
+        let part = loader.load("part.rst", None).expect("the source file");
+        let itself = loader.load("index.rst", None).expect("the document");
+        let from_another = other.load("index.rst", None);
+
+        // Then
+        assert_eq!(part.text, "Part.\n");
+        assert_eq!(Some(itself.id), loader.document_id());
+        assert!(from_another.is_err(), "a document is not parse data");
+    }
+
+    #[test]
+    fn test_a_document_reads_itself_undeclared() {
+        // Given
+        let dir = temp_directory("itself", &[("index.rst", "Text.\n")]);
+        let open = DocumentStore::default();
+        let declared = DeclaredReads::default();
+        let loader = WorkspaceFiles::for_document(&dir.join("index.rst"), None, &open)
+            .restricted_to(Some(&declared));
+
+        // When
+        let itself = loader.load("index.rst", None).expect("the document");
+
+        // Then
+        assert_eq!(itself.text, "Text.\n");
     }
 
     #[test]

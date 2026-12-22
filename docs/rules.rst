@@ -27,7 +27,9 @@ document that a ``rinx_site`` renders, not HTML.
      - Description
    * - ``srcs``
      - The ``.rst`` documents this library owns. Each becomes a page of the
-       site, at its path relative to the package.
+       site, at its path in the workspace. A document a Bazel rule generates
+       has the path it would have beside its source, and what it names, such as
+       an image or a toctree entry, resolves relative to that.
    * - ``deps``
      - Other ``rinx_library`` targets whose documents this library's
        toctrees include. Only toctrees need this: cross-references and links

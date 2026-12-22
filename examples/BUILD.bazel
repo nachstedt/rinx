@@ -107,6 +107,7 @@ rinx_library(
         "//examples/rst_prolog:docs",
         "//examples/sectnum:docs",
         "//examples/dropdown:docs",
+        "//examples/generated:docs",
         "//examples/grid:docs",
         "//examples/button_link:docs",
         "//examples/intersphinx:docs",

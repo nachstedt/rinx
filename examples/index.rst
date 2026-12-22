@@ -57,6 +57,7 @@ Welcome to the Rinx example.
    rst_prolog/index
    sectnum/index
    dropdown/index
+   generated/index
    grid/index
    button_link/index
    jinja/index
