@@ -15,6 +15,7 @@ rinx_ast.workspace = true
 rinx_entity.workspace = true
 rinx_filter.workspace = true
 rinx_inventory.workspace = true
+rinx_scope.workspace = true
 pathdiff = "0.2"
 serde = { version = "1", features = ["derive"] }
 

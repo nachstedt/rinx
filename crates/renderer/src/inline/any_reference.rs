@@ -40,6 +40,9 @@ pub(super) struct AnyRef<'a> {
     pub span: Option<Span>,
     /// Which sites may define the target — see [`InventorySelector`].
     pub inventory: &'a InventorySelector,
+    /// The document the role is written in, which a relative name is resolved
+    /// from — another one than the page's in copied content.
+    pub written_in: &'a str,
 }
 
 /// Renders an `:any:` cross-reference written inside `scope`.
@@ -62,6 +65,7 @@ pub(super) fn render_inline_any_reference(
         link,
         span,
         inventory,
+        written_in,
     } = reference;
     let literal = any_literal(title.unwrap_or(target));
     if !link {
@@ -76,7 +80,13 @@ pub(super) fn render_inline_any_reference(
             span,
         });
     };
-    match resolver.resolve(scope, scope.program.current(), doc_path, target, inventory) {
+    match resolver.resolve(
+        scope,
+        scope.program.current(),
+        written_in,
+        target,
+        inventory,
+    ) {
         AnyResolution::Local(hits) => {
             if let [hit] = &hits[..] {
                 write_hit(html, hit, title, target, resolver.index, doc_path);
@@ -135,7 +145,7 @@ pub(super) fn any_target(
     match resolver.resolve(
         scope,
         scope.program.current(),
-        doc_path,
+        reference.written_in,
         reference.target,
         reference.inventory,
     ) {
@@ -334,6 +344,7 @@ mod tests {
             link: true,
             span: None,
             inventory: &InventorySelector::Any,
+            written_in: "index.rst",
         }
     }
 

@@ -25,7 +25,7 @@ use rinx_ast::{
 /// Looked up by the reference or target itself — its address, so the nodes
 /// this was computed from must be the very ones rendered, not a copy.
 #[derive(Debug, Default)]
-pub(crate) struct AnonymousLinks {
+pub struct AnonymousLinks {
     destinations: HashMap<usize, LinkDestination>,
     anchors: HashMap<usize, String>,
 }
@@ -37,7 +37,8 @@ const ANCHOR_PREFIX: &str = "target";
 impl AnonymousLinks {
     /// Pairs the anonymous references and targets found anywhere in `nodes`,
     /// taking the ids of the internal targets from `ids`.
-    pub(crate) fn of(nodes: &[Node], ids: &mut AnchorIdAllocator) -> Self {
+    #[must_use]
+    pub fn of(nodes: &[Node], ids: &mut AnchorIdAllocator) -> Self {
         let mut written = Written::default();
         written.collect(nodes, &ChainedTargets::of(nodes));
         let mut anchors = HashMap::new();
@@ -61,13 +62,14 @@ impl AnonymousLinks {
 
     /// Where `reference` leads, or `None` when its document has no anonymous
     /// target left for it.
-    pub(crate) fn destination_of(&self, reference: &InlineNode) -> Option<&LinkDestination> {
+    #[must_use]
+    pub fn destination_of(&self, reference: &InlineNode) -> Option<&LinkDestination> {
         self.destinations.get(&address(reference))
     }
 
     /// The id the internal target `target` is to be written with, the first
     /// time it is asked for: a page holds an id once.
-    pub(crate) fn take_anchor_of(&mut self, target: &Node) -> Option<String> {
+    pub fn take_anchor_of(&mut self, target: &Node) -> Option<String> {
         self.anchors.remove(&address(target))
     }
 }

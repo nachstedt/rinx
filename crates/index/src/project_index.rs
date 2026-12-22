@@ -1219,6 +1219,8 @@ mod tests {
                     raw: "REQ_001".to_string(),
                 },
             ),
+            scope: rinx_scope::Scope::default(),
+            captions_before: 0,
         });
 
         // When — serialize and deserialize
@@ -1411,6 +1413,8 @@ mod tests {
                     raw: "REQ_001".to_string(),
                 },
             ),
+            scope: rinx_scope::Scope::default(),
+            captions_before: 0,
         });
         let mut fresh = ProjectIndex::default();
         fresh.entity_updates.push(crate::EntityUpdateRecord {
@@ -1423,6 +1427,8 @@ mod tests {
                     raw: "REQ_002".to_string(),
                 },
             ),
+            scope: rinx_scope::Scope::default(),
+            captions_before: 0,
         });
 
         // When

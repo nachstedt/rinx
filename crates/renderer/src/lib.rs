@@ -13,16 +13,15 @@
 //! rendering a page — the language server's question — through the same
 //! role modules `inline` writes links with.
 
-mod anonymous_links;
 mod asset_href;
 mod blocks;
 mod broken_link;
 mod chart;
 pub mod config;
+mod copied_content;
 mod embedded_assets;
 mod empty_listing_error;
 mod highlight;
-mod hyperlink_target;
 mod image_error;
 mod inline;
 mod math;
@@ -59,15 +58,18 @@ pub use resolution::{InventoryEntryTypes, inventory_entry_types};
 pub use uml_error::{DiagramError, DiagramFailure};
 pub use written_reference::{UseResolver, WrittenUse, written_uses};
 
+use std::borrow::Cow;
+use std::rc::Rc;
+
 use rinx_ast::HashedContent;
 
-use anonymous_links::AnonymousLinks;
 use blocks::{EntityUpdateVisibility, render_nodes};
+use copied_content::CopiedContent;
 use highlight::Highlighter;
 use math::MathRenderer;
 use resolution::{DomainObjectResolver, OptionResolver};
 use rinx_ast::{Document, ResolvedLanguage, TargetName};
-use rinx_index::ProjectIndex;
+use rinx_index::{AnonymousLinks, DocumentHyperlinkTargets, ProjectIndex};
 use rinx_scope::DocumentScopes;
 
 /// The result of rendering a document: the body HTML, any cross-references
@@ -131,9 +133,13 @@ pub(crate) struct RenderCtx<'a> {
     /// Where each anonymous reference among the nodes being rendered leads.
     pub anonymous_links: AnonymousLinks,
     /// The targets a `` `name`_ `` written in this document may reach, which
-    /// docutils keeps local to it — see [`hyperlink_target`].
-    pub hyperlink_targets: &'a hyperlink_target::DocumentHyperlinkTargets,
+    /// docutils keeps local to it — see [`DocumentHyperlinkTargets`].
+    pub hyperlink_targets: &'a DocumentHyperlinkTargets,
+    /// The document the content being rendered is written in, which is another
+    /// one than the page's inside [`Self::copied`] content.
     pub original_doc_path: &'a str,
+    /// Set while rendering a copy of content shown where it is not written.
+    pub copied: Option<CopiedContent<'a>>,
     pub broken_links: &'a mut Vec<BrokenLink>,
     pub object_type_mismatches: &'a mut Vec<ObjectTypeMismatch>,
     pub math_errors: &'a mut Vec<MathError>,
@@ -239,7 +245,7 @@ pub(crate) struct RenderCtx<'a> {
     /// scope in force at every reference that resolves against one —
     /// computed once for the document, the same answer the analyzer indexed
     /// it with, so a domain object's anchor `id` always matches its index key.
-    pub scopes: &'a DocumentScopes<'a>,
+    pub scopes: Rc<DocumentScopes<'a>>,
 }
 
 impl<'a> RenderCtx<'a> {
@@ -253,6 +259,9 @@ impl<'a> RenderCtx<'a> {
     where
         'a: 'n,
     {
+        if self.withholds_ids() {
+            return None;
+        }
         let name = name.filter(|name| self.target_ids.insert((*name).clone()))?;
         Some(self.anchors.target(name))
     }
@@ -263,7 +272,52 @@ impl<'a> RenderCtx<'a> {
     /// (`docs/decisions/039-duplicate-definitions.md`); its later definitions
     /// render without the `id` the first one already wrote.
     pub(crate) fn claim_anchor_id(&mut self, id: &str) -> bool {
-        self.anchor_ids.insert(id.to_string())
+        !self.withholds_ids() && self.anchor_ids.insert(id.to_string())
+    }
+
+    /// The anchor the general index links an entry to, `id`, to be written —
+    /// `None` in a copy, whose entry is where the content is written.
+    pub(crate) fn index_anchor<'n>(&self, id: &'n str) -> Option<&'n str> {
+        (!self.withholds_ids()).then_some(id)
+    }
+
+    /// Whether the content being rendered is a copy, the ids it names being
+    /// carried where it is written.
+    fn withholds_ids(&self) -> bool {
+        self.copied
+            .as_ref()
+            .is_some_and(CopiedContent::withholds_ids)
+    }
+
+    /// The path that a relative document or file name in the content being
+    /// rendered is resolved from: the page's, or that of the document copied
+    /// from.
+    pub(crate) fn written_in(&self) -> &'a str {
+        if self.is_from_another_document() {
+            self.original_doc_path
+        } else {
+            self.doc_path
+        }
+    }
+
+    /// `uri`, as the content being rendered writes it, as this page links it.
+    pub(crate) fn page_uri<'n>(&self, uri: &'n str) -> Cow<'n, str> {
+        if self.is_from_another_document() {
+            Cow::Owned(rinx_index::relocated_uri(
+                uri,
+                self.original_doc_path,
+                self.doc_path,
+            ))
+        } else {
+            Cow::Borrowed(uri)
+        }
+    }
+
+    /// Whether the content being rendered is copied from another document.
+    fn is_from_another_document(&self) -> bool {
+        self.copied
+            .as_ref()
+            .is_some_and(|copied| copied.page_source() != self.original_doc_path)
     }
 }
 
@@ -358,12 +412,11 @@ pub fn render_with_page_assets(
     let math = MathRenderer::new();
     let highlighter = Highlighter::new();
     let anchors = rinx_ast::DocumentAnchors::of(&doc.nodes);
-    let hyperlink_targets =
-        hyperlink_target::DocumentHyperlinkTargets::collect(doc, index, &anchors);
+    let hyperlink_targets = DocumentHyperlinkTargets::collect(doc, index, &anchors);
     let mut id_allocator = anchors.allocator();
     let anonymous_links = AnonymousLinks::of(&doc.nodes, &mut id_allocator);
     let numbering = numbering::Numbering::new(doc, index, config);
-    let scopes = DocumentScopes::of(&doc.nodes);
+    let scopes = Rc::new(DocumentScopes::of(&doc.nodes));
     let mut ctx = RenderCtx {
         numbering: &numbering,
         index,
@@ -377,6 +430,7 @@ pub fn render_with_page_assets(
         anonymous_links,
         hyperlink_targets: &hyperlink_targets,
         original_doc_path: &doc.path,
+        copied: None,
         broken_links: &mut broken_links,
         object_type_mismatches: &mut object_type_mismatches,
         math_errors: &mut math_errors,
@@ -405,7 +459,7 @@ pub fn render_with_page_assets(
         id_allocator: &mut id_allocator,
         target_ids: &mut std::collections::BTreeSet::new(),
         anchor_ids: &mut std::collections::BTreeSet::new(),
-        scopes: &scopes,
+        scopes,
     };
 
     render_nodes(&mut html, &doc.nodes, &mut ctx);

@@ -16,6 +16,7 @@ mod download_role;
 mod duplicate_definitions;
 mod entity_import;
 mod entity_update;
+mod entity_update_justification;
 mod lsp;
 mod lsp_client;
 mod lsp_parity;

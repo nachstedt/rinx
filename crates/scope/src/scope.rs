@@ -1,5 +1,6 @@
 use crate::{CScope, ProgramScope, PythonScope};
 use rinx_ast::{Domain, TargetSearchOrder};
+use serde::{Deserialize, Serialize};
 
 /// The scope for every domain, owned as one unit and threaded through both
 /// the analyzer's indexing traversal (`index_nodes`/`index_domain_object`)
@@ -20,7 +21,13 @@ use rinx_ast::{Domain, TargetSearchOrder};
 /// matching `deduce_local_scope`'s exhaustive-match philosophy of deciding
 /// per object type. Only reference *resolution* has a clean per-domain
 /// split, which is what [`Self::reference_candidates`] provides.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+///
+/// Never stored in the AST, which every phase can derive it from. It
+/// serializes for the one place that shows content without the document around
+/// it: the project index, whose `EntityUpdateRecord` keeps the scope its body
+/// is written in.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Scope {
     pub python: PythonScope,
     pub c: CScope,

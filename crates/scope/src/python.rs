@@ -1,4 +1,5 @@
 use rinx_ast::{Domain, TargetSearchOrder};
+use serde::{Deserialize, Serialize};
 
 /// The `py`-domain's enclosing lexical scope while indexing/rendering: the
 /// most recently seen `py:module` (document-order, persists across siblings)
@@ -24,9 +25,11 @@ use rinx_ast::{Domain, TargetSearchOrder};
 ///
 /// Transient: built fresh by each of the analyzer's and renderer's document
 /// walks, never stored in the AST.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PythonScope {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     module: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     classes: Vec<String>,
 }
 

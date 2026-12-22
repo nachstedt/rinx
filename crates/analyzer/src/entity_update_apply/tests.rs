@@ -103,6 +103,8 @@ fn update_record(
     EntityUpdateRecord {
         doc_path: doc_path.to_string(),
         update,
+        scope: rinx_scope::Scope::default(),
+        captions_before: 0,
     }
 }
 

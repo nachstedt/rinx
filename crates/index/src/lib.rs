@@ -3,10 +3,13 @@
 //! toctree graph and each document's section outline, glossary terms, domain objects,
 //! numbered equations, general-index entries, and the other sites' inventories
 //! it links into. Pure data, no indexing/traversal logic — see
-//! `rinx_analyzer` for how a `ProjectIndex` gets built.
+//! `rinx_analyzer` for how a `ProjectIndex` gets built. The exceptions are how a
+//! document's own hyperlink targets answer its references (`hyperlink_target`,
+//! `anonymous_links`), which the analyzer and the renderer must agree on.
 
 mod aliased_target;
 mod ambiguous_definitions;
+mod anonymous_links;
 mod definition_sites;
 mod document_outline;
 mod domain_index;
@@ -20,6 +23,7 @@ mod equation_location;
 mod external_inventory;
 mod gen_index_entry;
 mod href;
+mod hyperlink_target;
 mod module_entry;
 mod project_index;
 mod section_numbers;
@@ -27,6 +31,7 @@ mod special_page;
 
 pub use aliased_target::AliasedTarget;
 pub use ambiguous_definitions::AmbiguousDefinitions;
+pub use anonymous_links::AnonymousLinks;
 pub use definition_sites::{DefinitionKey, DefinitionSite, DefinitionSites, NameRange};
 pub use document_outline::{DocumentOutline, DocumentToctree, OutlineSection};
 pub use domain_index::{DomainIndex, UnknownDomainIndex};
@@ -45,7 +50,8 @@ pub use entity_update_record::EntityUpdateRecord;
 pub use equation_location::EquationLocation;
 pub use external_inventory::{ExternalInventory, ExternalTarget};
 pub use gen_index_entry::{GenIndexEntry, GenIndexRedirect, GenIndexRedirectKind};
-pub use href::relative_doc_href;
+pub use href::{relative_doc_href, relocated_uri};
+pub use hyperlink_target::DocumentHyperlinkTargets;
 pub use module_entry::ModuleEntry;
 pub use project_index::ProjectIndex;
 pub use section_numbers::DocumentNumbers;

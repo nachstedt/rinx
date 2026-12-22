@@ -22,26 +22,40 @@ use crate::config::{NumfigFormat, SiteConfig};
 pub(crate) struct Numbering<'a> {
     enabled: bool,
     formats: &'a NumfigFormat,
-    /// The number text each numbered caption on this page starts with, keyed
+    /// The number text each numbered caption this page may show starts with, keyed
     /// by the directive's address. Empty when `numfig` is off.
     captions: HashMap<*const Directive, String>,
 }
 
 impl<'a> Numbering<'a> {
     /// Reads `config`'s settings and, when `numfig` is on, formats the number
-    /// of every captioned element of `doc` the index numbered.
+    /// of every captioned element the index numbered in `doc` and in the
+    /// entity updates it holds, whose justifications a template may show on
+    /// this page.
     pub(crate) fn new(doc: &Document, index: &ProjectIndex, config: &'a SiteConfig) -> Self {
         let mut captions = HashMap::new();
-        if config.numfig
-            && let Some(numbers) = index.element_numbers.get(&doc.path)
-        {
-            for (ordinal, element) in enumerable_elements(&doc.nodes).into_iter().enumerate() {
-                if let Some(number) = numbers.get(ordinal) {
-                    let text = config
-                        .numfig_format
-                        .for_kind(element.kind)
-                        .apply(&join_number(number), None);
-                    captions.insert(std::ptr::from_ref(element.directive), text);
+        if config.numfig {
+            let updates = index.entity_updates.iter().map(|record| {
+                (
+                    &record.doc_path,
+                    &record.update.body,
+                    record.captions_before,
+                )
+            });
+            for (doc_path, nodes, before) in
+                std::iter::once((&doc.path, &doc.nodes, 0)).chain(updates)
+            {
+                let Some(numbers) = index.element_numbers.get(doc_path) else {
+                    continue;
+                };
+                for (position, element) in enumerable_elements(nodes).into_iter().enumerate() {
+                    if let Some(number) = numbers.get(before + position) {
+                        let text = config
+                            .numfig_format
+                            .for_kind(element.kind)
+                            .apply(&join_number(number), None);
+                        captions.insert(std::ptr::from_ref(element.directive), text);
+                    }
                 }
             }
         }

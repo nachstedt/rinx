@@ -218,7 +218,13 @@ The history built in §2 is also exposed to a **custom entity template**
 `doc_path`, `mode`, resulting value, and a `justification` string, the
 directive's body pre-rendered to HTML, looked up by the entry's
 `update_index` into `ProjectIndex::entity_updates`) — so a template author can
-build their own changelog/audit UI without new renderer code. Empty
+build their own changelog/audit UI without new renderer code. That
+string is a *copy*, often on another document's page, and says what the
+original does (`crates/renderer/src/copied_content.rs`): `EntityUpdateRecord`
+carries the scope the body is written in, its hyperlink references with the
+URIs they lead to and the count of captions before it, since only the writing
+document knows them. The ids, index
+entries and diagnostics stay the original's, unless the site hides it. Empty
 namespaces stand in for an entity nothing ever touched, rather than an absent
 `history` variable, so `history.attributes.status.current` reads
 unconditionally.

@@ -17,7 +17,9 @@ use std::borrow::Cow;
 use std::collections::HashMap;
 use std::marker::PhantomData;
 
-use rinx_ast::{Child, Directive, DomainObjectBody, InlineNode, Node, for_each_child};
+use rinx_ast::{
+    Child, Directive, DomainObjectBody, EntityUpdate, InlineNode, Node, for_each_child,
+};
 
 use crate::{DefinitionNames, Scope};
 
@@ -31,8 +33,10 @@ pub struct DocumentScopes<'a> {
     definitions: HashMap<usize, DefinitionNames>,
     /// Each reference's scope, as an index into `scopes`.
     references: HashMap<usize, usize>,
-    /// The distinct scopes references were found in, in document order. A
-    /// scope is stored again only when it changed since the last reference,
+    /// The scope each entity update's body starts in, likewise.
+    updates: HashMap<usize, usize>,
+    /// The distinct scopes these were found in, in document order. A
+    /// scope is stored again only when it changed since the last one,
     /// so a page holds a handful.
     scopes: Vec<Scope>,
     /// What a lookup that misses answers with.
@@ -44,11 +48,23 @@ impl<'a> DocumentScopes<'a> {
     /// The scopes of the document whose top-level nodes are `nodes`.
     #[must_use]
     pub fn of(nodes: &'a [Node]) -> Self {
-        let mut walk = Walk::default();
+        Self::within(Scope::default(), nodes)
+    }
+
+    /// The scopes of `nodes`, content written in `scope` and shown apart from
+    /// the document around it — an entity update's justification, which the
+    /// project index holds with the scope [`Self::body_scope`] gave it.
+    #[must_use]
+    pub fn within(scope: Scope, nodes: &'a [Node]) -> Self {
+        let mut walk = Walk {
+            scope,
+            ..Walk::default()
+        };
         walk.nodes(nodes);
         Self {
             definitions: walk.definitions,
             references: walk.references,
+            updates: walk.updates,
             scopes: walk.scopes,
             empty: Scope::default(),
             document: PhantomData,
@@ -87,6 +103,19 @@ impl<'a> DocumentScopes<'a> {
         debug_assert!(false, "a reference outside the document: {reference:?}");
         &self.empty
     }
+
+    /// The scope the body of `update` starts in.
+    ///
+    /// `update` must be a node of the document this table was computed from,
+    /// as for [`Self::scope_at`].
+    #[must_use]
+    pub fn body_scope(&self, update: &EntityUpdate) -> &Scope {
+        if let Some(&index) = self.updates.get(&address(update)) {
+            return &self.scopes[index];
+        }
+        debug_assert!(false, "an entity update outside the document: {update:?}");
+        &self.empty
+    }
 }
 
 /// The key a node is looked up by: its address, which the table's borrow of
@@ -102,10 +131,20 @@ struct Walk {
     scope: Scope,
     definitions: HashMap<usize, DefinitionNames>,
     references: HashMap<usize, usize>,
+    updates: HashMap<usize, usize>,
     scopes: Vec<Scope>,
 }
 
 impl Walk {
+    /// The position in `scopes` of the scope in force, stored now if it
+    /// changed since the last one was.
+    fn current_scope(&mut self) -> usize {
+        if self.scopes.last() != Some(&self.scope) {
+            self.scopes.push(self.scope.clone());
+        }
+        self.scopes.len() - 1
+    }
+
     fn nodes(&mut self, nodes: &[Node]) {
         for node in nodes {
             match node {
@@ -119,6 +158,10 @@ impl Walk {
                     self.scope.leave(entered);
                 }
                 Node::Directive { directive, .. } => {
+                    if let Directive::EntityUpdate(update) = directive {
+                        let scope = self.current_scope();
+                        self.updates.insert(address(&**update), scope);
+                    }
                     self.scope.apply_scope_directive(directive);
                     self.children(node);
                 }
@@ -145,11 +188,8 @@ impl Walk {
                     | InlineNode::AnyReference { .. }
                     | InlineNode::OptionReference { .. }
             ) {
-                if self.scopes.last() != Some(&self.scope) {
-                    self.scopes.push(self.scope.clone());
-                }
-                self.references
-                    .insert(address(inline), self.scopes.len() - 1);
+                let scope = self.current_scope();
+                self.references.insert(address(inline), scope);
             }
         }
     }
@@ -384,6 +424,88 @@ mod tests {
         // Then
         assert_eq!(scopes.references.len(), 3);
         assert_eq!(scopes.scopes.len(), 2);
+    }
+
+    /// Every entity update in `document`, in document order.
+    fn updates(document: &Document) -> Vec<&EntityUpdate> {
+        let mut found = Vec::new();
+        walk_nodes(&document.nodes, &mut |node| {
+            if let Node::Directive {
+                directive: Directive::EntityUpdate(update),
+                ..
+            } = node
+            {
+                found.push(&**update);
+            }
+        });
+        found
+    }
+
+    #[test]
+    fn test_body_scope_is_the_one_an_entity_update_is_written_in() {
+        // Given
+        let document = rinx_parser::parse(
+            "test.rst",
+            ".. entity-update:: A\n\n.. py:module:: pkg\n\n\
+             .. py:class:: Widget\n\n   .. entity-update:: B\n\n      .. py:module:: other\n",
+            &rinx_parser::ParseCtx::default(),
+        )
+        .document;
+        let scopes = DocumentScopes::of(&document.nodes);
+
+        // When
+        let qualified: Vec<String> = updates(&document)
+            .into_iter()
+            .map(|update| {
+                let scope = scopes.body_scope(update);
+                scope.python.qualify("f").qualified_name
+            })
+            .collect();
+
+        // Then
+        assert_eq!(qualified, ["f", "pkg.Widget.f"]);
+    }
+
+    #[test]
+    fn test_within_reads_a_copy_as_the_document_it_is_from() {
+        // Given
+        let document = rinx_parser::parse(
+            "test.rst",
+            ".. py:module:: pkg\n\n.. entity-update:: A\n\n   :py:func:`f`\n\n\
+             \x20  .. py:function:: g()\n",
+            &rinx_parser::ParseCtx::default(),
+        )
+        .document;
+        let scope = DocumentScopes::of(&document.nodes)
+            .body_scope(updates(&document)[0])
+            .clone();
+        let copy = Document::new("copy.rst".to_string(), updates(&document)[0].body.clone());
+
+        // When
+        let scopes = DocumentScopes::within(scope, &copy.nodes);
+
+        // Then
+        let reference = scopes.scope_at(references(&copy)[0]);
+        assert_eq!(reference.python.qualify("f").qualified_name, "pkg.f");
+        let DefinitionNames::Object(names) = &*scopes.definition(objects(&copy)[0]) else {
+            panic!("a function has one name per signature");
+        };
+        assert_eq!(names.first(), "pkg.g");
+    }
+
+    #[test]
+    #[should_panic(expected = "an entity update outside the document")]
+    #[cfg(debug_assertions)]
+    fn test_body_scope_rejects_an_update_from_another_document_in_a_debug_build() {
+        // Given
+        let parse = |source| {
+            rinx_parser::parse("test.rst", source, &rinx_parser::ParseCtx::default()).document
+        };
+        let document = parse("Text.\n");
+        let other = parse(".. entity-update:: A\n");
+
+        // When / Then
+        let _ = DocumentScopes::of(&document.nodes).body_scope(updates(&other)[0]);
     }
 
     #[test]

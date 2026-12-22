@@ -149,6 +149,7 @@ pub(crate) fn scoped_reference_target(
                 link: *link,
                 span: *span,
                 inventory,
+                written_in: doc_path,
             },
             &AnyResolver {
                 index,

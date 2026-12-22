@@ -235,6 +235,14 @@ incompatible ways.
   keeps the plain id and the other gets a number after it (`setup-1`);
   `:ref:`, navigation and `objects.inv` link to each one's own. The entries of
   several `.. contents::` on one page are numbered through.
+- An `.. entity-update::`'s justification shown through an entity type's
+  `template` links what it links where it is written: domain-object, `:any:`
+  and `:option:` references keep their module, namespace and program, and, from
+  another document, `name_` and anonymous references, `:doc:`, `:download:` and
+  images are found, and captions keep their number. It no longer takes its
+  `id`s and general-index anchors from the original, changes the page's
+  highlight language or reports its broken links a second time, and one holding
+  the updated entity itself no longer crashes `rinx render`.
 - An entity type's `template` gets an `anchor` of its own
   (`entity-REQ_001-1`) for a second entity declared under one id in a document,
   so a template writing `id="{{ anchor }}"` no longer puts the id on the page

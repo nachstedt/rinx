@@ -3,8 +3,10 @@
 //! and references that resolved only through an object-type fallback.
 
 use rinx_ast::{
-    DiagnosticCode, DiagnosticSubject, Domain, InventoryName, ObjectType, Span, did_you_mean,
+    DiagnosticCode, DiagnosticSubject, Domain, InventoryName, ObjectType, Span, TargetName,
+    did_you_mean,
 };
+use rinx_index::DocumentHyperlinkTargets;
 
 /// The kind of cross-reference role that produced a [`BrokenLink`].
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -87,6 +89,18 @@ pub enum BrokenLinkKind {
 }
 
 impl BrokenLinkKind {
+    /// Why a reference to `name`, which leads nowhere among `targets`, links
+    /// nothing: the document defines it twice, or not at all.
+    #[must_use]
+    pub(crate) fn missed_hyperlink(targets: &DocumentHyperlinkTargets, name: &TargetName) -> Self {
+        match targets.defined_twice_in(name) {
+            Some(document) => Self::AmbiguousTarget {
+                documents: vec![document.to_string()],
+            },
+            None => Self::Hyperlink,
+        }
+    }
+
     /// [`Self::AmbiguousTarget`] when several documents claim the name a
     /// reference missed (`claimants`, from
     /// `ProjectIndex::ambiguous_definitions`), else `self` — so the author is

@@ -1,9 +1,9 @@
 //! Anonymous (`__`-suffixed) reference and hyperlink rendering.
 
 use rinx_ast::{LinkDestination, Span};
+use rinx_index::DocumentHyperlinkTargets;
 use std::fmt::Write as _;
 
-use crate::hyperlink_target::DocumentHyperlinkTargets;
 use crate::{BrokenLink, BrokenLinkKind};
 
 /// Renders an anonymous `__` reference to `destination`, the one of the
@@ -76,7 +76,10 @@ fn render_destination(
     write_broken_link(html, text);
     let (kind, target) = match destination {
         LinkDestination::Uri(uri) => (BrokenLinkKind::Hyperlink, uri.clone()),
-        LinkDestination::Name(name) => (document_targets.missed(name), name.as_str().to_string()),
+        LinkDestination::Name(name) => (
+            BrokenLinkKind::missed_hyperlink(document_targets, name),
+            name.as_str().to_string(),
+        ),
     };
     broken_links.push(BrokenLink { kind, target, span });
 }

@@ -2,6 +2,7 @@
 //! `.. c:function::`, etc.) and its type-specific option rendering.
 
 use std::fmt::Write as _;
+use std::rc::Rc;
 
 use rinx_scope::DefinitionNames;
 
@@ -34,7 +35,7 @@ pub(crate) fn render_domain_object(
 ) {
     // Copied out of the context, so the names borrow the table rather than
     // `ctx`, which the body renders through below.
-    let scopes = ctx.scopes;
+    let scopes = Rc::clone(&ctx.scopes);
     let definition = scopes.definition(obj);
     let names = match &*definition {
         DefinitionNames::Options(lines) => {

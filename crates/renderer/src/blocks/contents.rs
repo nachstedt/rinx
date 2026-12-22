@@ -121,7 +121,8 @@ fn write_contents_entry(
     walk: &mut ContentsWalk<'_>,
     ctx: &mut RenderCtx<'_>,
 ) {
-    let href = format!("#{}", section.id.as_str());
+    let fragment = format!("#{}", section.id.as_str());
+    let href = ctx.page_uri(&fragment);
     let href_attr = html_escape::encode_double_quoted_attribute(&href);
     let escaped_title = html_escape::encode_text(&section.title);
 

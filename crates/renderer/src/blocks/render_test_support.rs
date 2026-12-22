@@ -36,7 +36,7 @@ pub(super) fn with_highlight_language<R>(
 /// As [`with_ctx`], over a caller-supplied index, page path and asset table —
 /// what a test needs when the thing under test is a cross-reference, a
 /// page-relative href, or an embedded image.
-pub(super) fn with_ctx_for<R>(
+pub(crate) fn with_ctx_for<R>(
     index: &ProjectIndex,
     doc_path: &str,
     language: ResolvedLanguage,
@@ -85,9 +85,10 @@ fn with_ctx_over<R>(
         entity_templates: &crate::blocks::EntityTemplates::new(),
         entity_template_errors: &mut Vec::new(),
         doc_path,
-        anonymous_links: crate::anonymous_links::AnonymousLinks::of(nodes, &mut id_allocator),
-        hyperlink_targets: &crate::hyperlink_target::DocumentHyperlinkTargets::default(),
+        anonymous_links: rinx_index::AnonymousLinks::of(nodes, &mut id_allocator),
+        hyperlink_targets: &rinx_index::DocumentHyperlinkTargets::default(),
         original_doc_path: doc_path,
+        copied: None,
         broken_links: &mut Vec::new(),
         object_type_mismatches: &mut Vec::new(),
         math_errors: &mut Vec::new(),
@@ -116,7 +117,7 @@ fn with_ctx_over<R>(
         id_allocator: &mut id_allocator,
         target_ids: &mut std::collections::BTreeSet::new(),
         anchor_ids: &mut std::collections::BTreeSet::new(),
-        scopes: &rinx_scope::DocumentScopes::of(nodes),
+        scopes: std::rc::Rc::new(rinx_scope::DocumentScopes::of(nodes)),
     };
 
     body(&mut ctx)

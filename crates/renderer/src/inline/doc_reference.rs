@@ -32,6 +32,9 @@ pub(super) struct DocRef<'a> {
     pub span: Option<Span>,
     /// Which sites may hold the document — see [`InventorySelector`].
     pub inventory: &'a InventorySelector,
+    /// The document the role is written in, which a relative name is resolved
+    /// from — another one than the page's in copied content.
+    pub written_in: &'a str,
 }
 
 /// Renders a `:doc:` reference: a link to the document it names, showing the
@@ -54,6 +57,7 @@ pub(super) fn render_inline_doc_reference(
         link,
         span,
         inventory,
+        written_in,
     } = reference;
     if !link {
         let _ = write!(
@@ -63,7 +67,7 @@ pub(super) fn render_inline_doc_reference(
         );
         return;
     }
-    match resolve_doc(index, doc_path, target, inventory) {
+    match resolve_doc(index, written_in, target, inventory) {
         DocResolution::Local(target_doc) => {
             write_doc_link(html, index, title, target_doc, doc_path);
         }
@@ -96,16 +100,16 @@ enum DocResolution<'a> {
     Unresolved(BrokenLinkKind),
 }
 
-/// Resolves the document name `target`, written in the page at `doc_path`.
+/// Resolves the document name `target`, written in the document `written_in`.
 fn resolve_doc<'a>(
     index: &'a ProjectIndex,
-    doc_path: &str,
+    written_in: &str,
     target: &str,
     inventory: &InventorySelector,
 ) -> DocResolution<'a> {
     let local = inventory
         .allows_local()
-        .then(|| resolve_document(index, doc_path, target))
+        .then(|| resolve_document(index, written_in, target))
         .flatten();
     if let Some(target_doc) = local {
         return DocResolution::Local(target_doc);
@@ -207,6 +211,10 @@ mod tests {
     fn render_from(doc_path: &str, reference: DocRef<'_>) -> (String, Vec<BrokenLink>) {
         let mut html = String::new();
         let mut broken_links = Vec::new();
+        let reference = DocRef {
+            written_in: doc_path,
+            ..reference
+        };
         render_inline_doc_reference(&mut html, reference, &index(), doc_path, &mut broken_links);
         (html, broken_links)
     }
@@ -218,6 +226,7 @@ mod tests {
             link: true,
             span: None,
             inventory,
+            written_in: "",
         }
     }
 

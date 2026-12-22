@@ -45,7 +45,7 @@ pub(super) fn render_button_link(html: &mut String, button: &ButtonLink, ctx: &m
         html,
         "<a class=\"{}\" href=\"{}\"{}>",
         html_escape::encode_double_quoted_attribute(&button_classes(button).join(" ")),
-        html_escape::encode_double_quoted_attribute(href(&button.target)),
+        html_escape::encode_double_quoted_attribute(&ctx.page_uri(href(&button.target))),
         title_attribute(button)
     );
     let _ = write!(html, "<span>");
