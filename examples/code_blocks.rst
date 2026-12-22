@@ -65,6 +65,13 @@ cross-reference target, so :ref:`greet-example` links to it:
    def greet(name):
        return f"Hello, {name}!"
 
+A caption is inline markup, so it can hold a reference:
+
+.. code-block:: python
+   :caption: Calling ``greet`` from :ref:`greet-example`
+
+   greet("reader")
+
 ``:linenos:`` and ``:lineno-start:``
 ------------------------------------
 

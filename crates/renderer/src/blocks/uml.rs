@@ -21,7 +21,8 @@ use crate::RenderCtx;
 use crate::uml_error::DiagramError;
 
 use super::diagram_figure::{
-    DiagramFigure, record_diagram_source, render_diagram_failure, render_diagram_figure,
+    DiagramCaption, DiagramFigure, record_diagram_source, render_diagram_failure,
+    render_diagram_figure,
 };
 
 /// Expands the diagram's template, recording a failure against the directive
@@ -91,7 +92,7 @@ pub(super) fn render_uml_directive(html: &mut String, uml: &Uml, ctx: &mut Rende
             classes: &uml.classes,
             align: uml.align,
             width: uml.rendered_width(),
-            caption: uml.caption.as_deref(),
+            caption: uml.caption.as_deref().map(DiagramCaption::Inline),
             id: ctx.claim_target_id(uml.name.as_ref().map(Named::value)),
             debug: uml.debug,
         },
@@ -316,7 +317,7 @@ mod tests {
     fn test_a_diagram_shown_as_source_puts_its_text_where_the_picture_would_be() {
         // Given
         let uml = Uml {
-            caption: Some("Flow".to_string()),
+            caption: Some(vec![rinx_ast::InlineNode::Text("Flow".to_string())]),
             width: Some(LengthOrPercentage::new("200px").expect("a valid length")),
             ..diagram()
         };
@@ -523,7 +524,9 @@ mod tests {
     fn test_a_caption_renders_below_the_picture() {
         // Given
         let uml = Uml {
-            caption: Some("How A talks to B".to_string()),
+            caption: Some(vec![rinx_ast::InlineNode::Text(
+                "How A talks to B".to_string(),
+            )]),
             ..diagram()
         };
 
@@ -542,7 +545,7 @@ mod tests {
     fn test_a_caption_is_escaped() {
         // Given
         let uml = Uml {
-            caption: Some("A <-> B & C".to_string()),
+            caption: Some(vec![rinx_ast::InlineNode::Text("A <-> B & C".to_string())]),
             ..diagram()
         };
 

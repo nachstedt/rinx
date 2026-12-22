@@ -10,10 +10,11 @@
 use std::fmt::Write as _;
 use std::num::NonZeroU32;
 
-use rinx_ast::{CodeBlock, ResolvedLanguage};
+use rinx_ast::{CodeBlock, InlineNode, ResolvedLanguage};
 
 use crate::RenderCtx;
 use crate::highlight::language_class;
+use crate::inline::render_inlines;
 use crate::numbering::write_caption_number;
 
 /// Renders a `.. code-block::`/`.. code::` with all of its options.
@@ -42,7 +43,7 @@ pub(super) fn render_code_block_directive(
     }
     let _ = writeln!(html, ">");
 
-    render_caption(html, block.caption.as_deref(), number);
+    render_caption(html, block.caption.as_deref(), number, ctx);
 
     let force = block.force || ctx.highlight_force;
     render_code(
@@ -190,15 +191,18 @@ fn exceeds_threshold(block: &CodeBlock, threshold: Option<NonZeroU32>) -> bool {
 
 /// Emits a block's `:caption:`, if it has one, starting with its `numfig`
 /// number when it has one.
-fn render_caption(html: &mut String, caption: Option<&str>, number: Option<&str>) {
+fn render_caption(
+    html: &mut String,
+    caption: Option<&[InlineNode]>,
+    number: Option<&str>,
+    ctx: &mut RenderCtx<'_>,
+) {
     if let Some(caption) = caption {
         html.push_str("<div class=\"code-block-caption\">");
         write_caption_number(html, number);
-        let _ = writeln!(
-            html,
-            "<span class=\"caption-text\">{}</span></div>",
-            html_escape::encode_text(caption)
-        );
+        html.push_str("<span class=\"caption-text\">");
+        render_inlines(html, caption, ctx);
+        let _ = writeln!(html, "</span></div>");
     }
 }
 
@@ -323,7 +327,7 @@ mod tests {
     fn test_render_code_block_emits_a_caption() {
         // Given
         let mut code = block("python", "x = 1");
-        code.caption = Some("An example".to_string());
+        code.caption = Some(vec![rinx_ast::InlineNode::Text("An example".to_string())]);
 
         // When
         let html = render(&code);
@@ -341,7 +345,9 @@ mod tests {
     fn test_render_code_block_escapes_a_caption() {
         // Given
         let mut code = block("python", "x = 1");
-        code.caption = Some("a <b> caption".to_string());
+        code.caption = Some(vec![rinx_ast::InlineNode::Text(
+            "a <b> caption".to_string(),
+        )]);
 
         // When
         let html = render(&code);

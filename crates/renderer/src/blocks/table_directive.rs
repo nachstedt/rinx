@@ -4,7 +4,7 @@
 //! helpers with [`super::data_table`] and cell rendering with
 //! [`super::tables`].
 
-use rinx_ast::{TableAlign, TableRow, TableWidths, TargetName};
+use rinx_ast::{InlineNode, TableAlign, TableRow, TableWidths, TargetName};
 use std::fmt::Write as _;
 
 use super::table_shell::{
@@ -18,7 +18,7 @@ use crate::RenderCtx;
 /// reasonable, mirroring [`super::data_table::DataTableParams`].
 #[derive(Clone, Copy)]
 pub(super) struct TableDirectiveParams<'a> {
-    pub title: Option<&'a str>,
+    pub title: Option<&'a [InlineNode]>,
     pub widths: Option<&'a TableWidths>,
     pub width: Option<&'a str>,
     pub align: Option<TableAlign>,
@@ -55,7 +55,7 @@ pub(super) fn render_table_directive(
 
     render_table_name_anchor(html, ctx.claim_target_id(name));
     render_table_open_tag(html, classes, align, width);
-    render_table_caption(html, title, number);
+    render_table_caption(html, title, number, ctx);
     render_table_colgroup(html, widths);
 
     if !header_rows.is_empty() {
@@ -146,7 +146,9 @@ mod tests {
         let doc = Document::new(
             "test.rst".to_string(),
             vec![Node::directive(Directive::Table {
-                title: Some("Truth table for \"not\"".to_string()),
+                title: Some(vec![rinx_ast::InlineNode::Text(
+                    "Truth table for \"not\"".to_string(),
+                )]),
                 widths: None,
                 width: None,
                 align: None,

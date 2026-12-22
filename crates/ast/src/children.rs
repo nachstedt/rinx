@@ -128,16 +128,20 @@ macro_rules! child_walker {
         /// branch-heavy.
         fn $directive<'a>(directive: &'a $($m)? Directive, visit: &mut impl FnMut($child<'a>)) {
             match directive {
-                Directive::Admonition { body, .. }
-                | Directive::VersionChange { body, .. }
+                Directive::Admonition { title, body, .. } => {
+                    if let Some(title) = title {
+                        visit($child::Inline(title));
+                    }
+                    visit($child::Nodes(body));
+                }
+                Directive::VersionChange { body, .. }
                 // A section that reached this walker was written outside any
                 // entity, so it never got folded into one. Its body is still
                 // ordinary content.
                 | Directive::EntitySection { body, .. }
                 | Directive::SeeAlso { body } => visit($child::Nodes(body)),
-                // Both halves carry markup: the title is inline-parsed, unlike
-                // every other directive caption in this build, and the body is
-                // ordinary block content.
+                // Both halves carry markup: the title is inline-parsed, and the
+                // body is ordinary block content.
                 Directive::Dropdown(dropdown) => {
                     visit($child::Inline(& $($m)? dropdown.title));
                     visit($child::Nodes(& $($m)? dropdown.body));
@@ -148,6 +152,23 @@ macro_rules! child_walker {
                 Directive::EntityUpdate(update) => visit($child::Nodes(& $($m)? update.body)),
                 Directive::Grid(grid) => visit($child::Nodes(& $($m)? grid.body)),
                 Directive::GridItem(item) => visit($child::Nodes(& $($m)? item.body)),
+                // Verbatim text or generated content below a caption or title
+                // that is inline markup.
+                Directive::CodeBlock(block) => {
+                    if let Some(caption) = & $($m)? block.caption {
+                        visit($child::Inline(caption));
+                    }
+                }
+                Directive::Uml(uml) => {
+                    if let Some(caption) = & $($m)? uml.caption {
+                        visit($child::Inline(caption));
+                    }
+                }
+                Directive::Contents(contents) => {
+                    if let Some(title) = & $($m)? contents.title {
+                        visit($child::Inline(title));
+                    }
+                }
                 // Inline markup only: a button's content is its label, not a
                 // body.
                 Directive::ButtonLink(button) => visit($child::Inline(& $($m)? button.label)),
@@ -156,7 +177,10 @@ macro_rules! child_walker {
                         visit($child::Nodes(& $($m)? entry.definition));
                     }
                 }
-                Directive::DataTable { rows, .. } => {
+                Directive::DataTable { title, rows, .. } => {
+                    if let Some(title) = title {
+                        visit($child::Inline(title));
+                    }
                     for row in rows {
                         for cell in & $($m)? row.cells {
                             visit($child::Nodes(& $($m)? cell.content));
@@ -164,10 +188,14 @@ macro_rules! child_walker {
                     }
                 }
                 Directive::Table {
+                    title,
                     header_rows,
                     body_rows,
                     ..
                 } => {
+                    if let Some(title) = title {
+                        visit($child::Inline(title));
+                    }
                     for row in header_rows.$iter().chain(body_rows.$iter()) {
                         for cell in & $($m)? row.cells {
                             visit($child::Nodes(& $($m)? cell.content));
@@ -198,10 +226,9 @@ macro_rules! child_walker {
                     visit($child::Nodes(& $($m)? figure.legend));
                 }
                 // Directives holding no list. A doctest block's body is
-                // verbatim text, a math block's is verbatim LaTeX, and a code
-                // block's is verbatim source. A `.. highlight::` has no body
-                // at all, and an `.. image::`'s `:alt:` and a toctree entry's
-                // title are plain strings, not inline-parsed. A substitution
+                // verbatim text, and a math block's is verbatim LaTeX. A `.. highlight::` has no body
+                // at all, and an `.. image::`'s `:alt:` and a toctree's caption
+                // and entry titles are plain strings, not inline-parsed. A substitution
                 // definition's `replace` content was spliced into every
                 // reference by the parser, so it is not read where it is
                 // defined. An entity table's rows are not content of this
@@ -216,13 +243,10 @@ macro_rules! child_walker {
                 | Directive::EntityBar(_)
                 | Directive::Image(_)
                 | Directive::DocTest(_)
-                | Directive::CodeBlock(_)
                 | Directive::Highlight { .. }
                 | Directive::Math { .. }
                 | Directive::Toctree { .. }
-                | Directive::Contents { .. }
                 | Directive::Sectnum(_)
-                | Directive::Uml(_)
                 | Directive::Index { .. }
                 | Directive::PyCurrentModule { .. }
                 | Directive::CNamespace { .. }
@@ -365,6 +389,31 @@ mod tests {
 
         // When / Then
         assert_eq!(children_of(&node), ["1 nodes"]);
+    }
+
+    #[test]
+    fn test_for_each_child_passes_a_title_before_what_it_titles() {
+        // Given an admonition, a diagram and a table of contents with a title
+        let admonition = Node::directive(Directive::Admonition {
+            kind: crate::AdmonitionKind::Admonition,
+            title: Some(text("title")),
+            collapsible: None,
+            body: vec![Node::Comment],
+        });
+        let mut uml = crate::Uml::new(crate::UmlSource::PlantUml, "A -> B".to_string());
+        uml.caption = Some(text("caption"));
+        let contents = Node::directive(Directive::Contents(crate::Contents {
+            title: Some(text("contents")),
+            ..crate::Contents::default()
+        }));
+
+        // When / Then
+        assert_eq!(children_of(&admonition), ["title", "1 nodes"]);
+        assert_eq!(
+            children_of(&Node::directive(Directive::Uml(Box::new(uml)))),
+            ["caption"]
+        );
+        assert_eq!(children_of(&contents), ["contents"]);
     }
 
     #[test]

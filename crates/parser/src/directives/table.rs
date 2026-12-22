@@ -10,6 +10,7 @@
 
 use crate::diagnostics::Diagnostics;
 use crate::directives::error_node::malformed_directive;
+use crate::directives::inline_text::parse_title_argument;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::options::{DirectiveOptions, classify_options};
 use crate::directives::spec::{Arguments, DirectiveSpec};
@@ -53,11 +54,7 @@ pub(in crate::directives) fn parse_table_directive(
     let argument = invocation.argument(0);
     let body_lines = invocation.source_body;
     let ctx = &invocation.ctx;
-    let title = if argument.is_empty() {
-        None
-    } else {
-        Some(argument.to_string())
-    };
+    let title = parse_title_argument(invocation);
 
     let mut options = CommonTableOptions::empty();
     for (option, line) in
@@ -261,7 +258,10 @@ mod tests {
         let Directive::Table { title, .. } = directive else {
             panic!("Expected Table directive");
         };
-        assert_eq!(title, Some("Truth Table".to_string()));
+        assert_eq!(
+            title,
+            Some(vec![rinx_ast::InlineNode::Text("Truth Table".to_string())])
+        );
     }
 
     #[test]
@@ -482,7 +482,7 @@ mod tests {
         assert!(matches!(
             &doc.nodes[0],
             Node::Directive { directive: Directive::Table { title, widths, header_rows, body_rows, .. }, .. }
-                if title.as_deref() == Some("Truth table for \"not\"")
+                if title.as_deref().map(rinx_ast::inline_plain_text).as_deref() == Some("Truth table for \"not\"")
                     && *widths == Some(TableWidths::Auto)
                     && header_rows.len() == 1
                     && body_rows.len() == 2

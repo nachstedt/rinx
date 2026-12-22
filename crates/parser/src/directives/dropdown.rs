@@ -22,8 +22,8 @@ use rinx_ast::{
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::headings::Adornment;
-use crate::inline::{SourceMap, parse_inline_text_mapped};
 
+use super::inline_text::parse_title_argument;
 use super::option_value::{Classes, Margin};
 use super::options::{DirectiveOptions, OptionLine, classify_options, directive_options};
 
@@ -60,7 +60,7 @@ pub(super) fn parse_dropdown(
 ) -> Directive {
     let ctx = &invocation.ctx;
     let mut dropdown = Dropdown {
-        title: parse_title(invocation.argument(0), ctx),
+        title: parse_title_argument(invocation).unwrap_or_default(),
         span: invocation.span,
         ..Dropdown::new()
     };
@@ -69,19 +69,6 @@ pub(super) fn parse_dropdown(
     dropdown.body = invocation.content().parse(adornment_order, diagnostics);
 
     Directive::Dropdown(Box::new(dropdown))
-}
-
-/// Reads the directive's argument as inline markup.
-///
-/// Unlike every caption in this build — a code block's, a table's — a
-/// dropdown's title really is parsed: sphinx-design runs it through
-/// `inline_text`, so a role or a literal in the title works.
-fn parse_title(argument: &str, ctx: &ParseCtx<'_>) -> Vec<rinx_ast::InlineNode> {
-    let title = argument.trim();
-    if title.is_empty() {
-        return Vec::new();
-    }
-    parse_inline_text_mapped(title, ctx.default_domain, &SourceMap::none(), ctx)
 }
 
 directive_options! {

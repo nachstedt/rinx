@@ -56,7 +56,17 @@ impl OptionLine {
         if self.value_lines.len() > 1 || self.value.is_empty() {
             return None;
         }
-        // `:name:`, then the blanks before the value.
+        let start = self.value_column();
+        let end = start + self.value.chars().count();
+        Some(
+            ctx.position(self.line_index, start)?
+                .to(ctx.position(self.line_index, end)?),
+        )
+    }
+
+    /// The column the value starts at on the option's first line: past
+    /// `:name:` and the blanks before the value.
+    pub(in crate::directives) fn value_column(&self) -> usize {
         let marker = self.name.chars().count() + 2;
         let blanks = self
             .raw
@@ -64,12 +74,7 @@ impl OptionLine {
             .skip(marker)
             .take_while(|c| c.is_whitespace())
             .count();
-        let start = marker + blanks;
-        let end = start + self.value.chars().count();
-        Some(
-            ctx.position(self.line_index, start)?
-                .to(ctx.position(self.line_index, end)?),
-        )
+        marker + blanks
     }
 
     /// The value with its line breaks, as docutils hands it to a directive:

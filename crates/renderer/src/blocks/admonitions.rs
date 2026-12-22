@@ -1,33 +1,24 @@
 //! Admonition-family directive rendering: `note`/`warning`/etc.,
 //! `versionadded`/`versionchanged`/`deprecated`, and `seealso`.
 
-use rinx_ast::Node;
+use rinx_ast::{InlineNode, Node};
 use std::fmt::Write as _;
 
 use crate::RenderCtx;
+use crate::inline::render_inlines;
 
 /// Renders an admonition directive (note, warning, hint, etc.) as HTML.
 pub(super) fn render_admonition(
     html: &mut String,
     kind: rinx_ast::AdmonitionKind,
-    title: Option<&str>,
+    title: Option<&[InlineNode]>,
     collapsible: Option<bool>,
     body: &[Node],
     ctx: &mut RenderCtx<'_>,
 ) {
     let kind_str = kind.as_str();
-    let title_text = title.map_or_else(
-        || {
-            let mut chars = kind_str.chars();
-            chars.next().map_or_else(String::new, |c| {
-                c.to_uppercase().collect::<String>() + chars.as_str()
-            })
-        },
-        String::from,
-    );
 
     let kind_escaped = html_escape::encode_text(kind_str);
-    let title_escaped = html_escape::encode_text(&title_text);
 
     if let Some(open) = collapsible {
         let open_attr = if open { " open" } else { "" };
@@ -35,17 +26,36 @@ pub(super) fn render_admonition(
             html,
             "<details class=\"admonition {kind_escaped}\"{open_attr}>"
         );
-        let _ = writeln!(
-            html,
-            "  <summary class=\"admonition-title\">{title_escaped}</summary>"
-        );
+        html.push_str("  <summary class=\"admonition-title\">");
+        render_admonition_title(html, kind, title, ctx);
+        let _ = writeln!(html, "</summary>");
         super::render_nodes(html, body, ctx);
         let _ = writeln!(html, "</details>");
     } else {
         let _ = writeln!(html, "<div class=\"admonition {kind_escaped}\">");
-        let _ = writeln!(html, "  <p class=\"admonition-title\">{title_escaped}</p>");
+        html.push_str("  <p class=\"admonition-title\">");
+        render_admonition_title(html, kind, title, ctx);
+        let _ = writeln!(html, "</p>");
         super::render_nodes(html, body, ctx);
         let _ = writeln!(html, "</div>");
+    }
+}
+
+/// Writes an admonition's title: its own, or its kind's name.
+fn render_admonition_title(
+    html: &mut String,
+    kind: rinx_ast::AdmonitionKind,
+    title: Option<&[InlineNode]>,
+    ctx: &mut RenderCtx<'_>,
+) {
+    if let Some(title) = title {
+        render_inlines(html, title, ctx);
+        return;
+    }
+    let mut chars = kind.as_str().chars();
+    if let Some(first) = chars.next() {
+        let name = first.to_uppercase().collect::<String>() + chars.as_str();
+        html.push_str(&html_escape::encode_text(&name));
     }
 }
 
@@ -141,7 +151,9 @@ mod tests {
             "test.rst".to_string(),
             vec![Node::directive(Directive::Admonition {
                 kind: rinx_ast::AdmonitionKind::Warning,
-                title: Some("Custom Warning".to_string()),
+                title: Some(vec![rinx_ast::InlineNode::Text(
+                    "Custom Warning".to_string(),
+                )]),
                 collapsible: Some(false),
                 body: vec![Node::paragraph(vec![InlineNode::Text(
                     "Warning body".to_string(),
@@ -162,7 +174,7 @@ mod tests {
         // Given
         let mut html = String::new();
         let kind = rinx_ast::AdmonitionKind::Note;
-        let title: Option<String> = None;
+        let title: Option<Vec<InlineNode>> = None;
         let collapsible: Option<bool> = None;
         let body = vec![Node::paragraph(vec![InlineNode::Text("Body".to_string())])];
 
@@ -181,7 +193,10 @@ mod tests {
         // Given
         let mut html = String::new();
         let kind = rinx_ast::AdmonitionKind::Warning;
-        let title = Some("Custom Title".to_string());
+        let title = Some(vec![
+            InlineNode::Text("Custom & ".to_string()),
+            InlineNode::Strong("bold".to_string()),
+        ]);
         let collapsible = Some(true);
         let body = vec![];
 
@@ -192,7 +207,9 @@ mod tests {
 
         // Then
         assert!(html.contains("<details class=\"admonition warning\" open>"));
-        assert!(html.contains("<summary class=\"admonition-title\">Custom Title</summary>"));
+        assert!(html.contains(
+            "<summary class=\"admonition-title\">Custom &amp; <strong>bold</strong></summary>"
+        ));
     }
     #[test]
     fn test_render_versionadded_produces_correct_html() {

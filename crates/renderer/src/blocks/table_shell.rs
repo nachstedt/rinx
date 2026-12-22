@@ -5,8 +5,10 @@
 //! None of this applies to a bare grid/simple `Node::Table`, which has no
 //! such options.
 
+use crate::RenderCtx;
+use crate::inline::render_inlines;
 use crate::numbering::write_caption_number;
-use rinx_ast::{TableAlign, TableWidths};
+use rinx_ast::{InlineNode, TableAlign, TableWidths};
 use std::fmt::Write as _;
 
 /// Emits the anchor `id` of a `:name:` exactly like an explicit hyperlink target
@@ -51,12 +53,17 @@ pub(super) fn render_table_open_tag(
 
 /// Emits a `<caption>` for the directive's title argument, when given,
 /// starting with the table's `numfig` number when it has one.
-pub(super) fn render_table_caption(html: &mut String, title: Option<&str>, number: Option<&str>) {
+pub(super) fn render_table_caption(
+    html: &mut String,
+    title: Option<&[InlineNode]>,
+    number: Option<&str>,
+    ctx: &mut RenderCtx<'_>,
+) {
     if let Some(title) = title {
-        let title_escaped = html_escape::encode_text(title);
         html.push_str("<caption>");
         write_caption_number(html, number);
-        let _ = writeln!(html, "{title_escaped}</caption>");
+        render_inlines(html, title, ctx);
+        let _ = writeln!(html, "</caption>");
     }
 }
 
@@ -83,6 +90,7 @@ pub(super) fn render_table_colgroup(html: &mut String, widths: Option<&TableWidt
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::blocks::render_test_support::with_ctx;
 
     #[test]
     fn test_render_table_name_anchor_emits_an_id_anchor() {
@@ -151,7 +159,8 @@ mod tests {
         let mut html = String::new();
 
         // When
-        render_table_caption(&mut html, Some("Fruit"), None);
+        let title = [InlineNode::Text("Fruit".to_string())];
+        with_ctx(|ctx| render_table_caption(&mut html, Some(&title), None, ctx));
 
         // Then
         assert_eq!(html, "<caption>Fruit</caption>\n");
@@ -163,12 +172,16 @@ mod tests {
         let mut html = String::new();
 
         // When
-        render_table_caption(&mut html, Some("Fruit"), Some("Table 2"));
+        let title = [
+            InlineNode::Text("Fruit & ".to_string()),
+            InlineNode::Emphasis("more".to_string()),
+        ];
+        with_ctx(|ctx| render_table_caption(&mut html, Some(&title), Some("Table 2"), ctx));
 
         // Then
         assert_eq!(
             html,
-            "<caption><span class=\"caption-number\">Table 2 </span>Fruit</caption>\n"
+            "<caption><span class=\"caption-number\">Table 2 </span>Fruit &amp; <em>more</em></caption>\n"
         );
     }
 
@@ -178,7 +191,7 @@ mod tests {
         let mut html = String::new();
 
         // When
-        render_table_caption(&mut html, None, Some("Table 1"));
+        with_ctx(|ctx| render_table_caption(&mut html, None, Some("Table 1"), ctx));
 
         // Then
         assert!(html.is_empty());

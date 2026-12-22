@@ -175,7 +175,14 @@ mod tests {
         assert!(diagnostics.is_empty(), "{diagnostics:?}");
         assert_eq!(block.content, "x = 1");
         assert!(block.linenos);
-        assert_eq!(block.caption.as_deref(), Some("Example"));
+        assert_eq!(
+            block
+                .caption
+                .as_deref()
+                .map(rinx_ast::inline_plain_text)
+                .as_deref(),
+            Some("Example")
+        );
     }
 
     #[test]

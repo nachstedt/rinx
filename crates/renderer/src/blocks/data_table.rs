@@ -3,7 +3,7 @@
 //! Both parse into one `Directive::DataTable`, so both render through this
 //! module; `source` decides only which CSS class the `<table>` carries.
 
-use rinx_ast::{TableAlign, TableRow, TableSource, TableWidths, TargetName};
+use rinx_ast::{InlineNode, TableAlign, TableRow, TableSource, TableWidths, TargetName};
 use std::fmt::Write as _;
 
 use super::table_shell::{
@@ -18,7 +18,7 @@ use crate::RenderCtx;
 #[derive(Clone, Copy)]
 pub(super) struct DataTableParams<'a> {
     pub source: TableSource,
-    pub title: Option<&'a str>,
+    pub title: Option<&'a [InlineNode]>,
     pub header_rows: usize,
     pub stub_columns: usize,
     pub widths: Option<&'a TableWidths>,
@@ -63,7 +63,7 @@ pub(super) fn render_data_table(
     class_list.extend(classes.iter().cloned());
     render_table_open_tag(html, &class_list, align, width);
 
-    render_table_caption(html, title, number);
+    render_table_caption(html, title, number, ctx);
     render_table_colgroup(html, widths);
 
     // Defensively re-clamp: `header_rows` is already clamped to `rows.len()`
@@ -294,7 +294,7 @@ mod tests {
             "test.rst".to_string(),
             vec![Node::directive(Directive::DataTable {
                 source: TableSource::List,
-                title: Some("Fruit".to_string()),
+                title: Some(vec![rinx_ast::InlineNode::Text("Fruit".to_string())]),
                 header_rows: 0,
                 stub_columns: 0,
                 widths: None,

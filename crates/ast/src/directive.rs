@@ -19,6 +19,7 @@ use crate::glossary_entry::GlossaryEntry;
 use crate::grid::{Grid, GridItem};
 use crate::image::{Figure, ImageOptions};
 use crate::index_entry::IndexEntry;
+use crate::inline_node::InlineNode;
 use crate::named::Named;
 use crate::node::Node;
 use crate::sectnum::SectnumOptions;
@@ -85,7 +86,9 @@ pub enum Directive {
     Uml(Box<Uml>),
     Admonition {
         kind: AdmonitionKind,
-        title: Option<String>,
+        /// The argument of a generic `.. admonition::`, as inline markup.
+        /// `None` for the kinds titled by their own name.
+        title: Option<Vec<InlineNode>>,
         collapsible: Option<bool>,
         body: Vec<Node>,
     },
@@ -227,9 +230,9 @@ pub enum Directive {
         /// Which directive produced this table — drives the rendered CSS
         /// class and nothing else about the table's structure.
         source: TableSource,
-        /// The directive argument — the table's title/caption. `None` when
-        /// no argument was given.
-        title: Option<String>,
+        /// The directive argument — the table's title/caption, as inline
+        /// markup. `None` when no argument was given.
+        title: Option<Vec<InlineNode>>,
         /// `:header-rows:` — how many leading rows in `rows` are header
         /// rows. 0 (the spec default) when the option is omitted; never
         /// exceeds `rows.len()` (list-table clamps it, csv-table rejects an
@@ -266,9 +269,9 @@ pub enum Directive {
     /// `Node::Table` — `:header-rows:`/`:stub-columns:` aren't options this
     /// directive has, and would otherwise carry meaningless defaults forever.
     Table {
-        /// The directive argument — the table's title/caption. `None` when
-        /// no argument was given.
-        title: Option<String>,
+        /// The directive argument — the table's title/caption, as inline
+        /// markup. `None` when no argument was given.
+        title: Option<Vec<InlineNode>>,
         widths: Option<TableWidths>,
         /// `:width:` — an opaque CSS length/percentage (e.g. `"100%"`),
         /// passed through verbatim since it's only ever re-emitted as a
@@ -702,7 +705,7 @@ mod tests {
 
         let directive = Directive::DataTable {
             source: TableSource::List,
-            title: Some("Fruit".to_string()),
+            title: Some(vec![crate::InlineNode::Text("Fruit".to_string())]),
             header_rows: 1,
             stub_columns: 0,
             widths: Some(TableWidths::Explicit(vec![30, 70])),
@@ -733,7 +736,7 @@ mod tests {
         use crate::table::TableCell;
 
         let directive = Directive::Table {
-            title: Some("Fruit".to_string()),
+            title: Some(vec![crate::InlineNode::Text("Fruit".to_string())]),
             widths: Some(TableWidths::Explicit(vec![30, 70])),
             width: Some("100%".to_string()),
             align: Some(TableAlign::Center),

@@ -17,7 +17,8 @@ use crate::directives::spec::{Arguments, DirectiveSpec};
 use std::num::NonZeroU32;
 
 use rinx_ast::{
-    CodeBlock, CodeBlockSource, CodeLanguage, Diagnostic, DiagnosticCode, Directive, Span,
+    CodeBlock, CodeBlockSource, CodeLanguage, Diagnostic, DiagnosticCode, Directive, InlineNode,
+    Span,
 };
 
 use crate::context::ParseCtx;
@@ -188,10 +189,12 @@ pub(in crate::directives) fn parse_literal_include(
                 .map_or(CodeLanguage::Inherit, CodeLanguage::parse)
         },
         content,
-        caption: shared
-            .caption
-            .clone()
-            .or_else(|| own.bare_caption.then(|| path.to_string())),
+        // **Deliberate deviation from Sphinx:** it parses the path as markup
+        // too, which turns `foo_.py` into a reference to `foo`.
+        caption: shared.caption.clone().or_else(|| {
+            own.bare_caption
+                .then(|| vec![InlineNode::Text(path.to_string())])
+        }),
         name: shared.name.clone(),
         classes: shared.classes.clone(),
         linenos: shared.linenos || lineno_start.is_some(),
@@ -803,7 +806,29 @@ mod tests {
         let (directive, _) = parse("example.py", &["   :caption:"]);
 
         // Then
-        assert_eq!(block(directive).caption.as_deref(), Some("example.py"));
+        assert_eq!(
+            block(directive)
+                .caption
+                .as_deref()
+                .map(rinx_ast::inline_plain_text)
+                .as_deref(),
+            Some("example.py")
+        );
+    }
+
+    #[test]
+    fn test_a_file_name_shown_as_the_caption_is_no_markup() {
+        // Given — a name that reads as a reference and holds an en dash
+        let path = "foo_/a--b.py";
+
+        // When
+        let (directive, _) = parse_over(&[(path, "x = 1\n")], path, &["   :caption:"]);
+
+        // Then
+        assert_eq!(
+            block(directive).caption,
+            Some(vec![InlineNode::Text(path.to_string())])
+        );
     }
 
     #[test]
@@ -812,7 +837,14 @@ mod tests {
         let (directive, _) = parse("example.py", &["   :caption: The entry point"]);
 
         // Then
-        assert_eq!(block(directive).caption.as_deref(), Some("The entry point"));
+        assert_eq!(
+            block(directive)
+                .caption
+                .as_deref()
+                .map(rinx_ast::inline_plain_text)
+                .as_deref(),
+            Some("The entry point")
+        );
     }
 
     #[test]

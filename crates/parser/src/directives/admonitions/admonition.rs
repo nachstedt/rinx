@@ -2,20 +2,18 @@
 //! generic `.. admonition::`.
 
 use crate::diagnostics::Diagnostics;
+use crate::directives::inline_text::parse_title_argument;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
 use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use crate::headings::Adornment;
-use rinx_ast::{AdmonitionKind, Directive};
+use rinx_ast::{AdmonitionKind, Directive, InlineNode};
 
 /// The title a generic `.. admonition::` shows: its argument, or a
 /// placeholder when the argument is missing — which the reader has reported.
-pub(super) fn generic_title(argument: &str) -> String {
-    if argument.is_empty() {
-        "Admonition".to_string()
-    } else {
-        argument.to_string()
-    }
+fn generic_title(invocation: &DirectiveInvocation<'_, '_>) -> Vec<InlineNode> {
+    parse_title_argument(invocation)
+        .unwrap_or_else(|| vec![InlineNode::Text("Admonition".to_string())])
 }
 
 /// The advice for the options this build does not draw on a callout.
@@ -97,7 +95,7 @@ pub(in crate::directives) fn interpret_generic_admonition(
 ) -> Vec<rinx_ast::Node> {
     single(parse_admonition(
         rinx_ast::AdmonitionKind::Admonition,
-        Some(generic_title(input.argument(0))),
+        Some(generic_title(input)),
         input,
         state.adornment_order,
         state.diagnostics,
@@ -108,7 +106,7 @@ pub(in crate::directives) fn interpret_generic_admonition(
 /// the generic one may have begun on the marker line.
 pub(super) fn parse_admonition(
     kind: AdmonitionKind,
-    title: Option<String>,
+    title: Option<Vec<InlineNode>>,
     invocation: &DirectiveInvocation<'_, '_>,
     adornment_order: &mut Vec<Adornment>,
     diagnostics: &mut Diagnostics,
@@ -145,7 +143,11 @@ mod tests {
 
     /// Parses an admonition of `kind` titled `title`, with `body` below its
     /// marker, as the reader hands it over.
-    fn admonition(kind: AdmonitionKind, title: Option<String>, body: &[&str]) -> Directive {
+    fn admonition(
+        kind: AdmonitionKind,
+        title: Option<Vec<InlineNode>>,
+        body: &[&str],
+    ) -> Directive {
         let mut diagnostics = Diagnostics::default();
         let ctx = ParseCtx::with_domain(Domain::Py);
         let invocation = crate::directives::reader::test_invocation(
@@ -159,7 +161,7 @@ mod tests {
         parse_admonition(kind, title, &invocation, &mut Vec::new(), &mut diagnostics)
     }
 
-    fn only_admonition(input: &str) -> (Option<String>, Option<bool>, Vec<Node>) {
+    fn only_admonition(input: &str) -> (Option<Vec<InlineNode>>, Option<bool>, Vec<Node>) {
         let doc = parse_document("test.rst", input);
         let [
             Node::Directive {
@@ -202,7 +204,7 @@ mod tests {
     #[test]
     fn test_parse_admonition_keeps_the_title_it_is_given() {
         // Given
-        let title = Some("Custom Title".to_string());
+        let title = Some(vec![InlineNode::Text("Custom Title".to_string())]);
 
         // When
         let directive = admonition(AdmonitionKind::Admonition, title, &["Body line"]);
@@ -211,7 +213,10 @@ mod tests {
         let Directive::Admonition { title, .. } = directive else {
             panic!("Expected Admonition directive");
         };
-        assert_eq!(title.as_deref(), Some("Custom Title"));
+        assert_eq!(
+            title.as_deref().map(rinx_ast::inline_plain_text).as_deref(),
+            Some("Custom Title")
+        );
     }
 
     #[test]
@@ -235,14 +240,29 @@ mod tests {
 
     #[test]
     fn test_generic_title_is_the_argument() {
-        // Given / When / Then
-        assert_eq!(generic_title("Custom Title"), "Custom Title");
+        // Given / When
+        let (title, ..) = only_admonition(".. admonition:: Custom *Title*\n\n   Body.");
+
+        // Then
+        assert_eq!(
+            title,
+            Some(vec![
+                InlineNode::Text("Custom ".to_string()),
+                InlineNode::Emphasis("Title".to_string()),
+            ])
+        );
     }
 
     #[test]
     fn test_generic_title_falls_back_to_a_placeholder() {
-        // Given / When / Then — the missing argument is the reader's to report
-        assert_eq!(generic_title(""), "Admonition");
+        // Given / When — the missing argument is the reader's to report
+        let (title, ..) = only_admonition(".. admonition::\n\n   Body.");
+
+        // Then
+        assert_eq!(
+            title,
+            Some(vec![InlineNode::Text("Admonition".to_string())])
+        );
     }
 
     #[test]

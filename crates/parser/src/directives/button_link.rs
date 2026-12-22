@@ -7,13 +7,10 @@
 //!
 //! Two shapes here differ from the sphinx-design directives already parsed in
 //! this crate. The directive's **content is its label**, parsed as inline
-//! markup rather than as block content — the only other place this build does
-//! that is a `.. dropdown::`'s title, and unlike that one-line title a label
-//! may run over several lines, so it is parsed through an accumulated
-//! [`SourceMap`] and a role inside it reports at its own line and column. And
-//! the argument is **required**: with nothing to point at there is no button,
-//! so it degrades to a [`Directive::Malformed`] that quotes its source, the
-//! way an argument-less `.. image::` does.
+//! markup rather than as block content. And the argument is **required**:
+//! with nothing to point at there is no button, so it degrades to a
+//! [`Directive::Malformed`] that quotes its source, the way an argument-less
+//! `.. image::` does.
 //!
 //! An unreadable *option* never costs the button, the error-resilience every
 //! directive here follows.
@@ -27,9 +24,10 @@ use rinx_ast::{
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
-use crate::inline::{SourceMap, parse_inline_text_mapped};
 
+use super::body::MarkerText;
 use super::error_node::malformed_node;
+use super::inline_text::parse_inline_lines;
 use super::option_value::{Classes, NonEmptyText};
 use super::options::{
     DirectiveOptions, OptionLine, classify_options, directive_options, uri_argument,
@@ -90,40 +88,19 @@ pub(super) fn parse_button_link(
 
 /// Reads the directive's content as the button's label.
 ///
-/// The lines are joined with the newlines docutils' `inline_text` joins them
-/// with, and the map records where each one came from, so a role written on
-/// the label's third line is reported against that line. `body_start` rebases
-/// the map onto the directive body, since the lines arrive already split from
-/// the option block above them.
+/// `body_start` rebases the lines onto the directive body, since they arrive
+/// already split from the option block above them.
 fn parse_label(
     content: &[String],
     body_start: usize,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Vec<InlineNode> {
-    let mut text = String::new();
-    let mut map = SourceMap::none();
-    for (offset, line) in content.iter().enumerate() {
-        let trimmed = line.trim();
-        if trimmed.is_empty() {
-            continue;
-        }
-        if !text.is_empty() {
-            text.push('\n');
-        }
-        map.push(
-            text.len(),
-            trimmed,
-            body_start + offset,
-            line.len() - line.trim_start().len(),
-        );
-        text.push_str(trimmed);
-    }
-    if text.is_empty() {
-        return Vec::new();
-    }
-
-    let label = parse_inline_text_mapped(&text, ctx.default_domain, &map, ctx);
+    let lines = content.iter().enumerate().map(|(offset, line)| {
+        let text = line.as_str();
+        (body_start + offset, MarkerText { text, column: 0 })
+    });
+    let label = parse_inline_lines(lines, ctx).unwrap_or_default();
     report_nested_references(&label, diagnostics, ctx);
     label
 }

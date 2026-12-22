@@ -143,3 +143,15 @@ domain-object definition — exactly like real CPython documentation nests
 
 :attr:`method.__self__` resolves correctly because the definition above was
 fully parsed rather than swallowed as opaque directive body text.
+
+Markup in the Title
+-------------------
+
+A title is inline markup:
+
+.. list-table:: Sizes in ``px``, *rounded*
+
+   * - Small
+     - 8
+   * - Large
+     - 32

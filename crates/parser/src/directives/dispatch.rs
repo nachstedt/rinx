@@ -798,7 +798,10 @@ mod tests {
         } = &doc.nodes[0]
         {
             assert_eq!(kind, &rinx_ast::AdmonitionKind::Admonition);
-            assert_eq!(title, &Some("My Title".to_string()));
+            assert_eq!(
+                title,
+                &Some(vec![rinx_ast::InlineNode::Text("My Title".to_string())])
+            );
         } else {
             panic!("Expected Admonition directive");
         }

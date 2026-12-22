@@ -80,6 +80,12 @@ Collapsible Admonitions
    
    You can also make generic admonitions collapsible.
 
+The title is inline markup, so it can hold emphasis, literals and references:
+
+.. admonition:: Read *this* before :ref:`headings-misplaced`
+
+   A reference in the title is checked like any other.
+
 Nested Content
 --------------
 

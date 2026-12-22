@@ -5,6 +5,7 @@ use rinx_ast::{Contents, ContentsBacklinks, ContentsOptions, Directive, Named, T
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 
+use super::inline_text::parse_title_argument;
 use super::option_value::{ChoiceValue, Classes, DepthLimit};
 use super::options::{DirectiveOptions, OptionLine, classify_options, directive_options};
 
@@ -86,7 +87,7 @@ pub(in crate::directives) fn interpret_contents(
 
 /// Parses a `.. contents::` body into a [`Directive::Contents`].
 ///
-/// Its argument is the directive's title, stored only when non-empty: an
+/// Its argument is the directive's title, stored only when written: an
 /// absent title means "use the default", applied at render time rather than
 /// baked in here.
 pub(super) fn parse_contents(
@@ -96,9 +97,8 @@ pub(super) fn parse_contents(
     let ctx = &invocation.ctx;
     let options = parse_contents_options(&invocation.options, diagnostics, ctx);
 
-    let title = invocation.argument(0).trim();
     Directive::Contents(Contents {
-        title: (!title.is_empty()).then(|| title.to_string()),
+        title: parse_title_argument(invocation),
         options,
     })
 }
@@ -163,7 +163,14 @@ mod tests {
         let (contents, _) = parse_body("Overview", &[]);
 
         // Then
-        assert_eq!(contents.title.as_deref(), Some("Overview"));
+        assert_eq!(
+            contents
+                .title
+                .as_deref()
+                .map(rinx_ast::inline_plain_text)
+                .as_deref(),
+            Some("Overview")
+        );
     }
 
     #[test]
@@ -172,7 +179,14 @@ mod tests {
         let (contents, _) = parse_body("  Overview  ", &[]);
 
         // Then
-        assert_eq!(contents.title.as_deref(), Some("Overview"));
+        assert_eq!(
+            contents
+                .title
+                .as_deref()
+                .map(rinx_ast::inline_plain_text)
+                .as_deref(),
+            Some("Overview")
+        );
     }
 
     #[test]
@@ -361,7 +375,14 @@ mod tests {
 
         // Then
         assert!(diagnostics.is_empty());
-        assert_eq!(contents.title.as_deref(), Some("My Contents"));
+        assert_eq!(
+            contents
+                .title
+                .as_deref()
+                .map(rinx_ast::inline_plain_text)
+                .as_deref(),
+            Some("My Contents")
+        );
         assert_eq!(contents.options.depth, std::num::NonZeroUsize::new(2));
         assert!(contents.options.local);
         assert_eq!(contents.options.backlinks, ContentsBacklinks::Top);

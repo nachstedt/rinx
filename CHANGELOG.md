@@ -68,6 +68,12 @@ incompatible ways.
 
 ### Fixed
 
+- The title of an `.. admonition::`, `.. table::`, `.. list-table::`,
+  `.. csv-table::` or `.. contents::` and the `:caption:` of a code block or a
+  `.. uml::` are inline markup, as in docutils and Sphinx, instead of being
+  shown as written. A reference there is a link, is checked and renamed, and an
+  anonymous one takes its target, so later ones no longer link to the wrong
+  place. A broken reference in a `.. dropdown::` title is reported at its line.
 - Blocks nested several hundred levels deep no longer crash `rinx parse` or the
   language server, nor does a long chain of substitutions. Blocks past 32
   levels are reported as `block.depth-exceeded` and shown as written, and

@@ -33,7 +33,7 @@ Download the latest package and follow the setup steps below.
        @enduml
 
 .. uml::
-   :caption: The same directive under sphinxcontrib-plantuml's shorter name
+   :caption: The same directive under ``sphinxcontrib-plantuml``'s *shorter* name
    :align: center
    :width: 400px
    :scale: 75

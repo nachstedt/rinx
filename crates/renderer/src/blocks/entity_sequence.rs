@@ -22,7 +22,8 @@ use crate::RenderCtx;
 use crate::uml_error::DiagramError;
 
 use super::diagram_figure::{
-    DiagramFigure, record_diagram_source, render_diagram_failure, render_diagram_figure,
+    DiagramCaption, DiagramFigure, record_diagram_source, render_diagram_failure,
+    render_diagram_figure,
 };
 
 /// `problem`, reported against the directive it was found walking.
@@ -74,7 +75,7 @@ pub(super) fn render_entity_sequence(
             classes: &sequence.classes,
             align: sequence.align,
             width: sequence.rendered_width(),
-            caption: sequence.caption.as_deref(),
+            caption: sequence.caption.as_deref().map(DiagramCaption::Text),
             id: ctx.claim_target_id(sequence.name.as_ref().map(Named::value)),
             debug: sequence.debug,
         },

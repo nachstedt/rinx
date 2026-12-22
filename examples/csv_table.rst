@@ -245,3 +245,13 @@ cross-references all work inside a cell:
    Emphasis, *emphasized text*
    Literal, ``literal text``
    Reference, :ref:`fruit-csv-table`
+
+Markup in the Title
+-------------------
+
+A title is inline markup:
+
+.. csv-table:: Sizes in ``px``, *rounded*
+
+   Small, 8
+   Large, 32

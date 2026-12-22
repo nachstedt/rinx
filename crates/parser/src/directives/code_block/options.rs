@@ -8,10 +8,11 @@
 
 use std::num::NonZeroU32;
 
-use rinx_ast::{CodeBlockSource, CodeLanguage, Named, TargetName};
+use rinx_ast::{CodeBlockSource, CodeLanguage, InlineNode, Named, TargetName};
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
+use crate::directives::inline_text::parse_option_text;
 use crate::directives::option_value::{Classes, Located, OptionValueType};
 use crate::directives::options::{
     OptionLine, classify_options, directive_options, report_unknown_options,
@@ -22,7 +23,7 @@ use super::dedent::Dedent;
 
 /// The options recognized on a code block, before validation against the body.
 pub(super) struct CodeBlockOptions {
-    pub(super) caption: Option<String>,
+    pub(super) caption: Option<Vec<InlineNode>>,
     pub(super) name: Option<Named<TargetName>>,
     pub(super) classes: Vec<String>,
     pub(super) linenos: bool,
@@ -157,7 +158,7 @@ pub(super) fn read_common_option(
             if line.value.is_empty() {
                 report_unknown_options(&[line], directive, diagnostics, ctx);
             } else {
-                options.caption = Some(line.value.clone());
+                options.caption = parse_option_text(line, ctx);
             }
         }
     }

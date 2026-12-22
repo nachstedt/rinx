@@ -11,7 +11,7 @@ use std::fmt::Write as _;
 use rinx_ast::{Figure, FigureWidth, ImageAlign};
 
 use crate::RenderCtx;
-use crate::inline::render_inline;
+use crate::inline::render_inlines;
 use crate::numbering::write_caption_number;
 
 use super::dispatch::render_nodes;
@@ -80,9 +80,7 @@ pub(super) fn render_figure_directive(
         if let Some(caption) = &figure.caption {
             let _ = write!(html, "<p>");
             write_caption_number(html, number);
-            for inline in caption {
-                render_inline(html, inline, ctx);
-            }
+            render_inlines(html, caption, ctx);
             let _ = writeln!(html, "</p>");
         }
         if !figure.legend.is_empty() {
