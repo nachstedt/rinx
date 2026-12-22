@@ -12,7 +12,7 @@
 /// end of the line, and one followed by a backquote belongs to a role: the
 /// line `` :func:`spawn` `` is text. Both parts are as written, the value with
 /// the blanks after the marker.
-pub(super) fn split_field_marker(line: &str) -> Option<(&str, &str)> {
+pub(crate) fn split_field_marker(line: &str) -> Option<(&str, &str)> {
     let rest = line.trim_end().strip_prefix(':')?;
     if rest.starts_with([':', ' ']) {
         return None;

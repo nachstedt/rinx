@@ -308,7 +308,7 @@ pub(crate) fn parse_blocks(
         // A comment is the one construct that does *not* consume the pending
         // suppressions: whatever sits between a `.. noqa:` and its block —
         // including a second `.. noqa:` — is not the thing being suppressed.
-        if let Some((consumed, node)) = try_parse_comment(lines, i) {
+        if let Some((consumed, node)) = try_parse_comment(lines, i, ctx) {
             ctx.record_block(BlockKind::Comment, written_extent(lines, i, consumed, ctx));
             nodes.push(node);
             i += consumed;

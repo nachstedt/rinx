@@ -42,7 +42,8 @@ use super::spec::{Arguments, DirectiveSpec};
 /// back to [`Directive::Unknown`], the same as any other malformed marker.
 pub(super) fn split_substitution_marker(name: &str) -> Option<(&str, &str)> {
     let rest = name.strip_prefix('|')?;
-    let (sub_name, after) = rest.split_once('|')?;
+    let bar = closing_bar(rest).or_else(|| rest.find('|'))?;
+    let (sub_name, after) = (&rest[..bar], &rest[bar + 1..]);
     if sub_name.is_empty() || sub_name != sub_name.trim() {
         return None;
     }
@@ -51,6 +52,21 @@ pub(super) fn split_substitution_marker(name: &str) -> Option<(&str, &str)> {
         return None;
     }
     Some((sub_name, inner))
+}
+
+/// Where the bar closing a substitution's name is in `rest`, the text after
+/// its opening one, by docutils' grammar (`explicit.patterns.substitution`):
+/// the first bar ending a name — neither escaped nor after a blank — with a
+/// blank or the end after it. So a name may hold a bar, as in `|a|b|`.
+pub(super) fn closing_bar(rest: &str) -> Option<usize> {
+    let ends_name = |bar: usize| {
+        let after = &rest[bar + 1..];
+        !rest[..bar].ends_with(|c: char| c.is_whitespace() || c == '\\')
+            && after.chars().next().is_none_or(char::is_whitespace)
+    };
+    rest.match_indices('|')
+        .map(|(bar, _)| bar)
+        .find(|&bar| bar > 0 && ends_name(bar))
 }
 
 /// Parses the directive embedded in a `.. |sub_name| inner::` marker into a
@@ -272,6 +288,31 @@ mod tests {
 
         // Then
         assert_eq!(split, Some(("release", "replace")));
+    }
+
+    #[test]
+    fn test_split_substitution_marker_keeps_a_bar_in_the_name() {
+        // Given / When / Then — and a bar the directive is glued to still ends it
+        assert_eq!(
+            split_substitution_marker("|a|b| replace"),
+            Some(("a|b", "replace"))
+        );
+        assert_eq!(
+            split_substitution_marker("|a|replace"),
+            Some(("a", "replace"))
+        );
+    }
+
+    #[test]
+    fn test_closing_bar_ends_a_name_where_docutils_does() {
+        // Given / When / Then
+        assert_eq!(closing_bar("a| x"), Some(1));
+        assert_eq!(closing_bar("a|"), Some(1));
+        assert_eq!(closing_bar("a |b| x"), Some(4));
+        assert_eq!(closing_bar("a\\|b| x"), Some(4));
+        for open in ["", "| x", "a", "a|b", "a | x"] {
+            assert_eq!(closing_bar(open), None, "{open}");
+        }
     }
 
     #[test]

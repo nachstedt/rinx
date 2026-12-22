@@ -9,6 +9,7 @@ use regex::Regex;
 use rinx_ast::Domain;
 use std::sync::LazyLock;
 
+use super::named_role::named_role_at;
 use super::roles::c::{macro_, struct_, type_, union};
 use super::roles::py::{attr, class, data, exc, func, meth, mod_};
 use super::roles::spec::RoleSpec;
@@ -179,27 +180,27 @@ const fn role(
 
 /// Every pattern tried by [`parse_inline_text`], with the `kind` tag
 /// [`handle_inline_match`] dispatches on: the roles, and last the catch-all
-/// [`NAMED_ROLE_REGEX`].
+/// for a role of any name.
 ///
 /// The order matters only among equally-placed matches: the scan picks the
 /// earliest (then longest) match, and among those the first pattern here.
-/// That makes [`NAMED_ROLE_REGEX`]'s place last the precedence rule — it
-/// matches *any* role spelling, so it would otherwise shadow every specific
-/// role. Whether the name it captured is really a role — one the document
-/// defined with `.. role::`, or an entity role — is decided in
-/// `handle_inline_match`, not here: a regex cannot know a project's
-/// vocabulary, nor a document's.
+/// That makes the catch-all's place last the precedence rule — it matches
+/// *any* role spelling, so it would otherwise shadow every specific role.
+/// Whether the name it read is really a role — one the document defined with
+/// `.. role::`, or an entity role — is decided in `handle_inline_match`, not
+/// here: a pattern cannot know a project's vocabulary, nor a document's.
 ///
 /// [`parse_inline_text`]: super::text::parse_inline_text
 /// [`handle_inline_match`]: super::dispatch::handle_inline_match
 pub(super) fn scan_patterns() -> impl Iterator<Item = ScanPattern> {
     let roles = ROLES.iter().map(|role| ScanPattern {
-        regex: role.pattern,
         kind: role.kind,
-        reads: Reads::RolesNamed(role.spec.names),
+        reads: Reads::RolesNamed {
+            names: role.spec.names,
+            regex: role.pattern,
+        },
     });
     let named = ScanPattern {
-        regex: &NAMED_ROLE_REGEX,
         kind: "named_role",
         reads: Reads::AnyRole,
     };
@@ -208,45 +209,33 @@ pub(super) fn scan_patterns() -> impl Iterator<Item = ScanPattern> {
 
 /// One pattern of [`scan_patterns`].
 pub(super) struct ScanPattern {
-    pub(super) regex: &'static LazyLock<Regex>,
     pub(super) kind: &'static str,
     pub(super) reads: Reads,
 }
 
-/// What a [`ScanPattern`] reads, as far as the text it opens with tells.
-#[derive(Debug, Clone, Copy)]
-pub(super) enum Reads {
-    /// ``:name:`text` `` for one of these names, less their prefixes.
-    RolesNamed(&'static [&'static str]),
-    /// ``:name:`text` `` for any name.
-    AnyRole,
+impl ScanPattern {
+    /// Whether this pattern reads the role `text` starts with, up to the
+    /// backquote before byte `opened`.
+    pub(super) fn opens(&self, text: &str, opened: usize) -> bool {
+        match self.reads {
+            Reads::RolesNamed { regex, .. } => regex
+                .find(text)
+                .is_some_and(|found| found.start() == 0 && found.end() == opened),
+            Reads::AnyRole => named_role_at(text) == Some(opened),
+        }
+    }
 }
 
-/// The shape of a role name this scan can match: what [`NAMED_ROLE_REGEX`]
-/// captures, and so what a `.. role::` must name for its role to be usable.
-const ROLE_NAME: &str = "[a-zA-Z][a-zA-Z0-9_-]*";
-
-/// Any ``:name:` `` opening a role's text, for the roles whose names are not
-/// fixed: the entity roles a schema declares, the roles a document defines with
-/// `.. role::`, and the roles a library's parse configuration ignores — and
-/// every role nothing gives a meaning, which is reported.
-///
-/// A name may carry domain prefixes (``:cpp:class:``), so a role of a domain
-/// this build does not have is read whole, and reported under its whole name,
-/// rather than as text followed by a role of the same name in another domain.
-/// Neither a schema nor a `.. role::` can name such a role; an ignored one can.
-///
-/// Deliberately one static pattern rather than a regex compiled per project:
-/// the role names are configurable, but their *syntax* is not, so matching the
-/// shape here and checking the name afterwards keeps this table static.
-pub(super) static NAMED_ROLE_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(&format!(r":(?P<role>{ROLE_NAME}(?::{ROLE_NAME})*):`")).unwrap());
-
-/// Whether `name` could be written as a role this scan recognizes.
-pub(crate) fn is_writable_role_name(name: &str) -> bool {
-    static WHOLE_NAME: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(&format!("^{ROLE_NAME}$")).unwrap());
-    WHOLE_NAME.is_match(name)
+/// What a [`ScanPattern`] reads.
+#[derive(Debug, Clone, Copy)]
+pub(super) enum Reads {
+    /// ``:name:` `` for one of these names, with the prefixes `regex` takes.
+    RolesNamed {
+        names: &'static [&'static str],
+        regex: &'static LazyLock<Regex>,
+    },
+    /// ``:name:` `` for any name — see [`super::named_role`].
+    AnyRole,
 }
 
 /// Whether one of the fixed-spelling roles this scan implements would match
@@ -374,22 +363,6 @@ mod tests {
         // When / Then
         assert_eq!(role_specs().count(), ROLES.len());
         assert!(role_specs().all(|spec| !spec.names.is_empty() && !spec.doc.is_empty()));
-    }
-
-    #[test]
-    fn test_is_writable_role_name_accepts_the_matched_shape() {
-        // Given / When / Then
-        assert!(is_writable_role_name("python"));
-        assert!(is_writable_role_name("my-role_2"));
-    }
-
-    #[test]
-    fn test_is_writable_role_name_refuses_what_the_scan_cannot_match() {
-        // Given / When / Then
-        assert!(!is_writable_role_name(""));
-        assert!(!is_writable_role_name("2py"));
-        assert!(!is_writable_role_name("a.b"));
-        assert!(!is_writable_role_name("a b"));
     }
 
     #[test]

@@ -8,13 +8,15 @@ use crate::context::ParseCtx;
 use rinx_ast::{BlockKind, TokenKind, TokenModifier, TokenModifiers};
 
 use super::body::DirectiveBody;
+use super::marker::DirectiveMarker;
 use super::substitution::split_substitution_marker;
 
-/// Records the directive whose marker is `line`, at index `index` of the
-/// slice `ctx` positions, with `body` below it.
+/// Records the directive whose marker is `line`, split into `marker`, at index
+/// `index` of the slice `ctx` positions, with `body` below it.
 pub(in crate::directives) fn record_marker_syntax(
     line: &str,
     index: usize,
+    marker: &DirectiveMarker<'_>,
     body: &DirectiveBody<'_>,
     ctx: &ParseCtx<'_>,
 ) {
@@ -23,9 +25,9 @@ pub(in crate::directives) fn record_marker_syntax(
         None => (index, line),
     };
     ctx.record_block(BlockKind::Directive, ctx.lines_span(index, last.0, last.1));
-    let Some(name) = marker_name(line) else {
-        return;
-    };
+    let name = marker.name;
+    let column = line[..marker.name_start].chars().count();
+    let end = line[..marker.end].chars().count();
     let token = |kind, modifiers, start: usize, end: usize| {
         let span = ctx
             .position(index, start)
@@ -34,56 +36,17 @@ pub(in crate::directives) fn record_marker_syntax(
         ctx.record_token(kind, modifiers, span);
     };
     let declared = TokenModifiers::NONE.with(TokenModifier::Declaration);
-    match substitution_split(name.text) {
+    match substitution_split(name) {
         Some(inner_offset) => {
             // `|name|` is the substitution defined, the rest the directive
             // defining it.
-            let bars = name.text[..inner_offset].trim_end().chars().count();
-            token(
-                TokenKind::Substitution,
-                declared,
-                name.column,
-                name.column + bars,
-            );
-            let inner = name.column + name.text[..inner_offset].chars().count();
-            token(TokenKind::Directive, TokenModifiers::NONE, inner, name.end);
+            let bars = name[..inner_offset].trim_end().chars().count();
+            token(TokenKind::Substitution, declared, column, column + bars);
+            let inner = column + name[..inner_offset].chars().count();
+            token(TokenKind::Directive, TokenModifiers::NONE, inner, end);
         }
-        None => token(
-            TokenKind::Directive,
-            TokenModifiers::NONE,
-            name.column,
-            name.end,
-        ),
+        None => token(TokenKind::Directive, TokenModifiers::NONE, column, end),
     }
-}
-
-/// A marker's name, `::` included, and where it lies on its line.
-#[derive(Debug, PartialEq, Eq)]
-struct MarkerName<'t> {
-    /// The name as written, without its `::`.
-    text: &'t str,
-    /// The 0-based character column the name starts at.
-    column: usize,
-    /// The 0-based character column just past its `::`.
-    end: usize,
-}
-
-/// The name a marker line writes between `.. ` and `::`, or `None` for a
-/// line that writes none.
-fn marker_name(line: &str) -> Option<MarkerName<'_>> {
-    let dots = line.find(".. ")?;
-    let after_dots = &line[dots + 3..];
-    let name_start = dots + 3 + (after_dots.len() - after_dots.trim_start().len());
-    let colons = name_start + line[name_start..].find("::")?;
-    let text = line[name_start..colons].trim_end();
-    if text.is_empty() {
-        return None;
-    }
-    Some(MarkerName {
-        text,
-        column: line[..name_start].chars().count(),
-        end: line[..colons + 2].chars().count(),
-    })
 }
 
 /// Where the directive's name starts within a substitution definition's
@@ -96,6 +59,7 @@ fn substitution_split(name: &str) -> Option<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::directives::marker::read_directive_marker;
     use crate::syntax_recorder::SyntaxRecorder;
     use rinx_ast::{Domain, Position, Span, SyntaxBlock, SyntaxToken};
 
@@ -108,31 +72,9 @@ mod tests {
         let recorder = SyntaxRecorder::default();
         let ctx = base.with_syntax_recorder(&recorder);
         let body = super::super::body::collect_directive_body(lines, 1, 0);
-        record_marker_syntax(lines[0], 0, &body, &ctx);
+        let marker = read_directive_marker(lines[0], &ctx).unwrap();
+        record_marker_syntax(lines[0], 0, &marker, &body, &ctx);
         recorder.into_source_map().syntax
-    }
-
-    #[test]
-    fn test_marker_name_finds_the_name_between_the_dots_and_the_colons() {
-        // Given / When
-        let name = marker_name("  ..  note:: Hello");
-
-        // Then
-        assert_eq!(
-            name,
-            Some(MarkerName {
-                text: "note",
-                column: 6,
-                end: 12
-            })
-        );
-    }
-
-    #[test]
-    fn test_marker_name_is_none_without_a_name() {
-        // Given / When / Then
-        assert_eq!(marker_name(".. ::"), None);
-        assert_eq!(marker_name("plain text"), None);
     }
 
     #[test]

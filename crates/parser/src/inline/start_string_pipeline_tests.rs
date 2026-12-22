@@ -315,7 +315,7 @@ fn test_parse_reads_a_role_prefix_right_after_a_reference_as_one_anywhere() {
     // after a space and right after a reference
     for (role, reported) in [
         (":title:`", vec![DiagnosticCode::InterpretedUnclosed]),
-        (":a.b:`y`", vec![]),
+        (":a.b:`y`", vec![DiagnosticCode::InterpretedUnknownRole]),
     ] {
         for before in ["x_ ", "x_"] {
             let input = format!("{before}{role}");

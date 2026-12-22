@@ -14,6 +14,7 @@
 //! any of the table options, so the generic half stops being named after one
 //! caller's construct.
 
+use crate::blocks::field_marker::split_field_marker;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use rinx_ast::{Diagnostic, DiagnosticCode, DiagnosticSubject, Span, TokenKind, TokenModifiers};
@@ -140,7 +141,9 @@ pub(in crate::directives) fn scan_option_lines(
         let Some(rest) = line.strip_prefix(':') else {
             break;
         };
-        let (name, value) = match rest.split_once(':') {
+        // A name may hold colons no blank follows (`:a:b: value`). One no
+        // blank follows at all is still read, up to its first.
+        let (name, value) = match split_field_marker(line).or_else(|| rest.split_once(':')) {
             Some((name, value)) => (name, value.trim()),
             None => (rest, ""),
         };
@@ -1270,6 +1273,22 @@ mod tests {
         assert_eq!(parse_percentage("half"), None);
         assert_eq!(parse_percentage(""), None);
         assert_eq!(parse_percentage("%"), None);
+    }
+
+    #[test]
+    fn test_scan_option_lines_reads_a_name_as_docutils_field_marker_does() {
+        // Given — a colon within the name, and a marker no blank ends
+        let body = [":a:b: c".to_string(), ":class:x".to_string()];
+
+        // When
+        let (options, _) = scan_option_lines(&body);
+
+        // Then
+        let read: Vec<_> = options
+            .iter()
+            .map(|option| (option.name.as_str(), option.value.as_str()))
+            .collect();
+        assert_eq!(read, [("a:b", "c"), ("class", "x")]);
     }
 
     #[test]

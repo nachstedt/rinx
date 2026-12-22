@@ -1048,8 +1048,10 @@ Document structure
      - ✅ ℹ️
      - - Not validated against section boundaries.
    * - Comments
-     - ✅
-     -
+     - ✅ ℹ️
+     - - ``.. image::logo.png`` and ``.. note  ::``, a directive rinx knows
+         without the blank after its ``::`` or with too many before it, are
+         read as that directive; docutils silently reads them as comments.
    * - Substitutions
      - 🔶
      - - ``raw`` substitutions are not supported.

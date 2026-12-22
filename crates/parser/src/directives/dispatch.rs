@@ -17,6 +17,7 @@ use super::entity_section::{EntitySectionSite, try_parse_entity_section};
 use super::entity_spec::EntitySpec;
 use super::error_node::unknown_directive;
 use super::invocation::ParseState;
+use super::marker::read_directive_marker;
 use super::marker_syntax::record_marker_syntax;
 use super::reader::read_directive_block;
 use super::scope::{parse_scope_directive, resolve_scope_directive};
@@ -65,18 +66,13 @@ fn read_directive(
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Vec<Node>)> {
     let line = lines[i].trim_end();
-    if !(line.trim().starts_with(".. ") && line.contains("::")) {
-        return None;
-    }
-
-    let trimmed = line.trim();
-    let (name_part, arg_part) = trimmed.split_once("::")?;
-    let name = name_part.strip_prefix(".. ")?.trim().to_string();
-    let argument = arg_part.trim().to_string();
+    let marker = read_directive_marker(line, ctx)?;
+    let name = marker.name.to_string();
+    let argument = line[marker.end..].trim().to_string();
 
     let min_indent = indent_width(line);
     let body = collect_directive_body(lines, i + 1, min_indent);
-    record_marker_syntax(line, i, &body, ctx);
+    record_marker_syntax(line, i, &marker, &body, ctx);
 
     let site = DirectiveSite {
         index: i,

@@ -22,7 +22,7 @@ use regex::Regex;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::document_roles::{CodeRole, CustomRole};
-use crate::inline::{is_fixed_role_name, is_writable_role_name};
+use crate::inline::{is_fixed_role_name, is_simple_reference_name};
 
 use super::classes::normalize_class_name;
 use super::options::{
@@ -148,12 +148,12 @@ fn read_role_argument<'a>(
         );
         return None;
     };
-    if !is_writable_role_name(name) {
+    if !is_simple_reference_name(name) {
         refuse(
             DiagnosticCode::RoleInvalidArgument,
             format!(
-                "{DIRECTIVE}: ':{name}:' cannot be written as a role; a name starts with a letter \
-                 and holds only letters, digits, '-' and '_'"
+                "{DIRECTIVE}: ':{name}:' cannot be written as a role; a name is letters and digits, \
+                 with single '-', '_', '.', '+' or ':' between them"
             ),
             diagnostics,
         );
@@ -485,9 +485,19 @@ mod tests {
     }
 
     #[test]
+    fn test_parse_role_takes_every_simple_name() {
+        // Given / When / Then
+        for name in ["my.role", "é", "2py", "x:y"] {
+            let (_, roles, codes) = define(&format!("{name}(code)"), &[]);
+            assert_eq!(codes, vec![], "{name}");
+            assert!(roles.lookup(name).is_some(), "{name}");
+        }
+    }
+
+    #[test]
     fn test_parse_role_refuses_a_name_no_role_can_be_written_with() {
         // Given a name the inline scan could never match
-        let (_, roles, codes) = define("my.role(code)", &[]);
+        let (_, roles, codes) = define("my-(code)", &[]);
 
         // Then
         assert_eq!(codes, vec![DiagnosticCode::RoleInvalidArgument]);

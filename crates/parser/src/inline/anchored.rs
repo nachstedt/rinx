@@ -11,9 +11,11 @@
 
 use std::sync::{LazyLock, OnceLock};
 
-use regex::{Match, Regex};
+use regex::Regex;
 
+use super::named_role::named_role_at;
 use super::regexes::{Reads, ScanPattern, scan_patterns};
+use super::simple_name::{is_joiner, is_name_char};
 
 /// The anchored copy of every scan pattern, in the table's order, each
 /// compiled when it is first needed.
@@ -34,21 +36,25 @@ impl AnchoredPatterns {
         &SHARED
     }
 
-    /// What `pattern`, the table's entry at `index`, matches at the very
-    /// start of `rest`, which begins with `opening`.
-    pub(super) fn find<'t>(
+    /// Just past the role that `pattern`, the table's entry at `index`, matches
+    /// at the very start of `rest`, which begins with `opening`.
+    pub(super) fn find(
         &self,
         index: usize,
         pattern: &ScanPattern,
         opening: Option<RoleOpening<'_>>,
-        rest: &'t str,
-    ) -> Option<Match<'t>> {
-        if !opening?.may_be_read_by(pattern.reads) {
-            return None;
+        rest: &str,
+    ) -> Option<usize> {
+        let opening = opening?;
+        match pattern.reads {
+            Reads::RolesNamed { names, regex } => opening.is_named(names).then(|| {
+                self.copies[index]
+                    .get_or_init(|| Regex::new(&format!(r"\A(?:{})", regex.as_str())).unwrap())
+                    .find(rest)
+                    .map(|found| found.end())
+            })?,
+            Reads::AnyRole => named_role_at(rest),
         }
-        self.copies[index]
-            .get_or_init(|| Regex::new(&format!(r"\A(?:{})", pattern.regex.as_str())).unwrap())
-            .find(rest)
     }
 
     /// The `kind` tag of every pattern whose copy is compiled.
@@ -73,17 +79,13 @@ impl<'t> RoleOpening<'t> {
     /// Reads no further than a role's prefix can reach, so asking it at every
     /// step of the scan does not cost the rest of the paragraph each time.
     pub(super) fn read(rest: &'t str) -> Option<Self> {
-        let mut name = rest.strip_prefix(':')?;
+        let written = rest.strip_prefix(':')?;
         // An inventory's name may hold what no role's can.
-        if let Some(inventory) = name.strip_prefix("external+") {
-            let (_, role) = inventory.split_once(|c: char| ends_inventory_name(c))?;
-            if !inventory[..inventory.len() - role.len()].ends_with(':') {
-                return None;
-            }
-            name = role;
-        }
-        let end =
-            name.find(|c: char| !(c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | ':')))?;
+        let name = written
+            .strip_prefix("external+")
+            .and_then(after_inventory_name)
+            .unwrap_or(written);
+        let end = name.find(|c: char| !(is_name_char(c) || is_joiner(c)))?;
         if !name[end..].starts_with('`') {
             return None;
         }
@@ -95,12 +97,16 @@ impl<'t> RoleOpening<'t> {
         ))
     }
 
-    fn may_be_read_by(self, reads: Reads) -> bool {
-        match reads {
-            Reads::RolesNamed(names) => names.contains(&self.0),
-            Reads::AnyRole => true,
-        }
+    /// Whether the role is one of `names`.
+    fn is_named(self, names: &[&str]) -> bool {
+        names.contains(&self.0)
     }
+}
+
+/// What follows the colon ending the inventory's name `text` starts with, or
+/// `None` when something else ends it.
+fn after_inventory_name(text: &str) -> Option<&str> {
+    text[text.find(ends_inventory_name)?..].strip_prefix(':')
 }
 
 /// Whether `c` cannot be part of an inventory's name in a role's
@@ -124,7 +130,7 @@ mod tests {
             .enumerate()
             .filter_map(|(index, pattern)| {
                 let found = anchored.find(index, &pattern, opening, rest)?;
-                Some((pattern.kind, found.end()))
+                Some((pattern.kind, found))
             })
             .collect()
     }
@@ -148,6 +154,9 @@ mod tests {
             [
                 "`x`_ y",
                 ":my-role_2:`x`",
+                ":a.ref:`x`",
+                ":é:`x`",
+                ":ref-:`x`",
                 ":cpp:func:`x`",
                 ":external+a b:ref:`x`",
                 ":external+a+b:ref:`x`",
@@ -169,8 +178,10 @@ mod tests {
             // Then
             let expected: Vec<_> = scan_patterns()
                 .filter_map(|pattern| {
-                    let found = pattern.regex.find(text).filter(|m| m.start() == 0)?;
-                    Some((pattern.kind, found.end()))
+                    let opened = text.find('`')? + 1;
+                    pattern
+                        .opens(text, opened)
+                        .then_some((pattern.kind, opened))
                 })
                 .collect();
             assert_eq!(found, expected, "{text}");
@@ -183,8 +194,8 @@ mod tests {
         for (rest, compiled) in [
             ("Hello.", vec![]),
             (": a definition of `x`", vec![]),
-            (":sup:`2`", vec!["script", "named_role"]),
-            (":mine:`x`", vec!["named_role"]),
+            (":sup:`2`", vec!["script"]),
+            (":mine:`x`", vec![]),
             ("`x`_", vec![]),
         ] {
             let anchored = AnchoredPatterns::new();
@@ -214,6 +225,8 @@ mod tests {
             (":py:func:`x`", "func"),
             (":external:py:func:`x`", "func"),
             (":external+a.b*:pep-reference:`x`", "pep-reference"),
+            (":a.b:`x`", "a.b"),
+            (":x:é+2:`x`", "é+2"),
         ] {
             assert_eq!(RoleOpening::read(rest), Some(RoleOpening(name)), "{rest}");
         }
@@ -237,14 +250,18 @@ mod tests {
     }
 
     #[test]
-    fn test_may_be_read_by_pairs_each_opening_with_its_patterns() {
-        // Given
-        let named = Reads::RolesNamed(&["sup"]);
+    fn test_is_named_compares_the_whole_name() {
+        // Given / When / Then
+        assert!(RoleOpening("sup").is_named(&["sub", "sup"]));
+        assert!(!RoleOpening("ref").is_named(&["sup"]));
+    }
 
-        // When / Then
-        assert!(RoleOpening("sup").may_be_read_by(named));
-        assert!(!RoleOpening("ref").may_be_read_by(named));
-        assert!(RoleOpening("ref").may_be_read_by(Reads::AnyRole));
+    #[test]
+    fn test_after_inventory_name_needs_its_colon() {
+        // Given / When / Then
+        assert_eq!(after_inventory_name("a.b*:ref:`x`"), Some("ref:`x`"));
+        assert_eq!(after_inventory_name("a+b:ref:`x`"), None);
+        assert_eq!(after_inventory_name("a"), None);
     }
 
     #[test]

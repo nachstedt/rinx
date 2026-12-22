@@ -1,10 +1,9 @@
 //! The inline roles a schema declares, plus the built-in `:entity:`.
 //!
 //! Unlike every other role in this crate, these have no fixed spelling: a
-//! project names them. So one static regex matches the *shape* of any role and
+//! project names them. So the scan matches the *shape* of any role and
 //! this module decides, against the schema, whether the name it captured is
-//! one — which keeps `regexes.rs` a static table rather than something
-//! recompiled per project.
+//! one — which keeps the role table static.
 //!
 //! A role is never required for an entity to be linkable: every entity
 //! registers an ordinary target name, so `:ref:` reaches one regardless. What a
@@ -17,11 +16,11 @@ use rinx_entity::EntitySchema;
 
 use crate::explicit_title::split_display_and_target;
 
-use super::super::regexes::NAMED_ROLE_REGEX;
+use super::super::named_role::written_role_name;
 
 /// Builds an entity reference, or `None` when the role is not declared.
 ///
-/// A miss is not a diagnostic: this regex matches any ``:word:`text` `` at
+/// A miss is not a diagnostic: the scan matches any ``:word:`text` `` at
 /// all, including a role the document defined with `.. role::`, the many role
 /// spellings this build does not implement, and the occasional false positive
 /// in ordinary prose. The caller decides what a miss becomes; the diagnostics
@@ -31,10 +30,7 @@ pub(in crate::inline) fn handle_entity_role_match(
     m_str: &str,
     schema: &EntitySchema,
 ) -> Option<InlineNode> {
-    let caps = NAMED_ROLE_REGEX
-        .captures(m_str)
-        .expect("the caller matched this text with this regex");
-    let role = caps["role"].to_string();
+    let role = written_role_name(m_str).to_string();
     schema.role(&role)?;
 
     let (display, target) = split_display_and_target(backquoted_text(m_str));
@@ -119,7 +115,7 @@ mod tests {
 
     #[test]
     fn test_an_undeclared_role_is_not_an_entity_reference() {
-        // Given — this regex matches any `:word:`text``, most of which is not markup
+        // Given — the scan matches any `:word:`text``, most of which is not markup
         let schema = schema();
 
         // When

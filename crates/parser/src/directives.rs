@@ -79,6 +79,7 @@ mod image;
 mod include;
 pub(crate) mod index_directive;
 mod invocation;
+mod marker;
 mod marker_syntax;
 mod math;
 mod needimport;
@@ -99,6 +100,7 @@ mod uml;
 
 pub(super) use dispatch::try_parse_directive;
 pub use entity_spec::EntitySpec;
+pub(super) use marker::opens_directive;
 pub use spec::{
     Arguments, DirectiveSpec, OptionSet, OptionSpec, OptionSupport, OptionValue, RelationTargets,
     directive_spec, directive_specs, domain_directive_specs, is_builtin_directive_name,

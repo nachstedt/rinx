@@ -12,8 +12,9 @@ use super::interpreted::{
     handle_interpreted_text, is_prefix_role, opens_role_text, read_role_text, refused,
 };
 use super::markup::{Closes, InlineMarkup, find_inline_markup, inline_markup_at};
+use super::named_role::find_named_role;
 use super::punctuation::may_open_markup_at;
-use super::regexes::scan_patterns;
+use super::regexes::{Reads, scan_patterns};
 use super::scan_ahead::Ahead;
 use super::simple_reference::{find_simple_reference, simple_reference_at};
 use super::source_map::SourceMap;
@@ -139,7 +140,7 @@ impl<'p> Finders<'p> {
             let found = ahead.find(
                 from,
                 || {
-                    let opened = from + self.anchored.find(index, &pattern, opening, rest)?.end();
+                    let opened = from + self.anchored.find(index, &pattern, opening, rest)?;
                     if !opens_role_text(text, opened) {
                         return None;
                     }
@@ -147,7 +148,10 @@ impl<'p> Finders<'p> {
                     Some((from, end, RoleMatch { kind, refusal }))
                 },
                 || {
-                    let (start, opened) = find_role_opening(pattern.regex, text, from)?;
+                    let (start, opened) = match pattern.reads {
+                        Reads::RolesNamed { regex, .. } => find_role_opening(regex, text, from),
+                        Reads::AnyRole => find_named_role(text, from),
+                    }?;
                     let (end, refusal) = read_role_text(text, opened, closes)?;
                     Some((start, end, RoleMatch { kind, refusal }))
                 },
@@ -456,7 +460,7 @@ mod tests {
         for (text, compiled) in [
             ("Hello.", vec![]),
             ("*a* and :sup:`2` or ``b``: `c`.", vec![]),
-            ("``a``:sup:`2`", vec!["script", "named_role"]),
+            ("``a``:sup:`2`", vec!["script"]),
         ] {
             let anchored = AnchoredPatterns::new();
             let mut finders = Finders::new(text, &anchored);
