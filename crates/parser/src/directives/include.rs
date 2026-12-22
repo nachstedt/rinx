@@ -36,7 +36,7 @@ use crate::directives::options::{
 use crate::headings::Adornment;
 
 use super::code_block::{Selection, check_encoding};
-use crate::tab_expansion::expand_tabs;
+use crate::tab_expansion::{TabExpansion, expand_tabs};
 
 /// The directive name, used throughout this module's diagnostics.
 const DIRECTIVE: &str = "include";
@@ -159,17 +159,17 @@ pub(in crate::directives) fn parse_include(
         )];
     }
 
-    // The fragment is parsed with its tabs expanded, but the tabs' places are
-    // kept, so a position inside it is still told in the file's own
-    // characters.
-    let expansion = options
-        .tab_width
-        .map(|width| expand_tabs(&file.text, width));
-    let text = expansion
-        .as_ref()
-        .map_or(file.text.as_str(), |expansion| expansion.text.as_str());
-    let Some((text, first_line)) = select(&options, text, diagnostics, span) else {
+    // The file is searched as it was written and only the selected part's tabs
+    // are expanded, in docutils' order: a marker is compared with the file's
+    // own tabs. Sphinx's `.. literalinclude::` does it the other way round.
+    let Some((selected, first_line)) = select(&options, &file.text, diagnostics, span) else {
         return vec![contributed_nothing(argument, body_lines)];
+    };
+    // The tabs' places are kept, so a position inside the fragment is still
+    // told in the file's own characters.
+    let TabExpansion { text, columns } = match options.tab_width {
+        Some(width) => expand_tabs(&selected, width).moved_down(first_line - 1),
+        None => TabExpansion::unchanged(selected),
     };
 
     if options.literal || options.code.is_some() {
@@ -190,12 +190,10 @@ pub(in crate::directives) fn parse_include(
     });
     let mut stack: Vec<String> = ctx.include_stack().to_vec();
     stack.push(file.id.clone());
-    let mut included_ctx = ctx
+    let included_ctx = ctx
         .included(file_id, &file.id, &stack)
-        .nested(first_line - 1, 0);
-    if let Some(expansion) = &expansion {
-        included_ctx = included_ctx.with_tab_columns(&expansion.columns);
-    }
+        .nested(first_line - 1, 0)
+        .with_tab_columns(&columns);
     let lines: Vec<&str> = text.lines().collect();
     parse_blocks(&lines, adornment_order, diagnostics, &included_ctx)
 }
@@ -1046,6 +1044,79 @@ mod tests {
 
         // Then — the map is keyed by the file's own lines
         assert_eq!((span.start.line, span.start.column), (3, 2));
+    }
+
+    /// A fragment whose markers hold a tab, with a tabbed line on either side
+    /// of the warning `|nosub|` raises.
+    const TABBED_MARKERS: &str = "skip\tthis\nBE\tGIN\n\n\t|nosub|\n\nE\tND\nrest\n";
+
+    #[test]
+    fn test_text_bounds_are_searched_in_the_file_as_written_before_tabs_expand() {
+        // Given markers holding the file's own tab, with a `:tab-width:`
+        let document = parse_document(
+            &[("tab.rst", TABBED_MARKERS)],
+            ".. include:: tab.rst\n   :tab-width: 4\n   :start-after: BE\tGIN\n   \
+             :end-before: E\tND\n",
+        );
+
+        // Then — both are found, and only the undefined substitution between
+        // them is reported
+        assert_eq!(
+            codes(&document),
+            vec![DiagnosticCode::SubstitutionUndefined]
+        );
+    }
+
+    #[test]
+    fn test_a_marker_spelling_the_expanded_tab_is_not_found() {
+        // Given a marker with the spaces `:tab-width: 4` would leave
+        let document = parse_document(
+            &[("tab.rst", TABBED_MARKERS)],
+            ".. include:: tab.rst\n   :tab-width: 4\n   :start-after: BE  GIN\n",
+        );
+
+        // Then — the file does not hold it, as in docutils
+        assert_eq!(codes(&document), vec![DiagnosticCode::IncludeTextNotFound]);
+    }
+
+    #[test]
+    fn test_a_diagnostic_below_a_tabbed_marker_reports_its_file_position() {
+        // Given a selection found by text, starting below two tabbed lines
+        let document = parse_document(
+            &[("tab.rst", TABBED_MARKERS)],
+            ".. include:: tab.rst\n   :tab-width: 4\n   :start-after: BE\tGIN\n",
+        );
+
+        // When
+        let span = document.diagnostics[0]
+            .span
+            .expect("a positioned diagnostic");
+
+        // Then — line 4 of the file, characters 2 to 8
+        assert_eq!(
+            (span.start.line, span.start.column, span.end.column),
+            (4, 2, 9)
+        );
+    }
+
+    #[test]
+    fn test_a_literal_include_expands_the_tabs_of_its_selection() {
+        // Given / When
+        let document = parse_document(
+            &[("tab.rst", "BE\tGIN\na\tb\nE\tND\n")],
+            ".. include:: tab.rst\n   :literal:\n   :tab-width: 4\n   \
+             :start-after: BE\tGIN\n   :end-before: E\tND\n",
+        );
+
+        // Then
+        let Some(Node::Directive {
+            directive: Directive::CodeBlock(block),
+            ..
+        }) = document.nodes.first()
+        else {
+            panic!("expected a code block, got {:?}", document.nodes);
+        };
+        assert_eq!(block.content, "a   b");
     }
 
     #[test]

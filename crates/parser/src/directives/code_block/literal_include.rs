@@ -289,16 +289,18 @@ fn read_content(
         };
         // Sphinx diffs *from* the `:diff:` file *to* the argument, so the
         // argument reads as "what the file looks like now".
+        let old = with_tab_width(other.text, options.tab_width);
+        let new = with_tab_width(file.text, options.tab_width);
         return Some(ReadContent {
-            text: unified_diff(&other.id, &other.text, &file.id, &file.text),
+            text: unified_diff(&other.id, &old, &file.id, &new),
             first_line: None,
         });
     }
 
-    let text = options.tab_width.map_or_else(
-        || file.text.clone(),
-        |width| expand_tabs(&file.text, width).text,
-    );
+    // Expanded before anything is selected, so a `:start-after:` is compared
+    // with the expanded text: Sphinx expands while reading the file, where
+    // docutils' `.. include::` expands what it selected.
+    let text = with_tab_width(file.text, options.tab_width);
     if options.selection.is_empty() {
         return Some(ReadContent {
             text: text.trim_end_matches('\n').to_string(),
@@ -312,6 +314,15 @@ fn read_content(
             text: selected.text,
             first_line: selected.first_line,
         })
+}
+
+/// A file's text with its tabs expanded to a `:tab-width:`, or as it is when
+/// none was written.
+fn with_tab_width(text: String, tab_width: Option<i32>) -> String {
+    match tab_width {
+        Some(width) => expand_tabs(&text, width).text,
+        None => text,
+    }
 }
 
 /// Resolves `:lineno-match:` against the selection, or keeps an explicit
@@ -626,6 +637,13 @@ mod tests {
     }
 
     #[test]
+    fn test_with_tab_width_expands_only_when_a_width_was_written() {
+        // Given / When / Then
+        assert_eq!(with_tab_width("a\tb".to_string(), Some(4)), "a   b");
+        assert_eq!(with_tab_width("a\tb".to_string(), None), "a\tb");
+    }
+
+    #[test]
     fn test_tab_width_expands_tabs_before_anything_else_sees_them() {
         // Given a file indented with tabs
         let (directive, _) = parse_over(
@@ -636,6 +654,41 @@ mod tests {
 
         // Then
         assert_eq!(block(directive).content, "def f():\n    return 1");
+    }
+
+    #[test]
+    fn test_text_bounds_are_searched_in_the_expanded_text() {
+        // Given a marker spelling the spaces the file's tab becomes — Sphinx
+        // expands as it reads the file, unlike docutils' `.. include::`
+        let (directive, diagnostics) = parse_over(
+            &[("tabbed.py", "# BE\tGIN\nx\t= 1\n# E\tND\n")],
+            "tabbed.py",
+            &[
+                "   :tab-width: 4",
+                "   :start-after: BE    GIN",
+                "   :end-before: E ND",
+            ],
+        );
+
+        // Then
+        assert!(diagnostics.is_empty(), "{:?}", codes(&diagnostics));
+        assert_eq!(block(directive).content, "x   = 1");
+    }
+
+    #[test]
+    fn test_tab_width_expands_the_tabs_of_both_files_of_a_diff() {
+        // Given
+        let (directive, _) = parse_over(
+            &[("old.py", "a\tb\nx\tz\n"), ("new.py", "a\tb\nx\ty\n")],
+            "new.py",
+            &["   :diff: old.py", "   :tab-width: 4"],
+        );
+
+        // Then — as Sphinx, which expands before it compares
+        assert_eq!(
+            block(directive).content,
+            "--- old.py\n+++ new.py\n@@ -1,2 +1,2 @@\n a   b\n-x   z\n+x   y"
+        );
     }
 
     #[test]

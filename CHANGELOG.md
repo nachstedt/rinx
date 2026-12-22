@@ -163,6 +163,12 @@ incompatible ways.
 - A warning inside a file included with `:tab-width:` names the column in the
   file rather than in its tab-expanded text, so the editor underlines the
   right characters.
+- `.. include::` searches `:start-after:` and `:end-before:` in the file as it
+  is written and expands tabs to `:tab-width:` afterwards, as docutils does, so
+  a marker holding a tab is found. A marker spelling the expanded spaces no
+  longer matches a tab.
+- `.. literalinclude::` applies `:tab-width:` to both files of a `:diff:`, as
+  Sphinx does.
 - A label one document defines twice no longer links to its last definition:
   a `:ref:` or `name_` to it reports `link.ambiguous-target`, and the page
   writes its anchor `id` once.
