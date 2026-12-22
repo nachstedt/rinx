@@ -76,3 +76,17 @@ two sub-columns, even though the top border only shows one wide column there:
 +---------------+------+------------+----------+
 | Minor version |   8  | 0x0A       | 0x04     |
 +---------------+------+------------+----------+
+
+Border Characters in Text
+-------------------------
+
+Only the drawn borders divide a table, so a ``|``, ``+`` or ``-`` in a cell's
+text is plain text, even right below or above a column boundary:
+
++-------------+---------------+
+| Operation   | Syntax        |
++=============+===============+
+| Bitwise or  | ``a | b``     |
++-------------+----+----------+
+| Addition    | +  | a + b    |
++-------------+----+----------+

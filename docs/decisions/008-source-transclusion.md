@@ -108,7 +108,7 @@ The worker's `WarningOrigin` (`commands/diagnostics.rs`) is the single place an
 id becomes a path again:
 
 ```text
-warning: shared/params.rst:7:3 (included from guide/api.rst): table.grid.no-columns: ...
+warning: shared/params.rst:7:3 (included from guide/api.rst): table.grid.no-body-rows: ...
 ```
 
 One line, not two, because these are read with `grep` as often as with eyes.

@@ -305,25 +305,16 @@ table.grid.multiple-header-separators
 
 A grid table with more than one ``=`` header/body separator line.
 
-table.grid.no-rows
-~~~~~~~~~~~~~~~~~~
-
-A grid table with no row content between its borders.
-
 table.grid.no-body-rows
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 A grid table whose every row is a header row, leaving no body.
 
-table.grid.no-columns
-~~~~~~~~~~~~~~~~~~~~~
-
-A grid table whose top border defines no columns.
-
 table.grid.inconsistent-column-boundary
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A grid table whose ``|`` column boundaries do not line up from row to row.
+A grid table whose ``+``, ``-`` and ``|`` borders do not close into cells,
+usually because one is misaligned or interrupted.
 
 table.simple.under-indented
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~

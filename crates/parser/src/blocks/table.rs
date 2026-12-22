@@ -1,9 +1,11 @@
 //! RST *grid tables* — the `+---+---+` / `|` ASCII-art syntax, as opposed to
 //! the whitespace-column form handled by [`super::simple_table`].
 //!
-//! [`grid`] resolves the character art into rows; [`geometry`] holds the
-//! column-boundary, divider and cell-extraction maths it is phrased in.
+//! [`grid`] resolves the character art into rows, from the cells
+//! [`cell_borders`] traces; [`geometry`] recognizes border lines and extracts
+//! a cell's text.
 
+mod cell_borders;
 mod geometry;
 mod grid;
 

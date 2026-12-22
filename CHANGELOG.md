@@ -46,8 +46,17 @@ incompatible ways.
   `#py:class:pkg.greeter`), so hand-written links to the old lowercase fragments
   no longer reach their object.
 
+### Removed
+
+- The diagnostic codes `table.grid.no-rows` and `table.grid.no-columns`, which
+  no input could raise.
+
 ### Fixed
 
+- A grid table's cells are found by tracing their borders, as in docutils, so
+  a `|` or `+` in a cell's text, such as ``` ``a | b`` ```, no longer splits the
+  cell or adds a column. A table whose first row holds only `|` characters is
+  no longer read as a section title.
 - A definition list ends at a line that opens another block, such as a
   directive, comment, target, list, line block or doctest, as in docutils. The
   line was read as the next term when an indented line followed it, so a
