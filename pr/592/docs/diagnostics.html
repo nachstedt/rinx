@@ -294,7 +294,9 @@ line in between.</p>
 <p>A directive name this build does not recognize. Its body is never parsed, so
 everything inside it is lost to every later phase — which is why this is
 reported rather than left to the visible error block the renderer draws in its
-place.</p>
+place. Also reported where docutils silently reads a comment, for a name that
+differs from a directive's only in blanks, punctuation or case, such as
+<code>code block</code> for <code>code-block</code>.</p>
 <h3 id="directive-unknown-option">directive.unknown-option</h3>
 <p>An option the directive does not take. The option is ignored.</p>
 <h3 id="directive-unsupported-option">directive.unsupported-option</h3>
