@@ -23,6 +23,7 @@ use rinx_ast::{
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::error_node::{malformed_directive, malformed_node};
+use crate::directives::option_value::MultilineText;
 use crate::directives::options::{
     DirectiveOptions, OptionLine, classify_options, directive_options,
 };
@@ -177,9 +178,9 @@ directive_options! {
         /// `:encoding:`.
         Encoding(String) => (["encoding"], "The file's text encoding."),
         /// `:prepend:`.
-        Prepend(String) => (["prepend"], "A line shown before the file's."),
+        Prepend(MultilineText) => (["prepend"], "Lines shown before the file's."),
         /// `:append:`.
-        Append(String) => (["append"], "A line shown after the file's."),
+        Append(MultilineText) => (["append"], "Lines shown after the file's."),
         /// `:diff:`.
         Diff => (["diff"], Path, "A file to show the difference to, as a patch."),
         /// `:pyobject:`.
@@ -189,13 +190,13 @@ directive_options! {
         /// `:lines:`.
         Lines(String) => (["lines"], "The lines to show, as numbers and ranges, counted between the markers if any are given."),
         /// `:start-after:`.
-        StartAfter(String) => (["start-after"], "Shows the file from below the first line holding this text."),
+        StartAfter(MultilineText) => (["start-after"], "Shows the file from below the first line holding this text."),
         /// `:end-before:`.
-        EndBefore(String) => (["end-before"], "Shows the file up to above the next line holding this text."),
+        EndBefore(MultilineText) => (["end-before"], "Shows the file up to above the next line holding this text."),
         /// `:start-at:`.
-        StartAt(String) => (["start-at"], "Shows the file from the first line holding this text."),
+        StartAt(MultilineText) => (["start-at"], "Shows the file from the first line holding this text."),
         /// `:end-at:`.
-        EndAt(String) => (["end-at"], "Shows the file up to the next line holding this text."),
+        EndAt(MultilineText) => (["end-at"], "Shows the file up to the next line holding this text."),
         /// `:tab-width:`.
         TabWidth(i32) => (["tab-width"], IncludeInvalidTabWidth, "How many columns apart the tab stops are; tabs are kept unless written.");
         Common(CommonCodeOption),
@@ -218,16 +219,16 @@ fn parse_options(
         match option {
             LiteralIncludeOption::Language(value) => options.language = Some(value),
             LiteralIncludeOption::Encoding(value) => options.encoding = Some(value),
-            LiteralIncludeOption::Prepend(value) => options.prepend = Some(value),
-            LiteralIncludeOption::Append(value) => options.append = Some(value),
+            LiteralIncludeOption::Prepend(value) => options.prepend = Some(value.0),
+            LiteralIncludeOption::Append(value) => options.append = Some(value.0),
             LiteralIncludeOption::Diff => options.diff = Some(line.value.clone()),
             LiteralIncludeOption::PyObject(value) => options.pyobject = Some(value),
             LiteralIncludeOption::LinenoMatch => options.lineno_match = true,
             LiteralIncludeOption::Lines(value) => options.selection.lines = Some(value),
-            LiteralIncludeOption::StartAfter(text) => options.selection.start_after = Some(text),
-            LiteralIncludeOption::EndBefore(text) => options.selection.end_before = Some(text),
-            LiteralIncludeOption::StartAt(value) => options.selection.start_at = Some(value),
-            LiteralIncludeOption::EndAt(value) => options.selection.end_at = Some(value),
+            LiteralIncludeOption::StartAfter(text) => options.selection.start_after = Some(text.0),
+            LiteralIncludeOption::EndBefore(text) => options.selection.end_before = Some(text.0),
+            LiteralIncludeOption::StartAt(value) => options.selection.start_at = Some(value.0),
+            LiteralIncludeOption::EndAt(value) => options.selection.end_at = Some(value.0),
             LiteralIncludeOption::TabWidth(width) => options.tab_width = Some(width),
             // A `:caption:` with no value means "the file's path".
             LiteralIncludeOption::Common(CommonCodeOption::Caption) if line.value.is_empty() => {
@@ -709,6 +710,45 @@ mod tests {
 
         // Then
         assert_eq!(block(directive).content, "# before\ndef main():\n# after");
+    }
+
+    #[test]
+    fn test_prepend_and_append_keep_the_line_breaks_of_their_values() {
+        // Given / When
+        let (directive, _) = parse(
+            "example.py",
+            &[
+                "   :lines: 4",
+                "   :prepend: # one",
+                "      # two",
+                "   :append:",
+                "      if x:",
+                "          y()",
+            ],
+        );
+
+        // Then as Sphinx
+        assert_eq!(
+            block(directive).content,
+            "# one\n# two\ndef main():\nif x:\n    y()"
+        );
+    }
+
+    #[test]
+    fn test_a_marker_over_two_lines_is_found_on_no_line() {
+        for option in [":start-after:", ":start-at:", ":end-before:", ":end-at:"] {
+            // Given a marker that joined with a space is the text of line 4
+            let option = format!("   {option} def");
+
+            // When
+            let (_, diagnostics) = parse("example.py", &[&option, "      main"]);
+
+            // Then as Sphinx, which searches line by line
+            assert_eq!(
+                codes(&diagnostics),
+                vec![DiagnosticCode::IncludeTextNotFound]
+            );
+        }
     }
 
     #[test]

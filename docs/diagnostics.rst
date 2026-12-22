@@ -961,7 +961,8 @@ include.cycle
 
 A file that includes itself, directly or through a chain of other files. The
 chain is named in the message, since the offending edit may be in any link of
-it.
+it. A file may include another part of itself, selected by other options, and
+may show itself with ``:literal:`` or ``:code:``.
 
 include.depth-exceeded
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -969,6 +970,13 @@ include.depth-exceeded
 Includes nested more deeply than the parser will follow. Distinct from
 ``include.cycle``: a very deep but finite chain is not a mistake in the same
 way, and the fix is different.
+
+include.total-exceeded
+~~~~~~~~~~~~~~~~~~~~~~
+
+The files a document includes more than once add up to more than 16 MiB, each
+include but a file's first counting for at least 1 KiB. Files that include each
+other, or parts of themselves, several times over multiply with every level.
 
 include.text-not-found
 ~~~~~~~~~~~~~~~~~~~~~~

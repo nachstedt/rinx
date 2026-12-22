@@ -68,7 +68,7 @@ mod tests {
             value: value.to_string(),
             raw: format!(":widths: {value}"),
             line_index: 0,
-            continued: false,
+            value_lines: vec![value.to_string()],
         }
     }
 

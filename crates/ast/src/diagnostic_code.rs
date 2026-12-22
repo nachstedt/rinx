@@ -574,12 +574,19 @@ diagnostic_codes! {
     IncludeFileUnreadable => "include.file-unreadable",
     /// A file that includes itself, directly or through a chain of other
     /// files. The chain is named in the message, since the offending edit may
-    /// be in any link of it.
+    /// be in any link of it. A file may include another part of itself,
+    /// selected by other options, and may show itself with `:literal:` or
+    /// `:code:`.
     IncludeCycle => "include.cycle",
     /// Includes nested more deeply than the parser will follow. Distinct from
     /// [`Self::IncludeCycle`]: a very deep but finite chain is not a mistake in
     /// the same way, and the fix is different.
     IncludeDepthExceeded => "include.depth-exceeded",
+    /// The files a document includes more than once add up to more than
+    /// 16 MiB, each include but a file's first counting for at least 1 KiB.
+    /// Files that include each other, or parts of themselves, several times
+    /// over multiply with every level.
+    IncludeTotalExceeded => "include.total-exceeded",
     /// A `:start-after:`, `:end-before:`, `:start-at:` or `:end-at:` whose
     /// text is not in the file, or an end marker that is not below the start
     /// marker, so the selection could not be made.

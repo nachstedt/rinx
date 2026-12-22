@@ -70,6 +70,14 @@ incompatible ways.
   `:end-before:`, as docutils does, keeping the text beside a marker on its
   line. With `:literal:` or `:code:` that shows the `..` of an `.. END`; write
   `:end-before: .. END`. `:start-line:` and `:end-line:` may be negative.
+- A file may include another part of itself, or show itself with `:literal:` or
+  `:code:`, as in docutils, instead of being refused as `include.cycle`. A
+  document including all of itself no longer shows its text twice. Files
+  included over and over are cut off with `include.total-exceeded`.
+- `:start-after:` and `:end-before:` of `.. include::`, `:prepend:` and
+  `:append:` of `.. literalinclude::` and `:header:` of `.. csv-table::` keep
+  the line breaks of a value written over several lines, as docutils does, so
+  a marker may span lines and a table have several header rows that way.
 - `.. literalinclude::` keeps the selected lines' indentation unless
   `:dedent:` is given, and blank lines at their edges, as Sphinx does, so
   `:lineno-match:` numbers them right.

@@ -26,6 +26,7 @@ use rinx_entity::{EntitySchema, EntityType};
 use crate::default_role::DefaultRole;
 use crate::document_head::DocumentHead;
 use crate::document_roles::DocumentRoles;
+use crate::include_stack::IncludedPart;
 use crate::line_shifts::LineShifts;
 use crate::parser_config::ParserConfig;
 use crate::syntax_recorder::SyntaxRecorder;
@@ -63,6 +64,14 @@ pub trait ParseFileLoader {
     ///
     /// Returns a human-readable explanation when the file cannot be read.
     fn load(&self, path: &str, relative_to: Option<&str>) -> Result<LoadedFile, String>;
+
+    /// The [`id`](LoadedFile::id) [`Self::load`] would give the document
+    /// being parsed, by which an include of the document in itself is told;
+    /// `None` when it has none, and such an include is then told one level
+    /// further down.
+    fn document_id(&self) -> Option<String> {
+        None
+    }
 }
 
 /// The default loader: refuses every request.
@@ -277,10 +286,10 @@ pub struct ParseCtx<'a> {
     /// [`FileId`] addresses the document's own table. Only the loader can turn
     /// one into the other.
     current_file: Option<&'a str>,
-    /// The ids of the files currently being included, outermost first — the
-    /// chain an `.. include::` would extend. A file already in it would close
+    /// The parts of files currently being included, outermost first — the
+    /// chain an `.. include::` would extend. A part already in it would close
     /// a cycle, so this is what makes that detectable at all.
-    include_stack: &'a [String],
+    include_stack: &'a [IncludedPart],
     /// Where each line of the text being parsed came from, when a Jinja pass
     /// rewrote it — see [`crate::templating`].
     ///
@@ -846,7 +855,7 @@ impl<'a> ParseCtx<'a> {
         &'b self,
         file: FileId,
         id: &'b str,
-        stack: &'b [String],
+        stack: &'b [IncludedPart],
     ) -> ParseCtx<'b> {
         ParseCtx {
             default_domain: self.default_domain,
@@ -910,9 +919,15 @@ impl<'a> ParseCtx<'a> {
         Ok(LoadedFile { id, text })
     }
 
-    /// The chain of files currently being included, outermost first.
+    /// The loader's id for the document being parsed, if it has one.
     #[must_use]
-    pub(crate) const fn include_stack(&self) -> &'a [String] {
+    pub(crate) fn document_id(&self) -> Option<String> {
+        self.files.document_id()
+    }
+
+    /// The chain of parts currently being included, outermost first.
+    #[must_use]
+    pub(crate) const fn include_stack(&self) -> &'a [IncludedPart] {
         self.include_stack
     }
 
@@ -978,6 +993,14 @@ impl<'a> ParseCtx<'a> {
 mod tests {
     use super::*;
     use crate::tab_expansion::{TabWidth, expand_tabs};
+
+    /// All of `file`, as an include names it.
+    fn whole_file(file: &str) -> IncludedPart {
+        IncludedPart {
+            file: file.to_string(),
+            clip: crate::directives::Clip::default(),
+        }
+    }
 
     #[test]
     fn test_default_role_is_title_reference_unless_configured() {
@@ -1079,7 +1102,7 @@ mod tests {
         let expansion = expand_tabs("\tx", TabWidth::DEFAULT);
         let base = ParseCtx::with_domain(Domain::Py);
         let ctx = base.with_tab_columns(&expansion.columns);
-        let stack = vec!["inner.rst".to_string()];
+        let stack = [whole_file("inner.rst")];
 
         // When
         let included = ctx.included(FileId::new(0), "inner.rst", &stack);
@@ -1312,7 +1335,7 @@ mod tests {
     fn test_an_included_context_keeps_its_section_title_permission() {
         // Given
         let body = ParseCtx::with_domain(Domain::Py).without_section_titles();
-        let stack = vec!["part.rst".to_string()];
+        let stack = [whole_file("part.rst")];
 
         // When
         let included = body.included(FileId::new(0), "part.rst", &stack);
@@ -1364,7 +1387,7 @@ mod tests {
         let ctx = ParseCtx::with_domain(Domain::Py)
             .with_prolog(prolog)
             .with_epilog(prolog);
-        let stack = vec!["part.rst".to_string()];
+        let stack = [whole_file("part.rst")];
 
         // When
         let included = ctx.included(FileId::new(0), "part.rst", &stack);
