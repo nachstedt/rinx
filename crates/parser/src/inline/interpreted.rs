@@ -264,11 +264,12 @@ fn spell_role(role: &str, body: &str) -> String {
 /// counts only if the schema declares it or the document has defined it by
 /// now: otherwise it would stay text, which is not a role.
 fn matching_role_kind(spelled: &str, ctx: &ParseCtx<'_>) -> Option<&'static str> {
-    let kind = scan_patterns().find_map(|(regex, kind)| {
-        regex
+    let kind = scan_patterns().find_map(|pattern| {
+        pattern
+            .regex
             .find(spelled)
             .is_some_and(|m| m.start() == 0 && m.end() == spelled.len())
-            .then_some(kind)
+            .then_some(pattern.kind)
     })?;
     let known = kind != "named_role"
         || handle_entity_role_match(spelled, ctx.schema).is_some()

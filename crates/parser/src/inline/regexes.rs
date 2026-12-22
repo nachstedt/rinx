@@ -213,7 +213,7 @@ static LINKS: &[(&LazyLock<Regex>, &str)] = &[
     (&PHRASED_LINK_REGEX, "phrased"),
 ];
 
-/// Every pattern tried by [`parse_inline_text`], paired with the `kind` tag
+/// Every pattern tried by [`parse_inline_text`], with the `kind` tag
 /// [`handle_inline_match`] dispatches on: the roles, the links, and last the
 /// catch-all [`NAMED_ROLE_REGEX`].
 ///
@@ -228,31 +228,41 @@ static LINKS: &[(&LazyLock<Regex>, &str)] = &[
 ///
 /// [`parse_inline_text`]: super::text::parse_inline_text
 /// [`handle_inline_match`]: super::dispatch::handle_inline_match
-pub(super) fn scan_patterns() -> impl Iterator<Item = (&'static Regex, &'static str)> {
-    ROLES
-        .iter()
-        .map(|role| (&**role.pattern, role.kind))
-        .chain(LINKS.iter().map(|(pattern, kind)| (&***pattern, *kind)))
-        .chain(std::iter::once((&*NAMED_ROLE_REGEX, "named_role")))
-}
-
-/// Whether a [`scan_patterns`] pattern may match text starting with `c`:
-/// every role and link starts with a colon or a backquote. Lets the scan
-/// skip asking each pattern where none can match.
-pub(super) const fn may_start_scan_pattern(c: char) -> bool {
-    matches!(c, ':' | '`')
-}
-
-/// Every [`scan_patterns`] pattern, in the same order, anchored at the
-/// start of the text it is matched against: what reads a role or link right
-/// where the scan resumed without searching on past it.
-pub(super) fn anchored_scan_patterns() -> &'static [Regex] {
-    static ANCHORED: LazyLock<Vec<Regex>> = LazyLock::new(|| {
-        scan_patterns()
-            .map(|(pattern, _)| Regex::new(&format!(r"\A(?:{})", pattern.as_str())).unwrap())
-            .collect()
+pub(super) fn scan_patterns() -> impl Iterator<Item = ScanPattern> {
+    let roles = ROLES.iter().map(|role| ScanPattern {
+        regex: role.pattern,
+        kind: role.kind,
+        reads: Reads::RolesNamed(role.spec.names),
     });
-    &ANCHORED
+    let links = LINKS.iter().map(|&(regex, kind)| ScanPattern {
+        regex,
+        kind,
+        reads: Reads::Link,
+    });
+    let named = ScanPattern {
+        regex: &NAMED_ROLE_REGEX,
+        kind: "named_role",
+        reads: Reads::AnyRole,
+    };
+    roles.chain(links).chain(std::iter::once(named))
+}
+
+/// One pattern of [`scan_patterns`].
+pub(super) struct ScanPattern {
+    pub(super) regex: &'static LazyLock<Regex>,
+    pub(super) kind: &'static str,
+    pub(super) reads: Reads,
+}
+
+/// What a [`ScanPattern`] reads, as far as the text it opens with tells.
+#[derive(Debug, Clone, Copy)]
+pub(super) enum Reads {
+    /// ``:name:`text` `` for one of these names, less their prefixes.
+    RolesNamed(&'static [&'static str]),
+    /// ``:name:`text` `` for any name.
+    AnyRole,
+    /// A hyperlink reference, which opens with a backquote.
+    Link,
 }
 
 /// The shape of a role name this scan can match: what [`NAMED_ROLE_REGEX`]
@@ -467,31 +477,5 @@ mod tests {
         assert!(!is_fixed_role_name("red"));
         assert!(!is_fixed_role_name("subs"));
         assert!(!is_fixed_role_name("titles"));
-    }
-
-    #[test]
-    fn test_anchored_scan_patterns_match_only_at_the_start() {
-        // Given
-        let anchored = anchored_scan_patterns();
-        let (named, _) = scan_patterns().last().unwrap();
-
-        // When / Then — the catch-all role, last in both
-        assert_eq!(anchored.len(), scan_patterns().count());
-        assert!(named.is_match("a :x:`y`"));
-        assert!(!anchored.last().unwrap().is_match("a :x:`y`"));
-        assert_eq!(
-            anchored.last().unwrap().find(":x:`y` b").map(|m| m.end()),
-            Some(6)
-        );
-    }
-
-    #[test]
-    fn test_may_start_scan_pattern_holds_for_every_pattern() {
-        // Given / When / Then — each pattern starts with a literal it allows
-        for (pattern, kind) in scan_patterns() {
-            let first = pattern.as_str().chars().next().unwrap();
-            assert!(may_start_scan_pattern(first), "{kind}: {pattern}");
-        }
-        assert!(!may_start_scan_pattern('*'));
     }
 }

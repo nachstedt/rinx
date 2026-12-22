@@ -5,12 +5,13 @@
 use regex::{Match, Regex};
 use rinx_ast::{Domain, InlineNode};
 
+use super::anchored::{AnchoredPatterns, Opening};
 use super::dispatch::handle_inline_match;
 use super::escapes::{EscapedText, unescape, unescape_keeping_backslashes};
 use super::interpreted::{handle_interpreted_text, prefix_role_trailer, refused};
 use super::markup::{Closes, InlineMarkup, find_inline_markup, inline_markup_at};
 use super::punctuation::may_open_markup_at;
-use super::regexes::{anchored_scan_patterns, may_start_scan_pattern, scan_patterns};
+use super::regexes::scan_patterns;
 use super::scan_ahead::Ahead;
 use super::simple_reference::{find_simple_reference, simple_reference_at};
 use super::source_map::SourceMap;
@@ -42,7 +43,7 @@ pub(crate) fn parse_inline_text_mapped(
     let escaped = EscapedText::new(raw_text);
     let paragraph_text = escaped.as_str();
 
-    let mut finders = Finders::new(paragraph_text);
+    let mut finders = Finders::new(paragraph_text, AnchoredPatterns::shared());
     let mut inlines = Vec::new();
     // Where the plain text not yet pushed starts, and where the scan resumes:
     // apart while start-strings that stay text are passed over, so the text
@@ -105,17 +106,19 @@ pub(crate) fn parse_inline_text_mapped(
 
 /// Every finder the scan asks, with what each found ahead of it (see
 /// [`super::scan_ahead`]) and the paragraph's end-strings.
-struct Finders {
+struct Finders<'p> {
     closes: Closes,
+    anchored: &'p AnchoredPatterns,
     roles: Vec<Ahead<&'static str>>,
     markup: Ahead<InlineMarkup>,
     references: Ahead<InlineNode>,
 }
 
-impl Finders {
-    fn new(text: &str) -> Self {
+impl<'p> Finders<'p> {
+    fn new(text: &str, anchored: &'p AnchoredPatterns) -> Self {
         Self {
             closes: Closes::find(text),
+            anchored,
             roles: scan_patterns().map(|_| Ahead::new()).collect(),
             markup: Ahead::new(),
             references: Ahead::new(),
@@ -131,20 +134,18 @@ impl Finders {
     /// a construct, or a start-string it refused — counts as a text start.
     fn earliest(&mut self, text: &str, from: usize) -> Option<(usize, usize, Candidate)> {
         let rest = &text[from..];
-        let may_start_role = rest.chars().next().is_some_and(may_start_scan_pattern);
+        let opening = Opening::read(rest);
         let mut all_matches = Vec::new();
-        for (((pattern, kind), anchored), ahead) in scan_patterns()
-            .zip(anchored_scan_patterns())
-            .zip(&mut self.roles)
-        {
+        for (index, (pattern, ahead)) in scan_patterns().zip(&mut self.roles).enumerate() {
+            let kind = pattern.kind;
             let found = ahead.find(
                 from,
                 || {
-                    let m = may_start_role.then(|| anchored.find(rest)).flatten()?;
+                    let m = self.anchored.find(index, &pattern, opening, rest)?;
                     Some((from + m.start(), from + m.end(), kind))
                 },
                 || {
-                    find_where_markup_may_open(pattern, text, from)
+                    find_where_markup_may_open(pattern.regex, text, from)
                         .map(|m| (m.start(), m.end(), kind))
                 },
             );
@@ -370,7 +371,7 @@ mod tests {
     fn test_finders_earliest_prefers_the_earliest_then_the_longest() {
         // Given — a role, and an emphasis before it
         let text = "*a* :title:`b`";
-        let mut finders = Finders::new(text);
+        let mut finders = Finders::new(text, AnchoredPatterns::shared());
 
         // When / Then
         assert_eq!(
@@ -391,7 +392,7 @@ mod tests {
     fn test_finders_earliest_reads_a_role_right_where_the_scan_resumed() {
         // Given — glued to an asterisk that opens nothing
         let text = "*:title:`b`";
-        let mut finders = Finders::new(text);
+        let mut finders = Finders::new(text, AnchoredPatterns::shared());
 
         // When
         let first = finders.earliest(text, 0);
@@ -409,6 +410,30 @@ mod tests {
             matches!(second, Some((1, 11, Candidate::Role(_)))),
             "{second:?}"
         );
+    }
+
+    #[test]
+    fn test_finders_earliest_compiles_an_anchored_copy_only_for_a_role_it_reads() {
+        // Given — plain text, a construct a colon or a backquote follows, and
+        // a role right after one: a process parses one document, so every
+        // copy compiled is startup time each document of a build pays
+        for (text, compiled) in [
+            ("Hello.", vec![]),
+            ("*a* and :sup:`2` or ``b``: `c`.", vec![]),
+            ("``a``:sup:`2`", vec!["script", "named_role"]),
+        ] {
+            let anchored = AnchoredPatterns::new();
+            let mut finders = Finders::new(text, &anchored);
+
+            // When
+            let mut from = 0;
+            while let Some((_, end, _)) = finders.earliest(text, from) {
+                from = end;
+            }
+
+            // Then
+            assert_eq!(anchored.compiled_kinds(), compiled, "{text}");
+        }
     }
 
     #[test]
