@@ -11,6 +11,7 @@ use std::fs;
 use rinx_index::{DomainIndex, ExternalInventory};
 use rinx_inventory::{InventoryName, MalformedLine, read_inventory};
 
+use super::artifact_json::read_artifact;
 use super::cli_args::{flag_groups, flag_value, flag_value_opt, flag_values, read_domain_indices};
 use super::diagnostics::{WarningOrigin, format_diagnostic};
 use super::entity_schema::load_entity_schema;
@@ -38,7 +39,7 @@ pub(super) fn process_index(
 ) -> Result<IndexedProject> {
     let docs: Vec<ast::Document> = ast_jsons
         .iter()
-        .map(|json| serde_json::from_str(json).context("Failed to deserialize AST"))
+        .map(|json| read_artifact(json, "AST"))
         .collect::<Result<_>>()?;
 
     let mut build = analyzer::build_project_index_reporting(&docs, settings, schema);
@@ -242,8 +243,7 @@ fn written_reference_targets(ast_jsons: &[String]) -> Result<BTreeSet<String>> {
     }
     let mut written = BTreeSet::new();
     for json in ast_jsons {
-        let value: serde_json::Value =
-            serde_json::from_str(json).context("Failed to deserialize AST")?;
+        let value: serde_json::Value = read_artifact(json, "AST")?;
         collect(&value, &mut written);
     }
     Ok(written)

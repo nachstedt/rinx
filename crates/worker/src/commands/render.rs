@@ -6,6 +6,7 @@ use rinx_ast as ast;
 use rinx_renderer::{self as renderer, config};
 use std::fs;
 
+use super::artifact_json::read_artifact;
 use super::cli_args::{flag_value, flag_value_opt};
 use super::diagnostics::{WarningOrigin, check_broken_links_strict, format_diagnostic};
 use rinx_ast::retain_reportable;
@@ -58,10 +59,8 @@ pub(super) fn process_render(
     embedded_assets: &renderer::EmbeddedAssets,
     entities: &EntityInputs<'_>,
 ) -> Result<RenderedPage> {
-    let doc: ast::Document =
-        serde_json::from_str(ast_json).context("Failed to deserialize AST document")?;
-    let index: rinx_index::ProjectIndex =
-        serde_json::from_str(index_json).context("Failed to deserialize Project Index")?;
+    let doc: ast::Document = read_artifact(ast_json, "AST document")?;
+    let index: rinx_index::ProjectIndex = read_artifact(index_json, "Project Index")?;
 
     let render_output = renderer::render_with_assets(
         &doc,

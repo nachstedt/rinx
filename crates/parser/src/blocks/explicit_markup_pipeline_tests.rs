@@ -40,7 +40,7 @@ fn test_a_malformed_substitution_definition_stays_visible_and_is_reported_once()
         );
         assert!(
             matches!(&document.nodes[..], [Node::Directive {
-                directive: Directive::MalformedSubstitutionDefinition { source, .. },
+                directive: Directive::RefusedSource { source, .. },
                 ..
             }, Node::Paragraph { .. }] if source == definition),
             "{:?}",

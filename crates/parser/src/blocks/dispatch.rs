@@ -8,11 +8,14 @@ use crate::directives::try_parse_directive;
 use crate::document_head::DocumentHead;
 use crate::document_roles::{DocumentRoles, RolesInForce};
 use crate::headings::{Adornment, try_parse_heading};
+use crate::indent::strip_common_indent;
+use crate::nesting::MAX_NESTING;
 use crate::syntax_recorder::SyntaxRecorder;
 use crate::tab_expansion::{TabWidth, expand_tabs};
 use crate::vertical_whitespace::vertical_whitespace_as_spaces;
 use rinx_ast::{
-    BlockKind, Diagnostic, DiagnosticCode, Document, Node, Span, SuppressionCodes, SuppressionSite,
+    BlockKind, Diagnostic, DiagnosticCode, Directive, Document, Node, Span, SuppressionCodes,
+    SuppressionSite,
 };
 
 use super::block_quote::try_parse_block_quote;
@@ -304,12 +307,22 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
         roles: document_roles.in_force(),
     }
 }
+
+/// Parses `lines` as blocks, in document order.
+///
+/// Blocks nested deeper than [`crate::nesting::MAX_NESTING`] are reported and
+/// quoted instead.
 pub(crate) fn parse_blocks(
     lines: &[&str],
     adornment_order: &mut Vec<Adornment>,
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Vec<Node> {
+    // Every nested block is read through here, so this one check bounds the
+    // depth of the whole tree.
+    let Some(ctx) = &ctx.one_level_deeper() else {
+        return refuse_deep_blocks(lines, diagnostics, ctx);
+    };
     let mut nodes = Vec::new();
     let mut i = 0;
     // `.. noqa:` comments seen since the last block. They accumulate rather
@@ -375,6 +388,31 @@ pub(crate) fn parse_blocks(
         i += consumed;
     }
     nodes
+}
+
+/// The error block quoting `lines`, whose blocks are nested too deeply to be
+/// parsed; nothing when all of them are blank.
+fn refuse_deep_blocks(
+    lines: &[&str],
+    diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
+) -> Vec<Node> {
+    let is_written = |line: &&str| !line.trim().is_empty();
+    let Some(first) = lines.iter().position(is_written) else {
+        return Vec::new();
+    };
+    let message = format!("blocks nested more than {MAX_NESTING} deep; shown as written");
+    diagnostics.push(Diagnostic::at(
+        DiagnosticCode::BlockDepthExceeded,
+        message.clone(),
+        ctx.line_span(first, lines[first]),
+    ));
+    let source = strip_common_indent(&lines[first..]).trim_end().to_string();
+    let written = written_extent(lines, first, lines.len() - first, ctx);
+    vec![Node::Directive {
+        directive: Directive::RefusedSource { source, message },
+        block: ctx.record_block_lines(written),
+    }]
 }
 
 /// Reads the field list at line `i` as the document's metadata, when nothing

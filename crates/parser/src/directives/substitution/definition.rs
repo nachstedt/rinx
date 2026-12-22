@@ -64,10 +64,7 @@ pub(in crate::directives) fn try_parse_substitution_definition(
                 ctx.line_span(i, line),
             ));
             let source = text.trim_start().to_string();
-            return Some((
-                consumed,
-                Directive::MalformedSubstitutionDefinition { source, message },
-            ));
+            return Some((consumed, Directive::RefusedSource { source, message }));
         }
     };
     record_marker_tokens(&text, &marker, ctx, i);
@@ -355,7 +352,7 @@ mod tests {
         let (directive, diagnostics) = parsed(&lines);
 
         // Then
-        let Directive::MalformedSubstitutionDefinition { source, message } = directive else {
+        let Directive::RefusedSource { source, message } = directive else {
             panic!("expected a malformed definition, got {directive:?}");
         };
         assert_eq!(source, lines.join("\n"));

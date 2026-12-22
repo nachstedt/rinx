@@ -7,7 +7,8 @@
 //! single Phase 2 merge;
 //! [`render`], [`genindex`] and [`modindex`] are Phase 3, [`validate_assets`] checks the
 //! bundled images and downloads after it, and [`lsp`] serves the language
-//! server over stdio, the editor's preview included. [`cli_args`] holds the flag parsing
+//! server over stdio, the editor's preview included. [`artifact_json`] reads an
+//! earlier phase's output back, [`cli_args`] holds the flag parsing
 //! they share, [`diagnostics`] the warning formatting [`parse`] and
 //! [`render`] share — each filtering through `rinx_ast::retain_reportable`
 //! first, the `.. noqa:` filter the language server shares — and
@@ -18,6 +19,7 @@
 //! entity schema for a project migrating to the build, and [`init`] writes
 //! such a project's whole build.
 
+mod artifact_json;
 mod cli_args;
 mod diagnostic_codes_rst;
 mod diagnostics;

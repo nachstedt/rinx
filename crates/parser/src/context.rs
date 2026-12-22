@@ -28,6 +28,7 @@ use crate::document_head::DocumentHead;
 use crate::document_roles::DocumentRoles;
 use crate::include_stack::IncludedPart;
 use crate::line_shifts::LineShifts;
+use crate::nesting::MAX_NESTING;
 use crate::parser_config::ParserConfig;
 use crate::syntax_recorder::SyntaxRecorder;
 use crate::tab_expansion::TabColumns;
@@ -320,6 +321,9 @@ pub struct ParseCtx<'a> {
     /// forbids titles where it is entered, with
     /// [`Self::without_section_titles`].
     section_titles: SectionTitles,
+    /// How many blocks the lines being parsed are nested in, each
+    /// `.. include::` around them counting as one — see [`crate::nesting`].
+    nesting: usize,
     /// Whether a block parsed here is one a `.. noqa:` could be written
     /// before — not inside a table's cell, whose lines are rows of the
     /// table. See [`Self::in_table_cell`].
@@ -380,6 +384,7 @@ impl<'a> ParseCtx<'a> {
             tab_columns: None,
             line_shifts: None,
             section_titles: SectionTitles::Allowed,
+            nesting: 0,
             writable_suppressions: true,
         }
     }
@@ -688,6 +693,23 @@ impl<'a> ParseCtx<'a> {
         }
     }
 
+    /// The context for the blocks inside those this one parses, or `None`
+    /// when this one's lines are nested too deeply to be parsed themselves.
+    #[must_use]
+    pub(crate) fn one_level_deeper(&self) -> Option<Self> {
+        (self.nesting <= MAX_NESTING).then(|| Self {
+            nesting: self.nesting + 1,
+            ..*self
+        })
+    }
+
+    /// How many levels a block read under this context may nest in itself,
+    /// for a construct whose nesting no nested parse counts.
+    #[must_use]
+    pub(crate) const fn nesting_left(&self) -> usize {
+        (MAX_NESTING + 1).saturating_sub(self.nesting)
+    }
+
     /// The context for a container's content, in which a section title may
     /// not stand: docutils' default for every nested parse. Nor is a field
     /// list in there the document's metadata.
@@ -891,6 +913,8 @@ impl<'a> ParseCtx<'a> {
             // A fragment's titles are allowed exactly where the `.. include::`
             // stands allows them: the splice is transparent.
             section_titles: self.section_titles,
+            // Reading the fragment goes one level deeper still.
+            nesting: self.nesting,
             writable_suppressions: self.writable_suppressions,
         }
     }
@@ -1435,5 +1459,21 @@ mod tests {
             ctx.spliced(FileId::new(0)).section_titles(),
             SectionTitles::Allowed
         );
+    }
+
+    #[test]
+    fn test_one_level_deeper_ends_past_the_deepest_level() {
+        // Given
+        let mut ctx = ParseCtx::default();
+        assert_eq!(ctx.nesting_left(), MAX_NESTING + 1);
+
+        // When — the document's own blocks, then those nested in them
+        for _ in 0..=MAX_NESTING {
+            ctx = ctx.one_level_deeper().expect("a level is left");
+        }
+
+        // Then
+        assert_eq!(ctx.nesting_left(), 0);
+        assert!(ctx.one_level_deeper().is_none());
     }
 }

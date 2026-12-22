@@ -232,7 +232,7 @@ macro_rules! child_walker {
                 | Directive::SubstitutionDefinition(_)
                 | Directive::Unknown { .. }
                 | Directive::Malformed { .. }
-                | Directive::MalformedSubstitutionDefinition { .. } => {}
+                | Directive::RefusedSource { .. } => {}
             }
         }
     };

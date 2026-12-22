@@ -10,6 +10,10 @@
 - Tabs are expanded (8 columns, or an include's `:tab-width:`) before a line is read, so parsers measure expanded columns and never see a tab, except in `rst_prolog`/`rst_epilog`. `ParseCtx::position` tells a column back in the file's characters: never compute a file column by adding to a `Span`'s. Editor code reading raw lines measures indentation with `indent_columns`.
 - A Jinja-rendered source (`jinja = True`) moves lines and columns, so `ParseCtx::position` resolves every position through the `TemplateMap` last; it is not an offset and does not compose.
 
+## Nesting
+
+- Every nested block is read through `parse_blocks`, whose check of `ParseCtx`'s nesting (`nesting.rs`) is the only thing keeping this and every later phase, which recurse over the tree, from overflowing the stack. A tree built without it (a line block's lines) asks `ParseCtx::nesting_left`. A new container joins `CONSTRUCTS` in `crates/worker/tests/integration/nesting_depth.rs`.
+
 ## Directives and roles
 
 - Every directive with a fixed name has a `DirectiveSpec` beside its parser, listed in `directives/spec/registry.rs`'s `DIRECTIVES` with its interpreter; `directives/reader.rs` is the one reader splitting a block into arguments, options and content (ported from docutils). Never split a block by hand. Keep specs syntax-independent: a future MyST front end should produce the same invocation.

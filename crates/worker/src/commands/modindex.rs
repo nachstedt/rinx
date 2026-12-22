@@ -6,6 +6,7 @@ use rinx_index::DomainIndex;
 use rinx_renderer::{self as renderer, config};
 use std::fs;
 
+use super::artifact_json::read_artifact;
 use super::cli_args::flag_value;
 
 /// The page, plus the warning for a site that enabled the index without
@@ -20,8 +21,7 @@ pub(super) fn process_modindex(
     config: &config::SiteConfig,
     template_str: &str,
 ) -> Result<RenderedModindex> {
-    let index: rinx_index::ProjectIndex =
-        serde_json::from_str(index_json).context("Failed to deserialize Project Index")?;
+    let index: rinx_index::ProjectIndex = read_artifact(index_json, "Project Index")?;
     let html = renderer::render_modindex(&index, config, template_str)?;
     // Still written: Bazel declared the page before any document was read, so
     // the action must produce it — but an empty index is almost certainly a

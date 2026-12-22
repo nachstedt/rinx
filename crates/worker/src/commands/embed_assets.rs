@@ -29,6 +29,7 @@ use std::fs;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
+use super::artifact_json::read_artifact;
 use super::cli_args::{flag_groups, flag_value};
 
 /// Where the images a document may embed lie on disk.
@@ -125,7 +126,7 @@ pub(super) fn process_embed_assets(
     ast_json: &str,
     images: &ImageLocations,
 ) -> Result<EmbeddedAssets> {
-    let doc: ast::Document = serde_json::from_str(ast_json).context("Failed to deserialize AST")?;
+    let doc: ast::Document = read_artifact(ast_json, "AST")?;
 
     let mut assets = EmbeddedAssets::new();
     for path in rinx_analyzer::embedded_image_paths(&doc) {

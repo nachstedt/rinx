@@ -16,6 +16,7 @@ use rinx_index::{ProjectIndex, relative_doc_href};
 use rinx_inventory::{EntryType, Inventory, InventoryEntry, write_inventory};
 use rinx_renderer::{MODINDEX_PATH, MODINDEX_TITLE, config};
 
+use super::artifact_json::read_artifact;
 use super::cli_args::flag_value;
 
 /// Sphinx's priority for an entry search should not list (every `std`
@@ -27,8 +28,7 @@ const IMPORTANT: i32 = 0;
 const DEFAULT: i32 = 1;
 
 pub(super) fn process_inventory(index_json: &str, config: &config::SiteConfig) -> Result<Vec<u8>> {
-    let index: ProjectIndex =
-        serde_json::from_str(index_json).context("Failed to deserialize Project Index")?;
+    let index: ProjectIndex = read_artifact(index_json, "Project Index")?;
     Ok(write_inventory(&build_inventory(
         &index,
         &config.project,

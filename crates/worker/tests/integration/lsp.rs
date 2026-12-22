@@ -62,6 +62,28 @@ fn test_lsp_serves_a_session_over_stdio() {
 }
 
 #[test]
+fn test_lsp_survives_a_document_nested_thousands_of_levels_deep() {
+    // Given
+    let mut server = Server::spawn();
+    server.initialize(&json!({}));
+
+    // When
+    let deep = "- ".repeat(5000) + "a\n";
+    server.notify("textDocument/didOpen", did_open(&deep));
+    let opened = server.published();
+    server.request(
+        2,
+        "textDocument/foldingRange",
+        json!({ "textDocument": { "uri": URI } }),
+    );
+    let folded = server.response();
+
+    // Then
+    assert_eq!(codes(&opened), vec!["block.depth-exceeded"]);
+    assert!(folded.response_result.is_ok());
+}
+
+#[test]
 fn test_lsp_underlines_a_mistake_in_an_included_file_in_that_file() {
     // Given a document including a fragment whose third line is broken
     let dir = std::env::temp_dir().join(format!("rinx_lsp_stdio_include_{}", std::process::id()));
