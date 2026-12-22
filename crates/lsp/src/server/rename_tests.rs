@@ -89,11 +89,11 @@ fn applied(workspace: &Workspace, edit: WorkspaceEdit) -> BTreeMap<String, Strin
                 std::cmp::Reverse((edit.range.start.line, edit.range.start.character))
             });
             for edit in edits {
-                assert_eq!(edit.range.start.line, edit.range.end.line, "{edit:?}");
-                let line = &mut lines[edit.range.start.line as usize];
-                let start = edit.range.start.character as usize;
-                let end = edit.range.end.character as usize;
-                line.replace_range(start..end, &edit.new_text);
+                let (first, last) = (edit.range.start.line, edit.range.end.line);
+                let kept_before = &lines[first as usize][..edit.range.start.character as usize];
+                let kept_after = &lines[last as usize][edit.range.end.character as usize..];
+                let line = format!("{kept_before}{}{kept_after}", edit.new_text);
+                lines.splice(first as usize..=last as usize, [line]);
             }
             (name, lines.join("\n") + "\n")
         })
@@ -210,6 +210,28 @@ fn test_rename_rewrites_named_references_and_leaves_one_through_an_alias() {
             "notes.rst",
             ".. _setup guide:\n\nSee `setup guide`_, `setup guide`_ and \
              `the guide <setup guide_>`_.\n\n.. _docs: `setup guide`_\n\nAnd docs_.\n"
+        )])
+    );
+}
+
+#[test]
+fn test_rename_rewrites_a_name_and_an_alias_wrapped_over_lines() {
+    // Given — the label's name, the alias's destination and, below its name,
+    // another alias's wrap onto indented lines
+    let text = ".. _a long\n   name:\n\nSee `a long name`_.\n\n\
+                .. _docs: `a long\n   name`_\n\n.. _more\n   docs:\n   `a long name`_\n";
+    let (workspace, mut state) = server_over("rename_wrapped", &[], text);
+
+    // When — on the second line of the label's name
+    let after = renamed(&workspace, &mut state, 1, 4, "install");
+
+    // Then
+    assert_eq!(
+        after,
+        texts(&[(
+            "notes.rst",
+            ".. _install:\n\nSee `install`_.\n\n\
+             .. _docs: `install`_\n\n.. _more\n   docs:\n   `install`_\n"
         )])
     );
 }
