@@ -51,8 +51,11 @@ pub fn load_entity_templates<'a, E>(
 /// *named* but missing, or that fails to render, is a different matter: that is
 /// a build misconfiguration, so it is reported and the built-in rendering
 /// stands in rather than the page losing the entity.
+///
+/// `anchor` is the entity's anchor id, `None` when the page already holds it.
 pub(super) fn render_with_template(
     entity: &EntityBody,
+    anchor: Option<&str>,
     ctx: &mut RenderCtx<'_>,
 ) -> Option<Result<String, String>> {
     let name = ctx
@@ -66,7 +69,7 @@ pub(super) fn render_with_template(
             entity.type_name
         )));
     };
-    let value = build_context(entity, ctx);
+    let value = build_context(entity, anchor, ctx);
     Some(render_source(&name, source, &value))
 }
 
@@ -96,7 +99,20 @@ fn render_source(name: &str, source: &str, value: &Value) -> Result<String, Stri
 /// `entity.relations` directly, or a `.. entity-update::`'s effect would be
 /// invisible to a custom template exactly as it once was to the built-in box.
 /// See `docs/decisions/019-entity-update.md`.
-fn build_context(entity: &EntityBody, ctx: &mut RenderCtx<'_>) -> Value {
+///
+/// `anchor` always reaches the template as an id nothing else on the page
+/// carries, since a template may write it unconditionally and link to it: when
+/// `anchor` is `None`, the entity's own gets a number after it, as docutils
+/// gives any taken id.
+fn build_context(entity: &EntityBody, anchor: Option<&str>, ctx: &mut RenderCtx<'_>) -> Value {
+    // Before the sections, whose own entities may ask for a number too.
+    let anchor = anchor.map_or_else(
+        || {
+            ctx.id_allocator
+                .allocate(&super::entity_anchor(entity.id.value().as_str()))
+        },
+        str::to_string,
+    );
     let entity_type = ctx.schema.entity_type(&entity.type_name);
 
     let attribute_names: BTreeSet<&str> = entity_type
@@ -170,7 +186,7 @@ fn build_context(entity: &EntityBody, ctx: &mut RenderCtx<'_>) -> Value {
         type => entity.type_name.clone(),
         label => label,
         title => entity.title(),
-        anchor => super::entity_anchor(entity.id.value().as_str()),
+        anchor => anchor,
         content => content,
         sections => sections,
         attributes => attributes,

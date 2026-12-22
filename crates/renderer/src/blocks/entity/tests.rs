@@ -181,10 +181,22 @@ fn render_through(
     schema: &EntitySchema,
     templates: &crate::blocks::EntityTemplates,
 ) -> String {
-    let doc = Document::new(
-        "specs/boot".to_string(),
-        vec![Node::directive(Directive::Entity(Box::new(entity)))],
-    );
+    render_nodes_through(vec![entity_node(entity)], index, schema, templates)
+}
+
+/// `entity` as the directive that declares it.
+fn entity_node(entity: EntityBody) -> Node {
+    Node::directive(Directive::Entity(Box::new(entity)))
+}
+
+/// Renders a whole document with both a schema and a template table supplied.
+fn render_nodes_through(
+    nodes: Vec<Node>,
+    index: &ProjectIndex,
+    schema: &EntitySchema,
+    templates: &crate::blocks::EntityTemplates,
+) -> String {
+    let doc = Document::new("specs/boot".to_string(), nodes);
     crate::render_with_assets(
         &doc,
         index,
@@ -891,6 +903,114 @@ fn test_the_update_history_is_empty_for_an_untouched_entity() {
 
     // Then — empty namespaces, not an undefined `history`
     assert_eq!(html.trim(), "0|0");
+}
+
+/// A template that writes its anchor unconditionally and links to it.
+const PERMALINK_TEMPLATE: &str =
+    "<div id=\"{{ anchor }}\"><a href=\"#{{ anchor }}\"></a>{{ content }}</div>";
+
+/// The `id` of every element in `html`, in the order they are written.
+fn ids(html: &str) -> Vec<&str> {
+    html.split(" id=\"")
+        .skip(1)
+        .filter_map(|rest| rest.split('"').next())
+        .collect()
+}
+
+#[test]
+fn test_a_template_gets_an_anchor_of_its_own_for_an_id_declared_twice() {
+    // Given
+    let nodes = vec![entity_node(requirement()); 3];
+    let templates = one_template(PERMALINK_TEMPLATE);
+
+    // When
+    let html = render_nodes_through(nodes, &index(), &template_schema(), &templates);
+
+    // Then — the first keeps the id links go to, and each permalink reaches
+    // its own element.
+    let expected = ["entity-REQ_001", "entity-REQ_001-1", "entity-REQ_001-2"];
+    assert_eq!(ids(&html), expected, "{html}");
+    for id in expected {
+        assert_eq!(
+            html.matches(&format!("href=\"#{id}\"")).count(),
+            1,
+            "{html}"
+        );
+    }
+}
+
+#[test]
+fn test_a_repeated_entitys_template_anchor_avoids_every_other_id_of_the_page() {
+    // Given — an entity whose own id is the first numbered one.
+    let mut numbered = requirement();
+    numbered.id = EntityId::new("REQ_001-1").unwrap().into();
+    let nodes = vec![
+        entity_node(requirement()),
+        entity_node(requirement()),
+        entity_node(numbered),
+    ];
+    let templates = one_template(PERMALINK_TEMPLATE);
+
+    // When
+    let html = render_nodes_through(nodes, &index(), &template_schema(), &templates);
+
+    // Then
+    assert_eq!(
+        ids(&html),
+        ["entity-REQ_001", "entity-REQ_001-2", "entity-REQ_001-1"],
+        "{html}"
+    );
+}
+
+#[test]
+fn test_an_id_shared_by_a_templated_and_a_built_in_entity_is_written_once() {
+    // Given — `spec` has no template.
+    let mut built_in = requirement();
+    built_in.type_name = "spec".to_string();
+    let templates = one_template(PERMALINK_TEMPLATE);
+
+    for (nodes, expected) in [
+        (
+            vec![entity_node(built_in.clone()), entity_node(requirement())],
+            vec!["entity-REQ_001", "entity-REQ_001-1"],
+        ),
+        (
+            vec![entity_node(requirement()), entity_node(built_in)],
+            vec!["entity-REQ_001"],
+        ),
+    ] {
+        // When
+        let html = render_nodes_through(nodes, &index(), &template_schema(), &templates);
+
+        // Then
+        assert_eq!(ids(&html), expected, "{html}");
+    }
+}
+
+#[test]
+fn test_a_templated_entity_keeps_its_anchor_from_one_nested_in_it() {
+    // Given — the nested entity is rendered before the outer one's template.
+    let mut outer = requirement();
+    outer.sections = vec![EntitySection::content(vec![entity_node(requirement())])];
+    let templates = one_template(PERMALINK_TEMPLATE);
+
+    // When
+    let html = render_through(outer, &index(), &template_schema(), &templates);
+
+    // Then
+    assert_eq!(ids(&html), ["entity-REQ_001", "entity-REQ_001-1"], "{html}");
+}
+
+#[test]
+fn test_an_entity_whose_template_fails_keeps_its_anchor() {
+    // Given
+    let templates = one_template("{{ anchor");
+
+    // When
+    let html = render_through(requirement(), &index(), &template_schema(), &templates);
+
+    // Then
+    assert_eq!(ids(&html), ["entity-REQ_001"], "{html}");
 }
 
 #[test]

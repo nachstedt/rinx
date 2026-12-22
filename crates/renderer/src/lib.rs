@@ -213,8 +213,10 @@ pub(crate) struct RenderCtx<'a> {
     /// sections will not backlink them, a deliberate document-order
     /// limitation of this single left-to-right rendering pass.
     pub contents_backlinks: &'a mut std::collections::HashMap<rinx_ast::SectionId, String>,
-    /// Hands out a self-anchor id to a `.. contents::` with no explicit
-    /// `:name:`, and an id to each of its entries.
+    /// Hands out the ids only the renderer names: a self-anchor to a
+    /// `.. contents::` with no explicit `:name:`, an id to each of its
+    /// entries, and the `anchor` of a templated entity whose own id the page
+    /// already holds.
     ///
     /// Holds every id in `anchors` before rendering starts, so an
     /// auto-generated contents anchor can never collide with one of them —
@@ -222,7 +224,7 @@ pub(crate) struct RenderCtx<'a> {
     /// one per directive, so two un-named `.. contents::` blocks (both
     /// defaulting to the title "Contents") are disambiguated against each
     /// other too, exactly as docutils' single shared id registry would.
-    pub contents_id_allocator: &'a mut rinx_ast::AnchorIdAllocator,
+    pub id_allocator: &'a mut rinx_ast::AnchorIdAllocator,
     /// The explicit target names whose anchor `id` the page already holds —
     /// see [`RenderCtx::claim_target_id`].
     pub target_ids: &'a mut std::collections::BTreeSet<TargetName>,
@@ -360,7 +362,7 @@ pub fn render_with_page_assets(
     let anchors = rinx_ast::DocumentAnchors::of(&doc.nodes);
     let hyperlink_targets =
         hyperlink_target::DocumentHyperlinkTargets::collect(doc, index, &anchors);
-    let mut contents_id_allocator = anchors.allocator();
+    let mut id_allocator = anchors.allocator();
     let numbering = numbering::Numbering::new(doc, index, config);
     let scopes = DocumentScopes::of(&doc.nodes);
     let mut ctx = RenderCtx {
@@ -402,7 +404,7 @@ pub fn render_with_page_assets(
         anchors: &anchors,
         at_top_level: true,
         contents_backlinks: &mut contents_backlinks,
-        contents_id_allocator: &mut contents_id_allocator,
+        id_allocator: &mut id_allocator,
         target_ids: &mut std::collections::BTreeSet::new(),
         anchor_ids: &mut std::collections::BTreeSet::new(),
         scopes: &scopes,

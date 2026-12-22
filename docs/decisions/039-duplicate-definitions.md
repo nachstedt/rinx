@@ -89,7 +89,11 @@ signatures split into junk names, external targets indexed project-wide
   So the warnings, at each later definition under the family's code, come
   from `rinx_analyzer::report_duplicate_definitions`, which `rinx parse` and
   the language server both call with the parse's source map. The index
-  phase warns only about a name several documents claim.
+  phase warns only about a name several documents claim. A later definition
+  renders without the anchor `id`, except that an entity type's template gets
+  a numbered one (`entity-REQ_001-1`, as docutils numbers a taken id): it may
+  write `id="{{ anchor }}"` and links to it unconditionally, so an empty value
+  would leave the page invalid.
 
 ## Alternatives considered
 
