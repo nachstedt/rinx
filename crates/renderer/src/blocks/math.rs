@@ -14,16 +14,10 @@
 use std::fmt::Write as _;
 
 use math_core::MathDisplay;
-use rinx_ast::{Span, TargetName};
+use rinx_ast::{Span, TargetName, equation_anchor_id};
 
 use crate::RenderCtx;
 use crate::math::MathError;
-
-/// Builds the `id` an equation is anchored under, matching Sphinx so an
-/// `:eq:` href is predictable from the label alone.
-pub(crate) fn equation_anchor_id(label: &TargetName) -> String {
-    format!("equation-{}", label.as_str())
-}
 
 /// Joins the parts of a math body into the single LaTeX string the backend is
 /// given, following `sphinx.ext.mathjax`'s `html_visit_displaymath`.
@@ -200,15 +194,6 @@ mod tests {
 
         // Then
         assert_eq!(latex, "");
-    }
-
-    #[test]
-    fn test_equation_anchor_id_matches_sphinx() {
-        // Given
-        let label = TargetName::new("euler");
-
-        // When / Then
-        assert_eq!(equation_anchor_id(&label), "equation-euler");
     }
 
     #[test]

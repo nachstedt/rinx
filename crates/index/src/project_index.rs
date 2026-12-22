@@ -28,7 +28,9 @@ pub struct ProjectIndex {
     #[serde(default)]
     pub target_titles: BTreeMap<TargetName, String>,
     /// The anchor a target renders with, for the targets whose anchor is not
-    /// simply their name — an entity's is `entity-<id>`, in the id's own case.
+    /// simply their name — an entity's is `entity-<id>`, in the id's own case,
+    /// and a label's has a number after it when something else on its page is
+    /// anchored by its name (`rinx_ast::DocumentAnchors`).
     ///
     /// Read through [`Self::target_anchor`], never directly: that is the one
     /// place a `:ref:` link and a written `objects.inv` entry learn where a

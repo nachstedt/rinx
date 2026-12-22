@@ -7,9 +7,13 @@
 //! the `<h2>` the link lands on. If the two derivations ever drifted, every
 //! section link in the site would break silently — the same hazard
 //! [`rinx_scope`] exists to prevent for domain objects.
+//!
+//! Which heading gets which id depends on every other id of its document, so
+//! handing them out is [`crate::DocumentAnchors`]' job; this module holds the
+//! id itself and the [`AnchorIdAllocator`] that keeps ids apart.
 
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use unicode_normalization::UnicodeNormalization;
 
 /// Characters docutils replaces with a two-letter ASCII expansion before
@@ -83,12 +87,18 @@ impl SectionId {
     /// The id docutils would derive from `title` alone, before any
     /// disambiguation against the rest of the document.
     ///
-    /// Prefer [`SectionIdAllocator`] over calling this directly: a bare slug
+    /// Prefer [`AnchorIdAllocator`] over calling this directly: a bare slug
     /// collides with any other heading of the same text, and is empty for a
     /// heading with no alphanumeric characters.
     #[must_use]
     pub fn from_title(title: &str) -> Self {
         Self(section_slug(title))
+    }
+
+    /// `id` as a section's, or `None` when it is not in the normal form of
+    /// one.
+    pub(crate) fn from_normalized(id: &str) -> Option<Self> {
+        Self::is_normalized(id).then(|| Self(id.to_string()))
     }
 
     #[must_use]
@@ -171,153 +181,75 @@ pub fn section_slug(title: &str) -> String {
     leading_trimmed.trim_end_matches('-').to_string()
 }
 
-/// Hands out the ids of one document's headings, in document order.
+/// Hands out the anchor ids of one document so that no two are alike, the
+/// counterpart of docutils' `document.ids` and `document.id_counter`.
 ///
 /// Disambiguation is inherently sequential — the second "Overview" in a file
 /// is what becomes `overview-1` — so it cannot be a pure function of one
-/// heading's text. Both the analyzer's outline pass and the renderer's heading
-/// pass run an allocator over the same document in the same order, which is
-/// what guarantees the id in the index matches the id in the HTML. Do not
-/// "simplify" either side into calling [`SectionId::from_title`] directly:
-/// that silently reintroduces collisions in any document with two headings of
-/// the same name.
-#[derive(Debug, Default)]
-pub struct SectionIdAllocator {
+/// heading's text. One allocator therefore covers a whole document, run by
+/// [`crate::DocumentAnchors::of`] for every phase alike. Do not "simplify" a
+/// caller into using [`SectionId::from_title`] directly: that silently
+/// reintroduces collisions in any document with two headings of the same
+/// name.
+#[derive(Debug, Clone, Default)]
+pub struct AnchorIdAllocator {
     /// Every id handed out so far, so a collision can be detected.
-    used: std::collections::BTreeSet<String>,
+    used: BTreeSet<String>,
     /// Per-prefix counters, mirroring docutils' `document.id_counter`.
     counters: BTreeMap<String, usize>,
 }
 
-impl SectionIdAllocator {
+impl AnchorIdAllocator {
     #[must_use]
     pub fn new() -> Self {
         Self::default()
     }
 
     /// Marks `id` as already handed out, without allocating anything.
-    ///
-    /// For a second allocator covering the same document from a different
-    /// title universe — a `.. contents::` block's own self-anchor, allocated
-    /// separately from [`allocate_section_ids`]'s heading pass — so its ids
-    /// still cannot collide with a heading's, without threading one allocator
-    /// through two unrelated call sites.
-    pub fn seed(&mut self, id: &SectionId) {
-        self.used.insert(id.0.clone());
+    pub fn reserve(&mut self, id: impl Into<String>) {
+        self.used.insert(id.into());
     }
 
     /// The id for the next heading, whose text is `title`.
     ///
     /// A heading whose text yields no usable slug gets `section-1`,
-    /// `section-2`, …; a heading colliding with an earlier one gets its own
-    /// slug plus `-1`, `-2`, …. Both follow docutils' `create_id`.
-    pub fn allocate(&mut self, title: &str) -> SectionId {
-        let base = section_slug(title);
-        if !base.is_empty() && self.used.insert(base.clone()) {
-            return SectionId(base);
-        }
-
-        let prefix = if base.is_empty() {
-            EMPTY_FALLBACK_PREFIX.to_string()
+    /// `section-2`, …; one whose slug is taken gets the slug plus `-1`, `-2`,
+    /// …. Both follow docutils' `set_id`.
+    pub fn allocate_section(&mut self, title: &str) -> SectionId {
+        let slug = section_slug(title);
+        SectionId(if slug.is_empty() {
+            self.allocate_numbered(EMPTY_FALLBACK_PREFIX)
         } else {
-            base
-        };
+            self.allocate(&slug)
+        })
+    }
+
+    /// `id` itself while no other anchor carries it, else `id` plus `-1`,
+    /// `-2`, …, whichever is free first.
+    pub fn allocate(&mut self, id: &str) -> String {
+        if self.used.insert(id.to_string()) {
+            id.to_string()
+        } else {
+            self.allocate_numbered(id)
+        }
+    }
+
+    /// The next free `<prefix>-<n>`, counting from 1 for each prefix.
+    pub fn allocate_numbered(&mut self, prefix: &str) -> String {
+        let counter = self.counters.entry(prefix.to_string()).or_default();
         loop {
-            let counter = self.counters.entry(prefix.clone()).or_default();
             *counter += 1;
             let candidate = format!("{prefix}-{counter}");
             if self.used.insert(candidate.clone()) {
-                return SectionId(candidate);
+                return candidate;
             }
         }
     }
-}
-
-/// The id of every top-level heading in `nodes`, keyed by that heading's
-/// index within `nodes`.
-///
-/// **Both** the analyzer's outline pass and the renderer's heading pass call
-/// this one function rather than each running their own allocator, which is
-/// what makes it impossible for the id recorded in the index to differ from
-/// the id emitted in the HTML. Keying by node index rather than by title is
-/// deliberate: two headings can share a title, and it is exactly that case
-/// where a mismatch would be silent.
-///
-/// Only *top-level* headings are sections. A heading nested inside a
-/// directive body is not one — reStructuredText has no such construct — so it
-/// receives no id and never appears in a document outline.
-#[must_use]
-pub fn allocate_section_ids(nodes: &[crate::Node]) -> BTreeMap<usize, SectionId> {
-    let mut allocator = SectionIdAllocator::new();
-    nodes
-        .iter()
-        .enumerate()
-        .filter_map(|(index, node)| match node {
-            crate::Node::Heading { text, .. } => {
-                let title = crate::inline_plain_text(text);
-                Some((index, allocator.allocate(&title)))
-            }
-            _ => None,
-        })
-        .collect()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{InlineNode, Node};
-
-    fn heading(level: u8, title: &str) -> Node {
-        Node::Heading {
-            level,
-            text: vec![InlineNode::Text(title.to_string())],
-            block: None,
-        }
-    }
-
-    #[test]
-    fn test_allocate_section_ids_keys_by_node_index() {
-        // Given — a paragraph between the headings, so the indices are not
-        // simply 0 and 1.
-        let nodes = vec![
-            heading(1, "Guide"),
-            Node::paragraph(vec![InlineNode::Text("Intro".to_string())]),
-            heading(2, "Getting Started"),
-        ];
-
-        // When
-        let ids = allocate_section_ids(&nodes);
-
-        // Then
-        assert_eq!(ids.len(), 2);
-        assert_eq!(ids[&0].as_str(), "guide");
-        assert_eq!(ids[&2].as_str(), "getting-started");
-    }
-
-    #[test]
-    fn test_allocate_section_ids_disambiguates_repeated_titles() {
-        // Given — the case where a title-keyed map would silently collide.
-        let nodes = vec![heading(2, "Overview"), heading(2, "Overview")];
-
-        // When
-        let ids = allocate_section_ids(&nodes);
-
-        // Then
-        assert_eq!(ids[&0].as_str(), "overview");
-        assert_eq!(ids[&1].as_str(), "overview-1");
-    }
-
-    #[test]
-    fn test_allocate_section_ids_ignores_non_headings() {
-        // Given
-        let nodes = vec![Node::paragraph(vec![InlineNode::Text("Hi".to_string())])];
-
-        // When
-        let ids = allocate_section_ids(&nodes);
-
-        // Then
-        assert!(ids.is_empty());
-    }
 
     #[test]
     fn test_section_slug_lowercases_and_hyphenates() {
@@ -428,10 +360,10 @@ mod tests {
     #[test]
     fn test_allocate_returns_the_plain_slug_for_a_unique_heading() {
         // Given
-        let mut allocator = SectionIdAllocator::new();
+        let mut allocator = AnchorIdAllocator::new();
 
         // When
-        let id = allocator.allocate("Getting Started");
+        let id = allocator.allocate_section("Getting Started");
 
         // Then
         assert_eq!(id.as_str(), "getting-started");
@@ -440,12 +372,12 @@ mod tests {
     #[test]
     fn test_allocate_disambiguates_a_repeated_heading() {
         // Given — two sections legitimately share a name.
-        let mut allocator = SectionIdAllocator::new();
+        let mut allocator = AnchorIdAllocator::new();
 
         // When
-        let first = allocator.allocate("Overview");
-        let second = allocator.allocate("Overview");
-        let third = allocator.allocate("Overview");
+        let first = allocator.allocate_section("Overview");
+        let second = allocator.allocate_section("Overview");
+        let third = allocator.allocate_section("Overview");
 
         // Then
         assert_eq!(first.as_str(), "overview");
@@ -456,11 +388,11 @@ mod tests {
     #[test]
     fn test_allocate_names_a_heading_with_no_usable_text() {
         // Given
-        let mut allocator = SectionIdAllocator::new();
+        let mut allocator = AnchorIdAllocator::new();
 
         // When
-        let first = allocator.allocate("!!!");
-        let second = allocator.allocate("123");
+        let first = allocator.allocate_section("!!!");
+        let second = allocator.allocate_section("123");
 
         // Then
         assert_eq!(first.as_str(), "section-1");
@@ -471,12 +403,12 @@ mod tests {
     fn test_allocate_never_reuses_an_id_taken_by_an_earlier_heading() {
         // Given — the disambiguated form of the second heading is already the
         // plain form of the first.
-        let mut allocator = SectionIdAllocator::new();
+        let mut allocator = AnchorIdAllocator::new();
 
         // When
-        let first = allocator.allocate("Overview 1");
-        let second = allocator.allocate("Overview");
-        let third = allocator.allocate("Overview");
+        let first = allocator.allocate_section("Overview 1");
+        let second = allocator.allocate_section("Overview");
+        let third = allocator.allocate_section("Overview");
 
         // Then
         assert_eq!(first.as_str(), "overview-1");
@@ -486,31 +418,58 @@ mod tests {
     }
 
     #[test]
-    fn test_seed_keeps_a_later_allocation_from_reusing_it() {
-        // Given — a heading id allocated by a different `SectionIdAllocator`.
+    fn test_reserve_keeps_a_later_allocation_from_reusing_it() {
+        // Given — an id something else on the page carries.
         let heading_id = SectionId::from_title("Overview");
-        let mut allocator = SectionIdAllocator::new();
+        let mut allocator = AnchorIdAllocator::new();
 
         // When
-        allocator.seed(&heading_id);
-        let allocated = allocator.allocate("Overview");
+        allocator.reserve(heading_id.as_str());
+        let allocated = allocator.allocate_section("Overview");
 
         // Then
         assert_eq!(allocated.as_str(), "overview-1");
     }
 
     #[test]
-    fn test_seed_does_not_affect_an_unrelated_title() {
+    fn test_reserve_does_not_affect_an_unrelated_title() {
         // Given
         let heading_id = SectionId::from_title("Overview");
-        let mut allocator = SectionIdAllocator::new();
+        let mut allocator = AnchorIdAllocator::new();
 
         // When
-        allocator.seed(&heading_id);
-        let allocated = allocator.allocate("Reference");
+        allocator.reserve(heading_id.as_str());
+        let allocated = allocator.allocate_section("Reference");
 
         // Then
         assert_eq!(allocated.as_str(), "reference");
+    }
+
+    #[test]
+    fn test_allocate_keeps_a_free_id_as_it_is_and_suffixes_a_taken_one() {
+        // Given
+        let mut allocator = AnchorIdAllocator::new();
+
+        // When
+        let ids = ["my label", "my label", "my label"].map(|id| allocator.allocate(id));
+
+        // Then
+        assert_eq!(ids, ["my label", "my label-1", "my label-2"]);
+    }
+
+    #[test]
+    fn test_allocate_numbered_counts_each_prefix_past_ids_already_taken() {
+        // Given
+        let mut allocator = AnchorIdAllocator::new();
+        allocator.reserve("toc-entry-2");
+
+        // When
+        let ids = [(); 2].map(|()| allocator.allocate_numbered("toc-entry"));
+        let other = allocator.allocate_numbered("section");
+
+        // Then
+        assert_eq!(ids, ["toc-entry-1", "toc-entry-3"]);
+        assert_eq!(other, "section-1");
     }
 
     #[test]

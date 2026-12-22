@@ -20,7 +20,7 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{HashedContent, ImageAlign, LengthOrPercentage, TargetName};
+use rinx_ast::{HashedContent, ImageAlign, LengthOrPercentage};
 
 use crate::{DiagramPictures, RenderCtx};
 
@@ -51,7 +51,7 @@ pub(super) struct DiagramFigure<'a> {
     /// `:caption:` — shown under the picture.
     pub caption: Option<&'a str>,
     /// `:name:` — becomes the wrapper's `id`, so a `:ref:` lands on it.
-    pub name: Option<&'a TargetName>,
+    pub id: Option<&'a str>,
     /// `:debug:` — also show the `PlantUML` that was compiled.
     pub debug: bool,
 }
@@ -84,8 +84,8 @@ pub(super) fn render_diagram_figure(
     let classes = html_escape::encode_double_quoted_attribute(&classes);
 
     let _ = write!(html, "<div class=\"{classes}\"");
-    if let Some(name) = figure.name {
-        let id_attr = html_escape::encode_double_quoted_attribute(name.as_str());
+    if let Some(id) = figure.id {
+        let id_attr = html_escape::encode_double_quoted_attribute(id);
         let _ = write!(html, " id=\"{id_attr}\"");
     }
     let _ = writeln!(html, ">");
@@ -198,7 +198,7 @@ mod tests {
             align: None,
             width: None,
             caption: None,
-            name: None,
+            id: None,
             debug: false,
         };
 
@@ -220,7 +220,7 @@ mod tests {
             align: Some(ImageAlign::Center),
             width: None,
             caption: None,
-            name: None,
+            id: None,
             debug: false,
         };
 

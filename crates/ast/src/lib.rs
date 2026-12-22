@@ -34,6 +34,7 @@
 //! share one implementation.
 
 mod admonition_kind;
+mod anchor_naming;
 mod asset_uri;
 mod block_id;
 mod button_link;
@@ -53,6 +54,7 @@ mod diagnostic_subject;
 mod directive;
 mod doctest;
 mod document;
+mod document_anchors;
 mod docutils_pep_number;
 mod docutils_rfc_number;
 mod domain;
@@ -112,6 +114,7 @@ mod version_change_kind;
 mod visit;
 
 pub use admonition_kind::AdmonitionKind;
+pub use anchor_naming::{entity_anchor, entity_of_anchor, equation_anchor_id};
 pub use asset_uri::AssetUri;
 pub use block_id::BlockId;
 pub use button_link::{ButtonFlag, ButtonLink, ButtonTarget, TextAlign};
@@ -133,6 +136,7 @@ pub use doctest::{
     DocTestBlock, DocTestFlag, DocTestFlagName, DocTestGroup, DocTestGroupSelector, DocTestTrim,
 };
 pub use document::Document;
+pub use document_anchors::{DocumentAnchors, allocate_section_ids};
 pub use docutils_pep_number::{DocutilsPepNumber, InvalidDocutilsPepNumber};
 pub use docutils_rfc_number::{DocutilsRfcNumber, InvalidDocutilsRfcNumber};
 pub use domain::Domain;
@@ -192,7 +196,7 @@ pub use registry_target::{
 };
 pub use rinx_inventory::InventoryName;
 pub use script_position::ScriptPosition;
-pub use section_id::{SectionId, SectionIdAllocator, allocate_section_ids, section_slug};
+pub use section_id::{AnchorIdAllocator, SectionId, section_slug};
 pub use sectnum::SectnumOptions;
 pub use source_map::{IgnoredRoleUse, SourceMap};
 pub use spacing::{InvalidSpacing, Spacing, SpacingKind, SpacingValue};

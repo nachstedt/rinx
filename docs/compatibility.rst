@@ -110,6 +110,10 @@ Inline markup
          ``name_`` and ``:ref:`` report ``link.ambiguous-target`` rather than
          link the last one, as Sphinx does for a duplicate label. Only the
          first definition writes its anchor ``id``.
+       - A label or section whose ``id`` would be a glossary term's, an
+         equation's, an entity's or an index entry's gets a number after
+         it, wherever it is written. Sphinx numbers a term written later
+         instead.
    * - Smart typography (``---``, ``--``, ``...``)
      - ✅
      -

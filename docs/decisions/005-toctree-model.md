@@ -96,14 +96,15 @@ heading the link lands on. If they ever disagreed, every section link in the
 site would break silently — and it would break silently, which is the worst
 property a bug can have.
 
-So `ast::allocate_section_ids(nodes)` is the single implementation, keyed by
-node index, and both phases call it. Keying by index rather than by title is
-deliberate: two headings can share a title, and that is exactly the case where a
-mismatch would go unnoticed.
+So `ast::DocumentAnchors::of(nodes)` is the single implementation, keyed by
+node index, and both phases call it. It names a document's labels in the same
+walk, since a section and a label may not share an id either. Keying by index
+rather than by title is deliberate: two headings can share a title, and that is
+exactly the case where a mismatch would go unnoticed.
 
 The derivation itself is a faithful port of docutils' `make_id`, with its
 digraph and stroked-letter tables transcribed rather than re-derived, and its
-`create_id` disambiguation (`overview-1`, `section-1`) reproduced. It lives flat
+`set_id` disambiguation (`overview-1`, `section-1`) reproduced. It lives flat
 beside `object_naming.rs` for the same reason that does: every later phase calls
 it. `rinx_scope` already provides this contract for domain objects; this
 is the same idea for sections.

@@ -1156,6 +1156,36 @@ fn test_analyze_records_an_entity_anchor_for_its_target() {
 }
 
 #[test]
+fn test_analyze_records_the_anchor_of_a_label_a_section_has_the_id_of() {
+    // Given — the section stands first, and another label clashes with nothing
+    let label = |name: &str| Node::Target {
+        name: TargetName::new(name).into(),
+        destination: None,
+        block: None,
+    };
+    let doc = Document::new(
+        "page.rst".to_string(),
+        vec![
+            Node::Heading {
+                level: 1,
+                text: vec![InlineNode::Text("Setup".to_string())],
+                block: None,
+            },
+            label("setup"),
+            Node::paragraph(vec![InlineNode::Text("Text.".to_string())]),
+            label("other"),
+        ],
+    );
+
+    // When
+    let index = analyze(&doc);
+
+    // Then
+    assert_eq!(index.target_anchor(&TargetName::new("setup")), "setup-1");
+    assert_eq!(index.target_anchors.len(), 1);
+}
+
+#[test]
 fn test_analyze_contests_a_label_its_document_defines_twice() {
     // Given
     let doc = Document::new(

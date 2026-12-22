@@ -156,7 +156,7 @@ fn test_href_lands_on_the_anchor_the_renderer_writes() {
 
     // Then
     assert!(
-        href.ends_with(&format!("#{}", rinx_index::entity_anchor("REQ_001"))),
+        href.ends_with(&format!("#{}", rinx_ast::entity_anchor("REQ_001"))),
         "{href}"
     );
 }

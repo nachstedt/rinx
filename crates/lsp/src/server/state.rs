@@ -816,7 +816,7 @@ impl ServerState {
             title: record.display_text(&entity).to_string(),
             destination: Destination::Document {
                 doc_path: record.doc_path.clone(),
-                anchor: Some(rinx_index::entity_anchor(entity.as_str())),
+                anchor: Some(rinx_ast::entity_anchor(entity.as_str())),
             },
             entity: Some(entity.clone()),
             definition: Some(DefinitionKey::Entity(entity)),

@@ -5,7 +5,7 @@
 //! which expands the project-wide document/section graph), this directive
 //! only ever lists the *current* document's own [`OutlineSection`] tree, and
 //! that tree is already sitting in `ctx.index.document_outlines` — built once
-//! by the analyzer from the exact same `allocate_section_ids` call this
+//! by the analyzer from the exact same `DocumentAnchors` this
 //! render pass itself used for heading anchors (see `docs/decisions/005-toctree-model.md`
 //! §3). So no new indexing pass is needed; the only render-time work is
 //! finding the directive's *own* enclosing section for `:local:`, which is a
@@ -70,18 +70,17 @@ fn find_section<'a>(sections: &'a [OutlineSection], id: &SectionId) -> Option<&'
     None
 }
 
-/// This directive's own anchor id: the explicit `:name:` verbatim — matching
-/// `.. toctree::`'s own `:name:`, which is likewise used as-is rather than
-/// slugified (see `render_toctree_directive`) — or, absent one, a slug
-/// derived from `title` through `ctx`'s document-wide allocator, so it can
-/// never collide with a heading id or with another un-named `.. contents::`
-/// in the same document.
+/// This directive's own anchor id: its explicit `:name:`'s — the name
+/// itself rather than a slug of it, as for `.. toctree::`'s own `:name:` (see
+/// `render_toctree_directive`) — or, absent one, a slug derived from `title`
+/// through `ctx`'s document-wide allocator, so it can never collide with any
+/// other id of the page.
 fn resolve_anchor_id(contents: &Contents, title: &str, ctx: &mut RenderCtx<'_>) -> String {
     match ctx.claim_target_id(contents.options.name.as_ref().map(rinx_ast::Named::value)) {
-        Some(name) => name.as_str().to_string(),
+        Some(id) => id.to_string(),
         None => ctx
             .contents_id_allocator
-            .allocate(title)
+            .allocate_section(title)
             .as_str()
             .to_string(),
     }
@@ -97,9 +96,6 @@ struct ContentsWalk<'a> {
     /// This table of contents' own anchor id, the link target for
     /// `:backlinks: top`.
     block_anchor: &'a str,
-    /// How many entries have been written so far, for `toc-entry-N` ids —
-    /// unique within one render, which is all `:backlinks:` needs.
-    next_entry: usize,
 }
 
 /// Writes `sections` as a `<ul>`, recursively.
@@ -142,9 +138,9 @@ fn write_contents_entry(
         ContentsBacklinks::Entry | ContentsBacklinks::Top => {
             // Each entry gets its own anchor id so the heading it points at
             // has something to link back to — docutils' `toc-entry-N`
-            // convention (see `transforms/parts.py::Contents`).
-            walk.next_entry += 1;
-            let entry_id = format!("toc-entry-{}", walk.next_entry);
+            // convention (see `transforms/parts.py::Contents`), counted on
+            // through every `.. contents::` of the page.
+            let entry_id = ctx.contents_id_allocator.allocate_numbered("toc-entry");
             let entry_id_attr = html_escape::encode_double_quoted_attribute(&entry_id);
             let _ = write!(
                 html,
@@ -207,7 +203,7 @@ pub(crate) fn render_contents_directive(
     // back to the whole document, the same as a directive placed before the
     // document's first heading.
     let local_root = if contents.options.local && placement.at_top_level {
-        enclosing_heading_id(placement.nodes, placement.index, ctx.section_ids)
+        enclosing_heading_id(placement.nodes, placement.index, ctx.anchors.sections())
             .and_then(|id| find_section(&outline.sections, &id))
     } else {
         None
@@ -247,7 +243,6 @@ pub(crate) fn render_contents_directive(
         limit: contents.options.depth.map(std::num::NonZeroUsize::get),
         backlinks: contents.options.backlinks,
         block_anchor: &anchor_id,
-        next_entry: 0,
     };
     write_contents_list(html, root_sections, 1, &mut walk, ctx);
 

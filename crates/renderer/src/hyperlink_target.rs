@@ -30,8 +30,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use rinx_ast::{
-    Document, ExplicitTargetKind, LinkDestination, Node, NonEmptyVector, SectionId, TargetName,
-    duplicate_explicit_targets, explicit_targets, inline_plain_text,
+    Document, DocumentAnchors, ExplicitTargetKind, LinkDestination, Node, NonEmptyVector,
+    TargetName, duplicate_explicit_targets, explicit_targets, inline_plain_text,
 };
 use rinx_index::ProjectIndex;
 
@@ -58,13 +58,8 @@ pub(crate) struct DocumentHyperlinkTargets {
 impl DocumentHyperlinkTargets {
     /// The targets of `doc`: its hyperlink targets and embedded references
     /// wherever they are nested, the internal targets `index` records for it,
-    /// and its top-level section titles, anchored at `section_ids` (by node
-    /// index, as [`rinx_ast::allocate_section_ids`] returns them).
-    pub(crate) fn collect(
-        doc: &Document,
-        index: &ProjectIndex,
-        section_ids: &BTreeMap<usize, SectionId>,
-    ) -> Self {
+    /// and its top-level section titles, each at the id `anchors` gives it.
+    pub(crate) fn collect(doc: &Document, index: &ProjectIndex, anchors: &DocumentAnchors) -> Self {
         let mut explicit = written_link_targets(doc);
         for (name, doc_path) in &index.targets {
             if *doc_path == doc.path {
@@ -79,7 +74,7 @@ impl DocumentHyperlinkTargets {
         // is still this document's own, which is all a `name_` asks for.
         for (name, claimants) in &index.ambiguous_definitions.targets {
             if claimants.contains(&doc.path) {
-                let anchor = format!("#{}", contested_target_anchor(index, name));
+                let anchor = format!("#{}", contested_target_anchor(index, anchors, name));
                 explicit
                     .entry(name.clone())
                     .or_default()
@@ -88,7 +83,7 @@ impl DocumentHyperlinkTargets {
         }
 
         let mut implicit: BTreeMap<TargetName, BTreeSet<LinkDestination>> = BTreeMap::new();
-        for (node_index, id) in section_ids {
+        for (node_index, id) in anchors.sections() {
             if let Some(Node::Heading { text, .. }) = doc.nodes.get(*node_index) {
                 implicit
                     .entry(TargetName::new(&inline_plain_text(text)))
@@ -214,16 +209,21 @@ pub(crate) fn alias_chain(
 }
 
 /// The anchor of a contested target, whose recorded anchor the merge dropped
-/// with it: an entity's own `entity-<id>`, else the name.
-fn contested_target_anchor(index: &ProjectIndex, name: &TargetName) -> String {
+/// with it: an entity's own `entity-<id>`, else the id `anchors` gives the
+/// document's own label.
+fn contested_target_anchor(
+    index: &ProjectIndex,
+    anchors: &DocumentAnchors,
+    name: &TargetName,
+) -> String {
     index
         .ambiguous_definitions
         .entities
         .keys()
         .find(|id| TargetName::new(id.as_str()) == *name)
         .map_or_else(
-            || name.as_str().to_string(),
-            |id| rinx_index::entity_anchor(id.as_str()),
+            || anchors.target(name).to_string(),
+            |id| rinx_ast::entity_anchor(id.as_str()),
         )
 }
 
@@ -238,7 +238,7 @@ fn only(destinations: &BTreeSet<LinkDestination>) -> Option<&LinkDestination> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{Directive, HyperlinkTarget, InlineNode, ListItem, allocate_section_ids};
+    use rinx_ast::{Directive, HyperlinkTarget, InlineNode, ListItem};
 
     fn external(name: &str, uri: &str) -> Node {
         Node::Target {
@@ -346,8 +346,7 @@ mod tests {
     /// `index`.
     fn collect(nodes: Vec<Node>, index: &ProjectIndex) -> DocumentHyperlinkTargets {
         let doc = Document::new("page.rst".to_string(), nodes);
-        let section_ids = allocate_section_ids(&doc.nodes);
-        DocumentHyperlinkTargets::collect(&doc, index, &section_ids)
+        DocumentHyperlinkTargets::collect(&doc, index, &DocumentAnchors::of(&doc.nodes))
     }
 
     fn href(targets: &DocumentHyperlinkTargets, name: &str) -> Option<String> {
@@ -386,6 +385,23 @@ mod tests {
                 documents: vec!["page.rst".to_string()]
             }
         );
+    }
+
+    #[test]
+    fn test_href_leads_to_the_anchor_a_contested_label_has_on_its_page() {
+        // Given — another document defines the label too, so the index holds
+        // no anchor for it, and a section here has its plain id.
+        let mut index = ProjectIndex::default();
+        index.ambiguous_definitions.targets.insert(
+            TargetName::new("setup"),
+            BTreeSet::from(["other.rst".to_string(), "page.rst".to_string()]),
+        );
+
+        // When
+        let targets = collect(vec![heading("Setup"), label("setup")], &index);
+
+        // Then
+        assert_eq!(href(&targets, "setup").as_deref(), Some("#setup-1"));
     }
 
     #[test]

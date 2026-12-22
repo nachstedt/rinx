@@ -194,11 +194,10 @@ pub(crate) struct RenderCtx<'a> {
     /// `:force:` from the `.. highlight::` in force, which suppresses the
     /// highlighting diagnostics for every block inheriting it.
     pub highlight_force: bool,
-    /// The `id` of each top-level heading, keyed by its index in the
-    /// document's node list, from [`rinx_ast::allocate_section_ids`].
-    /// The analyzer builds its document outline from that same function, so a
-    /// section link in the navigation and the anchor it lands on cannot drift.
-    pub section_ids: &'a std::collections::BTreeMap<usize, rinx_ast::SectionId>,
+    /// The `id` each top-level heading, label and `:name:` of the document
+    /// carries. The analyzer fills the index from the same answer, so a link
+    /// in the navigation or a `:ref:` and the anchor it lands on cannot drift.
+    pub anchors: &'a rinx_ast::DocumentAnchors,
     /// Whether the node list being rendered is the document's own top level.
     /// Only there is a heading a *section* with an id; a heading nested in a
     /// directive body is not one. `render_nodes` clears this for the duration
@@ -215,15 +214,15 @@ pub(crate) struct RenderCtx<'a> {
     /// limitation of this single left-to-right rendering pass.
     pub contents_backlinks: &'a mut std::collections::HashMap<rinx_ast::SectionId, String>,
     /// Hands out a self-anchor id to a `.. contents::` with no explicit
-    /// `:name:`.
+    /// `:name:`, and an id to each of its entries.
     ///
-    /// Seeded from every id in `section_ids` before rendering starts, so an
-    /// auto-generated contents anchor can never collide with a heading's —
+    /// Holds every id in `anchors` before rendering starts, so an
+    /// auto-generated contents anchor can never collide with one of them —
     /// and kept as one allocator for the whole document, rather than a fresh
     /// one per directive, so two un-named `.. contents::` blocks (both
     /// defaulting to the title "Contents") are disambiguated against each
     /// other too, exactly as docutils' single shared id registry would.
-    pub contents_id_allocator: &'a mut rinx_ast::SectionIdAllocator,
+    pub contents_id_allocator: &'a mut rinx_ast::AnchorIdAllocator,
     /// The explicit target names whose anchor `id` the page already holds —
     /// see [`RenderCtx::claim_target_id`].
     pub target_ids: &'a mut std::collections::BTreeSet<TargetName>,
@@ -239,17 +238,19 @@ pub(crate) struct RenderCtx<'a> {
     pub scopes: &'a DocumentScopes<'a>,
 }
 
-impl RenderCtx<'_> {
-    /// `name`, when no anchor of the page carries it as its `id` yet — and
-    /// from now on one does. `None` for a name an earlier label or `:name:`
-    /// already anchored: a name the document defines twice is reported
-    /// where it is parsed, and an `id` written twice would leave the page
-    /// invalid and a fragment link landing on whichever the browser picks.
-    pub(crate) fn claim_target_id<'n>(
-        &mut self,
-        name: Option<&'n TargetName>,
-    ) -> Option<&'n TargetName> {
-        name.filter(|name| self.target_ids.insert((*name).clone()))
+impl<'a> RenderCtx<'a> {
+    /// The `id` the anchor of the label or `:name:` `name` carries, when the
+    /// page does not hold it yet — and from now on it does. `None` for a name
+    /// an earlier label or `:name:` already anchored: a name the document
+    /// defines twice is reported where it is parsed, and an `id` written twice
+    /// would leave the page invalid and a fragment link landing on whichever
+    /// the browser picks.
+    pub(crate) fn claim_target_id<'n>(&mut self, name: Option<&'n TargetName>) -> Option<&'n str>
+    where
+        'a: 'n,
+    {
+        let name = name.filter(|name| self.target_ids.insert((*name).clone()))?;
+        Some(self.anchors.target(name))
     }
 
     /// Whether no glossary term, equation, domain object or entity of the
@@ -356,13 +357,10 @@ pub fn render_with_page_assets(
     let mut entity_template_errors = Vec::new();
     let math = MathRenderer::new();
     let highlighter = Highlighter::new();
-    let section_ids = rinx_ast::allocate_section_ids(&doc.nodes);
+    let anchors = rinx_ast::DocumentAnchors::of(&doc.nodes);
     let hyperlink_targets =
-        hyperlink_target::DocumentHyperlinkTargets::collect(doc, index, &section_ids);
-    let mut contents_id_allocator = rinx_ast::SectionIdAllocator::new();
-    for id in section_ids.values() {
-        contents_id_allocator.seed(id);
-    }
+        hyperlink_target::DocumentHyperlinkTargets::collect(doc, index, &anchors);
+    let mut contents_id_allocator = anchors.allocator();
     let numbering = numbering::Numbering::new(doc, index, config);
     let scopes = DocumentScopes::of(&doc.nodes);
     let mut ctx = RenderCtx {
@@ -401,7 +399,7 @@ pub fn render_with_page_assets(
         rfc_base_url: &config.rfc_base_url,
         linenothreshold: None,
         highlight_force: false,
-        section_ids: &section_ids,
+        anchors: &anchors,
         at_top_level: true,
         contents_backlinks: &mut contents_backlinks,
         contents_id_allocator: &mut contents_id_allocator,

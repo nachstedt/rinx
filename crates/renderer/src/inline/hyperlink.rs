@@ -104,8 +104,8 @@ mod tests {
         index: &ProjectIndex,
     ) -> (String, Vec<BrokenLink>) {
         let doc = Document::new("page.rst".to_string(), nodes);
-        let section_ids = rinx_ast::allocate_section_ids(&doc.nodes);
-        let document_targets = DocumentHyperlinkTargets::collect(&doc, index, &section_ids);
+        let anchors = rinx_ast::DocumentAnchors::of(&doc.nodes);
+        let document_targets = DocumentHyperlinkTargets::collect(&doc, index, &anchors);
         let mut html = String::new();
         let mut broken_links = Vec::new();
         render_inline_hyperlink(

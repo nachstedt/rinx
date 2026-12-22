@@ -19,10 +19,10 @@
 use std::collections::BTreeMap;
 
 use minijinja::Value;
-use rinx_ast::EntityId;
+use rinx_ast::{EntityId, entity_anchor};
 use rinx_entity::EntitySchema;
 use rinx_filter::{FieldName, FieldValue, FilterSubject};
-use rinx_index::{EntityRecord, EntitySubject, ProjectIndex, entity_anchor, relative_doc_href};
+use rinx_index::{EntityRecord, EntitySubject, ProjectIndex, relative_doc_href};
 
 /// One entity's fields, resolved once and owned.
 ///

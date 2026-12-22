@@ -45,7 +45,7 @@ pub(in crate::blocks) fn render_entity_pie(
             caption: pie.caption.as_deref(),
             align: pie.align,
             classes: &pie.classes,
-            name: ctx.claim_target_id(pie.name.as_ref().map(Named::value)),
+            id: ctx.claim_target_id(pie.name.as_ref().map(Named::value)),
             width: pie.rendered_width(),
         },
         &svg,

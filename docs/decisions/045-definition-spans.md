@@ -44,7 +44,7 @@ therefore exists under exactly the key the index names the definition by:
 scope qualification, an option's several names and `:no-index:` included,
 with no second copy of those rules. The key is `rinx_index::DefinitionKey`:
 `Label`, `Term`, `Object(type, name)`, `Equation`, `Entity` or
-`Section(id)`, the last by the id `allocate_section_ids` gives, as the outline
+`Section(id)`, the last by the id `DocumentAnchors` gives, as the outline
 and the renderer's headings do.
 
 `analyze_with_sites` returns the result, `DefinitionSites`, beside the index

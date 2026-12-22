@@ -198,7 +198,7 @@ pub(super) fn label_reference_target(
 /// The entity a label anchored at `anchor` in `target_doc` is, when it is
 /// one: the index holds an entity of that id, declared in that document.
 fn entity_at(index: &ProjectIndex, anchor: &str, target_doc: &str) -> Option<EntityId> {
-    let id = EntityId::new(rinx_index::entity_of_anchor(anchor)?).ok()?;
+    let id = EntityId::new(rinx_ast::entity_of_anchor(anchor)?).ok()?;
     index
         .entities
         .get(&id)

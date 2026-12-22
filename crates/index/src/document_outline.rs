@@ -33,7 +33,7 @@ pub struct OutlineSection {
     /// The heading's plain text, with inline markup already flattened.
     pub title: String,
     /// The anchor the heading renders with, from the same
-    /// `rinx_ast::allocate_section_ids` call the renderer uses — so a
+    /// `rinx_ast::DocumentAnchors` the renderer uses — so a
     /// link built from this can never miss the heading it points at.
     pub id: SectionId,
     pub children: Vec<Self>,

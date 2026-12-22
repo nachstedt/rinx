@@ -11,7 +11,7 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{EntityBody, EntityId, EntitySection};
+use rinx_ast::{EntityBody, EntityId, EntitySection, entity_anchor};
 use rinx_index::{EntityFields, OwnFields, ShownLinks};
 
 use crate::RenderCtx;
@@ -72,14 +72,6 @@ fn mark_if_conflicting(value: &str, conflict: bool) -> String {
         escaped.into_owned()
     }
 }
-
-/// The anchor an entity is linked by.
-///
-/// Re-exported from `rinx_index` rather than defined here: a
-/// templated diagram's generated node links have to land on exactly this
-/// anchor, and that text is built by a phase that cannot depend on the
-/// renderer.
-pub(crate) use rinx_index::entity_anchor;
 
 mod template;
 
