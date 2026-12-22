@@ -10,17 +10,15 @@
 //! All six are variants of one enum because [`Self::css_class`] treats them
 //! identically — docutils' own HTML writer emits `align-<value>` for any of
 //! the six and leaves the stylesheet to interpret `align-top` as a
-//! `vertical-align`, not a float. What differs by context is which names
-//! [`Self::parse`] (block context: horizontal only) versus [`Self::parse_any`]
-//! (substitution context: all six) will accept — see [`is_vertical_name`] for
-//! how a caller in the block context tells an author *why* a vertical name
-//! was refused rather than just listing the three it does accept.
+//! `vertical-align`, not a float. What differs by context is which names are
+//! valid: [`ImageAlign::parse`] reads the horizontal three of a block, and
+//! [`ImageAlign::parse_vertical`] the vertical three of a substitution.
 use std::fmt;
 
 use serde::{Deserialize, Serialize};
 
 /// The alignment an `.. image::`/`.. figure::` (horizontal) or a
-/// substitution-definition image (all six) may carry.
+/// substitution-definition image (vertical) may carry.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum ImageAlign {
     Left,
@@ -43,16 +41,6 @@ impl ImageAlign {
     /// docutils' own declaration order.
     pub const VERTICAL: &'static [Self] = &[Self::Top, Self::Middle, Self::Bottom];
 
-    /// Every alignment docutils names, horizontal first.
-    pub const ALL: &'static [Self] = &[
-        Self::Left,
-        Self::Center,
-        Self::Right,
-        Self::Top,
-        Self::Middle,
-        Self::Bottom,
-    ];
-
     /// The name this alignment is written as, which is also the suffix of the
     /// `align-*` CSS class docutils' HTML writer emits for it.
     #[must_use]
@@ -67,29 +55,22 @@ impl ImageAlign {
         }
     }
 
-    /// Whether this is one of the three vertical alignments.
-    #[must_use]
-    pub const fn is_vertical(self) -> bool {
-        matches!(self, Self::Top | Self::Middle | Self::Bottom)
-    }
-
     /// Reads an `:align:` value for a block-level image, ignoring case and
     /// surrounding whitespace.
     ///
-    /// Returns `None` for anything else — including the three vertical names,
-    /// which [`is_vertical_name`] separates out for the caller's diagnostic.
-    /// Use [`Self::parse_any`] for an image inside a substitution definition,
-    /// where the vertical three are valid too.
+    /// Returns `None` for anything else, the three vertical names included:
+    /// [`Self::parse_vertical`] reads those.
     #[must_use]
     pub fn parse(raw: &str) -> Option<Self> {
         Self::parse_from(raw, Self::HORIZONTAL)
     }
 
     /// Reads an `:align:` value for an image inside a substitution
-    /// definition, where all six alignments are valid.
+    /// definition, where only the vertical three are valid, ignoring case and
+    /// surrounding whitespace.
     #[must_use]
-    pub fn parse_any(raw: &str) -> Option<Self> {
-        Self::parse_from(raw, Self::ALL)
+    pub fn parse_vertical(raw: &str) -> Option<Self> {
+        Self::parse_from(raw, Self::VERTICAL)
     }
 
     fn parse_from(raw: &str, candidates: &[Self]) -> Option<Self> {
@@ -111,19 +92,6 @@ impl fmt::Display for ImageAlign {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         formatter.write_str(self.as_str())
     }
-}
-
-/// Whether `raw` names one of docutils' three *vertical* alignments.
-///
-/// Used by the block-level `:align:` parser to explain *why* a vertical name
-/// was refused — it is a real docutils rule, not a typo — rather than just
-/// listing the three horizontal ones and leaving the author to guess.
-#[must_use]
-pub fn is_vertical_name(raw: &str) -> bool {
-    matches!(
-        raw.trim().to_lowercase().as_str(),
-        "top" | "middle" | "bottom"
-    )
 }
 
 #[cfg(test)]
@@ -181,24 +149,13 @@ mod tests {
     }
 
     #[test]
-    fn test_parse_any_reads_every_horizontal_alignment() {
-        for align in ImageAlign::HORIZONTAL {
-            // Given / When
-            let parsed = ImageAlign::parse_any(align.as_str());
-
-            // Then
-            assert_eq!(parsed, Some(*align));
-        }
-    }
-
-    #[test]
-    fn test_parse_any_reads_every_vertical_alignment() {
+    fn test_parse_vertical_reads_every_vertical_alignment() {
         for align in ImageAlign::VERTICAL {
             // Given — only valid inside a substitution definition
             let raw = align.as_str();
 
             // When
-            let parsed = ImageAlign::parse_any(raw);
+            let parsed = ImageAlign::parse_vertical(raw);
 
             // Then
             assert_eq!(parsed, Some(*align));
@@ -206,24 +163,32 @@ mod tests {
     }
 
     #[test]
-    fn test_parse_any_ignores_case_and_whitespace() {
+    fn test_parse_vertical_ignores_case_and_whitespace() {
         // Given
         let raw = "  Top  ";
 
         // When
-        let parsed = ImageAlign::parse_any(raw);
+        let parsed = ImageAlign::parse_vertical(raw);
 
         // Then
         assert_eq!(parsed, Some(ImageAlign::Top));
     }
 
     #[test]
-    fn test_parse_any_rejects_an_unknown_name() {
+    fn test_parse_vertical_rejects_a_horizontal_alignment() {
+        for align in ImageAlign::HORIZONTAL {
+            // Given / When / Then
+            assert_eq!(ImageAlign::parse_vertical(align.as_str()), None);
+        }
+    }
+
+    #[test]
+    fn test_parse_vertical_rejects_an_unknown_name() {
         // Given
         let raw = "sideways";
 
         // When
-        let parsed = ImageAlign::parse_any(raw);
+        let parsed = ImageAlign::parse_vertical(raw);
 
         // Then
         assert_eq!(parsed, None);
@@ -251,43 +216,6 @@ mod tests {
 
         // Then
         assert_eq!(class, "align-top");
-    }
-
-    #[test]
-    fn test_is_vertical_recognizes_all_three() {
-        for align in ImageAlign::VERTICAL {
-            // Given / When / Then
-            assert!(align.is_vertical(), "{align} should be vertical");
-        }
-    }
-
-    #[test]
-    fn test_is_vertical_rejects_a_horizontal_alignment() {
-        // Given / When / Then
-        assert!(!ImageAlign::Left.is_vertical());
-    }
-
-    #[test]
-    fn test_is_vertical_name_recognizes_all_three() {
-        for raw in ["top", "middle", "bottom"] {
-            // Given / When / Then
-            assert!(is_vertical_name(raw), "{raw} should be vertical");
-        }
-    }
-
-    #[test]
-    fn test_is_vertical_name_ignores_case_and_whitespace() {
-        // Given
-        let raw = " Top ";
-
-        // When / Then
-        assert!(is_vertical_name(raw));
-    }
-
-    #[test]
-    fn test_is_vertical_name_rejects_a_horizontal_alignment() {
-        // Given / When / Then
-        assert!(!is_vertical_name("left"));
     }
 
     #[test]

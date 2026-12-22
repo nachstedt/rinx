@@ -39,13 +39,15 @@ Unicode characters
 
 ``unicode`` decodes decimal numbers, hexadecimal numbers (prefixed by
 ``0x``, ``x``, ``\x``, ``U+``, ``u`` or ``\u``), or XML-style hexadecimal
-character entities, into the literal characters they name. Anything from a
-literal ``" .. "`` onward is a comment, not part of the codes.
+character entities, into the literal characters they name. Any other text stays
+as it is, and the spaces in between are dropped. Anything from a literal
+``" .. "`` onward is a comment, not part of the codes.
 
-Copyright |copy| 2024. This project is a trademark |tm|.
+Copyright |copy| 2024 by |BogusMegaCorp (TM)|. This project is a trademark |tm|.
 
 .. |copy| unicode:: 0xA9 .. copyright sign
 .. |tm| unicode:: U+2122
+.. |BogusMegaCorp (TM)| unicode:: BogusMegaCorp U+2122
 
 ``:ltrim:`` and ``:rtrim:`` (or ``:trim:`` for both) strip whitespace from the
 text immediately surrounding a reference at its point of use — handy for a
@@ -63,10 +65,10 @@ Inline images
 --------------
 
 ``image`` makes a picture part of running text rather than a block of its
-own. Every option ``.. image::`` takes applies here too, with two narrowings
-in the other direction: the three *vertical* alignments (``top``, ``middle``,
-``bottom``) are additionally accepted, since an inline image has a text
-baseline to align to, but ``:name:`` is refused — a substitution may be
+own. Every option ``.. image::`` takes applies here too, with two exceptions:
+``:align:`` takes the three *vertical* alignments (``top``, ``middle``,
+``bottom``) in place of the horizontal ones, since an inline image has a text
+baseline to align to, and ``:name:`` is refused — a substitution may be
 referenced more than once, while a name must be unique.
 
 |logo| — the rinx logo, inline with this text.

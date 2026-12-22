@@ -1079,6 +1079,9 @@ Document structure
        - A definition with only a blank out of place (``.. |a|replace:: x``) or
          with several paragraphs is reported as ``substitution.malformed``, as
          in docutils, but still defines the name.
+       - A ``unicode`` code naming no character and an image's horizontal
+         ``:align:`` are reported, as in docutils, but the name is still
+         defined.
        - A substitution reference that is also a hyperlink reference
          (``|name|_``, ``|name|__``) is shown as text.
    * - Footnotes and citations

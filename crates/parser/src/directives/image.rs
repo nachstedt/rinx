@@ -15,5 +15,5 @@ pub(super) use figure::{FIGURE_SPEC, interpret_figure};
 pub(super) use image_directive::{IMAGE_SPEC, image_uri, interpret_image, report_option_conflicts};
 // Reused by `super::substitution` to parse a `.. |name| image::` definition
 // with the same option vocabulary, its `:align:` taking the vertical values
-// too and its `:name:` refused.
+// and its `:name:` refused.
 pub(super) use options::{SubstitutionImageOption, parse_substitution_image_options};

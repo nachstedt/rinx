@@ -54,8 +54,8 @@ pub enum SubstitutionKind {
     /// character entities, already decoded into the literal text they name.
     Unicode { text: String, trim: TrimSides },
     /// `.. |name| image:: uri` — an inline image. Reuses [`ImageOptions`]
-    /// verbatim; the substitution-only narrowings (`:name:` refused, the
-    /// three vertical `:align:` values additionally accepted) are enforced by
+    /// verbatim; the substitution-only narrowings (`:name:` refused, and
+    /// `:align:` taking the three vertical values alone) are enforced by
     /// the parser before one of these is ever constructed, not by this type.
     Image(Box<ImageOptions>),
 }

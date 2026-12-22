@@ -687,7 +687,7 @@ mod tests {
         let OptionValue::Choice(choices) = align.value else {
             panic!("a choice");
         };
-        assert!(choices().contains(&"top"));
+        assert_eq!(choices(), ["top", "middle", "bottom"]);
     }
 
     #[test]

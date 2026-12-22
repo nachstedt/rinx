@@ -361,11 +361,8 @@ fn test_completion_lists_a_choice_option_s_values() {
         (1, 11),
     );
 
-    // Then — a substitution's image may align to the text baseline too
-    assert_eq!(
-        labels,
-        ["left", "center", "right", "top", "middle", "bottom"]
-    );
+    // Then — a substitution's image aligns to the text around it
+    assert_eq!(labels, ["top", "middle", "bottom"]);
 }
 
 #[test]
@@ -518,7 +515,7 @@ fn test_a_typed_space_completes_an_option_s_value() {
     let labels: Vec<String> = list(&response)
         .map(|list| shown(&list).into_iter().map(|(label, _)| label).collect())
         .unwrap_or_default();
-    assert!(labels.iter().any(|label| label == "center"), "{labels:?}");
+    assert!(labels.iter().any(|label| label == "middle"), "{labels:?}");
 }
 
 #[test]
@@ -843,7 +840,7 @@ fn test_completion_reads_names_in_any_letter_case() {
     // Then — `:alt:` is written already
     assert!(options.iter().any(|label| label == "align"), "{options:?}");
     assert!(!options.iter().any(|label| label == "alt"), "{options:?}");
-    assert!(values.iter().any(|label| label == "left"), "{values:?}");
+    assert!(values.iter().any(|label| label == "top"), "{values:?}");
     assert!(
         documents.iter().any(|label| label.contains("guide")),
         "{documents:?}"
