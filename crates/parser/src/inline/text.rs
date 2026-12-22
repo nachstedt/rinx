@@ -8,7 +8,7 @@ use rinx_ast::{Domain, InlineNode};
 use super::anchored::{AnchoredPatterns, Opening};
 use super::dispatch::handle_inline_match;
 use super::escapes::{EscapedText, unescape, unescape_keeping_backslashes};
-use super::interpreted::{handle_interpreted_text, prefix_role_trailer, refused};
+use super::interpreted::{handle_interpreted_text, is_prefix_role, prefix_role_trailer, refused};
 use super::markup::{Closes, InlineMarkup, find_inline_markup, inline_markup_at};
 use super::punctuation::may_open_markup_at;
 use super::regexes::scan_patterns;
@@ -153,6 +153,10 @@ impl<'p> Finders<'p> {
                 all_matches.push((start, end, Candidate::Role(kind)));
             }
         }
+        // A backquote read as opening bare text is a role's, once the scan
+        // resumed right at the role: `x_:a.b:` before it.
+        self.markup
+            .forget_if(|start| is_prefix_role(text, from, start));
         let found = self.markup.find(
             from,
             || inline_markup_at(text, from, from, &self.closes),

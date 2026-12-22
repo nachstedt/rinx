@@ -136,8 +136,12 @@ pub(super) fn read_start_string(
 }
 
 /// The start-string `rest` begins with and its length in bytes, or `None`
-/// when it begins with none. Longest first, as docutils' pattern tries them.
+/// when it begins with none. Longest first, as docutils' pattern tries them;
+/// a `|` right before another is none, so the `||` of `a ||b` is text.
 fn start_string_at(rest: &str) -> Option<(StartString, usize)> {
+    if rest.starts_with("||") {
+        return None;
+    }
     [
         ("``", StartString::Literal),
         ("`", StartString::Interpreted),
@@ -314,8 +318,14 @@ pub(super) fn try_match_inline(
     close_positions: &[usize],
 ) -> Option<(usize, String)> {
     let search_pos = opening_search_start(text, from, start_pos, marker_len)?;
-    let idx = close_positions.partition_point(|&p| p < search_pos);
+    let after_start = start_pos + marker_len;
+    let idx = close_positions.partition_point(|&p| p < after_start);
+    // As in docutils, an end-string right after the start-string closes
+    // nothing, and no later one is looked for: `****.**` is unclosed.
     let &abs_end_pos = close_positions.get(idx)?;
+    if abs_end_pos < search_pos {
+        return None;
+    }
     let content = text[start_pos + marker_len..abs_end_pos].to_string();
 
     Some((abs_end_pos + marker_len, content))

@@ -169,6 +169,13 @@ pub(super) fn follows_prefix_role(text: &str, from: usize, position: usize) -> b
     prefix_role_start(&seen[..position - from]).is_some_and(|start| may_open_markup_at(seen, start))
 }
 
+/// Whether the text from `from` up to the backquote at `position` is a whole
+/// ``:name:`` role: one only a scan that resumed at `from` sees, when what
+/// precedes it is glued to it. Never one when the scan is past `position`.
+pub(super) fn is_prefix_role(text: &str, from: usize, position: usize) -> bool {
+    text.get(from..position).and_then(prefix_role_start) == Some(0)
+}
+
 /// A role whose trailer the scan refused, as the source text it is shown as.
 pub(super) fn refused(source: &str, refusal: RoleRefusal) -> InlineNode {
     InlineNode::RefusedRole {
@@ -550,6 +557,16 @@ mod tests {
         // right before the role; cut off, if it resumed inside it
         assert!(follows_prefix_role("x:ab:`", 1, 5));
         assert!(!follows_prefix_role(":ab:`", 1, 4));
+    }
+
+    #[test]
+    fn test_is_prefix_role_needs_the_role_to_fill_the_text() {
+        // Given / When / Then
+        assert!(is_prefix_role("x_:a.b:`", 2, 7));
+        assert!(!is_prefix_role("x_ :a.b:`", 2, 8));
+        assert!(!is_prefix_role("x_:a.b `", 2, 7));
+        assert!(!is_prefix_role("x_`", 2, 2));
+        assert!(!is_prefix_role(":a:`x`", 6, 3));
     }
 
     #[test]

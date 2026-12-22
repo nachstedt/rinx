@@ -308,3 +308,56 @@ fn test_parse_keeps_a_substitution_reference_with_a_link_as_text() {
         "{inlines:?}"
     );
 }
+
+#[test]
+fn test_parse_reads_a_role_prefix_right_after_a_reference_as_one_anywhere() {
+    // Given — a role with no text, and one whose name is no role's here,
+    // after a space and right after a reference
+    for (role, reported) in [
+        (":title:`", vec![DiagnosticCode::InterpretedUnclosed]),
+        (":a.b:`y`", vec![]),
+    ] {
+        for before in ["x_ ", "x_"] {
+            let input = format!("{before}{role}");
+
+            // When
+            let (inlines, diagnostics) = parse_with_diagnostics(&input);
+
+            // Then
+            let codes: Vec<_> = diagnostics.iter().map(|(code, _, _)| *code).collect();
+            assert_eq!(codes, reported, "{input}");
+            assert!(
+                inlines[1..]
+                    .iter()
+                    .all(|node| matches!(node, InlineNode::Text(_))),
+                "{input}: {inlines:?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn test_parse_reads_a_doubled_bar_as_text() {
+    // Given — docutils' substitution start-string is a `|` no other follows
+    for input in ["a ||b", "a (||) b", "a ||b|| c", "||"] {
+        // When
+        let (inlines, diagnostics) = parse_with_diagnostics(input);
+
+        // Then
+        assert_eq!(inlines, vec![text(input)], "{input}");
+        assert!(diagnostics.is_empty(), "{input}: {diagnostics:?}");
+    }
+}
+
+#[test]
+fn test_parse_reports_a_start_string_an_end_string_follows_at_once() {
+    // Given — docutils takes the first end-string, which closes nothing
+    let (inlines, diagnostics) = parse_with_diagnostics("a ****.** b");
+
+    // Then
+    assert_eq!(inlines[..2], [text("a "), text("**")]);
+    assert_eq!(
+        diagnostics.first(),
+        Some(&(DiagnosticCode::StrongUnclosed, 3, 5))
+    );
+}

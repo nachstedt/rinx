@@ -113,8 +113,9 @@ Inline markup
      - ✅
      -
    * - Inline-markup recognition rules (start/end-string context)
-     - ✅
-     -
+     - 🔶
+     - A role before its text (``:role:`text```) and a phrase reference end at
+       the next backquote, whatever stands around it.
    * - Backslash escapes
      - ✅
      -

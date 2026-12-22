@@ -8,7 +8,8 @@
 //! parse in quadratic time. What a finder found beyond the position the scan
 //! resumed at still stands, since every position after that one has the same
 //! text before it. Only a construct right at that position, which is now a
-//! text start, may be new.
+//! text start, may be new, and interpreted text after a role written there
+//! may read differently (see [`Ahead::forget_if`]).
 
 /// One finder's earliest find at or after the position the scan last asked
 /// about, as its start and end byte offsets and what it found.
@@ -22,6 +23,19 @@ impl<T: Clone> Ahead<T> {
         Self {
             asked: None,
             found: None,
+        }
+    }
+
+    /// Forgets the find still ahead when `outdated` says so of its start, so
+    /// the next question searches again: for a finder that reads more of what
+    /// precedes a construct than the character before it.
+    pub(super) fn forget_if(&mut self, outdated: impl FnOnce(usize) -> bool) {
+        if self
+            .found
+            .as_ref()
+            .is_some_and(|(start, _, _)| outdated(*start))
+        {
+            *self = Self::new();
         }
     }
 
@@ -122,6 +136,23 @@ mod tests {
         // Then
         assert_eq!(at_start, Some((8, 9, 'y')));
         assert_eq!(past, Some((10, 11, 'z')));
+    }
+
+    #[test]
+    fn test_forget_if_searches_again_only_for_an_outdated_find() {
+        // Given
+        let mut ahead = Ahead::new();
+        ahead.find(0, || None, || Some((4, 6, 'x')));
+
+        // When
+        ahead.forget_if(|start| start != 4);
+        let kept = ahead.find(2, || None, || panic!("searched again"));
+        ahead.forget_if(|start| start == 4);
+        let found = ahead.find(3, || panic!("not asked"), || Some((4, 7, 'y')));
+
+        // Then
+        assert_eq!(kept, Some((4, 6, 'x')));
+        assert_eq!(found, Some((4, 7, 'y')));
     }
 
     #[test]
