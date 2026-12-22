@@ -8,6 +8,16 @@ rinx worker binary and propagates them via RinxInfo.
 load("//:providers.bzl", "RinxInfo")
 load("//rules:lsp_manifest.bzl", "lsp_file", "lsp_label")
 
+def _relocated_image_args(image):
+    """The `embed_assets` arguments locating an image, if it needs any.
+
+    A document names an image by its `short_path`. A source file lies there
+    in the sandbox, but a generated one lies below `bazel-out/`.
+    """
+    if image.path == image.short_path:
+        return None
+    return ["--image", image.short_path, image.path]
+
 def _rinx_library_impl(ctx):
     worker = ctx.executable._worker
 
@@ -173,6 +183,7 @@ def _rinx_library_impl(ctx):
         args_embeds.add("embed_assets")
         args_embeds.add("--input", ast_out.path)
         args_embeds.add("--output", embeds_out.path)
+        args_embeds.add_all(ctx.files.images, map_each = _relocated_image_args)
 
         ctx.actions.run(
             executable = worker,

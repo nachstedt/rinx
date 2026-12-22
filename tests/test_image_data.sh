@@ -10,6 +10,9 @@
 # `validate_assets` action, as a typed `image.undeclared` — also for a
 # `:loading: embed` image, whose per-document `embed_assets` action skips what
 # was never declared rather than failing first with an untyped error.
+#
+# An image a rule generates is declared, bundled and embedded alike, although
+# it lies below `bazel-out/` rather than at the path the document names.
 
 set -euo pipefail
 
@@ -34,6 +37,18 @@ else
     echo "ERROR: Valid build failed unexpectedly."
     exit 1
 fi
+
+echo "=== Testing a generated image is embedded ==="
+PAGE=$($BAZEL cquery --output=files //examples:site 2>/dev/null | grep '/examples/images\.html$')
+# The genrule copies `data/logo.svg`, so its bytes are the expected ones.
+EXPECTED="data:image/svg+xml;base64,$(base64 < examples/data/logo.svg | tr -d '\n')"
+img=$(grep -o '<img [^>]*alt="The logo, copied by a genrule and embedded"[^>]*>' "$PAGE" || true)
+if ! grep -qF "src=\"$EXPECTED\"" <<< "$img"; then
+    echo "ERROR: $PAGE does not embed data/generated_logo.svg:"
+    echo "$img"
+    exit 1
+fi
+echo "SUCCESS: The generated image's bytes are in the page."
 
 echo "=== Testing undeclared images ==="
 cp "$BUILD_FILE" "$BUILD_FILE.bak"

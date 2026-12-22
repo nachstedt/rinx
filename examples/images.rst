@@ -183,3 +183,10 @@ named by its path in the workspace, as if it lay beside its source.
 .. image:: data/generated_logo.svg
    :alt: The logo, copied by a genrule
    :width: 60px
+
+It can be embedded like any other, too.
+
+.. image:: data/generated_logo.svg
+   :alt: The logo, copied by a genrule and embedded
+   :width: 60px
+   :loading: embed
