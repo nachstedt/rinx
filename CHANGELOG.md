@@ -51,6 +51,10 @@ incompatible ways.
   `.. include::` has both `:literal:` and `:code:`. The message names the option
   that is ignored. It replaces `literalinclude.lineno-match-unusable` for
   `:lineno-match:` with `:diff:`.
+- `glossary.no-blank-line`, `glossary.separated-terms` and
+  `glossary.definition-without-term` warn about a misformatted
+  `.. glossary::`, as Sphinx does, and `glossary.dropped-markup` about a
+  directive or target between its entries, which Sphinx drops without a word.
 
 ### Changed
 
@@ -79,6 +83,8 @@ incompatible ways.
   `` :term:`big term` `` finds `*big* term`, whose anchor is `term-big-term`. An
   index key (`term : key`) is no longer shown as part of the term. An anonymous
   reference in a `:sorted:` glossary takes its own target.
+- A comment between the entries of a `.. glossary::` is no longer shown as a
+  term, and a `.. noqa:` there covers the entry below it.
 - Blocks nested several hundred levels deep no longer crash `rinx parse` or the
   language server, nor does a long chain of substitutions. Blocks past 32
   levels are reported as `block.depth-exceeded` and shown as written, and

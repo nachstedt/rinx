@@ -13,14 +13,11 @@ use crate::nesting::MAX_NESTING;
 use crate::syntax_recorder::SyntaxRecorder;
 use crate::tab_expansion::{TabWidth, expand_tabs};
 use crate::vertical_whitespace::vertical_whitespace_as_spaces;
-use rinx_ast::{
-    BlockKind, Diagnostic, DiagnosticCode, Directive, Document, Node, Span, SuppressionCodes,
-    SuppressionSite,
-};
+use rinx_ast::{BlockKind, Diagnostic, DiagnosticCode, Directive, Document, Node, Span};
 
 use super::block_quote::try_parse_block_quote;
 use super::bullet_list::try_parse_bullet_list;
-use super::comment::{parse_noqa_comment, try_parse_comment};
+use super::comment::try_parse_comment;
 use super::definition_list::try_parse_definition_list;
 use super::docinfo::read_document_metadata;
 use super::doctest_block::try_parse_doctest_block;
@@ -30,6 +27,7 @@ use super::indented_block::report_missing_blank_line;
 use super::line_block::try_parse_line_block;
 use super::option_list::try_parse_option_list;
 use super::paragraph::parse_paragraph;
+use super::pending_noqa::PendingNoqa;
 use super::simple_table::try_parse_simple_table;
 use super::splice::parse_spliced;
 use super::table::try_parse_grid_table;
@@ -231,13 +229,7 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
         &mut diagnostics,
         &whole_ctx,
     ) {
-        resolve_block_suppressions(
-            &mut Vec::new(),
-            &mut diagnostics,
-            &whole_ctx,
-            first,
-            consumed,
-        );
+        PendingNoqa::default().resolve(first, consumed, &mut diagnostics, &whole_ctx);
         nodes.extend(shown);
         start = first + consumed;
     }
@@ -325,12 +317,7 @@ pub(crate) fn parse_blocks(
     };
     let mut nodes = Vec::new();
     let mut i = 0;
-    // `.. noqa:` comments seen since the last block. They accumulate rather
-    // than replace one another so that two written in a row both apply, and
-    // they survive the blank-line skip below — a suppression is nearly always
-    // separated from its block by one. Each keeps its line, which an editor
-    // adds a further code to.
-    let mut pending_noqa: Vec<(SuppressionCodes, Option<Span>)> = Vec::new();
+    let mut pending_noqa = PendingNoqa::default();
 
     while i < lines.len() {
         let line = lines[i].trim_end();
@@ -343,18 +330,7 @@ pub(crate) fn parse_blocks(
         // Read before the comment parser below, which consumes the line and
         // discards its text. A `.. noqa:` is still a comment and still renders
         // to nothing; only its payload is taken first.
-        if let Some(noqa) = parse_noqa_comment(line) {
-            for unknown in &noqa.unknown {
-                diagnostics.push(Diagnostic::at(
-                    DiagnosticCode::NoqaUnknownCode,
-                    format!(
-                        "'{unknown}' is not a diagnostic code, so this `.. noqa:` suppresses nothing"
-                    ),
-                    ctx.line_span(i, lines[i]),
-                ));
-            }
-            pending_noqa.push((noqa.codes, ctx.line_span(i, line)));
-        }
+        pending_noqa.read(line, i, diagnostics, ctx);
 
         // A comment is the one construct that does *not* consume the pending
         // suppressions: whatever sits between a `.. noqa:` and its block —
@@ -381,7 +357,7 @@ pub(crate) fn parse_blocks(
         }
         let end = i + consumed;
         report_explicit_markup_end(lines, i..end, end - 1, diagnostics, ctx);
-        resolve_block_suppressions(&mut pending_noqa, diagnostics, ctx, i, consumed);
+        pending_noqa.resolve(i, consumed, diagnostics, ctx);
         record_block_syntax(&new_nodes, lines, i, consumed, ctx);
         record_block_lines(&mut new_nodes, lines, i, consumed, ctx);
         nodes.extend(new_nodes);
@@ -524,43 +500,6 @@ fn try_parse_construct(
         return Some(single(found));
     }
     try_parse_doctest_block(lines, i).map(single)
-}
-
-/// Resolves every pending `.. noqa:` onto the block just parsed, which spans
-/// `consumed` lines from `start`, and records the block as one a `.. noqa:`
-/// written before it would cover.
-///
-/// This is where the scope rule lives: a suppression applies to the *next*
-/// block, so it is only turned into a line range once that block's extent is
-/// known. Because `parse_blocks` recurses, a `.. noqa:` written inside a
-/// directive body or a list item resolves against that nested block, and one
-/// written before a container covers everything nested in it. Both the
-/// suppressions and the recorded site go through
-/// [`SuppressionSite::suppression`], so a comment an editor writes where the
-/// site says covers what the parser reads it as covering.
-fn resolve_block_suppressions(
-    pending: &mut Vec<(SuppressionCodes, Option<Span>)>,
-    diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
-    start: usize,
-    consumed: usize,
-) {
-    // A block with no source position cannot be suppressed by line, so the
-    // pending comments are dropped rather than pinned to an invented range.
-    let Some(block) = ctx.lines_span(start, start + consumed.saturating_sub(1), "") else {
-        pending.clear();
-        return;
-    };
-    let comment = pending
-        .iter()
-        .rev()
-        .find(|(codes, _)| matches!(codes, SuppressionCodes::Only(_)))
-        .and_then(|(_, line)| *line);
-    let site = SuppressionSite { block, comment };
-    ctx.record_suppression_site(site);
-    for (codes, _) in pending.drain(..) {
-        diagnostics.suppress(site.suppression(codes));
-    }
 }
 
 /// The span of the `consumed` lines from `first`, up to the last one that is
