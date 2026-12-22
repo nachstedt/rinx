@@ -2387,6 +2387,10 @@ heuristic with a warning.</p>
 without the blank after its <code>::</code> or with too many before it, are
 read as that directive; docutils silently reads them as comments.</p>
 </li>
+<li><p>A name that differs from a directive's only in blanks, punctuation or
+case, as in <code>.. code block:: python</code>, is reported as
+<code>directive.unknown</code> and shown rather than read as a comment.</p>
+</li>
 </ul>
 </td>
 </tr>
