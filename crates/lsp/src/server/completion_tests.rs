@@ -663,7 +663,12 @@ fn test_completion_names_an_option_of_the_ambient_program_alone() {
     let text = ".. program:: tool\n\n.. option:: -v\n\n   Verbose.\n\nSee :option:`\n";
 
     // When
-    let shown = targets_at("complete_option", &[("index.rst", "")], text, (6, 13));
+    let shown = targets_at(
+        "complete_option_target",
+        &[("index.rst", "")],
+        text,
+        (6, 13),
+    );
 
     // Then
     assert_eq!(shown, [("-v".to_string(), Some("tool.-v".to_string()))]);

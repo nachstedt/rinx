@@ -58,6 +58,10 @@ incompatible ways.
 
 ### Fixed
 
+- An indented block after an empty comment (`..` followed by a blank line) is
+  shown as the block quote it is, as in docutils, rather than dropped as the
+  comment's text. In a figure's body, the text directly below a bare `..` is a
+  comment and no longer shown as legend.
 - An indented line directly below a paragraph's second or later line ends the
   paragraph, as in docutils: it is read as a block quote, with any list or
   directive in it, or as the literal block a `::` introduces. It used to be
