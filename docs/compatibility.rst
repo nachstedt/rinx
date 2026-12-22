@@ -37,6 +37,8 @@ Heading adornments
      - ✅ ℹ️
      - - An underline shorter than four characters silently degrades to
          text; docutils reports it at info level.
+       - A title directly below paragraph text is text, as in docutils, but
+         reported.
    * - Overlined headings (``===`` above **and** below the text)
      - ✅ ℹ️
      - - An underline that differs from its overline is reported and still

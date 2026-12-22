@@ -1,17 +1,22 @@
 //! Paragraphs: the text every line that opens no other construct lands in, and
 //! where it ends. Ported from docutils' `Text.text`.
 
-use crate::context::ParseCtx;
+use crate::context::{ParseCtx, SectionTitles};
 use crate::diagnostics::Diagnostics;
-use crate::headings::{detect_adornment, is_long_adornment};
+use crate::headings::{
+    MalformedOverline, detect_adornment, find_malformed_overline, find_title_in_text,
+    is_long_adornment,
+};
 use crate::inline::{SourceMap, parse_inline_text_mapped};
 use rinx_ast::{BlockKind, CodeLanguage, Diagnostic, DiagnosticCode, Node, Span};
 
+use super::block_marker::is_never_a_term;
 use super::dispatch::written_extent;
 use super::field_marker::split_field_marker;
 use super::indented_block::report_missing_blank_line;
 use super::literal_block::{collect_literal_block_body, paragraph_before_literal_marker};
 use super::simple_table::is_simple_table_top;
+use super::table::is_grid_table_top;
 use super::target::opens_target;
 
 /// Parses the paragraph starting at `lines[i]`, and the literal block its
@@ -63,11 +68,13 @@ pub(super) fn parse_paragraph(
             break;
         }
 
-        // Peek at next line to ensure we don't consume a heading's text line or overline
-        if current_pos_line < lines.len() && detect_adornment(lines, current_pos_line).is_some() {
+        if starts_block_below_refused(lines, i, current_pos_line)
+            && detect_adornment(lines, current_pos_line).is_some()
+        {
             break;
         }
     }
+    report_title_in_text(lines, i, current_pos_line, diagnostics, ctx);
 
     if let Some(kept) = paragraph_before_literal_marker(&paragraph_text) {
         let lit_start = current_pos_line;
@@ -134,6 +141,70 @@ fn may_hold_indented_line(lines: &[&str], start: usize, at: usize) -> bool {
         || (at == start + 1 && is_long_adornment(first))
 }
 
+/// Whether docutils starts a new block at `lines[at]`, although no blank line
+/// ends the text from `lines[start]` on, because that text is no paragraph
+/// but a block shown as one: a field, whose list is not supported and ends at
+/// the first unindented line, or an overline without a title or underline.
+fn starts_block_below_refused(lines: &[&str], start: usize, at: usize) -> bool {
+    if split_field_marker(lines[start].trim_end()).is_some() {
+        let above = lines[at - 1];
+        return above.starts_with([' ', '\t']) || split_field_marker(above.trim_end()).is_some();
+    }
+    find_malformed_overline(lines, start)
+        .is_some_and(|malformed| at == start + malformed.line_count())
+}
+
+/// Whether `line` could be the first line of a section title, were it the
+/// first of its block: an overline, or text no marker makes another block of.
+fn may_open_title(line: &str) -> bool {
+    is_long_adornment(line) || !(is_never_a_term(line) || split_field_marker(line).is_some())
+}
+
+/// Reports the first section title written inside the paragraph of
+/// `lines[start..end]`. docutils reads it as text without a word, since only a
+/// block's first line can be a title, but its author most likely forgot the
+/// blank line above it.
+///
+/// Only the first one: the blank line it asks for makes titles of the others
+/// as well. A refused table or overline, shown as a paragraph, has been
+/// reported already.
+fn report_title_in_text(
+    lines: &[&str],
+    start: usize,
+    end: usize,
+    diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
+) {
+    let first = lines[start].trim_end();
+    if is_simple_table_top(first) || is_grid_table_top(first) {
+        return;
+    }
+    let refused = find_malformed_overline(lines, start).map_or(1, MalformedOverline::line_count);
+    let Some(title) = (start + refused..end)
+        .filter(|at| may_open_title(lines[*at].trim_end()))
+        .find_map(|at| find_title_in_text(lines, at))
+        // A title directly below the last line starts a block of its own.
+        .filter(|title| *title < end)
+    else {
+        return;
+    };
+    let message = match ctx.section_titles() {
+        SectionTitles::Allowed => {
+            "this looks like a section title, but is read as part of the paragraph directly \
+             above it; put a blank line before it"
+        }
+        SectionTitles::Forbidden => {
+            "this looks like a section title, but is read as part of the paragraph directly \
+             above it; a section title may only stand at the top level of a document or section"
+        }
+    };
+    diagnostics.push(Diagnostic::at(
+        DiagnosticCode::HeadingNoBlankLine,
+        message,
+        ctx.line_span(title, lines[title].trim_end()),
+    ));
+}
+
 /// Reports the paragraph that ends above `lines[indented]` because that line
 /// is indented, as docutils' `Text.text` does.
 ///
@@ -194,6 +265,59 @@ mod tests {
         for text in ["Text", "+---+---+", ":func:`f`"] {
             assert!(!below_first(text) && !below_second(text), "for {text:?}");
         }
+    }
+
+    #[test]
+    fn test_starts_block_below_refused_only_where_docutils_starts_one() {
+        // Given
+        let field = ["T", ":a: x", ":b: y", "    z", "c", "d"];
+        let untitled = ["====", "a", "b", "c"];
+        let adjacent = ["====", "----", "a", "b"];
+        let starts = |lines: &[&str], start: usize| -> Vec<usize> {
+            (start + 1..lines.len())
+                .filter(|at| starts_block_below_refused(lines, start, *at))
+                .collect()
+        };
+
+        // When / Then
+        assert_eq!(starts(&field, 1), [2, 3, 4]);
+        assert_eq!(starts(&untitled, 0), [3]);
+        assert_eq!(starts(&adjacent, 0), [2]);
+        assert!(starts(&["a", "b", "c"], 0).is_empty());
+    }
+
+    #[test]
+    fn test_may_open_title_only_for_an_overline_or_plain_text() {
+        // Given / When / Then
+        for line in ["====", "Title", "1. Title", "---"] {
+            assert!(may_open_title(line), "for {line:?}");
+        }
+        for line in ["- a", "| a", ".. a", ":a: b", "===  ==="] {
+            assert!(!may_open_title(line), "for {line:?}");
+        }
+    }
+
+    #[test]
+    fn test_report_title_in_text_leaves_the_first_line_and_refused_tables_alone() {
+        // Given
+        let reports = |lines: &[&str]| {
+            let mut diagnostics = Diagnostics::default();
+            report_title_in_text(
+                lines,
+                0,
+                lines.len(),
+                &mut diagnostics,
+                &ParseCtx::default(),
+            );
+            diagnostics.len()
+        };
+
+        // When / Then
+        assert_eq!(reports(&["a", "b", "====", "c", "----"]), 1);
+        assert_eq!(reports(&["b", "====", "c"]), 0);
+        assert_eq!(reports(&["====", "----", "b", "----"]), 1);
+        assert_eq!(reports(&["===  ===", "b", "===="]), 0);
+        assert_eq!(reports(&["+---+---+", "b", "===="]), 0);
     }
 
     #[test]

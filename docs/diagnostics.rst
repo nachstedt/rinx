@@ -262,6 +262,13 @@ A section title where none may stand: inside a block quote, list, table or
 directive body — docutils' "Unexpected section title". The title is still a
 heading, but sets no level for the document's own.
 
+heading.no-blank-line
+~~~~~~~~~~~~~~~~~~~~~
+
+A section title directly below the text of a paragraph, with no blank line in
+between. The lines are read as part of the paragraph, as in docutils, which
+does not report it.
+
 transition
 ----------
 

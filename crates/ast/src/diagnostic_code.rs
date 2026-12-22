@@ -199,6 +199,10 @@ diagnostic_codes! {
     /// table or directive body — docutils' "Unexpected section title". The
     /// title is still a heading, but sets no level for the document's own.
     HeadingUnexpected => "heading.unexpected",
+    /// A section title directly below the text of a paragraph, with no blank
+    /// line in between. The lines are read as part of the paragraph, as in
+    /// docutils, which does not report it.
+    HeadingNoBlankLine => "heading.no-blank-line",
 
     // --- Transitions -------------------------------------------------------
     /// A transition (horizontal rule) as the document's first element, which
