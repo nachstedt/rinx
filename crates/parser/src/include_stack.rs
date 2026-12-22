@@ -5,7 +5,7 @@
 //! another part of itself, or of a file that includes it. The parts written in
 //! a set of files are finitely many, so this alone ends every recursion, but
 //! only after trying them in every order. That is what the depth limit and
-//! [`crate::include_budget`] are for.
+//! [`crate::expansion_budget`] are for.
 
 use crate::directives::Clip;
 

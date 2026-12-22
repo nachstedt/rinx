@@ -19,13 +19,11 @@ csv = "1"
 octicons-pack = { version = "19.33", default-features = false }
 regex = "1.10"
 serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 toml = "1.1"
 unicode-general-category = "1.1"
 unicode-normalization = "0.1"
 unicode-width = "0.2"
-
-[dev-dependencies]
-serde_json = "1"
 
 [lints]
 workspace = true

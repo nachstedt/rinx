@@ -17,7 +17,16 @@
 //! descends into (see its own module doc comment), and it mutates rather
 //! than merely visiting.
 
+#[cfg(test)]
+mod limit_tests;
+#[cfg(test)]
+mod resolution_tests;
+#[cfg(test)]
+mod test_support;
+
 use std::collections::{HashMap, HashSet};
+use std::io;
+use std::rc::Rc;
 
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Directive, InlineNode, Node, Span, SubstitutionKind, TrimSides,
@@ -26,6 +35,7 @@ use rinx_ast::{
 
 use crate::diagnostics::Diagnostics;
 use crate::directives::normalized_substitution_name;
+use crate::expansion_budget::ExpansionBudget;
 use crate::nesting::MAX_NESTING;
 
 use rinx_ast::for_each_inline_list_mut;
@@ -128,37 +138,90 @@ fn rtrim_start_of(node: &mut InlineNode) {
     }
 }
 
+/// What a definition contributes at each of its references: its content with
+/// every reference inside it already replaced.
+struct Expansion {
+    nodes: Vec<InlineNode>,
+    /// What one use counts for, see [`serialized_size`].
+    size: usize,
+}
+
+impl Expansion {
+    fn new(nodes: Vec<InlineNode>) -> Self {
+        let size = serialized_size(&nodes);
+        Self { nodes, size }
+    }
+}
+
+/// How many bytes `nodes` take in the `.ast` file. Counting text alone would
+/// let empty nodes, or an image's options, repeat without limit.
+fn serialized_size(nodes: &[InlineNode]) -> usize {
+    struct ByteCounter(usize);
+
+    impl io::Write for ByteCounter {
+        fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+            self.0 += bytes.len();
+            Ok(bytes.len())
+        }
+
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+
+    let mut counter = ByteCounter(0);
+    match serde_json::to_writer(&mut counter, nodes) {
+        Ok(()) => counter.0,
+        // Content that cannot be stored fits no budget.
+        Err(_) => usize::MAX,
+    }
+}
+
+/// How far resolving a document's references has come.
+#[derive(Default)]
+struct Progress {
+    /// The definitions resolved so far.
+    expansions: HashMap<String, Rc<Expansion>>,
+    /// Every definition currently being resolved somewhere up the call stack;
+    /// a name already in it means a definition was reached while resolving
+    /// itself — directly or through a chain of other `replace` substitutions,
+    /// the only kind whose content can itself hold a reference.
+    visiting: HashSet<String>,
+    /// What the uses replaced so far have added, those inside definitions
+    /// included: their results are kept too.
+    budget: ExpansionBudget,
+}
+
+/// A reference that is not replaced, as it was written.
+fn reference_as_text(name: &str) -> InlineNode {
+    InlineNode::Text(format!("|{name}|"))
+}
+
 /// The content a resolved substitution definition contributes at its point
-/// of reference, memoized and cycle-checked so a `replace` chain referencing
+/// of reference, or `None` for one reported and not replaced; memoized and cycle-checked so a `replace` chain referencing
 /// itself degrades instead of recursing forever, and one longer than
 /// [`MAX_NESTING`] instead of overflowing the stack.
-///
-/// `visiting` names every definition currently being resolved somewhere up
-/// the call stack; a name already in it means this call was reached while
-/// resolving itself — directly or through a chain of other `replace`
-/// substitutions, the only kind whose content can itself hold a reference.
 fn resolve_definition(
     exact_name: &str,
     defs: &Definitions,
-    cache: &mut HashMap<String, Vec<InlineNode>>,
-    visiting: &mut HashSet<String>,
+    progress: &mut Progress,
     diagnostics: &mut Diagnostics,
     ref_span: Option<Span>,
-) -> Vec<InlineNode> {
-    if let Some(cached) = cache.get(exact_name) {
-        return cached.clone();
+) -> Option<Rc<Expansion>> {
+    if let Some(expansion) = progress.expansions.get(exact_name) {
+        return Some(Rc::clone(expansion));
     }
-    if !visiting.insert(exact_name.to_string()) {
+    if !progress.visiting.insert(exact_name.to_string()) {
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::SubstitutionCircularReference,
             format!("substitution '{exact_name}' directly or indirectly refers to itself"),
             ref_span,
         ));
-        return vec![InlineNode::Text(format!("|{exact_name}|"))];
+        return None;
     }
 
-    if visiting.len() > MAX_NESTING {
-        visiting.remove(exact_name);
+    if progress.visiting.len() > MAX_NESTING {
+        progress.visiting.remove(exact_name);
         diagnostics.push(Diagnostic::at(
             DiagnosticCode::SubstitutionDepthExceeded,
             format!(
@@ -167,24 +230,27 @@ fn resolve_definition(
             ),
             ref_span,
         ));
-        return vec![InlineNode::Text(format!("|{exact_name}|"))];
+        return None;
     }
 
-    let result = match defs
+    let nodes = match defs
         .exact
         .get(exact_name)
         .expect("resolve_definition is only ever called with a name just looked up")
     {
         SubstitutionKind::Replace(nodes) => {
-            resolve_inline_nodes(nodes, defs, cache, visiting, diagnostics)
+            resolve_inline_nodes(nodes, defs, progress, diagnostics)
         }
         SubstitutionKind::Unicode { text, .. } => vec![InlineNode::Text(text.clone())],
         SubstitutionKind::Image(options) => vec![InlineNode::InlineImage(options.clone())],
     };
 
-    visiting.remove(exact_name);
-    cache.insert(exact_name.to_string(), result.clone());
-    result
+    progress.visiting.remove(exact_name);
+    let expansion = Rc::new(Expansion::new(nodes));
+    progress
+        .expansions
+        .insert(exact_name.to_string(), Rc::clone(&expansion));
+    Some(expansion)
 }
 
 /// Resolves every [`InlineNode::SubstitutionReference`] in `nodes`, splicing
@@ -200,8 +266,7 @@ fn resolve_definition(
 fn resolve_inline_nodes(
     nodes: &[InlineNode],
     defs: &Definitions,
-    cache: &mut HashMap<String, Vec<InlineNode>>,
-    visiting: &mut HashSet<String>,
+    progress: &mut Progress,
     diagnostics: &mut Diagnostics,
 ) -> Vec<InlineNode> {
     let mut out: Vec<InlineNode> = Vec::with_capacity(nodes.len());
@@ -226,17 +291,33 @@ fn resolve_inline_nodes(
                 format!("no substitution definition found for '|{name}|'"),
                 *span,
             ));
-            out.push(InlineNode::Text(format!("|{name}|")));
+            out.push(reference_as_text(name));
             continue;
         };
-        let exact_name = exact_name.to_string();
 
-        if trim_sides_of(defs, &exact_name).ltrim {
+        let Some(expansion) = resolve_definition(exact_name, defs, progress, diagnostics, *span)
+        else {
+            out.push(reference_as_text(exact_name));
+            continue;
+        };
+        if !progress.budget.spend(expansion.size) {
+            diagnostics.push(Diagnostic::at(
+                DiagnosticCode::SubstitutionTotalExceeded,
+                format!(
+                    "substitutions add up to too much content; '{exact_name}' was not replaced"
+                ),
+                *span,
+            ));
+            out.push(reference_as_text(exact_name));
+            continue;
+        }
+
+        let trim = trim_sides_of(defs, exact_name);
+        if trim.ltrim {
             ltrim_end_of(&mut out);
         }
-        let resolved = resolve_definition(&exact_name, defs, cache, visiting, diagnostics, *span);
-        out.extend(resolved);
-        pending_rtrim = trim_sides_of(defs, &exact_name).rtrim;
+        out.extend(expansion.nodes.iter().cloned());
+        pending_rtrim = trim.rtrim;
     }
 
     out
@@ -247,465 +328,8 @@ fn resolve_inline_nodes(
 /// the whole document is known.
 pub(super) fn resolve_substitutions(nodes: &mut [Node], diagnostics: &mut Diagnostics) {
     let defs = collect_definitions(nodes, diagnostics);
-    let mut cache: HashMap<String, Vec<InlineNode>> = HashMap::new();
-    let mut visiting: HashSet<String> = HashSet::new();
+    let mut progress = Progress::default();
     for_each_inline_list_mut(nodes, &mut |list| {
-        *list = resolve_inline_nodes(list, &defs, &mut cache, &mut visiting, diagnostics);
+        *list = resolve_inline_nodes(list, &defs, &mut progress, diagnostics);
     });
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use rinx_ast::{AssetUri, ImageOptions, SubstitutionDefinition};
-
-    fn replace_def(name: &str, content: Vec<InlineNode>) -> Node {
-        Node::directive(Directive::SubstitutionDefinition(SubstitutionDefinition {
-            name: name.to_string(),
-            kind: SubstitutionKind::Replace(content),
-            span: None,
-        }))
-    }
-
-    fn unicode_def(name: &str, text: &str, trim: TrimSides) -> Node {
-        Node::directive(Directive::SubstitutionDefinition(SubstitutionDefinition {
-            name: name.to_string(),
-            kind: SubstitutionKind::Unicode {
-                text: text.to_string(),
-                trim,
-            },
-            span: None,
-        }))
-    }
-
-    fn reference(name: &str) -> InlineNode {
-        InlineNode::SubstitutionReference {
-            name: name.to_string(),
-            span: None,
-        }
-    }
-
-    #[test]
-    fn test_resolves_a_reference_written_before_its_definition() {
-        // Given — the common real-world shape: the definition lives near the
-        // bottom of the document, the reference is used throughout it.
-        let mut nodes = vec![
-            Node::paragraph(vec![reference("release")]),
-            replace_def("release", vec![InlineNode::Text("3.13.0".to_string())]),
-        ];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then
-        assert_eq!(
-            nodes[0],
-            Node::paragraph(vec![InlineNode::Text("3.13.0".to_string())])
-        );
-        assert!(diagnostics.entries().is_empty());
-    }
-
-    #[test]
-    fn test_resolves_a_reference_used_more_than_once() {
-        // Given
-        let mut nodes = vec![
-            replace_def("x", vec![InlineNode::Text("value".to_string())]),
-            Node::paragraph(vec![reference("x")]),
-            Node::paragraph(vec![reference("x")]),
-        ];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then
-        assert_eq!(
-            nodes[1],
-            Node::paragraph(vec![InlineNode::Text("value".to_string())])
-        );
-        assert_eq!(
-            nodes[2],
-            Node::paragraph(vec![InlineNode::Text("value".to_string())])
-        );
-    }
-
-    #[test]
-    fn test_falls_back_case_insensitively() {
-        // Given
-        let mut nodes = vec![
-            replace_def("ReST", vec![InlineNode::Text("reST".to_string())]),
-            Node::paragraph(vec![reference("rest")]),
-        ];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then
-        assert_eq!(
-            nodes[1],
-            Node::paragraph(vec![InlineNode::Text("reST".to_string())])
-        );
-        assert!(diagnostics.entries().is_empty());
-    }
-
-    #[test]
-    fn test_ambiguous_case_insensitive_match_is_left_undefined() {
-        // Given — two definitions differing only in case: neither is picked
-        // over the other, so a case-insensitive reference resolves to neither
-        let mut nodes = vec![
-            replace_def("Foo", vec![InlineNode::Text("upper".to_string())]),
-            replace_def("foo", vec![InlineNode::Text("lower".to_string())]),
-            Node::paragraph(vec![reference("FOO")]),
-        ];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then
-        assert_eq!(
-            nodes[2],
-            Node::paragraph(vec![InlineNode::Text("|FOO|".to_string())])
-        );
-        assert_eq!(
-            diagnostics
-                .entries()
-                .iter()
-                .map(|d| d.code)
-                .collect::<Vec<_>>(),
-            vec![DiagnosticCode::SubstitutionUndefined]
-        );
-    }
-
-    #[test]
-    fn test_reports_an_undefined_reference_and_keeps_the_written_text() {
-        // Given
-        let mut nodes = vec![Node::paragraph(vec![reference("nope")])];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then
-        assert_eq!(
-            nodes[0],
-            Node::paragraph(vec![InlineNode::Text("|nope|".to_string())])
-        );
-        assert_eq!(
-            diagnostics
-                .entries()
-                .iter()
-                .map(|d| d.code)
-                .collect::<Vec<_>>(),
-            vec![DiagnosticCode::SubstitutionUndefined]
-        );
-    }
-
-    #[test]
-    fn test_reports_a_duplicate_definition_and_keeps_the_first() {
-        // Given
-        let mut nodes = vec![
-            replace_def("x", vec![InlineNode::Text("first".to_string())]),
-            replace_def("x", vec![InlineNode::Text("second".to_string())]),
-            Node::paragraph(vec![reference("x")]),
-        ];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then
-        assert_eq!(
-            nodes[2],
-            Node::paragraph(vec![InlineNode::Text("first".to_string())])
-        );
-        assert_eq!(
-            diagnostics
-                .entries()
-                .iter()
-                .map(|d| d.code)
-                .collect::<Vec<_>>(),
-            vec![DiagnosticCode::SubstitutionDuplicateDefinition]
-        );
-    }
-
-    #[test]
-    fn test_reports_a_direct_circular_reference() {
-        // Given — `a` refers to itself
-        let mut nodes = vec![
-            replace_def("a", vec![reference("a")]),
-            Node::paragraph(vec![reference("a")]),
-        ];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then — degrades instead of overflowing the stack
-        assert_eq!(
-            diagnostics
-                .entries()
-                .iter()
-                .map(|d| d.code)
-                .collect::<Vec<_>>(),
-            vec![DiagnosticCode::SubstitutionCircularReference]
-        );
-    }
-
-    #[test]
-    fn test_reports_an_indirect_circular_reference() {
-        // Given — `a` refers to `b`, which refers back to `a`
-        let mut nodes = vec![
-            replace_def("a", vec![reference("b")]),
-            replace_def("b", vec![reference("a")]),
-            Node::paragraph(vec![reference("a")]),
-        ];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then
-        assert_eq!(
-            diagnostics
-                .entries()
-                .iter()
-                .map(|d| d.code)
-                .collect::<Vec<_>>(),
-            vec![DiagnosticCode::SubstitutionCircularReference]
-        );
-    }
-
-    #[test]
-    fn test_resolves_a_chain_of_replace_substitutions() {
-        // Given — `a` embeds `b`'s reference, `b` is plain text
-        let mut nodes = vec![
-            replace_def(
-                "a",
-                vec![InlineNode::Text("see ".to_string()), reference("b")],
-            ),
-            replace_def("b", vec![InlineNode::Text("here".to_string())]),
-            Node::paragraph(vec![reference("a")]),
-        ];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then
-        assert_eq!(
-            nodes[2],
-            Node::paragraph(vec![
-                InlineNode::Text("see ".to_string()),
-                InlineNode::Text("here".to_string())
-            ])
-        );
-        assert!(diagnostics.entries().is_empty());
-    }
-
-    #[test]
-    fn test_resolves_an_image_substitution_reference_to_an_inline_image() {
-        // Given
-        let options = ImageOptions::new(AssetUri::new("logo.png"));
-        let mut nodes = vec![
-            Node::directive(Directive::SubstitutionDefinition(SubstitutionDefinition {
-                name: "logo".to_string(),
-                kind: SubstitutionKind::Image(Box::new(options.clone())),
-                span: None,
-            })),
-            Node::paragraph(vec![reference("logo")]),
-        ];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then
-        assert_eq!(
-            nodes[1],
-            Node::paragraph(vec![InlineNode::InlineImage(Box::new(options))])
-        );
-    }
-
-    #[test]
-    fn test_trim_strips_whitespace_on_both_sides_of_the_reference() {
-        // Given
-        let mut nodes = vec![
-            unicode_def(
-                "nbsp",
-                "\u{a0}",
-                TrimSides {
-                    ltrim: true,
-                    rtrim: true,
-                },
-            ),
-            Node::paragraph(vec![
-                InlineNode::Text("left ".to_string()),
-                reference("nbsp"),
-                InlineNode::Text(" right".to_string()),
-            ]),
-        ];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then
-        assert_eq!(
-            nodes[1],
-            Node::paragraph(vec![
-                InlineNode::Text("left".to_string()),
-                InlineNode::Text("\u{a0}".to_string()),
-                InlineNode::Text("right".to_string())
-            ])
-        );
-    }
-
-    #[test]
-    fn test_ltrim_alone_leaves_the_trailing_side_untouched() {
-        // Given
-        let mut nodes = vec![
-            unicode_def(
-                "x",
-                "X",
-                TrimSides {
-                    ltrim: true,
-                    rtrim: false,
-                },
-            ),
-            Node::paragraph(vec![
-                InlineNode::Text("left ".to_string()),
-                reference("x"),
-                InlineNode::Text(" right".to_string()),
-            ]),
-        ];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then
-        assert_eq!(
-            nodes[1],
-            Node::paragraph(vec![
-                InlineNode::Text("left".to_string()),
-                InlineNode::Text("X".to_string()),
-                InlineNode::Text(" right".to_string())
-            ])
-        );
-    }
-
-    #[test]
-    fn test_resolves_a_definition_nested_inside_an_admonition() {
-        // Given — a definition need not be top-level
-        let mut nodes = vec![Node::directive(Directive::Admonition {
-            kind: rinx_ast::AdmonitionKind::Note,
-            title: None,
-            collapsible: None,
-            body: vec![
-                replace_def("x", vec![InlineNode::Text("value".to_string())]),
-                Node::paragraph(vec![reference("x")]),
-            ],
-        })];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then
-        let Node::Directive {
-            directive: Directive::Admonition { body, .. },
-            ..
-        } = &nodes[0]
-        else {
-            panic!("expected an admonition");
-        };
-        assert_eq!(
-            body[1],
-            Node::paragraph(vec![InlineNode::Text("value".to_string())])
-        );
-    }
-
-    #[test]
-    fn test_resolves_a_reference_inside_a_heading() {
-        // Given
-        let mut nodes = vec![
-            replace_def("v", vec![InlineNode::Text("2.0".to_string())]),
-            Node::Heading {
-                level: 1,
-                text: vec![InlineNode::Text("Version ".to_string()), reference("v")],
-                block: None,
-            },
-        ];
-        let mut diagnostics = Diagnostics::default();
-
-        // When
-        resolve_substitutions(&mut nodes, &mut diagnostics);
-
-        // Then
-        let Node::Heading { text, .. } = &nodes[1] else {
-            panic!("expected a heading");
-        };
-        assert_eq!(
-            text,
-            &vec![
-                InlineNode::Text("Version ".to_string()),
-                InlineNode::Text("2.0".to_string())
-            ]
-        );
-    }
-
-    /// `|a0|` in a paragraph, and `links` definitions each holding a
-    /// reference to the next, the last of them text.
-    fn substitution_chain(links: usize) -> Vec<Node> {
-        let mut nodes = vec![Node::paragraph(vec![reference("a0")])];
-        nodes.extend((1..links).map(|next| {
-            replace_def(
-                &format!("a{}", next - 1),
-                vec![reference(&format!("a{next}"))],
-            )
-        }));
-        nodes.push(replace_def(
-            &format!("a{}", links - 1),
-            vec![InlineNode::Text("end".to_string())],
-        ));
-        nodes
-    }
-
-    #[test]
-    fn test_resolves_a_chain_as_long_as_the_limit_and_reports_a_longer_one() {
-        // Given
-        for (links, expected, codes) in [
-            (MAX_NESTING, "end".to_string(), vec![]),
-            (
-                MAX_NESTING + 1,
-                format!("|a{MAX_NESTING}|"),
-                vec![DiagnosticCode::SubstitutionDepthExceeded],
-            ),
-            // Enough to overflow the stack, were it followed.
-            (
-                50_000,
-                format!("|a{MAX_NESTING}|"),
-                vec![DiagnosticCode::SubstitutionDepthExceeded],
-            ),
-        ] {
-            let mut nodes = substitution_chain(links);
-            let mut diagnostics = Diagnostics::default();
-
-            // When
-            resolve_substitutions(&mut nodes[..], &mut diagnostics);
-
-            // Then
-            assert_eq!(
-                nodes[0],
-                Node::paragraph(vec![InlineNode::Text(expected)]),
-                "{links}"
-            );
-            let reported: Vec<_> = diagnostics.entries().iter().map(|d| d.code).collect();
-            assert!(reported.starts_with(&codes), "{links}: {reported:?}");
-            assert_eq!(reported.is_empty(), codes.is_empty(), "{links}");
-        }
-    }
 }
