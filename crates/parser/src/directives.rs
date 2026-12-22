@@ -82,6 +82,7 @@ mod invocation;
 mod marker;
 mod marker_syntax;
 mod math;
+mod mistyped;
 mod needimport;
 mod needservice;
 mod option_value;

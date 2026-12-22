@@ -130,3 +130,53 @@ fn test_a_substitutions_name_may_hold_colons_and_bars() {
         assert_eq!(content, [InlineNode::Text("text".to_string())], "{source}");
     }
 }
+
+#[test]
+fn test_a_mistyped_directive_name_is_reported_with_the_name_it_was_meant_for() {
+    // Given
+    for (written, meant) in [
+        ("code block", "code-block"),
+        ("code_block", "code-block"),
+        ("py: function", "py:function"),
+        ("note-", "note"),
+    ] {
+        // When
+        let doc = parse_document("test.rst", &format!(".. {written}:: x\n\n   body\n"));
+
+        // Then
+        assert_eq!(doc.diagnostics.len(), 1, "{:?}", doc.diagnostics);
+        assert_eq!(doc.diagnostics[0].code, DiagnosticCode::DirectiveUnknown);
+        assert_eq!(
+            doc.diagnostics[0].message,
+            format!("unknown directive type '{written}'; did you mean '{meant}'?")
+        );
+        assert!(
+            matches!(
+                &doc.nodes[..],
+                [Node::Directive { directive: Directive::Unknown { name, body, .. }, .. }]
+                    if name == written && body.trim() == "body"
+            ),
+            "{:?}",
+            doc.nodes
+        );
+    }
+}
+
+#[test]
+fn test_prose_and_commented_out_markup_stay_comments() {
+    // Given
+    for line in [
+        ".. For example::",
+        ".. .. index:: single: x",
+        ".. | a:: x",
+        ".. see std::vector",
+        ".. The code block:: below",
+    ] {
+        // When
+        let doc = parse_document("test.rst", line);
+
+        // Then
+        assert_eq!(doc.diagnostics, [], "{line}");
+        assert_eq!(doc.nodes, [Node::Comment], "{line}");
+    }
+}

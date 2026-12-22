@@ -19,6 +19,7 @@ use super::error_node::unknown_directive;
 use super::invocation::ParseState;
 use super::marker::read_directive_marker;
 use super::marker_syntax::record_marker_syntax;
+use super::mistyped::probably_meant;
 use super::reader::read_directive_block;
 use super::scope::{parse_scope_directive, resolve_scope_directive};
 use super::spec::registered_directive;
@@ -213,6 +214,7 @@ fn parse_vocabulary_directive(
     }
     let directive = unknown_directive(
         name.to_string(),
+        &probably_meant(name, body_ctx),
         argument.to_string(),
         body_lines,
         span,

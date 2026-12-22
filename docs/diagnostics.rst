@@ -447,7 +447,9 @@ directive.unknown
 A directive name this build does not recognize. Its body is never parsed, so
 everything inside it is lost to every later phase — which is why this is
 reported rather than left to the visible error block the renderer draws in its
-place.
+place. Also reported where docutils silently reads a comment, for a name that
+differs from a directive's only in blanks, punctuation or case, such as
+``code block`` for ``code-block``.
 
 directive.unknown-option
 ~~~~~~~~~~~~~~~~~~~~~~~~

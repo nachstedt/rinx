@@ -8,13 +8,16 @@
 //!
 //! Deliberately more lenient than docutils for a name that *is* a directive:
 //! `.. image::logo.png` and `.. note  ::` are read as the directive they
-//! evidently mean, where docutils silently takes them for comments.
+//! evidently mean, where docutils silently takes them for comments. So is a
+//! line whose name was evidently meant for a directive — `.. code block::`,
+//! see [`super::mistyped`] — which is reported as an unknown one.
 
 use crate::context::ParseCtx;
 use crate::inline::is_simple_reference_name;
 
 use super::domains::object_type::resolve_domain_object_type;
 use super::entity_section::declares_section_anywhere;
+use super::mistyped::probably_meant;
 use super::scope::resolve_scope_directive;
 use super::spec::registered_directive;
 use super::substitution::closing_bar;
@@ -44,7 +47,8 @@ pub(in crate::directives) fn read_directive_marker<'t>(
     let marker = split_marker(line)?;
     let is_marker = opens_substitution(marker.name)
         || is_marker_by_its_shape(line, &marker)
-        || is_known_directive(marker.name, ctx);
+        || is_known_directive(marker.name, ctx)
+        || (is_blank_or_end(&line[marker.end..]) && !probably_meant(marker.name, ctx).is_empty());
     is_marker.then_some(marker)
 }
 
@@ -82,15 +86,18 @@ fn is_marker_by_its_shape(line: &str, marker: &DirectiveMarker<'_>) -> bool {
     let before_colons = &line[name_end..marker.end - "::".len()];
     is_simple_reference_name(marker.name)
         && matches!(before_colons, "" | " ")
-        && line[marker.end..]
-            .chars()
-            .next()
-            .is_none_or(char::is_whitespace)
+        && is_blank_or_end(&line[marker.end..])
+}
+
+/// Whether `rest`, what follows a marker's `::`, is empty or starts with a
+/// blank.
+fn is_blank_or_end(rest: &str) -> bool {
+    rest.chars().next().is_none_or(char::is_whitespace)
 }
 
 /// Whether `name` is a directive this build implements, or one the project's
 /// schema declares.
-fn is_known_directive(name: &str, ctx: &ParseCtx<'_>) -> bool {
+pub(super) fn is_known_directive(name: &str, ctx: &ParseCtx<'_>) -> bool {
     registered_directive(name).is_some()
         || resolve_scope_directive(name, ctx.default_domain).is_some()
         || resolve_domain_object_type(name, ctx.default_domain).is_some()
@@ -127,6 +134,8 @@ mod tests {
             ".. this comment names std::vector",
             ".. std::vector",
             ".. For example::",
+            ".. .. index::",
+            ".. # note::",
             ".. a-::",
             ".. e\u{301}::",
             ".. typo  ::",
@@ -193,6 +202,24 @@ mod tests {
         assert!(opens_substitution("|a"));
         assert!(!opens_substitution("| a| replace"));
         assert!(!opens_substitution("note"));
+    }
+
+    #[test]
+    fn test_read_directive_marker_takes_a_mistyped_directive_name() {
+        // Given / When / Then — docutils drops each of these as a comment
+        assert_eq!(name(".. code block:: python"), Some("code block"));
+        assert_eq!(name(".. note-::"), Some("note-"));
+        assert_eq!(name(".. code_block  ::"), Some("code_block"));
+        // Text glued to the colons makes it prose naming something else.
+        assert_eq!(name(".. class method::call"), None);
+    }
+
+    #[test]
+    fn test_is_blank_or_end_refuses_text() {
+        // Given / When / Then
+        assert!(is_blank_or_end(""));
+        assert!(is_blank_or_end(" x"));
+        assert!(!is_blank_or_end("x"));
     }
 
     #[test]

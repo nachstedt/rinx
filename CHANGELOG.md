@@ -61,6 +61,9 @@ incompatible ways.
   `::`, as in docutils, so `.. see std::vector` and `.. For example::` are
   comments and `.. _std::vector: https://…` is a target, rather than unknown
   directives. A substitution's name may hold `::` or `|`.
+- `directive.unknown` asks "did you mean 'code-block'?" for a name that differs
+  from a directive's only in blanks, punctuation or case, such as
+  `.. code block::` or `.. code_block::`.
 - Diagrams on macOS are measured with the bundled DejaVu fonts, as on Linux,
   rather than with the host's, so a diagram no longer changes with the machine
   that builds it.

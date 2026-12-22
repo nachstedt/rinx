@@ -103,6 +103,7 @@ mod spacing;
 mod span;
 mod start_string;
 mod substitution;
+mod suggestion;
 mod suppression;
 mod syntax;
 mod table;
@@ -203,6 +204,7 @@ pub use spacing::{InvalidSpacing, Spacing, SpacingKind, SpacingValue};
 pub use span::{FileId, Position, Span};
 pub use start_string::StartString;
 pub use substitution::{SubstitutionDefinition, SubstitutionKind, TrimSides};
+pub use suggestion::did_you_mean;
 pub use suppression::{
     Reported, Suppression, SuppressionCodes, SuppressionSite, is_suppressed, retain_reportable,
 };

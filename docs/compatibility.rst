@@ -1052,6 +1052,9 @@ Document structure
      - - ``.. image::logo.png`` and ``.. note  ::``, a directive rinx knows
          without the blank after its ``::`` or with too many before it, are
          read as that directive; docutils silently reads them as comments.
+       - A name that differs from a directive's only in blanks, punctuation or
+         case, as in ``.. code block:: python``, is reported as
+         ``directive.unknown`` and shown rather than read as a comment.
    * - Substitutions
      - 🔶
      - - ``raw`` substitutions are not supported.
