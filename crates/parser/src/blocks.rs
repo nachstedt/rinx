@@ -14,6 +14,7 @@ mod docinfo;
 mod doctest_block;
 mod duplicate_targets;
 mod enumerated_list;
+mod explicit_markup;
 pub(crate) mod field_marker;
 mod index_ids;
 mod line_block;
@@ -32,6 +33,8 @@ mod block_lines_tests;
 #[cfg(test)]
 mod definition_term_tests;
 #[cfg(test)]
+mod explicit_markup_pipeline_tests;
+#[cfg(test)]
 mod marked_line_tests;
 #[cfg(test)]
 mod pipeline_tests;
@@ -45,4 +48,5 @@ pub(crate) use dispatch::{parse_blocks, written_extent};
 pub(crate) use dispatch::{
     parse_document, parse_placed, parse_source_map, placed_heading, unplaced, unplaced_node,
 };
+pub(crate) use explicit_markup::{explicit_markup_text, span_in_block};
 pub use target::target_destination_start;

@@ -235,7 +235,7 @@ fn role_target(chars: &[(Position, char)]) -> Option<NamePlace> {
 fn named_reference(chars: &[(Position, char)]) -> Option<NamePlace> {
     let text: String = chars.iter().map(|(_, c)| c).collect();
     let mut start = 0;
-    if text.starts_with(".. _") {
+    if text.starts_with(".. ") {
         // Past the colon the parser ends the target's own name at.
         start = rinx_parser::target_destination_start(&text)?;
     }

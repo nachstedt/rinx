@@ -237,6 +237,25 @@ fn test_rename_rewrites_a_name_and_an_alias_wrapped_over_lines() {
 }
 
 #[test]
+fn test_rename_rewrites_targets_after_several_spaces() {
+    // Given
+    let text = "..  _install:\n\n..   _docs: install_\n\nAnd docs_.\n";
+    let (workspace, mut state) = server_over("rename_spaced", &[], text);
+
+    // When — on the label's name
+    let after = renamed(&workspace, &mut state, 0, 6, "setup");
+
+    // Then
+    assert_eq!(
+        after,
+        texts(&[(
+            "notes.rst",
+            "..  _setup:\n\n..   _docs: setup_\n\nAnd docs_.\n"
+        )])
+    );
+}
+
+#[test]
 fn test_rename_of_an_equation_rewrites_its_label_and_its_references() {
     // Given
     let text = ".. math::\n   :label: euler\n\n   e^{i\\pi} = -1\n\nBy :eq:`euler`.\n";

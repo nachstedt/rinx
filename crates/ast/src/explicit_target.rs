@@ -237,7 +237,8 @@ fn directive_target<'a>(
         | Directive::StdProgram { .. }
         | Directive::SubstitutionDefinition(_)
         | Directive::Unknown { .. }
-        | Directive::Malformed { .. } => return,
+        | Directive::Malformed { .. }
+        | Directive::MalformedSubstitutionDefinition { .. } => return,
     };
     if let Some(name) = name {
         targets.push(internal(name, site));

@@ -107,3 +107,4 @@ pub use spec::{
     directive_spec, directive_specs, domain_directive_specs, is_builtin_directive_name,
     substitution_directive_spec,
 };
+pub(super) use substitution::normalized_substitution_name;

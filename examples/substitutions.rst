@@ -23,6 +23,17 @@ A definition may be written anywhere in the document — including, as above,
 *after* its only use. Real projects usually collect every definition in one
 place, such as the bottom of the page or a shared included file.
 
+A long name or a long definition may wrap: the name over the definition's
+lines, and the directive onto the line below it. This page shows
+|a rather long substitution name|.
+
+.. |a rather long
+   substitution name|
+   replace:: a definition written over three lines
+
+A definition that is malformed, with no directive after its name for example,
+is reported as ``substitution.malformed`` and quoted where it stands.
+
 Unicode characters
 -------------------
 

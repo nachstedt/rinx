@@ -12,7 +12,7 @@ mod image_directive;
 mod options;
 
 pub(super) use figure::{FIGURE_SPEC, interpret_figure};
-pub(super) use image_directive::{IMAGE_SPEC, interpret_image, report_option_conflicts};
+pub(super) use image_directive::{IMAGE_SPEC, image_uri, interpret_image, report_option_conflicts};
 // Reused by `super::substitution` to parse a `.. |name| image::` definition
 // with the same option vocabulary, its `:align:` taking the vertical values
 // too and its `:name:` refused.

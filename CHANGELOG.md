@@ -64,6 +64,15 @@ incompatible ways.
 - `directive.unknown` asks "did you mean 'code-block'?" for a name that differs
   from a directive's only in blanks, punctuation or case, such as
   `.. code block::` or `.. code_block::`.
+- A malformed substitution definition, such as `.. |name| some text` or
+  `.. |name replace:: text`, is reported as `substitution.malformed` and shown
+  on the page rather than silently dropped as a comment, as is one whose
+  `replace` holds no text.
+- A substitution definition's name may wrap over lines, its directive may stand
+  on the line below, and the arguments of its `image` and `unicode` may continue
+  there; before, all of these were silently lost.
+- A hyperlink target or substitution definition after more than one space
+  (`..  _name:`) is read rather than dropped as a comment.
 - Diagrams on macOS are measured with the bundled DejaVu fonts, as on Linux,
   rather than with the host's, so a diagram no longer changes with the machine
   that builds it.

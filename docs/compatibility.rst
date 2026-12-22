@@ -1059,6 +1059,9 @@ Document structure
      - 🔶
      - - ``raw`` substitutions are not supported.
        - ``date`` is refused: it would make the build depend on the clock.
+       - A definition with only a blank out of place (``.. |a|replace:: x``) or
+         with several paragraphs is reported as ``substitution.malformed``, as
+         in docutils, but still defines the name.
        - A substitution reference that is also a hyperlink reference
          (``|name|_``, ``|name|__``) is shown as text.
    * - Footnotes and citations

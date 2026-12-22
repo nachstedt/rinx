@@ -200,7 +200,8 @@ macro_rules! inline_list_walker {
                 | Directive::StdProgram { .. }
                 | Directive::SubstitutionDefinition(_)
                 | Directive::Unknown { .. }
-                | Directive::Malformed { .. } => {}
+                | Directive::Malformed { .. }
+                | Directive::MalformedSubstitutionDefinition { .. } => {}
             }
         }
     };
