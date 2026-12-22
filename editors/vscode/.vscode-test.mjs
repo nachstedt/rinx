@@ -20,10 +20,19 @@
 // one user-data directory between labels, so a setting written by a test would
 // leak into the next label, and the fixtures in the repository stay untouched.
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from '@vscode/test-cli';
+
+// test-electron asks Microsoft's servers for the VS Code to download, in the
+// process that loads this file. By default Node drops a connection attempt after
+// 250 ms and tries the host's next address, here an IPv6 one that GitHub's
+// runners cannot reach, so a connection slower than that (a lost packet is only
+// resent after a second) ended the run as `AggregateError [ETIMEDOUT]` before
+// any test. Five seconds stay within test-electron's own timeout of 15.
+setDefaultAutoSelectFamilyAttemptTimeout(5_000);
 
 const manifest = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
 const repository = (path) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
