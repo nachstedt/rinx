@@ -1,4 +1,5 @@
 import * as assert from 'assert';
+import { runInNewContext } from 'vm';
 import * as vscode from 'vscode';
 import {
     DIAGRAM_DRAWER,
@@ -7,6 +8,8 @@ import {
     diagramEngine,
     RenderPlantuml,
     engineDirectory,
+    engineLoader,
+    EngineScript,
     engineScripts,
     isDiagramsMessage,
 } from '../../diagrams';
@@ -118,6 +121,16 @@ function countingEngine(): { render: Render; calls: string[] } {
     return { render, calls };
 }
 
+/** A page keeping the scripts added to it outside its body, all a loader may touch. */
+class FakeScriptPage {
+    readonly scripts: EngineScript[] = [];
+    readonly documentElement = { append: (script: EngineScript) => void this.scripts.push(script) };
+
+    createElement(): EngineScript {
+        return { src: '', type: '', async: true, textContent: null };
+    }
+}
+
 suite('Diagrams Test Suite', () => {
     const extension = vscode.Uri.file('/ext');
     const webview = { asWebviewUri: (uri: vscode.Uri) => uri.with({ scheme: 'https', authority: 'webview' }) };
@@ -150,19 +163,41 @@ suite('Diagrams Test Suite', () => {
         });
     });
 
-    test('engineScripts: loads the globals, then the engine as a module that asks for a drawing', () => {
+    test('engineLoader: adds the globals, then the engine as a module that asks for a drawing, all run in order', () => {
+        // Given
+        const page = new FakeScriptPage();
+
         // When
-        const html = engineScripts({ globals: ['a.js', 'b"c.js'], module: 'https://x/plantuml.js' });
+        engineLoader(page, { globals: ['a.js', 'b"c.js'], module: 'https://x/plantuml.js' });
 
         // Then
-        assert.ok(html.startsWith('<script src="a.js"></script><script src="b&quot;c.js"></script>'), html);
-        assert.ok(html.includes('import { renderToString } from "https://x/plantuml.js";'), html);
-        assert.ok(html.endsWith('window.rinxDrawDiagrams();</script>'), html);
+        const [first, second, module, ...others] = page.scripts;
+        assert.deepStrictEqual(others, []);
+        assert.deepStrictEqual([first.src, second.src], ['a.js', 'b"c.js']);
+        assert.strictEqual(module.type, 'module');
+        assert.ok(module.textContent?.startsWith('import { renderToString } from "https://x/plantuml.js";'));
+        assert.ok(module.textContent?.endsWith('window.rinxDrawDiagrams();'));
+        assert.ok(page.scripts.every((script) => !script.async));
     });
 
-    test('engineScripts: no address can end the module early', () => {
+    test('engineScripts: a page swapped in while the engine loads takes none of its scripts away', () => {
+        // Given
+        const html = engineScripts({ globals: ['a.js', 'b.js'], module: 'plantuml.js' });
+        const page = new FakeScriptPage();
+
+        // When — its one script runs, as the parser reaches it
+        const [, source] = /^<script>(.*)<\/script>$/s.exec(html) ?? [];
+        runInNewContext(source, { document: page });
+
+        // Then — nothing is left for the parser, which would put it into the
+        // body the swap took off the page, and all lies outside the body
+        assert.ok(!html.includes('<script src='), html);
+        assert.strictEqual(page.scripts.length, 3);
+    });
+
+    test('engineScripts: no address can end the script early', () => {
         // When
-        const html = engineScripts({ globals: [], module: 'https://x/</script>.js' });
+        const html = engineScripts({ globals: ['</script>'], module: 'https://x/</script>.js' });
 
         // Then
         assert.strictEqual(html.match(/<\/script>/g)?.length, 1, html);
@@ -180,7 +215,7 @@ suite('Diagrams Test Suite', () => {
         );
 
         // Then
-        assert.ok(html.indexOf('acquireVsCodeApi') < html.indexOf('<script src="viz.js">'), html);
+        assert.ok(html.indexOf('acquireVsCodeApi') < html.indexOf('"viz.js"'), html);
         assert.ok(html.includes('window.rinxDrawDiagrams = drawDiagrams;'), html);
     });
 
@@ -189,7 +224,7 @@ suite('Diagrams Test Suite', () => {
         const html = withPageUpdater('<body></body>', { document: 'file:///a.rst' });
 
         // Then
-        assert.ok(!html.includes('<script src='), html);
+        assert.ok(!html.includes('function engineLoader('), html);
     });
 
     test('isDiagramsMessage: tells a report of drawn diagrams from anything else', () => {

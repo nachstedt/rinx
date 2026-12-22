@@ -119,6 +119,8 @@ incompatible ways.
   declared `multiple = true` — no longer treats its value as a
   comma-separated list: an id replaces the whole value, and nothing is
   offered after a comma.
+- The editor preview no longer leaves every diagram as its PlantUML text when the
+  page is updated while the drawing engine is still loading.
 - The editor preview scrolls through the blocks an `.. include::` brings in
   with the editor's `.. include::` line, and a double-click on one puts the
   cursor on that line, rather than skipping the fragment as if unwritten.
