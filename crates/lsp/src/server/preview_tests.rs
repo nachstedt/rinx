@@ -205,12 +205,7 @@ fn test_preview_versions_an_image_on_disk_by_its_modification_time() {
 
     // Then — the address changes with the file, so no stale copy is shown
     let image = workspace.uri("docs/guide/logo.png");
-    let modified = std::fs::metadata(workspace.root.join("docs/guide/logo.png"))
-        .and_then(|metadata| metadata.modified())
-        .unwrap()
-        .duration_since(std::time::SystemTime::UNIX_EPOCH)
-        .unwrap()
-        .as_nanos();
+    let modified = version_of(&workspace.root.join("docs/guide/logo.png"));
     let src = format!(
         "src=\"https://webview{}?v={modified}\"",
         image.path().as_str()
@@ -272,6 +267,16 @@ fn test_preview_refuses_parameters_that_do_not_parse() {
     );
 }
 
+/// When the file at `path` was last modified, as a versioned address names it.
+fn version_of(path: &std::path::Path) -> u128 {
+    std::fs::metadata(path)
+        .and_then(|metadata| metadata.modified())
+        .unwrap()
+        .duration_since(std::time::SystemTime::UNIX_EPOCH)
+        .unwrap()
+        .as_nanos()
+}
+
 /// A Bazel workspace whose site `//:site` lists `index.rst` and names
 /// `page.html` as its template, with the manifests granted.
 fn bazel_site(name: &str, template: Option<&str>) -> (Workspace, ServerState) {
@@ -322,6 +327,30 @@ fn test_preview_draws_a_bazel_site_with_its_own_template() {
     assert_eq!(
         page_of(&response),
         format!("<h1>Home</h1>|https://webview{stylesheet_path}")
+    );
+}
+
+#[test]
+fn test_preview_versions_a_stylesheet_on_disk_by_its_modification_time() {
+    // Given — the stylesheet exists, so it was last modified at some time
+    let (workspace, mut state) = bazel_site("preview_css_version", Some("{{ css_path }}"));
+    let file = workspace.root.join("site.css");
+    std::fs::write(&file, "p {}").unwrap();
+    let mut request = preview(workspace.uri("index.rst"));
+    request.params["resourceRoot"] = serde_json::json!("https://webview/");
+
+    // When
+    let response = handle_request(&mut state, request);
+
+    // Then — the address changes with the file, so no stale copy is applied
+    let stylesheet = workspace.uri("site.css");
+    assert_eq!(
+        page_of(&response),
+        format!(
+            "https://webview{}?v={}",
+            stylesheet.path().as_str(),
+            version_of(&file)
+        )
     );
 }
 

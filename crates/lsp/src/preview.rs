@@ -18,7 +18,9 @@
 //! `resourceRoot` the client serves the file system under ([`ResourceRoot`]):
 //! the stylesheet, and each image where it lies on the disk rather than in the
 //! `_images/` the build would copy it into (roadmap #23) — an authored one in
-//! the source tree, a generated one under Bazel's execution root. A file the
+//! the source tree, a generated one under Bazel's execution root. Each linked
+//! address names when its file was modified, so an edited file is loaded anew
+//! rather than shown as the client cached it. A file the
 //! client serves no folder of is out of its reach, so it is embedded as a
 //! `data:` address instead; only an image the server cannot read links into
 //! `_images/`, drawn missing. Without a `resourceRoot` the page is the

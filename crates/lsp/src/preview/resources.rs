@@ -33,7 +33,7 @@ impl<'a> ResourceRoot<'a> {
 
     /// The address of the file at `path` — its path encoded as in a `file:`
     /// URI — or `None` for a file under no folder, or one no URI spells.
-    pub(crate) fn href(&self, path: &Path) -> Option<String> {
+    fn href(&self, path: &Path) -> Option<String> {
         if !self.folders.iter().any(|folder| path.starts_with(folder)) {
             return None;
         }
@@ -43,6 +43,17 @@ impl<'a> ResourceRoot<'a> {
             self.address.trim_end_matches('/'),
             uri.path()
         ))
+    }
+
+    /// The address of the file at `path`, as [`Self::href`] gives it, naming
+    /// when `file_modified` says the file was last modified.
+    pub(crate) fn versioned_href(
+        &self,
+        path: &Path,
+        file_modified: &dyn Fn(&Path) -> io::Result<SystemTime>,
+    ) -> Option<String> {
+        self.href(path)
+            .map(|href| versioned(href, file_modified(path)))
     }
 }
 
@@ -100,7 +111,7 @@ pub(crate) struct SourceImages<'a> {
     pub(crate) resources: ResourceRoot<'a>,
     pub(crate) files: ImageFiles<'a>,
     /// Reads when an image the client serves was last modified.
-    pub(crate) image_modified: &'a dyn Fn(&Path) -> io::Result<SystemTime>,
+    pub(crate) file_modified: &'a dyn Fn(&Path) -> io::Result<SystemTime>,
 }
 
 /// `href` with a query naming when its file was `modified`, so the client
@@ -120,10 +131,9 @@ fn versioned(href: String, modified: io::Result<SystemTime>) -> String {
 impl ImageLocator for SourceImages<'_> {
     fn image_href(&self, resolved: &Path) -> Option<String> {
         let file = self.files.file_of(resolved);
-        match self.resources.href(&file) {
-            Some(href) => Some(versioned(href, (self.image_modified)(&file))),
-            None => self.files.embedded(&file),
-        }
+        self.resources
+            .versioned_href(&file, self.file_modified)
+            .or_else(|| self.files.embedded(&file))
     }
 }
 
@@ -145,6 +155,25 @@ mod tests {
 
         // Then
         assert_eq!(href.as_deref(), Some("https://webview/work/a%20b.png"));
+    }
+
+    #[test]
+    fn test_resource_root_versions_a_served_file_only() {
+        // Given
+        let folders = [PathBuf::from("/work")];
+        let resources = ResourceRoot::new("https://webview/", &folders);
+        let modified = |_: &Path| Ok(SystemTime::UNIX_EPOCH + Duration::from_nanos(42));
+
+        // When
+        let served = resources.versioned_href(Path::new("/work/site.css"), &modified);
+        let outside = resources.versioned_href(Path::new("/cache/site.css"), &modified);
+
+        // Then
+        assert_eq!(
+            served.as_deref(),
+            Some("https://webview/work/site.css?v=42")
+        );
+        assert_eq!(outside, None);
     }
 
     #[test]
@@ -201,7 +230,7 @@ mod tests {
         SourceImages {
             resources: ResourceRoot::new("https://webview", folders),
             files: files_of(None, read),
-            image_modified: &no_modified,
+            file_modified: &no_modified,
         }
     }
 
@@ -358,7 +387,7 @@ mod tests {
         let read = one_image("/work/docs/logo.png", b"PNG");
         let modified = |_: &Path| Ok(SystemTime::UNIX_EPOCH + Duration::from_millis(1500));
         let images = SourceImages {
-            image_modified: &modified,
+            file_modified: &modified,
             ..images_of(&folders, &read)
         };
 
