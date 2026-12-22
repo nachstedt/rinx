@@ -3,6 +3,7 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import type { RinxApi } from '../../extension';
 import { statusText } from '../../status';
+import { quickFixEdit } from '../e2e/quickFixes';
 import { waitFor } from '../e2e/wait';
 import { removeProbe, watching } from '../e2e/watching';
 
@@ -126,15 +127,8 @@ suite('Bazel project (e2e)', () => {
         );
 
         // When
-        const actions = await vscode.commands.executeCommand<vscode.CodeAction[]>(
-            'vscode.executeCodeActionProvider',
-            document,
-            undeclared.range,
-            vscode.CodeActionKind.QuickFix.value,
-        );
-        const fix = actions.find((action) => action.title === 'Add //reqs:docs to the deps of //other:docs');
-        assert.ok(fix?.edit, JSON.stringify(actions.map((action) => action.title)));
-        assert.ok(await vscode.workspace.applyEdit(fix.edit));
+        const edit = await quickFixEdit(document, undeclared.range, 'Add //reqs:docs to the deps of //other:docs');
+        assert.ok(await vscode.workspace.applyEdit(edit));
 
         // Then
         const build = await vscode.workspace.openTextDocument(workspaceFile('other/BUILD.bazel'));
