@@ -44,6 +44,8 @@ mod marked_line_tests;
 mod pipeline_tests;
 #[cfg(test)]
 mod simple_name_pipeline_tests;
+#[cfg(test)]
+mod tab_stop_pipeline_tests;
 
 pub(crate) use block_marker::opens_marked_block;
 pub use dispatch::{Parsed, PrefixParse, parse, parse_prefix};

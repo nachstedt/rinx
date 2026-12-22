@@ -34,7 +34,7 @@ use super::options::{
     CodeBlockOptions, CommonCodeOption, SphinxCodeOption, read_common_option, read_sphinx_option,
 };
 use super::selection::{Selection, check_encoding};
-use crate::tab_expansion::expand_tabs;
+use crate::tab_expansion::{TabWidth, expand_tabs};
 
 /// The directive name, used throughout this module's diagnostics.
 const DIRECTIVE: &str = "literalinclude";
@@ -197,7 +197,7 @@ directive_options! {
         /// `:end-at:`.
         EndAt(String) => (["end-at"], "Shows the file up to the first line holding this text."),
         /// `:tab-width:`.
-        TabWidth(i32) => (["tab-width"], IncludeInvalidTabWidth, "How many spaces a tab expands to.");
+        TabWidth(i32) => (["tab-width"], IncludeInvalidTabWidth, "How many columns apart the tab stops are; tabs are kept unless written.");
         Common(CommonCodeOption),
         Sphinx(SphinxCodeOption),
     }
@@ -320,7 +320,9 @@ fn read_content(
 /// none was written.
 fn with_tab_width(text: String, tab_width: Option<i32>) -> String {
     match tab_width {
-        Some(width) => expand_tabs(&text, width).text,
+        Some(width) => expand_tabs(&text, TabWidth::from_option(width))
+            .text
+            .into_owned(),
         None => text,
     }
 }
@@ -641,6 +643,13 @@ mod tests {
         // Given / When / Then
         assert_eq!(with_tab_width("a\tb".to_string(), Some(4)), "a   b");
         assert_eq!(with_tab_width("a\tb".to_string(), None), "a\tb");
+    }
+
+    #[test]
+    fn test_with_tab_width_of_zero_or_less_drops_the_tabs() {
+        // Given / When / Then — as Sphinx, for a negative width too
+        assert_eq!(with_tab_width("a\tb".to_string(), Some(0)), "ab");
+        assert_eq!(with_tab_width("a\tb".to_string(), Some(-1)), "ab");
     }
 
     #[test]

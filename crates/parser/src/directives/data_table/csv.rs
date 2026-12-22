@@ -13,7 +13,9 @@ use crate::blocks::parse_blocks;
 use crate::context::ParseCtx;
 use crate::directives::body::join_body_lines;
 use crate::directives::error_node::malformed_node;
-use crate::directives::options::{DirectiveOptions, classify_options, directive_options};
+use crate::directives::options::{
+    DirectiveOptions, classify_options, directive_options, scan_option_lines,
+};
 use crate::directives::table_options::TableOption;
 use crate::directives::table_widths::widths_for_columns;
 use crate::headings::Adornment;
@@ -118,11 +120,17 @@ pub(in crate::directives) fn parse_csv_table(
     let mut reader = SharedTableReader::new();
     let mut dialect = CsvDialect::default();
     let mut source = CsvSource::default();
+    let mut header_line = None;
     for (option, line) in
         classify_options::<CsvTableOption>(&invocation.options, directive, diagnostics, ctx)
     {
         match option {
-            CsvTableOption::Source(option) => source.read_option(option),
+            CsvTableOption::Source(option) => {
+                if matches!(option, CsvSourceOption::Header(_)) {
+                    header_line = Some(line.line_index);
+                }
+                source.read_option(option);
+            }
             CsvTableOption::Dialect(option) => dialect.read_option(&option, line, diagnostics, ctx),
             CsvTableOption::Data(option) => {
                 reader.read_data(&option);
@@ -134,7 +142,19 @@ pub(in crate::directives) fn parse_csv_table(
     }
     let options = reader.finish();
 
-    let content = invocation.content();
+    let mut content = invocation.content();
+    // **Deliberate deviation from docutils:** it splits the rows after the
+    // document's tabs were expanded, so `:delim: tab` silently makes one
+    // column of the content. The tabs the author wrote are what separates the
+    // fields.
+    if dialect.delimiter == b'\t' {
+        for (index, line) in content.lines.iter_mut().enumerate() {
+            *line = content.ctx.text_with_tabs(index, line);
+        }
+        if let Some(line_index) = header_line {
+            source.header = option_value_with_tabs(invocation, line_index);
+        }
+    }
     let inline_data = join_body_lines(
         &content
             .lines
@@ -179,6 +199,24 @@ pub(in crate::directives) fn parse_csv_table(
         table_span,
     )
     .unwrap_or_else(|| malformed_csv_table(argument, body_lines))
+}
+
+/// The value of the option starting on the block line `line_index`, with the
+/// tabs it was written with.
+fn option_value_with_tabs(
+    invocation: &DirectiveInvocation<'_, '_>,
+    line_index: usize,
+) -> Option<String> {
+    let lines: Vec<String> = invocation
+        .lines
+        .iter()
+        .enumerate()
+        .skip(line_index)
+        .take_while(|(index, _)| invocation.option_lines.contains(index))
+        .map(|(index, line)| invocation.ctx.text_with_tabs(index, line))
+        .collect();
+    let (options, _) = scan_option_lines(&lines);
+    options.into_iter().next().map(|option| option.value)
 }
 
 /// Obtains the CSV text, from the directive body or from `:file:`.
