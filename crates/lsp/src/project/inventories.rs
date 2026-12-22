@@ -112,6 +112,13 @@ impl ProjectInventories {
             .collect()
     }
 
+    /// Every file some entry may be read from, relative to `conf_dir`.
+    pub fn files<'a>(&'a self, conf_dir: &'a Path) -> impl Iterator<Item = PathBuf> + 'a {
+        self.entries
+            .iter()
+            .flat_map(move |load| load.files(conf_dir))
+    }
+
     /// Sets every entry reading the file at `path` back to its first source,
     /// so it is read again — returning whether one did.
     pub fn reset_reading(&mut self, conf_dir: &Path, path: &Path) -> bool {
@@ -475,6 +482,24 @@ mod tests {
 
         // Then
         assert_eq!(names(&inventories), ["a", "b"]);
+    }
+
+    #[test]
+    fn test_files_names_every_file_source() {
+        // Given
+        let inventories = inventories(vec![
+            entry("a", vec![file("a.inv"), url("https://a.org/objects.inv")]),
+            entry("b", vec![file("b.inv")]),
+        ]);
+
+        // When
+        let files: Vec<PathBuf> = inventories.files(Path::new("/docs")).collect();
+
+        // Then
+        assert_eq!(
+            files,
+            [PathBuf::from("/docs/a.inv"), PathBuf::from("/docs/b.inv")]
+        );
     }
 
     #[test]

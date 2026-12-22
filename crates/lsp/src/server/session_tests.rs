@@ -279,3 +279,59 @@ fn test_run_previews_a_document_as_edited_just_before() {
     assert!(html.contains("Getting started"), "{html}");
     let _ = handle.join().expect("server thread");
 }
+
+#[test]
+fn test_run_catches_up_with_a_rename_made_before_the_client_watched() {
+    // Given — an indexed workspace, `index.rst` open and rendered clean
+    let text = "Home\n====\n\nSee :doc:`setup`.\n";
+    let setup = "Setup\n=====\n";
+    let workspace = Workspace::new(
+        "session_catch_up",
+        &[("index.rst", text), ("setup.rst", setup)],
+    );
+    let (server, client) = Connection::memory();
+    let handle = std::thread::spawn(move || run(&server));
+    initialize_with(
+        &client,
+        InitializeParams {
+            workspace_folders: Some(vec![lsp_types::WorkspaceFolder {
+                uri: crate::uri::file_uri(&workspace.root).expect("a folder uri"),
+                name: "docs".to_string(),
+            }]),
+            ..InitializeParams::default()
+        },
+    );
+    let messages =
+        || std::iter::from_fn(|| client.receiver.recv_timeout(Duration::from_secs(10)).ok());
+    messages()
+        .find(|message| {
+            statuses(std::slice::from_ref(message))
+                .iter()
+                .any(|status| status["state"] == "ready")
+        })
+        .expect("the workspace indexed");
+    client
+        .sender
+        .send(workspace.open("index.rst", text).into())
+        .unwrap();
+
+    // When — a document is renamed, which the client does not report, as its
+    // watcher had not started; the first change it reports is an unrelated one
+    workspace.rename("setup.rst", "install.rst");
+    client
+        .sender
+        .send(
+            workspace
+                .watched(&[("notes.txt", lsp_types::FileChangeType::CREATED)])
+                .into(),
+        )
+        .unwrap();
+    let codes = messages()
+        .filter_map(|message| workspace.codes_for(&[message], "index.rst"))
+        .find(|codes| !codes.is_empty());
+    drop(client);
+
+    // Then
+    assert_eq!(codes, Some(vec!["link.broken-doc".to_string()]));
+    let _ = handle.join().expect("server thread");
+}

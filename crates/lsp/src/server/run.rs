@@ -8,13 +8,14 @@ use crossbeam_channel::{Receiver, after, never, select, unbounded};
 use lsp_server::{Connection, Message};
 use lsp_types::notification::{Exit, Notification as _};
 use lsp_types::{
-    ClientCapabilities, InitializeParams, ResourceOperationKind, Uri, WorkspaceFolder,
+    ClientCapabilities, FileEvent, InitializeParams, ResourceOperationKind, Uri, WorkspaceFolder,
 };
 use serde::Deserialize;
 
 use super::bazel_manifests::ManifestSource;
 use super::conf_runs::ConfExecution;
 use super::handlers::{handle_notification, handle_request, initialize_result};
+use super::missed_changes::spawn_missed_changes;
 use super::renames::EditShape;
 use super::scan::{ScanEvent, spawn_scan};
 use super::state::ServerState;
@@ -31,7 +32,8 @@ const RENDER_DELAY: Duration = Duration::from_millis(300);
 ///
 /// The workspace scan runs on a thread of its own from the handshake on, so
 /// a document opened meanwhile is diagnosed at once; what the scan finds
-/// reaches the loop as events, beside the client's messages.
+/// reaches the loop as events, beside the client's messages — as do the
+/// changes made before the client watched the workspace's files.
 ///
 /// Renders run once the client has been quiet for [`RENDER_DELAY`], one
 /// document per turn of the loop, so a message arriving meanwhile is answered
@@ -66,6 +68,9 @@ pub fn run(connection: &Connection) -> Result<()> {
         .with_conf_execution(conf_execution(&params))
         .with_bazel_manifests(manifest_source(&params));
     let conf_runs = state.conf_run_events();
+    let (missed_sender, missed_changes) = unbounded::<Vec<FileEvent>>();
+    // Started before the scan reads anything, so no change falls between.
+    let started = state.start_scan();
     let mut scan_events: Receiver<ScanEvent> = never();
     let roots = state.folder_roots();
     if !roots.is_empty() {
@@ -75,7 +80,7 @@ pub fn run(connection: &Connection) -> Result<()> {
     }
     // `initialize_finish` waited for `initialized`, so the server may now
     // send requests of its own.
-    for message in state.watch_files().into_iter().chain(state.start_scan()) {
+    for message in state.watch_files().into_iter().chain(started) {
         connection.sender.send(message)?;
     }
 
@@ -121,8 +126,14 @@ pub fn run(connection: &Connection) -> Result<()> {
                 Vec::new()
             },
             recv(conf_runs) -> event => event.map(|event| state.on_conf_run(event)).unwrap_or_default(),
+            recv(missed_changes) -> changes => {
+                changes.map(|changes| state.on_watched_files(&changes)).unwrap_or_default()
+            }
             recv(render_due) -> _ => state.render_next(),
         };
+        if let Some(missed) = state.take_missed_changes() {
+            spawn_missed_changes(missed, missed_sender.clone());
+        }
         for reply in replies {
             connection.sender.send(reply)?;
         }

@@ -308,3 +308,71 @@ fn test_a_malformed_watch_notification_is_ignored() {
     // When / Then
     assert!(handle_notification(&mut state, malformed).is_empty());
 }
+
+/// Handles what changed in the workspace unreported, once `state`'s client
+/// reports its first change, of a file no document reads.
+fn catch_up(workspace: &Workspace, state: &mut ServerState) -> Vec<Message> {
+    let unrelated = workspace.watched(&[("notes.txt", CREATED)]);
+    let mut messages = handle_notification(state, unrelated);
+    let missed = state.take_missed_changes().expect("the first report");
+    messages.extend(state.on_watched_files(&missed.find()));
+    messages.extend(render_all(state));
+    messages
+}
+
+#[test]
+fn test_a_document_created_unreported_is_indexed_on_the_first_report() {
+    // Given
+    let (workspace, mut state) = scanned("missed_created", &[("index.rst", REFERRING)]);
+    handle_notification(&mut state, workspace.open("index.rst", REFERRING));
+    render_all(&mut state);
+
+    // When
+    workspace.write("setup.rst", SETUP);
+    let messages = catch_up(&workspace, &mut state);
+
+    // Then
+    assert_eq!(project_labels(&mut state, 0), ["install"]);
+    assert_eq!(
+        workspace.codes_for(&messages, "index.rst"),
+        Some(Vec::new())
+    );
+}
+
+#[test]
+fn test_a_fragment_changed_unreported_is_read_again_on_the_first_report() {
+    // Given
+    let includer = "Home\n====\n\n.. include:: note.txt\n";
+    let (workspace, mut state) = scanned(
+        "missed_fragment",
+        &[("index.rst", includer), ("note.txt", "Fine.\n")],
+    );
+    handle_notification(&mut state, workspace.open("index.rst", includer));
+
+    // When
+    workspace.write("note.txt", "Fine.\n\n.. foo::\n");
+    let messages = catch_up(&workspace, &mut state);
+
+    // Then
+    assert_eq!(
+        workspace.codes_for(&messages, "note.txt"),
+        Some(vec!["directive.unknown".to_string()])
+    );
+}
+
+#[test]
+fn test_a_configuration_changed_unreported_is_read_again_on_the_first_report() {
+    // Given
+    let (workspace, mut state) = scanned(
+        "missed_conf",
+        &[("conf.py", ""), ("index.rst", ""), ("draft.rst", SETUP)],
+    );
+    assert_eq!(project_labels(&mut state, 0), ["install"]);
+
+    // When
+    workspace.write("conf.py", "exclude_patterns = ['draft.rst']\n");
+    catch_up(&workspace, &mut state);
+
+    // Then
+    assert!(project_labels(&mut state, 0).is_empty());
+}
