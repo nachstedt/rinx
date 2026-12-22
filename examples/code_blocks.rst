@@ -98,7 +98,7 @@ validated against the block's own length while parsing:
 
 .. code-block:: python
    :linenos:
-   :emphasize-lines: 1,4-5
+   :emphasize-lines: 1,4-
 
    import sys
 

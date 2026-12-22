@@ -8,9 +8,9 @@
 //! code block is. The renderer needs no knowledge of this directive at all.
 //!
 //! The option vocabulary is Sphinx's, shared with `.. code-block::` for the
-//! presentation half ([`super::options`]) and with `.. include::` for the
-//! selection half ([`super::selection`]). What is genuinely its own is here:
-//! naming a file, `:diff:`, `:prepend:`/`:append:`, and `:lineno-match:`.
+//! presentation half ([`super::options`]); the selection half is
+//! [`super::selection`]'s. What is left is here: naming a file, `:diff:`,
+//! `:prepend:`/`:append:`, and `:lineno-match:`.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::spec::{Arguments, DirectiveSpec};
@@ -27,13 +27,13 @@ use crate::directives::options::{
     DirectiveOptions, OptionLine, classify_options, directive_options,
 };
 
-use super::dedent::apply_dedent;
+use super::dedent::dedent_selected_lines;
 use super::diff::unified_diff;
 use super::emphasize::resolve_emphasize_lines;
 use super::options::{
     CodeBlockOptions, CommonCodeOption, SphinxCodeOption, read_common_option, read_sphinx_option,
 };
-use super::selection::{Selection, check_encoding};
+use super::selection::{LineSelection, check_encoding};
 use crate::tab_expansion::{TabWidth, expand_tabs};
 
 /// The directive name, used throughout this module's diagnostics.
@@ -53,7 +53,7 @@ struct LiteralIncludeOptions {
     /// Distinct from an absent one, which means no caption at all.
     bare_caption: bool,
     pyobject: Option<String>,
-    selection: Selection,
+    selection: LineSelection,
 }
 
 /// This directive's entry in the table of directives this build implements.
@@ -127,13 +127,13 @@ pub(in crate::directives) fn parse_literal_include(
     };
 
     let lineno_start = resolve_lineno_start(&own, &read, shared.lineno_start, diagnostics, span);
-    let content = apply_dedent(&read.text.lines().collect::<Vec<&str>>(), shared.dedent);
+    let content = dedent_selected_lines(read.text, shared.dedent);
     let content = splice(&own, content);
 
     let line_count = if content.is_empty() {
         0
     } else {
-        content.lines().count()
+        content.split('\n').count()
     };
     let emphasize_lines = resolve_emphasize_lines(
         shared.emphasize_lines_raw.as_ref(),
@@ -187,15 +187,15 @@ directive_options! {
         /// `:lineno-match:`.
         LinenoMatch => (["lineno-match"], Flag, "Numbers the lines as they are numbered in the file."),
         /// `:lines:`.
-        Lines(String) => (["lines"], "The lines to show, as numbers and ranges."),
+        Lines(String) => (["lines"], "The lines to show, as numbers and ranges, counted between the markers if any are given."),
         /// `:start-after:`.
         StartAfter(String) => (["start-after"], "Shows the file from below the first line holding this text."),
         /// `:end-before:`.
-        EndBefore(String) => (["end-before"], "Shows the file up to above the first line holding this text."),
+        EndBefore(String) => (["end-before"], "Shows the file up to above the next line holding this text."),
         /// `:start-at:`.
         StartAt(String) => (["start-at"], "Shows the file from the first line holding this text."),
         /// `:end-at:`.
-        EndAt(String) => (["end-at"], "Shows the file up to the first line holding this text."),
+        EndAt(String) => (["end-at"], "Shows the file up to the next line holding this text."),
         /// `:tab-width:`.
         TabWidth(i32) => (["tab-width"], IncludeInvalidTabWidth, "How many columns apart the tab stops are; tabs are kept unless written.");
         Common(CommonCodeOption),
@@ -292,7 +292,7 @@ fn read_content(
         let old = with_tab_width(other.text, options.tab_width);
         let new = with_tab_width(file.text, options.tab_width);
         return Some(ReadContent {
-            text: unified_diff(&other.id, &old, &file.id, &new),
+            text: without_final_newline(unified_diff(&other.id, &old, &file.id, &new)),
             first_line: None,
         });
     }
@@ -303,7 +303,7 @@ fn read_content(
     let text = with_tab_width(file.text, options.tab_width);
     if options.selection.is_empty() {
         return Some(ReadContent {
-            text: text.trim_end_matches('\n').to_string(),
+            text: without_final_newline(text),
             first_line: NonZeroU32::new(1),
         });
     }
@@ -314,6 +314,14 @@ fn read_content(
             text: selected.text,
             first_line: selected.first_line,
         })
+}
+
+/// `text` without the newline ending its last line, blank lines before it kept.
+fn without_final_newline(mut text: String) -> String {
+    if text.ends_with('\n') {
+        text.pop();
+    }
+    text
 }
 
 /// A file's text with its tabs expanded to a `:tab-width:`, or as it is when
@@ -550,6 +558,80 @@ mod tests {
 
         // Then — the blank lines between the marker and the def
         assert_eq!(block(directive).content, "\n\ndef main():");
+    }
+
+    #[test]
+    fn test_without_final_newline_keeps_blank_lines() {
+        // Given / When / Then
+        assert_eq!(without_final_newline("a\n\n".to_string()), "a\n");
+        assert_eq!(without_final_newline("a".to_string()), "a");
+    }
+
+    #[test]
+    fn test_selected_lines_keep_their_indentation() {
+        // Given an indented line and no `:dedent:`
+        let (directive, _) = parse("example.py", &["   :lines: 5"]);
+
+        // Then as Sphinx, which strips it only when asked to
+        assert_eq!(block(directive).content, "    return os.getcwd()");
+    }
+
+    #[test]
+    fn test_blank_lines_at_the_edges_of_a_selection_are_kept_and_counted() {
+        // Given a selection starting and ending with a blank line
+        let (directive, diagnostics) = parse_over(
+            &[("f.txt", "MARK\n\nWanted.\n\nMARK\n")],
+            "f.txt",
+            &[
+                "   :start-after: MARK",
+                "   :end-before: MARK",
+                "   :emphasize-lines: 2-3",
+                "   :lineno-match:",
+            ],
+        );
+
+        // Then the text stands at its line of the file
+        assert_eq!(codes(&diagnostics), vec![]);
+        let block = block(directive);
+        assert_eq!(block.content, "\nWanted.\n");
+        assert_eq!(block.lineno_start, NonZeroU32::new(2));
+        assert_eq!(block.emphasize_lines.len(), 2);
+    }
+
+    #[test]
+    fn test_lines_count_within_the_marked_region() {
+        // Given `:lines:` beside the markers of a region
+        let (directive, diagnostics) = parse(
+            "example.py",
+            &[
+                "   :start-after: import",
+                "   :end-before: return",
+                "   :lines: 3",
+                "   :lineno-match:",
+            ],
+        );
+
+        // Then it is numbered by the file's line
+        assert_eq!(codes(&diagnostics), vec![]);
+        let block = block(directive);
+        assert_eq!(block.content, "def main():");
+        assert_eq!(block.lineno_start, NonZeroU32::new(4));
+    }
+
+    #[test]
+    fn test_lines_past_the_end_are_reported_and_the_others_shown() {
+        // Given / When
+        let (directive, diagnostics) = parse("example.py", &["   :lines: 4-9"]);
+
+        // Then as Sphinx, which warns and shows what there is
+        assert_eq!(
+            codes(&diagnostics),
+            vec![DiagnosticCode::IncludeInvalidLineRange]
+        );
+        assert_eq!(
+            block(directive).content,
+            "def main():\n    return os.getcwd()"
+        );
     }
 
     #[test]

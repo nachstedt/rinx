@@ -62,6 +62,18 @@ incompatible ways.
 
 ### Fixed
 
+- `.. include::` and `.. literalinclude::` search the end marker below the
+  start marker, so one text may mark both ends, instead of refusing the
+  selection. `.. literalinclude::`'s `:lines:` counts within the marked lines,
+  as in Sphinx, and shows the lines there are when some are past the end.
+- `.. include::` cuts the file at the very characters of `:start-after:` and
+  `:end-before:`, as docutils does, keeping the text beside a marker on its
+  line. With `:literal:` or `:code:` that shows the `..` of an `.. END`; write
+  `:end-before: .. END`. `:start-line:` and `:end-line:` may be negative.
+- `.. literalinclude::` keeps the selected lines' indentation unless
+  `:dedent:` is given, and blank lines at their edges, as Sphinx does, so
+  `:lineno-match:` numbers them right.
+- `:emphasize-lines:` accepts open-ended ranges (`3-`, `-5`), as Sphinx does.
 - The field list a document opens with is read whole, as in Sphinx: a field's
   body may stand below its marker, and blank lines may separate the fields, so
   neither appears on the page any more and an `:orphan:` after them counts. A

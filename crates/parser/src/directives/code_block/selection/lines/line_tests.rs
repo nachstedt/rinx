@@ -1,17 +1,16 @@
-//! Tests for the line-addressed options: `:lines:` and docutils'
-//! `:start-line:`/`:end-line:`.
+//! Tests for `:lines:`, alone and within a marked region.
 
 use std::num::NonZeroU32;
 
 use rinx_ast::DiagnosticCode;
 
-use super::Selection;
-use super::test_support::{FILE, codes, select};
+use super::super::test_support::{FILE, codes, select};
+use super::{LineSelection, is_one_run, line_number};
 
 #[test]
 fn test_an_empty_selection_is_recognized_as_such() {
     // Given / When
-    let selection = Selection::default();
+    let selection = LineSelection::default();
 
     // Then
     assert!(selection.is_empty());
@@ -20,9 +19,9 @@ fn test_an_empty_selection_is_recognized_as_such() {
 #[test]
 fn test_a_selection_with_any_option_is_not_empty() {
     // Given / When
-    let selection = Selection {
+    let selection = LineSelection {
         lines: Some("1".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // Then
@@ -32,7 +31,7 @@ fn test_a_selection_with_any_option_is_not_empty() {
 #[test]
 fn test_no_options_selects_the_whole_file() {
     // Given / When
-    let (selected, diagnostics) = select(&Selection::default());
+    let (selected, diagnostics) = select(&LineSelection::default());
 
     // Then
     let selected = selected.expect("the whole file is a valid selection");
@@ -44,9 +43,9 @@ fn test_no_options_selects_the_whole_file() {
 #[test]
 fn test_lines_selects_the_named_lines() {
     // Given
-    let selection = Selection {
+    let selection = LineSelection {
         lines: Some("2-3".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -61,9 +60,9 @@ fn test_lines_selects_the_named_lines() {
 #[test]
 fn test_lines_accepts_a_mixed_list() {
     // Given
-    let selection = Selection {
+    let selection = LineSelection {
         lines: Some("1,3-4".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -76,9 +75,9 @@ fn test_lines_accepts_a_mixed_list() {
 #[test]
 fn test_a_discontinuous_lines_selection_has_no_first_line() {
     // Given a list with a gap
-    let selection = Selection {
+    let selection = LineSelection {
         lines: Some("1,3".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -92,9 +91,9 @@ fn test_a_discontinuous_lines_selection_has_no_first_line() {
 #[test]
 fn test_a_range_open_at_its_end_runs_to_the_last_line() {
     // Given Sphinx's right-open range
-    let selection = Selection {
+    let selection = LineSelection {
         lines: Some("3-".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -110,9 +109,9 @@ fn test_a_range_open_at_its_end_runs_to_the_last_line() {
 #[test]
 fn test_a_range_open_at_its_start_runs_from_the_first_line() {
     // Given Sphinx's left-open range
-    let selection = Selection {
+    let selection = LineSelection {
         lines: Some("-2".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -128,9 +127,9 @@ fn test_a_range_open_at_its_start_runs_from_the_first_line() {
 #[test]
 fn test_an_open_ended_range_mixes_with_other_entries() {
     // Given
-    let selection = Selection {
+    let selection = LineSelection {
         lines: Some("1, 4-".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -145,9 +144,9 @@ fn test_an_open_ended_range_mixes_with_other_entries() {
 #[test]
 fn test_a_range_open_at_both_ends_is_reported() {
     // Given a lone dash, which Sphinx refuses too
-    let selection = Selection {
+    let selection = LineSelection {
         lines: Some("-".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -164,9 +163,9 @@ fn test_a_range_open_at_both_ends_is_reported() {
 #[test]
 fn test_an_open_ended_range_starting_past_the_file_is_reported() {
     // Given — Sphinx reads `9-` as line 9 alone, which a 5-line file lacks
-    let selection = Selection {
+    let selection = LineSelection {
         lines: Some("9-".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -188,9 +187,9 @@ fn test_an_open_ended_range_starting_past_the_file_is_reported() {
 #[test]
 fn test_lines_past_the_end_of_the_file_is_reported() {
     // Given
-    let selection = Selection {
+    let selection = LineSelection {
         lines: Some("9".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -212,9 +211,9 @@ fn test_lines_past_the_end_of_the_file_is_reported() {
 #[test]
 fn test_a_backwards_lines_range_is_reported() {
     // Given
-    let selection = Selection {
+    let selection = LineSelection {
         lines: Some("4-2".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -231,9 +230,9 @@ fn test_a_backwards_lines_range_is_reported() {
 #[test]
 fn test_a_non_numeric_lines_entry_is_reported() {
     // Given
-    let selection = Selection {
+    let selection = LineSelection {
         lines: Some("two".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -250,9 +249,9 @@ fn test_a_non_numeric_lines_entry_is_reported() {
 #[test]
 fn test_line_zero_is_reported_rather_than_accepted() {
     // Given — an author counting from zero, which reST never does
-    let selection = Selection {
+    let selection = LineSelection {
         lines: Some("0".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -267,46 +266,75 @@ fn test_line_zero_is_reported_rather_than_accepted() {
 }
 
 #[test]
-fn test_start_line_and_end_line_are_zero_based_and_end_exclusive() {
-    // Given docutils' pair, which indexes from zero unlike everything else
-    let selection = Selection {
-        start_line: Some(1),
-        end_line: Some(3),
-        ..Selection::default()
+fn test_lines_past_the_end_leave_the_ones_there_are() {
+    // Given
+    let selection = LineSelection {
+        lines: Some("4-4000000000".to_string()),
+        ..LineSelection::default()
+    };
+
+    // When
+    let (selected, diagnostics) = select(&selection);
+
+    // Then
+    let selected = selected.expect("two lines are there");
+    assert_eq!(selected.text, "four\nfive");
+    assert_eq!(selected.first_line, NonZeroU32::new(4));
+    assert_eq!(
+        codes(&diagnostics),
+        vec![DiagnosticCode::IncludeInvalidLineRange]
+    );
+    assert!(
+        diagnostics[0]
+            .message
+            .contains("names line 6, but the file")
+    );
+}
+
+#[test]
+fn test_lines_keep_their_written_order_and_repetitions() {
+    // Given
+    let selection = LineSelection {
+        lines: Some("3,1-2,1".to_string()),
+        ..LineSelection::default()
     };
 
     // When
     let (selected, _) = select(&selection);
 
-    // Then — indices 1 and 2, which an author reads as lines 2 and 3
-    let selected = selected.expect("a valid range");
-    assert_eq!(selected.text, "two\nthree");
-    assert_eq!(selected.first_line, NonZeroU32::new(2));
+    // Then
+    let selected = selected.expect("a valid list");
+    assert_eq!(selected.text, "three\none\ntwo\none");
+    assert_eq!(selected.first_line, None);
 }
 
 #[test]
-fn test_an_end_line_past_the_file_is_clamped_rather_than_reported() {
-    // Given — docutils treats this as "to the end", not as a mistake
-    let selection = Selection {
-        start_line: Some(3),
-        end_line: Some(99),
-        ..Selection::default()
+fn test_lines_count_from_the_start_marker() {
+    // Given a region of the lines two to four
+    let selection = LineSelection {
+        start_after: Some("one".to_string()),
+        end_at: Some("four".to_string()),
+        lines: Some("2-".to_string()),
+        ..LineSelection::default()
     };
 
     // When
     let (selected, diagnostics) = select(&selection);
 
     // Then
-    assert_eq!(selected.expect("a valid range").text, "four\nfive");
+    let selected = selected.expect("lines of the region");
+    assert_eq!(selected.text, "three\nfour");
+    assert_eq!(selected.first_line, NonZeroU32::new(3));
     assert!(diagnostics.is_empty());
 }
 
 #[test]
-fn test_a_start_line_past_the_file_is_reported() {
-    // Given
-    let selection = Selection {
-        start_line: Some(99),
-        ..Selection::default()
+fn test_lines_past_the_marked_region_are_reported() {
+    // Given a line the file has, but the region does not
+    let selection = LineSelection {
+        start_after: Some("three".to_string()),
+        lines: Some("3".to_string()),
+        ..LineSelection::default()
     };
 
     // When
@@ -318,24 +346,20 @@ fn test_a_start_line_past_the_file_is_reported() {
         codes(&diagnostics),
         vec![DiagnosticCode::IncludeInvalidLineRange]
     );
+    assert!(diagnostics[0].message.contains("the markers select has 2"));
 }
 
 #[test]
-fn test_an_end_line_before_the_start_line_is_reported() {
-    // Given
-    let selection = Selection {
-        start_line: Some(3),
-        end_line: Some(1),
-        ..Selection::default()
-    };
+fn test_is_one_run_only_without_gaps_and_repetitions() {
+    // Given / When / Then
+    assert!(is_one_run(&[2..=3, 4..=4, 5..=9]));
+    assert!(!is_one_run(&[2..=3, 5..=5]));
+    assert!(!is_one_run(&[2..=3, 3..=4]));
+    assert!(!is_one_run(&[1..=usize::MAX, 1..=2]));
+}
 
-    // When
-    let (selected, diagnostics) = select(&selection);
-
-    // Then
-    assert!(selected.is_none());
-    assert_eq!(
-        codes(&diagnostics),
-        vec![DiagnosticCode::IncludeInvalidLineRange]
-    );
+#[test]
+fn test_line_number_counts_from_one() {
+    // Given / When / Then
+    assert_eq!(line_number(0), NonZeroU32::new(1));
 }

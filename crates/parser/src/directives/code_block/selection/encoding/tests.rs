@@ -2,8 +2,8 @@
 
 use rinx_ast::DiagnosticCode;
 
+use super::super::test_support::{a_span, codes};
 use super::check_encoding;
-use super::test_support::{a_span, codes};
 use crate::diagnostics::Diagnostics;
 
 #[test]

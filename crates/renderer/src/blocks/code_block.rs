@@ -97,7 +97,15 @@ pub(crate) fn render_code(
     ctx: &mut RenderCtx,
 ) {
     let highlighted = match ctx.highlighter.highlight(content, language) {
-        Ok(lines) => lines,
+        Ok(Some(mut lines)) => {
+            // The highlighter reads lines by the newline ending each, so it
+            // yields none for the blank line behind a final one.
+            if content.ends_with('\n') {
+                lines.push(String::new());
+            }
+            Some(lines)
+        }
+        Ok(None) => None,
         Err(mut error) => {
             if !force {
                 error.span = span;
@@ -264,6 +272,25 @@ mod tests {
             html.contains("<div class=\"highlight-python notranslate\""),
             "{html}"
         );
+    }
+
+    #[test]
+    fn test_render_code_block_numbers_a_blank_last_line() {
+        // Given a file's selection ending with a blank line, in a language
+        // that is highlighted and in one that is not
+        for language in ["python", "none"] {
+            let mut block = block(language, "\nx\n");
+            block.linenos = true;
+
+            // When
+            let html = render(&block);
+
+            // Then
+            assert!(
+                html.contains("<span class=\"linenos\">3</span></pre>"),
+                "{html}"
+            );
+        }
     }
 
     #[test]

@@ -5,6 +5,7 @@
 //! renderer. Shared with `.. literalinclude::`, whose emphasized lines are
 //! counted over the text it selected from the file.
 
+use std::collections::BTreeSet;
 use std::num::NonZeroU32;
 
 use rinx_ast::{Diagnostic, DiagnosticCode};
@@ -12,6 +13,8 @@ use rinx_ast::{Diagnostic, DiagnosticCode};
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::directives::option_value::Located;
+
+use super::line_range::parse_line_range;
 
 /// Expands an `:emphasize-lines:` value into sorted, deduplicated line
 /// numbers, dropping and reporting any that the block does not have.
@@ -36,53 +39,33 @@ pub(super) fn resolve_emphasize_lines(
         ));
     };
 
-    let mut lines = Vec::new();
+    let mut lines = BTreeSet::new();
     for part in value.split(',') {
         let part = part.trim();
         if part.is_empty() {
             continue;
         }
-        match parse_line_range(part) {
-            Some(range) => lines.extend(range),
-            None => report(format!("could not read '{part}'")),
+        let Ok(range) = parse_line_range(part, line_count) else {
+            report(format!("could not read '{part}'"));
+            continue;
+        };
+        if *range.end() > line_count {
+            let line = (*range.start()).max(line_count + 1);
+            report(format!(
+                "line {line} is past the end of a {line_count}-line block"
+            ));
         }
+        lines.extend(*range.start()..=(*range.end()).min(line_count));
     }
-
-    lines.sort_unstable();
-    lines.dedup();
-
-    let limit = u32::try_from(line_count).unwrap_or(u32::MAX);
-    let (within, beyond): (Vec<NonZeroU32>, Vec<NonZeroU32>) =
-        lines.into_iter().partition(|line| line.get() <= limit);
-    for line in &beyond {
-        report(format!(
-            "line {line} is past the end of a {line_count}-line block"
-        ));
-    }
-    within
-}
-
-/// Reads one comma-separated entry: either `4` or a `3-5` range.
-fn parse_line_range(part: &str) -> Option<Vec<NonZeroU32>> {
-    if let Some((first, last)) = part.split_once('-') {
-        let first: NonZeroU32 = first.trim().parse().ok()?;
-        let last: NonZeroU32 = last.trim().parse().ok()?;
-        if last < first {
-            return None;
-        }
-        return Some(
-            (first.get()..=last.get())
-                .filter_map(NonZeroU32::new)
-                .collect(),
-        );
-    }
-    part.parse::<NonZeroU32>().ok().map(|line| vec![line])
+    lines
+        .into_iter()
+        .filter_map(|line| NonZeroU32::new(u32::try_from(line).ok()?))
+        .collect()
 }
 
 #[cfg(test)]
 mod tests {
     use super::super::test_support::{codes, parse};
-    use super::*;
     use rinx_ast::DiagnosticCode;
 
     #[test]
@@ -171,28 +154,41 @@ mod tests {
     }
 
     #[test]
-    fn test_parse_line_range_reads_a_single_line() {
-        // Given / When
-        let parsed = parse_line_range("4");
+    fn test_parse_code_block_fills_in_an_open_emphasize_range() {
+        // Given Sphinx's ranges open at either end
+        let body = [
+            "   :emphasize-lines: -1,3-",
+            "",
+            "   a",
+            "   b",
+            "   c",
+            "   d",
+        ];
+
+        // When
+        let (block, diagnostics) = parse("python", &body);
 
         // Then
-        assert_eq!(parsed, Some(vec![NonZeroU32::new(4).unwrap()]));
+        assert!(diagnostics.is_empty(), "{diagnostics:?}");
+        let emphasized: Vec<u32> = block.emphasize_lines.iter().map(|l| l.get()).collect();
+        assert_eq!(emphasized, vec![1, 3, 4]);
     }
 
     #[test]
-    fn test_parse_line_range_rejects_zero() {
-        // Given — line numbering is 1-based
-        // When / Then
-        assert_eq!(parse_line_range("0"), None);
-    }
+    fn test_parse_code_block_reports_a_range_past_the_end_once() {
+        // Given a range far longer than the block
+        let body = ["   :emphasize-lines: 2-4000000000", "", "   a", "   b"];
 
-    #[test]
-    fn test_parse_line_range_reads_an_inclusive_range() {
-        // Given / When
-        let parsed = parse_line_range("2-4").expect("a well-formed range");
+        // When
+        let (block, diagnostics) = parse("python", &body);
 
-        // Then — inclusive at both ends
-        let lines: Vec<u32> = parsed.iter().map(|l| l.get()).collect();
-        assert_eq!(lines, vec![2, 3, 4]);
+        // Then
+        assert_eq!(
+            codes(&diagnostics),
+            vec![DiagnosticCode::CodeBlockEmphasizeLinesInvalid]
+        );
+        assert!(diagnostics[0].message.contains("line 3 is past the end"));
+        let emphasized: Vec<u32> = block.emphasize_lines.iter().map(|l| l.get()).collect();
+        assert_eq!(emphasized, vec![2]);
     }
 }

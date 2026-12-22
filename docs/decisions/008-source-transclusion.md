@@ -127,6 +127,15 @@ block: the same content and the same nine presentation options.
 The renderer needed no changes whatsoever. Highlighting, line numbers,
 emphasis and captions all worked as they stood.
 
+### Each directive selects as its own reference does
+
+Both have `:start-after:` and `:end-before:`, but docutils' and Sphinx's are
+not one operation, so there are two types rather than one with the union of the
+options. docutils clips *text*: `:start-line:`/`:end-line:` first, then at the
+characters of a marker, keeping what stands beside it on its line. Sphinx
+filters *lines*: the markers first, then `:lines:` within the result. In both,
+the end marker is searched only in what the start marker left.
+
 ### Selecting nothing is always a diagnostic
 
 `:start-after:` text that appears nowhere, a `:lines:` past the end of the

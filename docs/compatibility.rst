@@ -444,10 +444,12 @@ Directives
      - ✅ ℹ️
      - - ``:parser:`` is not supported.
        - ``:encoding:`` is UTF-8 only.
+       - Options that select nothing are reported.
        - The file must be declared in ``parse_data``, and not in ``srcs``.
    * - ``.. literalinclude::``
      - ✅ ℹ️
      - - ``:pyobject:`` is refused; use ``:start-after:``/``:end-before:``.
+       - ``:dedent:`` removes only whitespace, never text.
        - ``:lineno-match:`` is refused with ``:diff:`` or a discontinuous
          ``:lines:``.
        - ``:encoding:`` is UTF-8 only.

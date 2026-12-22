@@ -1,19 +1,20 @@
-//! Tests for the text-addressed bounds: `:start-after:`, `:start-at:`,
+//! Tests for the markers: `:start-after:`, `:start-at:`,
 //! `:end-before:` and `:end-at:`.
 
 use std::num::NonZeroU32;
 
 use rinx_ast::DiagnosticCode;
 
-use super::Selection;
-use super::test_support::{codes, select};
+use super::super::test_support::{a_span, codes, select};
+use super::{LineSelection, SelectedLines};
+use crate::diagnostics::Diagnostics;
 
 #[test]
 fn test_start_after_begins_below_the_matching_line() {
     // Given
-    let selection = Selection {
+    let selection = LineSelection {
         start_after: Some("two".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -28,9 +29,9 @@ fn test_start_after_begins_below_the_matching_line() {
 #[test]
 fn test_start_at_begins_on_the_matching_line() {
     // Given
-    let selection = Selection {
+    let selection = LineSelection {
         start_at: Some("two".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -46,9 +47,9 @@ fn test_start_at_begins_on_the_matching_line() {
 #[test]
 fn test_end_before_stops_above_the_matching_line() {
     // Given
-    let selection = Selection {
+    let selection = LineSelection {
         end_before: Some("four".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -61,9 +62,9 @@ fn test_end_before_stops_above_the_matching_line() {
 #[test]
 fn test_end_at_stops_below_the_matching_line() {
     // Given
-    let selection = Selection {
+    let selection = LineSelection {
         end_at: Some("four".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -79,10 +80,10 @@ fn test_end_at_stops_below_the_matching_line() {
 #[test]
 fn test_start_after_and_end_before_bracket_a_region() {
     // Given the shape a marked-up example file is written for
-    let selection = Selection {
+    let selection = LineSelection {
         start_after: Some("one".to_string()),
         end_before: Some("five".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -95,9 +96,9 @@ fn test_start_after_and_end_before_bracket_a_region() {
 #[test]
 fn test_unmatched_start_after_text_is_reported() {
     // Given a marker that is not in the file — usually a typo
-    let selection = Selection {
+    let selection = LineSelection {
         start_after: Some("nowhere".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -124,9 +125,9 @@ fn test_unmatched_start_after_text_is_reported() {
 #[test]
 fn test_unmatched_end_before_text_is_reported() {
     // Given
-    let selection = Selection {
+    let selection = LineSelection {
         end_before: Some("nowhere".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
@@ -140,52 +141,94 @@ fn test_unmatched_end_before_text_is_reported() {
     );
 }
 
+/// Applies `selection` to `file`, which must report nothing.
+fn select_from(file: &str, selection: &LineSelection) -> SelectedLines {
+    let mut diagnostics = Diagnostics::default();
+    let selected = selection.apply(file, "literalinclude", &mut diagnostics, Some(a_span()));
+    assert_eq!(codes(&diagnostics), vec![]);
+    selected.expect("a valid selection")
+}
+
+/// A file whose region is bracketed by one marker written twice.
+const TWICE: &str = "intro\nMARK\nWanted.\nMARK\nrest\n";
+
 #[test]
-fn test_text_bounds_search_only_what_the_line_options_kept() {
-    // Given a marker that exists in the file but not in the kept range
-    let selection = Selection {
-        lines: Some("1-2".to_string()),
-        start_after: Some("four".to_string()),
-        ..Selection::default()
+fn test_the_end_marker_is_searched_below_the_start_marker() {
+    // Given one marker for both ends
+    let marker = || Some("MARK".to_string());
+    let after_before = LineSelection {
+        start_after: marker(),
+        end_before: marker(),
+        ..LineSelection::default()
+    };
+    let after_at = LineSelection {
+        start_after: marker(),
+        end_at: marker(),
+        ..LineSelection::default()
     };
 
-    // When
-    let (selected, diagnostics) = select(&selection);
-
-    // Then — the narrowing happens first, so this is honestly not found
-    assert!(selected.is_none());
-    assert_eq!(
-        codes(&diagnostics),
-        vec![DiagnosticCode::IncludeTextNotFound]
-    );
+    // When / Then
+    assert_eq!(select_from(TWICE, &after_before).text, "Wanted.");
+    assert_eq!(select_from(TWICE, &after_at).text, "Wanted.\nMARK");
 }
 
 #[test]
-fn test_bounds_that_cross_select_nothing_and_are_reported() {
-    // Given an end above the start
-    let selection = Selection {
+fn test_end_before_passes_over_the_first_line() {
+    // Given a start marker that is kept and matches the end marker too
+    let selection = LineSelection {
+        start_at: Some("MARK".to_string()),
+        end_before: Some("MARK".to_string()),
+        ..LineSelection::default()
+    };
+
+    // When
+    let selected = select_from(TWICE, &selection);
+
+    // Then
+    assert_eq!(selected.text, "MARK\nWanted.");
+    assert_eq!(selected.first_line, NonZeroU32::new(2));
+}
+
+#[test]
+fn test_end_at_accepts_the_first_line() {
+    // Given
+    let selection = LineSelection {
+        start_at: Some("MARK".to_string()),
+        end_at: Some("MARK".to_string()),
+        ..LineSelection::default()
+    };
+
+    // When / Then
+    assert_eq!(select_from(TWICE, &selection).text, "MARK");
+}
+
+#[test]
+fn test_an_end_marker_only_above_the_start_marker_is_reported() {
+    // Given
+    let selection = LineSelection {
         start_after: Some("four".to_string()),
         end_before: Some("two".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When
     let (selected, diagnostics) = select(&selection);
 
-    // Then
+    // Then — as Sphinx, which looks for it below the start marker only
     assert!(selected.is_none());
     assert_eq!(
         codes(&diagnostics),
-        vec![DiagnosticCode::IncludeEmptySelection]
+        vec![DiagnosticCode::IncludeTextNotFound]
     );
+    assert!(diagnostics[0].message.contains("is in the file, but"));
 }
 
 #[test]
 fn test_start_after_on_the_last_line_selects_nothing_and_is_reported() {
     // Given a marker with no lines below it
-    let selection = Selection {
+    let selection = LineSelection {
         start_after: Some("five".to_string()),
-        ..Selection::default()
+        ..LineSelection::default()
     };
 
     // When

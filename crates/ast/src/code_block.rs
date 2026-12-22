@@ -121,7 +121,7 @@ impl CodeBlock {
         if self.content.is_empty() {
             return 0;
         }
-        self.content.lines().count()
+        self.content.split('\n').count()
     }
 }
 
@@ -176,8 +176,8 @@ mod tests {
         // Given — a body whose last line is empty
         let code = block("one\n");
 
-        // When / Then — `lines()` does not invent a line after the final \n
-        assert_eq!(code.line_count(), 1);
+        // When / Then — no newline ends the content, so this one starts a line
+        assert_eq!(code.line_count(), 2);
     }
 
     #[test]
