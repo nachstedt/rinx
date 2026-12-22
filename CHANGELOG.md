@@ -160,6 +160,9 @@ incompatible ways.
   docutils and the editor, in documents, included and other read files, and
   `rst_prolog`/`rst_epilog`. Before, `rinx parse` read such a file as one long
   line.
+- A form feed or vertical tab in a document or an included fragment is read as
+  a space, as in docutils, so `-` or `..` followed by one opens a list item or
+  a directive.
 - A warning inside a file included with `:tab-width:` names the column in the
   file rather than in its tab-expanded text, so the editor underlines the
   right characters.

@@ -159,6 +159,28 @@ fn test_parse_ends_a_line_at_a_lone_carriage_return() {
 }
 
 #[test]
+fn test_parse_reads_a_form_feed_and_a_vertical_tab_as_a_space() {
+    for separator in ['\u{c}', '\u{b}'] {
+        // Given a control character everywhere the markup needs a space
+        let input =
+            format!("-{separator}item\n\n..{separator}unknown-thing::\n\n::\n\n  a{separator}b\n");
+
+        // When
+        let doc = parse_document("test.rst", &input);
+
+        // Then the document is the one written with spaces, positions included
+        let spaced = parse_document("test.rst", &input.replace(separator, " "));
+        assert_eq!(doc, spaced);
+        assert!(matches!(doc.nodes[0], Node::BulletList { .. }));
+        assert_eq!(doc.diagnostics.len(), 1);
+        assert_eq!(
+            doc.diagnostics[0].span.map(|span| span.start),
+            Some(Position::new(3, 1))
+        );
+    }
+}
+
+#[test]
 fn test_parse_creates_target_node_for_explicit_target() {
     // Given
     let input = ".. _my-target:\n\nSome text.";

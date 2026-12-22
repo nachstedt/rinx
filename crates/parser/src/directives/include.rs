@@ -37,6 +37,7 @@ use crate::headings::Adornment;
 
 use super::code_block::{Selection, check_encoding};
 use crate::tab_expansion::{TabExpansion, expand_tabs};
+use crate::vertical_whitespace::vertical_whitespace_as_spaces;
 
 /// The directive name, used throughout this module's diagnostics.
 const DIRECTIVE: &str = "include";
@@ -194,6 +195,7 @@ pub(in crate::directives) fn parse_include(
         .included(file_id, &file.id, &stack)
         .nested(first_line - 1, 0)
         .with_tab_columns(&columns);
+    let text = vertical_whitespace_as_spaces(&text);
     let lines: Vec<&str> = text.lines().collect();
     parse_blocks(&lines, adornment_order, diagnostics, &included_ctx)
 }
@@ -1117,6 +1119,50 @@ mod tests {
             panic!("expected a code block, got {:?}", document.nodes);
         };
         assert_eq!(block.content, "a   b");
+    }
+
+    #[test]
+    fn test_a_form_feed_in_a_fragment_is_parsed_as_a_space() {
+        // Given / When
+        let document = parse_document(
+            &[("page.rst", "One\u{c}page.\n\n-\u{b}item\n")],
+            ".. include:: page.rst\n",
+        );
+
+        // Then
+        assert_eq!(paragraphs(&document.nodes[..1]), ["One page."]);
+        assert!(matches!(document.nodes[1], Node::BulletList { .. }));
+    }
+
+    #[test]
+    fn test_a_marker_is_compared_with_the_files_own_form_feed() {
+        // Given a marker spelling the space the form feed is parsed as
+        let document = parse_document(
+            &[("page.rst", "BE\u{c}GIN\n\nText.\n")],
+            ".. include:: page.rst\n   :start-after: BE GIN\n",
+        );
+
+        // Then the file does not hold it, as in docutils
+        assert_eq!(codes(&document), vec![DiagnosticCode::IncludeTextNotFound]);
+    }
+
+    #[test]
+    fn test_a_literal_include_keeps_a_form_feed() {
+        // Given / When
+        let document = parse_document(
+            &[("page.txt", "One\u{c}page.\n")],
+            ".. include:: page.txt\n   :literal:\n",
+        );
+
+        // Then docutils converts it only in text it parses
+        let Some(Node::Directive {
+            directive: Directive::CodeBlock(block),
+            ..
+        }) = document.nodes.first()
+        else {
+            panic!("expected a code block, got {:?}", document.nodes);
+        };
+        assert_eq!(block.content, "One\u{c}page.");
     }
 
     #[test]
