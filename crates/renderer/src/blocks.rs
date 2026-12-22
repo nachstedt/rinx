@@ -61,7 +61,7 @@ mod tables;
 mod target_anchor;
 mod uml;
 
-pub(crate) use dispatch::{collect_anonymous_targets, render_nodes};
+pub(crate) use dispatch::render_nodes;
 pub use entity::{EntityTemplates, load_entity_templates};
 pub(crate) use entity_update::EntityUpdateVisibility;
 // Reused by `crate::inline::image` for an `InlineImage` node, whose `<img>`

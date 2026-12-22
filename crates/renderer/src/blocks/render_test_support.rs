@@ -56,8 +56,6 @@ fn with_ctx_over<R>(
     embedded_assets: &EmbeddedAssets,
     body: impl FnOnce(&mut RenderCtx<'_>) -> R,
 ) -> R {
-    let anon_targets = Vec::new();
-    let mut anon_index = 0;
     let domain_resolver = crate::resolution::DomainObjectResolver::new(index);
     let option_resolver = crate::resolution::OptionResolver::new(index);
     // These tests render body constructs, none of which is an entity, so the
@@ -86,8 +84,7 @@ fn with_ctx_over<R>(
         entity_templates: &crate::blocks::EntityTemplates::new(),
         entity_template_errors: &mut Vec::new(),
         doc_path,
-        anon_targets: &anon_targets,
-        anon_index: &mut anon_index,
+        anonymous_links: crate::anonymous_links::AnonymousLinks::of(nodes),
         hyperlink_targets: &crate::hyperlink_target::DocumentHyperlinkTargets::default(),
         original_doc_path: doc_path,
         broken_links: &mut Vec::new(),

@@ -266,8 +266,7 @@ fn render_hyperlink_reference(
                 html,
                 text,
                 *span,
-                ctx.anon_targets,
-                ctx.anon_index,
+                ctx.anonymous_links.destination_of(inline),
                 ctx.hyperlink_targets,
                 ctx.broken_links,
             );
