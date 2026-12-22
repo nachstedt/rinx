@@ -1,0 +1,10 @@
+@startuml
+participant "Plain participant" as A
+participant "**Bold** participant" as B
+A -> B: //italic//, **//both//** and ""monospaced"" text
+note right of B: A note with some longer text in it
+note left of A
+  <font:Arial>a font the build does not bring</font>
+  <font:Serif>serif, **bold** and //italic//</font>
+end note
+@enduml

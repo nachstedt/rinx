@@ -53,6 +53,9 @@ incompatible ways.
 
 ### Fixed
 
+- Diagrams on macOS are measured with the bundled DejaVu fonts, as on Linux,
+  rather than with the host's, so a diagram no longer changes with the machine
+  that builds it.
 - A grid table's cells are found by tracing their borders, as in docutils, so
   a `|` or `+` in a cell's text, such as ``` ``a | b`` ```, no longer splits the
   cell or adds a column. A table whose first row holds only `|` characters is
