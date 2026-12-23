@@ -55,6 +55,9 @@ check(set(libraries["//examples:root_docs"]["generated_parse_data"]) ==
       "root_docs' generated parse_data is not located")
 check(set(libraries["//examples:root_docs"]["generated_images"]) == {"examples/data/generated_logo.svg"},
       "root_docs' generated image is not located")
+generated_docs = [src["generated"] for src in libraries["//examples/generated:docs"]["srcs"] if "generated" in src]
+check(len(generated_docs) == 1 and generated_docs[0].endswith("/bin/examples/generated/catalog.rst"),
+      "the generated document is not located")
 check(manifest["site"]["entity_schema"] == {"source": "examples/entities/entities.toml"},
       "the site's schema is not recorded")
 check([inv["name"] for inv in manifest["inventories"]] == ["python"], "the inventories are not recorded")

@@ -17,7 +17,8 @@
 #
 # A file a rule generates is declared alike and read through each of them,
 # although it lies below `bazel-out/` rather than at the path the document
-# names.
+# names. So is a document in `srcs`, whose own paths resolve from its path in
+# the workspace (examples/generated/catalog.rst).
 
 set -euo pipefail
 
@@ -109,6 +110,21 @@ if grep -l "bazel-out" "$SITE_OUT/csv_table.html" "$SITE_OUT/includes.html"; the
     exit 1
 fi
 echo "SUCCESS: The generated files' text is in the pages."
+
+echo "=== Testing a generated document is named by its path in the workspace ==="
+expect_on_page generated/catalog.html "This catalog lists 3 fruits."
+expect_on_page generated/catalog.html "<p>Plum</p>"
+expect_on_page generated/catalog.html "The catalog is <em>updated</em> every season."
+expect_on_page generated/catalog.html 'src="../../_images/examples/generated/fruit.svg"'
+expect_on_page generated/catalog.html '<a href="tasting.html">Tasting notes</a>'
+expect_on_page generated/index.html '<a href="catalog.html">Fruit catalog</a>'
+expect_on_page generated/index.html 'href="catalog.html"><span class="doc">Fruit catalog</span>'
+if grep -l "bazel-out" "$SITE_OUT"/generated/*.html bazel-bin/examples/generated/catalog.ast \
+    bazel-bin/examples/site.project.index; then
+    echo "ERROR: the files above name the output directory."
+    exit 1
+fi
+echo "SUCCESS: The generated document links and is linked like any other."
 
 expect_failure_without "$ROOT_BUILD"   "data/fruits.csv"       "$CSV_DOC"     "csv-table :file:"
 expect_failure_without "$ROOT_BUILD"   "shared/parameters.rst" "$INCLUDE_DOC" "include source"

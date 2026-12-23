@@ -11,12 +11,17 @@ load("//rules:lsp_manifest.bzl", "lsp_file", "lsp_label")
 def _relocated_args(flag, file):
     """The arguments locating a file for the worker, if it needs any.
 
-    A document names a file by its `short_path`. A source file lies there in
-    the sandbox, but a generated one lies below `bazel-out/`.
+    A document names a file by its project path: its `short_path`, or
+    `external/<repository>/...` for a file of another repository. A source
+    file lies there in the sandbox, but a generated one lies below
+    `bazel-out/`.
     """
-    if file.path == file.short_path:
+    project_path = file.short_path
+    if project_path.startswith("../"):
+        project_path = "external/" + project_path.removeprefix("../")
+    if file.path == project_path:
         return None
-    return [flag, file.short_path, file.path]
+    return [flag, project_path, file.path]
 
 def _relocated_image_args(image):
     return _relocated_args("--image", image)
@@ -81,8 +86,9 @@ def _rinx_library_impl(ctx):
 
     # Where the parser finds what a rule generated. The schema is among them
     # because the paths in its `[import_keys]` are relative to it.
+    # The prolog and the epilog are named in diagnostics.
     parse_file_args = ctx.actions.args()
-    parse_file_args.add_all(ctx.files.parse_data + schema_inputs, map_each = _relocated_parse_file_args)
+    parse_file_args.add_all(ctx.files.parse_data + schema_inputs + splice_inputs, map_each = _relocated_parse_file_args)
 
     ast_files = []
     doctest_plans = []
@@ -102,12 +108,15 @@ def _rinx_library_impl(ctx):
 
         ctx.actions.run(
             executable = worker,
+            # A generated source is located like any other generated file, by
+            # which the worker names the document by its project path — as the
+            # rules name it in `--doc-path` and `--allowed`.
             arguments = [
                 "parse",
                 "--input", src.path,
                 "--output", ast_raw.path,
                 "--default-domain", ctx.attr.default_domain,
-            ] + schema_args + diagram_args + jinja_args + default_role_args + splice_args + parse_config_args + [parse_file_args],
+            ] + schema_args + diagram_args + jinja_args + default_role_args + splice_args + parse_config_args + (_relocated_parse_file_args(src) or []) + [parse_file_args],
             # `parse_data` files join the parse action's inputs because the
             # parser genuinely reads them: `.. csv-table::`'s `:file:`, and the
             # sources `.. include::`/`.. literalinclude::` splice into the
@@ -279,7 +288,7 @@ rinx_library = rule(
     attrs = {
         "srcs": attr.label_list(
             allow_files = [".rst"],
-            doc = "reStructuredText source files owned by this library.",
+            doc = "reStructuredText source files owned by this library. Each becomes a page at its path in the workspace. A file a rule generates has the path it would have beside its source, and whatever it names resolves relative to that.",
         ),
         "parse_data": attr.label_list(
             allow_files = True,

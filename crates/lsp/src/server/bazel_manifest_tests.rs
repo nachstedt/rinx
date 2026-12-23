@@ -382,6 +382,55 @@ fn test_a_mistake_in_a_generated_fragment_is_shown_in_the_generated_file() {
 }
 
 #[test]
+fn test_a_generated_document_is_named_and_read_from_its_workspace_path() {
+    // Given `a/made.rst`, lying below the execution root only, which names a
+    // source file, a generated one, an undeclared one and a source document
+    let made = "Made\n====\n\n.. include:: part.rst\n\n.. csv-table::\n   :file: rows.csv\n\n\
+                .. include:: undeclared.rst\n\n:doc:`index`\n";
+    let index = "Title\n=====\n\n:doc:`made`\n\n.. toctree::\n\n   made\n";
+    let generated = "bazel-out/k8-fastbuild/bin/a/made.rst";
+    let rows = "bazel-out/k8-fastbuild/bin/a/rows.csv";
+    let workspace = bazel_workspace(
+        "bazel_generated_document",
+        &[
+            ("a/index.rst", index),
+            ("a/part.rst", "Part.\n"),
+            ("a/undeclared.rst", "Part.\n"),
+            (generated, made),
+            (rows, "a, b\n"),
+            (
+                "site.lsp_manifest.json",
+                &manifest(
+                    "//:site",
+                    vec![library(
+                        "//a:docs",
+                        &["a/index.rst"],
+                        &serde_json::json!({
+                            "srcs": [{"source": "a/index.rst"}, {"generated": generated}],
+                            "allowed_docs": ["a/index", "a/made"],
+                            "parse_data": ["a/part.rst", "a/rows.csv"],
+                            "generated_parse_data": {"a/rows.csv": {"generated": rows}},
+                        }),
+                    )],
+                ),
+            ),
+        ],
+    );
+    let (mut state, _) = scanned_with(
+        &workspace,
+        ManifestSource::Granted(vec![workspace.root.join("site.lsp_manifest.json")]),
+    );
+
+    // When
+    let index_codes = opened_codes(&mut state, &workspace, "a/index.rst", index);
+    let made_codes = opened_codes(&mut state, &workspace, generated, made);
+
+    // Then — only the file the build would not find is reported
+    assert_eq!(index_codes, Vec::<String>::new());
+    assert_eq!(made_codes, ["include.file-unreadable"]);
+}
+
+#[test]
 fn test_a_prolog_mistake_is_shown_in_the_prolog() {
     // Given
     let workspace = bazel_workspace(

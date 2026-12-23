@@ -1,0 +1,20 @@
+.. _fruit-catalog:
+
+Fruit catalog
+=============
+
+This catalog lists @COUNT@ fruits. Its number was filled in by the genrule that
+wrote this page, which belongs to :doc:`index`.
+
+.. image:: fruit.svg
+   :alt: A fruit
+
+.. csv-table:: The fruits
+   :header: Fruit, Colour
+   :file: fruits.csv
+
+.. include:: season.rst.inc
+
+.. toctree::
+
+   tasting
