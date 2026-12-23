@@ -19,7 +19,7 @@ use rinx_ast::find_spelling;
 
 use super::domains::object_type::resolve_domain_object_type;
 use super::entity_section::declares_section_anywhere;
-use super::mistyped::{known_directive_names, probably_meant};
+use super::mistyped::{known_names_alike, probably_meant};
 use super::scope::resolve_scope_directive;
 use super::spec::registered_directive;
 use super::substitution::opens_substitution_definition;
@@ -92,8 +92,7 @@ pub fn directive_spelling(written: &str, ctx: &ParseCtx<'_>) -> Option<String> {
     if is_known_directive(written, ctx) {
         return Some(written.to_string());
     }
-    let names = known_directive_names(ctx);
-    find_spelling(written, names.iter().map(String::as_str)).map(str::to_string)
+    find_spelling(written, known_names_alike(written, ctx)).map(str::to_string)
 }
 
 /// Whether `name`, exactly so, is a directive this build implements, or one the project's

@@ -229,6 +229,12 @@ fn split_mode(name: &str, value: &str) -> (String, FieldMutationMode) {
 /// `field` as an identity field, the schema's fields or its sections spell it,
 /// when only the letter case differs, which docutils lowers.
 fn declared_spelling(field: &str, ctx: &ParseCtx<'_>) -> String {
+    if PROTECTED_FIELDS.contains(&field)
+        || ctx.schema.declares_field(field)
+        || is_declared_section(field, ctx)
+    {
+        return field.to_string();
+    }
     let fields = ctx.schema.field_names();
     let sections = ctx.schema.types().iter().flat_map(|entity_type| {
         let names = entity_type.sections.iter();

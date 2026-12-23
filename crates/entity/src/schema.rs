@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use rinx_ast::find_spelling;
+use rinx_ast::{NamesByLetters, find_spelling};
 use serde::Serialize;
 
 use crate::backlinks::{BacklinkSpec, BacklinkTable, derive_backlinks};
@@ -18,6 +18,7 @@ use crate::role::{BUILTIN_ROLE, RoleSpec};
 pub struct EntitySchema {
     types: Vec<EntityType>,
     roles: Vec<RoleSpec>,
+    directive_names: NamesByLetters,
     backlinks: BacklinkTable,
     hash: String,
     import_keys: BTreeMap<String, String>,
@@ -47,9 +48,11 @@ impl EntitySchema {
     pub fn new(types: Vec<EntityType>, roles: Vec<RoleSpec>) -> Result<Self, Vec<SchemaError>> {
         let backlinks = derive_backlinks(&types)?;
         let hash = fingerprint(&types, &roles);
+        let directive_names = declared_directive_names(&types);
         Ok(Self {
             types,
             roles,
+            directive_names,
             backlinks,
             hash,
             import_keys: BTreeMap::new(),
@@ -123,6 +126,7 @@ impl EntitySchema {
         Self {
             types: Vec::new(),
             roles: Vec::new(),
+            directive_names: NamesByLetters::default(),
             backlinks: BacklinkTable::new(),
             hash: fingerprint(&[], &[]),
             import_keys: BTreeMap::new(),
@@ -139,6 +143,13 @@ impl EntitySchema {
     #[must_use]
     pub fn entity_type(&self, name: &str) -> Option<&EntityType> {
         self.types.iter().find(|t| t.name == name)
+    }
+
+    /// The names of the directives this schema declares: its types' and their
+    /// sections'.
+    #[must_use]
+    pub const fn directive_names(&self) -> &NamesByLetters {
+        &self.directive_names
     }
 
     /// Looks up a role by its spelling, in any letter case, as docutils lowers
@@ -210,6 +221,18 @@ impl Default for EntitySchema {
     }
 }
 
+/// The names `types` and their sections are written as directives with.
+fn declared_directive_names(types: &[EntityType]) -> NamesByLetters {
+    types
+        .iter()
+        .flat_map(|entity_type| {
+            let sections = entity_type.sections.iter().map(|section| &section.name);
+            std::iter::once(&entity_type.name).chain(sections)
+        })
+        .cloned()
+        .collect()
+}
+
 /// Hashes a schema's declarations into a stable hex digest.
 fn fingerprint(types: &[EntityType], roles: &[RoleSpec]) -> String {
     use sha2::{Digest, Sha256};
@@ -230,6 +253,7 @@ mod tests {
     use crate::argument::ArgumentSpec;
     use crate::id::IdSpec;
     use crate::relation::RelationSpec;
+    use crate::section::SectionSpec;
 
     fn bare_type(name: &str) -> EntityType {
         EntityType {
@@ -281,6 +305,27 @@ mod tests {
         // Then
         assert_eq!(found.map(|t| t.name.as_str()), Some("req"));
         assert!(!schema.is_empty());
+    }
+
+    #[test]
+    fn test_directive_names_holds_the_types_and_their_sections() {
+        // Given
+        let mut tool_req = bare_type("tool-req");
+        tool_req.sections = vec![SectionSpec {
+            name: "how-to".to_string(),
+            label: None,
+            required: false,
+            multiple: false,
+        }];
+
+        // When
+        let schema = EntitySchema::new(vec![tool_req], Vec::new()).unwrap();
+
+        // Then
+        let alike = |written| schema.directive_names().alike(written).collect::<Vec<_>>();
+        assert_eq!(alike("Tool Req"), ["tool-req"]);
+        assert_eq!(alike("how to"), ["how-to"]);
+        assert!(alike("req").is_empty());
     }
 
     #[test]
