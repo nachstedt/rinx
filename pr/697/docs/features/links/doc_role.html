@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The :doc: Role — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="../text/index.html">Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../tables/index.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../code/index.html">Code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../media/index.html">Images, math and downloads</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="index.html">Links and references</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Links and references"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="hyperlinks.html">Hyperlinks and Targets</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="any_role.html">The :any: Role</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current">
+            <a href="doc_role.html">The :doc: Role</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="numref.html">The :numref: Role</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="glossary.html">Glossary</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="index_entries.html">Index Entries</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="registry_roles.html">Registry Roles: :pep:, :rfc:, :cve: and :cwe:</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="intersphinx/index.html">Linking into other sites</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../boxes/index.html">Boxes and buttons</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../structure/index.html">Structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../domains/index.html">Describing code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../problems/index.html">When something is wrong</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="any_role.html">&larr; The :any: Role</a>
+        <a class="next" href="numref.html">The :numref: Role &rarr;</a>
+      </nav>
+      
+      <a id="doc-role-example"></a>
+<h1 id="the-doc-role">The <code>:doc:</code> Role</h1>
+<p><code>:doc:</code> links a whole page by its document name — the path of its source
+file without the <code>.rst</code> — and shows the page’s title.</p>
+<h2 id="naming-a-document">Naming a document</h2>
+<ul>
+<li><p>Relative to this page, as a <code>.. toctree::</code> entry is:
+<a class="reference internal" href="glossary.html"><span class="doc">Glossary</span></a>, and into a subdirectory, <a class="reference internal" href="../structure/toctree/entry_forms.html"><span class="doc">Entry Forms</span></a>.</p>
+</li>
+<li><p>From the source root, with a leading <code>/</code> — which for a Bazel build is the
+workspace root, where every document’s path starts, so this site’s pages
+are under <code>/docs</code>: <a class="reference internal" href="any_role.html"><span class="doc">The :any: Role</span></a>.</p>
+</li>
+<li><p>Spelled with its domain, as Sphinx also accepts it: <a class="reference internal" href="../../index.html"><span class="doc">rinx</span></a>.</p>
+</li>
+<li><p>From a page in a subdirectory, climbing out with <code>..</code> — the
+<a class="reference internal" href="../structure/toctree/index.html"><span class="doc">Toctree Directives</span></a> page links back here as <code>:doc:`../doc_role`</code>.</p>
+</li>
+</ul>
+<h2 id="the-link-text">The link text</h2>
+<ul>
+<li><p>A bare <code>:doc:</code> shows the target page’s title: <a class="reference internal" href="../media/math.html"><span class="doc">Math</span></a>.</p>
+</li>
+<li><p>An explicit title wins: <a class="reference internal" href="glossary.html"><span class="doc">the glossary page</span></a>.</p>
+</li>
+<li><p>A page with no title of its own shows <code>&lt;no title&gt;</code>, as in Sphinx:
+<a class="reference internal" href="doc_role_untitled.html"><span class="doc">&lt;no title&gt;</span></a>.</p>
+</li>
+<li><p>A leading <code>!</code> shows the text without looking it up, and — as in Sphinx —
+shows all of it: <span class="xref std std-doc">Glossary &lt;glossary&gt;</span>.</p>
+</li>
+</ul>
+<p>An unknown document is reported as <code>link.broken-doc</code>. It is suppressed here,
+since this site is built with <code>strict_links = True</code>:</p>
+<p><a href="#" class="broken-link">no-such-page</a></p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="any_role.html">&larr; The :any: Role</a>
+        <a class="next" href="numref.html">The :numref: Role &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
