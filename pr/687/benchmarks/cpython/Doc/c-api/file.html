@@ -329,7 +329,7 @@ opened file <em>fd</em>.  The arguments <em>name</em>, <em>encoding</em>, <em>er
 can be <code>NULL</code> to use the defaults; <em>buffering</em> can be <em>-1</em> to use the
 default. <em>name</em> is ignored and kept for backward compatibility. Return
 <code>NULL</code> on failure. For a more comprehensive description of the arguments,
-please refer to the <a class="reference internal" href="../library/io.html#py:function:io.open"><code class="xref py function docutils literal">io.open</code></a> function documentation.</p>
+please refer to the <a class="reference internal" href="../library/io.html#py:function:io.open"><code class="xref py function docutils literal">io.open()</code></a> function documentation.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>Since Python streams have their own buffering layer, mixing them with
@@ -346,7 +346,7 @@ ordering of data).</p>
   <dt id="c:function:PyObject_AsFileDescriptor"><code class="sig-name">int PyObject_AsFileDescriptor(PyObject *p)</code></dt>
   <dd><p>Return the file descriptor associated with <em>p</em> as an :c:expr:`int`.  If the
 object is an integer, its value is returned.  If not, the
-object’s <a class="reference internal" href="../library/io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> method is called if it exists; the
+object’s <a class="reference internal" href="../library/io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno()</code></a> method is called if it exists; the
 method must return an integer, which is returned as the file descriptor
 value.  Sets an exception and returns <code>-1</code> on failure.</p>
 </dd>
@@ -356,7 +356,7 @@ value.  Sets an exception and returns <code>-1</code> on failure.</p>
   <dd><span id="index-1"></span>
 <p>Equivalent to <code>p.readline([n])</code>, this function reads one line from the
 object <em>p</em>.  <em>p</em> may be a file object or any object with a
-<a class="reference internal" href="../library/io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline</code></a>
+<a class="reference internal" href="../library/io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline()</code></a>
 method.  If <em>n</em> is <code>0</code>, exactly one line is read, regardless of the length of
 the line.  If <em>n</em> is greater than <code>0</code>, no more than <em>n</em> bytes will be read
 from the file; a partial line can be returned.  In both cases, an empty string
@@ -367,7 +367,7 @@ raised if the end of the file is reached immediately.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyFile_SetOpenCodeHook"><code class="sig-name">int PyFile_SetOpenCodeHook(Py_OpenCodeHookFunction handler)</code></dt>
-  <dd><p>Overrides the normal behavior of <a class="reference internal" href="../library/io.html#py:function:io.open_code"><code class="xref py function docutils literal">io.open_code</code></a> to pass its parameter
+  <dd><p>Overrides the normal behavior of <a class="reference internal" href="../library/io.html#py:function:io.open_code"><code class="xref py function docutils literal">io.open_code()</code></a> to pass its parameter
 through the provided handler.</p>
 <p>The <em>handler</em> is a function of type:</p>
 <dl class="c type">
@@ -384,9 +384,9 @@ refer directly to Python state.</p>
 during its execution unless they are known to be frozen or available in
 <code>sys.modules</code>.</p>
 <p>Once a hook has been set, it cannot be removed or replaced, and later calls to
-<a class="reference internal" href="file.html#c:function:PyFile_SetOpenCodeHook"><code class="xref c function docutils literal">PyFile_SetOpenCodeHook</code></a> will fail. On failure, the function returns
+<a class="reference internal" href="file.html#c:function:PyFile_SetOpenCodeHook"><code class="xref c function docutils literal">PyFile_SetOpenCodeHook()</code></a> will fail. On failure, the function returns
 -1 and sets an exception if the interpreter has been initialized.</p>
-<p>This function is safe to call before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.</p>
+<p>This function is safe to call before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: setopencodehook "" c.PyFile_SetOpenCodeHook</pre>
@@ -400,9 +400,9 @@ during its execution unless they are known to be frozen or available in
   <dt id="c:function:PyFile_OpenCodeObject"><code class="sig-name">PyObject *PyFile_OpenCodeObject(PyObject *path)</code></dt>
   <dd><p>Open <em>path</em> with the mode <code>'rb'</code>. <em>path</em> must be a Python <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>
 object. The behavior of this function may be overridden by
-<a class="reference internal" href="file.html#c:function:PyFile_SetOpenCodeHook"><code class="xref c function docutils literal">PyFile_SetOpenCodeHook</code></a> to allow for some preprocessing of the
+<a class="reference internal" href="file.html#c:function:PyFile_SetOpenCodeHook"><code class="xref c function docutils literal">PyFile_SetOpenCodeHook()</code></a> to allow for some preprocessing of the
 text.</p>
-<p>This is analogous to <a class="reference internal" href="../library/io.html#py:function:io.open_code"><code class="xref py function docutils literal">io.open_code</code></a> in Python.</p>
+<p>This is analogous to <a class="reference internal" href="../library/io.html#py:function:io.open_code"><code class="xref py function docutils literal">io.open_code()</code></a> in Python.</p>
 <p>On success, this function returns a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to a Python
 file object. On failure, this function returns <code>NULL</code> with an exception
 set.</p>
@@ -413,7 +413,7 @@ set.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyFile_OpenCode"><code class="sig-name">PyObject *PyFile_OpenCode(const char *path)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="file.html#c:function:PyFile_OpenCodeObject"><code class="xref c function docutils literal">PyFile_OpenCodeObject</code></a>, but <em>path</em> is a
+  <dd><p>Similar to <a class="reference internal" href="file.html#c:function:PyFile_OpenCodeObject"><code class="xref c function docutils literal">PyFile_OpenCodeObject()</code></a>, but <em>path</em> is a
 UTF-8 encoded :c:expr:`const char*`.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -424,8 +424,8 @@ UTF-8 encoded :c:expr:`const char*`.</p>
   <dt id="c:function:PyFile_WriteObject"><code class="sig-name">int PyFile_WriteObject(PyObject *obj, PyObject *p, int flags)</code></dt>
   <dd><span id="index-2"></span>
 <p>Write object <em>obj</em> to file object <em>p</em>.  The only supported flag for <em>flags</em> is
-<a class="reference internal" href="object.html#c:macro:Py_PRINT_RAW"><code class="xref c macro docutils literal">Py_PRINT_RAW</code></a>; if given, the <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> of the object is written
-instead of the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a>.  Return <code>0</code> on success or <code>-1</code> on failure; the
+<a class="reference internal" href="object.html#c:macro:Py_PRINT_RAW"><code class="xref c macro docutils literal">Py_PRINT_RAW</code></a>; if given, the <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> of the object is written
+instead of the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a>.  Return <code>0</code> on success or <code>-1</code> on failure; the
 appropriate exception will be set.</p>
 </dd>
 </dl>

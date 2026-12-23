@@ -381,9 +381,9 @@ value for <em>mode</em>.</p>
 <p>If you pass in a file-like object, the wave object will not close it when its
 <code>close()</code> method is called; it is the caller’s responsibility to close
 the file object.</p>
-<p>The <a class="reference internal" href="wave.html#py:function:wave.open"><code class="xref py function docutils literal">open</code></a> function may be used in a :keyword:`with` statement.  When
-the :keyword:`!with` block completes, the <a class="reference internal" href="wave.html#py:method:wave.Wave_read.close"><code class="xref py method docutils literal">Wave_read.close</code></a> or
-<a class="reference internal" href="wave.html#py:method:wave.Wave_write.close"><code class="xref py method docutils literal">Wave_write.close</code></a> method is called.</p>
+<p>The <a class="reference internal" href="wave.html#py:function:wave.open"><code class="xref py function docutils literal">open()</code></a> function may be used in a :keyword:`with` statement.  When
+the :keyword:`!with` block completes, the <a class="reference internal" href="wave.html#py:method:wave.Wave_read.close"><code class="xref py method docutils literal">Wave_read.close()</code></a> or
+<a class="reference internal" href="wave.html#py:method:wave.Wave_write.close"><code class="xref py method docutils literal">Wave_write.close()</code></a> method is called.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>Added support for unseekable files.</p>
@@ -400,7 +400,7 @@ specification or hits an implementation deficiency.</p>
 <dl class="py class">
   <dt id="py:class:wave.Wave_read"><em class="property">class</em> <code class="sig-name">Wave_read</code></dt>
   <dd><p>Read a WAV file.</p>
-<p>Wave_read objects, as returned by <a class="reference internal" href="wave.html#py:function:wave.open"><code class="xref py function docutils literal">open</code></a>, have the following methods:</p>
+<p>Wave_read objects, as returned by <a class="reference internal" href="wave.html#py:function:wave.open"><code class="xref py function docutils literal">open()</code></a>, have the following methods:</p>
 <dl class="py method">
   <dt id="py:method:wave.Wave_read.close"><code class="sig-name">close()</code></dt>
   <dd><p>Close the stream if it was opened by <a class="reference internal" href="wave.html#py:module:wave" title="wave: Provide an interface to the WAV sound format."><code class="xref py module docutils literal">wave</code></a>, and make the instance
@@ -434,13 +434,13 @@ unusable.  This is called automatically on object collection.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:wave.Wave_read.getcompname"><code class="sig-name">getcompname()</code></dt>
-  <dd><p>Human-readable version of <a class="reference internal" href="wave.html#py:method:wave.Wave_read.getcomptype"><code class="xref py method docutils literal">getcomptype</code></a>. Usually <code>'not compressed'</code>
+  <dd><p>Human-readable version of <a class="reference internal" href="wave.html#py:method:wave.Wave_read.getcomptype"><code class="xref py method docutils literal">getcomptype()</code></a>. Usually <code>'not compressed'</code>
 parallels <code>'NONE'</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:wave.Wave_read.getparams"><code class="sig-name">getparams()</code></dt>
-  <dd><p>Returns a <a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple</code></a> <code>(nchannels, sampwidth,
+  <dd><p>Returns a <a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple()</code></a> <code>(nchannels, sampwidth,
 framerate, nframes, comptype, compname)</code>, equivalent to output of the
 <code>get*()</code> methods.</p>
 </dd>
@@ -497,16 +497,16 @@ them, and is otherwise implementation dependent.</p>
 <dl class="py class">
   <dt id="py:class:wave.Wave_write"><em class="property">class</em> <code class="sig-name">Wave_write</code></dt>
   <dd><p>Write a WAV file.</p>
-<p>Wave_write objects, as returned by <a class="reference internal" href="wave.html#py:function:wave.open"><code class="xref py function docutils literal">open</code></a>.</p>
+<p>Wave_write objects, as returned by <a class="reference internal" href="wave.html#py:function:wave.open"><code class="xref py function docutils literal">open()</code></a>.</p>
 <p>For seekable output streams, the <code>wave</code> header will automatically be updated
 to reflect the number of frames actually written.  For unseekable streams, the
 <em>nframes</em> value must be accurate when the first frame data is written.  An
 accurate <em>nframes</em> value can be achieved either by calling
-<a class="reference internal" href="wave.html#py:method:wave.Wave_write.setnframes"><code class="xref py method docutils literal">setnframes</code></a> or <a class="reference internal" href="wave.html#py:method:wave.Wave_write.setparams"><code class="xref py method docutils literal">setparams</code></a> with the number
-of frames that will be written before <a class="reference internal" href="wave.html#py:method:wave.Wave_write.close"><code class="xref py method docutils literal">close</code></a> is called and
-then using <a class="reference internal" href="wave.html#py:method:wave.Wave_write.writeframesraw"><code class="xref py method docutils literal">writeframesraw</code></a> to write the frame data, or by
-calling <a class="reference internal" href="wave.html#py:method:wave.Wave_write.writeframes"><code class="xref py method docutils literal">writeframes</code></a> with all of the frame data to be
-written.  In the latter case <a class="reference internal" href="wave.html#py:method:wave.Wave_write.writeframes"><code class="xref py method docutils literal">writeframes</code></a> will calculate
+<a class="reference internal" href="wave.html#py:method:wave.Wave_write.setnframes"><code class="xref py method docutils literal">setnframes()</code></a> or <a class="reference internal" href="wave.html#py:method:wave.Wave_write.setparams"><code class="xref py method docutils literal">setparams()</code></a> with the number
+of frames that will be written before <a class="reference internal" href="wave.html#py:method:wave.Wave_write.close"><code class="xref py method docutils literal">close()</code></a> is called and
+then using <a class="reference internal" href="wave.html#py:method:wave.Wave_write.writeframesraw"><code class="xref py method docutils literal">writeframesraw()</code></a> to write the frame data, or by
+calling <a class="reference internal" href="wave.html#py:method:wave.Wave_write.writeframes"><code class="xref py method docutils literal">writeframes()</code></a> with all of the frame data to be
+written.  In the latter case <a class="reference internal" href="wave.html#py:method:wave.Wave_write.writeframes"><code class="xref py method docutils literal">writeframes()</code></a> will calculate
 the number of frames in the data and set <em>nframes</em> accordingly before writing
 the frame data.</p>
 <div class="versionchanged">
@@ -565,7 +565,7 @@ parameters.</p>
 <dl class="py method">
   <dt id="py:method:wave.Wave_write.tell"><code class="sig-name">tell()</code></dt>
   <dd><p>Return current position in the file, with the same disclaimer for the
-<a class="reference internal" href="wave.html#py:method:wave.Wave_read.tell"><code class="xref py method docutils literal">Wave_read.tell</code></a> and <a class="reference internal" href="wave.html#py:method:wave.Wave_read.setpos"><code class="xref py method docutils literal">Wave_read.setpos</code></a> methods.</p>
+<a class="reference internal" href="wave.html#py:method:wave.Wave_read.tell"><code class="xref py method docutils literal">Wave_read.tell()</code></a> and <a class="reference internal" href="wave.html#py:method:wave.Wave_read.setpos"><code class="xref py method docutils literal">Wave_read.setpos()</code></a> methods.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -587,8 +587,8 @@ previously set value for <em>nframes</em>.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>Any <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> is now accepted.</p>
 </div>
-<p>Note that it is invalid to set any parameters after calling <a class="reference internal" href="wave.html#py:method:wave.Wave_write.writeframes"><code class="xref py method docutils literal">writeframes</code></a>
-or <a class="reference internal" href="wave.html#py:method:wave.Wave_write.writeframesraw"><code class="xref py method docutils literal">writeframesraw</code></a>, and any attempt to do so will raise
+<p>Note that it is invalid to set any parameters after calling <a class="reference internal" href="wave.html#py:method:wave.Wave_write.writeframes"><code class="xref py method docutils literal">writeframes()</code></a>
+or <a class="reference internal" href="wave.html#py:method:wave.Wave_write.writeframesraw"><code class="xref py method docutils literal">writeframesraw()</code></a>, and any attempt to do so will raise
 <a class="reference internal" href="wave.html#py:exception:wave.Error"><code class="xref py exception docutils literal">wave.Error</code></a>.</p>
 </dd>
 </dl>

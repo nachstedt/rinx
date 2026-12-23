@@ -442,7 +442,7 @@ provides access to <a href="#" class="broken-link"><code class="xref py class do
 XML reader/parser/Document builder in an implementation-independent way. There
 is also no well-defined way to access these methods without an existing
 <a href="#" class="broken-link"><code class="xref py class docutils literal">Document</code></a> object.  In Python, each DOM implementation will provide a
-function <a class="reference internal" href="xml.dom.html#py:function:xml.dom.getDOMImplementation"><code class="xref py function docutils literal">getDOMImplementation</code></a>. DOM Level 3 adds a Load/Store
+function <a class="reference internal" href="xml.dom.html#py:function:xml.dom.getDOMImplementation"><code class="xref py function docutils literal">getDOMImplementation()</code></a>. DOM Level 3 adds a Load/Store
 specification, which defines an interface to the reader, but this is not yet
 available in the Python standard library.</p>
 <p>Once you have a DOM document object, you can access the parts of your XML
@@ -489,7 +489,7 @@ import succeeds.  If no name is given, and if the environment variable
 <p>If name is not given, this examines the available implementations to find one
 with the required feature set.  If no implementation can be found, raise an
 <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a>.  The features list must be a sequence of <code>(feature,
-version)</code> pairs which are passed to the <a href="#" class="broken-link"><code class="xref py method docutils literal">hasFeature</code></a> method on available
+version)</code> pairs which are passed to the <a href="#" class="broken-link"><code class="xref py method docutils literal">hasFeature()</code></a> method on available
 <a href="#" class="broken-link"><code class="xref py class docutils literal">DOMImplementation</code></a> objects.</p>
 </dd>
 </dl>
@@ -657,7 +657,7 @@ DOM Level 2 added the ability to create new <a href="#" class="broken-link"><cod
   <dd><p>Return a new <a href="#" class="broken-link"><code class="xref py class docutils literal">Document</code></a> object (the root of the DOM), with a child
 <a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a> object having the given <em>namespaceUri</em> and <em>qualifiedName</em>. The
 <em>doctype</em> must be a <a href="#" class="broken-link"><code class="xref py class docutils literal">DocumentType</code></a> object created by
-<a class="reference internal" href="xml.dom.html#py:method:xml.dom.DOMImplementation.createDocumentType"><code class="xref py method docutils literal">createDocumentType</code></a>, or <code>None</code>. In the Python DOM API, the first two
+<a class="reference internal" href="xml.dom.html#py:method:xml.dom.DOMImplementation.createDocumentType"><code class="xref py method docutils literal">createDocumentType()</code></a>, or <code>None</code>. In the Python DOM API, the first two
 arguments can also be <code>None</code> in order to indicate that no <a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a>
 child is to be created.</p>
 </dd>
@@ -809,7 +809,7 @@ end of the children’s list.</p>
   <dt id="py:method:xml.dom.Node.removeChild"><code class="sig-name">Node.removeChild(oldChild)</code></dt>
   <dd><p>Remove a child node.  <em>oldChild</em> must be a child of this node; if not,
 <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised.  <em>oldChild</em> is returned on success.  If <em>oldChild</em>
-will not be used further, its <a href="#" class="broken-link"><code class="xref py method docutils literal">unlink</code></a> method should be called.</p>
+will not be used further, its <a href="#" class="broken-link"><code class="xref py method docutils literal">unlink()</code></a> method should be called.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -835,8 +835,8 @@ returns the clone.</p>
 <h3 id="nodelist-objects">NodeList Objects</h3>
 <p>A <a href="#" class="broken-link"><code class="xref py class docutils literal">NodeList</code></a> represents a sequence of nodes.  These objects are used in
 two ways in the DOM Core recommendation:  an <a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a> object provides
-one as its list of child nodes, and the <a href="#" class="broken-link"><code class="xref py method docutils literal">getElementsByTagName</code></a> and
-<a href="#" class="broken-link"><code class="xref py method docutils literal">getElementsByTagNameNS</code></a> methods of <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a> return objects with this
+one as its list of child nodes, and the <a href="#" class="broken-link"><code class="xref py method docutils literal">getElementsByTagName()</code></a> and
+<a href="#" class="broken-link"><code class="xref py method docutils literal">getElementsByTagNameNS()</code></a> methods of <a href="#" class="broken-link"><code class="xref py class docutils literal">Node</code></a> return objects with this
 interface to represent query results.</p>
 <p>The DOM Level 2 recommendation defines one method and one attribute for these
 objects:</p>
@@ -855,13 +855,13 @@ length of the sequence.</p>
 <p>In addition, the Python DOM interface requires that some additional support is
 provided to allow <a href="#" class="broken-link"><code class="xref py class docutils literal">NodeList</code></a> objects to be used as Python sequences.  All
 <a href="#" class="broken-link"><code class="xref py class docutils literal">NodeList</code></a> implementations must include support for
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__len__"><code class="xref py method docutils literal">__len__</code></a> and
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a>; this allows iteration over the <a href="#" class="broken-link"><code class="xref py class docutils literal">NodeList</code></a> in
-:keyword:`for` statements and proper support for the <a class="reference internal" href="functions.html#py:function:len"><code class="xref py function docutils literal">len</code></a> built-in
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__len__"><code class="xref py method docutils literal">__len__()</code></a> and
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__()</code></a>; this allows iteration over the <a href="#" class="broken-link"><code class="xref py class docutils literal">NodeList</code></a> in
+:keyword:`for` statements and proper support for the <a class="reference internal" href="functions.html#py:function:len"><code class="xref py function docutils literal">len()</code></a> built-in
 function.</p>
 <p>If a DOM implementation supports modification of the document, the
 <a href="#" class="broken-link"><code class="xref py class docutils literal">NodeList</code></a> implementation must also support the
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__setitem__"><code class="xref py method docutils literal">__setitem__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__delitem__"><code class="xref py method docutils literal">__delitem__</code></a> methods.</p>
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__setitem__"><code class="xref py method docutils literal">__setitem__()</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:method:object.__delitem__"><code class="xref py method docutils literal">__delitem__()</code></a> methods.</p>
 <a id="dom-documenttype-objects"></a>
 <h3 id="documenttype-objects">DocumentType Objects</h3>
 <p>Information about the notations and entities declared by a document (including
@@ -930,7 +930,7 @@ inherits properties from <a href="#" class="broken-link"><code class="xref py cl
   <dt id="py:method:xml.dom.Document.createElement"><code class="sig-name">Document.createElement(tagName)</code></dt>
   <dd><p>Create and return a new element node.  The element is not inserted into the
 document when it is created.  You need to explicitly insert it with one of the
-other methods such as <a href="#" class="broken-link"><code class="xref py method docutils literal">insertBefore</code></a> or <a href="#" class="broken-link"><code class="xref py method docutils literal">appendChild</code></a>.</p>
+other methods such as <a href="#" class="broken-link"><code class="xref py method docutils literal">insertBefore()</code></a> or <a href="#" class="broken-link"><code class="xref py method docutils literal">appendChild()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -938,7 +938,7 @@ other methods such as <a href="#" class="broken-link"><code class="xref py metho
   <dd><p>Create and return a new element with a namespace.  The <em>tagName</em> may have a
 prefix.  The element is not inserted into the document when it is created.  You
 need to explicitly insert it with one of the other methods such as
-<a href="#" class="broken-link"><code class="xref py method docutils literal">insertBefore</code></a> or <a href="#" class="broken-link"><code class="xref py method docutils literal">appendChild</code></a>.</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">insertBefore()</code></a> or <a href="#" class="broken-link"><code class="xref py method docutils literal">appendChild()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -966,7 +966,7 @@ not insert the node into the tree.</p>
   <dt id="py:method:xml.dom.Document.createAttribute"><code class="sig-name">Document.createAttribute(name)</code></dt>
   <dd><p>Create and return an attribute node.  This method does not associate the
 attribute node with any particular element.  You must use
-<a href="#" class="broken-link"><code class="xref py method docutils literal">setAttributeNode</code></a> on the appropriate <a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a> object to use the
+<a href="#" class="broken-link"><code class="xref py method docutils literal">setAttributeNode()</code></a> on the appropriate <a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a> object to use the
 newly created attribute instance.</p>
 </dd>
 </dl>
@@ -974,7 +974,7 @@ newly created attribute instance.</p>
   <dt id="py:method:xml.dom.Document.createAttributeNS"><code class="sig-name">Document.createAttributeNS(namespaceURI, qualifiedName)</code></dt>
   <dd><p>Create and return an attribute node with a namespace.  The <em>tagName</em> may have a
 prefix.  This method does not associate the attribute node with any particular
-element.  You must use <a href="#" class="broken-link"><code class="xref py method docutils literal">setAttributeNode</code></a> on the appropriate
+element.  You must use <a href="#" class="broken-link"><code class="xref py method docutils literal">setAttributeNode()</code></a> on the appropriate
 <a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a> object to use the newly created attribute instance.</p>
 </dd>
 </dl>
@@ -1134,7 +1134,7 @@ attribute node.  Get its value with the <a href="#" class="broken-link"><code cl
 </dd>
 </dl>
 <p>There are also experimental methods that give this class more mapping behavior.
-You can use them or you can use the standardized <code class="xref py method docutils literal">getAttribute*</code> family
+You can use them or you can use the standardized <code class="xref py method docutils literal">getAttribute*()</code> family
 of methods on the <a href="#" class="broken-link"><code class="xref py class docutils literal">Element</code></a> objects.</p>
 <a id="dom-comment-objects"></a>
 <h3 id="comment-objects">Comment Objects</h3>
@@ -1261,7 +1261,7 @@ recommendation, this exception is raised.</p>
 <dl class="py exception">
   <dt id="py:exception:xml.dom.NotFoundErr"><em class="property">exception</em> <code class="sig-name">NotFoundErr</code></dt>
   <dd><p>Exception when a node does not exist in the referenced context.  For example,
-<a href="#" class="broken-link"><code class="xref py method docutils literal">NamedNodeMap.removeNamedItem</code></a> will raise this if the node passed in does
+<a href="#" class="broken-link"><code class="xref py method docutils literal">NamedNodeMap.removeNamedItem()</code></a> will raise this if the node passed in does
 not exist in the map.</p>
 </dd>
 </dl>
@@ -1464,8 +1464,8 @@ Mapping the IDL declarations</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">readonly</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">attribute</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">string</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">someValue</span></span><span class="hl-punctuation hl-terminator hl-statement hl-python">;</span></span>
 <span class="hl-source hl-python">         <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">attribute</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">string</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">anotherValue</span></span><span class="hl-punctuation hl-terminator hl-statement hl-python">;</span></span></pre></div>
 <p>yields three accessor functions:  a “get” method for <a href="#" class="broken-link"><code class="xref py attribute docutils literal">someValue</code></a>
-(<a href="#" class="broken-link"><code class="xref py method docutils literal">_get_someValue</code></a>), and “get” and “set” methods for <a href="#" class="broken-link"><code class="xref py attribute docutils literal">anotherValue</code></a>
-(<a href="#" class="broken-link"><code class="xref py method docutils literal">_get_anotherValue</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">_set_anotherValue</code></a>).  The mapping, in
+(<a href="#" class="broken-link"><code class="xref py method docutils literal">_get_someValue()</code></a>), and “get” and “set” methods for <a href="#" class="broken-link"><code class="xref py attribute docutils literal">anotherValue</code></a>
+(<a href="#" class="broken-link"><code class="xref py method docutils literal">_get_anotherValue()</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">_set_anotherValue()</code></a>).  The mapping, in
 particular, does not require that the IDL attributes are accessible as normal
 Python attributes:  <code>object.someValue</code> is <em>not</em> required to work, and may
 raise an <a class="reference internal" href="exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a>.</p>
@@ -1483,7 +1483,7 @@ considered unnecessary since the attributes are accessible directly from Python.
 “Set” accessors should never be provided for <code>readonly</code> attributes.</p>
 <p>The IDL definitions do not fully embody the requirements of the W3C DOM API,
 such as the notion of certain objects, such as the return value of
-<a href="#" class="broken-link"><code class="xref py method docutils literal">getElementsByTagName</code></a>, being “live”.  The Python DOM API does not require
+<a href="#" class="broken-link"><code class="xref py method docutils literal">getElementsByTagName()</code></a>, being “live”.  The Python DOM API does not require
 implementations to enforce such requirements.</p>
 
       

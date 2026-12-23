@@ -418,7 +418,7 @@
 <p>The purpose of the <a class="reference internal" href="importlib.html#py:module:importlib" title="importlib: The implementation of the import machinery."><code class="xref py module docutils literal">importlib</code></a> package is three-fold.</p>
 <p>One is to provide the
 implementation of the :keyword:`import` statement (and thus, by extension, the
-<a class="reference internal" href="functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> function) in Python source code. This provides an
+<a class="reference internal" href="functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a> function) in Python source code. This provides an
 implementation of :keyword:`!import` which is portable to any Python
 interpreter. This also provides an implementation which is easier to
 comprehend than one implemented in a programming language other than Python.</p>
@@ -446,7 +446,7 @@ distributions.</p>
 the writing of this document (e.g. redirecting based on <code>None</code>
 in <a class="reference internal" href="sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a>).</p>
 </dd>
-<dt>The <a class="reference internal" href="importlib.html#py:function:importlib.__import__"><code class="xref py function docutils literal">__import__</code></a> function</dt>
+<dt>The <a class="reference internal" href="importlib.html#py:function:importlib.__import__"><code class="xref py function docutils literal">__import__()</code></a> function</dt>
 <dd><p>The :keyword:`import` statement is syntactic sugar for this function.</p>
 </dd>
 <dt><a href="sys_path_init.html#sys-path-init">The initialization of the sys.path module search path</a></dt>
@@ -493,10 +493,10 @@ in <a class="reference internal" href="sys.html#py:data:sys.modules"><code class
 <h2 id="functions">Functions</h2>
 <dl class="py function">
   <dt id="py:function:importlib.__import__"><code class="sig-name">__import__(name, globals=None, locals=None, fromlist=(), level=0)</code></dt>
-  <dd><p>An implementation of the built-in <a class="reference internal" href="functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> function.</p>
+  <dd><p>An implementation of the built-in <a class="reference internal" href="functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a> function.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Programmatic importing of modules should use <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">import_module</code></a>
+<p>Programmatic importing of modules should use <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">import_module()</code></a>
 instead of this function.</p>
 </div>
 </dd>
@@ -510,15 +510,15 @@ specified in relative terms, then the <em>package</em> argument must be set to
 the name of the package which is to act as the anchor for resolving the
 package name (e.g. <code>import_module('..mod', 'pkg.subpkg')</code> will import
 <code>pkg.mod</code>).</p>
-<p>The <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">import_module</code></a> function acts as a simplifying wrapper around
-<a class="reference internal" href="importlib.html#py:function:importlib.__import__"><code class="xref py function docutils literal">importlib.__import__</code></a>. This means all semantics of the function are
-derived from <a class="reference internal" href="importlib.html#py:function:importlib.__import__"><code class="xref py function docutils literal">importlib.__import__</code></a>. The most important difference
-between these two functions is that <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">import_module</code></a> returns the
-specified package or module (e.g. <code>pkg.mod</code>), while <a class="reference internal" href="functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a>
+<p>The <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">import_module()</code></a> function acts as a simplifying wrapper around
+<a class="reference internal" href="importlib.html#py:function:importlib.__import__"><code class="xref py function docutils literal">importlib.__import__()</code></a>. This means all semantics of the function are
+derived from <a class="reference internal" href="importlib.html#py:function:importlib.__import__"><code class="xref py function docutils literal">importlib.__import__()</code></a>. The most important difference
+between these two functions is that <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">import_module()</code></a> returns the
+specified package or module (e.g. <code>pkg.mod</code>), while <a class="reference internal" href="functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a>
 returns the top-level package or module (e.g. <code>pkg</code>).</p>
 <p>If you are dynamically importing a module that was created since the
 interpreter began execution (e.g., created a Python source file), you may
-need to call <a class="reference internal" href="importlib.html#py:function:importlib.invalidate_caches"><code class="xref py function docutils literal">invalidate_caches</code></a> in order for the new module to be
+need to call <a class="reference internal" href="importlib.html#py:function:importlib.invalidate_caches"><code class="xref py function docutils literal">invalidate_caches()</code></a> in order for the new module to be
 noticed by the import system.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
@@ -551,7 +551,7 @@ have edited the module source file using an external editor and want to try
 out the new version without leaving the Python interpreter.  The return value
 is the module object (which can be different if re-importing causes a
 different object to be placed in <a class="reference internal" href="sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a>).</p>
-<p>When <a class="reference internal" href="importlib.html#py:function:importlib.reload"><code class="xref py function docutils literal">reload</code></a> is executed:</p>
+<p>When <a class="reference internal" href="importlib.html#py:function:importlib.reload"><code class="xref py function docutils literal">reload()</code></a> is executed:</p>
 <ul>
 <li><p>Python module’s code is recompiled and the module-level code re-executed,
 defining a new set of objects which are bound to names in the module’s
@@ -590,7 +590,7 @@ key modules is not recommended.  In many cases extension modules are not
 designed to be initialized more than once, and may fail in arbitrary ways
 when reloaded.</p>
 <p>If a module imports objects from another module using :keyword:`from` …
-:keyword:`import` …, calling <a class="reference internal" href="importlib.html#py:function:importlib.reload"><code class="xref py function docutils literal">reload</code></a> for the other module does not
+:keyword:`import` …, calling <a class="reference internal" href="importlib.html#py:function:importlib.reload"><code class="xref py function docutils literal">reload()</code></a> for the other module does not
 redefine the objects imported from it — one way around this is to
 re-execute the :keyword:`!from` statement, another is to use :keyword:`!import`
 and qualified names (<em>module.name</em>) instead.</p>
@@ -654,7 +654,7 @@ module and <em>path</em> will be the value of <a class="reference internal" href
 parent package. If a spec cannot be found, <code>None</code> is returned.
 When passed in, <code>target</code> is a module object that the finder may
 use to make a more educated guess about what spec to return.
-<a class="reference internal" href="importlib.html#py:function:importlib.util.spec_from_loader"><code class="xref py function docutils literal">importlib.util.spec_from_loader</code></a> may be useful for implementing
+<a class="reference internal" href="importlib.html#py:function:importlib.util.spec_from_loader"><code class="xref py function docutils literal">importlib.util.spec_from_loader()</code></a> may be useful for implementing
 concrete <code>MetaPathFinders</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -664,7 +664,7 @@ concrete <code>MetaPathFinders</code>.</p>
 <dl class="py method">
   <dt id="py:method:importlib.abc.MetaPathFinder.invalidate_caches"><code class="sig-name">invalidate_caches()</code></dt>
   <dd><p>An optional method which, when called, should invalidate any internal
-cache used by the finder. Used by <a class="reference internal" href="importlib.html#py:function:importlib.invalidate_caches"><code class="xref py function docutils literal">importlib.invalidate_caches</code></a>
+cache used by the finder. Used by <a class="reference internal" href="importlib.html#py:function:importlib.invalidate_caches"><code class="xref py function docutils literal">importlib.invalidate_caches()</code></a>
 when invalidating the caches of all finders on <a class="reference internal" href="sys.html#py:data:sys.meta_path"><code class="xref py data docutils literal">sys.meta_path</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
@@ -694,7 +694,7 @@ the specified module.  The finder will search for the module only
 within the <a class="reference internal" href="../glossary.html#term-path-entry"><span class="xref std std-term">path entry</span></a> to which it is assigned.  If a spec
 cannot be found, <code>None</code> is returned.  When passed in, <code>target</code>
 is a module object that the finder may use to make a more educated
-guess about what spec to return. <a class="reference internal" href="importlib.html#py:function:importlib.util.spec_from_loader"><code class="xref py function docutils literal">importlib.util.spec_from_loader</code></a>
+guess about what spec to return. <a class="reference internal" href="importlib.html#py:function:importlib.util.spec_from_loader"><code class="xref py function docutils literal">importlib.util.spec_from_loader()</code></a>
 may be useful for implementing concrete <code>PathEntryFinders</code>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -705,7 +705,7 @@ may be useful for implementing concrete <code>PathEntryFinders</code>.</p>
   <dt id="py:method:importlib.abc.PathEntryFinder.invalidate_caches"><code class="sig-name">invalidate_caches()</code></dt>
   <dd><p>An optional method which, when called, should invalidate any internal
 cache used by the finder. Used by
-<a class="reference internal" href="importlib.html#py:method:importlib.machinery.PathFinder.invalidate_caches"><code class="xref py method docutils literal">importlib.machinery.PathFinder.invalidate_caches</code></a>
+<a class="reference internal" href="importlib.html#py:method:importlib.machinery.PathFinder.invalidate_caches"><code class="xref py method docutils literal">importlib.machinery.PathFinder.invalidate_caches()</code></a>
 when invalidating the caches of all cached finders.</p>
 </dd>
 </dl>
@@ -716,11 +716,11 @@ when invalidating the caches of all cached finders.</p>
   <dd><p>An abstract base class for a <a class="reference internal" href="../glossary.html#term-loader"><span class="xref std std-term">loader</span></a>.
 See <span class="target" id="index-13"></span><a class="pep reference external" href="https://peps.python.org/pep-0302/"><strong>PEP 302</strong></a> for the exact definition for a loader.</p>
 <p>Loaders that wish to support resource reading should implement a
-<a href="#" class="broken-link"><code class="xref py method docutils literal">get_resource_reader</code></a> method as specified by
+<a href="#" class="broken-link"><code class="xref py method docutils literal">get_resource_reader()</code></a> method as specified by
 <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.ResourceReader"><code class="xref py class docutils literal">importlib.resources.abc.ResourceReader</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
-<p>Introduced the optional <a href="#" class="broken-link"><code class="xref py method docutils literal">get_resource_reader</code></a> method.</p>
+<p>Introduced the optional <a href="#" class="broken-link"><code class="xref py method docutils literal">get_resource_reader()</code></a> method.</p>
 </div>
 <dl class="py method">
   <dt id="py:method:importlib.abc.Loader.create_module"><code class="sig-name">create_module(spec)</code></dt>
@@ -733,7 +733,7 @@ indicating that default module creation semantics should take place.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p>This method is no longer optional when
-<a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">exec_module</code></a> is defined.</p>
+<a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">exec_module()</code></a> is defined.</p>
 </div>
 </dd>
 </dl>
@@ -741,14 +741,14 @@ indicating that default module creation semantics should take place.</p>
   <dt id="py:method:importlib.abc.Loader.exec_module"><code class="sig-name">exec_module(module)</code></dt>
   <dd><p>An abstract method that executes the module in its own namespace
 when a module is imported or reloaded.  The module should already
-be initialized when <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">exec_module</code></a> is called.  When this method exists,
-<a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.create_module"><code class="xref py method docutils literal">create_module</code></a> must be defined.</p>
+be initialized when <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">exec_module()</code></a> is called.  When this method exists,
+<a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.create_module"><code class="xref py method docutils literal">create_module()</code></a> must be defined.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p><a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.create_module"><code class="xref py method docutils literal">create_module</code></a> must also be defined.</p>
+<p><a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.create_module"><code class="xref py method docutils literal">create_module()</code></a> must also be defined.</p>
 </div>
 </dd>
 </dl>
@@ -782,13 +782,13 @@ reloaded):</p>
 <li><p><a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__loader__"><code class="xref py attribute docutils literal">module.__loader__</code></a> <em>(deprecated)</em></p>
 </li>
 </ul>
-<p>When <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">exec_module</code></a> is available then backwards-compatible
+<p>When <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">exec_module()</code></a> is available then backwards-compatible
 functionality is provided.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>Raise <a class="reference internal" href="exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> when called instead of
 <a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a>.  Functionality provided when
-<a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">exec_module</code></a> is available.</p>
+<a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">exec_module()</code></a> is available.</p>
 </div>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -889,7 +889,7 @@ false value otherwise. <a class="reference internal" href="exceptions.html#py:ex
 <dl class="py method">
   <dt id="py:method:importlib.abc.InspectLoader.source_to_code"><em class="property">staticmethod</em> <code class="sig-name">source_to_code(data, path='&lt;string&gt;')</code></dt>
   <dd><p>Create a code object from Python source.</p>
-<p>The <em>data</em> argument can be whatever the <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile</code></a> function
+<p>The <em>data</em> argument can be whatever the <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile()</code></a> function
 supports (i.e. string or bytes). The <em>path</em> argument should be
 the “path” to where the source code originated from, which can be an
 abstract concept (e.g. location in a zip file).</p>
@@ -906,7 +906,7 @@ running <code>exec(code, module.__dict__)</code>.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.abc.InspectLoader.exec_module"><code class="sig-name">exec_module(module)</code></dt>
-  <dd><p>Implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">Loader.exec_module</code></a>.</p>
+  <dd><p>Implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">Loader.exec_module()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
@@ -914,7 +914,7 @@ running <code>exec(code, module.__dict__)</code>.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.abc.InspectLoader.load_module"><code class="sig-name">load_module(fullname)</code></dt>
-  <dd><p>Implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.load_module"><code class="xref py method docutils literal">Loader.load_module</code></a>.</p>
+  <dd><p>Implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.load_module"><code class="xref py method docutils literal">Loader.load_module()</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
 <pre class="directive-error-source">.. deprecated-removed:: 3.4 3.15
@@ -951,7 +951,7 @@ module.</p>
   <dt id="py:class:importlib.abc.FileLoader"><em class="property">class</em> <code class="sig-name">FileLoader(fullname, path)</code></dt>
   <dd><p>An abstract base class which inherits from <a class="reference internal" href="importlib.html#py:class:importlib.abc.ResourceLoader"><code class="xref py class docutils literal">ResourceLoader</code></a> and
 <a class="reference internal" href="importlib.html#py:class:importlib.abc.ExecutionLoader"><code class="xref py class docutils literal">ExecutionLoader</code></a>, providing concrete implementations of
-<a class="reference internal" href="importlib.html#py:method:importlib.abc.ResourceLoader.get_data"><code class="xref py method docutils literal">ResourceLoader.get_data</code></a> and <a class="reference internal" href="importlib.html#py:method:importlib.abc.ExecutionLoader.get_filename"><code class="xref py method docutils literal">ExecutionLoader.get_filename</code></a>.</p>
+<a class="reference internal" href="importlib.html#py:method:importlib.abc.ResourceLoader.get_data"><code class="xref py method docutils literal">ResourceLoader.get_data()</code></a> and <a class="reference internal" href="importlib.html#py:method:importlib.abc.ExecutionLoader.get_filename"><code class="xref py method docutils literal">ExecutionLoader.get_filename()</code></a>.</p>
 <p>The <em>fullname</em> argument is a fully resolved name of the module the loader is
 to handle. The <em>path</em> argument is the path to the file for the module.</p>
 <div class="versionadded">
@@ -995,10 +995,10 @@ to handle. The <em>path</em> argument is the path to the file for the module.</p
 file loading. The class inherits from both <a class="reference internal" href="importlib.html#py:class:importlib.abc.ResourceLoader"><code class="xref py class docutils literal">ResourceLoader</code></a> and
 <a class="reference internal" href="importlib.html#py:class:importlib.abc.ExecutionLoader"><code class="xref py class docutils literal">ExecutionLoader</code></a>, requiring the implementation of:</p>
 <ul>
-<li><p><a class="reference internal" href="importlib.html#py:method:importlib.abc.ResourceLoader.get_data"><code class="xref py method docutils literal">ResourceLoader.get_data</code></a></p>
+<li><p><a class="reference internal" href="importlib.html#py:method:importlib.abc.ResourceLoader.get_data"><code class="xref py method docutils literal">ResourceLoader.get_data()</code></a></p>
 </li>
 <li><dl>
-<dt><a class="reference internal" href="importlib.html#py:method:importlib.abc.ExecutionLoader.get_filename"><code class="xref py method docutils literal">ExecutionLoader.get_filename</code></a></dt>
+<dt><a class="reference internal" href="importlib.html#py:method:importlib.abc.ExecutionLoader.get_filename"><code class="xref py method docutils literal">ExecutionLoader.get_filename()</code></a></dt>
 <dd><p>Should only return the path to the source file; sourceless
 loading is not supported.</p>
 </dd>
@@ -1041,7 +1041,7 @@ extensions. If the path cannot be handled, <a class="reference internal" href="e
 specified path.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.3:</span></p>
-<p>This method is deprecated in favour of <a class="reference internal" href="importlib.html#py:method:importlib.abc.SourceLoader.path_stats"><code class="xref py method docutils literal">path_stats</code></a>.  You don’t
+<p>This method is deprecated in favour of <a class="reference internal" href="importlib.html#py:method:importlib.abc.SourceLoader.path_stats"><code class="xref py method docutils literal">path_stats()</code></a>.  You don’t
 have to implement it, but it is still available for compatibility
 purposes. Raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> if the path cannot be handled.</p>
 </div>
@@ -1067,12 +1067,12 @@ exception.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.abc.SourceLoader.get_code"><code class="sig-name">get_code(fullname)</code></dt>
-  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.InspectLoader.get_code"><code class="xref py method docutils literal">InspectLoader.get_code</code></a>.</p>
+  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.InspectLoader.get_code"><code class="xref py method docutils literal">InspectLoader.get_code()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.abc.SourceLoader.exec_module"><code class="sig-name">exec_module(module)</code></dt>
-  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">Loader.exec_module</code></a>.</p>
+  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">Loader.exec_module()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
@@ -1080,7 +1080,7 @@ exception.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.abc.SourceLoader.load_module"><code class="sig-name">load_module(fullname)</code></dt>
-  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.load_module"><code class="xref py method docutils literal">Loader.load_module</code></a>.</p>
+  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.load_module"><code class="xref py method docutils literal">Loader.load_module()</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
 <pre class="directive-error-source">.. deprecated-removed:: 3.4 3.15
@@ -1090,14 +1090,14 @@ exception.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.abc.SourceLoader.get_source"><code class="sig-name">get_source(fullname)</code></dt>
-  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.InspectLoader.get_source"><code class="xref py method docutils literal">InspectLoader.get_source</code></a>.</p>
+  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.InspectLoader.get_source"><code class="xref py method docutils literal">InspectLoader.get_source()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.abc.SourceLoader.is_package"><code class="sig-name">is_package(fullname)</code></dt>
-  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.InspectLoader.is_package"><code class="xref py method docutils literal">InspectLoader.is_package</code></a>. A module
+  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.InspectLoader.is_package"><code class="xref py method docutils literal">InspectLoader.is_package()</code></a>. A module
 is determined to be a package if its file path (as provided by
-<a class="reference internal" href="importlib.html#py:method:importlib.abc.ExecutionLoader.get_filename"><code class="xref py method docutils literal">ExecutionLoader.get_filename</code></a>) is a file named
+<a class="reference internal" href="importlib.html#py:method:importlib.abc.ExecutionLoader.get_filename"><code class="xref py method docutils literal">ExecutionLoader.get_filename()</code></a>) is a file named
 <code>__init__</code> when the file extension is removed <strong>and</strong> the module name
 itself does not end in <code>__init__</code>.</p>
 </dd>
@@ -1173,7 +1173,7 @@ raise <a class="reference internal" href="exceptions.html#py:exception:FileNotFo
 <p>Returns an <a class="reference internal" href="../glossary.html#term-iterable"><span class="xref std std-term">iterable</span></a> of strings over the contents of
 the package. Do note that it is not required that all names
 returned by the iterator be actual resources, e.g. it is
-acceptable to return names for which <a class="reference internal" href="importlib.html#py:method:importlib.abc.ResourceReader.is_resource"><code class="xref py method docutils literal">is_resource</code></a> would
+acceptable to return names for which <a class="reference internal" href="importlib.html#py:method:importlib.abc.ResourceReader.is_resource"><code class="xref py method docutils literal">is_resource()</code></a> would
 be false.</p>
 <p>Allowing non-resource names to be returned is to allow for
 situations where how a package and its resources are stored
@@ -1193,7 +1193,7 @@ directly.</p>
   <dd><p>An object with a subset of <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">pathlib.Path</code></a> methods suitable for
 traversing directories and opening files.</p>
 <p>For a representation of the object on the file-system, use
-<a href="#" class="broken-link"><code class="xref py method docutils literal">importlib.resources.as_file</code></a>.</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">importlib.resources.as_file()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
 </div>
@@ -1255,7 +1255,7 @@ accepted by <a class="reference internal" href="io.html#py:class:io.TextIOWrappe
 <dl class="py class">
   <dt id="py:class:importlib.abc.TraversableResources"><em class="property">class</em> <code class="sig-name">TraversableResources</code></dt>
   <dd><p>An abstract base class for resource readers capable of serving
-the <a href="#" class="broken-link"><code class="xref py method docutils literal">importlib.resources.files</code></a> interface. Subclasses
+the <a href="#" class="broken-link"><code class="xref py method docutils literal">importlib.resources.files()</code></a> interface. Subclasses
 <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.ResourceReader"><code class="xref py class docutils literal">importlib.resources.abc.ResourceReader</code></a> and provides
 concrete implementations of the <a class="reference internal" href="importlib.resources.abc.html#py:class:importlib.resources.abc.ResourceReader"><code class="xref py class docutils literal">importlib.resources.abc.ResourceReader</code></a>’s
 abstract methods. Therefore, any loader supplying
@@ -1350,7 +1350,7 @@ extension modules.</p>
 modules recognized by the standard import machinery. This is a
 helper for code which simply needs to know if a filesystem path
 potentially refers to a module without needing any details on the kind
-of module (for example, <a class="reference internal" href="inspect.html#py:function:inspect.getmodulename"><code class="xref py function docutils literal">inspect.getmodulename</code></a>).</p>
+of module (for example, <a class="reference internal" href="inspect.html#py:function:inspect.getmodulename"><code class="xref py function docutils literal">inspect.getmodulename()</code></a>).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -1367,7 +1367,7 @@ instantiation.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
 <p>As part of <span class="target" id="index-17"></span><a class="pep reference external" href="https://peps.python.org/pep-0489/"><strong>PEP 489</strong></a>, the builtin importer now implements
-<a href="#" class="broken-link"><code class="xref py method docutils literal">Loader.create_module</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">Loader.exec_module</code></a></p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">Loader.create_module()</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">Loader.exec_module()</code></a></p>
 </div>
 </dd>
 </dl>
@@ -1380,7 +1380,7 @@ instantiation.</p>
 instantiation.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<p>Gained <a href="#" class="broken-link"><code class="xref py method docutils literal">create_module</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">exec_module</code></a>
+<p>Gained <a href="#" class="broken-link"><code class="xref py method docutils literal">create_module()</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">exec_module()</code></a>
 methods.</p>
 </div>
 </dd>
@@ -1433,7 +1433,7 @@ in <a class="reference internal" href="sys.html#py:data:sys.path_importer_cache"
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.machinery.PathFinder.invalidate_caches"><em class="property">classmethod</em> <code class="sig-name">invalidate_caches()</code></dt>
-  <dd><p>Calls <a class="reference internal" href="importlib.html#py:method:importlib.abc.PathEntryFinder.invalidate_caches"><code class="xref py method docutils literal">importlib.abc.PathEntryFinder.invalidate_caches</code></a> on all
+  <dd><p>Calls <a class="reference internal" href="importlib.html#py:method:importlib.abc.PathEntryFinder.invalidate_caches"><code class="xref py method docutils literal">importlib.abc.PathEntryFinder.invalidate_caches()</code></a> on all
 finders stored in <a class="reference internal" href="sys.html#py:data:sys.path_importer_cache"><code class="xref py data docutils literal">sys.path_importer_cache</code></a> that define the method.
 Otherwise entries in <a class="reference internal" href="sys.html#py:data:sys.path_importer_cache"><code class="xref py data docutils literal">sys.path_importer_cache</code></a> set to <code>None</code> are
 deleted.</p>
@@ -1468,7 +1468,7 @@ searching for a module, creating a new file, and then searching for the
 module the new file represents. If the operations happen fast enough to fit
 within the granularity of stat calls, then the module search will fail. To
 prevent this from happening, when you create a module dynamically, make sure
-to call <a class="reference internal" href="importlib.html#py:function:importlib.invalidate_caches"><code class="xref py function docutils literal">importlib.invalidate_caches</code></a>.</p>
+to call <a class="reference internal" href="importlib.html#py:function:importlib.invalidate_caches"><code class="xref py function docutils literal">importlib.invalidate_caches()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -1527,17 +1527,17 @@ implementations of other methods.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.machinery.SourceFileLoader.path_stats"><code class="sig-name">path_stats(path)</code></dt>
-  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.SourceLoader.path_stats"><code class="xref py method docutils literal">importlib.abc.SourceLoader.path_stats</code></a>.</p>
+  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.SourceLoader.path_stats"><code class="xref py method docutils literal">importlib.abc.SourceLoader.path_stats()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.machinery.SourceFileLoader.set_data"><code class="sig-name">set_data(path, data)</code></dt>
-  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.SourceLoader.set_data"><code class="xref py method docutils literal">importlib.abc.SourceLoader.set_data</code></a>.</p>
+  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.SourceLoader.set_data"><code class="xref py method docutils literal">importlib.abc.SourceLoader.set_data()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:importlib.machinery.SourceFileLoader.load_module"><code class="sig-name">load_module(name=None)</code></dt>
-  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.load_module"><code class="xref py method docutils literal">importlib.abc.Loader.load_module</code></a> where
+  <dd><p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.load_module"><code class="xref py method docutils literal">importlib.abc.Loader.load_module()</code></a> where
 specifying the name of the module to load is optional.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -1590,7 +1590,7 @@ used.</p>
   <dt id="py:method:importlib.machinery.SourcelessFileLoader.load_module"><code class="sig-name">load_module(name=None)</code></dt>
   <dd></dd>
 </dl>
-<p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.load_module"><code class="xref py method docutils literal">importlib.abc.Loader.load_module</code></a> where
+<p>Concrete implementation of <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.load_module"><code class="xref py method docutils literal">importlib.abc.Loader.load_module()</code></a> where
 specifying the name of the module to load is optional.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'deprecated-removed'</p>
@@ -1856,7 +1856,7 @@ loading/writing bytecode then consider <a class="reference internal" href="impor
 with the source <em>path</em>.  For example, if <em>path</em> is <code>/foo/bar/baz.py</code> the return
 value would be <code>/foo/bar/__pycache__/baz.cpython-32.pyc</code> for Python 3.2.
 The <code>cpython-32</code> string comes from the current magic tag (see
-<a href="#" class="broken-link"><code class="xref py function docutils literal">get_tag</code></a>; if <a href="#" class="broken-link"><code class="xref py attribute docutils literal">sys.implementation.cache_tag</code></a> is not defined then
+<a href="#" class="broken-link"><code class="xref py function docutils literal">get_tag()</code></a>; if <a href="#" class="broken-link"><code class="xref py attribute docutils literal">sys.implementation.cache_tag</code></a> is not defined then
 <a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a> will be raised).</p>
 <p>The <em>optimization</em> parameter is used to specify the optimization level of the
 bytecode file. An empty string represents no optimization, so
@@ -1908,7 +1908,7 @@ to <span class="target" id="index-24"></span><a class="pep reference external" h
   <dt id="py:function:importlib.util.decode_source"><code class="sig-name">decode_source(source_bytes)</code></dt>
   <dd><p>Decode the given bytes representing source code and return it as a string
 with universal newlines (as required by
-<a class="reference internal" href="importlib.html#py:method:importlib.abc.InspectLoader.get_source"><code class="xref py method docutils literal">importlib.abc.InspectLoader.get_source</code></a>).</p>
+<a class="reference internal" href="importlib.html#py:method:importlib.abc.InspectLoader.get_source"><code class="xref py method docutils literal">importlib.abc.InspectLoader.get_source()</code></a>).</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
@@ -1947,7 +1947,7 @@ Otherwise a search using <a class="reference internal" href="sys.html#py:data:sy
 returned if no spec is found.</p>
 <p>If <strong>name</strong> is for a submodule (contains a dot), the parent module is
 automatically imported.</p>
-<p><strong>name</strong> and <strong>package</strong> work the same as for <a href="#" class="broken-link"><code class="xref py function docutils literal">import_module</code></a>.</p>
+<p><strong>name</strong> and <strong>package</strong> work the same as for <a href="#" class="broken-link"><code class="xref py function docutils literal">import_module()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
@@ -1980,7 +1980,7 @@ the module as possible.</p>
   <dd><p>A factory function for creating a <a class="reference internal" href="importlib.html#py:class:importlib.machinery.ModuleSpec"><code class="xref py class docutils literal">ModuleSpec</code></a>
 instance based on a loader.  The parameters have the same meaning as they do
 for ModuleSpec.  The function uses available <a class="reference internal" href="../glossary.html#term-loader"><span class="xref std std-term">loader</span></a> APIs, such as
-<a href="#" class="broken-link"><code class="xref py method docutils literal">InspectLoader.is_package</code></a>, to fill in any missing
+<a href="#" class="broken-link"><code class="xref py method docutils literal">InspectLoader.is_package()</code></a>, to fill in any missing
 information on the spec.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -2005,7 +2005,7 @@ module will be file-based.</p>
 <dl class="py function">
   <dt id="py:function:importlib.util.source_hash"><code class="sig-name">source_hash(source_bytes)</code></dt>
   <dd><p>Return the hash of <em>source_bytes</em> as bytes. A hash-based <code>.pyc</code> file embeds
-the <a class="reference internal" href="importlib.html#py:function:importlib.util.source_hash"><code class="xref py function docutils literal">source_hash</code></a> of the corresponding source file’s contents in its
+the <a class="reference internal" href="importlib.html#py:function:importlib.util.source_hash"><code class="xref py function docutils literal">source_hash()</code></a> of the corresponding source file’s contents in its
 header.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -2042,9 +2042,9 @@ extension module development.</p>
   <dd><p>A class which postpones the execution of the loader of a module until the
 module has an attribute accessed.</p>
 <p>This class <strong>only</strong> works with loaders that define
-<a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">exec_module</code></a> as control over what module type
+<a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.exec_module"><code class="xref py method docutils literal">exec_module()</code></a> as control over what module type
 is used for the module is required. For those same reasons, the loader’s
-<a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.create_module"><code class="xref py method docutils literal">create_module</code></a> method must return <code>None</code> or a
+<a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.create_module"><code class="xref py method docutils literal">create_module()</code></a> method must return <code>None</code> or a
 type for which its <code>__class__</code> attribute can be mutated along with not
 using <a class="reference internal" href="../glossary.html#term-__slots__"><span class="xref std std-term">slots</span></a>. Finally, modules which substitute the object
 placed into <a class="reference internal" href="sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a> will not work as there is no way to properly
@@ -2063,7 +2063,7 @@ postponed and thus occurring out of context.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>Began calling <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.create_module"><code class="xref py method docutils literal">create_module</code></a>, removing the
+<p>Began calling <a class="reference internal" href="importlib.html#py:method:importlib.abc.Loader.create_module"><code class="xref py method docutils literal">create_module()</code></a>, removing the
 compatibility warning for <a class="reference internal" href="importlib.html#py:class:importlib.machinery.BuiltinImporter"><code class="xref py class docutils literal">importlib.machinery.BuiltinImporter</code></a> and
 <a class="reference internal" href="importlib.html#py:class:importlib.machinery.ExtensionFileLoader"><code class="xref py class docutils literal">importlib.machinery.ExtensionFileLoader</code></a>.</p>
 </div>
@@ -2084,29 +2084,27 @@ instead of by instance.</p>
 <a id="importlib-examples"></a>
 <h2 id="examples">Examples</h2>
 <h3 id="importing-programmatically">Importing programmatically</h3>
-<p>To programmatically import a module, use <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">importlib.import_module</code></a>.</p>
+<p>To programmatically import a module, use <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">importlib.import_module()</code></a>.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span></span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">itertools</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">import_module</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">itertools<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="checking-if-a-module-can-be-imported">Checking if a module can be imported</h3>
 <p>If you need to find out if a module can be imported without actually doing the
-import, then you should use <a class="reference internal" href="importlib.html#py:function:importlib.util.find_spec"><code class="xref py function docutils literal">importlib.util.find_spec</code></a>.</p>
+import, then you should use <a class="reference internal" href="importlib.html#py:function:importlib.util.find_spec"><code class="xref py function docutils literal">importlib.util.find_spec()</code></a>.</p>
 <p>Note that if <code>name</code> is a submodule (contains a dot),
-<a class="reference internal" href="importlib.html#py:function:importlib.util.find_spec"><code class="xref py function docutils literal">importlib.util.find_spec</code></a> will import the parent module.</p>
+<a class="reference internal" href="importlib.html#py:function:importlib.util.find_spec"><code class="xref py function docutils literal">importlib.util.find_spec()</code></a> will import the parent module.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">util</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> For illustrative purposes.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> For illustrative purposes.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">itertools<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">modules</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span></span><span class="hl-storage hl-modifier hl-conversion hl-python">!r</span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python"> already in sys.modules<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-elseif hl-python"><span class="hl-keyword hl-control hl-conditional hl-elseif hl-python">elif</span> <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">spec</span></span> <span class="hl-keyword hl-operator hl-assignment hl-inline hl-python">:=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">util</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">find_spec</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-elseif hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> If you chose to perform the actual import ...
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> If you chose to perform the actual import ...</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">util</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">module_from_spec</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">spec</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">modules</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">spec</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">loader</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">exec_module</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -2118,7 +2116,7 @@ import, then you should use <a class="reference internal" href="importlib.html#p
 statement where the file path is specified directly, rather than
 <a class="reference internal" href="sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> being searched. Alternatives should first be considered first,
 such as modifying <a class="reference internal" href="sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> when a proper module is required, or using
-<a class="reference internal" href="runpy.html#py:function:runpy.run_path"><code class="xref py function docutils literal">runpy.run_path</code></a> when the global namespace resulting from running a Python
+<a class="reference internal" href="runpy.html#py:function:runpy.run_path"><code class="xref py function docutils literal">runpy.run_path()</code></a> when the global namespace resulting from running a Python
 file is appropriate.</p>
 <p>To import a Python source file directly from a path, use the following recipe:</p>
 <div class="highlight hl-code"><pre>
@@ -2134,14 +2132,12 @@ file is appropriate.</p>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> For illustrative purposes only (use of `json` is arbitrary).
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> For illustrative purposes only (use of `json` is arbitrary).</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">json</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">file_path</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">json</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-support hl-variable hl-magic hl-python">__file__</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module_name</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">json</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Similar outcome as `import json`.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Similar outcome as `import json`.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">json</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">import_from_path</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module_name</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">file_path</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="implementing-lazy-imports">Implementing lazy imports</h3>
 <p>The example below shows how to implement lazy imports:</p>
@@ -2158,10 +2154,8 @@ file is appropriate.</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">lazy_typing</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">lazy_import</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">typing<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>lazy_typing is a real module object,
-</span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>but it is not loaded in memory yet.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>lazy_typing is a real module object,</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>but it is not loaded in memory yet.</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">lazy_typing</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">TYPE_CHECKING</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">False</span></span></pre></div>
 <h3 id="setting-up-an-importer">Setting up an importer</h3>
@@ -2179,34 +2173,27 @@ classes defined within this package):</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">machinery</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> For illustrative purposes only.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> For illustrative purposes only.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">SpamMetaPathFinder</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">machinery</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">PathFinder</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">SpamPathEntryFinder</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">machinery</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">FileFinder</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loader_details</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">machinery</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">SourceFileLoader</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-tuple hl-python">                  <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">machinery</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">SOURCE_SUFFIXES</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Setting up a meta path finder.
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Make sure to put the finder in the proper location in the list in terms of
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> priority.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Setting up a meta path finder.</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Make sure to put the finder in the proper location in the list in terms of</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> priority.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">meta_path</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">append</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">SpamMetaPathFinder</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Setting up a path entry finder.
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Make sure to put the path hook in the proper location in the list in terms
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> of priority.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Setting up a path entry finder.</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Make sure to put the path hook in the proper location in the list in terms</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> of priority.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">path_hooks</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">append</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">SpamPathEntryFinder</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">path_hook</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loader_details</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<h3 id="approximating-importlib-import-module">Approximating <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">importlib.import_module</code></a></h3>
+<h3 id="approximating-importlib-import-module">Approximating <a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">importlib.import_module()</code></a></h3>
 <p>Import itself is implemented in Python code, making it possible to
 expose most of the import machinery through importlib. The following
 helps illustrate the various APIs that importlib exposes by providing an
 approximate implementation of
-<a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">importlib.import_module</code></a>:</p>
+<a class="reference internal" href="importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">importlib.import_module()</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">importlib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">util</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span></span></span>

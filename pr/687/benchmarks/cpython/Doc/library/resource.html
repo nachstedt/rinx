@@ -414,7 +414,7 @@ request usage information about either the current process or its children.</p>
 </dd>
 </dl>
 <h2 id="resource-limits">Resource Limits</h2>
-<p>Resources usage can be limited using the <a class="reference internal" href="resource.html#py:function:resource.setrlimit"><code class="xref py function docutils literal">setrlimit</code></a> function described
+<p>Resources usage can be limited using the <a class="reference internal" href="resource.html#py:function:resource.setrlimit"><code class="xref py function docutils literal">setrlimit()</code></a> function described
 below. Each resource is controlled by a pair of limits: a soft limit and a hard
 limit. The soft limit is the current limit, and may be lowered or raised by a
 process over time. The soft limit can never exceed the hard limit. The hard
@@ -463,10 +463,10 @@ fails.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:resource.prlimit"><code class="sig-name">prlimit(pid, resource[, limits])</code></dt>
-  <dd><p>Combines <a class="reference internal" href="resource.html#py:function:resource.setrlimit"><code class="xref py function docutils literal">setrlimit</code></a> and <a class="reference internal" href="resource.html#py:function:resource.getrlimit"><code class="xref py function docutils literal">getrlimit</code></a> in one function and
+  <dd><p>Combines <a class="reference internal" href="resource.html#py:function:resource.setrlimit"><code class="xref py function docutils literal">setrlimit()</code></a> and <a class="reference internal" href="resource.html#py:function:resource.getrlimit"><code class="xref py function docutils literal">getrlimit()</code></a> in one function and
 supports to get and set the resources limits of an arbitrary process. If
 <em>pid</em> is 0, then the call applies to the current process. <em>resource</em> and
-<em>limits</em> have the same meaning as in <a class="reference internal" href="resource.html#py:function:resource.setrlimit"><code class="xref py function docutils literal">setrlimit</code></a>, except that
+<em>limits</em> have the same meaning as in <a class="reference internal" href="resource.html#py:function:resource.setrlimit"><code class="xref py function docutils literal">setrlimit()</code></a>, except that
 <em>limits</em> is optional.</p>
 <p>When <em>limits</em> is not given the function returns the <em>resource</em> limit of the
 process <em>pid</em>. When <em>limits</em> is given the <em>resource</em> limit of the process is
@@ -488,7 +488,7 @@ the process.</p>
 </dd>
 </dl>
 <p>These symbols define resources whose consumption can be controlled using the
-<a class="reference internal" href="resource.html#py:function:resource.setrlimit"><code class="xref py function docutils literal">setrlimit</code></a> and <a class="reference internal" href="resource.html#py:function:resource.getrlimit"><code class="xref py function docutils literal">getrlimit</code></a> functions described below. The values of
+<a class="reference internal" href="resource.html#py:function:resource.setrlimit"><code class="xref py function docutils literal">setrlimit()</code></a> and <a class="reference internal" href="resource.html#py:function:resource.getrlimit"><code class="xref py function docutils literal">getrlimit()</code></a> functions described below. The values of
 these symbols are exactly the constants used by C programs.</p>
 <p>The Unix man page for :manpage:`getrlimit(2)` lists the available resources.
 Note that not all systems use the same symbol or same value to denote the same
@@ -695,13 +695,11 @@ constants described below.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">resource</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-constant hl-language hl-import-all hl-python">*</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">time</span></span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> a non CPU-bound task
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> a non CPU-bound task</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">time</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">sleep</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getrusage</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">RUSAGE_SELF</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> a CPU-bound task
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> a CPU-bound task</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">i</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">range</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">8</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">   <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">_</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getrusage</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">RUSAGE_SELF</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -868,29 +866,29 @@ specified. It may also raise <a class="reference internal" href="resource.html#p
 hardware page size.)</p>
 </dd>
 </dl>
-<p>The following <code class="xref py data docutils literal">RUSAGE_*</code> symbols are passed to the <a class="reference internal" href="resource.html#py:function:resource.getrusage"><code class="xref py function docutils literal">getrusage</code></a>
+<p>The following <code class="xref py data docutils literal">RUSAGE_*</code> symbols are passed to the <a class="reference internal" href="resource.html#py:function:resource.getrusage"><code class="xref py function docutils literal">getrusage()</code></a>
 function to specify which processes information should be provided for.</p>
 <dl class="py data">
   <dt id="py:data:resource.RUSAGE_SELF"><code class="sig-name">RUSAGE_SELF</code></dt>
-  <dd><p>Pass to <a class="reference internal" href="resource.html#py:function:resource.getrusage"><code class="xref py function docutils literal">getrusage</code></a> to request resources consumed by the calling
+  <dd><p>Pass to <a class="reference internal" href="resource.html#py:function:resource.getrusage"><code class="xref py function docutils literal">getrusage()</code></a> to request resources consumed by the calling
 process, which is the sum of resources used by all threads in the process.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:resource.RUSAGE_CHILDREN"><code class="sig-name">RUSAGE_CHILDREN</code></dt>
-  <dd><p>Pass to <a class="reference internal" href="resource.html#py:function:resource.getrusage"><code class="xref py function docutils literal">getrusage</code></a> to request resources consumed by child processes
+  <dd><p>Pass to <a class="reference internal" href="resource.html#py:function:resource.getrusage"><code class="xref py function docutils literal">getrusage()</code></a> to request resources consumed by child processes
 of the calling process which have been terminated and waited for.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:resource.RUSAGE_BOTH"><code class="sig-name">RUSAGE_BOTH</code></dt>
-  <dd><p>Pass to <a class="reference internal" href="resource.html#py:function:resource.getrusage"><code class="xref py function docutils literal">getrusage</code></a> to request resources consumed by both the current
+  <dd><p>Pass to <a class="reference internal" href="resource.html#py:function:resource.getrusage"><code class="xref py function docutils literal">getrusage()</code></a> to request resources consumed by both the current
 process and child processes.  May not be available on all systems.</p>
 </dd>
 </dl>
 <dl class="py data">
   <dt id="py:data:resource.RUSAGE_THREAD"><code class="sig-name">RUSAGE_THREAD</code></dt>
-  <dd><p>Pass to <a class="reference internal" href="resource.html#py:function:resource.getrusage"><code class="xref py function docutils literal">getrusage</code></a> to request resources consumed by the current
+  <dd><p>Pass to <a class="reference internal" href="resource.html#py:function:resource.getrusage"><code class="xref py function docutils literal">getrusage()</code></a> to request resources consumed by the current
 thread.  May not be available on all systems.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>

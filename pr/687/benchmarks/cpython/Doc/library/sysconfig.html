@@ -468,7 +468,7 @@ relevant for the current platform.</p>
 header file that are necessary to build both the Python binary itself and
 third-party C extensions compiled using <code>setuptools</code>.</p>
 <p><a class="reference internal" href="sysconfig.html#py:module:sysconfig" title="sysconfig: Python's configuration information"><code class="xref py module docutils literal">sysconfig</code></a> puts all variables found in these files in a dictionary that
-can be accessed using <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_vars"><code class="xref py function docutils literal">get_config_vars</code></a> or <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_var"><code class="xref py function docutils literal">get_config_var</code></a>.</p>
+can be accessed using <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_vars"><code class="xref py function docutils literal">get_config_vars()</code></a> or <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_var"><code class="xref py function docutils literal">get_config_var()</code></a>.</p>
 <p>Notice that on Windows, it’s a much smaller set.</p>
 <dl class="py function">
   <dt id="py:function:sysconfig.get_config_vars"><code class="sig-name">get_config_vars(*args)</code></dt>
@@ -963,9 +963,9 @@ the <em>venv</em> scheme is returned.</p>
   <dt id="py:function:sysconfig.get_preferred_scheme"><code class="sig-name">get_preferred_scheme(key)</code></dt>
   <dd><p>Return a preferred scheme name for an installation layout specified by <em>key</em>.</p>
 <p><em>key</em> must be either <code>"prefix"</code>, <code>"home"</code>, or <code>"user"</code>.</p>
-<p>The return value is a scheme name listed in <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_scheme_names"><code class="xref py function docutils literal">get_scheme_names</code></a>. It
+<p>The return value is a scheme name listed in <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_scheme_names"><code class="xref py function docutils literal">get_scheme_names()</code></a>. It
 can be passed to <a class="reference internal" href="sysconfig.html#py:module:sysconfig" title="sysconfig: Python's configuration information"><code class="xref py module docutils literal">sysconfig</code></a> functions that take a <em>scheme</em> argument,
-such as <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_paths"><code class="xref py function docutils literal">get_paths</code></a>.</p>
+such as <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_paths"><code class="xref py function docutils literal">get_paths()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
 </div>
@@ -984,8 +984,8 @@ the <code>_INSTALL_SCHEMES</code> module-level global value, and modify this fun
 to return those scheme names, to e.g. provide different schemes for system
 and language package managers to use, so packages installed by either do not
 mix with those by the other.</p>
-<p>End users should not use this function, but <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_default_scheme"><code class="xref py function docutils literal">get_default_scheme</code></a> and
-<a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_preferred_scheme"><code class="xref py function docutils literal">get_preferred_scheme</code></a> instead.</p>
+<p>End users should not use this function, but <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_default_scheme"><code class="xref py function docutils literal">get_default_scheme()</code></a> and
+<a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_preferred_scheme"><code class="xref py function docutils literal">get_preferred_scheme()</code></a> instead.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
 </div>
@@ -1001,18 +1001,18 @@ mix with those by the other.</p>
   <dt id="py:function:sysconfig.get_path"><code class="sig-name">get_path(name, [scheme, [vars, [expand]]])</code></dt>
   <dd><p>Return an installation path corresponding to the path <em>name</em>, from the
 install scheme named <em>scheme</em>.</p>
-<p><em>name</em> has to be a value from the list returned by <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_path_names"><code class="xref py function docutils literal">get_path_names</code></a>.</p>
+<p><em>name</em> has to be a value from the list returned by <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_path_names"><code class="xref py function docutils literal">get_path_names()</code></a>.</p>
 <p><a class="reference internal" href="sysconfig.html#py:module:sysconfig" title="sysconfig: Python's configuration information"><code class="xref py module docutils literal">sysconfig</code></a> stores installation paths corresponding to each path name,
 for each platform, with variables to be expanded.  For instance the <em>stdlib</em>
 path for the <em>nt</em> scheme is: <code>{base}/Lib</code>.</p>
-<p><a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_path"><code class="xref py function docutils literal">get_path</code></a> will use the variables returned by <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_vars"><code class="xref py function docutils literal">get_config_vars</code></a>
+<p><a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_path"><code class="xref py function docutils literal">get_path()</code></a> will use the variables returned by <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_vars"><code class="xref py function docutils literal">get_config_vars()</code></a>
 to expand the path.  All variables have default values for each platform so
 one may call this function and get the default value.</p>
 <p>If <em>scheme</em> is provided, it must be a value from the list returned by
-<a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_scheme_names"><code class="xref py function docutils literal">get_scheme_names</code></a>.  Otherwise, the default scheme for the current
+<a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_scheme_names"><code class="xref py function docutils literal">get_scheme_names()</code></a>.  Otherwise, the default scheme for the current
 platform is used.</p>
 <p>If <em>vars</em> is provided, it must be a dictionary of variables that will update
-the dictionary returned by <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_vars"><code class="xref py function docutils literal">get_config_vars</code></a>.</p>
+the dictionary returned by <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_vars"><code class="xref py function docutils literal">get_config_vars()</code></a>.</p>
 <p>If <em>expand</em> is set to <code>False</code>, the path will not be expanded using the
 variables.</p>
 <p>If <em>name</em> is not found, raise a <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>.</p>
@@ -1021,13 +1021,13 @@ variables.</p>
 <dl class="py function">
   <dt id="py:function:sysconfig.get_paths"><code class="sig-name">get_paths([scheme, [vars, [expand]]])</code></dt>
   <dd><p>Return a dictionary containing all installation paths corresponding to an
-installation scheme. See <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_path"><code class="xref py function docutils literal">get_path</code></a> for more information.</p>
+installation scheme. See <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_path"><code class="xref py function docutils literal">get_path()</code></a> for more information.</p>
 <p>If <em>scheme</em> is not provided, will use the default scheme for the current
 platform.</p>
 <p>If <em>vars</em> is provided, it must be a dictionary of variables that will
 update the dictionary used to expand the paths.</p>
 <p>If <em>expand</em> is set to false, the paths will not be expanded.</p>
-<p>If <em>scheme</em> is not an existing scheme, <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_paths"><code class="xref py function docutils literal">get_paths</code></a> will raise a
+<p>If <em>scheme</em> is not an existing scheme, <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_paths"><code class="xref py function docutils literal">get_paths()</code></a> will raise a
 <a class="reference internal" href="exceptions.html#py:exception:KeyError"><code class="xref py exception docutils literal">KeyError</code></a>.</p>
 </dd>
 </dl>
@@ -1043,7 +1043,7 @@ update the dictionary used to expand the paths.</p>
   <dd><p>Return a string that identifies the current platform.</p>
 <p>This is used mainly to distinguish platform-specific build directories and
 platform-specific built distributions.  Typically includes the OS name and
-version and the architecture (as supplied by <a class="reference internal" href="os.html#py:function:os.uname"><code class="xref py function docutils literal">os.uname</code></a>), although the
+version and the architecture (as supplied by <a class="reference internal" href="os.html#py:function:os.uname"><code class="xref py function docutils literal">os.uname()</code></a>), although the
 exact information included depends on the OS; e.g., on Linux, the kernel
 version isn’t particularly important.</p>
 <p>Examples of returned values:</p>
@@ -1125,8 +1125,8 @@ Variables:
         ...</pre></div>
 </div>
 <p>This call will print in the standard output the information returned by
-<a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_platform"><code class="xref py function docutils literal">get_platform</code></a>, <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_python_version"><code class="xref py function docutils literal">get_python_version</code></a>, <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_path"><code class="xref py function docutils literal">get_path</code></a> and
-<a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_vars"><code class="xref py function docutils literal">get_config_vars</code></a>.</p>
+<a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_platform"><code class="xref py function docutils literal">get_platform()</code></a>, <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_python_version"><code class="xref py function docutils literal">get_python_version()</code></a>, <a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_path"><code class="xref py function docutils literal">get_path()</code></a> and
+<a class="reference internal" href="sysconfig.html#py:function:sysconfig.get_config_vars"><code class="xref py function docutils literal">get_config_vars()</code></a>.</p>
 
       
       <nav class="page-relations">

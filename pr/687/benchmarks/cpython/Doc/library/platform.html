@@ -479,13 +479,13 @@ information as possible.</p>
 may look different on different platforms and this is intended.</p>
 <p>If <em>aliased</em> is true, the function will use aliases for various platforms that
 report system names which differ from their common names, for example SunOS will
-be reported as Solaris.  The <a class="reference internal" href="platform.html#py:function:platform.system_alias"><code class="xref py function docutils literal">system_alias</code></a> function is used to implement
+be reported as Solaris.  The <a class="reference internal" href="platform.html#py:function:platform.system_alias"><code class="xref py function docutils literal">system_alias()</code></a> function is used to implement
 this.</p>
 <p>Setting <em>terse</em> to true causes the function to return only the absolute minimum
 information needed to identify the platform.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>On macOS, the function now uses <a class="reference internal" href="platform.html#py:function:platform.mac_ver"><code class="xref py function docutils literal">mac_ver</code></a>, if it returns a
+<p>On macOS, the function now uses <a class="reference internal" href="platform.html#py:function:platform.mac_ver"><code class="xref py function docutils literal">mac_ver()</code></a>, if it returns a
 non-empty release string, to get the macOS version rather than the darwin
 version.</p>
 </div>
@@ -496,7 +496,7 @@ version.</p>
   <dd><p>Returns the (real) processor name, e.g. <code>'amdk6'</code>.</p>
 <p>An empty string is returned if the value cannot be determined. Note that many
 platforms do not provide this information or simply return the same value as for
-<a class="reference internal" href="platform.html#py:function:platform.machine"><code class="xref py function docutils literal">machine</code></a>.  NetBSD does this.</p>
+<a class="reference internal" href="platform.html#py:function:platform.machine"><code class="xref py function docutils literal">machine()</code></a>.  NetBSD does this.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -552,7 +552,7 @@ returned if the value cannot be determined.</p>
 <code>'Windows'</code>. An empty string is returned if the value cannot be determined.</p>
 <p>On iOS and Android, this returns the user-facing OS name (i.e, <code>'iOS</code>,
 <code>'iPadOS'</code> or <code>'Android'</code>). To obtain the kernel name (<code>'Darwin'</code> or
-<code>'Linux'</code>), use <a class="reference internal" href="os.html#py:function:os.uname"><code class="xref py function docutils literal">os.uname</code></a>.</p>
+<code>'Linux'</code>), use <a class="reference internal" href="os.html#py:function:os.uname"><code class="xref py function docutils literal">os.uname()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -567,22 +567,22 @@ where it would otherwise cause confusion.</p>
   <dd><p>Returns the system’s release version, e.g. <code>'#3 on degas'</code>. An empty string is
 returned if the value cannot be determined.</p>
 <p>On iOS and Android, this is the user-facing OS version. To obtain the
-Darwin or Linux kernel version, use <a class="reference internal" href="os.html#py:function:os.uname"><code class="xref py function docutils literal">os.uname</code></a>.</p>
+Darwin or Linux kernel version, use <a class="reference internal" href="os.html#py:function:os.uname"><code class="xref py function docutils literal">os.uname()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:platform.uname"><code class="sig-name">uname()</code></dt>
-  <dd><p>Fairly portable uname interface. Returns a <a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple</code></a>
+  <dd><p>Fairly portable uname interface. Returns a <a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple()</code></a>
 containing six attributes: <a href="#" class="broken-link"><code class="xref py attribute docutils literal">system</code></a>, <a href="#" class="broken-link"><code class="xref py attribute docutils literal">node</code></a>, <a href="#" class="broken-link"><code class="xref py attribute docutils literal">release</code></a>,
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">version</code></a>, <a href="#" class="broken-link"><code class="xref py attribute docutils literal">machine</code></a>, and <a href="#" class="broken-link"><code class="xref py attribute docutils literal">processor</code></a>.</p>
 <p><a href="#" class="broken-link"><code class="xref py attribute docutils literal">processor</code></a> is resolved late, on demand.</p>
 <p>Note: the first two attribute names differ from the names presented by
-<a class="reference internal" href="os.html#py:function:os.uname"><code class="xref py function docutils literal">os.uname</code></a>, where they are named <code class="xref py attribute docutils literal">sysname</code> and
+<a class="reference internal" href="os.html#py:function:os.uname"><code class="xref py function docutils literal">os.uname()</code></a>, where they are named <code class="xref py attribute docutils literal">sysname</code> and
 <code class="xref py attribute docutils literal">nodename</code>.</p>
 <p>Entries which cannot be determined are set to <code>''</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>Result changed from a tuple to a <a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple</code></a>.</p>
+<p>Result changed from a tuple to a <a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple()</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.9:</span></p>
@@ -592,8 +592,8 @@ containing six attributes: <a href="#" class="broken-link"><code class="xref py 
 </dl>
 <dl class="py function">
   <dt id="py:function:platform.invalidate_caches"><code class="sig-name">invalidate_caches()</code></dt>
-  <dd><p>Clear out the internal cache of information, such as the <a class="reference internal" href="platform.html#py:function:platform.uname"><code class="xref py function docutils literal">uname</code></a>.
-This is typically useful when the platform’s <a class="reference internal" href="platform.html#py:function:platform.node"><code class="xref py function docutils literal">node</code></a> is changed
+  <dd><p>Clear out the internal cache of information, such as the <a class="reference internal" href="platform.html#py:function:platform.uname"><code class="xref py function docutils literal">uname()</code></a>.
+This is typically useful when the platform’s <a class="reference internal" href="platform.html#py:function:platform.node"><code class="xref py function docutils literal">node()</code></a> is changed
 by an external process and one needs to retrieve the updated value.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -643,7 +643,7 @@ value cannot be determined.  Possible values include but are not limited to
 </dl>
 <dl class="py function">
   <dt id="py:function:platform.win32_is_iot"><code class="sig-name">win32_is_iot()</code></dt>
-  <dd><p>Return <code>True</code> if the Windows edition returned by <a class="reference internal" href="platform.html#py:function:platform.win32_edition"><code class="xref py function docutils literal">win32_edition</code></a>
+  <dd><p>Return <code>True</code> if the Windows edition returned by <a class="reference internal" href="platform.html#py:function:platform.win32_edition"><code class="xref py function docutils literal">win32_edition()</code></a>
 is recognized as an IoT edition.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -664,7 +664,7 @@ strings.</p>
 <dl class="py function">
   <dt id="py:function:platform.ios_ver"><code class="sig-name">ios_ver(system='', release='', model='', is_simulator=False)</code></dt>
   <dd><p>Get iOS version information and return it as a
-<a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple</code></a> with the following attributes:</p>
+<a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple()</code></a> with the following attributes:</p>
 <ul>
 <li><p><code>system</code> is the OS name; either <code>'iOS'</code> or <code>'iPadOS'</code>.</p>
 </li>
@@ -717,8 +717,7 @@ Linux distributions.</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">info</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">platform</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">freedesktop_os_release</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ids</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">info</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">ID<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">ID_LIKE<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">info</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ids are space separated and ordered by precedence
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> ids are space separated and ordered by precedence</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ids</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">extend</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">info</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">ID_LIKE<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">split</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ids</span></span></span></pre></div>
 <div class="versionadded">
@@ -729,7 +728,7 @@ Linux distributions.</p>
 <h2 id="android-platform">Android platform</h2>
 <dl class="py function">
   <dt id="py:function:platform.android_ver"><code class="sig-name">android_ver(release="", api_level=0, manufacturer="", model="", device="", is_emulator=False)</code></dt>
-  <dd><p>Get Android device information. Returns a <a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple</code></a>
+  <dd><p>Get Android device information. Returns a <a class="reference internal" href="collections.html#py:function:collections.namedtuple"><code class="xref py function docutils literal">namedtuple()</code></a>
 with the following attributes. Values which cannot be determined are set to
 the defaults given as parameters.</p>
 <ul>
@@ -737,7 +736,7 @@ the defaults given as parameters.</p>
 </li>
 <li><p><code>api_level</code> - API level of the running device, as an integer (e.g. <code>34</code>
 for Android 14). To get the API level which Python was built against, see
-<a class="reference internal" href="sys.html#py:function:sys.getandroidapilevel"><code class="xref py function docutils literal">sys.getandroidapilevel</code></a>.</p>
+<a class="reference internal" href="sys.html#py:function:sys.getandroidapilevel"><code class="xref py function docutils literal">sys.getandroidapilevel()</code></a>.</p>
 </li>
 <li><p><code>manufacturer</code> - <a href="https://developer.android.com/reference/android/os/Build#MANUFACTURER">Manufacturer name</a>.</p>
 </li>
@@ -767,13 +766,13 @@ switch of the interpreter:</p>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:platform.--terse"><code class="sig-name">--terse</code></dt>
   <dd><p>Print terse information about the platform. This is equivalent to
-calling <a class="reference internal" href="platform.html#py:function:platform.platform"><code class="xref py function docutils literal">platform.platform</code></a> with the <em>terse</em> argument set to <code>True</code>.</p>
+calling <a class="reference internal" href="platform.html#py:function:platform.platform"><code class="xref py function docutils literal">platform.platform()</code></a> with the <em>terse</em> argument set to <code>True</code>.</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
   <dt id="std:cmdoption:platform.--nonaliased"><code class="sig-name">--nonaliased</code></dt>
   <dd><p>Print platform information without system/OS name aliasing. This is
-equivalent to calling <a class="reference internal" href="platform.html#py:function:platform.platform"><code class="xref py function docutils literal">platform.platform</code></a> with the <em>aliased</em> argument
+equivalent to calling <a class="reference internal" href="platform.html#py:function:platform.platform"><code class="xref py function docutils literal">platform.platform()</code></a> with the <em>aliased</em> argument
 set to <code>True</code>.</p>
 </dd>
 </dl>

@@ -273,46 +273,46 @@ on what you’re trying to do. <a href="../c-api/intro.html#c-api-tools">Recomme
 offer both simpler and more sophisticated approaches to creating C and C++
 extensions for Python.</p>
 <h2 id="how-can-i-execute-arbitrary-python-statements-from-c">How can I execute arbitrary Python statements from C?</h2>
-<p>The highest-level function to do this is <a class="reference internal" href="../c-api/veryhigh.html#c:function:PyRun_SimpleString"><code class="xref c function docutils literal">PyRun_SimpleString</code></a> which takes
+<p>The highest-level function to do this is <a class="reference internal" href="../c-api/veryhigh.html#c:function:PyRun_SimpleString"><code class="xref c function docutils literal">PyRun_SimpleString()</code></a> which takes
 a single string argument to be executed in the context of the module
 <code>__main__</code> and returns <code>0</code> for success and <code>-1</code> when an exception occurred
 (including <a class="reference internal" href="../library/exceptions.html#py:exception:SyntaxError"><code class="xref py exception docutils literal">SyntaxError</code></a>).  If you want more control, use
-<a class="reference internal" href="../c-api/veryhigh.html#c:function:PyRun_String"><code class="xref c function docutils literal">PyRun_String</code></a>; see the source for <a class="reference internal" href="../c-api/veryhigh.html#c:function:PyRun_SimpleString"><code class="xref c function docutils literal">PyRun_SimpleString</code></a> in
+<a class="reference internal" href="../c-api/veryhigh.html#c:function:PyRun_String"><code class="xref c function docutils literal">PyRun_String()</code></a>; see the source for <a class="reference internal" href="../c-api/veryhigh.html#c:function:PyRun_SimpleString"><code class="xref c function docutils literal">PyRun_SimpleString()</code></a> in
 <code>Python/pythonrun.c</code>.</p>
 <h2 id="how-can-i-evaluate-an-arbitrary-python-expression-from-c">How can I evaluate an arbitrary Python expression from C?</h2>
-<p>Call the function <a class="reference internal" href="../c-api/veryhigh.html#c:function:PyRun_String"><code class="xref c function docutils literal">PyRun_String</code></a> from the previous question with the
+<p>Call the function <a class="reference internal" href="../c-api/veryhigh.html#c:function:PyRun_String"><code class="xref c function docutils literal">PyRun_String()</code></a> from the previous question with the
 start symbol <a class="reference internal" href="../c-api/veryhigh.html#c:member:Py_eval_input"><code class="xref c member docutils literal">Py_eval_input</code></a>; it parses an expression, evaluates it and
 returns its value.</p>
 <h2 id="how-do-i-extract-c-values-from-a-python-object">How do I extract C values from a Python object?</h2>
-<p>That depends on the object’s type.  If it’s a tuple, <a class="reference internal" href="../c-api/tuple.html#c:function:PyTuple_Size"><code class="xref c function docutils literal">PyTuple_Size</code></a>
-returns its length and <a class="reference internal" href="../c-api/tuple.html#c:function:PyTuple_GetItem"><code class="xref c function docutils literal">PyTuple_GetItem</code></a> returns the item at a specified
-index.  Lists have similar functions, <a class="reference internal" href="../c-api/list.html#c:function:PyList_Size"><code class="xref c function docutils literal">PyList_Size</code></a> and
-<a class="reference internal" href="../c-api/list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem</code></a>.</p>
-<p>For bytes, <a class="reference internal" href="../c-api/bytes.html#c:function:PyBytes_Size"><code class="xref c function docutils literal">PyBytes_Size</code></a> returns its length and
-<a class="reference internal" href="../c-api/bytes.html#c:function:PyBytes_AsStringAndSize"><code class="xref c function docutils literal">PyBytes_AsStringAndSize</code></a> provides a pointer to its value and its
+<p>That depends on the object’s type.  If it’s a tuple, <a class="reference internal" href="../c-api/tuple.html#c:function:PyTuple_Size"><code class="xref c function docutils literal">PyTuple_Size()</code></a>
+returns its length and <a class="reference internal" href="../c-api/tuple.html#c:function:PyTuple_GetItem"><code class="xref c function docutils literal">PyTuple_GetItem()</code></a> returns the item at a specified
+index.  Lists have similar functions, <a class="reference internal" href="../c-api/list.html#c:function:PyList_Size"><code class="xref c function docutils literal">PyList_Size()</code></a> and
+<a class="reference internal" href="../c-api/list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem()</code></a>.</p>
+<p>For bytes, <a class="reference internal" href="../c-api/bytes.html#c:function:PyBytes_Size"><code class="xref c function docutils literal">PyBytes_Size()</code></a> returns its length and
+<a class="reference internal" href="../c-api/bytes.html#c:function:PyBytes_AsStringAndSize"><code class="xref c function docutils literal">PyBytes_AsStringAndSize()</code></a> provides a pointer to its value and its
 length.  Note that Python bytes objects may contain null bytes so C’s
-<code class="xref c function docutils literal">strlen</code> should not be used.</p>
+<code class="xref c function docutils literal">strlen()</code> should not be used.</p>
 <p>To test the type of an object, first make sure it isn’t <code>NULL</code>, and then use
-<a class="reference internal" href="../c-api/bytes.html#c:function:PyBytes_Check"><code class="xref c function docutils literal">PyBytes_Check</code></a>, <a class="reference internal" href="../c-api/tuple.html#c:function:PyTuple_Check"><code class="xref c function docutils literal">PyTuple_Check</code></a>, <a class="reference internal" href="../c-api/list.html#c:function:PyList_Check"><code class="xref c function docutils literal">PyList_Check</code></a>, etc.</p>
+<a class="reference internal" href="../c-api/bytes.html#c:function:PyBytes_Check"><code class="xref c function docutils literal">PyBytes_Check()</code></a>, <a class="reference internal" href="../c-api/tuple.html#c:function:PyTuple_Check"><code class="xref c function docutils literal">PyTuple_Check()</code></a>, <a class="reference internal" href="../c-api/list.html#c:function:PyList_Check"><code class="xref c function docutils literal">PyList_Check()</code></a>, etc.</p>
 <p>There is also a high-level API to Python objects which is provided by the
 so-called ‘abstract’ interface – read <code>Include/abstract.h</code> for further
 details.  It allows interfacing with any kind of Python sequence using calls
-like <a class="reference internal" href="../c-api/sequence.html#c:function:PySequence_Length"><code class="xref c function docutils literal">PySequence_Length</code></a>, <a class="reference internal" href="../c-api/sequence.html#c:function:PySequence_GetItem"><code class="xref c function docutils literal">PySequence_GetItem</code></a>, etc. as well
-as many other useful protocols such as numbers (<a class="reference internal" href="../c-api/number.html#c:function:PyNumber_Index"><code class="xref c function docutils literal">PyNumber_Index</code></a> et
+like <a class="reference internal" href="../c-api/sequence.html#c:function:PySequence_Length"><code class="xref c function docutils literal">PySequence_Length()</code></a>, <a class="reference internal" href="../c-api/sequence.html#c:function:PySequence_GetItem"><code class="xref c function docutils literal">PySequence_GetItem()</code></a>, etc. as well
+as many other useful protocols such as numbers (<a class="reference internal" href="../c-api/number.html#c:function:PyNumber_Index"><code class="xref c function docutils literal">PyNumber_Index()</code></a> et
 al.) and mappings in the PyMapping APIs.</p>
 <h2 id="how-do-i-use-py-buildvalue-to-create-a-tuple-of-arbitrary-length">How do I use Py_BuildValue() to create a tuple of arbitrary length?</h2>
-<p>You can’t.  Use <a class="reference internal" href="../c-api/tuple.html#c:function:PyTuple_Pack"><code class="xref c function docutils literal">PyTuple_Pack</code></a> instead.</p>
+<p>You can’t.  Use <a class="reference internal" href="../c-api/tuple.html#c:function:PyTuple_Pack"><code class="xref c function docutils literal">PyTuple_Pack()</code></a> instead.</p>
 <h2 id="how-do-i-call-an-object-s-method-from-c">How do I call an object’s method from C?</h2>
-<p>The <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallMethod"><code class="xref c function docutils literal">PyObject_CallMethod</code></a> function can be used to call an arbitrary
+<p>The <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallMethod"><code class="xref c function docutils literal">PyObject_CallMethod()</code></a> function can be used to call an arbitrary
 method of an object.  The parameters are the object, the name of the method to
-call, a format string like that used with <a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue</code></a>, and the
+call, a format string like that used with <a class="reference internal" href="../c-api/arg.html#c:function:Py_BuildValue"><code class="xref c function docutils literal">Py_BuildValue()</code></a>, and the
 argument values:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">PyObject_CallMethod</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">object</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-storage hl-modifier hl-c">const</span> <span class="hl-storage hl-type hl-c">char</span> <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">method_name</span><span class="hl-punctuation hl-separator hl-c">,</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">                    <span class="hl-storage hl-modifier hl-c">const</span> <span class="hl-storage hl-type hl-c">char</span> <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">arg_format</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-variadic hl-c">...</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
 <p>This works for any object that has methods – whether built-in or user-defined.
-You are responsible for eventually <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF</code></a>‘ing the return value.</p>
+You are responsible for eventually <a class="reference internal" href="../c-api/refcounting.html#c:function:Py_DECREF"><code class="xref c function docutils literal">Py_DECREF()</code></a>‘ing the return value.</p>
 <p>To call, e.g., a file object’s “seek” method with arguments 10, 0 (assuming the
 file object pointer is “f”):</p>
 <div class="highlight hl-code"><pre>
@@ -323,7 +323,7 @@ file object pointer is “f”):</p>
 <span class="hl-source hl-c"><span class="hl-keyword hl-control hl-c">else</span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_DECREF</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">res</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></pre></div>
-<p>Note that since <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject</code></a> <em>always</em> wants a tuple for the
+<p>Note that since <a class="reference internal" href="../c-api/call.html#c:function:PyObject_CallObject"><code class="xref c function docutils literal">PyObject_CallObject()</code></a> <em>always</em> wants a tuple for the
 argument list, to call a function without arguments, pass “()” for the format,
 and to call a function with one argument, surround the argument in parentheses,
 e.g. “(i)”.</p>
@@ -374,7 +374,7 @@ stored in <a class="reference internal" href="../library/sys.html#py:data:sys.mo
 module) as follows:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">attr <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyObject_GetAttrString</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">module<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>&lt;attrname&gt;<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></pre></div>
-<p>Calling <a class="reference internal" href="../c-api/object.html#c:function:PyObject_SetAttrString"><code class="xref c function docutils literal">PyObject_SetAttrString</code></a> to assign to variables in the module
+<p>Calling <a class="reference internal" href="../c-api/object.html#c:function:PyObject_SetAttrString"><code class="xref c function docutils literal">PyObject_SetAttrString()</code></a> to assign to variables in the module
 also works.</p>
 <h2 id="how-do-i-interface-to-c-objects-from-python">How do I interface to C++ objects from Python?</h2>
 <p>Depending on your requirements, there are many approaches.  To do this manually,
@@ -417,9 +417,9 @@ triple string quotes), but it gives you a syntax error message immediately when
 the input is invalid.</p>
 <p>In Python you can use the <a class="reference internal" href="../library/codeop.html#py:module:codeop" title="codeop: Compile (possibly incomplete) Python code."><code class="xref py module docutils literal">codeop</code></a> module, which approximates the parser’s
 behavior sufficiently.  IDLE uses this, for example.</p>
-<p>The easiest way to do it in C is to call <a class="reference internal" href="../c-api/veryhigh.html#c:function:PyRun_InteractiveLoop"><code class="xref c function docutils literal">PyRun_InteractiveLoop</code></a> (perhaps
+<p>The easiest way to do it in C is to call <a class="reference internal" href="../c-api/veryhigh.html#c:function:PyRun_InteractiveLoop"><code class="xref c function docutils literal">PyRun_InteractiveLoop()</code></a> (perhaps
 in a separate thread) and let the Python interpreter handle the input for
-you. You can also set the <a href="#" class="broken-link"><code class="xref c function docutils literal">PyOS_ReadlineFunctionPointer</code></a> to point at your
+you. You can also set the <a href="#" class="broken-link"><code class="xref c function docutils literal">PyOS_ReadlineFunctionPointer()</code></a> to point at your
 custom input function. See <code>Modules/readline.c</code> and <code>Parser/myreadline.c</code>
 for more hints.</p>
 <h2 id="how-do-i-find-undefined-g-symbols-builtin-new-or-pure-virtual">How do I find undefined g++ symbols __builtin_new or __pure_virtual?</h2>

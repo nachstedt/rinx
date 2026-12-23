@@ -359,7 +359,7 @@ system is not able to beep the speaker, <a class="reference internal" href="exce
 </dl>
 <dl class="py function">
   <dt id="py:function:winsound.PlaySound"><code class="sig-name">PlaySound(sound, flags)</code></dt>
-  <dd><p>Call the underlying <code class="xref c function docutils literal">PlaySound</code> function from the Platform API.  The
+  <dd><p>Call the underlying <code class="xref c function docutils literal">PlaySound()</code> function from the Platform API.  The
 <em>sound</em> parameter may be a filename, a system sound alias, audio data as a
 <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>, or <code>None</code>.  Its
 interpretation depends on the value of <em>flags</em>, which can be a bitwise ORed
@@ -370,7 +370,7 @@ indicates an error, <a class="reference internal" href="exceptions.html#py:excep
 </dl>
 <dl class="py function">
   <dt id="py:function:winsound.MessageBeep"><code class="sig-name">MessageBeep(type=MB_OK)</code></dt>
-  <dd><p>Call the underlying <code class="xref c function docutils literal">MessageBeep</code> function from the Platform API.  This
+  <dd><p>Call the underlying <code class="xref c function docutils literal">MessageBeep()</code> function from the Platform API.  This
 plays a sound as specified in the registry.  The <em>type</em> argument specifies which
 sound to play; possible values are <code>-1</code>, <code>MB_ICONASTERISK</code>,
 <code>MB_ICONEXCLAMATION</code>, <code>MB_ICONHAND</code>, <code>MB_ICONQUESTION</code>, and <code>MB_OK</code>, all
@@ -396,7 +396,7 @@ more:</p>
 <table>
 <thead>
 <tr>
-<th><p><a class="reference internal" href="winsound.html#py:function:winsound.PlaySound"><code class="xref py function docutils literal">PlaySound</code></a> <em>name</em></p>
+<th><p><a class="reference internal" href="winsound.html#py:function:winsound.PlaySound"><code class="xref py function docutils literal">PlaySound()</code></a> <em>name</em></p>
 </th>
 <th><p>Corresponding Control Panel Sound name</p>
 </th>
@@ -438,14 +438,11 @@ more:</p>
 <p>For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">winsound</span></span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Play Windows exit sound.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Play Windows exit sound.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">winsound</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PlaySound</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">SystemExit<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">winsound</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">SND_ALIAS</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Probably play Windows default sound, if any is registered (because
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> &quot;*&quot; probably isn&#39;t the registered name of any sound).
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Probably play Windows default sound, if any is registered (because</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> &quot;*&quot; probably isn&#39;t the registered name of any sound).</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">winsound</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PlaySound</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">*<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">winsound</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">SND_ALIAS</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </dd>
 </dl>
@@ -457,7 +454,7 @@ avoid blocking.  Cannot be used with <a class="reference internal" href="winsoun
 </dl>
 <dl class="py data">
   <dt id="py:data:winsound.SND_MEMORY"><code class="sig-name">SND_MEMORY</code></dt>
-  <dd><p>The <em>sound</em> parameter to <a class="reference internal" href="winsound.html#py:function:winsound.PlaySound"><code class="xref py function docutils literal">PlaySound</code></a> is a memory image of a WAV file, as a
+  <dd><p>The <em>sound</em> parameter to <a class="reference internal" href="winsound.html#py:function:winsound.PlaySound"><code class="xref py function docutils literal">PlaySound()</code></a> is a memory image of a WAV file, as a
 <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>

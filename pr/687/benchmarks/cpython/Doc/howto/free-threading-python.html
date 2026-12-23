@@ -309,7 +309,7 @@ should be used to build a free-threaded Python interpreter.</p>
 <h2 id="identifying-free-threaded-python">Identifying free-threaded Python</h2>
 <p>To check if the current interpreter supports free-threading, <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-V"><code class="xref std cmdoption docutils literal">python -VV</code></a>
 and <a class="reference internal" href="../library/sys.html#py:data:sys.version"><code class="xref py data docutils literal">sys.version</code></a> contain “free-threading build”.
-The new <a class="reference internal" href="../library/sys.html#py:function:sys._is_gil_enabled"><code class="xref py function docutils literal">sys._is_gil_enabled</code></a> function can be used to check whether
+The new <a class="reference internal" href="../library/sys.html#py:function:sys._is_gil_enabled"><code class="xref py function docutils literal">sys._is_gil_enabled()</code></a> function can be used to check whether
 the GIL is actually disabled in the running process.</p>
 <p>The <code>sysconfig.get_config_var("Py_GIL_DISABLED")</code> configuration variable can
 be used to determine whether the build supports free threading.  If the variable
@@ -357,7 +357,7 @@ prevent efficient multi-threaded scaling.</p>
 <li><p>Code constants: numeric literals, string literals, and tuple literals
 composed of other constants.</p>
 </li>
-<li><p>Strings interned by <a class="reference internal" href="../library/sys.html#py:function:sys.intern"><code class="xref py function docutils literal">sys.intern</code></a>.</p>
+<li><p>Strings interned by <a class="reference internal" href="../library/sys.html#py:function:sys.intern"><code class="xref py function docutils literal">sys.intern()</code></a>.</p>
 </li>
 </ul>
 <h3 id="frame-objects">Frame objects</h3>
@@ -382,7 +382,7 @@ build.</p>
 is set to true by default which causes threads created with
 <a class="reference internal" href="../library/threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">threading.Thread</code></a> to start with a copy of the
 <a class="reference internal" href="../library/contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">Context()</code></a> of the caller of
-<a class="reference internal" href="../library/threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">start</code></a>.  In the default GIL-enabled build, the flag
+<a class="reference internal" href="../library/threading.html#py:method:threading.Thread.start"><code class="xref py method docutils literal">start()</code></a>.  In the default GIL-enabled build, the flag
 defaults to false so threads start with an
 empty <a class="reference internal" href="../library/contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">Context()</code></a>.</p>
 <h3 id="warning-filters">Warning filters</h3>

@@ -236,8 +236,8 @@
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
-<p>Python can be initialized with <a class="reference internal" href="init_config.html#c:function:Py_InitializeFromInitConfig"><code class="xref c function docutils literal">Py_InitializeFromInitConfig</code></a>.</p>
-<p>The <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain</code></a> function can be used to write a customized Python
+<p>Python can be initialized with <a class="reference internal" href="init_config.html#c:function:Py_InitializeFromInitConfig"><code class="xref c function docutils literal">Py_InitializeFromInitConfig()</code></a>.</p>
+<p>The <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain()</code></a> function can be used to write a customized Python
 program.</p>
 <p>See also <a href="init.html#initialization">Initialization, Finalization, and Threads</a>.</p>
 <div class="admonition seealso">
@@ -257,14 +257,12 @@ Mode</a> enabled; return <code>-1</code> on error:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-keyword hl-operator hl-arithmetic hl-c">-</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">1</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Enable the Python Development Mode
-</span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Enable the Python Development Mode</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-c">if</span> <span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyInitConfig_SetInt</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">config<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>dev_mode<span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">1</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span> <span class="hl-keyword hl-operator hl-comparison hl-c">&lt;</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-keyword hl-control hl-flow hl-goto hl-c">goto</span> error<span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Initialize Python with the configuration
-</span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Initialize Python with the configuration</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-c">if</span> <span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">Py_InitializeFromInitConfig</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">config</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span> <span class="hl-keyword hl-operator hl-comparison hl-c">&lt;</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">0</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-keyword hl-control hl-flow hl-goto hl-c">goto</span> error<span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></span>
@@ -273,14 +271,10 @@ Mode</a> enabled; return <code>-1</code> on error:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-entity hl-name hl-label hl-c">error</span><span class="hl-punctuation hl-separator hl-c">:</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Display the error message.
-</span></span></span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span>
-</span></span></span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> This uncommon braces style is used, because you cannot make
-</span></span></span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> goto targets point to variable declarations.
-</span></span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> Display the error message.</span></span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span></span></span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> This uncommon braces style is used, because you cannot make</span></span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> goto targets point to variable declarations.</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-storage hl-modifier hl-c">const</span> <span class="hl-storage hl-type hl-c">char</span> <span class="hl-keyword hl-operator hl-c">*</span>err_msg<span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span><span class="hl-storage hl-type hl-c">void</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyInitConfig_GetError</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">config<span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-keyword hl-operator hl-c">&amp;</span>err_msg</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-meta hl-function-call hl-c"><span class="hl-support hl-function hl-C99 hl-c">printf</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-string hl-quoted hl-double hl-c"><span class="hl-punctuation hl-definition hl-string hl-begin hl-c">&quot;</span>PYTHON INIT ERROR: <span class="hl-constant hl-other hl-placeholder hl-c">%s</span><span class="hl-constant hl-character hl-escape hl-c">\n</span><span class="hl-punctuation hl-definition hl-string hl-end hl-c">&quot;</span></span><span class="hl-punctuation hl-separator hl-c">,</span> err_msg</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span></span>
@@ -298,7 +292,7 @@ Mode</a> enabled; return <code>-1</code> on error:</p>
 <dl class="c function">
   <dt id="c:function:PyInitConfig_Create"><code class="sig-name">PyInitConfig* PyInitConfig_Create(void)</code></dt>
   <dd><p>Create a new initialization configuration using <a href="init_config.html#init-isolated-conf">Isolated Configuration</a> default values.</p>
-<p>It must be freed by <a class="reference internal" href="init_config.html#c:function:PyInitConfig_Free"><code class="xref c function docutils literal">PyInitConfig_Free</code></a>.</p>
+<p>It must be freed by <a class="reference internal" href="init_config.html#c:function:PyInitConfig_Free"><code class="xref c function docutils literal">PyInitConfig_Free()</code></a>.</p>
 <p>Return <code>NULL</code> on memory allocation failure.</p>
 </dd>
 </dl>
@@ -455,7 +449,7 @@ import.</p>
 </ul>
 <p>If Python is initialized multiple times, <code>PyInitConfig_AddModule()</code> must
 be called at each Python initialization.</p>
-<p>Similar to the <a class="reference internal" href="import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab</code></a> function.</p>
+<p>Similar to the <a class="reference internal" href="import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab()</code></a> function.</p>
 </dd>
 </dl>
 <h3 id="initialize-python">Initialize Python</h3>
@@ -1184,16 +1178,16 @@ exit.</p>
 </table>
 <p>Visibility:</p>
 <ul>
-<li><p>Public: Can by get by <a class="reference internal" href="init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get</code></a> and set by
-<a class="reference internal" href="init_config.html#c:function:PyConfig_Set"><code class="xref c function docutils literal">PyConfig_Set</code></a>.</p>
+<li><p>Public: Can by get by <a class="reference internal" href="init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get()</code></a> and set by
+<a class="reference internal" href="init_config.html#c:function:PyConfig_Set"><code class="xref c function docutils literal">PyConfig_Set()</code></a>.</p>
 </li>
-<li><p>Read-only: Can by get by <a class="reference internal" href="init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get</code></a>, but cannot be set by
-<a class="reference internal" href="init_config.html#c:function:PyConfig_Set"><code class="xref c function docutils literal">PyConfig_Set</code></a>.</p>
+<li><p>Read-only: Can by get by <a class="reference internal" href="init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get()</code></a>, but cannot be set by
+<a class="reference internal" href="init_config.html#c:function:PyConfig_Set"><code class="xref c function docutils literal">PyConfig_Set()</code></a>.</p>
 </li>
 </ul>
 <h2 id="runtime-python-configuration-api">Runtime Python configuration API</h2>
 <p>At runtime, it’s possible to get and set configuration options using
-<a class="reference internal" href="init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get</code></a> and  <a class="reference internal" href="init_config.html#c:function:PyConfig_Set"><code class="xref c function docutils literal">PyConfig_Set</code></a> functions.</p>
+<a class="reference internal" href="init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get()</code></a> and  <a class="reference internal" href="init_config.html#c:function:PyConfig_Set"><code class="xref c function docutils literal">PyConfig_Set()</code></a> functions.</p>
 <p>The configuration option <em>name</em> parameter must be a non-NULL null-terminated
 UTF-8 encoded string. See <a href="init_config.html#pyinitconfig-opts">Configuration Options</a>.</p>
 <p>Some options are read from the <a class="reference internal" href="../library/sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a> attributes. For example, the option
@@ -1229,7 +1223,7 @@ be called before Python initialization nor after Python finalization.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyConfig_GetInt"><code class="sig-name">int PyConfig_GetInt(const char *name, int *value)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get</code></a>, but get the value as a C int.</p>
+  <dd><p>Similar to <a class="reference internal" href="init_config.html#c:function:PyConfig_Get"><code class="xref c function docutils literal">PyConfig_Get()</code></a>, but get the value as a C int.</p>
 <ul>
 <li><p>Return <code>0</code> on success.</p>
 </li>
@@ -1286,9 +1280,9 @@ be called before Python initialization nor after Python finalization.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
 </div>
-<p>Python can be initialized with <a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a> and the
+<p>Python can be initialized with <a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a> and the
 <a class="reference internal" href="init_config.html#c:type:PyConfig"><code class="xref c type docutils literal">PyConfig</code></a> structure. It can be preinitialized with
-<a class="reference internal" href="init_config.html#c:function:Py_PreInitialize"><code class="xref c function docutils literal">Py_PreInitialize</code></a> and the <a class="reference internal" href="init_config.html#c:type:PyPreConfig"><code class="xref c type docutils literal">PyPreConfig</code></a> structure.</p>
+<a class="reference internal" href="init_config.html#c:function:Py_PreInitialize"><code class="xref c function docutils literal">Py_PreInitialize()</code></a> and the <a class="reference internal" href="init_config.html#c:type:PyPreConfig"><code class="xref c type docutils literal">PyPreConfig</code></a> structure.</p>
 <p>There are two kinds of configuration:</p>
 <ul>
 <li><p>The <a href="init_config.html#init-python-config">Python Configuration</a> can be used to build a
@@ -1302,7 +1296,7 @@ environment variables are ignored, the LC_CTYPE locale is left unchanged and
 no signal handler is registered.</p>
 </li>
 </ul>
-<p>The <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain</code></a> function can be used to write a customized Python
+<p>The <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain()</code></a> function can be used to write a customized Python
 program.</p>
 <p>See also <a href="init.html#initialization">Initialization, Finalization, and Threads</a>.</p>
 <div class="admonition seealso">
@@ -1427,7 +1421,7 @@ or exit.</p>
 <dl class="c function">
   <dt id="c:function:PyStatus_Exception"><code class="sig-name">int PyStatus_Exception(PyStatus status)</code></dt>
   <dd><p>Is the status an error or an exit? If true, the exception must be
-handled; by calling <a class="reference internal" href="init_config.html#c:function:Py_ExitStatusException"><code class="xref c function docutils literal">Py_ExitStatusException</code></a> for example.</p>
+handled; by calling <a class="reference internal" href="init_config.html#c:function:Py_ExitStatusException"><code class="xref c function docutils literal">Py_ExitStatusException()</code></a> for example.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -1586,8 +1580,8 @@ Windows specific code.</p>
 </dl>
 <dl class="c member">
   <dt id="c:member:PyPreConfig.parse_argv"><code class="sig-name">int parse_argv</code></dt>
-  <dd><p>If non-zero, <a class="reference internal" href="init_config.html#c:function:Py_PreInitializeFromArgs"><code class="xref c function docutils literal">Py_PreInitializeFromArgs</code></a> and
-<a class="reference internal" href="init_config.html#c:function:Py_PreInitializeFromBytesArgs"><code class="xref c function docutils literal">Py_PreInitializeFromBytesArgs</code></a> parse their <code>argv</code> argument the
+  <dd><p>If non-zero, <a class="reference internal" href="init_config.html#c:function:Py_PreInitializeFromArgs"><code class="xref c function docutils literal">Py_PreInitializeFromArgs()</code></a> and
+<a class="reference internal" href="init_config.html#c:function:Py_PreInitializeFromBytesArgs"><code class="xref c function docutils literal">Py_PreInitializeFromBytesArgs()</code></a> parse their <code>argv</code> argument the
 same way the regular Python parses command line arguments: see
 <a href="../using/cmdline.html#using-on-cmdline">Command Line Arguments</a>.</p>
 <p>Default: <code>1</code> in Python config, <code>0</code> in isolated config.</p>
@@ -1649,20 +1643,20 @@ and the :envvar:`PYTHONUTF8` environment variable.</p>
 </dd>
 </dl>
 <p>The caller is responsible to handle exceptions (error or exit) using
-<a class="reference internal" href="init_config.html#c:function:PyStatus_Exception"><code class="xref c function docutils literal">PyStatus_Exception</code></a> and <a class="reference internal" href="init_config.html#c:function:Py_ExitStatusException"><code class="xref c function docutils literal">Py_ExitStatusException</code></a>.</p>
+<a class="reference internal" href="init_config.html#c:function:PyStatus_Exception"><code class="xref c function docutils literal">PyStatus_Exception()</code></a> and <a class="reference internal" href="init_config.html#c:function:Py_ExitStatusException"><code class="xref c function docutils literal">Py_ExitStatusException()</code></a>.</p>
 <p>For <a href="init_config.html#init-python-config">Python Configuration</a>
-(<a class="reference internal" href="init_config.html#c:function:PyPreConfig_InitPythonConfig"><code class="xref c function docutils literal">PyPreConfig_InitPythonConfig</code></a>), if Python is initialized with
+(<a class="reference internal" href="init_config.html#c:function:PyPreConfig_InitPythonConfig"><code class="xref c function docutils literal">PyPreConfig_InitPythonConfig()</code></a>), if Python is initialized with
 command line arguments, the command line arguments must also be passed to
 preinitialize Python, since they have an effect on the pre-configuration
 like encodings. For example, the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X utf8</code></a> command line option
 enables the <a href="../library/os.html#utf8-mode">Python UTF-8 Mode</a>.</p>
-<p><code>PyMem_SetAllocator()</code> can be called after <a class="reference internal" href="init_config.html#c:function:Py_PreInitialize"><code class="xref c function docutils literal">Py_PreInitialize</code></a> and
-before <a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a> to install a custom memory allocator.
-It can be called before <a class="reference internal" href="init_config.html#c:function:Py_PreInitialize"><code class="xref c function docutils literal">Py_PreInitialize</code></a> if
+<p><code>PyMem_SetAllocator()</code> can be called after <a class="reference internal" href="init_config.html#c:function:Py_PreInitialize"><code class="xref c function docutils literal">Py_PreInitialize()</code></a> and
+before <a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a> to install a custom memory allocator.
+It can be called before <a class="reference internal" href="init_config.html#c:function:Py_PreInitialize"><code class="xref c function docutils literal">Py_PreInitialize()</code></a> if
 <a class="reference internal" href="init_config.html#c:member:PyPreConfig.allocator"><code class="xref c member docutils literal">PyPreConfig.allocator</code></a> is set to <code>PYMEM_ALLOCATOR_NOT_SET</code>.</p>
-<p>Python memory allocation functions like <a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc</code></a> must not be
+<p>Python memory allocation functions like <a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc()</code></a> must not be
 used before the Python preinitialization, whereas calling directly <code>malloc()</code>
-and <code>free()</code> is always safe. <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale</code></a> must not be called
+and <code>free()</code> is always safe. <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale()</code></a> must not be called
 before the Python preinitialization.</p>
 <p>Example using the preinitialization to enable
 the <a href="../library/os.html#utf8-mode">Python UTF-8 Mode</a>:</p>
@@ -1687,7 +1681,7 @@ the <a href="../library/os.html#utf8-mode">Python UTF-8 Mode</a>:</p>
 <dl class="c type">
   <dt id="c:type:PyConfig"><code class="sig-name">PyConfig</code></dt>
   <dd><p>Structure containing most parameters to configure Python.</p>
-<p>When done, the <a class="reference internal" href="init_config.html#c:function:PyConfig_Clear"><code class="xref c function docutils literal">PyConfig_Clear</code></a> function must be used to release the
+<p>When done, the <a class="reference internal" href="init_config.html#c:function:PyConfig_Clear"><code class="xref c function docutils literal">PyConfig_Clear()</code></a> function must be used to release the
 configuration memory.</p>
 <p>Structure methods:</p>
 <dl class="c function">
@@ -1708,7 +1702,7 @@ configuration memory.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyConfig_SetBytesString"><code class="sig-name">PyStatus PyConfig_SetBytesString(PyConfig *config, wchar_t * const *config_str, const char *str)</code></dt>
-  <dd><p>Decode <em>str</em> using <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale</code></a> and set the result into
+  <dd><p>Decode <em>str</em> using <a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale()</code></a> and set the result into
 <code>*config_str</code>.</p>
 <p><a href="init_config.html#c-preinit">Preinitialize Python</a> if needed.</p>
 </dd>
@@ -1724,7 +1718,7 @@ configuration memory.</p>
   <dt id="c:function:PyConfig_SetBytesArgv"><code class="sig-name">PyStatus PyConfig_SetBytesArgv(PyConfig *config, int argc, char * const *argv)</code></dt>
   <dd><p>Set command line arguments (<a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a> member of
 <em>config</em>) from the <em>argv</em> list of bytes strings. Decode bytes using
-<a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale</code></a>.</p>
+<a class="reference internal" href="sys.html#c:function:Py_DecodeLocale"><code class="xref c function docutils literal">Py_DecodeLocale()</code></a>.</p>
 <p><a href="init_config.html#c-preinit">Preinitialize Python</a> if needed.</p>
 </dd>
 </dl>
@@ -1740,7 +1734,7 @@ configuration memory.</p>
 <p>Fields which are already initialized are left unchanged.</p>
 <p>Fields for <a href="init_config.html#init-path-config">path configuration</a> are no longer
 calculated or modified when calling this function, as of Python 3.11.</p>
-<p>The <a class="reference internal" href="init_config.html#c:function:PyConfig_Read"><code class="xref c function docutils literal">PyConfig_Read</code></a> function only parses
+<p>The <a class="reference internal" href="init_config.html#c:function:PyConfig_Read"><code class="xref c function docutils literal">PyConfig_Read()</code></a> function only parses
 <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">PyConfig.argv</code></a> arguments once: <a class="reference internal" href="init_config.html#c:member:PyConfig.parse_argv"><code class="xref c member docutils literal">PyConfig.parse_argv</code></a>
 is set to <code>2</code> after arguments are parsed. Since Python arguments are
 stripped from <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">PyConfig.argv</code></a>, parsing arguments twice would
@@ -1755,9 +1749,9 @@ parsed, and arguments are only parsed if
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
-<p><a class="reference internal" href="init_config.html#c:function:PyConfig_Read"><code class="xref c function docutils literal">PyConfig_Read</code></a> no longer calculates all paths, and so fields
+<p><a class="reference internal" href="init_config.html#c:function:PyConfig_Read"><code class="xref c function docutils literal">PyConfig_Read()</code></a> no longer calculates all paths, and so fields
 listed under <a href="init_config.html#init-path-config">Python Path Configuration</a> may
-no longer be updated until <a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a> is
+no longer be updated until <a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a> is
 called.</p>
 </div>
 </dd>
@@ -1782,7 +1776,7 @@ be set before calling a <a class="reference internal" href="init_config.html#c:t
 <li><p><a class="reference internal" href="init_config.html#c:member:PyConfig.use_environment"><code class="xref c member docutils literal">PyConfig.use_environment</code></a></p>
 </li>
 </ul>
-<p>Moreover, if <a class="reference internal" href="init_config.html#c:function:PyConfig_SetArgv"><code class="xref c function docutils literal">PyConfig_SetArgv</code></a> or <a class="reference internal" href="init_config.html#c:function:PyConfig_SetBytesArgv"><code class="xref c function docutils literal">PyConfig_SetBytesArgv</code></a>
+<p>Moreover, if <a class="reference internal" href="init_config.html#c:function:PyConfig_SetArgv"><code class="xref c function docutils literal">PyConfig_SetArgv()</code></a> or <a class="reference internal" href="init_config.html#c:function:PyConfig_SetBytesArgv"><code class="xref c function docutils literal">PyConfig_SetBytesArgv()</code></a>
 is used, this method must be called before other methods, since the
 preinitialization configuration depends on command line arguments (if
 <a class="reference internal" href="init_config.html#c:member:PyConfig.parse_argv"><code class="xref c member docutils literal">parse_argv</code></a> is non-zero).</p>
@@ -1794,7 +1788,7 @@ exit) using <code>PyStatus_Exception()</code> and <code>Py_ExitStatusException()
   <dd><span id="index-0"></span>
 <p>Set <a class="reference internal" href="../library/sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a> command line arguments based on
 <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a>.  These parameters are similar to those passed
-to the program’s <a href="#" class="broken-link"><code class="xref c function docutils literal">main</code></a> function with the difference that the
+to the program’s <a href="#" class="broken-link"><code class="xref c function docutils literal">main()</code></a> function with the difference that the
 first entry should refer to the script file to be executed rather than
 the executable hosting the Python interpreter.  If there isn’t a script
 that will be run, the first entry in <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a> can be an
@@ -1987,7 +1981,7 @@ files are installed: <a class="reference internal" href="../library/sys.html#py:
 <dl class="c member">
   <dt id="c:member:PyConfig.faulthandler"><code class="sig-name">int faulthandler</code></dt>
   <dd><p>Enable faulthandler?</p>
-<p>If non-zero, call <a class="reference internal" href="../library/faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">faulthandler.enable</code></a> at startup.</p>
+<p>If non-zero, call <a class="reference internal" href="../library/faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">faulthandler.enable()</code></a> at startup.</p>
 <p>Set to <code>1</code> by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X faulthandler</code></a> and the
 :envvar:`PYTHONFAULTHANDLER` environment variable.</p>
 <p>Default: <code>-1</code> in Python mode, <code>0</code> in isolated mode.</p>
@@ -1996,7 +1990,7 @@ files are installed: <a class="reference internal" href="../library/sys.html#py:
 <dl class="c member">
   <dt id="c:member:PyConfig.filesystem_encoding"><code class="sig-name">wchar_t* filesystem_encoding</code></dt>
   <dd><p><a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">Filesystem encoding</span></a>:
-<a class="reference internal" href="../library/sys.html#py:function:sys.getfilesystemencoding"><code class="xref py function docutils literal">sys.getfilesystemencoding</code></a>.</p>
+<a class="reference internal" href="../library/sys.html#py:function:sys.getfilesystemencoding"><code class="xref py function docutils literal">sys.getfilesystemencoding()</code></a>.</p>
 <p>On macOS, Android and VxWorks: use <code>"utf-8"</code> by default.</p>
 <p>On Windows: use <code>"utf-8"</code> by default, or <code>"mbcs"</code> if
 <a class="reference internal" href="init_config.html#c:member:PyPreConfig.legacy_windows_fs_encoding"><code class="xref c member docutils literal">legacy_windows_fs_encoding</code></a> of
@@ -2023,7 +2017,7 @@ name. For example, <code>"ANSI_X3.4-1968"</code> is replaced with <code>"ascii"<
 <dl class="c member">
   <dt id="c:member:PyConfig.filesystem_errors"><code class="sig-name">wchar_t* filesystem_errors</code></dt>
   <dd><p><a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">Filesystem error handler</span></a>:
-<a class="reference internal" href="../library/sys.html#py:function:sys.getfilesystemencodeerrors"><code class="xref py function docutils literal">sys.getfilesystemencodeerrors</code></a>.</p>
+<a class="reference internal" href="../library/sys.html#py:function:sys.getfilesystemencodeerrors"><code class="xref py function docutils literal">sys.getfilesystemencodeerrors()</code></a>.</p>
 <p>On Windows: use <code>"surrogatepass"</code> by default, or <code>"replace"</code>  if
 <a class="reference internal" href="init_config.html#c:member:PyPreConfig.legacy_windows_fs_encoding"><code class="xref c member docutils literal">legacy_windows_fs_encoding</code></a> of
 <a class="reference internal" href="init_config.html#c:type:PyPreConfig"><code class="xref c type docutils literal">PyPreConfig</code></a> is non-zero.</p>
@@ -2131,8 +2125,8 @@ flag or the :envvar:`PYTHONINTMAXSTRDIGITS` environment variable.</p>
 <dl class="c member">
   <dt id="c:member:PyConfig.cpu_count"><code class="sig-name">int cpu_count</code></dt>
   <dd><p>If the value of <a class="reference internal" href="init_config.html#c:member:PyConfig.cpu_count"><code class="xref c member docutils literal">cpu_count</code></a> is not <code>-1</code> then it will
-override the return values of <a class="reference internal" href="../library/os.html#py:function:os.cpu_count"><code class="xref py function docutils literal">os.cpu_count</code></a>,
-<a class="reference internal" href="../library/os.html#py:function:os.process_cpu_count"><code class="xref py function docutils literal">os.process_cpu_count</code></a>, and <a class="reference internal" href="../library/multiprocessing.html#py:function:multiprocessing.cpu_count"><code class="xref py function docutils literal">multiprocessing.cpu_count</code></a>.</p>
+override the return values of <a class="reference internal" href="../library/os.html#py:function:os.cpu_count"><code class="xref py function docutils literal">os.cpu_count()</code></a>,
+<a class="reference internal" href="../library/os.html#py:function:os.process_cpu_count"><code class="xref py function docutils literal">os.process_cpu_count()</code></a>, and <a class="reference internal" href="../library/multiprocessing.html#py:function:multiprocessing.cpu_count"><code class="xref py function docutils literal">multiprocessing.cpu_count()</code></a>.</p>
 <p>Configured by the :samp:`-X cpu_count={n|default}` command line
 flag or the :envvar:`PYTHON_CPU_COUNT` environment variable.</p>
 <p>Default: <code>-1</code>.</p>
@@ -2226,7 +2220,7 @@ environments.</p>
   <dt id="c:member:PyConfig.module_search_paths_set"><code class="sig-name">int module_search_paths_set</code></dt>
   <dd><p>Module search paths: <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>.</p>
 <p>If <a class="reference internal" href="init_config.html#c:member:PyConfig.module_search_paths_set"><code class="xref c member docutils literal">module_search_paths_set</code></a> is equal to <code>0</code>,
-<a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a> will replace
+<a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a> will replace
 <a class="reference internal" href="init_config.html#c:member:PyConfig.module_search_paths"><code class="xref c member docutils literal">module_search_paths</code></a> and sets
 <a class="reference internal" href="init_config.html#c:member:PyConfig.module_search_paths_set"><code class="xref c member docutils literal">module_search_paths_set</code></a> to <code>1</code>.</p>
 <p>Default: empty list (<code>module_search_paths</code>) and <code>0</code>
@@ -2256,12 +2250,12 @@ environments.</p>
 executable: <a class="reference internal" href="../library/sys.html#py:data:sys.orig_argv"><code class="xref py data docutils literal">sys.orig_argv</code></a>.</p>
 <p>If <a class="reference internal" href="init_config.html#c:member:PyConfig.orig_argv"><code class="xref c member docutils literal">orig_argv</code></a> list is empty and
 <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a> is not a list only containing an empty
-string, <a class="reference internal" href="init_config.html#c:function:PyConfig_Read"><code class="xref c function docutils literal">PyConfig_Read</code></a> copies <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a> into
+string, <a class="reference internal" href="init_config.html#c:function:PyConfig_Read"><code class="xref c function docutils literal">PyConfig_Read()</code></a> copies <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a> into
 <a class="reference internal" href="init_config.html#c:member:PyConfig.orig_argv"><code class="xref c member docutils literal">orig_argv</code></a> before modifying
 <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a> (if <a class="reference internal" href="init_config.html#c:member:PyConfig.parse_argv"><code class="xref c member docutils literal">parse_argv</code></a> is
 non-zero).</p>
 <p>See also the <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a> member and the
-<a class="reference internal" href="init_config.html#c:function:Py_GetArgcArgv"><code class="xref c function docutils literal">Py_GetArgcArgv</code></a> function.</p>
+<a class="reference internal" href="init_config.html#c:function:Py_GetArgcArgv"><code class="xref c function docutils literal">Py_GetArgcArgv()</code></a> function.</p>
 <p>Default: empty list.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -2274,7 +2268,7 @@ non-zero).</p>
 <p>If equals to <code>1</code>, parse <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a> the same way the regular
 Python parses <a href="../using/cmdline.html#using-on-cmdline">command line arguments</a>, and strip
 Python arguments from <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">argv</code></a>.</p>
-<p>The <a class="reference internal" href="init_config.html#c:function:PyConfig_Read"><code class="xref c function docutils literal">PyConfig_Read</code></a> function only parses
+<p>The <a class="reference internal" href="init_config.html#c:function:PyConfig_Read"><code class="xref c function docutils literal">PyConfig_Read()</code></a> function only parses
 <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">PyConfig.argv</code></a> arguments once: <a class="reference internal" href="init_config.html#c:member:PyConfig.parse_argv"><code class="xref c member docutils literal">PyConfig.parse_argv</code></a>
 is set to <code>2</code> after arguments are parsed. Since Python arguments are
 stripped from <a class="reference internal" href="init_config.html#c:member:PyConfig.argv"><code class="xref c member docutils literal">PyConfig.argv</code></a>, parsing arguments twice would
@@ -2362,7 +2356,7 @@ Python startup in interactive mode.</p>
 <dl class="c member">
   <dt id="c:member:PyConfig.run_command"><code class="sig-name">wchar_t* run_command</code></dt>
   <dd><p>Value of the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-c"><code class="xref std cmdoption docutils literal">-c</code></a> command line option.</p>
-<p>Used by <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain</code></a>.</p>
+<p>Used by <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain()</code></a>.</p>
 <p>Default: <code>NULL</code>.</p>
 </dd>
 </dl>
@@ -2370,7 +2364,7 @@ Python startup in interactive mode.</p>
   <dt id="c:member:PyConfig.run_filename"><code class="sig-name">wchar_t* run_filename</code></dt>
   <dd><p>Filename passed on the command line: trailing command line argument
 without <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-c"><code class="xref std cmdoption docutils literal">-c</code></a> or <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-m"><code class="xref std cmdoption docutils literal">-m</code></a>. It is used by the
-<a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain</code></a> function.</p>
+<a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain()</code></a> function.</p>
 <p>For example, it is set to <code>script.py</code> by the <code>python3 script.py arg</code>
 command line.</p>
 <p>See also the <a class="reference internal" href="init_config.html#c:member:PyConfig.skip_source_first_line"><code class="xref c member docutils literal">PyConfig.skip_source_first_line</code></a> option.</p>
@@ -2380,7 +2374,7 @@ command line.</p>
 <dl class="c member">
   <dt id="c:member:PyConfig.run_module"><code class="sig-name">wchar_t* run_module</code></dt>
   <dd><p>Value of the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-m"><code class="xref std cmdoption docutils literal">-m</code></a> command line option.</p>
-<p>Used by <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain</code></a>.</p>
+<p>Used by <a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain()</code></a>.</p>
 <p>Default: <code>NULL</code>.</p>
 </dd>
 </dl>
@@ -2411,7 +2405,7 @@ macro must be defined).</p>
 <p>If equal to zero, disable the import of the module site and the
 site-dependent manipulations of <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> that it entails.</p>
 <p>Also disable these manipulations if the <a class="reference internal" href="../library/site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> module is explicitly
-imported later (call <a class="reference internal" href="../library/site.html#py:function:site.main"><code class="xref py function docutils literal">site.main</code></a> if you want them to be triggered).</p>
+imported later (call <a class="reference internal" href="../library/site.html#py:function:site.main"><code class="xref py function docutils literal">site.main()</code></a> if you want them to be triggered).</p>
 <p>Set to <code>0</code> by the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-S"><code class="xref std cmdoption docutils literal">-S</code></a> command line option.</p>
 <p><a class="reference internal" href="../library/sys.html#py:data:sys.flags"><code class="xref py data docutils literal">sys.flags.no_site</code></a> is set to the inverted value of
 <a class="reference internal" href="init_config.html#c:member:PyConfig.site_import"><code class="xref c member docutils literal">site_import</code></a>.</p>
@@ -2462,7 +2456,7 @@ or if the LC_CTYPE locale is “C” or “POSIX”.</p>
 <dl class="c member">
   <dt id="c:member:PyConfig.tracemalloc"><code class="sig-name">int tracemalloc</code></dt>
   <dd><p>Enable tracemalloc?</p>
-<p>If non-zero, call <a class="reference internal" href="../library/tracemalloc.html#py:function:tracemalloc.start"><code class="xref py function docutils literal">tracemalloc.start</code></a> at startup.</p>
+<p>If non-zero, call <a class="reference internal" href="../library/tracemalloc.html#py:function:tracemalloc.start"><code class="xref py function docutils literal">tracemalloc.start()</code></a> at startup.</p>
 <p>Set by <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X tracemalloc=N</code></a> command line option and by the
 :envvar:`PYTHONTRACEMALLOC` environment variable.</p>
 <p>Default: <code>-1</code> in Python mode, <code>0</code> in isolated mode.</p>
@@ -2594,14 +2588,14 @@ the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X">
 <a id="init-from-config"></a>
 <h3 id="initialization-with-pyconfig">Initialization with PyConfig</h3>
 <p>Initializing the interpreter from a populated configuration struct is handled
-by calling <a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a>.</p>
+by calling <a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a>.</p>
 <p>The caller is responsible to handle exceptions (error or exit) using
-<a class="reference internal" href="init_config.html#c:function:PyStatus_Exception"><code class="xref c function docutils literal">PyStatus_Exception</code></a> and <a class="reference internal" href="init_config.html#c:function:Py_ExitStatusException"><code class="xref c function docutils literal">Py_ExitStatusException</code></a>.</p>
-<p>If <a href="#" class="broken-link"><code class="xref c function docutils literal">PyImport_FrozenModules</code></a>, <a class="reference internal" href="import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab</code></a> or
-<a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab</code></a> are used, they must be set or called after
+<a class="reference internal" href="init_config.html#c:function:PyStatus_Exception"><code class="xref c function docutils literal">PyStatus_Exception()</code></a> and <a class="reference internal" href="init_config.html#c:function:Py_ExitStatusException"><code class="xref c function docutils literal">Py_ExitStatusException()</code></a>.</p>
+<p>If <a href="#" class="broken-link"><code class="xref c function docutils literal">PyImport_FrozenModules()</code></a>, <a class="reference internal" href="import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab()</code></a> or
+<a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab()</code></a> are used, they must be set or called after
 Python preinitialization and before the Python initialization. If Python is
-initialized multiple times, <a class="reference internal" href="import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab</code></a> or
-<a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab</code></a> must be called before each Python
+initialized multiple times, <a class="reference internal" href="import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab()</code></a> or
+<a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab()</code></a> must be called before each Python
 initialization.</p>
 <p>The current configuration (<code>PyConfig</code> type) is stored in
 <code>PyInterpreterState.config</code>.</p>
@@ -2692,8 +2686,8 @@ initialization:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></pre></div>
 <a id="init-isolated-conf"></a>
 <h3 id="isolated-configuration">Isolated Configuration</h3>
-<p><a class="reference internal" href="init_config.html#c:function:PyPreConfig_InitIsolatedConfig"><code class="xref c function docutils literal">PyPreConfig_InitIsolatedConfig</code></a> and
-<a class="reference internal" href="init_config.html#c:function:PyConfig_InitIsolatedConfig"><code class="xref c function docutils literal">PyConfig_InitIsolatedConfig</code></a> functions create a configuration to
+<p><a class="reference internal" href="init_config.html#c:function:PyPreConfig_InitIsolatedConfig"><code class="xref c function docutils literal">PyPreConfig_InitIsolatedConfig()</code></a> and
+<a class="reference internal" href="init_config.html#c:function:PyConfig_InitIsolatedConfig"><code class="xref c function docutils literal">PyConfig_InitIsolatedConfig()</code></a> functions create a configuration to
 isolate Python from the system. For example, to embed Python into an
 application.</p>
 <p>This configuration ignores global configuration variables, environment
@@ -2705,7 +2699,7 @@ paths that are unspecified. Ensure <a class="reference internal" href="init_conf
 to avoid computing the default path configuration.</p>
 <a id="init-python-config"></a>
 <h3 id="python-configuration">Python Configuration</h3>
-<p><a class="reference internal" href="init_config.html#c:function:PyPreConfig_InitPythonConfig"><code class="xref c function docutils literal">PyPreConfig_InitPythonConfig</code></a> and <a class="reference internal" href="init_config.html#c:function:PyConfig_InitPythonConfig"><code class="xref c function docutils literal">PyConfig_InitPythonConfig</code></a>
+<p><a class="reference internal" href="init_config.html#c:function:PyPreConfig_InitPythonConfig"><code class="xref c function docutils literal">PyPreConfig_InitPythonConfig()</code></a> and <a class="reference internal" href="init_config.html#c:function:PyConfig_InitPythonConfig"><code class="xref c function docutils literal">PyConfig_InitPythonConfig()</code></a>
 functions create a configuration to build a customized Python which behaves as
 the regular Python.</p>
 <p>Environments variables and command line arguments are used to configure
@@ -2779,7 +2773,7 @@ calculating the path configuration (Unix only, Windows does not log any warning)
 <p>If <a class="reference internal" href="init_config.html#c:member:PyConfig.base_prefix"><code class="xref c member docutils literal">base_prefix</code></a> or <a class="reference internal" href="init_config.html#c:member:PyConfig.base_exec_prefix"><code class="xref c member docutils literal">base_exec_prefix</code></a>
 fields are not set, they inherit their value from <a class="reference internal" href="init_config.html#c:member:PyConfig.prefix"><code class="xref c member docutils literal">prefix</code></a>
 and <a class="reference internal" href="init_config.html#c:member:PyConfig.exec_prefix"><code class="xref c member docutils literal">exec_prefix</code></a> respectively.</p>
-<p><a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain</code></a> and <a class="reference internal" href="init.html#c:function:Py_Main"><code class="xref c function docutils literal">Py_Main</code></a> modify <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>:</p>
+<p><a class="reference internal" href="init.html#c:function:Py_RunMain"><code class="xref c function docutils literal">Py_RunMain()</code></a> and <a class="reference internal" href="init.html#c:function:Py_Main"><code class="xref c function docutils literal">Py_Main()</code></a> modify <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a>:</p>
 <ul>
 <li><p>If <a class="reference internal" href="init_config.html#c:member:PyConfig.run_filename"><code class="xref c member docutils literal">run_filename</code></a> is set and is a directory which contains a
 <code>__main__.py</code> script, prepend <a class="reference internal" href="init_config.html#c:member:PyConfig.run_filename"><code class="xref c member docutils literal">run_filename</code></a> to

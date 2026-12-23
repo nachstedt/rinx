@@ -451,7 +451,7 @@ parser.  Direct use of the <a href="#" class="broken-link"><code class="xref py 
 </dl>
 <dl class="py data">
   <dt id="py:data:xml.parsers.expat.XMLParserType"><code class="sig-name">XMLParserType</code></dt>
-  <dd><p>The type of the return values from the <a class="reference internal" href="pyexpat.html#py:function:xml.parsers.expat.ParserCreate"><code class="xref py function docutils literal">ParserCreate</code></a> function.</p>
+  <dd><p>The type of the return values from the <a class="reference internal" href="pyexpat.html#py:function:xml.parsers.expat.ParserCreate"><code class="xref py function docutils literal">ParserCreate()</code></a> function.</p>
 </dd>
 </dl>
 <p>The <a class="reference internal" href="pyexpat.html#py:module:xml.parsers.expat" title="xml.parsers.expat: An interface to the Expat non-validating XML parser."><code class="xref py module docutils literal">xml.parsers.expat</code></a> module contains two functions:</p>
@@ -469,7 +469,7 @@ be extended; it supports UTF-8, UTF-16, ISO-8859-1 (Latin1), and ASCII.  If
 <em>encoding</em> [1]_ is given it will override the implicit or explicit encoding of the
 document.</p>
 <a id="xmlparser-non-root"></a>
-<p>Parsers created through <code class="xref py function docutils literal">ParserCreate</code> are called “root” parsers,
+<p>Parsers created through <code class="xref py function docutils literal">ParserCreate()</code> are called “root” parsers,
 in the sense that they do not have any parent parser attached. Non-root
 parsers are created by <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.ExternalEntityParserCreate"><code class="xref py method docutils literal">parser.ExternalEntityParserCreate</code></a>.</p>
 <p>Expat can optionally do XML namespace processing for you, enabled by providing a
@@ -537,14 +537,14 @@ data.</p>
   <dd><p>Sets the base to be used for resolving relative URIs in system identifiers in
 declarations.  Resolving relative identifiers is left to the application: this
 value will be passed through as the <em>base</em> argument to the
-<a href="#" class="broken-link"><code class="xref py function docutils literal">ExternalEntityRefHandler</code></a>, <a href="#" class="broken-link"><code class="xref py function docutils literal">NotationDeclHandler</code></a>, and
-<a href="#" class="broken-link"><code class="xref py function docutils literal">UnparsedEntityDeclHandler</code></a> functions.</p>
+<a href="#" class="broken-link"><code class="xref py function docutils literal">ExternalEntityRefHandler()</code></a>, <a href="#" class="broken-link"><code class="xref py function docutils literal">NotationDeclHandler()</code></a>, and
+<a href="#" class="broken-link"><code class="xref py function docutils literal">UnparsedEntityDeclHandler()</code></a> functions.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:xml.parsers.expat.xmlparser.GetBase"><code class="sig-name">xmlparser.GetBase()</code></dt>
-  <dd><p>Returns a string containing the base set by a previous call to <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetBase"><code class="xref py method docutils literal">SetBase</code></a>,
-or <code>None</code> if  <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetBase"><code class="xref py method docutils literal">SetBase</code></a> hasn’t been called.</p>
+  <dd><p>Returns a string containing the base set by a previous call to <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetBase"><code class="xref py method docutils literal">SetBase()</code></a>,
+or <code>None</code> if  <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetBase"><code class="xref py method docutils literal">SetBase()</code></a> hasn’t been called.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -558,7 +558,7 @@ event handler is not active, the return value is <code>None</code>.</p>
   <dt id="py:method:xml.parsers.expat.xmlparser.ExternalEntityParserCreate"><code class="sig-name">xmlparser.ExternalEntityParserCreate(context[, encoding])</code></dt>
   <dd><p>Create a “child” parser which can be used to parse an external parsed entity
 referred to by content parsed by the parent parser.  The <em>context</em> parameter
-should be the string passed to the <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.ExternalEntityRefHandler"><code class="xref py method docutils literal">ExternalEntityRefHandler</code></a> handler
+should be the string passed to the <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.ExternalEntityRefHandler"><code class="xref py method docutils literal">ExternalEntityRefHandler()</code></a> handler
 function, described below. The child parser is created with the
 <a class="reference internal" href="pyexpat.html#py:attribute:xml.parsers.expat.xmlparser.ordered_attributes"><code class="xref py attribute docutils literal">ordered_attributes</code></a> and <a class="reference internal" href="pyexpat.html#py:attribute:xml.parsers.expat.xmlparser.specified_attributes"><code class="xref py attribute docutils literal">specified_attributes</code></a> set to the values of
 this parser.</p>
@@ -583,7 +583,7 @@ called, but the <a href="#" class="broken-link"><code class="xref py attribute d
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">EndDoctypeDeclHandler</code></a> will not be called.</p>
 <p>Passing a false value for <em>flag</em> will cancel a previous call that passed a true
 value, but otherwise has no effect.</p>
-<p>This method can only be called before the <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.Parse"><code class="xref py method docutils literal">Parse</code></a> or <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.ParseFile"><code class="xref py method docutils literal">ParseFile</code></a>
+<p>This method can only be called before the <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.Parse"><code class="xref py method docutils literal">Parse()</code></a> or <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.ParseFile"><code class="xref py method docutils literal">ParseFile()</code></a>
 methods are called; calling it after either of those have been called causes
 <a class="reference internal" href="pyexpat.html#py:exception:xml.parsers.expat.ExpatError"><code class="xref py exception docutils literal">ExpatError</code></a> to be raised with the <a href="#" class="broken-link"><code class="xref py attribute docutils literal">code</code></a> attribute set to
 <code>errors.codes[errors.XML_ERROR_CANT_CHANGE_FEATURE_ONCE_PARSING]</code>.</p>
@@ -609,9 +609,9 @@ calling <code>SetReparseDeferralEnabled(False)</code> disables reparse deferral
 for the current Expat parser instance, temporarily or altogether.
 Calling <code>SetReparseDeferralEnabled(True)</code> allows re-enabling reparse
 deferral.</p>
-<p>Note that <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetReparseDeferralEnabled"><code class="xref py method docutils literal">SetReparseDeferralEnabled</code></a> has been backported to some
+<p>Note that <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetReparseDeferralEnabled"><code class="xref py method docutils literal">SetReparseDeferralEnabled()</code></a> has been backported to some
 prior releases of CPython as a security fix.  Check for availability of
-<a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetReparseDeferralEnabled"><code class="xref py method docutils literal">SetReparseDeferralEnabled</code></a> using <a class="reference internal" href="functions.html#py:function:hasattr"><code class="xref py function docutils literal">hasattr</code></a> if used in code
+<a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetReparseDeferralEnabled"><code class="xref py method docutils literal">SetReparseDeferralEnabled()</code></a> using <a class="reference internal" href="functions.html#py:function:hasattr"><code class="xref py function docutils literal">hasattr()</code></a> if used in code
 running across a variety of Python versions.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -664,7 +664,7 @@ should not be used as they may have no special meaning.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The maximum amplification factor is only considered if the threshold
-that can be adjusted by <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetAllocTrackerActivationThreshold"><code class="xref py method docutils literal">SetAllocTrackerActivationThreshold</code></a>
+that can be adjusted by <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetAllocTrackerActivationThreshold"><code class="xref py method docutils literal">SetAllocTrackerActivationThreshold()</code></a>
 is exceeded.</p>
 </div>
 <div class="versionadded">
@@ -685,7 +685,7 @@ When the size is changed, the buffer will be flushed.</p>
   <dt id="py:attribute:xml.parsers.expat.xmlparser.buffer_text"><code class="sig-name">xmlparser.buffer_text</code></dt>
   <dd><p>Setting this to true causes the <a href="#" class="broken-link"><code class="xref py class docutils literal">xmlparser</code></a> object to buffer textual
 content returned by Expat to avoid multiple calls to the
-<a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.CharacterDataHandler"><code class="xref py method docutils literal">CharacterDataHandler</code></a> callback whenever possible.  This can improve
+<a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.CharacterDataHandler"><code class="xref py method docutils literal">CharacterDataHandler()</code></a> callback whenever possible.  This can improve
 performance substantially since Expat normally breaks character data into chunks
 at every line ending.  This attribute is false by default, and may be changed at
 any time. Note that when it is false, data that does not contain newlines
@@ -721,7 +721,7 @@ default, this attribute is false; it may be changed at any time.</p>
 </dl>
 <p>The following attributes contain values relating to the most recent error
 encountered by an <a href="#" class="broken-link"><code class="xref py class docutils literal">xmlparser</code></a> object, and will only have correct values
-once a call to <a href="#" class="broken-link"><code class="xref py method docutils literal">Parse</code></a> or <a href="#" class="broken-link"><code class="xref py method docutils literal">ParseFile</code></a> has raised an
+once a call to <a href="#" class="broken-link"><code class="xref py method docutils literal">Parse()</code></a> or <a href="#" class="broken-link"><code class="xref py method docutils literal">ParseFile()</code></a> has raised an
 <a class="reference internal" href="pyexpat.html#py:exception:xml.parsers.expat.ExpatError"><code class="xref py exception docutils literal">xml.parsers.expat.ExpatError</code></a> exception.</p>
 <dl class="py attribute">
   <dt id="py:attribute:xml.parsers.expat.xmlparser.ErrorByteIndex"><code class="sig-name">xmlparser.ErrorByteIndex</code></dt>
@@ -731,7 +731,7 @@ once a call to <a href="#" class="broken-link"><code class="xref py method docut
 <dl class="py attribute">
   <dt id="py:attribute:xml.parsers.expat.xmlparser.ErrorCode"><code class="sig-name">xmlparser.ErrorCode</code></dt>
   <dd><p>Numeric code specifying the problem.  This value can be passed to the
-<a class="reference internal" href="pyexpat.html#py:function:xml.parsers.expat.ErrorString"><code class="xref py function docutils literal">ErrorString</code></a> function, or compared to one of the constants defined in the
+<a class="reference internal" href="pyexpat.html#py:function:xml.parsers.expat.ErrorString"><code class="xref py function docutils literal">ErrorString()</code></a> function, or compared to one of the constants defined in the
 <code>errors</code> object.</p>
 </dd>
 </dl>
@@ -845,7 +845,7 @@ these cases can use the <a href="#" class="broken-link"><code class="xref py att
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">EndCdataSectionHandler</code></a>, and <a href="#" class="broken-link"><code class="xref py attribute docutils literal">ElementDeclHandler</code></a> callbacks to
 collect the required information. Note that the character data may be
 chunked even if it is short and so you may receive more than one call to
-<a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.CharacterDataHandler"><code class="xref py method docutils literal">CharacterDataHandler</code></a>. Set the <a class="reference internal" href="pyexpat.html#py:attribute:xml.parsers.expat.xmlparser.buffer_text"><code class="xref py attribute docutils literal">buffer_text</code></a> instance attribute
+<a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.CharacterDataHandler"><code class="xref py method docutils literal">CharacterDataHandler()</code></a>. Set the <a class="reference internal" href="pyexpat.html#py:attribute:xml.parsers.expat.xmlparser.buffer_text"><code class="xref py attribute docutils literal">buffer_text</code></a> instance attribute
 to <code>True</code> to avoid that.</p>
 </dd>
 </dl>
@@ -920,7 +920,7 @@ could be reported, but for which no handler has been supplied.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:xml.parsers.expat.xmlparser.DefaultHandlerExpand"><code class="sig-name">xmlparser.DefaultHandlerExpand(data)</code></dt>
-  <dd><p>This is the same as the <a href="#" class="broken-link"><code class="xref py function docutils literal">DefaultHandler</code></a>,  but doesn’t inhibit expansion
+  <dd><p>This is the same as the <a href="#" class="broken-link"><code class="xref py function docutils literal">DefaultHandler()</code></a>,  but doesn’t inhibit expansion
 of internal entities. The entity reference will not be passed to the default
 handler.</p>
 </dd>
@@ -947,7 +947,7 @@ Please reflect on your <a href="https://en.wikipedia.org/wiki/Threat_model">thre
 before implementing this handler.</p>
 </div>
 <p>Called for references to external entities.  <em>base</em> is the current base, as set
-by a previous call to <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetBase"><code class="xref py method docutils literal">SetBase</code></a>.  The public and system identifiers,
+by a previous call to <a class="reference internal" href="pyexpat.html#py:method:xml.parsers.expat.xmlparser.SetBase"><code class="xref py method docutils literal">SetBase()</code></a>.  The public and system identifiers,
 <em>systemId</em> and <em>publicId</em>, are strings if given; if the public identifier is not
 given, <em>publicId</em> will be <code>None</code>.  The <em>context</em> value is opaque and should
 only be used as described below.</p>
@@ -1005,8 +1005,7 @@ arguments.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">xml</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">parsers</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">expat</span></span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> 3 handler functions
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> 3 handler functions</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">start_element</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">name</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">attrs</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Start element:<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">attrs</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">end_element</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">name</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -1270,7 +1269,7 @@ standard build of the <a class="reference internal" href="pyexpat.html#py:module
   <dt id="py:data:xml.parsers.expat.errors.XML_ERROR_CANT_CHANGE_FEATURE_ONCE_PARSING"><code class="sig-name">XML_ERROR_CANT_CHANGE_FEATURE_ONCE_PARSING</code></dt>
   <dd><p>A behavioral change was requested after parsing started that can only be changed
 before parsing has started.  This is (currently) only raised by
-<a href="#" class="broken-link"><code class="xref py method docutils literal">UseForeignDTD</code></a>.</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">UseForeignDTD()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">

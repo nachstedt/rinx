@@ -373,10 +373,10 @@ and XML plist files.</p>
 <p>The property list (<code>.plist</code>) file format is a simple serialization supporting
 basic object types, like dictionaries, lists, numbers and strings.  Usually the
 top level object is a dictionary.</p>
-<p>To write out and to parse a plist file, use the <a class="reference internal" href="plistlib.html#py:function:plistlib.dump"><code class="xref py function docutils literal">dump</code></a> and
-<a class="reference internal" href="plistlib.html#py:function:plistlib.load"><code class="xref py function docutils literal">load</code></a> functions.</p>
-<p>To work with plist data in bytes or string objects, use <a class="reference internal" href="plistlib.html#py:function:plistlib.dumps"><code class="xref py function docutils literal">dumps</code></a>
-and <a class="reference internal" href="plistlib.html#py:function:plistlib.loads"><code class="xref py function docutils literal">loads</code></a>.</p>
+<p>To write out and to parse a plist file, use the <a class="reference internal" href="plistlib.html#py:function:plistlib.dump"><code class="xref py function docutils literal">dump()</code></a> and
+<a class="reference internal" href="plistlib.html#py:function:plistlib.load"><code class="xref py function docutils literal">load()</code></a> functions.</p>
+<p>To work with plist data in bytes or string objects, use <a class="reference internal" href="plistlib.html#py:function:plistlib.dumps"><code class="xref py function docutils literal">dumps()</code></a>
+and <a class="reference internal" href="plistlib.html#py:function:plistlib.loads"><code class="xref py function docutils literal">loads()</code></a>.</p>
 <p>Values can be strings, integers, floats, booleans, tuples, lists, dictionaries
 (but only with string keys), <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>
 or <a class="reference internal" href="datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime.datetime</code></a> objects.</p>
@@ -437,7 +437,7 @@ by the plist parser.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:plistlib.loads"><code class="sig-name">loads(data, *, fmt=None, dict_type=dict, aware_datetime=False)</code></dt>
-  <dd><p>Load a plist from a bytes or string object. See <a class="reference internal" href="plistlib.html#py:function:plistlib.load"><code class="xref py function docutils literal">load</code></a> for an
+  <dd><p>Load a plist from a bytes or string object. See <a class="reference internal" href="plistlib.html#py:function:plistlib.load"><code class="xref py function docutils literal">load()</code></a> for an
 explanation of the keyword arguments.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -484,7 +484,7 @@ be represented in (binary) plist files.</p>
 <dl class="py function">
   <dt id="py:function:plistlib.dumps"><code class="sig-name">dumps(value, *, fmt=FMT_XML, sort_keys=True, skipkeys=False, aware_datetime=False)</code></dt>
   <dd><p>Return <em>value</em> as a plist-formatted bytes object. See
-the documentation for <a class="reference internal" href="plistlib.html#py:function:plistlib.dump"><code class="xref py function docutils literal">dump</code></a> for an explanation of the keyword
+the documentation for <a class="reference internal" href="plistlib.html#py:function:plistlib.dump"><code class="xref py function docutils literal">dump()</code></a> for an explanation of the keyword
 arguments of this function.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>

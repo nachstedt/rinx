@@ -488,8 +488,7 @@ documentation”.</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-keyword hl-control hl-flow hl-raise hl-python">raise</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-exception hl-python">ValueError</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">n must be &gt;= 0<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">math</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">floor</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">!=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-keyword hl-control hl-flow hl-raise hl-python">raise</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-exception hl-python">ValueError</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">n must be exact integer<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span>
-<span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> catch a value like 1e300
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">n</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> catch a value like 1e300</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-keyword hl-control hl-flow hl-raise hl-python">raise</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-exception hl-python">OverflowError</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">n too large<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">result</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">factor</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span>
@@ -576,17 +575,17 @@ number of examples that failed.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">python</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">M</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">py</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">v</span></span></span></pre></div>
 <p>and a detailed report of all examples tried is printed to standard output, along
 with assorted summaries at the end.</p>
-<p>You can force verbose mode by passing <code>verbose=True</code> to <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod</code></a>, or
+<p>You can force verbose mode by passing <code>verbose=True</code> to <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod()</code></a>, or
 prohibit it by passing <code>verbose=False</code>.  In either of those cases,
-<a class="reference internal" href="sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a> is not examined by <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod</code></a> (so passing <code>-v</code> or not
+<a class="reference internal" href="sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a> is not examined by <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod()</code></a> (so passing <code>-v</code> or not
 has no effect).</p>
-<p>There is also a command line shortcut for running <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod</code></a>, see section
+<p>There is also a command line shortcut for running <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod()</code></a>, see section
 <a href="doctest.html#doctest-cli">Command-line Usage</a>.</p>
-<p>For more information on <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod</code></a>, see section <a href="doctest.html#doctest-basic-api">Basic API</a>.</p>
+<p>For more information on <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod()</code></a>, see section <a href="doctest.html#doctest-basic-api">Basic API</a>.</p>
 <a id="doctest-simple-testfile"></a>
 <h2 id="simple-usage-checking-examples-in-a-text-file">Simple Usage: Checking Examples in a Text File</h2>
 <p>Another simple application of doctest is testing interactive examples in a text
-file.  This can be done with the <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile</code></a> function:</p>
+file.  This can be done with the <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile()</code></a> function:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">doctest</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">doctest</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">testfile</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">example.txt<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -622,19 +621,19 @@ documentation:</p>
 <span class="hl-source hl-python">    <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">120</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Got</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
 <span class="hl-source hl-python">    <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">720</span></span></pre></div>
-<p>As with <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod</code></a>, <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile</code></a> won’t display anything unless an
+<p>As with <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod()</code></a>, <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile()</code></a> won’t display anything unless an
 example fails.  If an example does fail, then the failing example(s) and the
 cause(s) of the failure(s) are printed to stdout, using the same format as
-<code class="xref py function docutils literal">testmod</code>.</p>
-<p>By default, <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile</code></a> looks for files in the calling module’s directory.
+<code class="xref py function docutils literal">testmod()</code>.</p>
+<p>By default, <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile()</code></a> looks for files in the calling module’s directory.
 See section <a href="doctest.html#doctest-basic-api">Basic API</a> for a description of the optional arguments
 that can be used to tell it to look for files in other locations.</p>
-<p>Like <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod</code></a>, <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile</code></a>’s verbosity can be set with the
+<p>Like <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod()</code></a>, <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile()</code></a>’s verbosity can be set with the
 <code>-v</code> command-line switch or with the optional keyword argument
 <em>verbose</em>.</p>
-<p>There is also a command line shortcut for running <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile</code></a>, see section
+<p>There is also a command line shortcut for running <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile()</code></a>, see section
 <a href="doctest.html#doctest-cli">Command-line Usage</a>.</p>
-<p>For more information on <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile</code></a>, see section <a href="doctest.html#doctest-basic-api">Basic API</a>.</p>
+<p>For more information on <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile()</code></a>, see section <a href="doctest.html#doctest-basic-api">Basic API</a>.</p>
 <a id="doctest-cli"></a>
 <h2 id="command-line-usage">Command-line Usage</h2>
 <p>The <a class="reference internal" href="doctest.html#py:module:doctest" title="doctest: Test pieces of code within docstrings."><code class="xref py module docutils literal">doctest</code></a> module can be invoked as a script from the command line:</p>
@@ -649,10 +648,10 @@ along with assorted summaries at the end:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">python</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">doctest</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">v</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">example</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">py</span></span></span></pre></div>
 <p>This will import :file:`example.py` as a standalone module and run
-<a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod</code></a> on it. Note that this may not work correctly if the
+<a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod()</code></a> on it. Note that this may not work correctly if the
 file is part of a package and imports other submodules from that package.</p>
 <p>If the file name does not end with :file:`.py`, <code class="xref py module docutils literal">doctest</code> infers
-that it must be run with <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile</code></a> instead:</p>
+that it must be run with <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile()</code></a> instead:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">python</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">doctest</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">v</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">example</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">txt</span></span></span></pre></div>
 </dd>
@@ -730,8 +729,7 @@ is called, they cannot be discovered. Define them outside to make them visible.<
 <p>In most cases a copy-and-paste of an interactive console session works fine,
 but doctest isn’t trying to do an exact emulation of any specific Python shell.</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> comments are ignored
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> comments are ignored</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">12</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">12</span></span>
@@ -811,7 +809,7 @@ freely use any names defined at top-level in <code class="xref py module docutil
 in the docstring being run. Examples cannot see names defined in other
 docstrings.</p>
 <p>You can force use of your own dict as the execution context by passing
-<code>globs=your_dict</code> to <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod</code></a> or <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile</code></a> instead.</p>
+<code>globs=your_dict</code> to <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod()</code></a> or <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile()</code></a> instead.</p>
 <a id="doctest-exceptions"></a>
 <h3 id="what-about-exceptions">What About Exceptions?</h3>
 <p>No problem, provided that the traceback is the only output produced by the
@@ -1063,9 +1061,9 @@ useful unless you intend to extend <a class="reference internal" href="doctest.h
 <dl class="py function">
   <dt id="py:function:doctest.register_optionflag"><code class="sig-name">register_optionflag(name)</code></dt>
   <dd><p>Create a new option flag with a given name, and return the new flag’s integer
-value.  <a class="reference internal" href="doctest.html#py:function:doctest.register_optionflag"><code class="xref py function docutils literal">register_optionflag</code></a> can be used when subclassing
+value.  <a class="reference internal" href="doctest.html#py:function:doctest.register_optionflag"><code class="xref py function docutils literal">register_optionflag()</code></a> can be used when subclassing
 <a class="reference internal" href="doctest.html#py:class:doctest.OutputChecker"><code class="xref py class docutils literal">OutputChecker</code></a> or <a class="reference internal" href="doctest.html#py:class:doctest.DocTestRunner"><code class="xref py class docutils literal">DocTestRunner</code></a> to create new options that are
-supported by your subclasses.  <a class="reference internal" href="doctest.html#py:function:doctest.register_optionflag"><code class="xref py function docutils literal">register_optionflag</code></a> should always be
+supported by your subclasses.  <a class="reference internal" href="doctest.html#py:function:doctest.register_optionflag"><code class="xref py function docutils literal">register_optionflag()</code></a> should always be
 called using the following idiom:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">MY_FLAG</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">register_optionflag</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">MY_FLAG<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -1160,26 +1158,22 @@ guarantee that the element is printed in any particular order, so a test like</p
 platforms, because Python defers to the platform C library for some
 floating-point calculations, and C libraries vary widely in quality here.</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1000</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>1</span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> risky
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1000</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>1</span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> risky</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">1<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>9952623149688797</span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">round</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1000</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">9</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> safer
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">round</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1000</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">9</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> safer</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">1<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>995262315</span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1000</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>1</span></span><span class="hl-meta hl-format-spec hl-python"><span class="hl-constant hl-other hl-format-spec hl-python">:.4f</span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> much safer
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1000</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>1</span></span><span class="hl-meta hl-format-spec hl-python"><span class="hl-constant hl-other hl-format-spec hl-python">:.4f</span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> much safer</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">1<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>9953</span></span></pre></div>
 <p>Numbers of the form <code>I/2.**J</code> are safe across all platforms, and I often
 contrive doctest examples to produce numbers of that form:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-constant hl-numeric hl-float hl-decimal hl-python">3<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> utterly safe
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-constant hl-numeric hl-float hl-decimal hl-python">3<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> utterly safe</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>75</span></span></pre></div>
 <p>Simple fractions are also easier for people to understand, and that makes for
 better documentation.</p>
 <a id="doctest-basic-api"></a>
 <h2 id="basic-api">Basic API</h2>
-<p>The functions <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod</code></a> and <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile</code></a> provide a simple interface to
+<p>The functions <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod()</code></a> and <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile()</code></a> provide a simple interface to
 doctest that should be sufficient for most basic uses.  For a less formal
 introduction to these two functions, see sections <a href="doctest.html#doctest-simple-testmod">Simple Usage: Checking Examples in Docstrings</a>
 and <a href="doctest.html#doctest-simple-testfile">Simple Usage: Checking Examples in a Text File</a>.</p>
@@ -1216,7 +1210,7 @@ examples.  A new shallow copy of this dict is created for the doctest, so its
 examples start with a clean slate. By default, or if <code>None</code>, a new empty dict
 is used.</p>
 <p>Optional argument <em>extraglobs</em> gives a dict merged into the globals used to
-execute examples.  This works like <a class="reference internal" href="stdtypes.html#py:method:dict.update"><code class="xref py method docutils literal">dict.update</code></a>:  if <em>globs</em> and
+execute examples.  This works like <a class="reference internal" href="stdtypes.html#py:method:dict.update"><code class="xref py method docutils literal">dict.update()</code></a>:  if <em>globs</em> and
 <em>extraglobs</em> have a common key, the associated value in <em>extraglobs</em> appears in
 the combined dict.  By default, or if <code>None</code>, no extra globals are used.  This
 is an advanced feature that allows parameterization of doctests.  For example, a
@@ -1262,11 +1256,11 @@ searched directly, as if they were docstrings.</p>
 no doctests are found are excluded from consideration. The default is a backward
 compatibility hack, so that code still using
 <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.summarize"><code class="xref py method docutils literal">doctest.master.summarize</code></a> in
-conjunction with <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod</code></a> continues to get output for objects with no
+conjunction with <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod()</code></a> continues to get output for objects with no
 tests. The <em>exclude_empty</em> argument to the newer <a class="reference internal" href="doctest.html#py:class:doctest.DocTestFinder"><code class="xref py class docutils literal">DocTestFinder</code></a>
 constructor defaults to true.</p>
 <p>Optional arguments <em>extraglobs</em>, <em>verbose</em>, <em>report</em>, <em>optionflags</em>,
-<em>raise_on_error</em>, and <em>globs</em> are the same as for function <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile</code></a>
+<em>raise_on_error</em>, and <em>globs</em> are the same as for function <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile()</code></a>
 above, except that <em>globs</em> defaults to <code>m.__dict__</code>.</p>
 </dd>
 </dl>
@@ -1282,7 +1276,7 @@ failures.  By default, output is generated only in case of an example failure.</
 <p>Optional argument <em>compileflags</em> gives the set of flags that should be used by
 the Python compiler when running the examples.  By default, or if <code>None</code>,
 flags are deduced corresponding to the set of future features found in <em>globs</em>.</p>
-<p>Optional argument <em>optionflags</em> works as for function <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile</code></a> above.</p>
+<p>Optional argument <em>optionflags</em> works as for function <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile()</code></a> above.</p>
 </dd>
 </dl>
 <a id="doctest-unittest-api"></a>
@@ -1350,7 +1344,7 @@ variables for the tests.  A new copy of this dictionary is created for each
 test.  By default, <em>globs</em> is a new empty dictionary.</p>
 <p>Optional argument <em>optionflags</em> specifies the default doctest options for the
 tests, created by or-ing together individual option flags.  See section
-<a href="doctest.html#doctest-options">Option Flags</a>. See function <a class="reference internal" href="doctest.html#py:function:doctest.set_unittest_reportflags"><code class="xref py function docutils literal">set_unittest_reportflags</code></a> below
+<a href="doctest.html#doctest-options">Option Flags</a>. See function <a class="reference internal" href="doctest.html#py:function:doctest.set_unittest_reportflags"><code class="xref py function docutils literal">set_unittest_reportflags()</code></a> below
 for a better way to set reporting options.</p>
 <p>Optional argument <em>parser</em> specifies a <a class="reference internal" href="doctest.html#py:class:doctest.DocTestParser"><code class="xref py class docutils literal">DocTestParser</code></a> (or subclass)
 that should be used to extract tests from the files.  It defaults to a normal
@@ -1358,7 +1352,7 @@ parser (i.e., <code>DocTestParser()</code>).</p>
 <p>Optional argument <em>encoding</em> specifies an encoding that should be used to
 convert the file to unicode.</p>
 <p>The global <code>__file__</code> is added to the globals provided to doctests loaded
-from a text file using <a class="reference internal" href="doctest.html#py:function:doctest.DocFileSuite"><code class="xref py function docutils literal">DocFileSuite</code></a>.</p>
+from a text file using <a class="reference internal" href="doctest.html#py:function:doctest.DocFileSuite"><code class="xref py function docutils literal">DocFileSuite()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1382,21 +1376,21 @@ is merged into <em>globs</em>.  By default, no extra globals are used.</p>
 <p>Optional argument <em>test_finder</em> is the <a class="reference internal" href="doctest.html#py:class:doctest.DocTestFinder"><code class="xref py class docutils literal">DocTestFinder</code></a> object (or a
 drop-in replacement) that is used to extract doctests from the module.</p>
 <p>Optional arguments <em>setUp</em>, <em>tearDown</em>, and <em>optionflags</em> are the same as for
-function <a class="reference internal" href="doctest.html#py:function:doctest.DocFileSuite"><code class="xref py function docutils literal">DocFileSuite</code></a> above, but they are called for each docstring.</p>
-<p>This function uses the same search technique as <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod</code></a>.</p>
+function <a class="reference internal" href="doctest.html#py:function:doctest.DocFileSuite"><code class="xref py function docutils literal">DocFileSuite()</code></a> above, but they are called for each docstring.</p>
+<p>This function uses the same search technique as <a class="reference internal" href="doctest.html#py:function:doctest.testmod"><code class="xref py function docutils literal">testmod()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p><a class="reference internal" href="doctest.html#py:function:doctest.DocTestSuite"><code class="xref py function docutils literal">DocTestSuite</code></a> returns an empty <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a> if <em>module</em>
+<p><a class="reference internal" href="doctest.html#py:function:doctest.DocTestSuite"><code class="xref py function docutils literal">DocTestSuite()</code></a> returns an empty <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a> if <em>module</em>
 contains no docstrings instead of raising <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
 </div>
 </dd>
 </dl>
-<p>Under the covers, <a class="reference internal" href="doctest.html#py:function:doctest.DocTestSuite"><code class="xref py function docutils literal">DocTestSuite</code></a> creates a <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a> out
+<p>Under the covers, <a class="reference internal" href="doctest.html#py:function:doctest.DocTestSuite"><code class="xref py function docutils literal">DocTestSuite()</code></a> creates a <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a> out
 of <code class="xref py class docutils literal">doctest.DocTestCase</code> instances, and <code class="xref py class docutils literal">DocTestCase</code> is a
 subclass of <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">unittest.TestCase</code></a>. <code class="xref py class docutils literal">DocTestCase</code> isn’t documented
 here (it’s an internal detail), but studying its code can answer questions about
 the exact details of <a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a> integration.</p>
-<p>Similarly, <a class="reference internal" href="doctest.html#py:function:doctest.DocFileSuite"><code class="xref py function docutils literal">DocFileSuite</code></a> creates a <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a> out of
+<p>Similarly, <a class="reference internal" href="doctest.html#py:function:doctest.DocFileSuite"><code class="xref py function docutils literal">DocFileSuite()</code></a> creates a <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a> out of
 <code class="xref py class docutils literal">doctest.DocFileCase</code> instances, and <code class="xref py class docutils literal">DocFileCase</code> is a subclass
 of <code class="xref py class docutils literal">DocTestCase</code>.</p>
 <p>So both ways of creating a <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">unittest.TestSuite</code></a> run instances of
@@ -1416,7 +1410,7 @@ reporting flags specific to <a class="reference internal" href="unittest.html#py
 <p>Argument <em>flags</em> takes the <a href="../reference/expressions.html#bitwise">bitwise OR</a> of option flags.  See
 section <a href="doctest.html#doctest-options">Option Flags</a>.  Only “reporting flags” can be used.</p>
 <p>This is a module-global setting, and affects all future doctests run by module
-<a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a>:  the <code class="xref py method docutils literal">runTest</code> method of <code class="xref py class docutils literal">DocTestCase</code> looks at
+<a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a>:  the <code class="xref py method docutils literal">runTest()</code> method of <code class="xref py class docutils literal">DocTestCase</code> looks at
 the option flags specified for the test case when the <code class="xref py class docutils literal">DocTestCase</code>
 instance was constructed.  If no reporting flags were specified (which is the
 typical and expected case), <code class="xref py module docutils literal">doctest</code>’s <code class="xref py module docutils literal">unittest</code> reporting flags are
@@ -1552,7 +1546,7 @@ constructor adds a newline when necessary.</p>
   <dd><p>The exception message generated by the example, if the example is expected to
 generate an exception; or <code>None</code> if it is not expected to generate an
 exception.  This exception message is compared against the return value of
-<a class="reference internal" href="traceback.html#py:function:traceback.format_exception_only"><code class="xref py function docutils literal">traceback.format_exception_only</code></a>.  <a class="reference internal" href="doctest.html#py:attribute:doctest.Example.exc_msg"><code class="xref py attribute docutils literal">exc_msg</code></a> ends with a newline
+<a class="reference internal" href="traceback.html#py:function:traceback.format_exception_only"><code class="xref py function docutils literal">traceback.format_exception_only()</code></a>.  <a class="reference internal" href="doctest.html#py:attribute:doctest.Example.exc_msg"><code class="xref py attribute docutils literal">exc_msg</code></a> ends with a newline
 unless it’s <code>None</code>.  The constructor adds a newline if needed.</p>
 </dd>
 </dl>
@@ -1592,10 +1586,10 @@ methods, staticmethods, classmethods, and properties.</p>
 the finder.  It defaults to <code>False</code> (no output).</p>
 <p>The optional argument <em>parser</em> specifies the <a class="reference internal" href="doctest.html#py:class:doctest.DocTestParser"><code class="xref py class docutils literal">DocTestParser</code></a> object (or a
 drop-in replacement) that is used to extract doctests from docstrings.</p>
-<p>If the optional argument <em>recurse</em> is false, then <a class="reference internal" href="doctest.html#py:method:doctest.DocTestFinder.find"><code class="xref py method docutils literal">DocTestFinder.find</code></a>
+<p>If the optional argument <em>recurse</em> is false, then <a class="reference internal" href="doctest.html#py:method:doctest.DocTestFinder.find"><code class="xref py method docutils literal">DocTestFinder.find()</code></a>
 will only examine the given object, and not any contained objects.</p>
 <p>If the optional argument <em>exclude_empty</em> is false, then
-<a class="reference internal" href="doctest.html#py:method:doctest.DocTestFinder.find"><code class="xref py method docutils literal">DocTestFinder.find</code></a> will include tests for objects with empty docstrings.</p>
+<a class="reference internal" href="doctest.html#py:method:doctest.DocTestFinder.find"><code class="xref py method docutils literal">DocTestFinder.find()</code></a> will include tests for objects with empty docstrings.</p>
 <p><a class="reference internal" href="doctest.html#py:class:doctest.DocTestFinder"><code class="xref py class docutils literal">DocTestFinder</code></a> defines the following method:</p>
 <dl class="py method">
   <dt id="py:method:doctest.DocTestFinder.find"><code class="sig-name">find(obj[, name][, module][, globs][, extraglobs])</code></dt>
@@ -1702,12 +1696,12 @@ option flags; see section <a href="doctest.html#doctest-options">Option Flags</a
 option flags are insufficient, then the comparison may also be customized by
 passing a subclass of <code class="xref py class docutils literal">OutputChecker</code> to the constructor.</p>
 <p>The test runner’s display output can be controlled in two ways. First, an output
-function can be passed to <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.run"><code class="xref py method docutils literal">run</code></a>; this function will be called
+function can be passed to <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.run"><code class="xref py method docutils literal">run()</code></a>; this function will be called
 with strings that should be displayed.  It defaults to <code>sys.stdout.write</code>.  If
 capturing the output is not sufficient, then the display output can be also
 customized by subclassing DocTestRunner, and overriding the methods
-<a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.report_start"><code class="xref py method docutils literal">report_start</code></a>, <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.report_success"><code class="xref py method docutils literal">report_success</code></a>,
-<a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.report_unexpected_exception"><code class="xref py method docutils literal">report_unexpected_exception</code></a>, and <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.report_failure"><code class="xref py method docutils literal">report_failure</code></a>.</p>
+<a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.report_start"><code class="xref py method docutils literal">report_start()</code></a>, <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.report_success"><code class="xref py method docutils literal">report_success()</code></a>,
+<a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.report_unexpected_exception"><code class="xref py method docutils literal">report_unexpected_exception()</code></a>, and <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.report_failure"><code class="xref py method docutils literal">report_failure()</code></a>.</p>
 <p>The optional keyword argument <em>checker</em> specifies the <a class="reference internal" href="doctest.html#py:class:doctest.OutputChecker"><code class="xref py class docutils literal">OutputChecker</code></a>
 object (or drop-in replacement) that should be used to compare the expected
 outputs to the actual outputs of doctest examples.</p>
@@ -1721,8 +1715,8 @@ runner compares expected output to actual output, and how it displays failures.
 For more information, see section <a href="doctest.html#doctest-options">Option Flags</a>.</p>
 <p>The test runner accumulates statistics. The aggregated number of attempted,
 failed and skipped examples is also available via the <a class="reference internal" href="doctest.html#py:attribute:doctest.DocTestRunner.tries"><code class="xref py attribute docutils literal">tries</code></a>,
-<a class="reference internal" href="doctest.html#py:attribute:doctest.DocTestRunner.failures"><code class="xref py attribute docutils literal">failures</code></a> and <a class="reference internal" href="doctest.html#py:attribute:doctest.DocTestRunner.skips"><code class="xref py attribute docutils literal">skips</code></a> attributes. The <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.run"><code class="xref py method docutils literal">run</code></a> and
-<a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.summarize"><code class="xref py method docutils literal">summarize</code></a> methods return a <a class="reference internal" href="doctest.html#py:class:doctest.TestResults"><code class="xref py class docutils literal">TestResults</code></a> instance.</p>
+<a class="reference internal" href="doctest.html#py:attribute:doctest.DocTestRunner.failures"><code class="xref py attribute docutils literal">failures</code></a> and <a class="reference internal" href="doctest.html#py:attribute:doctest.DocTestRunner.skips"><code class="xref py attribute docutils literal">skips</code></a> attributes. The <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.run"><code class="xref py method docutils literal">run()</code></a> and
+<a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.summarize"><code class="xref py method docutils literal">summarize()</code></a> methods return a <a class="reference internal" href="doctest.html#py:class:doctest.TestResults"><code class="xref py class docutils literal">TestResults</code></a> instance.</p>
 <p><a class="reference internal" href="doctest.html#py:class:doctest.DocTestRunner"><code class="xref py class docutils literal">DocTestRunner</code></a> defines the following methods:</p>
 <dl class="py method">
   <dt id="py:method:doctest.DocTestRunner.report_start"><code class="sig-name">report_start(out, test, example)</code></dt>
@@ -1731,7 +1725,7 @@ is provided to allow subclasses of <a class="reference internal" href="doctest.h
 output; it should not be called directly.</p>
 <p><em>example</em> is the example about to be processed.  <em>test</em> is the test
 containing <em>example</em>.  <em>out</em> is the output function that was passed to
-<a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.run"><code class="xref py method docutils literal">DocTestRunner.run</code></a>.</p>
+<a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.run"><code class="xref py method docutils literal">DocTestRunner.run()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1741,7 +1735,7 @@ allow subclasses of <a class="reference internal" href="doctest.html#py:class:do
 should not be called directly.</p>
 <p><em>example</em> is the example about to be processed.  <em>got</em> is the actual output
 from the example.  <em>test</em> is the test containing <em>example</em>.  <em>out</em> is the
-output function that was passed to <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.run"><code class="xref py method docutils literal">DocTestRunner.run</code></a>.</p>
+output function that was passed to <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.run"><code class="xref py method docutils literal">DocTestRunner.run()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1751,7 +1745,7 @@ subclasses of <a class="reference internal" href="doctest.html#py:class:doctest.
 be called directly.</p>
 <p><em>example</em> is the example about to be processed.  <em>got</em> is the actual output
 from the example.  <em>test</em> is the test containing <em>example</em>.  <em>out</em> is the
-output function that was passed to <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.run"><code class="xref py method docutils literal">DocTestRunner.run</code></a>.</p>
+output function that was passed to <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.run"><code class="xref py method docutils literal">DocTestRunner.run()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1761,8 +1755,8 @@ provided to allow subclasses of <a class="reference internal" href="doctest.html
 output; it should not be called directly.</p>
 <p><em>example</em> is the example about to be processed. <em>exc_info</em> is a tuple
 containing information about the unexpected exception (as returned by
-<a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info</code></a>). <em>test</em> is the test containing <em>example</em>.  <em>out</em> is the
-output function that was passed to <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.run"><code class="xref py method docutils literal">DocTestRunner.run</code></a>.</p>
+<a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info()</code></a>). <em>test</em> is the test containing <em>example</em>.  <em>out</em> is the
+output function that was passed to <a class="reference internal" href="doctest.html#py:method:doctest.DocTestRunner.run"><code class="xref py method docutils literal">DocTestRunner.run()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1779,7 +1773,7 @@ compiler when running the examples.  If not specified, then it will default to
 the set of future-import flags that apply to <em>globs</em>.</p>
 <p>The output of each example is checked using the <a class="reference internal" href="doctest.html#py:class:doctest.DocTestRunner"><code class="xref py class docutils literal">DocTestRunner</code></a>’s
 output checker, and the results are formatted by the
-<code class="xref py method docutils literal">DocTestRunner.report_*</code> methods.</p>
+<code class="xref py method docutils literal">DocTestRunner.report_*()</code> methods.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1818,8 +1812,8 @@ used.</p>
   <dt id="py:class:doctest.OutputChecker"><em class="property">class</em> <code class="sig-name">OutputChecker()</code></dt>
   <dd><p>A class used to check the whether the actual output from a doctest example
 matches the expected output.  <a class="reference internal" href="doctest.html#py:class:doctest.OutputChecker"><code class="xref py class docutils literal">OutputChecker</code></a> defines two methods:
-<a class="reference internal" href="doctest.html#py:method:doctest.OutputChecker.check_output"><code class="xref py method docutils literal">check_output</code></a>, which compares a given pair of outputs, and returns <code>True</code>
-if they match; and <a class="reference internal" href="doctest.html#py:method:doctest.OutputChecker.output_difference"><code class="xref py method docutils literal">output_difference</code></a>, which returns a string describing
+<a class="reference internal" href="doctest.html#py:method:doctest.OutputChecker.check_output"><code class="xref py method docutils literal">check_output()</code></a>, which compares a given pair of outputs, and returns <code>True</code>
+if they match; and <a class="reference internal" href="doctest.html#py:method:doctest.OutputChecker.output_difference"><code class="xref py method docutils literal">output_difference()</code></a>, which returns a string describing
 the differences between two outputs.</p>
 <p><a class="reference internal" href="doctest.html#py:class:doctest.OutputChecker"><code class="xref py class docutils literal">OutputChecker</code></a> defines the following methods:</p>
 <dl class="py method">
@@ -1852,10 +1846,10 @@ raises an exception for the first failing example, containing information about
 that example. This information can be used to perform post-mortem debugging on
 the example.</p>
 </li>
-<li><p>The <a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a> cases generated by <a class="reference internal" href="doctest.html#py:function:doctest.DocTestSuite"><code class="xref py function docutils literal">DocTestSuite</code></a> support the
-<a href="#" class="broken-link"><code class="xref py method docutils literal">debug</code></a> method defined by <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">unittest.TestCase</code></a>.</p>
+<li><p>The <a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a> cases generated by <a class="reference internal" href="doctest.html#py:function:doctest.DocTestSuite"><code class="xref py function docutils literal">DocTestSuite()</code></a> support the
+<a href="#" class="broken-link"><code class="xref py method docutils literal">debug()</code></a> method defined by <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">unittest.TestCase</code></a>.</p>
 </li>
-<li><p>You can add a call to <a class="reference internal" href="pdb.html#py:function:pdb.set_trace"><code class="xref py function docutils literal">pdb.set_trace</code></a> in a doctest example, and you’ll
+<li><p>You can add a call to <a class="reference internal" href="pdb.html#py:function:pdb.set_trace"><code class="xref py function docutils literal">pdb.set_trace()</code></a> in a doctest example, and you’ll
 drop into the Python debugger when that line is executed.  Then you can inspect
 current values of variables, and so on.  For example, suppose :file:`a.py`
 contains just this module docstring:</p>
@@ -1923,16 +1917,12 @@ returned as a string. For example,</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-block hl-python"><span class="hl-source hl-regexp hl-python"></span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;&quot;&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>displays:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Set x and y to 1 and 2.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Set x and y to 1 and 2.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">y</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span>, <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Print their sum:
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span></span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Print their sum:</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">y</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Expected:
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Expected:</span></span>
 <span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span># 3</span></span></pre></div>
 <p>This function is used internally by other functions (see below), but can also be
 useful when you want to transform an interactive Python session into a Python
@@ -1946,12 +1936,12 @@ script.</p>
 object whose doctests are of interest.  Argument <em>name</em> is the name (within the
 module) of the object with the doctests of interest.  The result is a string,
 containing the object’s docstring converted to a Python script, as described for
-<a class="reference internal" href="doctest.html#py:function:doctest.script_from_examples"><code class="xref py function docutils literal">script_from_examples</code></a> above.  For example, if module :file:`a.py`
-contains a top-level function <code class="xref py function docutils literal">f</code>, then</p>
+<a class="reference internal" href="doctest.html#py:function:doctest.script_from_examples"><code class="xref py function docutils literal">script_from_examples()</code></a> above.  For example, if module :file:`a.py`
+contains a top-level function <code class="xref py function docutils literal">f()</code>, then</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">doctest</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">doctest</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">testsource</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">a</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">a.f<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>prints a script version of function <code class="xref py function docutils literal">f</code>’s docstring, with doctests
+<p>prints a script version of function <code class="xref py function docutils literal">f()</code>’s docstring, with doctests
 converted to code, and the rest placed in comments.</p>
 </dd>
 </dl>
@@ -1959,7 +1949,7 @@ converted to code, and the rest placed in comments.</p>
   <dt id="py:function:doctest.debug"><code class="sig-name">debug(module, name, pm=False)</code></dt>
   <dd><p>Debug the doctests for an object.</p>
 <p>The <em>module</em> and <em>name</em> arguments are the same as for function
-<a class="reference internal" href="doctest.html#py:function:doctest.testsource"><code class="xref py function docutils literal">testsource</code></a> above.  The synthesized Python script for the named object’s
+<a class="reference internal" href="doctest.html#py:function:doctest.testsource"><code class="xref py function docutils literal">testsource()</code></a> above.  The synthesized Python script for the named object’s
 docstring is written to a temporary file, and then that file is run under the
 control of the Python debugger, <a class="reference internal" href="pdb.html#py:module:pdb" title="pdb: The Python debugger for interactive interpreters."><code class="xref py module docutils literal">pdb</code></a>.</p>
 <p>A shallow copy of <code>module.__dict__</code> is used for both local and global
@@ -1967,18 +1957,18 @@ execution context.</p>
 <p>Optional argument <em>pm</em> controls whether post-mortem debugging is used.  If <em>pm</em>
 has a true value, the script file is run directly, and the debugger gets
 involved only if the script terminates via raising an unhandled exception.  If
-it does, then post-mortem debugging is invoked, via <a class="reference internal" href="pdb.html#py:function:pdb.post_mortem"><code class="xref py function docutils literal">pdb.post_mortem</code></a>,
+it does, then post-mortem debugging is invoked, via <a class="reference internal" href="pdb.html#py:function:pdb.post_mortem"><code class="xref py function docutils literal">pdb.post_mortem()</code></a>,
 passing the traceback object from the unhandled exception.  If <em>pm</em> is not
 specified, or is false, the script is run under the debugger from the start, via
-passing an appropriate <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> call to <a class="reference internal" href="pdb.html#py:function:pdb.run"><code class="xref py function docutils literal">pdb.run</code></a>.</p>
+passing an appropriate <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a> call to <a class="reference internal" href="pdb.html#py:function:pdb.run"><code class="xref py function docutils literal">pdb.run()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:doctest.debug_src"><code class="sig-name">debug_src(src, pm=False, globs=None)</code></dt>
   <dd><p>Debug the doctests in a string.</p>
-<p>This is like function <a class="reference internal" href="doctest.html#py:function:doctest.debug"><code class="xref py function docutils literal">debug</code></a> above, except that a string containing
+<p>This is like function <a class="reference internal" href="doctest.html#py:function:doctest.debug"><code class="xref py function docutils literal">debug()</code></a> above, except that a string containing
 doctest examples is specified directly, via the <em>src</em> argument.</p>
-<p>Optional argument <em>pm</em> has the same meaning as in function <a class="reference internal" href="doctest.html#py:function:doctest.debug"><code class="xref py function docutils literal">debug</code></a> above.</p>
+<p>Optional argument <em>pm</em> has the same meaning as in function <a class="reference internal" href="doctest.html#py:function:doctest.debug"><code class="xref py function docutils literal">debug()</code></a> above.</p>
 <p>Optional argument <em>globs</em> gives a dictionary to use as both local and global
 execution context.  If not specified, or <code>None</code>, an empty dictionary is used.
 If specified, a shallow copy of the dictionary is used.</p>
@@ -2045,7 +2035,7 @@ to initialize the attributes of the same names.</p>
 <dl class="py attribute">
   <dt id="py:attribute:doctest.UnexpectedException.exc_info"><code class="sig-name">UnexpectedException.exc_info</code></dt>
   <dd><p>A tuple containing information about the unexpected exception, as returned by
-<a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info</code></a>.</p>
+<a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info()</code></a>.</p>
 </dd>
 </dl>
 <a id="doctest-soapbox"></a>
@@ -2091,7 +2081,7 @@ explaining.</p>
 several options for organizing tests:</p>
 <ul>
 <li><p>Write text files containing test cases as interactive examples, and test the
-files using <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile</code></a> or <a class="reference internal" href="doctest.html#py:function:doctest.DocFileSuite"><code class="xref py function docutils literal">DocFileSuite</code></a>.  This is recommended,
+files using <a class="reference internal" href="doctest.html#py:function:doctest.testfile"><code class="xref py function docutils literal">testfile()</code></a> or <a class="reference internal" href="doctest.html#py:function:doctest.DocFileSuite"><code class="xref py function docutils literal">DocFileSuite()</code></a>.  This is recommended,
 although is easiest to do for new projects, designed from the start to use
 doctest.</p>
 </li>

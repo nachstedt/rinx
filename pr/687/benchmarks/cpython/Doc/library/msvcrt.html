@@ -364,7 +364,7 @@
 <p>These functions provide access to some useful capabilities on Windows platforms.
 Some higher-level modules use these functions to build the Windows
 implementations of their services. For example, the <a class="reference internal" href="getpass.html#py:module:getpass" title="getpass: Portable reading of passwords and retrieval of the userid."><code class="xref py module docutils literal">getpass</code></a> module uses
-this in the implementation of the <a href="#" class="broken-link"><code class="xref py function docutils literal">getpass</code></a> function.</p>
+this in the implementation of the <a href="#" class="broken-link"><code class="xref py function docutils literal">getpass()</code></a> function.</p>
 <p>Further documentation on these functions can be found in the Platform API
 documentation.</p>
 <p>The module implements both the normal and wide char variants of the console I/O
@@ -429,7 +429,7 @@ text mode, <em>flags</em> should be <a class="reference internal" href="os.html#
 parameter should be a bitwise OR of <a class="reference internal" href="os.html#py:data:os.O_APPEND"><code class="xref py data docutils literal">os.O_APPEND</code></a>,
 <a class="reference internal" href="os.html#py:data:os.O_RDONLY"><code class="xref py data docutils literal">os.O_RDONLY</code></a>, <a class="reference internal" href="os.html#py:data:os.O_TEXT"><code class="xref py data docutils literal">os.O_TEXT</code></a> and <a class="reference internal" href="os.html#py:data:os.O_NOINHERIT"><code class="xref py data docutils literal">os.O_NOINHERIT</code></a>.
 The returned file descriptor may be used as a parameter
-to <a class="reference internal" href="os.html#py:function:os.fdopen"><code class="xref py function docutils literal">os.fdopen</code></a> to create a file object.</p>
+to <a class="reference internal" href="os.html#py:function:os.fdopen"><code class="xref py function docutils literal">os.fdopen()</code></a> to create a file object.</p>
 <p>The file descriptor is inheritable by default. Pass <a class="reference internal" href="os.html#py:data:os.O_NOINHERIT"><code class="xref py data docutils literal">os.O_NOINHERIT</code></a>
 flag to make it non inheritable.</p>
 <div class="directive-error">
@@ -468,18 +468,18 @@ The :kbd:`Control-C` keypress cannot be read with this function.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:msvcrt.getwch"><code class="sig-name">getwch()</code></dt>
-  <dd><p>Wide char variant of <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getch"><code class="xref py function docutils literal">getch</code></a>, returning a Unicode value.</p>
+  <dd><p>Wide char variant of <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getch"><code class="xref py function docutils literal">getch()</code></a>, returning a Unicode value.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:msvcrt.getche"><code class="sig-name">getche()</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getch"><code class="xref py function docutils literal">getch</code></a>, but the keypress will be echoed if it represents a
+  <dd><p>Similar to <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getch"><code class="xref py function docutils literal">getch()</code></a>, but the keypress will be echoed if it represents a
 printable character.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:msvcrt.getwche"><code class="sig-name">getwche()</code></dt>
-  <dd><p>Wide char variant of <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getche"><code class="xref py function docutils literal">getche</code></a>, returning a Unicode value.</p>
+  <dd><p>Wide char variant of <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getche"><code class="xref py function docutils literal">getche()</code></a>, returning a Unicode value.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -489,25 +489,25 @@ printable character.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:msvcrt.putwch"><code class="sig-name">putwch(unicode_char)</code></dt>
-  <dd><p>Wide char variant of <a class="reference internal" href="msvcrt.html#py:function:msvcrt.putch"><code class="xref py function docutils literal">putch</code></a>, accepting a Unicode value.</p>
+  <dd><p>Wide char variant of <a class="reference internal" href="msvcrt.html#py:function:msvcrt.putch"><code class="xref py function docutils literal">putch()</code></a>, accepting a Unicode value.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:msvcrt.ungetch"><code class="sig-name">ungetch(char)</code></dt>
   <dd><p>Cause the byte string <em>char</em> to be “pushed back” into the console buffer;
-it will be the next character read by <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getch"><code class="xref py function docutils literal">getch</code></a> or <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getche"><code class="xref py function docutils literal">getche</code></a>.</p>
+it will be the next character read by <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getch"><code class="xref py function docutils literal">getch()</code></a> or <a class="reference internal" href="msvcrt.html#py:function:msvcrt.getche"><code class="xref py function docutils literal">getche()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:msvcrt.ungetwch"><code class="sig-name">ungetwch(unicode_char)</code></dt>
-  <dd><p>Wide char variant of <a class="reference internal" href="msvcrt.html#py:function:msvcrt.ungetch"><code class="xref py function docutils literal">ungetch</code></a>, accepting a Unicode value.</p>
+  <dd><p>Wide char variant of <a class="reference internal" href="msvcrt.html#py:function:msvcrt.ungetch"><code class="xref py function docutils literal">ungetch()</code></a>, accepting a Unicode value.</p>
 </dd>
 </dl>
 <a id="msvcrt-other"></a>
 <h2 id="other-functions">Other Functions</h2>
 <dl class="py function">
   <dt id="py:function:msvcrt.heapmin"><code class="sig-name">heapmin()</code></dt>
-  <dd><p>Force the <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> heap to clean itself up and return unused blocks to
+  <dd><p>Force the <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a> heap to clean itself up and return unused blocks to
 the operating system. On failure, this raises <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </dd>
 </dl>
@@ -547,7 +547,7 @@ or -1 if an error occurs. Only available in
 <dl class="py function">
   <dt id="py:function:msvcrt.CrtSetReportMode"><code class="sig-name">CrtSetReportMode(type, mode)</code></dt>
   <dd><p>Specifies the destination or destinations for a specific report type
-generated by <code class="xref c function docutils literal">_CrtDbgReport</code> in the MS VC++ runtime. <em>type</em> must be
+generated by <code class="xref c function docutils literal">_CrtDbgReport()</code> in the MS VC++ runtime. <em>type</em> must be
 one of the <code class="xref py data docutils literal">CRT_*</code> constants listed below. <em>mode</em> must be one of the
 <code class="xref py data docutils literal">CRTDBG_*</code> constants listed below. Only available in
 <a href="../using/configure.html#debug-build">debug build of Python</a>.</p>
@@ -555,7 +555,7 @@ one of the <code class="xref py data docutils literal">CRT_*</code> constants li
 </dl>
 <dl class="py function">
   <dt id="py:function:msvcrt.CrtSetReportFile"><code class="sig-name">CrtSetReportFile(type, file)</code></dt>
-  <dd><p>After you use <a class="reference internal" href="msvcrt.html#py:function:msvcrt.CrtSetReportMode"><code class="xref py function docutils literal">CrtSetReportMode</code></a> to specify <a class="reference internal" href="msvcrt.html#py:data:msvcrt.CRTDBG_MODE_FILE"><code class="xref py data docutils literal">CRTDBG_MODE_FILE</code></a>,
+  <dd><p>After you use <a class="reference internal" href="msvcrt.html#py:function:msvcrt.CrtSetReportMode"><code class="xref py function docutils literal">CrtSetReportMode()</code></a> to specify <a class="reference internal" href="msvcrt.html#py:data:msvcrt.CRTDBG_MODE_FILE"><code class="xref py data docutils literal">CRTDBG_MODE_FILE</code></a>,
 you can specify the file handle to receive the message text. <em>type</em> must be
 one of the <code class="xref py data docutils literal">CRT_*</code> constants listed below. <em>file</em> should be the file
 handle your want specified. Only available in
@@ -584,7 +584,7 @@ handle your want specified. Only available in
 </dl>
 <dl class="py data">
   <dt id="py:data:msvcrt.CRTDBG_MODE_FILE"><code class="sig-name">CRTDBG_MODE_FILE</code></dt>
-  <dd><p>Writes the message to a user-supplied file handle. <a class="reference internal" href="msvcrt.html#py:function:msvcrt.CrtSetReportFile"><code class="xref py function docutils literal">CrtSetReportFile</code></a>
+  <dd><p>Writes the message to a user-supplied file handle. <a class="reference internal" href="msvcrt.html#py:function:msvcrt.CrtSetReportFile"><code class="xref py function docutils literal">CrtSetReportFile()</code></a>
 should be called to define the specific file or stream to use as
 the destination.</p>
 </dd>

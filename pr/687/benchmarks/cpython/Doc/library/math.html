@@ -561,7 +561,7 @@ noted otherwise, all return values are floats.</p>
 <tr>
 <td><p><a class="reference internal" href="math.html#py:function:math.ldexp"><code class="xref py function docutils literal">ldexp(x, i)</code></a></p>
 </td>
-<td><p><code>x * (2**i)</code>, inverse of function <a class="reference internal" href="math.html#py:function:math.frexp"><code class="xref py function docutils literal">frexp</code></a></p>
+<td><p><code>x * (2**i)</code>, inverse of function <a class="reference internal" href="math.html#py:function:math.frexp"><code class="xref py function docutils literal">frexp()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -972,7 +972,7 @@ returns a result with the sign of <em>y</em> instead, and may not be exactly com
 for float arguments. For example, <code>fmod(-1e-100, 1e100)</code> is <code>-1e-100</code>, but
 the result of Python’s <code>-1e-100 % 1e100</code> is <code>1e100-1e-100</code>, which cannot be
 represented exactly as a float, and rounds to the surprising <code>1e100</code>.  For
-this reason, function <a class="reference internal" href="math.html#py:function:math.fmod"><code class="xref py function docutils literal">fmod</code></a> is generally preferred when working with
+this reason, function <a class="reference internal" href="math.html#py:function:math.fmod"><code class="xref py function docutils literal">fmod()</code></a> is generally preferred when working with
 floats, while Python’s <code>x % y</code> is preferred when working with integers.</p>
 </dd>
 </dl>
@@ -980,7 +980,7 @@ floats, while Python’s <code>x % y</code> is preferred when working with integ
   <dt id="py:function:math.modf"><code class="sig-name">modf(x)</code></dt>
   <dd><p>Return the fractional and integer parts of <em>x</em>.  Both results carry the sign
 of <em>x</em> and are floats.</p>
-<p>Note that <a class="reference internal" href="math.html#py:function:math.modf"><code class="xref py function docutils literal">modf</code></a> has a different call/return pattern
+<p>Note that <a class="reference internal" href="math.html#py:function:math.modf"><code class="xref py function docutils literal">modf()</code></a> has a different call/return pattern
 than its C equivalents: it takes a single argument and return a pair of
 values, rather than returning its second return value through an ‘output
 parameter’ (there is no such thing in Python).</p>
@@ -1010,11 +1010,11 @@ operation is always exactly representable: no rounding error is introduced.</p>
   <dt id="py:function:math.trunc"><code class="sig-name">trunc(x)</code></dt>
   <dd><p>Return <em>x</em> with the fractional part
 removed, leaving the integer part.  This rounds toward 0: <code>trunc()</code> is
-equivalent to <a class="reference internal" href="math.html#py:function:math.floor"><code class="xref py function docutils literal">floor</code></a> for positive <em>x</em>, and equivalent to <a class="reference internal" href="math.html#py:function:math.ceil"><code class="xref py function docutils literal">ceil</code></a>
+equivalent to <a class="reference internal" href="math.html#py:function:math.floor"><code class="xref py function docutils literal">floor()</code></a> for positive <em>x</em>, and equivalent to <a class="reference internal" href="math.html#py:function:math.ceil"><code class="xref py function docutils literal">ceil()</code></a>
 for negative <em>x</em>. If <em>x</em> is not a float, delegates to <a class="reference internal" href="../reference/datamodel.html#py:method:object.__trunc__"><code class="xref py method docutils literal">x.__trunc__</code></a>, which should return an <a class="reference internal" href="numbers.html#py:class:numbers.Integral"><code class="xref py class docutils literal">Integral</code></a> value.</p>
 </dd>
 </dl>
-<p>For the <a class="reference internal" href="math.html#py:function:math.ceil"><code class="xref py function docutils literal">ceil</code></a>, <a class="reference internal" href="math.html#py:function:math.floor"><code class="xref py function docutils literal">floor</code></a>, and <a class="reference internal" href="math.html#py:function:math.modf"><code class="xref py function docutils literal">modf</code></a> functions, note that <em>all</em>
+<p>For the <a class="reference internal" href="math.html#py:function:math.ceil"><code class="xref py function docutils literal">ceil()</code></a>, <a class="reference internal" href="math.html#py:function:math.floor"><code class="xref py function docutils literal">floor()</code></a>, and <a class="reference internal" href="math.html#py:function:math.modf"><code class="xref py function docutils literal">modf()</code></a> functions, note that <em>all</em>
 floating-point numbers of sufficiently large magnitude are exact integers.
 Python floats typically carry no more than 53 bits of precision (the same as the
 platform C double type), in which case any float <em>x</em> with <code>abs(x) &gt;= 2**52</code>
@@ -1033,7 +1033,7 @@ returns <em>-1.0</em>.</p>
 and <em>e</em> is an integer such that <code>x == m * 2**e</code> exactly. If <em>x</em> is zero,
 returns <code>(0.0, 0)</code>, otherwise <code>0.5 &lt;= abs(m) &lt; 1</code>.  This is used to “pick
 apart” the internal representation of a float in a portable way.</p>
-<p>Note that <a class="reference internal" href="math.html#py:function:math.frexp"><code class="xref py function docutils literal">frexp</code></a> has a different call/return pattern
+<p>Note that <a class="reference internal" href="math.html#py:function:math.frexp"><code class="xref py function docutils literal">frexp()</code></a> has a different call/return pattern
 than its C equivalents: it takes a single argument and return a pair of
 values, rather than returning its second return value through an ‘output
 parameter’ (there is no such thing in Python).</p>
@@ -1093,7 +1093,7 @@ considered close to themselves.</p>
 <dl class="py function">
   <dt id="py:function:math.ldexp"><code class="sig-name">ldexp(x, i)</code></dt>
   <dd><p>Return <code>x * (2**i)</code>.  This is essentially the inverse of function
-<a class="reference internal" href="math.html#py:function:math.frexp"><code class="xref py function docutils literal">frexp</code></a>.</p>
+<a class="reference internal" href="math.html#py:function:math.frexp"><code class="xref py function docutils literal">frexp()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1111,7 +1111,7 @@ considered close to themselves.</p>
 <li><p><code>math.nextafter(x, math.copysign(math.inf, x))</code> goes away from zero.</p>
 </li>
 </ul>
-<p>See also <a class="reference internal" href="math.html#py:function:math.ulp"><code class="xref py function docutils literal">math.ulp</code></a>.</p>
+<p>See also <a class="reference internal" href="math.html#py:function:math.ulp"><code class="xref py function docutils literal">math.ulp()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
 </div>
@@ -1145,7 +1145,7 @@ is <code>x + ulp(x)</code>.</p>
 </li>
 </ul>
 <p>ULP stands for “Unit in the Last Place”.</p>
-<p>See also <a class="reference internal" href="math.html#py:function:math.nextafter"><code class="xref py function docutils literal">math.nextafter</code></a> and <a class="reference internal" href="sys.html#py:data:sys.float_info"><code class="xref py data docutils literal">sys.float_info.epsilon</code></a>.</p>
+<p>See also <a class="reference internal" href="math.html#py:function:math.nextafter"><code class="xref py function docutils literal">math.nextafter()</code></a> and <a class="reference internal" href="sys.html#py:data:sys.float_info"><code class="xref py data docutils literal">sys.float_info.epsilon</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.9:</span></p>
 </div>
@@ -1179,7 +1179,7 @@ or <code>pow(math.e, x)</code>.</p>
   <dt id="py:function:math.expm1"><code class="sig-name">expm1(x)</code></dt>
   <dd><p>Return <em>e</em> raised to the power <em>x</em>, minus 1.  Here <em>e</em> is the base of natural
 logarithms.  For small floats <em>x</em>, the subtraction in <code>exp(x) - 1</code>
-can result in a <a href="https://en.wikipedia.org/wiki/Loss_of_significance">significant loss of precision</a>; the <a class="reference internal" href="math.html#py:function:math.expm1"><code class="xref py function docutils literal">expm1</code></a>
+can result in a <a href="https://en.wikipedia.org/wiki/Loss_of_significance">significant loss of precision</a>; the <a class="reference internal" href="math.html#py:function:math.expm1"><code class="xref py function docutils literal">expm1()</code></a>
 function provides a way to compute this quantity to full precision:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1216,7 +1216,7 @@ result is calculated in a way which is accurate for <em>x</em> near zero.</p>
 </div>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="stdtypes.html#py:method:int.bit_length"><code class="xref py method docutils literal">int.bit_length</code></a> returns the number of bits necessary to represent
+<p><a class="reference internal" href="stdtypes.html#py:method:int.bit_length"><code class="xref py method docutils literal">int.bit_length()</code></a> returns the number of bits necessary to represent
 an integer in binary, excluding the sign and leading zeros.</p>
 </div>
 </dd>
@@ -1235,9 +1235,9 @@ the IEEE 754 standard as far as possible.  In particular,
 when <em>x</em> is a zero or a NaN.  If both <em>x</em> and <em>y</em> are finite,
 <em>x</em> is negative, and <em>y</em> is not an integer then <code>pow(x, y)</code>
 is undefined, and raises <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a>.</p>
-<p>Unlike the built-in <code>**</code> operator, <a class="reference internal" href="math.html#py:function:math.pow"><code class="xref py function docutils literal">math.pow</code></a> converts both
+<p>Unlike the built-in <code>**</code> operator, <a class="reference internal" href="math.html#py:function:math.pow"><code class="xref py function docutils literal">math.pow()</code></a> converts both
 its arguments to type <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>.  Use <code>**</code> or the built-in
-<a class="reference internal" href="functions.html#py:function:pow"><code class="xref py function docutils literal">pow</code></a> function for computing exact integer powers.</p>
+<a class="reference internal" href="functions.html#py:function:pow"><code class="xref py function docutils literal">pow()</code></a> function for computing exact integer powers.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
 <p>The special cases <code>pow(0.0, -inf)</code> and <code>pow(-0.0, -inf)</code> were
@@ -1359,7 +1359,7 @@ and sums are computed with extended precision.</p>
   <dt id="py:function:math.atan2"><code class="sig-name">atan2(y, x)</code></dt>
   <dd><p>Return <code>atan(y / x)</code>, in radians. The result is between <code>-pi</code> and <code>pi</code>.
 The vector in the plane from the origin to point <code>(x, y)</code> makes this angle
-with the positive X axis. The point of <a class="reference internal" href="math.html#py:function:math.atan2"><code class="xref py function docutils literal">atan2</code></a> is that the signs of both
+with the positive X axis. The point of <a class="reference internal" href="math.html#py:function:math.atan2"><code class="xref py function docutils literal">atan2()</code></a> is that the signs of both
 inputs are known to it, so it can compute the correct quadrant for the angle.
 For example, <code>atan(1)</code> and <code>atan2(1, 1)</code> are both <code>pi/4</code>, but <code>atan2(-1,
 -1)</code> is <code>-3*pi/4</code>.</p>
@@ -1419,7 +1419,7 @@ instead of circles.</p>
   <dt id="py:function:math.erf"><code class="sig-name">erf(x)</code></dt>
   <dd><p>Return the <a href="https://en.wikipedia.org/wiki/Error_function">error function</a> at
 <em>x</em>.</p>
-<p>The <a class="reference internal" href="math.html#py:function:math.erf"><code class="xref py function docutils literal">erf</code></a> function can be used to compute traditional statistical
+<p>The <a class="reference internal" href="math.html#py:function:math.erf"><code class="xref py function docutils literal">erf()</code></a> function can be used to compute traditional statistical
 functions such as the <a href="https://en.wikipedia.org/wiki/Cumulative_distribution_function">cumulative standard normal distribution</a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">phi</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">x</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -1496,7 +1496,7 @@ Wrong</a>, and start celebrating
   <dd><p>A floating-point “not a number” (NaN) value. Equivalent to the output of
 <code>float('nan')</code>. Due to the requirements of the <a href="https://en.wikipedia.org/wiki/IEEE_754">IEEE-754 standard</a>, <code>math.nan</code> and <code>float('nan')</code> are
 not considered to equal to any other numeric value, including themselves. To check
-whether a number is a NaN, use the <a class="reference internal" href="math.html#py:function:math.isnan"><code class="xref py function docutils literal">isnan</code></a> function to test
+whether a number is a NaN, use the <a class="reference internal" href="math.html#py:function:math.isnan"><code class="xref py function docutils literal">isnan()</code></a> function to test
 for NaNs instead of <code>is</code> or <code>==</code>.
 Example:</p>
 <blockquote>

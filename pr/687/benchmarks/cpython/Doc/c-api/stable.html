@@ -309,8 +309,8 @@ use the C preprocessor.</p>
 <h3 id="limited-api-scope-and-performance">Limited API Scope and Performance</h3>
 <p>The goal for the Limited API is to allow everything that is possible with the
 full C API, but possibly with a performance penalty.</p>
-<p>For example, while <a class="reference internal" href="list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem</code></a> is available, its “unsafe” macro
-variant <a class="reference internal" href="list.html#c:function:PyList_GET_ITEM"><code class="xref c function docutils literal">PyList_GET_ITEM</code></a> is not.
+<p>For example, while <a class="reference internal" href="list.html#c:function:PyList_GetItem"><code class="xref c function docutils literal">PyList_GetItem()</code></a> is available, its “unsafe” macro
+variant <a class="reference internal" href="list.html#c:function:PyList_GET_ITEM"><code class="xref c function docutils literal">PyList_GET_ITEM()</code></a> is not.
 The macro can be faster because it can rely on version-specific implementation
 details of the list object.</p>
 <p>Without <code>Py_LIMITED_API</code> defined, some C API functions are inlined or

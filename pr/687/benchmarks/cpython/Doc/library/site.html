@@ -437,11 +437,11 @@
 import can be suppressed using the interpreter’s <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-S"><code class="xref std cmdoption docutils literal">-S</code></a> option.</p>
 <span id="index-0"></span>
 <p>Importing this module normally appends site-specific paths to the module search path
-and adds <a href="constants.html#site-consts">callables</a>, including <a class="reference internal" href="functions.html#py:function:help"><code class="xref py function docutils literal">help</code></a> to the built-in
+and adds <a href="constants.html#site-consts">callables</a>, including <a class="reference internal" href="functions.html#py:function:help"><code class="xref py function docutils literal">help()</code></a> to the built-in
 namespace. However, Python startup option <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-S"><code class="xref std cmdoption docutils literal">-S</code></a> blocks this and this module
 can be safely imported with no automatic modifications to the module search path
 or additions to the builtins.  To explicitly trigger the usual site-specific
-additions, call the <a class="reference internal" href="site.html#py:function:site.main"><code class="xref py function docutils literal">main</code></a> function.</p>
+additions, call the <a class="reference internal" href="site.html#py:function:site.main"><code class="xref py function docutils literal">main()</code></a> function.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>Importing the module used to trigger paths manipulation even when using
@@ -601,7 +601,7 @@ administrator.</p>
 <dl class="py data">
   <dt id="py:data:site.USER_SITE"><code class="sig-name">USER_SITE</code></dt>
   <dd><p>Path to the user site-packages for the running Python.  Can be <code>None</code> if
-<a class="reference internal" href="site.html#py:function:site.getusersitepackages"><code class="xref py function docutils literal">getusersitepackages</code></a> hasn’t been called yet.  Default value is
+<a class="reference internal" href="site.html#py:function:site.getusersitepackages"><code class="xref py function docutils literal">getusersitepackages()</code></a> hasn’t been called yet.  Default value is
 :file:`~/.local/lib/python{X.Y}[t]/site-packages` for UNIX and non-framework
 macOS builds, :file:`~/Library/Python/{X.Y}/lib/python/site-packages` for macOS
 framework builds, and :file:`{%APPDATA%}\\Python\\Python{XY}\\site-packages`
@@ -613,7 +613,7 @@ will be processed.</p>
 <dl class="py data">
   <dt id="py:data:site.USER_BASE"><code class="sig-name">USER_BASE</code></dt>
   <dd><p>Path to the base directory for the user site-packages.  Can be <code>None</code> if
-<a class="reference internal" href="site.html#py:function:site.getuserbase"><code class="xref py function docutils literal">getuserbase</code></a> hasn’t been called yet.  Default value is
+<a class="reference internal" href="site.html#py:function:site.getuserbase"><code class="xref py function docutils literal">getuserbase()</code></a> hasn’t been called yet.  Default value is
 :file:`~/.local` for UNIX and macOS non-framework builds,
 :file:`~/Library/Python/{X.Y}` for macOS framework builds, and
 :file:`{%APPDATA%}\\Python` for Windows.  This value is used to

@@ -457,12 +457,12 @@ interpreter.</p>
 
       The :option:`-S &lt;dis --specialized&gt;` command-line option is added.</pre>
 </div>
-<p>Example: Given the function <code class="xref py function docutils literal">myfunc</code>:</p>
+<p>Example: Given the function <code class="xref py function docutils literal">myfunc()</code>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">myfunc</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">alist</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">len</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">alist</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>the following command can be used to display the disassembly of
-<code class="xref py function docutils literal">myfunc</code>:</p>
+<code class="xref py function docutils literal">myfunc()</code>:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; dis.dis(myfunc)
   2           RESUME                   0
@@ -530,24 +530,24 @@ code.</p>
   <dt id="py:class:dis.Bytecode"><em class="property">class</em> <code class="sig-name">Bytecode(x, *, first_line=None, current_offset=None, show_caches=False, adaptive=False, show_offsets=False, show_positions=False)</code></dt>
   <dd><p>Analyse the bytecode corresponding to a function, generator, asynchronous
 generator, coroutine, method, string of source code, or a code object (as
-returned by <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile</code></a>).</p>
+returned by <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile()</code></a>).</p>
 <p>This is a convenience wrapper around many of the functions listed below, most
-notably <a class="reference internal" href="dis.html#py:function:dis.get_instructions"><code class="xref py function docutils literal">get_instructions</code></a>, as iterating over a <a class="reference internal" href="dis.html#py:class:dis.Bytecode"><code class="xref py class docutils literal">Bytecode</code></a>
+notably <a class="reference internal" href="dis.html#py:function:dis.get_instructions"><code class="xref py function docutils literal">get_instructions()</code></a>, as iterating over a <a class="reference internal" href="dis.html#py:class:dis.Bytecode"><code class="xref py class docutils literal">Bytecode</code></a>
 instance yields the bytecode operations as <a class="reference internal" href="dis.html#py:class:dis.Instruction"><code class="xref py class docutils literal">Instruction</code></a> instances.</p>
 <p>If <em>first_line</em> is not <code>None</code>, it indicates the line number that should be
 reported for the first source line in the disassembled code.  Otherwise, the
 source line information (if any) is taken directly from the disassembled code
 object.</p>
 <p>If <em>current_offset</em> is not <code>None</code>, it refers to an instruction offset in the
-disassembled code. Setting this means <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis</code></a> will display a “current
+disassembled code. Setting this means <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis()</code></a> will display a “current
 instruction” marker against the specified opcode.</p>
-<p>If <em>show_caches</em> is <code>True</code>, <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis</code></a> will display inline cache
+<p>If <em>show_caches</em> is <code>True</code>, <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis()</code></a> will display inline cache
 entries used by the interpreter to specialize the bytecode.</p>
-<p>If <em>adaptive</em> is <code>True</code>, <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis</code></a> will display specialized bytecode
+<p>If <em>adaptive</em> is <code>True</code>, <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis()</code></a> will display specialized bytecode
 that may be different from the original bytecode.</p>
-<p>If <em>show_offsets</em> is <code>True</code>, <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis</code></a> will include instruction
+<p>If <em>show_offsets</em> is <code>True</code>, <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis()</code></a> will include instruction
 offsets in the output.</p>
-<p>If <em>show_positions</em> is <code>True</code>, <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis</code></a> will include instruction
+<p>If <em>show_positions</em> is <code>True</code>, <a class="reference internal" href="dis.html#py:method:dis.Bytecode.dis"><code class="xref py method docutils literal">dis()</code></a> will include instruction
 source code positions in the output.</p>
 <dl class="py method">
   <dt id="py:method:dis.Bytecode.from_traceback"><em class="property">classmethod</em> <code class="sig-name">from_traceback(tb, *, show_caches=False)</code></dt>
@@ -568,13 +568,13 @@ source code positions in the output.</p>
 <dl class="py method">
   <dt id="py:method:dis.Bytecode.dis"><code class="sig-name">dis()</code></dt>
   <dd><p>Return a formatted view of the bytecode operations (the same as printed by
-<a class="reference internal" href="dis.html#py:function:dis.dis"><code class="xref py function docutils literal">dis.dis</code></a>, but returned as a multi-line string).</p>
+<a class="reference internal" href="dis.html#py:function:dis.dis"><code class="xref py function docutils literal">dis.dis()</code></a>, but returned as a multi-line string).</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:dis.Bytecode.info"><code class="sig-name">info()</code></dt>
   <dd><p>Return a formatted multi-line string with detailed information about the
-code object, like <a class="reference internal" href="dis.html#py:function:dis.code_info"><code class="xref py function docutils literal">code_info</code></a>.</p>
+code object, like <a class="reference internal" href="dis.html#py:function:dis.code_info"><code class="xref py function docutils literal">code_info()</code></a>.</p>
 </dd>
 </dl>
 <div class="versionchanged">
@@ -654,7 +654,7 @@ sequence of raw bytecode, it prints one line per bytecode instruction.
 It also recursively disassembles nested code objects. These can include
 generator expressions, nested functions, the bodies of nested classes,
 and the code objects used for <a href="../reference/executionmodel.html#annotation-scopes">annotation scopes</a>.
-Strings are first compiled to code objects with the <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile</code></a>
+Strings are first compiled to code objects with the <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile()</code></a>
 built-in function before being disassembled.  If no object is provided, this
 function disassembles the last traceback.</p>
 <p>The disassembly is written as text to the supplied <em>file</em> argument if
@@ -771,7 +771,7 @@ the details of each operation in the supplied code.</p>
 reported for the first source line in the disassembled code.  Otherwise, the
 source line information (if any) is taken directly from the disassembled code
 object.</p>
-<p>The <em>adaptive</em> parameter works as it does in <a class="reference internal" href="dis.html#py:function:dis.dis"><code class="xref py function docutils literal">dis</code></a>.</p>
+<p>The <em>adaptive</em> parameter works as it does in <a class="reference internal" href="dis.html#py:function:dis.dis"><code class="xref py function docutils literal">dis()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>
@@ -790,7 +790,7 @@ generates separate items for the cache entries.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:dis.findlinestarts"><code class="sig-name">findlinestarts(code)</code></dt>
-  <dd><p>This generator function uses the <a class="reference internal" href="../reference/datamodel.html#py:method:codeobject.co_lines"><code class="xref py method docutils literal">co_lines</code></a> method
+  <dd><p>This generator function uses the <a class="reference internal" href="../reference/datamodel.html#py:method:codeobject.co_lines"><code class="xref py method docutils literal">co_lines()</code></a> method
 of the <a href="../reference/datamodel.html#code-objects">code object</a> <em>code</em> to find the offsets which
 are starts of
 lines in the source code.  They are generated as <code>(offset, lineno)</code> pairs.</p>
@@ -800,7 +800,7 @@ lines in the source code.  They are generated as <code>(offset, lineno)</code> p
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.10:</span></p>
-<p>The <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0626/"><strong>PEP 626</strong></a> <a class="reference internal" href="../reference/datamodel.html#py:method:codeobject.co_lines"><code class="xref py method docutils literal">co_lines</code></a> method is used instead of the
+<p>The <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0626/"><strong>PEP 626</strong></a> <a class="reference internal" href="../reference/datamodel.html#py:method:codeobject.co_lines"><code class="xref py method docutils literal">co_lines()</code></a> method is used instead of the
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:codeobject.co_firstlineno"><code class="xref py attribute docutils literal">co_firstlineno</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:attribute:codeobject.co_lnotab"><code class="xref py attribute docutils literal">co_lnotab</code></a>
 attributes of the <a href="../reference/datamodel.html#code-objects">code object</a>.</p>
 </div>
@@ -819,7 +819,7 @@ return a list of these offsets.</p>
 <dl class="py function">
   <dt id="py:function:dis.stack_effect"><code class="sig-name">stack_effect(opcode, oparg=None, *, jump=None)</code></dt>
   <dd><p>Compute the stack effect of <em>opcode</em> with argument <em>oparg</em>.</p>
-<p>If the code has a jump target and <em>jump</em> is <code>True</code>, <a class="reference internal" href="dis.html#py:function:dis.stack_effect"><code class="xref py function docutils literal">stack_effect</code></a>
+<p>If the code has a jump target and <em>jump</em> is <code>True</code>, <a class="reference internal" href="dis.html#py:function:dis.stack_effect"><code class="xref py function docutils literal">stack_effect()</code></a>
 will return the stack effect of jumping.  If <em>jump</em> is <code>False</code>,
 it will return the stack effect of not jumping. And if <em>jump</em> is
 <code>None</code> (default), it will return the maximal stack effect of both cases.</p>
@@ -841,7 +841,7 @@ the <code>opcode</code> does not use it; the <code>oparg</code> in this case is 
 </dl>
 <a id="bytecodes"></a>
 <h2 id="python-bytecode-instructions">Python Bytecode Instructions</h2>
-<p>The <a class="reference internal" href="dis.html#py:function:dis.get_instructions"><code class="xref py function docutils literal">get_instructions</code></a> function and <a class="reference internal" href="dis.html#py:class:dis.Bytecode"><code class="xref py class docutils literal">Bytecode</code></a> class provide
+<p>The <a class="reference internal" href="dis.html#py:function:dis.get_instructions"><code class="xref py function docutils literal">get_instructions()</code></a> function and <a class="reference internal" href="dis.html#py:class:dis.Bytecode"><code class="xref py class docutils literal">Bytecode</code></a> class provide
 details of bytecode instructions as <a class="reference internal" href="dis.html#py:class:dis.Instruction"><code class="xref py class docutils literal">Instruction</code></a> instances:</p>
 <dl class="py class">
   <dt id="py:class:dis.Instruction"><em class="property">class</em> <code class="sig-name">Instruction</code></dt>

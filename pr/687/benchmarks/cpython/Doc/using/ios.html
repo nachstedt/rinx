@@ -219,9 +219,9 @@ be returned on an iPhone or iPad, regardless of whether the app is running on
 the simulator or a physical device.</p>
 <p>Information about the specific runtime environment, including the iOS version,
 device model, and whether the device is a simulator, can be obtained using
-<a class="reference internal" href="../library/platform.html#py:function:platform.ios_ver"><code class="xref py function docutils literal">platform.ios_ver</code></a>. <a class="reference internal" href="../library/platform.html#py:function:platform.system"><code class="xref py function docutils literal">platform.system</code></a> will report <code>iOS</code> or
+<a class="reference internal" href="../library/platform.html#py:function:platform.ios_ver"><code class="xref py function docutils literal">platform.ios_ver()</code></a>. <a class="reference internal" href="../library/platform.html#py:function:platform.system"><code class="xref py function docutils literal">platform.system()</code></a> will report <code>iOS</code> or
 <code>iPadOS</code>, depending on the device.</p>
-<p><a class="reference internal" href="../library/os.html#py:function:os.uname"><code class="xref py function docutils literal">os.uname</code></a> reports kernel-level details; it will report a name of
+<p><a class="reference internal" href="../library/os.html#py:function:os.uname"><code class="xref py function docutils literal">os.uname()</code></a> reports kernel-level details; it will report a name of
 <code>Darwin</code>.</p>
 <h3 id="standard-library-availability"><span class="section-number">7.1.3. </span>Standard library availability</h3>
 <p>The Python standard library has some notable omissions and restrictions on
@@ -422,7 +422,7 @@ as part of the :envvar:`PYTHONPATH` configuration in step 8.</p>
 </li>
 <li><p>If any of the folders that contain third-party packages will contain <code>.pth</code>
 files, you should add that folder as a <em>site directory</em> (using
-<a href="#" class="broken-link"><code class="xref py method docutils literal">site.addsitedir</code></a>), rather than adding to :envvar:`PYTHONPATH` or
+<a href="#" class="broken-link"><code class="xref py method docutils literal">site.addsitedir()</code></a>), rather than adding to :envvar:`PYTHONPATH` or
 <a href="#" class="broken-link"><code class="xref py attribute docutils literal">sys.path</code></a> directly.</p>
 </li>
 </ul>

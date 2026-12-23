@@ -390,7 +390,7 @@
 <hr />
 <p>This module provides mechanisms to use signal handlers in Python.</p>
 <h2 id="general-rules">General rules</h2>
-<p>The <a class="reference internal" href="signal.html#py:function:signal.signal"><code class="xref py function docutils literal">signal.signal</code></a> function allows defining custom handlers to be
+<p>The <a class="reference internal" href="signal.html#py:function:signal.signal"><code class="xref py function docutils literal">signal.signal()</code></a> function allows defining custom handlers to be
 executed when a signal is received.  A small number of default handlers are
 installed: <a class="reference internal" href="signal.html#py:data:signal.SIGPIPE"><code class="xref py data docutils literal">SIGPIPE</code></a> is ignored (so write errors on pipes and sockets
 can be reported as ordinary Python exceptions) and <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">SIGINT</code></a> is
@@ -440,8 +440,8 @@ the synchronization primitives from the <a class="reference internal" href="thre
 (<a class="reference internal" href="signal.html#py:data:signal.SIG_BLOCK"><code class="xref py data docutils literal">SIG_BLOCK</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIG_UNBLOCK"><code class="xref py data docutils literal">SIG_UNBLOCK</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIG_SETMASK"><code class="xref py data docutils literal">SIG_SETMASK</code></a>)
 related constants listed below were turned into
 <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">enums</code></a> (<a class="reference internal" href="signal.html#py:class:signal.Signals"><code class="xref py class docutils literal">Signals</code></a>, <a class="reference internal" href="signal.html#py:class:signal.Handlers"><code class="xref py class docutils literal">Handlers</code></a> and <a class="reference internal" href="signal.html#py:class:signal.Sigmasks"><code class="xref py class docutils literal">Sigmasks</code></a> respectively).
-<a class="reference internal" href="signal.html#py:function:signal.getsignal"><code class="xref py function docutils literal">getsignal</code></a>, <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigpending"><code class="xref py function docutils literal">sigpending</code></a> and
-<a class="reference internal" href="signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait</code></a> functions return human-readable
+<a class="reference internal" href="signal.html#py:function:signal.getsignal"><code class="xref py function docutils literal">getsignal()</code></a>, <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask()</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigpending"><code class="xref py function docutils literal">sigpending()</code></a> and
+<a class="reference internal" href="signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait()</code></a> functions return human-readable
 <a class="reference internal" href="enum.html#py:class:enum.IntEnum"><code class="xref py class docutils literal">enums</code></a> as <a class="reference internal" href="signal.html#py:class:signal.Signals"><code class="xref py class docutils literal">Signals</code></a> objects.</p>
 </div>
 <p>The signal module defines three enums:</p>
@@ -708,7 +708,7 @@ the system are defined by this module.</p>
 <dl class="py data">
   <dt id="py:data:signal.CTRL_C_EVENT"><code class="sig-name">CTRL_C_EVENT</code></dt>
   <dd><p>The signal corresponding to the :kbd:`Ctrl+C` keystroke event. This signal can
-only be used with <a class="reference internal" href="os.html#py:function:os.kill"><code class="xref py function docutils literal">os.kill</code></a>.</p>
+only be used with <a class="reference internal" href="os.html#py:function:os.kill"><code class="xref py function docutils literal">os.kill()</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Windows.</pre>
@@ -721,7 +721,7 @@ only be used with <a class="reference internal" href="os.html#py:function:os.kil
 <dl class="py data">
   <dt id="py:data:signal.CTRL_BREAK_EVENT"><code class="sig-name">CTRL_BREAK_EVENT</code></dt>
   <dd><p>The signal corresponding to the :kbd:`Ctrl+Break` keystroke event. This signal can
-only be used with <a class="reference internal" href="os.html#py:function:os.kill"><code class="xref py function docutils literal">os.kill</code></a>.</p>
+only be used with <a class="reference internal" href="os.html#py:function:os.kill"><code class="xref py function docutils literal">os.kill()</code></a>.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Windows.</pre>
@@ -734,7 +734,7 @@ only be used with <a class="reference internal" href="os.html#py:function:os.kil
 <dl class="py data">
   <dt id="py:data:signal.NSIG"><code class="sig-name">NSIG</code></dt>
   <dd><p>One more than the number of the highest signal number.
-Use <a class="reference internal" href="signal.html#py:function:signal.valid_signals"><code class="xref py function docutils literal">valid_signals</code></a> to get valid signal numbers.</p>
+Use <a class="reference internal" href="signal.html#py:function:signal.valid_signals"><code class="xref py function docutils literal">valid_signals()</code></a> to get valid signal numbers.</p>
 </dd>
 </dl>
 <dl class="py data">
@@ -759,7 +759,7 @@ in user and kernel space. SIGPROF is delivered upon expiration.</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:signal.SIG_BLOCK"><code class="sig-name">SIG_BLOCK</code></dt>
-  <dd><p>A possible value for the <em>how</em> parameter to <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask</code></a>
+  <dd><p>A possible value for the <em>how</em> parameter to <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask()</code></a>
 indicating that signals are to be blocked.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -768,7 +768,7 @@ indicating that signals are to be blocked.</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:signal.SIG_UNBLOCK"><code class="sig-name">SIG_UNBLOCK</code></dt>
-  <dd><p>A possible value for the <em>how</em> parameter to <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask</code></a>
+  <dd><p>A possible value for the <em>how</em> parameter to <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask()</code></a>
 indicating that signals are to be unblocked.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -777,7 +777,7 @@ indicating that signals are to be unblocked.</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:signal.SIG_SETMASK"><code class="sig-name">SIG_SETMASK</code></dt>
-  <dd><p>A possible value for the <em>how</em> parameter to <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask</code></a>
+  <dd><p>A possible value for the <em>how</em> parameter to <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask()</code></a>
 indicating that the signal mask is to be replaced.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -787,9 +787,9 @@ indicating that the signal mask is to be replaced.</p>
 <p>The <a class="reference internal" href="signal.html#py:module:signal" title="signal: Set handlers for asynchronous events."><code class="xref py module docutils literal">signal</code></a> module defines one exception:</p>
 <dl class="py exception">
   <dt id="py:exception:signal.ItimerError"><em class="property">exception</em> <code class="sig-name">ItimerError</code></dt>
-  <dd><p>Raised to signal an error from the underlying <a class="reference internal" href="signal.html#py:function:signal.setitimer"><code class="xref py function docutils literal">setitimer</code></a> or
-<a class="reference internal" href="signal.html#py:function:signal.getitimer"><code class="xref py function docutils literal">getitimer</code></a> implementation. Expect this error if an invalid
-interval timer or a negative time is passed to <a class="reference internal" href="signal.html#py:function:signal.setitimer"><code class="xref py function docutils literal">setitimer</code></a>.
+  <dd><p>Raised to signal an error from the underlying <a class="reference internal" href="signal.html#py:function:signal.setitimer"><code class="xref py function docutils literal">setitimer()</code></a> or
+<a class="reference internal" href="signal.html#py:function:signal.getitimer"><code class="xref py function docutils literal">getitimer()</code></a> implementation. Expect this error if an invalid
+interval timer or a negative time is passed to <a class="reference internal" href="signal.html#py:function:signal.setitimer"><code class="xref py function docutils literal">setitimer()</code></a>.
 This error is a subtype of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -856,8 +856,8 @@ will then be called.  Returns nothing.</p>
 
    See the man page :manpage:`signal(2)` for further information.</pre>
 </div>
-<p>See also <a class="reference internal" href="signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigwaitinfo"><code class="xref py function docutils literal">sigwaitinfo</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigtimedwait"><code class="xref py function docutils literal">sigtimedwait</code></a> and
-<a class="reference internal" href="signal.html#py:function:signal.sigpending"><code class="xref py function docutils literal">sigpending</code></a>.</p>
+<p>See also <a class="reference internal" href="signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait()</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigwaitinfo"><code class="xref py function docutils literal">sigwaitinfo()</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigtimedwait"><code class="xref py function docutils literal">sigtimedwait()</code></a> and
+<a class="reference internal" href="signal.html#py:function:signal.sigpending"><code class="xref py function docutils literal">sigpending()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -893,7 +893,7 @@ interpreter, the Python signal handlers will be <a href="signal.html#signals-and
 thread of the main interpreter</a>.  Therefore, the only point of sending a
 signal to a particular Python thread would be to force a running system call
 to fail with <a class="reference internal" href="exceptions.html#py:exception:InterruptedError"><code class="xref py exception docutils literal">InterruptedError</code></a>.</p>
-<p>Use <a class="reference internal" href="threading.html#py:function:threading.get_ident"><code class="xref py function docutils literal">threading.get_ident</code></a> or the <a class="reference internal" href="threading.html#py:attribute:threading.Thread.ident"><code class="xref py attribute docutils literal">ident</code></a>
+<p>Use <a class="reference internal" href="threading.html#py:function:threading.get_ident"><code class="xref py function docutils literal">threading.get_ident()</code></a> or the <a class="reference internal" href="threading.html#py:attribute:threading.Thread.ident"><code class="xref py attribute docutils literal">ident</code></a>
 attribute of <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">threading.Thread</code></a> objects to get a suitable value
 for <em>thread_id</em>.</p>
 <p>If <em>signalnum</em> is 0, then no signal is sent, but error checking is still
@@ -908,7 +908,7 @@ performed; this can be used to check if the target thread is still running.</p>
 
    See the man page :manpage:`pthread_kill(3)` for further  information.</pre>
 </div>
-<p>See also <a class="reference internal" href="os.html#py:function:os.kill"><code class="xref py function docutils literal">os.kill</code></a>.</p>
+<p>See also <a class="reference internal" href="os.html#py:function:os.kill"><code class="xref py function docutils literal">os.kill()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -933,7 +933,7 @@ argument.</p>
 </li>
 </ul>
 <p><em>mask</em> is a set of signal numbers (e.g. {<a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">signal.SIGINT</code></a>,
-<a class="reference internal" href="signal.html#py:data:signal.SIGTERM"><code class="xref py data docutils literal">signal.SIGTERM</code></a>}). Use <a class="reference internal" href="signal.html#py:function:signal.valid_signals"><code class="xref py function docutils literal">valid_signals</code></a> for a full
+<a class="reference internal" href="signal.html#py:data:signal.SIGTERM"><code class="xref py data docutils literal">signal.SIGTERM</code></a>}). Use <a class="reference internal" href="signal.html#py:function:signal.valid_signals"><code class="xref py function docutils literal">valid_signals()</code></a> for a full
 mask including all signals.</p>
 <p>For example, <code>signal.pthread_sigmask(signal.SIG_BLOCK, [])</code> reads the
 signal mask of the calling thread.</p>
@@ -945,7 +945,7 @@ signal mask of the calling thread.</p>
    See the man page :manpage:`sigprocmask(2)` and
    :manpage:`pthread_sigmask(3)` for further information.</pre>
 </div>
-<p>See also <a class="reference internal" href="signal.html#py:function:signal.pause"><code class="xref py function docutils literal">pause</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigpending"><code class="xref py function docutils literal">sigpending</code></a> and <a class="reference internal" href="signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait</code></a>.</p>
+<p>See also <a class="reference internal" href="signal.html#py:function:signal.pause"><code class="xref py function docutils literal">pause()</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigpending"><code class="xref py function docutils literal">sigpending()</code></a> and <a class="reference internal" href="signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -956,7 +956,7 @@ signal mask of the calling thread.</p>
   <dd><p>Sets given interval timer (one of <a class="reference internal" href="signal.html#py:data:signal.ITIMER_REAL"><code class="xref py data docutils literal">signal.ITIMER_REAL</code></a>,
 <a class="reference internal" href="signal.html#py:data:signal.ITIMER_VIRTUAL"><code class="xref py data docutils literal">signal.ITIMER_VIRTUAL</code></a> or <a class="reference internal" href="signal.html#py:data:signal.ITIMER_PROF"><code class="xref py data docutils literal">signal.ITIMER_PROF</code></a>) specified
 by <em>which</em> to fire after <em>seconds</em> (float is accepted, different from
-<a class="reference internal" href="signal.html#py:function:signal.alarm"><code class="xref py function docutils literal">alarm</code></a>) and after that every <em>interval</em> seconds (if <em>interval</em>
+<a class="reference internal" href="signal.html#py:function:signal.alarm"><code class="xref py function docutils literal">alarm()</code></a>) and after that every <em>interval</em> seconds (if <em>interval</em>
 is non-zero). The interval timer specified by <em>which</em> can be cleared by
 setting <em>seconds</em> to zero.</p>
 <p>When an interval timer fires, a signal is sent to the process.
@@ -1037,9 +1037,9 @@ system calls will be interrupted.  Returns nothing.</p>
 
    See the man page :manpage:`siginterrupt(3)` for further information.</pre>
 </div>
-<p>Note that installing a signal handler with <a class="reference internal" href="signal.html#py:function:signal.signal"><code class="xref py function docutils literal">signal</code></a> will reset the
+<p>Note that installing a signal handler with <a class="reference internal" href="signal.html#py:function:signal.signal"><code class="xref py function docutils literal">signal()</code></a> will reset the
 restart behaviour to interruptible by implicitly calling
-<code class="xref c function docutils literal">siginterrupt</code> with a true <em>flag</em> value for the given signal.</p>
+<code class="xref c function docutils literal">siginterrupt()</code> with a true <em>flag</em> value for the given signal.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -1047,7 +1047,7 @@ restart behaviour to interruptible by implicitly calling
   <dd><p>Set the handler for signal <em>signalnum</em> to the function <em>handler</em>.  <em>handler</em> can
 be a callable Python object taking two arguments (see below), or one of the
 special values <a class="reference internal" href="signal.html#py:data:signal.SIG_IGN"><code class="xref py data docutils literal">signal.SIG_IGN</code></a> or <a class="reference internal" href="signal.html#py:data:signal.SIG_DFL"><code class="xref py data docutils literal">signal.SIG_DFL</code></a>.  The previous
-signal handler will be returned (see the description of <a class="reference internal" href="signal.html#py:function:signal.getsignal"><code class="xref py function docutils literal">getsignal</code></a>
+signal handler will be returned (see the description of <a class="reference internal" href="signal.html#py:function:signal.getsignal"><code class="xref py function docutils literal">getsignal()</code></a>
 above).  (See the Unix man page :manpage:`signal(2)` for further information.)</p>
 <p>When threads are enabled, this function can only be called
 from <a href="signal.html#signals-and-threads">the main thread of the main interpreter</a>;
@@ -1057,7 +1057,7 @@ exception to be raised.</p>
 stack frame (<code>None</code> or a frame object; for a description of frame objects,
 see the <a href="../reference/datamodel.html#frame-objects">description in the type hierarchy</a> or see the
 attribute descriptions in the <a class="reference internal" href="inspect.html#py:module:inspect" title="inspect: Extract information and source code from live objects."><code class="xref py module docutils literal">inspect</code></a> module).</p>
-<p>On Windows, <a class="reference internal" href="signal.html#py:function:signal.signal"><code class="xref py function docutils literal">signal</code></a> can only be called with <a class="reference internal" href="signal.html#py:data:signal.SIGABRT"><code class="xref py data docutils literal">SIGABRT</code></a>,
+<p>On Windows, <a class="reference internal" href="signal.html#py:function:signal.signal"><code class="xref py function docutils literal">signal()</code></a> can only be called with <a class="reference internal" href="signal.html#py:data:signal.SIGABRT"><code class="xref py data docutils literal">SIGABRT</code></a>,
 <a class="reference internal" href="signal.html#py:data:signal.SIGFPE"><code class="xref py data docutils literal">SIGFPE</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIGILL"><code class="xref py data docutils literal">SIGILL</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">SIGINT</code></a>, <a class="reference internal" href="signal.html#py:data:signal.SIGSEGV"><code class="xref py data docutils literal">SIGSEGV</code></a>,
 <a class="reference internal" href="signal.html#py:data:signal.SIGTERM"><code class="xref py data docutils literal">SIGTERM</code></a>, or <a class="reference internal" href="signal.html#py:data:signal.SIGBREAK"><code class="xref py data docutils literal">SIGBREAK</code></a>.
 A <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> will be raised in any other case.
@@ -1077,7 +1077,7 @@ set of the pending signals.</p>
 
    See the man page :manpage:`sigpending(2)` for further information.</pre>
 </div>
-<p>See also <a class="reference internal" href="signal.html#py:function:signal.pause"><code class="xref py function docutils literal">pause</code></a>, <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask</code></a> and <a class="reference internal" href="signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait</code></a>.</p>
+<p>See also <a class="reference internal" href="signal.html#py:function:signal.pause"><code class="xref py function docutils literal">pause()</code></a>, <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask()</code></a> and <a class="reference internal" href="signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -1094,8 +1094,8 @@ signals specified in the signal set <em>sigset</em>.  The function accepts the s
 
    See the man page :manpage:`sigwait(3)` for further information.</pre>
 </div>
-<p>See also <a class="reference internal" href="signal.html#py:function:signal.pause"><code class="xref py function docutils literal">pause</code></a>, <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigpending"><code class="xref py function docutils literal">sigpending</code></a>,
-<a class="reference internal" href="signal.html#py:function:signal.sigwaitinfo"><code class="xref py function docutils literal">sigwaitinfo</code></a> and <a class="reference internal" href="signal.html#py:function:signal.sigtimedwait"><code class="xref py function docutils literal">sigtimedwait</code></a>.</p>
+<p>See also <a class="reference internal" href="signal.html#py:function:signal.pause"><code class="xref py function docutils literal">pause()</code></a>, <a class="reference internal" href="signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask()</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigpending"><code class="xref py function docutils literal">sigpending()</code></a>,
+<a class="reference internal" href="signal.html#py:function:signal.sigwaitinfo"><code class="xref py function docutils literal">sigwaitinfo()</code></a> and <a class="reference internal" href="signal.html#py:function:signal.sigtimedwait"><code class="xref py function docutils literal">sigtimedwait()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -1120,7 +1120,7 @@ handler is not called for the delivered signal. The function raises an
 
    See the man page :manpage:`sigwaitinfo(2)` for further information.</pre>
 </div>
-<p>See also <a class="reference internal" href="signal.html#py:function:signal.pause"><code class="xref py function docutils literal">pause</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait</code></a> and <a class="reference internal" href="signal.html#py:function:signal.sigtimedwait"><code class="xref py function docutils literal">sigtimedwait</code></a>.</p>
+<p>See also <a class="reference internal" href="signal.html#py:function:signal.pause"><code class="xref py function docutils literal">pause()</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait()</code></a> and <a class="reference internal" href="signal.html#py:function:signal.sigtimedwait"><code class="xref py function docutils literal">sigtimedwait()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -1134,7 +1134,7 @@ the rationale).</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:signal.sigtimedwait"><code class="sig-name">sigtimedwait(sigset, timeout)</code></dt>
-  <dd><p>Like <a class="reference internal" href="signal.html#py:function:signal.sigwaitinfo"><code class="xref py function docutils literal">sigwaitinfo</code></a>, but takes an additional <em>timeout</em> argument
+  <dd><p>Like <a class="reference internal" href="signal.html#py:function:signal.sigwaitinfo"><code class="xref py function docutils literal">sigwaitinfo()</code></a>, but takes an additional <em>timeout</em> argument
 specifying a timeout. If <em>timeout</em> is specified as <code>0</code>, a poll is
 performed. Returns <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> if a timeout occurs.</p>
 <div class="directive-error">
@@ -1143,7 +1143,7 @@ performed. Returns <a class="reference internal" href="constants.html#py:data:No
 
    See the man page :manpage:`sigtimedwait(2)` for further information.</pre>
 </div>
-<p>See also <a class="reference internal" href="signal.html#py:function:signal.pause"><code class="xref py function docutils literal">pause</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait</code></a> and <a class="reference internal" href="signal.html#py:function:signal.sigwaitinfo"><code class="xref py function docutils literal">sigwaitinfo</code></a>.</p>
+<p>See also <a class="reference internal" href="signal.html#py:function:signal.pause"><code class="xref py function docutils literal">pause()</code></a>, <a class="reference internal" href="signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait()</code></a> and <a class="reference internal" href="signal.html#py:function:signal.sigwaitinfo"><code class="xref py function docutils literal">sigwaitinfo()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
 </div>
@@ -1157,10 +1157,10 @@ exception (see <span class="target" id="index-1"></span><a class="pep reference 
 </dl>
 <a id="signal-example"></a>
 <h2 id="examples">Examples</h2>
-<p>Here is a minimal example program. It uses the <a class="reference internal" href="signal.html#py:function:signal.alarm"><code class="xref py function docutils literal">alarm</code></a> function to limit
+<p>Here is a minimal example program. It uses the <a class="reference internal" href="signal.html#py:function:signal.alarm"><code class="xref py function docutils literal">alarm()</code></a> function to limit
 the time spent waiting to open a file; this is useful if the file is for a
 serial device that may not be turned on, which would normally cause the
-<a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open</code></a> to hang indefinitely.  The solution is to set a 5-second alarm
+<a class="reference internal" href="os.html#py:function:os.open"><code class="xref py function docutils literal">os.open()</code></a> to hang indefinitely.  The solution is to set a 5-second alarm
 before opening the file; if the operation takes too long, the alarm signal will
 be sent, and the handler raises an exception.</p>
 <div class="highlight hl-code"><pre>
@@ -1171,13 +1171,11 @@ be sent, and the handler raises an exception.</p>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-single hl-python">Signal handler called with signal </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">signame</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python"> (</span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">signum</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-single hl-python">)<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-keyword hl-control hl-flow hl-raise hl-python">raise</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-exception hl-python">OSError</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Couldn&#39;t open device!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Set the signal handler and a 5-second alarm
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Set the signal handler and a 5-second alarm</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">signal</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">signal</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">signal</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">SIGALRM</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">handler</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">signal</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">alarm</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> This open() may hang indefinitely
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> This open() may hang indefinitely</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fd</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/dev/ttyS0<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">O_RDWR</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">signal</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">alarm</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>          <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Disable the alarm</span></span></pre></div>
@@ -1193,24 +1191,18 @@ case, wrap your entry point to catch this exception as follows:</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> simulate large output (your code replaces this loop)
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> simulate large output (your code replaces this loop)</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">x</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">range</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10000</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">y<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> flush output here to force SIGPIPE to be triggered
-</span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> while inside this try block.
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> flush output here to force SIGPIPE to be triggered</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> while inside this try block.</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">stdout</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">flush</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-catch hl-python"><span class="hl-keyword hl-control hl-exception hl-catch hl-python">except</span> <span class="hl-support hl-type hl-exception hl-python">BrokenPipeError</span><span class="hl-punctuation hl-section hl-block hl-exception hl-catch hl-python">:</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Python flushes standard streams on exit; redirect remaining output
-</span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> to devnull to avoid another BrokenPipeError at shutdown
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Python flushes standard streams on exit; redirect remaining output</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> to devnull to avoid another BrokenPipeError at shutdown</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">devnull</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">devnull</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">O_WRONLY</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">dup2</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">devnull</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">stdout</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fileno</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">exit</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Python exits with error code 1 on EPIPE
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">exit</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Python exits with error code 1 on EPIPE</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__name__</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">==</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">__main__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -1234,14 +1226,11 @@ a signal handler) may on rare occasions put the program in an unexpected state.<
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">lock</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">threading</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Lock</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__enter__</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> If KeyboardInterrupt occurs here, everything is fine
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> If KeyboardInterrupt occurs here, everything is fine</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">lock</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">acquire</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> If KeyboardInterrupt occurs here, __exit__ will not be called
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> If KeyboardInterrupt occurs here, __exit__ will not be called</span></span>
 <span class="hl-source hl-python">        <span class="hl-constant hl-language hl-python">...</span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> KeyboardInterrupt could occur just before the function returns
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> KeyboardInterrupt could occur just before the function returns</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__exit__</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">exc_type</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">exc_val</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">exc_tb</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-constant hl-language hl-python">...</span></span>

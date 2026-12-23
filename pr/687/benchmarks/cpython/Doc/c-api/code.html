@@ -332,9 +332,9 @@ signature changes again.</p>
 <dl class="c function">
   <dt id="c:function:PyUnstable_Code_New"><code class="sig-name">PyCodeObject* PyUnstable_Code_New(int argcount, int kwonlyargcount, int nlocals, int stacksize, int flags, PyObject *code, PyObject *consts, PyObject *names, PyObject *varnames, PyObject *freevars, PyObject *cellvars, PyObject *filename, PyObject *name, PyObject *qualname, int firstlineno, PyObject *linetable, PyObject *exceptiontable)</code></dt>
   <dd><p>Return a new code object.  If you need a dummy code object to create a frame,
-use <a class="reference internal" href="code.html#c:function:PyCode_NewEmpty"><code class="xref c function docutils literal">PyCode_NewEmpty</code></a> instead.</p>
+use <a class="reference internal" href="code.html#c:function:PyCode_NewEmpty"><code class="xref c function docutils literal">PyCode_NewEmpty()</code></a> instead.</p>
 <p>Since the definition of the bytecode changes often, calling
-<a class="reference internal" href="code.html#c:function:PyUnstable_Code_New"><code class="xref c function docutils literal">PyUnstable_Code_New</code></a> directly can bind you to a precise Python version.</p>
+<a class="reference internal" href="code.html#c:function:PyUnstable_Code_New"><code class="xref c function docutils literal">PyUnstable_Code_New()</code></a> directly can bind you to a precise Python version.</p>
 <p>The many arguments of this function are inter-dependent in complex
 ways, meaning that subtle changes to values are likely to result in incorrect
 execution or VM crashes. Use this function only with extreme care.</p>
@@ -353,7 +353,7 @@ signature changes again.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyUnstable_Code_NewWithPosOnlyArgs"><code class="sig-name">PyCodeObject* PyUnstable_Code_NewWithPosOnlyArgs(int argcount, int posonlyargcount, int kwonlyargcount, int nlocals, int stacksize, int flags, PyObject *code, PyObject *consts, PyObject *names, PyObject *varnames, PyObject *freevars, PyObject *cellvars, PyObject *filename, PyObject *name, PyObject *qualname, int firstlineno, PyObject *linetable, PyObject *exceptiontable)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="code.html#c:function:PyUnstable_Code_New"><code class="xref c function docutils literal">PyUnstable_Code_New</code></a>, but with an extra “posonlyargcount” for positional-only arguments.
+  <dd><p>Similar to <a class="reference internal" href="code.html#c:function:PyUnstable_Code_New"><code class="xref c function docutils literal">PyUnstable_Code_New()</code></a>, but with an extra “posonlyargcount” for positional-only arguments.
 The same caveats that apply to <code>PyUnstable_Code_New</code> also apply to this function.</p>
 <span id="index-2"></span>
 <div class="versionadded">
@@ -382,7 +382,7 @@ object will raise an <code>Exception</code> if executed.</p>
 <dl class="c function">
   <dt id="c:function:PyCode_Addr2Line"><code class="sig-name">int PyCode_Addr2Line(PyCodeObject *co, int byte_offset)</code></dt>
   <dd><p>Return the line number of the instruction that occurs on or before <code>byte_offset</code> and ends after it.
-If you just need the line number of a frame, use <a class="reference internal" href="frame.html#c:function:PyFrame_GetLineNumber"><code class="xref c function docutils literal">PyFrame_GetLineNumber</code></a> instead.</p>
+If you just need the line number of a frame, use <a class="reference internal" href="frame.html#c:function:PyFrame_GetLineNumber"><code class="xref c function docutils literal">PyFrame_GetLineNumber()</code></a> instead.</p>
 <p>For efficiently iterating over the line numbers in a code object, use <span class="target" id="index-6"></span><a class="pep reference external" href="https://peps.python.org/pep-0626/#out-of-process-debuggers-and-profilers"><strong>the API described in PEP 626</strong></a>.</p>
 </dd>
 </dl>
@@ -447,7 +447,7 @@ and an exception is raised.</p>
 <dl class="c function">
   <dt id="c:function:PyCode_AddWatcher"><code class="sig-name">int PyCode_AddWatcher(PyCode_WatchCallback callback)</code></dt>
   <dd><p>Register <em>callback</em> as a code object watcher for the current interpreter.
-Return an ID which may be passed to <a class="reference internal" href="code.html#c:function:PyCode_ClearWatcher"><code class="xref c function docutils literal">PyCode_ClearWatcher</code></a>.
+Return an ID which may be passed to <a class="reference internal" href="code.html#c:function:PyCode_ClearWatcher"><code class="xref c function docutils literal">PyCode_ClearWatcher()</code></a>.
 In case of error (e.g. no more watcher IDs available),
 return <code>-1</code> and set an exception.</p>
 <div class="versionadded">
@@ -458,7 +458,7 @@ return <code>-1</code> and set an exception.</p>
 <dl class="c function">
   <dt id="c:function:PyCode_ClearWatcher"><code class="sig-name">int PyCode_ClearWatcher(int watcher_id)</code></dt>
   <dd><p>Clear watcher identified by <em>watcher_id</em> previously returned from
-<a class="reference internal" href="code.html#c:function:PyCode_AddWatcher"><code class="xref c function docutils literal">PyCode_AddWatcher</code></a> for the current interpreter.
+<a class="reference internal" href="code.html#c:function:PyCode_AddWatcher"><code class="xref c function docutils literal">PyCode_AddWatcher()</code></a> for the current interpreter.
 Return <code>0</code> on success, or <code>-1</code> and set an exception on error
 (e.g. if the given <em>watcher_id</em> was never registered.)</p>
 <div class="versionadded">
@@ -494,7 +494,7 @@ changes in these details may result in differences observable by watchers
 (including whether a callback is invoked or not), it does not change
 the semantics of the Python code being executed.</p>
 <p>If the callback sets an exception, it must return <code>-1</code>; this exception will
-be printed as an unraisable exception using <a class="reference internal" href="exceptions.html#c:function:PyErr_WriteUnraisable"><code class="xref c function docutils literal">PyErr_WriteUnraisable</code></a>.
+be printed as an unraisable exception using <a class="reference internal" href="exceptions.html#c:function:PyErr_WriteUnraisable"><code class="xref c function docutils literal">PyErr_WriteUnraisable()</code></a>.
 Otherwise it should return <code>0</code>.</p>
 <p>There may already be a pending exception set on entry to the callback. In
 this case, the callback should return <code>0</code> with the same exception still
@@ -521,8 +521,8 @@ code object.</p>
 <h1 id="code-object-flags">Code Object Flags</h1>
 <p>Code objects contain a bit-field of flags, which can be retrieved as the
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:codeobject.co_flags"><code class="xref py attribute docutils literal">co_flags</code></a> Python attribute (for example using
-<a class="reference internal" href="object.html#c:function:PyObject_GetAttrString"><code class="xref c function docutils literal">PyObject_GetAttrString</code></a>), and set using a <em>flags</em> argument to
-<a class="reference internal" href="code.html#c:function:PyUnstable_Code_New"><code class="xref c function docutils literal">PyUnstable_Code_New</code></a> and similar functions.</p>
+<a class="reference internal" href="object.html#c:function:PyObject_GetAttrString"><code class="xref c function docutils literal">PyObject_GetAttrString()</code></a>), and set using a <em>flags</em> argument to
+<a class="reference internal" href="code.html#c:function:PyUnstable_Code_New"><code class="xref c function docutils literal">PyUnstable_Code_New()</code></a> and similar functions.</p>
 <p>Flags whose names start with <code>CO_FUTURE_</code> correspond to features normally
 selectable by <a href="../reference/simple_stmts.html#future">future statements</a>. These flags can be used in
 <a class="reference internal" href="veryhigh.html#c:member:PyCompilerFlags.cf_flags"><code class="xref c member docutils literal">PyCompilerFlags.cf_flags</code></a>.
@@ -719,7 +719,7 @@ with <code>PyCode_GetExtra</code> and <code>PyCode_SetExtra</code> to manipulate
 data on individual code objects.</p>
 <p>If <em>free</em> is not <code>NULL</code>: when a code object is deallocated,
 <em>free</em> will be called on non-<code>NULL</code> data stored under the new index.
-Use <a class="reference internal" href="refcounting.html#c:function:Py_DecRef"><code class="xref c function docutils literal">Py_DecRef</code></a> when storing <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a>.</p>
+Use <a class="reference internal" href="refcounting.html#c:function:Py_DecRef"><code class="xref c function docutils literal">Py_DecRef()</code></a> when storing <a class="reference internal" href="structures.html#c:type:PyObject"><code class="xref c type docutils literal">PyObject</code></a>.</p>
 <span id="index-3"></span>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>

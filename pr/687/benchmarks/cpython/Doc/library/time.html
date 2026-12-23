@@ -419,7 +419,7 @@ library; for 32-bit systems, it is typically in 2038.</p>
 </ul>
 <span id="index-3"></span>
 <ul>
-<li><p>Function <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime</code></a> can parse 2-digit years when given <code>%y</code> format
+<li><p>Function <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime()</code></a> can parse 2-digit years when given <code>%y</code> format
 code. When 2-digit years are parsed, they are converted according to the POSIX
 and ISO C standards: values 69–99 are mapped to 1969–1999, and values 0–68
 are mapped to 2000–2068.</p>
@@ -445,17 +445,17 @@ source of True Wisdom in this respect.</p>
 the units in which their value or argument is expressed. E.g. on most Unix
 systems, the clock “ticks” only 50 or 100 times a second.</p>
 </li>
-<li><p>On the other hand, the precision of <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a> and <a class="reference internal" href="time.html#py:function:time.sleep"><code class="xref py function docutils literal">sleep</code></a> is better
+<li><p>On the other hand, the precision of <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time()</code></a> and <a class="reference internal" href="time.html#py:function:time.sleep"><code class="xref py function docutils literal">sleep()</code></a> is better
 than their Unix equivalents: times are expressed as floating-point numbers,
-<a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a> returns the most accurate time available (using Unix
-<code class="xref c function docutils literal">gettimeofday</code> where available), and <a class="reference internal" href="time.html#py:function:time.sleep"><code class="xref py function docutils literal">sleep</code></a> will accept a time
-with a nonzero fraction (Unix <code class="xref c function docutils literal">select</code> is used to implement this, where
+<a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time()</code></a> returns the most accurate time available (using Unix
+<code class="xref c function docutils literal">gettimeofday()</code> where available), and <a class="reference internal" href="time.html#py:function:time.sleep"><code class="xref py function docutils literal">sleep()</code></a> will accept a time
+with a nonzero fraction (Unix <code class="xref c function docutils literal">select()</code> is used to implement this, where
 available).</p>
 </li>
-<li><p>The time value as returned by <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime</code></a>, <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a>, and
-<a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime</code></a>, and accepted by <a class="reference internal" href="time.html#py:function:time.asctime"><code class="xref py function docutils literal">asctime</code></a>, <a class="reference internal" href="time.html#py:function:time.mktime"><code class="xref py function docutils literal">mktime</code></a> and
-<a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">strftime</code></a>, is a sequence of 9 integers.  The return values of
-<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime</code></a>, <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a>, and <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime</code></a> also offer attribute
+<li><p>The time value as returned by <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime()</code></a>, <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a>, and
+<a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime()</code></a>, and accepted by <a class="reference internal" href="time.html#py:function:time.asctime"><code class="xref py function docutils literal">asctime()</code></a>, <a class="reference internal" href="time.html#py:function:time.mktime"><code class="xref py function docutils literal">mktime()</code></a> and
+<a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">strftime()</code></a>, is a sequence of 9 integers.  The return values of
+<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime()</code></a>, <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a>, and <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime()</code></a> also offer attribute
 names for individual fields.</p>
 <p>See <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> for a description of these objects.</p>
 <div class="versionchanged">
@@ -491,7 +491,7 @@ are now available on all platforms.</p>
 <td><p><a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> in
 UTC</p>
 </td>
-<td><p><a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime</code></a></p>
+<td><p><a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -500,7 +500,7 @@ UTC</p>
 <td><p><a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> in
 local time</p>
 </td>
-<td><p><a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a></p>
+<td><p><a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -509,7 +509,7 @@ UTC</p>
 </td>
 <td><p>seconds since the epoch</p>
 </td>
-<td><p><a class="reference internal" href="calendar.html#py:function:calendar.timegm"><code class="xref py function docutils literal">calendar.timegm</code></a></p>
+<td><p><a class="reference internal" href="calendar.html#py:function:calendar.timegm"><code class="xref py function docutils literal">calendar.timegm()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -518,7 +518,7 @@ local time</p>
 </td>
 <td><p>seconds since the epoch</p>
 </td>
-<td><p><a class="reference internal" href="time.html#py:function:time.mktime"><code class="xref py function docutils literal">mktime</code></a></p>
+<td><p><a class="reference internal" href="time.html#py:function:time.mktime"><code class="xref py function docutils literal">mktime()</code></a></p>
 </td>
 </tr>
 </tbody>
@@ -530,15 +530,15 @@ local time</p>
 <dl class="py function">
   <dt id="py:function:time.asctime"><code class="sig-name">asctime([t])</code></dt>
   <dd><p>Convert a tuple or <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> representing a time as returned by
-<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime</code></a> or <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a> to a string of the following
+<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime()</code></a> or <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a> to a string of the following
 form: <code>'Sun Jun 20 23:21:05 1993'</code>. The day field is two characters long
 and is space padded if the day is a single digit,
 e.g.: <code>'Wed Jun  9 04:26:40 1993'</code>.</p>
-<p>If <em>t</em> is not provided, the current time as returned by <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a>
-is used. Locale information is not used by <a class="reference internal" href="time.html#py:function:time.asctime"><code class="xref py function docutils literal">asctime</code></a>.</p>
+<p>If <em>t</em> is not provided, the current time as returned by <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a>
+is used. Locale information is not used by <a class="reference internal" href="time.html#py:function:time.asctime"><code class="xref py function docutils literal">asctime()</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Unlike the C function of the same name, <a class="reference internal" href="time.html#py:function:time.asctime"><code class="xref py function docutils literal">asctime</code></a> does not add a
+<p>Unlike the C function of the same name, <a class="reference internal" href="time.html#py:function:time.asctime"><code class="xref py function docutils literal">asctime()</code></a> does not add a
 trailing newline.</p>
 </div>
 </dd>
@@ -546,7 +546,7 @@ trailing newline.</p>
 <dl class="py function">
   <dt id="py:function:time.pthread_getcpuclockid"><code class="sig-name">pthread_getcpuclockid(thread_id)</code></dt>
   <dd><p>Return the <em>clk_id</em> of the thread-specific CPU-time clock for the specified <em>thread_id</em>.</p>
-<p>Use <a class="reference internal" href="threading.html#py:function:threading.get_ident"><code class="xref py function docutils literal">threading.get_ident</code></a> or the <a class="reference internal" href="threading.html#py:attribute:threading.Thread.ident"><code class="xref py attribute docutils literal">ident</code></a>
+<p>Use <a class="reference internal" href="threading.html#py:function:threading.get_ident"><code class="xref py function docutils literal">threading.get_ident()</code></a> or the <a class="reference internal" href="threading.html#py:attribute:threading.Thread.ident"><code class="xref py attribute docutils literal">ident</code></a>
 attribute of <a class="reference internal" href="threading.html#py:class:threading.Thread"><code class="xref py class docutils literal">threading.Thread</code></a> objects to get a suitable value
 for <em>thread_id</em>.</p>
 <div class="admonition warning">
@@ -583,7 +583,7 @@ undefined behavior, such as segmentation fault.</p>
   <dt id="py:function:time.clock_gettime"><code class="sig-name">clock_gettime(clk_id) -&gt; float</code></dt>
   <dd><p>Return the time of the specified clock <em>clk_id</em>.  Refer to
 <a href="time.html#time-clock-id-constants">Clock ID Constants</a> for a list of accepted values for <em>clk_id</em>.</p>
-<p>Use <a class="reference internal" href="time.html#py:function:time.clock_gettime_ns"><code class="xref py function docutils literal">clock_gettime_ns</code></a> to avoid the precision loss caused by the
+<p>Use <a class="reference internal" href="time.html#py:function:time.clock_gettime_ns"><code class="xref py function docutils literal">clock_gettime_ns()</code></a> to avoid the precision loss caused by the
 <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> type.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -596,7 +596,7 @@ undefined behavior, such as segmentation fault.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:time.clock_gettime_ns"><code class="sig-name">clock_gettime_ns(clk_id) -&gt; int</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.clock_gettime"><code class="xref py function docutils literal">clock_gettime</code></a> but return time as nanoseconds.</p>
+  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.clock_gettime"><code class="xref py function docutils literal">clock_gettime()</code></a> but return time as nanoseconds.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Unix.</pre>
@@ -610,7 +610,7 @@ undefined behavior, such as segmentation fault.</p>
   <dt id="py:function:time.clock_settime"><code class="sig-name">clock_settime(clk_id, time: float)</code></dt>
   <dd><p>Set the time of the specified clock <em>clk_id</em>.  Currently,
 <a class="reference internal" href="time.html#py:data:time.CLOCK_REALTIME"><code class="xref py data docutils literal">CLOCK_REALTIME</code></a> is the only accepted value for <em>clk_id</em>.</p>
-<p>Use <a class="reference internal" href="time.html#py:function:time.clock_settime_ns"><code class="xref py function docutils literal">clock_settime_ns</code></a> to avoid the precision loss caused by the
+<p>Use <a class="reference internal" href="time.html#py:function:time.clock_settime_ns"><code class="xref py function docutils literal">clock_settime_ns()</code></a> to avoid the precision loss caused by the
 <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> type.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -623,7 +623,7 @@ undefined behavior, such as segmentation fault.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:time.clock_settime_ns"><code class="sig-name">clock_settime_ns(clk_id, time: int)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.clock_settime"><code class="xref py function docutils literal">clock_settime</code></a> but set time with nanoseconds.</p>
+  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.clock_settime"><code class="xref py function docutils literal">clock_settime()</code></a> but set time with nanoseconds.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
 <pre class="directive-error-source">.. availability:: Unix, not Android, not iOS.</pre>
@@ -640,9 +640,9 @@ undefined behavior, such as segmentation fault.</p>
 is two characters long and is space padded if the day is a single digit,
 e.g.: <code>'Wed Jun  9 04:26:40 1993'</code>.</p>
 <p>If <em>secs</em> is not provided or <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the current time as
-returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a> is used. <code>ctime(secs)</code> is equivalent to
+returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time()</code></a> is used. <code>ctime(secs)</code> is equivalent to
 <code>asctime(localtime(secs))</code>. Locale information is not used by
-<a class="reference internal" href="time.html#py:function:time.ctime"><code class="xref py function docutils literal">ctime</code></a>.</p>
+<a class="reference internal" href="time.html#py:function:time.ctime"><code class="xref py function docutils literal">ctime()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -651,15 +651,15 @@ returned by <a class="reference internal" href="time.html#py:function:time.time"
 Supported clock names and the corresponding functions to read their value
 are:</p>
 <ul>
-<li><p><code>'monotonic'</code>: <a class="reference internal" href="time.html#py:function:time.monotonic"><code class="xref py function docutils literal">time.monotonic</code></a></p>
+<li><p><code>'monotonic'</code>: <a class="reference internal" href="time.html#py:function:time.monotonic"><code class="xref py function docutils literal">time.monotonic()</code></a></p>
 </li>
-<li><p><code>'perf_counter'</code>: <a class="reference internal" href="time.html#py:function:time.perf_counter"><code class="xref py function docutils literal">time.perf_counter</code></a></p>
+<li><p><code>'perf_counter'</code>: <a class="reference internal" href="time.html#py:function:time.perf_counter"><code class="xref py function docutils literal">time.perf_counter()</code></a></p>
 </li>
-<li><p><code>'process_time'</code>: <a class="reference internal" href="time.html#py:function:time.process_time"><code class="xref py function docutils literal">time.process_time</code></a></p>
+<li><p><code>'process_time'</code>: <a class="reference internal" href="time.html#py:function:time.process_time"><code class="xref py function docutils literal">time.process_time()</code></a></p>
 </li>
-<li><p><code>'thread_time'</code>: <a class="reference internal" href="time.html#py:function:time.thread_time"><code class="xref py function docutils literal">time.thread_time</code></a></p>
+<li><p><code>'thread_time'</code>: <a class="reference internal" href="time.html#py:function:time.thread_time"><code class="xref py function docutils literal">time.thread_time()</code></a></p>
 </li>
-<li><p><code>'time'</code>: <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time.time</code></a></p>
+<li><p><code>'time'</code>: <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time.time()</code></a></p>
 </li>
 </ul>
 <p>The result has the following attributes:</p>
@@ -685,30 +685,30 @@ the clock value.  Refer to <a href="time.html#time-clock-id-constants">Clock ID 
   <dt id="py:function:time.gmtime"><code class="sig-name">gmtime([secs])</code></dt>
   <dd><p>Convert a time expressed in seconds since the <a href="#epoch">epoch</a> to a <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> in
 UTC in which the dst flag is always zero.  If <em>secs</em> is not provided or
-<a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the current time as returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a> is used.  Fractions
+<a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the current time as returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time()</code></a> is used.  Fractions
 of a second are ignored.  See above for a description of the
-<a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> object. See <a class="reference internal" href="calendar.html#py:function:calendar.timegm"><code class="xref py function docutils literal">calendar.timegm</code></a> for the inverse of this
+<a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> object. See <a class="reference internal" href="calendar.html#py:function:calendar.timegm"><code class="xref py function docutils literal">calendar.timegm()</code></a> for the inverse of this
 function.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:time.localtime"><code class="sig-name">localtime([secs])</code></dt>
-  <dd><p>Like <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime</code></a> but converts to local time.  If <em>secs</em> is not provided or
-<a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the current time as returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a> is used.  The dst
+  <dd><p>Like <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime()</code></a> but converts to local time.  If <em>secs</em> is not provided or
+<a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the current time as returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time()</code></a> is used.  The dst
 flag is set to <code>1</code> when DST applies to the given time.</p>
-<p><a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a> may raise <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>, if the timestamp is
-outside the range of values supported by the platform C <a href="#" class="broken-link"><code class="xref c function docutils literal">localtime</code></a>
-or <a href="#" class="broken-link"><code class="xref c function docutils literal">gmtime</code></a> functions, and <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> on <a href="#" class="broken-link"><code class="xref c function docutils literal">localtime</code></a> or
-<a href="#" class="broken-link"><code class="xref c function docutils literal">gmtime</code></a> failure. It’s common for this to be restricted to years
+<p><a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a> may raise <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>, if the timestamp is
+outside the range of values supported by the platform C <a href="#" class="broken-link"><code class="xref c function docutils literal">localtime()</code></a>
+or <a href="#" class="broken-link"><code class="xref c function docutils literal">gmtime()</code></a> functions, and <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> on <a href="#" class="broken-link"><code class="xref c function docutils literal">localtime()</code></a> or
+<a href="#" class="broken-link"><code class="xref c function docutils literal">gmtime()</code></a> failure. It’s common for this to be restricted to years
 between 1970 and 2038.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:time.mktime"><code class="sig-name">mktime(t)</code></dt>
-  <dd><p>This is the inverse function of <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a>.  Its argument is the
+  <dd><p>This is the inverse function of <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a>.  Its argument is the
 <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> or full 9-tuple (since the dst flag is needed; use <code>-1</code>
 as the dst flag if it is unknown) which expresses the time in <em>local</em> time, not
-UTC.  It returns a floating-point number, for compatibility with <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a>.
+UTC.  It returns a floating-point number, for compatibility with <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time()</code></a>.
 If the input value cannot be represented as a valid time, either
 <a class="reference internal" href="exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> or <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> will be raised (which depends on
 whether the invalid value is caught by Python or the underlying C libraries).
@@ -735,7 +735,7 @@ difference between the results of two calls is valid.</p>
 <li><p>Otherwise, call <code>clock_gettime(CLOCK_MONOTONIC)</code>.</p>
 </li>
 </ul>
-<p>Use <a class="reference internal" href="time.html#py:function:time.monotonic_ns"><code class="xref py function docutils literal">monotonic_ns</code></a> to avoid the precision loss caused by the
+<p>Use <a class="reference internal" href="time.html#py:function:time.monotonic_ns"><code class="xref py function docutils literal">monotonic_ns()</code></a> to avoid the precision loss caused by the
 <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> type.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -753,7 +753,7 @@ all processes.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:time.monotonic_ns"><code class="sig-name">monotonic_ns() -&gt; int</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.monotonic"><code class="xref py function docutils literal">monotonic</code></a>, but return time as nanoseconds.</p>
+  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.monotonic"><code class="xref py function docutils literal">monotonic()</code></a>, but return time as nanoseconds.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
 </div>
@@ -775,7 +775,7 @@ the results of two calls is valid.</p>
    On CPython, use the same clock as :func:`time.monotonic` and is a
    monotonic clock, i.e. a clock that cannot go backwards.</pre>
 </div>
-<p>Use <a class="reference internal" href="time.html#py:function:time.perf_counter_ns"><code class="xref py function docutils literal">perf_counter_ns</code></a> to avoid the precision loss caused by the
+<p>Use <a class="reference internal" href="time.html#py:function:time.perf_counter_ns"><code class="xref py function docutils literal">perf_counter_ns()</code></a> to avoid the precision loss caused by the
 <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> type.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -786,13 +786,13 @@ the results of two calls is valid.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Use the same clock as <a class="reference internal" href="time.html#py:function:time.monotonic"><code class="xref py function docutils literal">time.monotonic</code></a>.</p>
+<p>Use the same clock as <a class="reference internal" href="time.html#py:function:time.monotonic"><code class="xref py function docutils literal">time.monotonic()</code></a>.</p>
 </div>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:time.perf_counter_ns"><code class="sig-name">perf_counter_ns() -&gt; int</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.perf_counter"><code class="xref py function docutils literal">perf_counter</code></a>, but return time as nanoseconds.</p>
+  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.perf_counter"><code class="xref py function docutils literal">perf_counter()</code></a>, but return time as nanoseconds.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
 </div>
@@ -806,7 +806,7 @@ CPU time of the current process.  It does not include time elapsed during
 sleep.  It is process-wide by definition.  The reference point of the
 returned value is undefined, so that only the difference between the results
 of two calls is valid.</p>
-<p>Use <a class="reference internal" href="time.html#py:function:time.process_time_ns"><code class="xref py function docutils literal">process_time_ns</code></a> to avoid the precision loss caused by the
+<p>Use <a class="reference internal" href="time.html#py:function:time.process_time_ns"><code class="xref py function docutils literal">process_time_ns()</code></a> to avoid the precision loss caused by the
 <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> type.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -815,7 +815,7 @@ of two calls is valid.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:time.process_time_ns"><code class="sig-name">process_time_ns() -&gt; int</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.process_time"><code class="xref py function docutils literal">process_time</code></a> but return time as nanoseconds.</p>
+  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.process_time"><code class="xref py function docutils literal">process_time()</code></a> but return time as nanoseconds.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
 </div>
@@ -856,7 +856,7 @@ which provides resolution of 100 nanoseconds. If <em>secs</em> is zero, <code>Sl
   <p class="admonition-title">Note</p>
 <p>To emulate a “no-op”, use :keyword:`pass` instead of <code>time.sleep(0)</code>.</p>
 <p>To voluntarily relinquish the CPU, specify a real-time <a href="os.html#os-scheduling-policy">scheduling
-policy</a> and use <a class="reference internal" href="os.html#py:function:os.sched_yield"><code class="xref py function docutils literal">os.sched_yield</code></a> instead.</p>
+policy</a> and use <a class="reference internal" href="os.html#py:function:os.sched_yield"><code class="xref py function docutils literal">os.sched_yield()</code></a> instead.</p>
 </div>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -883,15 +883,15 @@ used if available. On Windows, a waitable timer is now used.</p>
 <dl class="py function">
   <dt id="py:function:time.strftime"><code class="sig-name">strftime(format[, t])</code></dt>
   <dd><p>Convert a tuple or <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> representing a time as returned by
-<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime</code></a> or <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a> to a string as specified by the <em>format</em>
+<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime()</code></a> or <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a> to a string as specified by the <em>format</em>
 argument.  If <em>t</em> is not provided, the current time as returned by
-<a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a> is used.  <em>format</em> must be a string.  <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is
+<a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a> is used.  <em>format</em> must be a string.  <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is
 raised if any field in <em>t</em> is outside of the allowed range.</p>
 <p>0 is a legal argument for any position in the time tuple; if it is normally
 illegal the value is forced to a correct one.</p>
 <p>The following directives can be embedded in the <em>format</em> string. They are shown
 without the optional field width and precision specification, and are replaced
-by the indicated characters in the <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">strftime</code></a> result:</p>
+by the indicated characters in the <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">strftime()</code></a> result:</p>
 <table>
 <thead>
 <tr>
@@ -1128,12 +1128,12 @@ year. Weeks start on Monday.</p>
 </table>
 <p>Notes:</p>
 <ol class="arabic parens" style="counter-reset: rsl 0">
-<li><p>The <code>%f</code> format directive only applies to <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime</code></a>,
-not to <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">strftime</code></a>. However, see also <a class="reference internal" href="datetime.html#py:method:datetime.datetime.strptime"><code class="xref py method docutils literal">datetime.datetime.strptime</code></a> and
-<a class="reference internal" href="datetime.html#py:method:datetime.datetime.strftime"><code class="xref py method docutils literal">datetime.datetime.strftime</code></a> where the <code>%f</code> format directive
+<li><p>The <code>%f</code> format directive only applies to <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime()</code></a>,
+not to <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">strftime()</code></a>. However, see also <a class="reference internal" href="datetime.html#py:method:datetime.datetime.strptime"><code class="xref py method docutils literal">datetime.datetime.strptime()</code></a> and
+<a class="reference internal" href="datetime.html#py:method:datetime.datetime.strftime"><code class="xref py method docutils literal">datetime.datetime.strftime()</code></a> where the <code>%f</code> format directive
 <a href="datetime.html#format-codes">applies to microseconds</a>.</p>
 </li>
-<li><p>When used with the <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime</code></a> function, the <code>%p</code> directive only affects
+<li><p>When used with the <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime()</code></a> function, the <code>%p</code> directive only affects
 the output hour field if the <code>%I</code> directive is used to parse the hour.</p>
 </li>
 </ol>
@@ -1143,7 +1143,7 @@ the output hour field if the <code>%I</code> directive is used to parse the hour
 timestamps representing <a href="https://en.wikipedia.org/wiki/Leap_second">leap seconds</a> and value <code>61</code> is supported
 for historical reasons.</p>
 </li>
-<li><p>When used with the <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime</code></a> function, <code>%U</code> and <code>%W</code> are only used in
+<li><p>When used with the <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime()</code></a> function, <code>%U</code> and <code>%W</code> are only used in
 calculations when the day of the week and the year are specified.</p>
 </li>
 </ol>
@@ -1167,11 +1167,11 @@ it is 3.</p>
 <dl class="py function">
   <dt id="py:function:time.strptime"><code class="sig-name">strptime(string[, format])</code></dt>
   <dd><p>Parse a string representing a time according to a format.  The return value
-is a <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> as returned by <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime</code></a> or
-<a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a>.</p>
+is a <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> as returned by <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime()</code></a> or
+<a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a>.</p>
 <p>The <em>format</em> parameter uses the same directives as those used by
-<a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">strftime</code></a>; it defaults to <code>"%a %b %d %H:%M:%S %Y"</code> which matches the
-formatting returned by <a class="reference internal" href="time.html#py:function:time.ctime"><code class="xref py function docutils literal">ctime</code></a>. If <em>string</em> cannot be parsed according
+<a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">strftime()</code></a>; it defaults to <code>"%a %b %d %H:%M:%S %Y"</code> which matches the
+formatting returned by <a class="reference internal" href="time.html#py:function:time.ctime"><code class="xref py function docutils literal">ctime()</code></a>. If <em>string</em> cannot be parsed according
 to <em>format</em>, or if it has excess data after parsing, <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is
 raised. The default values used to fill in any missing data when more
 accurate values cannot be inferred are <code>(1900, 1, 1, 0, 0, 0, 0, 1, -1)</code>.
@@ -1197,8 +1197,8 @@ documented as supported.</p>
 </dl>
 <dl class="py class">
   <dt id="py:class:time.struct_time"><em class="property">class</em> <code class="sig-name">struct_time</code></dt>
-  <dd><p>The type of the time value sequence returned by <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime</code></a>,
-<a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a>, and <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime</code></a>.  It is an object with a <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named
+  <dd><p>The type of the time value sequence returned by <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime()</code></a>,
+<a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a>, and <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime()</code></a>.  It is an object with a <a class="reference internal" href="../glossary.html#term-named-tuple"><span class="xref std std-term">named
 tuple</span></a> interface: values can be accessed by index and by attribute name.  The
 following values are present:</p>
 <table class="list-table">
@@ -1274,7 +1274,7 @@ following values are present:</p>
   <dd></dd>
 </dl>
 </td>
-<td><p>range [0, 61]; see <a href="time.html#leap-second">Note (2)</a> in <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">strftime</code></a></p>
+<td><p>range [0, 61]; see <a href="time.html#leap-second">Note (2)</a> in <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">strftime()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -1336,7 +1336,7 @@ following values are present:</p>
 </table>
 <p>Note that unlike the C structure, the month value is a range of [1, 12], not
 [0, 11].</p>
-<p>In calls to <a class="reference internal" href="time.html#py:function:time.mktime"><code class="xref py function docutils literal">mktime</code></a>, <a class="reference internal" href="time.html#py:attribute:time.struct_time.tm_isdst"><code class="xref py attribute docutils literal">tm_isdst</code></a> may be set to 1 when daylight
+<p>In calls to <a class="reference internal" href="time.html#py:function:time.mktime"><code class="xref py function docutils literal">mktime()</code></a>, <a class="reference internal" href="time.html#py:attribute:time.struct_time.tm_isdst"><code class="xref py attribute docutils literal">tm_isdst</code></a> may be set to 1 when daylight
 savings time is in effect, and 0 when it is not.  A value of -1 indicates that
 this is not known, and will usually result in the correct state being filled in.</p>
 <p>When a tuple with an incorrect length is passed to a function expecting a
@@ -1356,10 +1356,10 @@ number, not all systems provide time with a better precision than 1 second.
 While this function normally returns non-decreasing values, it can return a
 lower value than a previous call if the system clock has been set back
 between the two calls.</p>
-<p>The number returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a> may be converted into a more common
+<p>The number returned by <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time()</code></a> may be converted into a more common
 time format (i.e. year, month, day, hour, etc…) in UTC by passing it to
-<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime</code></a> function or in local time by passing it to the
-<a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a> function. In both cases a
+<a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime()</code></a> function or in local time by passing it to the
+<a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a> function. In both cases a
 <a class="reference internal" href="time.html#py:class:time.struct_time"><code class="xref py class docutils literal">struct_time</code></a> object is returned, from which the components
 of the calendar date may be accessed as attributes.</p>
 <p>Clock:</p>
@@ -1371,7 +1371,7 @@ of the calendar date may be accessed as attributes.</p>
 <li><p>Otherwise, call <code>gettimeofday()</code>.</p>
 </li>
 </ul>
-<p>Use <a class="reference internal" href="time.html#py:function:time.time_ns"><code class="xref py function docutils literal">time_ns</code></a> to avoid the precision loss caused by the <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>
+<p>Use <a class="reference internal" href="time.html#py:function:time.time_ns"><code class="xref py function docutils literal">time_ns()</code></a> to avoid the precision loss caused by the <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a>
 type.</p>
 </dd>
 </dl>
@@ -1382,7 +1382,7 @@ type.</p>
 </div>
 <dl class="py function">
   <dt id="py:function:time.time_ns"><code class="sig-name">time_ns() -&gt; int</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time</code></a> but returns time as an integer number of
+  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.time"><code class="xref py function docutils literal">time()</code></a> but returns time as an integer number of
 nanoseconds since the <a href="#epoch">epoch</a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -1397,7 +1397,7 @@ CPU time of the current thread.  It does not include time elapsed during
 sleep.  It is thread-specific by definition.  The reference point of the
 returned value is undefined, so that only the difference between the results
 of two calls in the same thread is valid.</p>
-<p>Use <a class="reference internal" href="time.html#py:function:time.thread_time_ns"><code class="xref py function docutils literal">thread_time_ns</code></a> to avoid the precision loss caused by the
+<p>Use <a class="reference internal" href="time.html#py:function:time.thread_time_ns"><code class="xref py function docutils literal">thread_time_ns()</code></a> to avoid the precision loss caused by the
 <a class="reference internal" href="functions.html#py:class:float"><code class="xref py class docutils literal">float</code></a> type.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1412,7 +1412,7 @@ of two calls in the same thread is valid.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:time.thread_time_ns"><code class="sig-name">thread_time_ns() -&gt; int</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.thread_time"><code class="xref py function docutils literal">thread_time</code></a> but return time as nanoseconds.</p>
+  <dd><p>Similar to <a class="reference internal" href="time.html#py:function:time.thread_time"><code class="xref py function docutils literal">thread_time()</code></a> but return time as nanoseconds.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
 </div>
@@ -1434,8 +1434,8 @@ applies).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Although in many cases, changing the :envvar:`TZ` environment variable may
-affect the output of functions like <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a> without calling
-<a class="reference internal" href="time.html#py:function:time.tzset"><code class="xref py function docutils literal">tzset</code></a>, this behavior should not be relied on.</p>
+affect the output of functions like <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a> without calling
+<a class="reference internal" href="time.html#py:function:time.tzset"><code class="xref py function docutils literal">tzset()</code></a>, this behavior should not be relied on.</p>
 <p>The :envvar:`TZ` environment variable should contain no whitespace.</p>
 </div>
 <p>The standard format of the :envvar:`TZ` environment variable is (whitespace
@@ -1507,8 +1507,8 @@ the systems ‘zoneinfo’ timezone database, usually located at
 </dl>
 <a id="time-clock-id-constants"></a>
 <h2 id="clock-id-constants">Clock ID Constants</h2>
-<p>These constants are used as parameters for <a class="reference internal" href="time.html#py:function:time.clock_getres"><code class="xref py function docutils literal">clock_getres</code></a> and
-<a class="reference internal" href="time.html#py:function:time.clock_gettime"><code class="xref py function docutils literal">clock_gettime</code></a>.</p>
+<p>These constants are used as parameters for <a class="reference internal" href="time.html#py:function:time.clock_getres"><code class="xref py function docutils literal">clock_getres()</code></a> and
+<a class="reference internal" href="time.html#py:function:time.clock_gettime"><code class="xref py function docutils literal">clock_gettime()</code></a>.</p>
 <dl class="py data">
   <dt id="py:data:time.CLOCK_BOOTTIME"><code class="sig-name">CLOCK_BOOTTIME</code></dt>
   <dd><p>Identical to <a class="reference internal" href="time.html#py:data:time.CLOCK_MONOTONIC"><code class="xref py data docutils literal">CLOCK_MONOTONIC</code></a>, except it also includes any time that
@@ -1671,7 +1671,7 @@ at context switches and therefore has less accuracy.</p>
 </dd>
 </dl>
 <p>The following constant is the only parameter that can be sent to
-<a class="reference internal" href="time.html#py:function:time.clock_settime"><code class="xref py function docutils literal">clock_settime</code></a>.</p>
+<a class="reference internal" href="time.html#py:function:time.clock_settime"><code class="xref py function docutils literal">clock_settime()</code></a>.</p>
 <dl class="py data">
   <dt id="py:data:time.CLOCK_REALTIME"><code class="sig-name">CLOCK_REALTIME</code></dt>
   <dd><p>Real-time clock.  Setting this clock requires appropriate privileges.
@@ -1716,9 +1716,9 @@ the second string should not be used.  See note below.</p>
   <p class="admonition-title">Note</p>
 <p>For the above Timezone constants (<a class="reference internal" href="time.html#py:data:time.altzone"><code class="xref py data docutils literal">altzone</code></a>, <a class="reference internal" href="time.html#py:data:time.daylight"><code class="xref py data docutils literal">daylight</code></a>, <a class="reference internal" href="time.html#py:data:time.timezone"><code class="xref py data docutils literal">timezone</code></a>,
 and <a class="reference internal" href="time.html#py:data:time.tzname"><code class="xref py data docutils literal">tzname</code></a>), the value is determined by the timezone rules in effect
-at module load time or the last time <a class="reference internal" href="time.html#py:function:time.tzset"><code class="xref py function docutils literal">tzset</code></a> is called and may be incorrect
+at module load time or the last time <a class="reference internal" href="time.html#py:function:time.tzset"><code class="xref py function docutils literal">tzset()</code></a> is called and may be incorrect
 for times in the past.  It is recommended to use the <a class="reference internal" href="time.html#py:attribute:time.struct_time.tm_gmtoff"><code class="xref py attribute docutils literal">tm_gmtoff</code></a> and
-<a class="reference internal" href="time.html#py:attribute:time.struct_time.tm_zone"><code class="xref py attribute docutils literal">tm_zone</code></a> results from <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime</code></a> to obtain timezone information.</p>
+<a class="reference internal" href="time.html#py:attribute:time.struct_time.tm_zone"><code class="xref py attribute docutils literal">tm_zone</code></a> results from <a class="reference internal" href="time.html#py:function:time.localtime"><code class="xref py function docutils literal">localtime()</code></a> to obtain timezone information.</p>
 </div>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
@@ -1728,11 +1728,11 @@ for times in the past.  It is recommended to use the <a class="reference interna
 </dd>
 <dt>Module <a class="reference internal" href="locale.html#py:module:locale" title="locale: Internationalization services."><code class="xref py module docutils literal">locale</code></a></dt>
 <dd><p>Internationalization services.  The locale setting affects the interpretation
-of many format specifiers in <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">strftime</code></a> and <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime</code></a>.</p>
+of many format specifiers in <a class="reference internal" href="time.html#py:function:time.strftime"><code class="xref py function docutils literal">strftime()</code></a> and <a class="reference internal" href="time.html#py:function:time.strptime"><code class="xref py function docutils literal">strptime()</code></a>.</p>
 </dd>
 <dt>Module <a class="reference internal" href="calendar.html#py:module:calendar" title="calendar: Functions for working with calendars, including some emulation of the Unix cal program."><code class="xref py module docutils literal">calendar</code></a></dt>
-<dd><p>General calendar-related functions.   <a class="reference internal" href="calendar.html#py:function:calendar.timegm"><code class="xref py function docutils literal">timegm</code></a> is the
-inverse of <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime</code></a> from this module.</p>
+<dd><p>General calendar-related functions.   <a class="reference internal" href="calendar.html#py:function:calendar.timegm"><code class="xref py function docutils literal">timegm()</code></a> is the
+inverse of <a class="reference internal" href="time.html#py:function:time.gmtime"><code class="xref py function docutils literal">gmtime()</code></a> from this module.</p>
 </dd>
 </dl>
 </div>

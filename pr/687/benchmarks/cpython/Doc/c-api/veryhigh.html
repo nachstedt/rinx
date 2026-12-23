@@ -228,19 +228,19 @@ are only passed to these functions if it is certain that they were created by
 the same library that the Python runtime is using.</p>
 <dl class="c function">
   <dt id="c:function:PyRun_AnyFile"><code class="sig-name">int PyRun_AnyFile(FILE *fp, const char *filename)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_AnyFileExFlags"><code class="xref c function docutils literal">PyRun_AnyFileExFlags</code></a> below, leaving
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_AnyFileExFlags"><code class="xref c function docutils literal">PyRun_AnyFileExFlags()</code></a> below, leaving
 <em>closeit</em> set to <code>0</code> and <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_AnyFileFlags"><code class="sig-name">int PyRun_AnyFileFlags(FILE *fp, const char *filename, PyCompilerFlags *flags)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_AnyFileExFlags"><code class="xref c function docutils literal">PyRun_AnyFileExFlags</code></a> below, leaving
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_AnyFileExFlags"><code class="xref c function docutils literal">PyRun_AnyFileExFlags()</code></a> below, leaving
 the <em>closeit</em> argument set to <code>0</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_AnyFileEx"><code class="sig-name">int PyRun_AnyFileEx(FILE *fp, const char *filename, int closeit)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_AnyFileExFlags"><code class="xref c function docutils literal">PyRun_AnyFileExFlags</code></a> below, leaving
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_AnyFileExFlags"><code class="xref c function docutils literal">PyRun_AnyFileExFlags()</code></a> below, leaving
 the <em>flags</em> argument set to <code>NULL</code>.</p>
 </dd>
 </dl>
@@ -248,9 +248,9 @@ the <em>flags</em> argument set to <code>NULL</code>.</p>
   <dt id="c:function:PyRun_AnyFileExFlags"><code class="sig-name">int PyRun_AnyFileExFlags(FILE *fp, const char *filename, int closeit, PyCompilerFlags *flags)</code></dt>
   <dd><p>If <em>fp</em> refers to a file associated with an interactive device (console or
 terminal input or Unix pseudo-terminal), return the value of
-<a class="reference internal" href="veryhigh.html#c:function:PyRun_InteractiveLoop"><code class="xref c function docutils literal">PyRun_InteractiveLoop</code></a>, otherwise return the result of
-<a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleFile"><code class="xref c function docutils literal">PyRun_SimpleFile</code></a>.  <em>filename</em> is decoded from the filesystem
-encoding (<a class="reference internal" href="../library/sys.html#py:function:sys.getfilesystemencoding"><code class="xref py function docutils literal">sys.getfilesystemencoding</code></a>).  If <em>filename</em> is <code>NULL</code>, this
+<a class="reference internal" href="veryhigh.html#c:function:PyRun_InteractiveLoop"><code class="xref c function docutils literal">PyRun_InteractiveLoop()</code></a>, otherwise return the result of
+<a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleFile"><code class="xref c function docutils literal">PyRun_SimpleFile()</code></a>.  <em>filename</em> is decoded from the filesystem
+encoding (<a class="reference internal" href="../library/sys.html#py:function:sys.getfilesystemencoding"><code class="xref py function docutils literal">sys.getfilesystemencoding()</code></a>).  If <em>filename</em> is <code>NULL</code>, this
 function uses <code>"???"</code> as the filename.
 If <em>closeit</em> is true, the file is closed before
 <code>PyRun_SimpleFileExFlags()</code> returns.</p>
@@ -258,7 +258,7 @@ If <em>closeit</em> is true, the file is closed before
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_SimpleString"><code class="sig-name">int PyRun_SimpleString(const char *command)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleStringFlags"><code class="xref c function docutils literal">PyRun_SimpleStringFlags</code></a> below,
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleStringFlags"><code class="xref c function docutils literal">PyRun_SimpleStringFlags()</code></a> below,
 leaving the <a class="reference internal" href="veryhigh.html#c:struct:PyCompilerFlags"><code class="xref c struct docutils literal">PyCompilerFlags</code></a>* argument set to <code>NULL</code>.</p>
 </dd>
 </dl>
@@ -276,19 +276,19 @@ function will not return <code>-1</code>, but exit the process, as long as
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_SimpleFile"><code class="sig-name">int PyRun_SimpleFile(FILE *fp, const char *filename)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleFileExFlags"><code class="xref c function docutils literal">PyRun_SimpleFileExFlags</code></a> below,
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleFileExFlags"><code class="xref c function docutils literal">PyRun_SimpleFileExFlags()</code></a> below,
 leaving <em>closeit</em> set to <code>0</code> and <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_SimpleFileEx"><code class="sig-name">int PyRun_SimpleFileEx(FILE *fp, const char *filename, int closeit)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleFileExFlags"><code class="xref c function docutils literal">PyRun_SimpleFileExFlags</code></a> below,
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleFileExFlags"><code class="xref c function docutils literal">PyRun_SimpleFileExFlags()</code></a> below,
 leaving <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_SimpleFileExFlags"><code class="sig-name">int PyRun_SimpleFileExFlags(FILE *fp, const char *filename, int closeit, PyCompilerFlags *flags)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleStringFlags"><code class="xref c function docutils literal">PyRun_SimpleStringFlags</code></a>, but the Python source code is read
+  <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyRun_SimpleStringFlags"><code class="xref c function docutils literal">PyRun_SimpleStringFlags()</code></a>, but the Python source code is read
 from <em>fp</em> instead of an in-memory string. <em>filename</em> should be the name of
 the file, it is decoded from <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a>.
 If <em>closeit</em> is true, the file is closed before
@@ -315,20 +315,20 @@ there was a parse error.  (Note that :file:`errcode.h` is not included by
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_InteractiveOne"><code class="sig-name">int PyRun_InteractiveOne(FILE *fp, const char *filename)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_InteractiveOneFlags"><code class="xref c function docutils literal">PyRun_InteractiveOneFlags</code></a> below,
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_InteractiveOneFlags"><code class="xref c function docutils literal">PyRun_InteractiveOneFlags()</code></a> below,
 leaving <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_InteractiveOneFlags"><code class="sig-name">int PyRun_InteractiveOneFlags(FILE *fp, const char *filename, PyCompilerFlags *flags)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyRun_InteractiveOneObject"><code class="xref c function docutils literal">PyRun_InteractiveOneObject</code></a>, but <em>filename</em> is a
+  <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyRun_InteractiveOneObject"><code class="xref c function docutils literal">PyRun_InteractiveOneObject()</code></a>, but <em>filename</em> is a
 :c:expr:`const char*`, which is decoded from the
 <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_InteractiveLoop"><code class="sig-name">int PyRun_InteractiveLoop(FILE *fp, const char *filename)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_InteractiveLoopFlags"><code class="xref c function docutils literal">PyRun_InteractiveLoopFlags</code></a> below,
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_InteractiveLoopFlags"><code class="xref c function docutils literal">PyRun_InteractiveLoopFlags()</code></a> below,
 leaving <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
@@ -366,13 +366,13 @@ the string <em>prompt</em> if it’s not <code>NULL</code>, and then read a line
 input from the provided standard input file, returning the
 resulting string.  For example, The <a class="reference internal" href="../library/readline.html#py:module:readline" title="readline: GNU readline support for Python. (Unix)"><code class="xref py module docutils literal">readline</code></a> module sets
 this hook to provide line-editing and tab-completion features.</p>
-<p>The result must be a string allocated by <a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc</code></a> or
-<a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc</code></a>, or <code>NULL</code> if an error occurred.</p>
+<p>The result must be a string allocated by <a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc()</code></a> or
+<a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc()</code></a>, or <code>NULL</code> if an error occurred.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<p>The result must be allocated by <a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc</code></a> or
-<a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc</code></a>, instead of being allocated by
-<a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a> or <a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc</code></a>.</p>
+<p>The result must be allocated by <a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc()</code></a> or
+<a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc()</code></a>, instead of being allocated by
+<a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a> or <a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc()</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
@@ -383,7 +383,7 @@ this hook to provide line-editing and tab-completion features.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_String"><code class="sig-name">PyObject* PyRun_String(const char *str, int start, PyObject *globals, PyObject *locals)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_StringFlags"><code class="xref c function docutils literal">PyRun_StringFlags</code></a> below, leaving
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_StringFlags"><code class="xref c function docutils literal">PyRun_StringFlags()</code></a> below, leaving
 <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
@@ -400,40 +400,40 @@ exception was raised.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_File"><code class="sig-name">PyObject* PyRun_File(FILE *fp, const char *filename, int start, PyObject *globals, PyObject *locals)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_FileExFlags"><code class="xref c function docutils literal">PyRun_FileExFlags</code></a> below, leaving
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_FileExFlags"><code class="xref c function docutils literal">PyRun_FileExFlags()</code></a> below, leaving
 <em>closeit</em> set to <code>0</code> and <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_FileEx"><code class="sig-name">PyObject* PyRun_FileEx(FILE *fp, const char *filename, int start, PyObject *globals, PyObject *locals, int closeit)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_FileExFlags"><code class="xref c function docutils literal">PyRun_FileExFlags</code></a> below, leaving
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_FileExFlags"><code class="xref c function docutils literal">PyRun_FileExFlags()</code></a> below, leaving
 <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_FileFlags"><code class="sig-name">PyObject* PyRun_FileFlags(FILE *fp, const char *filename, int start, PyObject *globals, PyObject *locals, PyCompilerFlags *flags)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_FileExFlags"><code class="xref c function docutils literal">PyRun_FileExFlags</code></a> below, leaving
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyRun_FileExFlags"><code class="xref c function docutils literal">PyRun_FileExFlags()</code></a> below, leaving
 <em>closeit</em> set to <code>0</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyRun_FileExFlags"><code class="sig-name">PyObject* PyRun_FileExFlags(FILE *fp, const char *filename, int start, PyObject *globals, PyObject *locals, int closeit, PyCompilerFlags *flags)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyRun_StringFlags"><code class="xref c function docutils literal">PyRun_StringFlags</code></a>, but the Python source code is read from
+  <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyRun_StringFlags"><code class="xref c function docutils literal">PyRun_StringFlags()</code></a>, but the Python source code is read from
 <em>fp</em> instead of an in-memory string. <em>filename</em> should be the name of the file,
 it is decoded from the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a>.
-If <em>closeit</em> is true, the file is closed before <a class="reference internal" href="veryhigh.html#c:function:PyRun_FileExFlags"><code class="xref c function docutils literal">PyRun_FileExFlags</code></a>
+If <em>closeit</em> is true, the file is closed before <a class="reference internal" href="veryhigh.html#c:function:PyRun_FileExFlags"><code class="xref c function docutils literal">PyRun_FileExFlags()</code></a>
 returns.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:Py_CompileString"><code class="sig-name">PyObject* Py_CompileString(const char *str, const char *filename, int start)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:Py_CompileStringFlags"><code class="xref c function docutils literal">Py_CompileStringFlags</code></a> below, leaving
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:Py_CompileStringFlags"><code class="xref c function docutils literal">Py_CompileStringFlags()</code></a> below, leaving
 <em>flags</em> set to <code>NULL</code>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:Py_CompileStringFlags"><code class="sig-name">PyObject* Py_CompileStringFlags(const char *str, const char *filename, int start, PyCompilerFlags *flags)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:Py_CompileStringExFlags"><code class="xref c function docutils literal">Py_CompileStringExFlags</code></a> below, with
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:Py_CompileStringExFlags"><code class="xref c function docutils literal">Py_CompileStringExFlags()</code></a> below, with
 <em>optimize</em> set to <code>-1</code>.</p>
 </dd>
 </dl>
@@ -457,7 +457,7 @@ or <code>2</code> (docstrings are removed too).</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:Py_CompileStringExFlags"><code class="sig-name">PyObject* Py_CompileStringExFlags(const char *str, const char *filename, int start, PyCompilerFlags *flags, int optimize)</code></dt>
-  <dd><p>Like <a class="reference internal" href="veryhigh.html#c:function:Py_CompileStringObject"><code class="xref c function docutils literal">Py_CompileStringObject</code></a>, but <em>filename</em> is a byte string
+  <dd><p>Like <a class="reference internal" href="veryhigh.html#c:function:Py_CompileStringObject"><code class="xref c function docutils literal">Py_CompileStringObject()</code></a>, but <em>filename</em> is a byte string
 decoded from the <a class="reference internal" href="../glossary.html#term-filesystem-encoding-and-error-handler"><span class="xref std std-term">filesystem encoding and error handler</span></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -466,7 +466,7 @@ decoded from the <a class="reference internal" href="../glossary.html#term-files
 </dl>
 <dl class="c function">
   <dt id="c:function:PyEval_EvalCode"><code class="sig-name">PyObject* PyEval_EvalCode(PyObject *co, PyObject *globals, PyObject *locals)</code></dt>
-  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyEval_EvalCodeEx"><code class="xref c function docutils literal">PyEval_EvalCodeEx</code></a>, with just
+  <dd><p>This is a simplified interface to <a class="reference internal" href="veryhigh.html#c:function:PyEval_EvalCodeEx"><code class="xref c function docutils literal">PyEval_EvalCodeEx()</code></a>, with just
 the code object, and global and local variables.  The other arguments are
 set to <code>NULL</code>.</p>
 </dd>
@@ -482,7 +482,7 @@ defaults, a dictionary of default values for <a href="../glossary.html#keyword-o
 <dl class="c function">
   <dt id="c:function:PyEval_EvalFrame"><code class="sig-name">PyObject* PyEval_EvalFrame(PyFrameObject *f)</code></dt>
   <dd><p>Evaluate an execution frame.  This is a simplified interface to
-<a class="reference internal" href="veryhigh.html#c:function:PyEval_EvalFrameEx"><code class="xref c function docutils literal">PyEval_EvalFrameEx</code></a>, for backward compatibility.</p>
+<a class="reference internal" href="veryhigh.html#c:function:PyEval_EvalFrameEx"><code class="xref c function docutils literal">PyEval_EvalFrameEx()</code></a>, for backward compatibility.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -491,7 +491,7 @@ defaults, a dictionary of default values for <a href="../glossary.html#keyword-o
 object associated with the execution frame <em>f</em> is executed, interpreting
 bytecode and executing calls as needed.  The additional <em>throwflag</em>
 parameter can mostly be ignored - if true, then it causes an exception
-to immediately be thrown; this is used for the <a class="reference internal" href="../reference/expressions.html#py:method:generator.throw"><code class="xref py method docutils literal">throw</code></a>
+to immediately be thrown; this is used for the <a class="reference internal" href="../reference/expressions.html#py:method:generator.throw"><code class="xref py method docutils literal">throw()</code></a>
 methods of generator objects.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
@@ -555,14 +555,14 @@ See <a href="code.html#c-codeobject-flags">Code Object Flags</a> for a complete 
   <dt id="c:member:Py_eval_input"><code class="sig-name">int Py_eval_input</code></dt>
   <dd><span id="index-0"></span>
 <p>The start symbol from the Python grammar for isolated expressions; for use with
-<a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString</code></a>.</p>
+<a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c member">
   <dt id="c:member:Py_file_input"><code class="sig-name">int Py_file_input</code></dt>
   <dd><span id="index-1"></span>
 <p>The start symbol from the Python grammar for sequences of statements as read
-from a file or other source; for use with <a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString</code></a>.  This is
+from a file or other source; for use with <a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString()</code></a>.  This is
 the symbol to use when compiling arbitrarily long Python source code.</p>
 </dd>
 </dl>
@@ -570,7 +570,7 @@ the symbol to use when compiling arbitrarily long Python source code.</p>
   <dt id="c:member:Py_single_input"><code class="sig-name">int Py_single_input</code></dt>
   <dd><span id="index-2"></span>
 <p>The start symbol from the Python grammar for a single statement; for use with
-<a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString</code></a>. This is the symbol used for the interactive
+<a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString()</code></a>. This is the symbol used for the interactive
 interpreter loop.</p>
 </dd>
 </dl>
@@ -578,7 +578,7 @@ interpreter loop.</p>
   <dt id="c:member:Py_func_type_input"><code class="sig-name">int Py_func_type_input</code></dt>
   <dd><span id="index-3"></span>
 <p>The start symbol from the Python grammar for a function type; for use with
-<a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString</code></a>. This is used to parse “signature type comments”
+<a class="reference internal" href="veryhigh.html#c:function:Py_CompileString"><code class="xref c function docutils literal">Py_CompileString()</code></a>. This is used to parse “signature type comments”
 from <span class="target" id="index-4"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a>.</p>
 <p>This requires the <a class="reference internal" href="veryhigh.html#c:macro:PyCF_ONLY_AST"><code class="xref c macro docutils literal">PyCF_ONLY_AST</code></a> flag to be set.</p>
 <div class="admonition seealso">
@@ -598,7 +598,7 @@ from <span class="target" id="index-4"></span><a class="pep reference external" 
 <h2 id="stack-effects">Stack Effects</h2>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="../library/dis.html#py:function:dis.stack_effect"><code class="xref py function docutils literal">dis.stack_effect</code></a></p>
+<p><a class="reference internal" href="../library/dis.html#py:function:dis.stack_effect"><code class="xref py function docutils literal">dis.stack_effect()</code></a></p>
 </div>
 <dl class="c macro">
   <dt id="c:macro:PY_INVALID_STACK_EFFECT"><code class="sig-name">PY_INVALID_STACK_EFFECT</code></dt>
@@ -621,7 +621,7 @@ returns <a class="reference internal" href="veryhigh.html#c:macro:PY_INVALID_STA
 </dl>
 <dl class="c function">
   <dt id="c:function:PyCompile_OpcodeStackEffectWithJump"><code class="sig-name">int PyCompile_OpcodeStackEffectWithJump(int opcode, int oparg, int jump)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyCompile_OpcodeStackEffect"><code class="xref c function docutils literal">PyCompile_OpcodeStackEffect</code></a>, but don’t include the
+  <dd><p>Similar to <a class="reference internal" href="veryhigh.html#c:function:PyCompile_OpcodeStackEffect"><code class="xref c function docutils literal">PyCompile_OpcodeStackEffect()</code></a>, but don’t include the
 stack effect of jumping if <em>jump</em> is zero.</p>
 <p>If <em>jump</em> is <code>0</code>, this will not include the stack effect of jumping, but
 if <em>jump</em> is <code>1</code> or <code>-1</code>, this will include it.</p>

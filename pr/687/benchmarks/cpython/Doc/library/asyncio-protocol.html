@@ -470,7 +470,7 @@
 <pre class="directive-error-source">.. rubric:: Preface</pre>
 </div>
 <p>Transports and Protocols are used by the <strong>low-level</strong> event loop
-APIs such as <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection</code></a>.  They use
+APIs such as <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection()</code></a>.  They use
 callback-based programming style and enable high-performance
 implementations of network or IPC protocols (e.g. HTTP).</p>
 <p>Essentially, transports and protocols should only be used in
@@ -496,7 +496,7 @@ objects: the protocol calls transport methods to send data,
 while the transport calls protocol methods to pass it data that
 has been received.</p>
 <p>Most of connection oriented event loop methods
-(such as <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection</code></a>) usually accept a
+(such as <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection()</code></a>) usually accept a
 <em>protocol_factory</em> argument used to create a <em>Protocol</em> object
 for an accepted connection, represented by a <em>Transport</em> object.
 Such methods usually return a tuple of <code>(transport, protocol)</code>.</p>
@@ -541,18 +541,18 @@ asyncio transports share.</p>
   <dt id="py:class:asyncio.WriteTransport"><em class="property">class</em> <code class="sig-name">WriteTransport(BaseTransport)</code></dt>
   <dd><p>A base transport for write-only connections.</p>
 <p>Instances of the <em>WriteTransport</em> class are returned from
-the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_write_pipe"><code class="xref py method docutils literal">loop.connect_write_pipe</code></a> event loop method and
+the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_write_pipe"><code class="xref py method docutils literal">loop.connect_write_pipe()</code></a> event loop method and
 are also used by subprocess-related methods like
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec</code></a>.</p>
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
   <dt id="py:class:asyncio.ReadTransport"><em class="property">class</em> <code class="sig-name">ReadTransport(BaseTransport)</code></dt>
   <dd><p>A base transport for read-only connections.</p>
 <p>Instances of the <em>ReadTransport</em> class are returned from
-the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_read_pipe"><code class="xref py method docutils literal">loop.connect_read_pipe</code></a> event loop method and
+the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_read_pipe"><code class="xref py method docutils literal">loop.connect_read_pipe()</code></a> event loop method and
 are also used by subprocess-related methods like
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec</code></a>.</p>
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py class">
@@ -563,16 +563,16 @@ TCP connection.</p>
 utility function, passing it a protocol factory and other
 information necessary to create the transport and protocol.</p>
 <p>Instances of the <em>Transport</em> class are returned from or used by
-event loop methods like <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection</code></a>,
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_unix_connection"><code class="xref py method docutils literal">loop.create_unix_connection</code></a>,
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_server"><code class="xref py method docutils literal">loop.create_server</code></a>, <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.sendfile"><code class="xref py method docutils literal">loop.sendfile</code></a>, etc.</p>
+event loop methods like <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection()</code></a>,
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_unix_connection"><code class="xref py method docutils literal">loop.create_unix_connection()</code></a>,
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_server"><code class="xref py method docutils literal">loop.create_server()</code></a>, <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.sendfile"><code class="xref py method docutils literal">loop.sendfile()</code></a>, etc.</p>
 </dd>
 </dl>
 <dl class="py class">
   <dt id="py:class:asyncio.DatagramTransport"><em class="property">class</em> <code class="sig-name">DatagramTransport(BaseTransport)</code></dt>
   <dd><p>A transport for datagram (UDP) connections.</p>
 <p>Instances of the <em>DatagramTransport</em> class are returned from
-the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_datagram_endpoint"><code class="xref py method docutils literal">loop.create_datagram_endpoint</code></a> event loop method.</p>
+the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_datagram_endpoint"><code class="xref py method docutils literal">loop.create_datagram_endpoint()</code></a> event loop method.</p>
 </dd>
 </dl>
 <dl class="py class">
@@ -580,8 +580,8 @@ the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio
   <dd><p>An abstraction to represent a connection between a parent and its
 child OS process.</p>
 <p>Instances of the <em>SubprocessTransport</em> class are returned from
-event loop methods <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_shell"><code class="xref py method docutils literal">loop.subprocess_shell</code></a> and
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec</code></a>.</p>
+event loop methods <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_shell"><code class="xref py method docutils literal">loop.subprocess_shell()</code></a> and
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec()</code></a>.</p>
 </dd>
 </dl>
 <h3 id="base-transport">Base Transport</h3>
@@ -622,13 +622,13 @@ socket object of the transport:</p>
 <li><p>socket:</p>
 <ul>
 <li><p><code>'peername'</code>: the remote address to which the socket is
-connected, result of <a class="reference internal" href="socket.html#py:method:socket.socket.getpeername"><code class="xref py method docutils literal">socket.socket.getpeername</code></a>
+connected, result of <a class="reference internal" href="socket.html#py:method:socket.socket.getpeername"><code class="xref py method docutils literal">socket.socket.getpeername()</code></a>
 (<code>None</code> on error)</p>
 </li>
 <li><p><code>'socket'</code>: <a class="reference internal" href="socket.html#py:class:socket.socket"><code class="xref py class docutils literal">socket.socket</code></a> instance</p>
 </li>
 <li><p><code>'sockname'</code>: the socket’s own address,
-result of <a class="reference internal" href="socket.html#py:method:socket.socket.getsockname"><code class="xref py method docutils literal">socket.socket.getsockname</code></a></p>
+result of <a class="reference internal" href="socket.html#py:method:socket.socket.getsockname"><code class="xref py method docutils literal">socket.socket.getsockname()</code></a></p>
 </li>
 </ul>
 </li>
@@ -636,15 +636,15 @@ result of <a class="reference internal" href="socket.html#py:method:socket.socke
 <ul>
 <li><p><code>'compression'</code>: the compression algorithm being used as a
 string, or <code>None</code> if the connection isn’t compressed; result
-of <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.compression"><code class="xref py method docutils literal">ssl.SSLSocket.compression</code></a></p>
+of <a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.compression"><code class="xref py method docutils literal">ssl.SSLSocket.compression()</code></a></p>
 </li>
 <li><p><code>'cipher'</code>: a three-value tuple containing the name of the
 cipher being used, the version of the SSL protocol that defines
 its use, and the number of secret bits being used; result of
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.cipher"><code class="xref py method docutils literal">ssl.SSLSocket.cipher</code></a></p>
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.cipher"><code class="xref py method docutils literal">ssl.SSLSocket.cipher()</code></a></p>
 </li>
 <li><p><code>'peercert'</code>: peer certificate; result of
-<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.getpeercert"><code class="xref py method docutils literal">ssl.SSLSocket.getpeercert</code></a></p>
+<a class="reference internal" href="ssl.html#py:method:ssl.SSLSocket.getpeercert"><code class="xref py method docutils literal">ssl.SSLSocket.getpeercert()</code></a></p>
 </li>
 <li><p><code>'sslcontext'</code>: <a class="reference internal" href="ssl.html#py:class:ssl.SSLContext"><code class="xref py class docutils literal">ssl.SSLContext</code></a> instance</p>
 </li>
@@ -693,7 +693,7 @@ protocols are documented to support the switch.</p>
   <dt id="py:method:asyncio.ReadTransport.pause_reading"><code class="sig-name">ReadTransport.pause_reading()</code></dt>
   <dd><p>Pause the receiving end of the transport.  No data will be passed to
 the protocol’s <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.Protocol.data_received"><code class="xref py method docutils literal">protocol.data_received()</code></a>
-method until <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.ReadTransport.resume_reading"><code class="xref py method docutils literal">resume_reading</code></a> is called.</p>
+method until <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.ReadTransport.resume_reading"><code class="xref py method docutils literal">resume_reading()</code></a> is called.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
 <p>The method is idempotent, i.e. it can be called when the
@@ -725,7 +725,7 @@ called with <a class="reference internal" href="constants.html#py:data:None"><co
 <dl class="py method">
   <dt id="py:method:asyncio.WriteTransport.can_write_eof"><code class="sig-name">WriteTransport.can_write_eof()</code></dt>
   <dd><p>Return <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a> if the transport supports
-<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.write_eof"><code class="xref py method docutils literal">write_eof</code></a>, <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> if not.</p>
+<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.write_eof"><code class="xref py method docutils literal">write_eof()</code></a>, <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> if not.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -738,7 +738,7 @@ called with <a class="reference internal" href="constants.html#py:data:None"><co
   <dd><p>Get the <em>high</em> and <em>low</em> watermarks for write flow control. Return a
 tuple <code>(low, high)</code> where <em>low</em> and <em>high</em> are positive number of
 bytes.</p>
-<p>Use <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.set_write_buffer_limits"><code class="xref py method docutils literal">set_write_buffer_limits</code></a> to set the limits.</p>
+<p>Use <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.set_write_buffer_limits"><code class="xref py method docutils literal">set_write_buffer_limits()</code></a> to set the limits.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4.2:</span></p>
 </div>
@@ -754,21 +754,21 @@ and <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.
 methods are called. If specified, the low watermark must be less
 than or equal to the high watermark.  Neither <em>high</em> nor <em>low</em>
 can be negative.</p>
-<p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.pause_writing"><code class="xref py method docutils literal">pause_writing</code></a> is called when the buffer size
+<p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.pause_writing"><code class="xref py method docutils literal">pause_writing()</code></a> is called when the buffer size
 becomes greater than or equal to the <em>high</em> value. If writing has
-been paused, <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.resume_writing"><code class="xref py method docutils literal">resume_writing</code></a> is called when
+been paused, <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.resume_writing"><code class="xref py method docutils literal">resume_writing()</code></a> is called when
 the buffer size becomes less than or equal to the <em>low</em> value.</p>
 <p>The defaults are implementation-specific.  If only the
 high watermark is given, the low watermark defaults to an
 implementation-specific value less than or equal to the
 high watermark.  Setting <em>high</em> to zero forces <em>low</em> to zero as
-well, and causes <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.pause_writing"><code class="xref py method docutils literal">pause_writing</code></a> to be called
+well, and causes <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.pause_writing"><code class="xref py method docutils literal">pause_writing()</code></a> to be called
 whenever the buffer becomes non-empty.  Setting <em>low</em> to zero causes
-<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.resume_writing"><code class="xref py method docutils literal">resume_writing</code></a> to be called only once the
+<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.resume_writing"><code class="xref py method docutils literal">resume_writing()</code></a> to be called only once the
 buffer is empty. Use of zero for either limit is generally
 sub-optimal as it reduces opportunities for doing I/O and
 computation concurrently.</p>
-<p>Use <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.get_write_buffer_limits"><code class="xref py method docutils literal">get_write_buffer_limits</code></a>
+<p>Use <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.get_write_buffer_limits"><code class="xref py method docutils literal">get_write_buffer_limits()</code></a>
 to get the limits.</p>
 </dd>
 </dl>
@@ -782,7 +782,7 @@ to be sent out asynchronously.</p>
 <dl class="py method">
   <dt id="py:method:asyncio.WriteTransport.writelines"><code class="sig-name">WriteTransport.writelines(list_of_data)</code></dt>
   <dd><p>Write a list (or any iterable) of data bytes to the transport.
-This is functionally equivalent to calling <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.write"><code class="xref py method docutils literal">write</code></a> on each
+This is functionally equivalent to calling <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.write"><code class="xref py method docutils literal">write()</code></a> on each
 element yielded by the iterable, but may be implemented more
 efficiently.</p>
 </dd>
@@ -858,28 +858,28 @@ if it hasn’t returned, which is similar to the
   <dt id="py:method:asyncio.SubprocessTransport.kill"><code class="sig-name">SubprocessTransport.kill()</code></dt>
   <dd><p>Kill the subprocess.</p>
 <p>On POSIX systems, the function sends SIGKILL to the subprocess.
-On Windows, this method is an alias for <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessTransport.terminate"><code class="xref py method docutils literal">terminate</code></a>.</p>
-<p>See also <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.kill"><code class="xref py method docutils literal">subprocess.Popen.kill</code></a>.</p>
+On Windows, this method is an alias for <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessTransport.terminate"><code class="xref py method docutils literal">terminate()</code></a>.</p>
+<p>See also <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.kill"><code class="xref py method docutils literal">subprocess.Popen.kill()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:asyncio.SubprocessTransport.send_signal"><code class="sig-name">SubprocessTransport.send_signal(signal)</code></dt>
   <dd><p>Send the <em>signal</em> number to the subprocess, as in
-<a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.send_signal"><code class="xref py method docutils literal">subprocess.Popen.send_signal</code></a>.</p>
+<a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.send_signal"><code class="xref py method docutils literal">subprocess.Popen.send_signal()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:asyncio.SubprocessTransport.terminate"><code class="sig-name">SubprocessTransport.terminate()</code></dt>
   <dd><p>Stop the subprocess.</p>
 <p>On POSIX systems, this method sends <a class="reference internal" href="signal.html#py:data:signal.SIGTERM"><code class="xref py data docutils literal">SIGTERM</code></a> to the subprocess.
-On Windows, the Windows API function <code class="xref c function docutils literal">TerminateProcess</code> is called to
+On Windows, the Windows API function <code class="xref c function docutils literal">TerminateProcess()</code> is called to
 stop the subprocess.</p>
-<p>See also <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.terminate"><code class="xref py method docutils literal">subprocess.Popen.terminate</code></a>.</p>
+<p>See also <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.terminate"><code class="xref py method docutils literal">subprocess.Popen.terminate()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:asyncio.SubprocessTransport.close"><code class="sig-name">SubprocessTransport.close()</code></dt>
-  <dd><p>Kill the subprocess by calling the <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessTransport.kill"><code class="xref py method docutils literal">kill</code></a> method.</p>
+  <dd><p>Kill the subprocess by calling the <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessTransport.kill"><code class="xref py method docutils literal">kill()</code></a> method.</p>
 <p>If the subprocess hasn’t returned yet, and close transports of
 <em>stdin</em>, <em>stdout</em>, and <em>stderr</em> pipes.</p>
 </dd>
@@ -955,7 +955,7 @@ aborted or closed by this side of the connection.</p>
 </div>
 <p>Flow control callbacks can be called by transports to pause or
 resume writing performed by the protocol.</p>
-<p>See the documentation of the <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.set_write_buffer_limits"><code class="xref py method docutils literal">set_write_buffer_limits</code></a>
+<p>See the documentation of the <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.WriteTransport.set_write_buffer_limits"><code class="xref py method docutils literal">set_write_buffer_limits()</code></a>
 method for more details.</p>
 <dl class="py method">
   <dt id="py:method:asyncio.BaseProtocol.pause_writing"><code class="sig-name">BaseProtocol.pause_writing()</code></dt>
@@ -968,17 +968,17 @@ method for more details.</p>
 </dd>
 </dl>
 <p>If the buffer size equals the high watermark,
-<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.pause_writing"><code class="xref py method docutils literal">pause_writing</code></a> is not called: the buffer size must
+<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.pause_writing"><code class="xref py method docutils literal">pause_writing()</code></a> is not called: the buffer size must
 go strictly over.</p>
-<p>Conversely, <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.resume_writing"><code class="xref py method docutils literal">resume_writing</code></a> is called when the
+<p>Conversely, <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BaseProtocol.resume_writing"><code class="xref py method docutils literal">resume_writing()</code></a> is called when the
 buffer size is equal or lower than the low watermark.  These end
 conditions are important to ensure that things go as expected when
 either mark is zero.</p>
 <h3 id="streaming-protocols">Streaming Protocols</h3>
-<p>Event methods, such as <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_server"><code class="xref py method docutils literal">loop.create_server</code></a>,
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_unix_server"><code class="xref py method docutils literal">loop.create_unix_server</code></a>, <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection</code></a>,
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_unix_connection"><code class="xref py method docutils literal">loop.create_unix_connection</code></a>, <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_accepted_socket"><code class="xref py method docutils literal">loop.connect_accepted_socket</code></a>,
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_read_pipe"><code class="xref py method docutils literal">loop.connect_read_pipe</code></a>, and <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_write_pipe"><code class="xref py method docutils literal">loop.connect_write_pipe</code></a>
+<p>Event methods, such as <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_server"><code class="xref py method docutils literal">loop.create_server()</code></a>,
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_unix_server"><code class="xref py method docutils literal">loop.create_unix_server()</code></a>, <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection()</code></a>,
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_unix_connection"><code class="xref py method docutils literal">loop.create_unix_connection()</code></a>, <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_accepted_socket"><code class="xref py method docutils literal">loop.connect_accepted_socket()</code></a>,
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_read_pipe"><code class="xref py method docutils literal">loop.connect_read_pipe()</code></a>, and <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.connect_write_pipe"><code class="xref py method docutils literal">loop.connect_write_pipe()</code></a>
 accept factories that return streaming protocols.</p>
 <dl class="py method">
   <dt id="py:method:asyncio.Protocol.data_received"><code class="sig-name">Protocol.data_received(data)</code></dt>
@@ -1054,10 +1054,10 @@ can be arbitrary. It is an error to return a buffer with a zero size.</p>
   <dd><p>See the documentation of the <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.Protocol.eof_received"><code class="xref py method docutils literal">protocol.eof_received()</code></a> method.</p>
 </dd>
 </dl>
-<p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BufferedProtocol.get_buffer"><code class="xref py method docutils literal">get_buffer</code></a> can be called an arbitrary number
+<p><a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BufferedProtocol.get_buffer"><code class="xref py method docutils literal">get_buffer()</code></a> can be called an arbitrary number
 of times during a connection.  However, <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.Protocol.eof_received"><code class="xref py method docutils literal">protocol.eof_received()</code></a> is called at most once
-and, if called, <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BufferedProtocol.get_buffer"><code class="xref py method docutils literal">get_buffer</code></a> and
-<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BufferedProtocol.buffer_updated"><code class="xref py method docutils literal">buffer_updated</code></a> won’t be called after it.</p>
+and, if called, <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BufferedProtocol.get_buffer"><code class="xref py method docutils literal">get_buffer()</code></a> and
+<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.BufferedProtocol.buffer_updated"><code class="xref py method docutils literal">buffer_updated()</code></a> won’t be called after it.</p>
 <p>State machine:</p>
 <div class="highlight-none notranslate">
 <div class="highlight hl-code"><pre>
@@ -1070,7 +1070,7 @@ start -&gt; connection_made
 </div>
 <h3 id="datagram-protocols">Datagram Protocols</h3>
 <p>Datagram Protocol instances should be constructed by protocol
-factories passed to the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_datagram_endpoint"><code class="xref py method docutils literal">loop.create_datagram_endpoint</code></a> method.</p>
+factories passed to the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_datagram_endpoint"><code class="xref py method docutils literal">loop.create_datagram_endpoint()</code></a> method.</p>
 <dl class="py method">
   <dt id="py:method:asyncio.DatagramProtocol.datagram_received"><code class="sig-name">DatagramProtocol.datagram_received(data, addr)</code></dt>
   <dd><p>Called when a datagram is received.  <em>data</em> is a bytes object containing
@@ -1096,13 +1096,13 @@ failures caused by writing too many packets.</p>
 <p>The socket always appears ‘ready’ and excess packets are dropped. An
 <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py class docutils literal">OSError</code></a> with <code>errno</code> set to <a class="reference internal" href="errno.html#py:data:errno.ENOBUFS"><code class="xref py data docutils literal">errno.ENOBUFS</code></a> may
 or may not be raised; if it is raised, it will be reported to
-<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.DatagramProtocol.error_received"><code class="xref py method docutils literal">DatagramProtocol.error_received</code></a> but otherwise ignored.</p>
+<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.DatagramProtocol.error_received"><code class="xref py method docutils literal">DatagramProtocol.error_received()</code></a> but otherwise ignored.</p>
 </div>
 <a id="asyncio-subprocess-protocols"></a>
 <h3 id="subprocess-protocols">Subprocess Protocols</h3>
 <p>Subprocess Protocol instances should be constructed by protocol
-factories passed to the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec</code></a> and
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_shell"><code class="xref py method docutils literal">loop.subprocess_shell</code></a> methods.</p>
+factories passed to the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec()</code></a> and
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_shell"><code class="xref py method docutils literal">loop.subprocess_shell()</code></a> methods.</p>
 <dl class="py method">
   <dt id="py:method:asyncio.SubprocessProtocol.pipe_data_received"><code class="sig-name">SubprocessProtocol.pipe_data_received(fd, data)</code></dt>
   <dd><p>Called when the child process writes data into its stdout or stderr
@@ -1121,14 +1121,14 @@ is closed.</p>
 <dl class="py method">
   <dt id="py:method:asyncio.SubprocessProtocol.process_exited"><code class="sig-name">SubprocessProtocol.process_exited()</code></dt>
   <dd><p>Called when the child process has exited.</p>
-<p>It can be called before <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessProtocol.pipe_data_received"><code class="xref py method docutils literal">pipe_data_received</code></a> and
-<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessProtocol.pipe_connection_lost"><code class="xref py method docutils literal">pipe_connection_lost</code></a> methods.</p>
+<p>It can be called before <a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessProtocol.pipe_data_received"><code class="xref py method docutils literal">pipe_data_received()</code></a> and
+<a class="reference internal" href="asyncio-protocol.html#py:method:asyncio.SubprocessProtocol.pipe_connection_lost"><code class="xref py method docutils literal">pipe_connection_lost()</code></a> methods.</p>
 </dd>
 </dl>
 <h2 id="examples">Examples</h2>
 <a id="asyncio-example-tcp-echo-server-protocol"></a>
 <h3 id="tcp-echo-server">TCP Echo Server</h3>
-<p>Create a TCP echo server using the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_server"><code class="xref py method docutils literal">loop.create_server</code></a> method, send back
+<p>Create a TCP echo server using the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_server"><code class="xref py method docutils literal">loop.create_server()</code></a> method, send back
 received data, and close the connection:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span></span></span>
@@ -1152,10 +1152,8 @@ received data, and close the connection:</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get a reference to the event loop as we plan to use
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> low-level APIs.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get a reference to the event loop as we plan to use</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> low-level APIs.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_running_loop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">server</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">create_server</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
@@ -1170,11 +1168,11 @@ received data, and close the connection:</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <p>The <a href="asyncio-stream.html#asyncio-tcp-echo-server-streams">TCP echo server using streams</a>
-example uses the high-level <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.start_server"><code class="xref py function docutils literal">asyncio.start_server</code></a> function.</p>
+example uses the high-level <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.start_server"><code class="xref py function docutils literal">asyncio.start_server()</code></a> function.</p>
 </div>
 <a id="asyncio-example-tcp-echo-client-protocol"></a>
 <h3 id="tcp-echo-client">TCP Echo Client</h3>
-<p>A TCP echo client using the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection</code></a> method, sends
+<p>A TCP echo client using the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection()</code></a> method, sends
 data, and waits until the connection is closed:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span></span></span>
@@ -1198,10 +1196,8 @@ data, and waits until the connection is closed:</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get a reference to the event loop as we plan to use
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> low-level APIs.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get a reference to the event loop as we plan to use</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> low-level APIs.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_running_loop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">on_con_lost</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">create_future</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1211,10 +1207,8 @@ data, and waits until the connection is closed:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">        <span class="hl-meta hl-function hl-inline hl-python"><span class="hl-storage hl-type hl-function hl-inline hl-python"><span class="hl-keyword hl-declaration hl-function hl-inline hl-python">lambda</span></span></span><span class="hl-meta hl-function hl-inline hl-python"><span class="hl-meta hl-function hl-inline hl-parameters hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span><span class="hl-meta hl-function hl-inline hl-body hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">EchoClientProtocol</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">message</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">on_con_lost</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">        <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">127.0.0.1<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">8888</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Wait until the protocol signals that the connection
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> is lost and close the transport.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Wait until the protocol signals that the connection</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> is lost and close the transport.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">on_con_lost</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-finally hl-python"><span class="hl-keyword hl-control hl-exception hl-finally hl-python">finally</span><span class="hl-punctuation hl-section hl-block hl-exception hl-finally hl-python">:</span></span></span>
@@ -1225,11 +1219,11 @@ data, and waits until the connection is closed:</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <p>The <a href="asyncio-stream.html#asyncio-tcp-echo-client-streams">TCP echo client using streams</a>
-example uses the high-level <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.open_connection"><code class="xref py function docutils literal">asyncio.open_connection</code></a> function.</p>
+example uses the high-level <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.open_connection"><code class="xref py function docutils literal">asyncio.open_connection()</code></a> function.</p>
 </div>
 <a id="asyncio-udp-echo-server-protocol"></a>
 <h3 id="udp-echo-server">UDP Echo Server</h3>
-<p>A UDP echo server, using the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_datagram_endpoint"><code class="xref py method docutils literal">loop.create_datagram_endpoint</code></a>
+<p>A UDP echo server, using the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_datagram_endpoint"><code class="xref py method docutils literal">loop.create_datagram_endpoint()</code></a>
 method, sends back received data:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span></span></span>
@@ -1249,23 +1243,18 @@ method, sends back received data:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Starting UDP server<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get a reference to the event loop as we plan to use
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> low-level APIs.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get a reference to the event loop as we plan to use</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> low-level APIs.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_running_loop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> One protocol instance will be created to serve all
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> client requests.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> One protocol instance will be created to serve all</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> client requests.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">transport</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">protocol</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">create_datagram_endpoint</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">EchoServerProtocol</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">        <span class="hl-variable hl-parameter hl-python">local_addr</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">127.0.0.1<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">9999</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">sleep</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3600</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Serve for 1 hour.
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">sleep</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3600</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Serve for 1 hour.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-finally hl-python"><span class="hl-keyword hl-control hl-exception hl-finally hl-python">finally</span><span class="hl-punctuation hl-section hl-block hl-exception hl-finally hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">transport</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
@@ -1273,7 +1262,7 @@ method, sends back received data:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <a id="asyncio-udp-echo-client-protocol"></a>
 <h3 id="udp-echo-client">UDP Echo Client</h3>
-<p>A UDP echo client, using the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_datagram_endpoint"><code class="xref py method docutils literal">loop.create_datagram_endpoint</code></a>
+<p>A UDP echo client, using the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_datagram_endpoint"><code class="xref py method docutils literal">loop.create_datagram_endpoint()</code></a>
 method, sends data and closes the transport when it receives the answer:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span></span></span>
@@ -1305,10 +1294,8 @@ method, sends data and closes the transport when it receives the answer:</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get a reference to the event loop as we plan to use
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> low-level APIs.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get a reference to the event loop as we plan to use</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> low-level APIs.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_running_loop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">on_con_lost</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">create_future</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1328,7 +1315,7 @@ method, sends data and closes the transport when it receives the answer:</p>
 <a id="asyncio-example-create-connection"></a>
 <h3 id="connecting-existing-sockets">Connecting Existing Sockets</h3>
 <p>Wait until a socket receives data using the
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection</code></a> method with a protocol:</p>
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_connection"><code class="xref py method docutils literal">loop.create_connection()</code></a> method with a protocol:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span></span></span></span>
@@ -1346,37 +1333,29 @@ method, sends data and closes the transport when it receives the answer:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">data_received</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">data</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Received:<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">decode</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> We are done: close the transport;
-</span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> connection_lost() will be called automatically.
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> We are done: close the transport;</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> connection_lost() will be called automatically.</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">transport</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">connection_lost</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">exc</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> The socket has been closed
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> The socket has been closed</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">on_con_lost</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">set_result</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get a reference to the event loop as we plan to use
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> low-level APIs.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get a reference to the event loop as we plan to use</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> low-level APIs.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_running_loop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">on_con_lost</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">create_future</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create a pair of connected sockets
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create a pair of connected sockets</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">rsock</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">wsock</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">socket</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">socketpair</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Register the socket to wait for data.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Register the socket to wait for data.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">transport</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">protocol</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">create_connection</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">        <span class="hl-meta hl-function hl-inline hl-python"><span class="hl-storage hl-type hl-function hl-inline hl-python"><span class="hl-keyword hl-declaration hl-function hl-inline hl-python">lambda</span></span></span><span class="hl-meta hl-function hl-inline hl-python"><span class="hl-meta hl-function hl-inline hl-parameters hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span><span class="hl-meta hl-function hl-inline hl-body hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">MyProtocol</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">on_con_lost</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">sock</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">rsock</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Simulate the reception of data from the network.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Simulate the reception of data from the network.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">call_soon</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">wsock</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">send</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">abc<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">encode</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-exception hl-try hl-python"><span class="hl-keyword hl-control hl-exception hl-try hl-python">try</span><span class="hl-punctuation hl-section hl-block hl-exception hl-try hl-python">:</span></span></span>
@@ -1389,15 +1368,15 @@ method, sends data and closes the transport when it receives the answer:</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <p>The <a href="asyncio-eventloop.html#asyncio-example-watch-fd">watch a file descriptor for read events</a> example uses the low-level
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.add_reader"><code class="xref py method docutils literal">loop.add_reader</code></a> method to register an FD.</p>
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.add_reader"><code class="xref py method docutils literal">loop.add_reader()</code></a> method to register an FD.</p>
 <p>The <a href="asyncio-stream.html#asyncio-example-create-connection-streams">register an open socket to wait for data using streams</a> example uses high-level streams
-created by the <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.open_connection"><code class="xref py function docutils literal">open_connection</code></a> function in a coroutine.</p>
+created by the <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.open_connection"><code class="xref py function docutils literal">open_connection()</code></a> function in a coroutine.</p>
 </div>
 <a id="asyncio-example-subprocess-proto"></a>
 <h3 id="loop-subprocess-exec-and-subprocessprotocol">loop.subprocess_exec() and SubprocessProtocol</h3>
 <p>An example of a subprocess protocol used to get the output of a
 subprocess and to wait for the subprocess exit.</p>
-<p>The subprocess is created by the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec</code></a> method:</p>
+<p>The subprocess is created by the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.subprocess_exec"><code class="xref py method docutils literal">loop.subprocess_exec()</code></a> method:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span></span></span></span>
@@ -1418,12 +1397,9 @@ subprocess and to wait for the subprocess exit.</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">process_exited</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">exited</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-language hl-python">True</span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> process_exited() method can be called before
-</span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> pipe_connection_lost() method: wait until both methods are
-</span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> called.
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> process_exited() method can be called before</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> pipe_connection_lost() method: wait until both methods are</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> called.</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">check_for_exit</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">check_for_exit</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -1431,38 +1407,29 @@ subprocess and to wait for the subprocess exit.</p>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">exit_future</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">set_result</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_date</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get a reference to the event loop as we plan to use
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> low-level APIs.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get a reference to the event loop as we plan to use</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> low-level APIs.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_running_loop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">code</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">import datetime; print(datetime.datetime.now())<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">exit_future</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Future</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">loop</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create the subprocess controlled by DateProtocol;
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> redirect the standard output into a pipe.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create the subprocess controlled by DateProtocol;</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> redirect the standard output into a pipe.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">transport</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">protocol</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">subprocess_exec</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">        <span class="hl-meta hl-function hl-inline hl-python"><span class="hl-storage hl-type hl-function hl-inline hl-python"><span class="hl-keyword hl-declaration hl-function hl-inline hl-python">lambda</span></span></span><span class="hl-meta hl-function hl-inline hl-python"><span class="hl-meta hl-function hl-inline hl-parameters hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span><span class="hl-meta hl-function hl-inline hl-body hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">DateProtocol</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">exit_future</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">executable</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">-c<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">code</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">        <span class="hl-variable hl-parameter hl-python">stdin</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">stderr</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Wait for the subprocess exit using the process_exited()
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> method of the protocol.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Wait for the subprocess exit using the process_exited()</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> method of the protocol.</span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">exit_future</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Close the stdout pipe.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Close the stdout pipe.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">transport</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Read the output which was collected by the
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> pipe_data_received() method of the protocol.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Read the output which was collected by the</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> pipe_data_received() method of the protocol.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">bytes</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">protocol</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">output</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">data</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">decode</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ascii<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rstrip</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>

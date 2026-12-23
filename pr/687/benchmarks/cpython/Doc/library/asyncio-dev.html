@@ -494,9 +494,9 @@ the development asyncio has a <em>debug mode</em>.</p>
 </li>
 <li><p>Using the <a href="devmode.html#devmode">Python Development Mode</a>.</p>
 </li>
-<li><p>Passing <code>debug=True</code> to <a class="reference internal" href="asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">asyncio.run</code></a>.</p>
+<li><p>Passing <code>debug=True</code> to <a class="reference internal" href="asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">asyncio.run()</code></a>.</p>
 </li>
-<li><p>Calling <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.set_debug"><code class="xref py method docutils literal">loop.set_debug</code></a>.</p>
+<li><p>Calling <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.set_debug"><code class="xref py method docutils literal">loop.set_debug()</code></a>.</p>
 </li>
 </ul>
 <p>In addition to enabling the debug mode, consider also:</p>
@@ -514,8 +514,8 @@ using the <a class="reference internal" href="../using/cmdline.html#std:cmdoptio
 </ul>
 <p>When the debug mode is enabled:</p>
 <ul>
-<li><p>Many non-threadsafe asyncio APIs (such as <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon"><code class="xref py method docutils literal">loop.call_soon</code></a> and
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_at"><code class="xref py method docutils literal">loop.call_at</code></a> methods) raise an exception if they are called
+<li><p>Many non-threadsafe asyncio APIs (such as <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon"><code class="xref py method docutils literal">loop.call_soon()</code></a> and
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_at"><code class="xref py method docutils literal">loop.call_at()</code></a> methods) raise an exception if they are called
 from a wrong thread.</p>
 </li>
 <li><p>The execution time of the I/O selector is logged if it takes too long to
@@ -534,33 +534,31 @@ event loop, no other Tasks can run in the same thread.  When a Task
 executes an <code>await</code> expression, the running Task gets suspended, and
 the event loop executes the next Task.</p>
 <p>To schedule a <a class="reference internal" href="../glossary.html#term-callback"><span class="xref std std-term">callback</span></a> from another OS thread, the
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon_threadsafe"><code class="xref py method docutils literal">loop.call_soon_threadsafe</code></a> method should be used. Example:</p>
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon_threadsafe"><code class="xref py method docutils literal">loop.call_soon_threadsafe()</code></a> method should be used. Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">call_soon_threadsafe</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">callback</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-keyword hl-operator hl-unpacking hl-sequence hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">args</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Almost all asyncio objects are not thread safe, which is typically
 not a problem unless there is code that works with them from outside
 of a Task or a callback.  If there’s a need for such code to call a
-low-level asyncio API, the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon_threadsafe"><code class="xref py method docutils literal">loop.call_soon_threadsafe</code></a> method
+low-level asyncio API, the <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon_threadsafe"><code class="xref py method docutils literal">loop.call_soon_threadsafe()</code></a> method
 should be used, e.g.:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">call_soon_threadsafe</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fut</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">cancel</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>To schedule a coroutine object from a different OS thread, the
-<a class="reference internal" href="asyncio-task.html#py:function:asyncio.run_coroutine_threadsafe"><code class="xref py function docutils literal">run_coroutine_threadsafe</code></a> function should be used. It returns a
+<a class="reference internal" href="asyncio-task.html#py:function:asyncio.run_coroutine_threadsafe"><code class="xref py function docutils literal">run_coroutine_threadsafe()</code></a> function should be used. It returns a
 <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Future"><code class="xref py class docutils literal">concurrent.futures.Future</code></a> to access the result:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">coro_func</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">     <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">sleep</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">42</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Later in another OS thread:
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Later in another OS thread:</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">future</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run_coroutine_threadsafe</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">coro_func</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Wait for the result:
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Wait for the result:</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">result</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">future</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">result</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>To handle signals the event loop must be
 run in the main thread.</p>
-<p>The <a href="#" class="broken-link"><code class="xref py method docutils literal">loop.run_in_executor</code></a> method can be used with a
+<p>The <a href="#" class="broken-link"><code class="xref py method docutils literal">loop.run_in_executor()</code></a> method can be used with a
 <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.ThreadPoolExecutor"><code class="xref py class docutils literal">concurrent.futures.ThreadPoolExecutor</code></a> or
 <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.InterpreterPoolExecutor"><code class="xref py class docutils literal">InterpreterPoolExecutor</code></a> to execute
 blocking code in a different OS thread without blocking the OS thread
@@ -572,7 +570,7 @@ section lists APIs that can read from pipes and watch file descriptors
 without blocking the event loop. In addition, asyncio’s
 <a href="asyncio-subprocess.html#asyncio-subprocess">Subprocess</a> APIs provide a way to start a
 process and communicate with it from the event loop. Lastly, the
-aforementioned <a href="#" class="broken-link"><code class="xref py method docutils literal">loop.run_in_executor</code></a> method can also be used
+aforementioned <a href="#" class="broken-link"><code class="xref py method docutils literal">loop.run_in_executor()</code></a> method can also be used
 with a <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.ProcessPoolExecutor"><code class="xref py class docutils literal">concurrent.futures.ProcessPoolExecutor</code></a> to execute
 code in a different process.</p>
 <a id="asyncio-handle-blocking"></a>
@@ -584,7 +582,7 @@ by 1 second.</p>
 <p>An executor can be used to run a task in a different thread,
 including in a different interpreter, or even in
 a different process to avoid blocking the OS thread with the
-event loop.  See the <a href="#" class="broken-link"><code class="xref py method docutils literal">loop.run_in_executor</code></a> method for more
+event loop.  See the <a href="#" class="broken-link"><code class="xref py method docutils literal">loop.run_in_executor()</code></a> method for more
 details.</p>
 <a id="asyncio-logger"></a>
 <h2 id="logging">Logging</h2>
@@ -601,7 +599,7 @@ see <a href="../howto/logging-cookbook.html#blocking-handlers">Dealing with hand
 <h2 id="detect-never-awaited-coroutines">Detect never-awaited coroutines</h2>
 <p>When a coroutine function is called, but not awaited
 (e.g. <code>coro()</code> instead of <code>await coro()</code>)
-or the coroutine is not scheduled with <a href="#" class="broken-link"><code class="xref py method docutils literal">asyncio.create_task</code></a>, asyncio
+or the coroutine is not scheduled with <a href="#" class="broken-link"><code class="xref py method docutils literal">asyncio.create_task()</code></a>, asyncio
 will emit a <a class="reference internal" href="exceptions.html#py:exception:RuntimeWarning"><code class="xref py exception docutils literal">RuntimeWarning</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span></span></span>
@@ -630,12 +628,12 @@ will emit a <a class="reference internal" href="exceptions.html#py:exception:Run
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">test</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">  <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">test</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>The usual fix is to either await the coroutine or call the
-<a href="#" class="broken-link"><code class="xref py method docutils literal">asyncio.create_task</code></a> function:</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">asyncio.create_task()</code></a> function:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">test</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h2 id="detect-never-retrieved-exceptions">Detect never-retrieved exceptions</h2>
-<p>If a <a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.set_exception"><code class="xref py method docutils literal">Future.set_exception</code></a> is called but the Future object is
+<p>If a <a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.set_exception"><code class="xref py method docutils literal">Future.set_exception()</code></a> is called but the Future object is
 never awaited on, the exception would never be propagated to the
 user code.  In this case, asyncio would emit a log message when the
 Future object is garbage collected.</p>

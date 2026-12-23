@@ -351,7 +351,7 @@ discretion of the exporter.</p>
 <dl class="c function">
   <dt id="c:function:PyMemoryView_FromBuffer"><code class="sig-name">PyObject *PyMemoryView_FromBuffer(const Py_buffer *view)</code></dt>
   <dd><p>Create a memoryview object wrapping the given buffer structure <em>view</em>.
-For simple byte buffers, <a class="reference internal" href="memoryview.html#c:function:PyMemoryView_FromMemory"><code class="xref c function docutils literal">PyMemoryView_FromMemory</code></a> is the preferred
+For simple byte buffers, <a class="reference internal" href="memoryview.html#c:function:PyMemoryView_FromMemory"><code class="xref c function docutils literal">PyMemoryView_FromMemory()</code></a> is the preferred
 function.</p>
 </dd>
 </dl>
@@ -383,7 +383,7 @@ you must do it yourself or you will risk crashes.</p>
   <dt id="c:function:PyMemoryView_GET_BASE"><code class="sig-name">PyObject *PyMemoryView_GET_BASE(PyObject *mview)</code></dt>
   <dd><p>Return either a pointer to the exporting object that the memoryview is based
 on or <code>NULL</code> if the memoryview has been created by one of the functions
-<a class="reference internal" href="memoryview.html#c:function:PyMemoryView_FromMemory"><code class="xref c function docutils literal">PyMemoryView_FromMemory</code></a> or <a class="reference internal" href="memoryview.html#c:function:PyMemoryView_FromBuffer"><code class="xref c function docutils literal">PyMemoryView_FromBuffer</code></a>.
+<a class="reference internal" href="memoryview.html#c:function:PyMemoryView_FromMemory"><code class="xref c function docutils literal">PyMemoryView_FromMemory()</code></a> or <a class="reference internal" href="memoryview.html#c:function:PyMemoryView_FromBuffer"><code class="xref c function docutils literal">PyMemoryView_FromBuffer()</code></a>.
 <em>mview</em> <strong>must</strong> be a memoryview instance.</p>
 </dd>
 </dl>

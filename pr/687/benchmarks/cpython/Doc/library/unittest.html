@@ -518,8 +518,7 @@ suffice to meet the needs of most users.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">test_split</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">hello world<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assertEqual</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">split</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">hello<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">world<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> check that s.split fails when the separator is not a string
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> check that s.split fails when the separator is not a string</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assertRaises</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">TypeError</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">s</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">split</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
@@ -529,16 +528,16 @@ suffice to meet the needs of most users.</p>
 individual tests are defined with methods whose names start with the letters
 <code>test</code>.  This naming convention informs the test runner about which methods
 represent tests.</p>
-<p>The crux of each test is a call to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual</code></a> to check for an
-expected result; <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertTrue"><code class="xref py method docutils literal">assertTrue</code></a> or <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertFalse"><code class="xref py method docutils literal">assertFalse</code></a>
-to verify a condition; or <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises</code></a> to verify that a
+<p>The crux of each test is a call to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual()</code></a> to check for an
+expected result; <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertTrue"><code class="xref py method docutils literal">assertTrue()</code></a> or <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertFalse"><code class="xref py method docutils literal">assertFalse()</code></a>
+to verify a condition; or <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises()</code></a> to verify that a
 specific exception gets raised.  These methods are used instead of the
 :keyword:`assert` statement so the test runner can accumulate all test results
 and produce a report.</p>
-<p>The <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp</code></a> and <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown</code></a> methods allow you
+<p>The <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp()</code></a> and <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown()</code></a> methods allow you
 to define instructions that will be executed before and after each test method.
 They are covered in more detail in the section <a href="unittest.html#organizing-tests">Organizing test code</a>.</p>
-<p>The final block shows a simple way to run the tests. <a class="reference internal" href="unittest.html#py:function:unittest.main"><code class="xref py function docutils literal">unittest.main</code></a>
+<p>The final block shows a simple way to run the tests. <a class="reference internal" href="unittest.html#py:function:unittest.main"><code class="xref py function docutils literal">unittest.main()</code></a>
 provides a command-line interface to the test script.  When run from the command
 line, the above script produces an output that looks like this:</p>
 <div class="highlight hl-code"><pre>
@@ -547,7 +546,7 @@ line, the above script produces an output that looks like this:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Ran</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tests</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-constant hl-numeric hl-float hl-decimal hl-python">0<span class="hl-punctuation hl-separator hl-decimal hl-python">.</span>000</span>s</span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">OK</span></span></span></pre></div>
-<p>Passing the <code>-v</code> option to your test script will instruct <a class="reference internal" href="unittest.html#py:function:unittest.main"><code class="xref py function docutils literal">unittest.main</code></a>
+<p>Passing the <code>-v</code> option to your test script will instruct <a class="reference internal" href="unittest.html#py:function:unittest.main"><code class="xref py function docutils literal">unittest.main()</code></a>
 to enable a higher level of verbosity, and produce the following output:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">test_isupper</span></span></span> </span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">__main__</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">TestStringMethods</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">test_isupper</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ok</span></span></span>
@@ -631,7 +630,7 @@ reports all the results so far. A second :kbd:`Control-C` raises the normal
 This option may be used multiple times, in which case all test cases that
 match any of the given patterns are included.</p>
 <p>Patterns that contain a wildcard character (<code>*</code>) are matched against the
-test name using <a href="#" class="broken-link"><code class="xref py method docutils literal">fnmatch.fnmatchcase</code></a>; otherwise simple case-sensitive
+test name using <a href="#" class="broken-link"><code class="xref py method docutils literal">fnmatch.fnmatchcase()</code></a>; otherwise simple case-sensitive
 substring matching is used.</p>
 <p>Patterns are matched against the fully qualified test method name as
 imported by the test loader.</p>
@@ -676,7 +675,7 @@ tests in a project or just a subset.</p>
 discovery, all of the test files must be <a href="../tutorial/modules.html#tut-modules">modules</a> or
 <a href="../tutorial/modules.html#tut-packages">packages</a> importable from the top-level directory of
 the project (this means that their filenames must be valid <a href="../reference/lexical_analysis.html#identifiers">identifiers</a>).</p>
-<p>Test discovery is implemented in <a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.discover"><code class="xref py method docutils literal">TestLoader.discover</code></a>, but can also be
+<p>Test discovery is implemented in <a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.discover"><code class="xref py method docutils literal">TestLoader.discover()</code></a>, but can also be
 used from the command line. The basic command-line usage is:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cd</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">project_directory</span></span></span>
@@ -780,7 +779,7 @@ will identify the test case as a :dfn:`failure`.  Any other exceptions will be
 treated as :dfn:`errors`.</p>
 <p>Tests can be numerous, and their set-up can be repetitive.  Luckily, we
 can factor out set-up code by implementing a method called
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp</code></a>, which the testing framework will automatically
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp()</code></a>, which the testing framework will automatically
 call for every single test we run:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">unittest</span></span></span></span>
@@ -803,10 +802,10 @@ call for every single test we run:</p>
 by sorting the test method names with respect to the built-in
 ordering for strings.</p>
 </div>
-<p>If the <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp</code></a> method raises an exception while the test is
+<p>If the <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp()</code></a> method raises an exception while the test is
 running, the framework will consider the test to have suffered an error, and
 the test method will not be executed.</p>
-<p>Similarly, we can provide a <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown</code></a> method that tidies up
+<p>Similarly, we can provide a <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown()</code></a> method that tidies up
 after the test method has been run:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">unittest</span></span></span></span>
@@ -817,17 +816,17 @@ after the test method has been run:</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">tearDown</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">widget</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">dispose</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>If <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp</code></a> succeeded, <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown</code></a> will be
+<p>If <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp()</code></a> succeeded, <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown()</code></a> will be
 run whether the test method succeeded or not.</p>
 <p>Such a working environment for the testing code is called a
 :dfn:`test fixture`.  A new TestCase instance is created as a unique
 test fixture used to execute each individual test method.  Thus
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp</code></a>, <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown</code></a>, and <code class="xref py method docutils literal">TestCase.__init__</code>
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp()</code></a>, <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown()</code></a>, and <code class="xref py method docutils literal">TestCase.__init__()</code>
 will be called once per test.</p>
 <p>It is recommended that you use TestCase implementations to group tests together
 according to the features they test.  <a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a> provides a mechanism for
 this: the :dfn:`test suite`, represented by <a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a>’s
-<a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">TestSuite</code></a> class.  In most cases, calling <a class="reference internal" href="unittest.html#py:function:unittest.main"><code class="xref py function docutils literal">unittest.main</code></a> will do
+<a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">TestSuite</code></a> class.  In most cases, calling <a class="reference internal" href="unittest.html#py:function:unittest.main"><code class="xref py function docutils literal">unittest.main()</code></a> will do
 the right thing and collect all the module’s test cases for you and execute
 them.</p>
 <p>However, should you want to customize the building of your test suite,
@@ -904,9 +903,9 @@ automatically build <a class="reference internal" href="unittest.html#py:class:u
 tests.  In addition, it supports marking a test as an “expected failure,” a test
 that is broken and will fail, but shouldn’t be counted as a failure on a
 <a class="reference internal" href="unittest.html#py:class:unittest.TestResult"><code class="xref py class docutils literal">TestResult</code></a>.</p>
-<p>Skipping a test is simply a matter of using the <a class="reference internal" href="unittest.html#py:function:unittest.skip"><code class="xref py function docutils literal">skip</code></a> <a class="reference internal" href="../glossary.html#term-decorator"><span class="xref std std-term">decorator</span></a>
-or one of its conditional variants, calling <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.skipTest"><code class="xref py method docutils literal">TestCase.skipTest</code></a> within a
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp</code></a> or test method, or raising <a class="reference internal" href="unittest.html#py:exception:unittest.SkipTest"><code class="xref py exception docutils literal">SkipTest</code></a> directly.</p>
+<p>Skipping a test is simply a matter of using the <a class="reference internal" href="unittest.html#py:function:unittest.skip"><code class="xref py function docutils literal">skip()</code></a> <a class="reference internal" href="../glossary.html#term-decorator"><span class="xref std std-term">decorator</span></a>
+or one of its conditional variants, calling <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.skipTest"><code class="xref py method docutils literal">TestCase.skipTest()</code></a> within a
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp()</code></a> or test method, or raising <a class="reference internal" href="unittest.html#py:exception:unittest.SkipTest"><code class="xref py exception docutils literal">SkipTest</code></a> directly.</p>
 <p>Basic skipping looks like this:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">MyTestCase</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">unittest<span class="hl-punctuation hl-accessor hl-dot hl-python">.</span>TestCase</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
@@ -918,21 +917,18 @@ or one of its conditional variants, calling <a class="reference internal" href="
 <span class="hl-source hl-python">    <span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-annotation hl-function hl-python"></span></span><span class="hl-meta hl-annotation hl-function hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">unittest</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">skipIf</span></span></span></span><span class="hl-meta hl-annotation hl-function hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span><span class="hl-meta hl-annotation hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mylib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">__version__</span></span> <span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span> <span class="hl-meta hl-sequence hl-tuple hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-annotation hl-arguments hl-python">                     <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">not supported in this library version<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-annotation hl-function hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">test_format</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Tests that work for only a certain version of the library.
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Tests that work for only a certain version of the library.</span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-annotation hl-function hl-python"></span></span><span class="hl-meta hl-annotation hl-function hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">unittest</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">skipUnless</span></span></span></span><span class="hl-meta hl-annotation hl-function hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span><span class="hl-meta hl-annotation hl-arguments hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sys</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">platform</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">startswith</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">win<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">requires Windows<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-annotation hl-function hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">test_windows_support</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> windows specific testing code
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> windows specific testing code</span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">test_maybe_skipped</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">external_resource_available</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">skipTest</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">external resource not available<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> test code that depends on the external resource
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> test code that depends on the external resource</span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
 <p>This is the output of running the example above in verbose mode:</p>
 <div class="highlight hl-code"><pre>
@@ -951,16 +947,16 @@ or one of its conditional variants, calling <a class="reference internal" href="
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">MySkippedTestCase</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">unittest<span class="hl-punctuation hl-accessor hl-dot hl-python">.</span>TestCase</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">test_not_run</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-pass hl-python">pass</span></span></pre></div>
-<p><a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">TestCase.setUp</code></a> can also skip the test.  This is useful when a resource
+<p><a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">TestCase.setUp()</code></a> can also skip the test.  This is useful when a resource
 that needs to be set up is not available.</p>
-<p>Expected failures use the <a class="reference internal" href="unittest.html#py:function:unittest.expectedFailure"><code class="xref py function docutils literal">expectedFailure</code></a> decorator.</p>
+<p>Expected failures use the <a class="reference internal" href="unittest.html#py:function:unittest.expectedFailure"><code class="xref py function docutils literal">expectedFailure()</code></a> decorator.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">ExpectedFailureTestCase</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">unittest<span class="hl-punctuation hl-accessor hl-dot hl-python">.</span>TestCase</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">unittest</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-python"><span class="hl-meta hl-generic-name hl-python">expectedFailure</span></span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">    <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">test_fail</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assertEqual</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">broken<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>It’s easy to roll your own skipping decorators by making a decorator that calls
-<a class="reference internal" href="unittest.html#py:function:unittest.skip"><code class="xref py function docutils literal">skip</code></a> on the test when it wants it to be skipped.  This decorator skips
+<a class="reference internal" href="unittest.html#py:function:unittest.skip"><code class="xref py function docutils literal">skip()</code></a> on the test when it wants it to be skipped.  This decorator skips
 the test unless the passed object has a certain attribute:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">skipUnlessHasattr</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">obj</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">attr</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -995,13 +991,13 @@ be considered a failure.</p>
 <dl class="py exception">
   <dt id="py:exception:unittest.SkipTest"><em class="property">exception</em> <code class="sig-name">SkipTest(reason)</code></dt>
   <dd><p>This exception is raised to skip a test.</p>
-<p>Usually you can use <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.skipTest"><code class="xref py method docutils literal">TestCase.skipTest</code></a> or one of the skipping
+<p>Usually you can use <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.skipTest"><code class="xref py method docutils literal">TestCase.skipTest()</code></a> or one of the skipping
 decorators instead of raising this directly.</p>
 </dd>
 </dl>
-<p>Skipped tests will not have <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp</code></a> or <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown</code></a> run around them.
-Skipped classes will not have <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUpClass"><code class="xref py method docutils literal">setUpClass</code></a> or <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDownClass"><code class="xref py method docutils literal">tearDownClass</code></a> run.
-Skipped modules will not have <a class="reference internal" href="unittest.html#py:function:unittest.setUpModule"><code class="xref py function docutils literal">setUpModule</code></a> or <a class="reference internal" href="unittest.html#py:function:unittest.tearDownModule"><code class="xref py function docutils literal">tearDownModule</code></a> run.</p>
+<p>Skipped tests will not have <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp()</code></a> or <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown()</code></a> run around them.
+Skipped classes will not have <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUpClass"><code class="xref py method docutils literal">setUpClass()</code></a> or <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDownClass"><code class="xref py method docutils literal">tearDownClass()</code></a> run.
+Skipped modules will not have <a class="reference internal" href="unittest.html#py:function:unittest.setUpModule"><code class="xref py function docutils literal">setUpModule()</code></a> or <a class="reference internal" href="unittest.html#py:function:unittest.tearDownModule"><code class="xref py function docutils literal">tearDownModule()</code></a> run.</p>
 <a id="subtests"></a>
 <h2 id="distinguishing-test-iterations-using-subtests">Distinguishing test iterations using subtests</h2>
 <div class="versionadded">
@@ -1009,7 +1005,7 @@ Skipped modules will not have <a class="reference internal" href="unittest.html#
 </div>
 <p>When there are very small differences among your tests, for
 instance some parameters, unittest allows you to distinguish them inside
-the body of a test method using the <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.subTest"><code class="xref py method docutils literal">subTest</code></a> context manager.</p>
+the body of a test method using the <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.subTest"><code class="xref py method docutils literal">subTest()</code></a> context manager.</p>
 <p>For example, the following test:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python"><span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">NumbersTest</span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-punctuation hl-section hl-inheritance hl-begin hl-python">(</span></span></span><span class="hl-meta hl-class hl-inheritance hl-python"><span class="hl-entity hl-other hl-inherited-class hl-python">unittest<span class="hl-punctuation hl-accessor hl-dot hl-python">.</span>TestCase</span><span class="hl-punctuation hl-section hl-inheritance hl-end hl-python">)</span></span><span class="hl-meta hl-class hl-python"><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
@@ -1108,7 +1104,7 @@ careful about checking internal state.  Any exception, other than
 <a class="reference internal" href="exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a> or <a class="reference internal" href="unittest.html#py:exception:unittest.SkipTest"><code class="xref py exception docutils literal">SkipTest</code></a>, raised by this method will be
 considered an additional error rather than a test failure (thus increasing
 the total number of reported errors). This method will only be called if
-the <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp</code></a> succeeds, regardless of the outcome of the test method.
+the <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp()</code></a> succeeds, regardless of the outcome of the test method.
 The default implementation does nothing.</p>
 </dd>
 </dl>
@@ -1116,7 +1112,7 @@ The default implementation does nothing.</p>
   <dt id="py:method:unittest.TestCase.setUpClass"><code class="sig-name">setUpClass()</code></dt>
   <dd><p>A class method called before tests in an individual class are run.
 <code>setUpClass</code> is called with the class as the only argument
-and must be decorated as a <a class="reference internal" href="functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod</code></a>:</p>
+and must be decorated as a <a class="reference internal" href="functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod()</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-python"><span class="hl-support hl-function hl-builtin hl-python">classmethod</span></span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">setUpClass</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">cls</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -1131,7 +1127,7 @@ and must be decorated as a <a class="reference internal" href="functions.html#py
   <dt id="py:method:unittest.TestCase.tearDownClass"><code class="sig-name">tearDownClass()</code></dt>
   <dd><p>A class method called after tests in an individual class have run.
 <code>tearDownClass</code> is called with the class as the only argument
-and must be decorated as a <a href="#" class="broken-link"><code class="xref py method docutils literal">classmethod</code></a>:</p>
+and must be decorated as a <a href="#" class="broken-link"><code class="xref py method docutils literal">classmethod()</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-annotation hl-python"><span class="hl-punctuation hl-definition hl-annotation hl-python">@</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-annotation hl-python"><span class="hl-support hl-function hl-builtin hl-python">classmethod</span></span></span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">tearDownClass</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">cls</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -1146,8 +1142,8 @@ and must be decorated as a <a href="#" class="broken-link"><code class="xref py 
   <dt id="py:method:unittest.TestCase.run"><code class="sig-name">run(result=None)</code></dt>
   <dd><p>Run the test, collecting the result into the <a class="reference internal" href="unittest.html#py:class:unittest.TestResult"><code class="xref py class docutils literal">TestResult</code></a> object
 passed as <em>result</em>.  If <em>result</em> is omitted or <code>None</code>, a temporary
-result object is created (by calling the <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.defaultTestResult"><code class="xref py method docutils literal">defaultTestResult</code></a>
-method) and used. The result object is returned to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.run"><code class="xref py method docutils literal">run</code></a>’s
+result object is created (by calling the <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.defaultTestResult"><code class="xref py method docutils literal">defaultTestResult()</code></a>
+method) and used. The result object is returned to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.run"><code class="xref py method docutils literal">run()</code></a>’s
 caller.</p>
 <p>The same effect may be had by simply calling the <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">TestCase</code></a>
 instance.</p>
@@ -1160,7 +1156,7 @@ calling an instance.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.skipTest"><code class="sig-name">skipTest(reason)</code></dt>
-  <dd><p>Calling this during a test method or <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp</code></a> skips the current
+  <dd><p>Calling this during a test method or <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp()</code></a> skips the current
 test.  See <a href="unittest.html#unittest-skipping">Skipping tests and expected failures</a> for more information.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
@@ -1316,8 +1312,8 @@ report failures.  The following table lists the most commonly used methods
 </table>
 <p>All the assert methods accept a <em>msg</em> argument that, if specified, is used
 as the error message on failure (see also <a href="#" class="broken-link"><code class="xref py data docutils literal">longMessage</code></a>).
-Note that the <em>msg</em> keyword argument can be passed to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises</code></a>,
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaisesRegex"><code class="xref py method docutils literal">assertRaisesRegex</code></a>, <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertWarns"><code class="xref py method docutils literal">assertWarns</code></a>, <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertWarnsRegex"><code class="xref py method docutils literal">assertWarnsRegex</code></a>
+Note that the <em>msg</em> keyword argument can be passed to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises()</code></a>,
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaisesRegex"><code class="xref py method docutils literal">assertRaisesRegex()</code></a>, <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertWarns"><code class="xref py method docutils literal">assertWarns()</code></a>, <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertWarnsRegex"><code class="xref py method docutils literal">assertWarnsRegex()</code></a>
 only when they are used as a context manager.</p>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.assertEqual"><code class="sig-name">assertEqual(first, second, msg=None)</code></dt>
@@ -1325,7 +1321,7 @@ only when they are used as a context manager.</p>
 compare equal, the test will fail.</p>
 <p>In addition, if <em>first</em> and <em>second</em> are the exact same type and one of
 list, tuple, dict, set, frozenset or str or any type that a subclass
-registers with <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addTypeEqualityFunc"><code class="xref py method docutils literal">addTypeEqualityFunc</code></a> the type-specific equality
+registers with <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addTypeEqualityFunc"><code class="xref py method docutils literal">addTypeEqualityFunc()</code></a> the type-specific equality
 function will be called in order to generate a more useful default
 error message (see also the <a href="unittest.html#type-specific-methods">list of type-specific methods</a>).</p>
 <div class="versionchanged">
@@ -1334,7 +1330,7 @@ error message (see also the <a href="unittest.html#type-specific-methods">list o
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
-<p><a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertMultiLineEqual"><code class="xref py method docutils literal">assertMultiLineEqual</code></a> added as the default type equality
+<p><a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertMultiLineEqual"><code class="xref py method docutils literal">assertMultiLineEqual()</code></a> added as the default type equality
 function for comparing strings.</p>
 </div>
 </dd>
@@ -1387,7 +1383,7 @@ provide a better error message in case of failure.</p>
   <dt id="py:method:unittest.TestCase.assertIsInstance"><code class="sig-name">assertIsInstance(obj, cls, msg=None)</code></dt>
   <dt id="py:method:unittest.TestCase.assertNotIsInstance"><code class="sig-name">assertNotIsInstance(obj, cls, msg=None)</code></dt>
   <dd><p>Test that <em>obj</em> is (or is not) an instance of <em>cls</em> (which can be a
-class or a tuple of classes, as supported by <a class="reference internal" href="functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance</code></a>).
+class or a tuple of classes, as supported by <a class="reference internal" href="functions.html#py:function:isinstance"><code class="xref py function docutils literal">isinstance()</code></a>).
 To check for the exact type, use <a href="#" class="broken-link"><code class="xref py function docutils literal">assertIs(type(obj), cls)</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -1398,7 +1394,7 @@ To check for the exact type, use <a href="#" class="broken-link"><code class="xr
   <dt id="py:method:unittest.TestCase.assertIsSubclass"><code class="sig-name">assertIsSubclass(cls, superclass, msg=None)</code></dt>
   <dt id="py:method:unittest.TestCase.assertNotIsSubclass"><code class="sig-name">assertNotIsSubclass(cls, superclass, msg=None)</code></dt>
   <dd><p>Test that <em>cls</em> is (or is not) a subclass of <em>superclass</em> (which can be a
-class or a tuple of classes, as supported by <a class="reference internal" href="functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass</code></a>).
+class or a tuple of classes, as supported by <a class="reference internal" href="functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass()</code></a>).
 To check for the exact type, use <a href="#" class="broken-link"><code class="xref py function docutils literal">assertIs(cls, superclass)</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -1480,7 +1476,7 @@ with minimum <em>level</em></p>
   <dt><code class="sig-name">assertRaises(exception, *, msg=None)</code></dt>
   <dd><p>Test that an exception is raised when <em>callable</em> is called with any
 positional or keyword arguments that are also passed to
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises</code></a>.  The test passes if <em>exception</em> is raised, is an
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises()</code></a>.  The test passes if <em>exception</em> is raised, is an
 error if another exception is raised, or fails if no exception is raised.
 To catch any of a group of exceptions, a tuple containing the exception
 classes may be passed as <em>exception</em>.</p>
@@ -1490,7 +1486,7 @@ inline rather than as a function:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assertRaises</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">SomeException</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">do_something</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>When used as a context manager, <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises</code></a> accepts the
+<p>When used as a context manager, <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises()</code></a> accepts the
 additional keyword argument <em>msg</em>.</p>
 <p>The context manager will store the caught exception object in its
 <code class="xref py attribute docutils literal">exception</code> attribute.  This can be useful if the intention
@@ -1503,7 +1499,7 @@ is to perform additional checks on the exception raised:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assertEqual</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">the_exception</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">error_code</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.1:</span></p>
-<p>Added the ability to use <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises</code></a> as a context manager.</p>
+<p>Added the ability to use <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises()</code></a> as a context manager.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
@@ -1518,10 +1514,10 @@ is to perform additional checks on the exception raised:</p>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.assertRaisesRegex"><code class="sig-name">assertRaisesRegex(exception, regex, callable, *args, **kwds)</code></dt>
   <dt><code class="sig-name">assertRaisesRegex(exception, regex, *, msg=None)</code></dt>
-  <dd><p>Like <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises</code></a> but also tests that <em>regex</em> matches
+  <dd><p>Like <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises()</code></a> but also tests that <em>regex</em> matches
 on the string representation of the raised exception.  <em>regex</em> may be
 a regular expression object or a string containing a regular expression
-suitable for use by <a class="reference internal" href="re.html#py:function:re.search"><code class="xref py function docutils literal">re.search</code></a>.  Examples:</p>
+suitable for use by <a class="reference internal" href="re.html#py:function:re.search"><code class="xref py function docutils literal">re.search()</code></a>.  Examples:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assertRaisesRegex</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">ValueError</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">invalid literal for.*XYZ&#39;$<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                       <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">int</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">XYZ<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -1535,7 +1531,7 @@ suitable for use by <a class="reference internal" href="re.html#py:function:re.s
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
-<p>Renamed to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaisesRegex"><code class="xref py method docutils literal">assertRaisesRegex</code></a>.</p>
+<p>Renamed to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRaisesRegex"><code class="xref py method docutils literal">assertRaisesRegex()</code></a>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
@@ -1548,7 +1544,7 @@ suitable for use by <a class="reference internal" href="re.html#py:function:re.s
   <dt><code class="sig-name">assertWarns(warning, *, msg=None)</code></dt>
   <dd><p>Test that a warning is triggered when <em>callable</em> is called with any
 positional or keyword arguments that are also passed to
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertWarns"><code class="xref py method docutils literal">assertWarns</code></a>.  The test passes if <em>warning</em> is triggered and
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertWarns"><code class="xref py method docutils literal">assertWarns()</code></a>.  The test passes if <em>warning</em> is triggered and
 fails if it isn’t.  Any exception is an error.
 To catch any of a group of warnings, a tuple containing the warning
 classes may be passed as <em>warnings</em>.</p>
@@ -1558,7 +1554,7 @@ inline rather than as a function:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assertWarns</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">SomeWarning</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">do_something</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>When used as a context manager, <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertWarns"><code class="xref py method docutils literal">assertWarns</code></a> accepts the
+<p>When used as a context manager, <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertWarns"><code class="xref py method docutils literal">assertWarns()</code></a> accepts the
 additional keyword argument <em>msg</em>.</p>
 <p>The context manager will store the caught warning object in its
 <code class="xref py attribute docutils literal">warning</code> attribute, and the source line which triggered the
@@ -1585,10 +1581,10 @@ is called.</p>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.assertWarnsRegex"><code class="sig-name">assertWarnsRegex(warning, regex, callable, *args, **kwds)</code></dt>
   <dt><code class="sig-name">assertWarnsRegex(warning, regex, *, msg=None)</code></dt>
-  <dd><p>Like <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertWarns"><code class="xref py method docutils literal">assertWarns</code></a> but also tests that <em>regex</em> matches on the
+  <dd><p>Like <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertWarns"><code class="xref py method docutils literal">assertWarns()</code></a> but also tests that <em>regex</em> matches on the
 message of the triggered warning.  <em>regex</em> may be a regular expression
 object or a string containing a regular expression suitable for use
-by <a class="reference internal" href="re.html#py:function:re.search"><code class="xref py function docutils literal">re.search</code></a>.  Example:</p>
+by <a class="reference internal" href="re.html#py:function:re.search"><code class="xref py function docutils literal">re.search()</code></a>.  Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">assertWarnsRegex</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">DeprecationWarning</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                      <span class="hl-storage hl-type hl-string hl-python">r</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-source hl-regexp hl-python">legacy_function<span class="hl-constant hl-character hl-escape hl-backslash hl-regexp">\(</span><span class="hl-constant hl-character hl-escape hl-backslash hl-regexp">\)</span> is deprecated</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
@@ -1658,7 +1654,7 @@ logger, which will catch all messages.</p>
 <p>If given, <em>level</em> should be either a numeric logging level or
 its string equivalent (for example either <code>"ERROR"</code> or
 <a class="reference internal" href="logging.html#py:data:logging.ERROR"><code class="xref py data docutils literal">logging.ERROR</code></a>).  The default is <a class="reference internal" href="logging.html#py:data:logging.INFO"><code class="xref py data docutils literal">logging.INFO</code></a>.</p>
-<p>Unlike <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertLogs"><code class="xref py method docutils literal">assertLogs</code></a>, nothing will be returned by the context
+<p>Unlike <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertLogs"><code class="xref py method docutils literal">assertLogs()</code></a>, nothing will be returned by the context
 manager.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
@@ -1807,14 +1803,14 @@ regardless of their order.</p>
 equal by computing the difference, rounding to the given number of
 decimal <em>places</em> (default 7), and comparing to zero.  Note that these
 methods round the values to the given number of <em>decimal places</em> (i.e.
-like the <a class="reference internal" href="functions.html#py:function:round"><code class="xref py function docutils literal">round</code></a> function) and not <em>significant digits</em>.</p>
+like the <a class="reference internal" href="functions.html#py:function:round"><code class="xref py function docutils literal">round()</code></a> function) and not <em>significant digits</em>.</p>
 <p>If <em>delta</em> is supplied instead of <em>places</em> then the difference
 between <em>first</em> and <em>second</em> must be less or equal to (or greater than) <em>delta</em>.</p>
 <p>Supplying both <em>delta</em> and <em>places</em> raises a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
-<p><a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertAlmostEqual"><code class="xref py method docutils literal">assertAlmostEqual</code></a> automatically considers almost equal objects
-that compare equal.  <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertNotAlmostEqual"><code class="xref py method docutils literal">assertNotAlmostEqual</code></a> automatically fails
+<p><a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertAlmostEqual"><code class="xref py method docutils literal">assertAlmostEqual()</code></a> automatically considers almost equal objects
+that compare equal.  <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertNotAlmostEqual"><code class="xref py method docutils literal">assertNotAlmostEqual()</code></a> automatically fails
 if the objects compare equal.  Added the <em>delta</em> keyword argument.</p>
 </div>
 </dd>
@@ -1841,7 +1837,7 @@ on the method name.  If not, the test will fail:</p>
 of failure, the error message will include the pattern and the <em>text</em> (or
 the pattern and the part of <em>text</em> that unexpectedly matched).  <em>regex</em>
 may be a regular expression object or a string containing a regular
-expression suitable for use by <a class="reference internal" href="re.html#py:function:re.search"><code class="xref py function docutils literal">re.search</code></a>.</p>
+expression suitable for use by <a class="reference internal" href="re.html#py:function:re.search"><code class="xref py function docutils literal">re.search()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
 <p>Added under the name <code>assertRegexpMatches</code>.</p>
@@ -1849,11 +1845,11 @@ expression suitable for use by <a class="reference internal" href="re.html#py:fu
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
 <p>The method <code>assertRegexpMatches()</code> has been renamed to
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRegex"><code class="xref py method docutils literal">assertRegex</code></a>.</p>
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertRegex"><code class="xref py method docutils literal">assertRegex()</code></a>.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
-<p><a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertNotRegex"><code class="xref py method docutils literal">assertNotRegex</code></a>.</p>
+<p><a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertNotRegex"><code class="xref py method docutils literal">assertNotRegex()</code></a>.</p>
 </div>
 </dd>
 </dl>
@@ -1913,16 +1909,16 @@ with a <em>suffix</em>.
 </dd>
 </dl>
 <a id="type-specific-methods"></a>
-<p>The <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual</code></a> method dispatches the equality check for objects of
+<p>The <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual()</code></a> method dispatches the equality check for objects of
 the same type to different type-specific methods.  These methods are already
 implemented for most of the built-in types, but it’s also possible to
-register new methods using <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addTypeEqualityFunc"><code class="xref py method docutils literal">addTypeEqualityFunc</code></a>:</p>
+register new methods using <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addTypeEqualityFunc"><code class="xref py method docutils literal">addTypeEqualityFunc()</code></a>:</p>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.addTypeEqualityFunc"><code class="sig-name">addTypeEqualityFunc(typeobj, function)</code></dt>
-  <dd><p>Registers a type-specific method called by <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual</code></a> to check
+  <dd><p>Registers a type-specific method called by <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual()</code></a> to check
 if two objects of exactly the same <em>typeobj</em> (not subclasses) compare
 equal.  <em>function</em> must take two positional arguments and a third msg=None
-keyword argument just as <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual</code></a> does.  It must raise
+keyword argument just as <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual()</code></a> does.  It must raise
 <a href="#" class="broken-link"><code class="xref py data docutils literal">self.failureException(msg)</code></a> when inequality
 between the first two parameters is detected – possibly providing useful
 information and explaining the inequalities in details in the error
@@ -1933,7 +1929,7 @@ message.</p>
 </dd>
 </dl>
 <p>The list of type-specific methods automatically used by
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual</code></a> are summarized in the following table.  Note
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual()</code></a> are summarized in the following table.  Note
 that it’s usually not necessary to invoke these methods directly.</p>
 <table>
 <thead>
@@ -2002,7 +1998,7 @@ that it’s usually not necessary to invoke these methods directly.</p>
   <dd><p>Test that the multiline string <em>first</em> is equal to the string <em>second</em>.
 When not equal a diff of the two strings highlighting the differences
 will be included in the error message. This method is used by default
-when comparing strings with <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual</code></a>.</p>
+when comparing strings with <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
 </div>
@@ -2014,9 +2010,9 @@ when comparing strings with <a class="reference internal" href="unittest.html#py
 <em>first</em> and <em>second</em> must be instances of <em>seq_type</em> or a failure will
 be raised.  If the sequences are different an error message is
 constructed that shows the difference between the two.</p>
-<p>This method is not called directly by <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual</code></a>, but
-it’s used to implement <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertListEqual"><code class="xref py method docutils literal">assertListEqual</code></a> and
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertTupleEqual"><code class="xref py method docutils literal">assertTupleEqual</code></a>.</p>
+<p>This method is not called directly by <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual()</code></a>, but
+it’s used to implement <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertListEqual"><code class="xref py method docutils literal">assertListEqual()</code></a> and
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertTupleEqual"><code class="xref py method docutils literal">assertTupleEqual()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
 </div>
@@ -2029,7 +2025,7 @@ it’s used to implement <a class="reference internal" href="unittest.html#py:me
 constructed that shows only the differences between the two.  An error
 is also raised if either of the parameters are of the wrong type.
 These methods are used by default when comparing lists or tuples with
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual</code></a>.</p>
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
 </div>
@@ -2039,8 +2035,8 @@ These methods are used by default when comparing lists or tuples with
   <dt id="py:method:unittest.TestCase.assertSetEqual"><code class="sig-name">assertSetEqual(first, second, msg=None)</code></dt>
   <dd><p>Tests that two sets are equal.  If not, an error message is constructed
 that lists the differences between the sets.  This method is used by
-default when comparing sets or frozensets with <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual</code></a>.</p>
-<p>Fails if either of <em>first</em> or <em>second</em> does not have a <a class="reference internal" href="stdtypes.html#py:method:frozenset.difference"><code class="xref py method docutils literal">difference</code></a>
+default when comparing sets or frozensets with <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual()</code></a>.</p>
+<p>Fails if either of <em>first</em> or <em>second</em> does not have a <a class="reference internal" href="stdtypes.html#py:method:frozenset.difference"><code class="xref py method docutils literal">difference()</code></a>
 method.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
@@ -2052,7 +2048,7 @@ method.</p>
   <dd><p>Test that two dictionaries are equal.  If not, an error message is
 constructed that shows the differences in the dictionaries. This
 method will be used by default to compare dictionaries in
-calls to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual</code></a>.</p>
+calls to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertEqual"><code class="xref py method docutils literal">assertEqual()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
 </div>
@@ -2096,9 +2092,9 @@ calling the assert methods.</p>
   <dd><p>This attribute controls the maximum length of diffs output by assert
 methods that report diffs on failure. It defaults to 80*8 characters.
 Assert methods affected by this attribute are
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertSequenceEqual"><code class="xref py method docutils literal">assertSequenceEqual</code></a> (including all the sequence comparison
-methods that delegate to it), <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertDictEqual"><code class="xref py method docutils literal">assertDictEqual</code></a> and
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertMultiLineEqual"><code class="xref py method docutils literal">assertMultiLineEqual</code></a>.</p>
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertSequenceEqual"><code class="xref py method docutils literal">assertSequenceEqual()</code></a> (including all the sequence comparison
+methods that delegate to it), <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertDictEqual"><code class="xref py method docutils literal">assertDictEqual()</code></a> and
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.assertMultiLineEqual"><code class="xref py method docutils literal">assertMultiLineEqual()</code></a>.</p>
 <p>Setting <code>maxDiff</code> to <code>None</code> means that there is no maximum length of
 diffs.</p>
 <div class="versionadded">
@@ -2118,7 +2114,7 @@ the test:</p>
   <dt id="py:method:unittest.TestCase.defaultTestResult"><code class="sig-name">defaultTestResult()</code></dt>
   <dd><p>Return an instance of the test result class that should be used for this
 test case class (if no other result instance is provided to the
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.run"><code class="xref py method docutils literal">run</code></a> method).</p>
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.run"><code class="xref py method docutils literal">run()</code></a> method).</p>
 <p>For <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">TestCase</code></a> instances, this will always be an instance of
 <a class="reference internal" href="unittest.html#py:class:unittest.TestResult"><code class="xref py class docutils literal">TestResult</code></a>; subclasses of <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">TestCase</code></a> should override this
 as necessary.</p>
@@ -2147,12 +2143,12 @@ with unittest extensions and adding the test name was moved to the
 </dl>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.addCleanup"><code class="sig-name">addCleanup(function, /, *args, **kwargs)</code></dt>
-  <dd><p>Add a function to be called after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown</code></a> to cleanup resources
+  <dd><p>Add a function to be called after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown()</code></a> to cleanup resources
 used during the test. Functions will be called in reverse order to the
 order they are added (:abbr:`LIFO (last-in, first-out)`).  They
 are called with any arguments and keyword arguments passed into
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addCleanup"><code class="xref py method docutils literal">addCleanup</code></a> when they are added.</p>
-<p>If <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp</code></a> fails, meaning that <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown</code></a> is not called,
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addCleanup"><code class="xref py method docutils literal">addCleanup()</code></a> when they are added.</p>
+<p>If <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp()</code></a> fails, meaning that <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown()</code></a> is not called,
 then any cleanup functions added will still be called.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
@@ -2162,9 +2158,9 @@ then any cleanup functions added will still be called.</p>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.enterContext"><code class="sig-name">enterContext(cm)</code></dt>
   <dd><p>Enter the supplied <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a>.  If successful, also
-add its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> method as a cleanup function by
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addCleanup"><code class="xref py method docutils literal">addCleanup</code></a> and return the result of the
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> method.</p>
+add its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__()</code></a> method as a cleanup function by
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addCleanup"><code class="xref py method docutils literal">addCleanup()</code></a> and return the result of the
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__()</code></a> method.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
@@ -2172,13 +2168,13 @@ add its <a class="reference internal" href="../reference/datamodel.html#py:metho
 </dl>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.doCleanups"><code class="sig-name">doCleanups()</code></dt>
-  <dd><p>This method is called unconditionally after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown</code></a>, or
-after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp</code></a> if <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp</code></a> raises an exception.</p>
+  <dd><p>This method is called unconditionally after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown()</code></a>, or
+after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp()</code></a> if <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">setUp()</code></a> raises an exception.</p>
 <p>It is responsible for calling all the cleanup functions added by
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addCleanup"><code class="xref py method docutils literal">addCleanup</code></a>. If you need cleanup functions to be called
-<em>prior</em> to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown</code></a> then you can call <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.doCleanups"><code class="xref py method docutils literal">doCleanups</code></a>
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addCleanup"><code class="xref py method docutils literal">addCleanup()</code></a>. If you need cleanup functions to be called
+<em>prior</em> to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown()</code></a> then you can call <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.doCleanups"><code class="xref py method docutils literal">doCleanups()</code></a>
 yourself.</p>
-<p><a class="reference internal" href="unittest.html#py:method:unittest.TestCase.doCleanups"><code class="xref py method docutils literal">doCleanups</code></a> pops methods off the stack of cleanup
+<p><a class="reference internal" href="unittest.html#py:method:unittest.TestCase.doCleanups"><code class="xref py method docutils literal">doCleanups()</code></a> pops methods off the stack of cleanup
 functions one at a time, so it can be called at any time.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
@@ -2187,12 +2183,12 @@ functions one at a time, so it can be called at any time.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.addClassCleanup"><em class="property">classmethod</em> <code class="sig-name">addClassCleanup(function, /, *args, **kwargs)</code></dt>
-  <dd><p>Add a function to be called after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDownClass"><code class="xref py method docutils literal">tearDownClass</code></a> to cleanup
+  <dd><p>Add a function to be called after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDownClass"><code class="xref py method docutils literal">tearDownClass()</code></a> to cleanup
 resources used during the test class. Functions will be called in reverse
 order to the order they are added (:abbr:`LIFO (last-in, first-out)`).
 They are called with any arguments and keyword arguments passed into
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addClassCleanup"><code class="xref py method docutils literal">addClassCleanup</code></a> when they are added.</p>
-<p>If <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUpClass"><code class="xref py method docutils literal">setUpClass</code></a> fails, meaning that <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDownClass"><code class="xref py method docutils literal">tearDownClass</code></a> is not
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addClassCleanup"><code class="xref py method docutils literal">addClassCleanup()</code></a> when they are added.</p>
+<p>If <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUpClass"><code class="xref py method docutils literal">setUpClass()</code></a> fails, meaning that <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDownClass"><code class="xref py method docutils literal">tearDownClass()</code></a> is not
 called, then any cleanup functions added will still be called.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -2202,9 +2198,9 @@ called, then any cleanup functions added will still be called.</p>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.enterClassContext"><em class="property">classmethod</em> <code class="sig-name">enterClassContext(cm)</code></dt>
   <dd><p>Enter the supplied <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a>.  If successful, also
-add its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> method as a cleanup function by
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addClassCleanup"><code class="xref py method docutils literal">addClassCleanup</code></a> and return the result of the
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> method.</p>
+add its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__()</code></a> method as a cleanup function by
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addClassCleanup"><code class="xref py method docutils literal">addClassCleanup()</code></a> and return the result of the
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__()</code></a> method.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
@@ -2212,13 +2208,13 @@ add its <a class="reference internal" href="../reference/datamodel.html#py:metho
 </dl>
 <dl class="py method">
   <dt id="py:method:unittest.TestCase.doClassCleanups"><em class="property">classmethod</em> <code class="sig-name">doClassCleanups()</code></dt>
-  <dd><p>This method is called unconditionally after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDownClass"><code class="xref py method docutils literal">tearDownClass</code></a>, or
-after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUpClass"><code class="xref py method docutils literal">setUpClass</code></a> if <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUpClass"><code class="xref py method docutils literal">setUpClass</code></a> raises an exception.</p>
+  <dd><p>This method is called unconditionally after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDownClass"><code class="xref py method docutils literal">tearDownClass()</code></a>, or
+after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUpClass"><code class="xref py method docutils literal">setUpClass()</code></a> if <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUpClass"><code class="xref py method docutils literal">setUpClass()</code></a> raises an exception.</p>
 <p>It is responsible for calling all the cleanup functions added by
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addClassCleanup"><code class="xref py method docutils literal">addClassCleanup</code></a>. If you need cleanup functions to be called
-<em>prior</em> to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDownClass"><code class="xref py method docutils literal">tearDownClass</code></a> then you can call
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.doClassCleanups"><code class="xref py method docutils literal">doClassCleanups</code></a> yourself.</p>
-<p><a class="reference internal" href="unittest.html#py:method:unittest.TestCase.doClassCleanups"><code class="xref py method docutils literal">doClassCleanups</code></a> pops methods off the stack of cleanup
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.addClassCleanup"><code class="xref py method docutils literal">addClassCleanup()</code></a>. If you need cleanup functions to be called
+<em>prior</em> to <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDownClass"><code class="xref py method docutils literal">tearDownClass()</code></a> then you can call
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.doClassCleanups"><code class="xref py method docutils literal">doClassCleanups()</code></a> yourself.</p>
+<p><a class="reference internal" href="unittest.html#py:method:unittest.TestCase.doClassCleanups"><code class="xref py method docutils literal">doClassCleanups()</code></a> pops methods off the stack of cleanup
 functions one at a time, so it can be called at any time.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -2246,7 +2242,7 @@ asyncio policy system.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:unittest.IsolatedAsyncioTestCase.asyncSetUp"><em class="property">async</em> <code class="sig-name">asyncSetUp()</code></dt>
-  <dd><p>Method called to prepare the test fixture. This is called after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">TestCase.setUp</code></a>.
+  <dd><p>Method called to prepare the test fixture. This is called after <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUp"><code class="xref py method docutils literal">TestCase.setUp()</code></a>.
 This is called immediately before calling the test method; other than
 <a class="reference internal" href="exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a> or <a class="reference internal" href="unittest.html#py:exception:unittest.SkipTest"><code class="xref py exception docutils literal">SkipTest</code></a>, any exception raised by this method
 will be considered an error rather than a test failure. The default implementation
@@ -2256,13 +2252,13 @@ does nothing.</p>
 <dl class="py method">
   <dt id="py:method:unittest.IsolatedAsyncioTestCase.asyncTearDown"><em class="property">async</em> <code class="sig-name">asyncTearDown()</code></dt>
   <dd><p>Method called immediately after the test method has been called and the
-result recorded.  This is called before <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown</code></a>. This is called even if
+result recorded.  This is called before <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDown"><code class="xref py method docutils literal">tearDown()</code></a>. This is called even if
 the test method raised an exception, so the implementation in subclasses may need
 to be particularly careful about checking internal state.  Any exception, other than
 <a class="reference internal" href="exceptions.html#py:exception:AssertionError"><code class="xref py exception docutils literal">AssertionError</code></a> or <a class="reference internal" href="unittest.html#py:exception:unittest.SkipTest"><code class="xref py exception docutils literal">SkipTest</code></a>, raised by this method will be
 considered an additional error rather than a test failure (thus increasing
 the total number of reported errors). This method will only be called if
-the <a class="reference internal" href="unittest.html#py:method:unittest.IsolatedAsyncioTestCase.asyncSetUp"><code class="xref py method docutils literal">asyncSetUp</code></a> succeeds, regardless of the outcome of the test method.
+the <a class="reference internal" href="unittest.html#py:method:unittest.IsolatedAsyncioTestCase.asyncSetUp"><code class="xref py method docutils literal">asyncSetUp()</code></a> succeeds, regardless of the outcome of the test method.
 The default implementation does nothing.</p>
 </dd>
 </dl>
@@ -2274,9 +2270,9 @@ The default implementation does nothing.</p>
 <dl class="py method">
   <dt id="py:method:unittest.IsolatedAsyncioTestCase.enterAsyncContext"><em class="property">async</em> <code class="sig-name">enterAsyncContext(cm)</code></dt>
   <dd><p>Enter the supplied <a class="reference internal" href="../glossary.html#term-asynchronous-context-manager"><span class="xref std std-term">asynchronous context manager</span></a>.  If successful,
-also add its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__aexit__"><code class="xref py method docutils literal">__aexit__</code></a> method as a cleanup function by
-<a class="reference internal" href="unittest.html#py:method:unittest.IsolatedAsyncioTestCase.addAsyncCleanup"><code class="xref py method docutils literal">addAsyncCleanup</code></a> and return the result of the
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__aenter__"><code class="xref py method docutils literal">__aenter__</code></a> method.</p>
+also add its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__aexit__"><code class="xref py method docutils literal">__aexit__()</code></a> method as a cleanup function by
+<a class="reference internal" href="unittest.html#py:method:unittest.IsolatedAsyncioTestCase.addAsyncCleanup"><code class="xref py method docutils literal">addAsyncCleanup()</code></a> and return the result of the
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__aenter__"><code class="xref py method docutils literal">__aenter__()</code></a> method.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
@@ -2287,8 +2283,8 @@ also add its <a class="reference internal" href="../reference/datamodel.html#py:
   <dd><p>Sets up a new event loop to run the test, collecting the result into
 the <a class="reference internal" href="unittest.html#py:class:unittest.TestResult"><code class="xref py class docutils literal">TestResult</code></a> object passed as <em>result</em>.  If <em>result</em> is
 omitted or <code>None</code>, a temporary result object is created (by calling
-the <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.defaultTestResult"><code class="xref py method docutils literal">defaultTestResult</code></a> method) and used. The result object is
-returned to <a class="reference internal" href="unittest.html#py:method:unittest.IsolatedAsyncioTestCase.run"><code class="xref py method docutils literal">run</code></a>’s caller. At the end of the test all the tasks
+the <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.defaultTestResult"><code class="xref py method docutils literal">defaultTestResult()</code></a> method) and used. The result object is
+returned to <a class="reference internal" href="unittest.html#py:method:unittest.IsolatedAsyncioTestCase.run"><code class="xref py method docutils literal">run()</code></a>’s caller. At the end of the test all the tasks
 in the event loop are cancelled.</p>
 </dd>
 </dl>
@@ -2363,7 +2359,7 @@ methods are available to add tests to <a class="reference internal" href="unitte
   <dt id="py:method:unittest.TestSuite.addTests"><code class="sig-name">TestSuite.addTests(tests)</code></dt>
   <dd><p>Add all the tests from an iterable of <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">TestCase</code></a> and <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">TestSuite</code></a>
 instances to this test suite.</p>
-<p>This is equivalent to iterating over <em>tests</em>, calling <a class="reference internal" href="unittest.html#py:method:unittest.TestSuite.addTest"><code class="xref py method docutils literal">addTest</code></a> for
+<p>This is equivalent to iterating over <em>tests</em>, calling <a class="reference internal" href="unittest.html#py:method:unittest.TestSuite.addTest"><code class="xref py method docutils literal">addTest()</code></a> for
 each element.</p>
 </dd>
 </dl>
@@ -2372,7 +2368,7 @@ each element.</p>
   <dt id="py:method:unittest.TestSuite.run"><code class="sig-name">run(result)</code></dt>
   <dd><p>Run the tests associated with this suite, collecting the result into the
 test result object passed as <em>result</em>.  Note that unlike
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.run"><code class="xref py method docutils literal">TestCase.run</code></a>, <a class="reference internal" href="unittest.html#py:method:unittest.TestSuite.run"><code class="xref py method docutils literal">TestSuite.run</code></a> requires the result object to
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.run"><code class="xref py method docutils literal">TestCase.run()</code></a>, <a class="reference internal" href="unittest.html#py:method:unittest.TestSuite.run"><code class="xref py method docutils literal">TestSuite.run()</code></a> requires the result object to
 be passed in.</p>
 </dd>
 </dl>
@@ -2392,29 +2388,29 @@ individual tests and sub-suites.</p>
 <dl class="py method">
   <dt id="py:method:unittest.TestSuite.__iter__"><code class="sig-name">__iter__()</code></dt>
   <dd><p>Tests grouped by a <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">TestSuite</code></a> are always accessed by iteration.
-Subclasses can lazily provide tests by overriding <code class="xref py method docutils literal">__iter__</code>. Note
+Subclasses can lazily provide tests by overriding <code class="xref py method docutils literal">__iter__()</code>. Note
 that this method may be called several times on a single suite (for
 example when counting tests or comparing for equality) so the tests
-returned by repeated iterations before <a class="reference internal" href="unittest.html#py:method:unittest.TestSuite.run"><code class="xref py method docutils literal">TestSuite.run</code></a> must be the
-same for each call iteration. After <a class="reference internal" href="unittest.html#py:method:unittest.TestSuite.run"><code class="xref py method docutils literal">TestSuite.run</code></a>, callers should
+returned by repeated iterations before <a class="reference internal" href="unittest.html#py:method:unittest.TestSuite.run"><code class="xref py method docutils literal">TestSuite.run()</code></a> must be the
+same for each call iteration. After <a class="reference internal" href="unittest.html#py:method:unittest.TestSuite.run"><code class="xref py method docutils literal">TestSuite.run()</code></a>, callers should
 not rely on the tests returned by this method unless the caller uses a
-subclass that overrides <code class="xref py method docutils literal">TestSuite._removeTestAtIndex</code> to preserve
+subclass that overrides <code class="xref py method docutils literal">TestSuite._removeTestAtIndex()</code> to preserve
 test references.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
 <p>In earlier versions the <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">TestSuite</code></a> accessed tests directly rather
-than through iteration, so overriding <code class="xref py method docutils literal">__iter__</code> wasn’t sufficient
+than through iteration, so overriding <code class="xref py method docutils literal">__iter__()</code> wasn’t sufficient
 for providing tests.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>In earlier versions the <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">TestSuite</code></a> held references to each
-<a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">TestCase</code></a> after <a class="reference internal" href="unittest.html#py:method:unittest.TestSuite.run"><code class="xref py method docutils literal">TestSuite.run</code></a>. Subclasses can restore
-that behavior by overriding <code class="xref py method docutils literal">TestSuite._removeTestAtIndex</code>.</p>
+<a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">TestCase</code></a> after <a class="reference internal" href="unittest.html#py:method:unittest.TestSuite.run"><code class="xref py method docutils literal">TestSuite.run()</code></a>. Subclasses can restore
+that behavior by overriding <code class="xref py method docutils literal">TestSuite._removeTestAtIndex()</code>.</p>
 </div>
 </dd>
 </dl>
-<p>In the typical usage of a <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">TestSuite</code></a> object, the <a class="reference internal" href="unittest.html#py:method:unittest.TestSuite.run"><code class="xref py method docutils literal">run</code></a> method
+<p>In the typical usage of a <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">TestSuite</code></a> object, the <a class="reference internal" href="unittest.html#py:method:unittest.TestSuite.run"><code class="xref py method docutils literal">run()</code></a> method
 is invoked by a <code class="xref py class docutils literal">TestRunner</code> rather than by the end-user test harness.</p>
 </dd>
 </dl>
@@ -2445,9 +2441,9 @@ run.</p>
   <dd><p>Return a suite of all test cases contained in the <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">TestCase</code></a>-derived
 <code class="xref py class docutils literal">testCaseClass</code>.</p>
 <p>A test case instance is created for each method named by
-<a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.getTestCaseNames"><code class="xref py method docutils literal">getTestCaseNames</code></a>. By default these are the method names
-beginning with <code>test</code>. If <a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.getTestCaseNames"><code class="xref py method docutils literal">getTestCaseNames</code></a> returns no
-methods, but the <code class="xref py method docutils literal">runTest</code> method is implemented, a single test
+<a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.getTestCaseNames"><code class="xref py method docutils literal">getTestCaseNames()</code></a>. By default these are the method names
+beginning with <code>test</code>. If <a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.getTestCaseNames"><code class="xref py method docutils literal">getTestCaseNames()</code></a> returns no
+methods, but the <code class="xref py method docutils literal">runTest()</code> method is implemented, a single test
 case is created for that method instead.</p>
 </dd>
 </dl>
@@ -2496,11 +2492,11 @@ case class will be picked up as “a test method within a test case class”,
 rather than “a callable object”.</p>
 <p>For example, if you have a module <code class="xref py module docutils literal">SampleTests</code> containing a
 <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">TestCase</code></a>-derived class <code class="xref py class docutils literal">SampleTestCase</code> with three test
-methods (<code class="xref py method docutils literal">test_one</code>, <code class="xref py method docutils literal">test_two</code>, and <code class="xref py method docutils literal">test_three</code>), the
+methods (<code class="xref py method docutils literal">test_one()</code>, <code class="xref py method docutils literal">test_two()</code>, and <code class="xref py method docutils literal">test_three()</code>), the
 specifier <code>'SampleTests.SampleTestCase'</code> would cause this method to
 return a suite which will run all three test methods. Using the specifier
 <code>'SampleTests.SampleTestCase.test_two'</code> would cause it to return a test
-suite which will run only the <code class="xref py method docutils literal">test_two</code> test method. The specifier
+suite which will run only the <code class="xref py method docutils literal">test_two()</code> test method. The specifier
 can refer to modules and packages which have not been imported; they will
 be imported as a side-effect.</p>
 <p>The method optionally resolves <em>name</em> relative to the given <em>module</em>.</p>
@@ -2515,7 +2511,7 @@ self.errors.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:unittest.TestLoader.loadTestsFromNames"><code class="sig-name">loadTestsFromNames(names, module=None)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.loadTestsFromName"><code class="xref py method docutils literal">loadTestsFromName</code></a>, but takes a sequence of names rather
+  <dd><p>Similar to <a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.loadTestsFromName"><code class="xref py method docutils literal">loadTestsFromName()</code></a>, but takes a sequence of names rather
 than a single name.  The return value is a test suite which supports all
 the tests defined for each name.</p>
 </dd>
@@ -2595,14 +2591,14 @@ subclassing or assignment on an instance:</p>
   <dt id="py:attribute:unittest.TestLoader.testMethodPrefix"><code class="sig-name">testMethodPrefix</code></dt>
   <dd><p>String giving the prefix of method names which will be interpreted as test
 methods.  The default value is <code>'test'</code>.</p>
-<p>This affects <a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.getTestCaseNames"><code class="xref py method docutils literal">getTestCaseNames</code></a> and all the <code>loadTestsFrom*</code>
+<p>This affects <a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.getTestCaseNames"><code class="xref py method docutils literal">getTestCaseNames()</code></a> and all the <code>loadTestsFrom*</code>
 methods.</p>
 </dd>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:unittest.TestLoader.sortTestMethodsUsing"><code class="sig-name">sortTestMethodsUsing</code></dt>
   <dd><p>Function to be used to compare method names when sorting them in
-<a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.getTestCaseNames"><code class="xref py method docutils literal">getTestCaseNames</code></a> and all the <code>loadTestsFrom*</code> methods.</p>
+<a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.getTestCaseNames"><code class="xref py method docutils literal">getTestCaseNames()</code></a> and all the <code>loadTestsFrom*</code> methods.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -2619,7 +2615,7 @@ methods on the resulting object are needed.  The default value is the
 have to match to be included in test suites (see <code>-k</code> option).</p>
 <p>If this attribute is not <code>None</code> (the default), all test methods to be
 included in test suites must match one of the patterns in this list.
-Note that matches are always performed using <a href="#" class="broken-link"><code class="xref py method docutils literal">fnmatch.fnmatchcase</code></a>,
+Note that matches are always performed using <a href="#" class="broken-link"><code class="xref py method docutils literal">fnmatch.fnmatchcase()</code></a>,
 so unlike patterns passed to the <code>-k</code> option, simple substring patterns
 will have to be converted using <code>*</code> wildcards.</p>
 <p>This affects all the <code>loadTestsFrom*</code> methods.</p>
@@ -2641,7 +2637,7 @@ outcome of tests.</p>
 <p>Testing frameworks built on top of <a class="reference internal" href="unittest.html#py:module:unittest" title="unittest: Unit testing framework for Python."><code class="xref py module docutils literal">unittest</code></a> may want access to the
 <a class="reference internal" href="unittest.html#py:class:unittest.TestResult"><code class="xref py class docutils literal">TestResult</code></a> object generated by running a set of tests for reporting
 purposes; a <a class="reference internal" href="unittest.html#py:class:unittest.TestResult"><code class="xref py class docutils literal">TestResult</code></a> instance is returned by the
-<code class="xref py method docutils literal">TestRunner.run</code> method for this purpose.</p>
+<code class="xref py method docutils literal">TestRunner.run()</code> method for this purpose.</p>
 <p><a class="reference internal" href="unittest.html#py:class:unittest.TestResult"><code class="xref py class docutils literal">TestResult</code></a> instances have the following attributes that will be of
 interest when inspecting the results of running a set of tests:</p>
 <dl class="py attribute">
@@ -2691,7 +2687,7 @@ representing the elapsed time of each test which was run.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:unittest.TestResult.shouldStop"><code class="sig-name">shouldStop</code></dt>
-  <dd><p>Set to <code>True</code> when the execution of tests should stop by <a class="reference internal" href="unittest.html#py:method:unittest.TestResult.stop"><code class="xref py method docutils literal">stop</code></a>.</p>
+  <dd><p>Set to <code>True</code> when the execution of tests should stop by <a class="reference internal" href="unittest.html#py:method:unittest.TestResult.stop"><code class="xref py method docutils literal">stop()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -2702,7 +2698,7 @@ representing the elapsed time of each test which was run.</p>
 <dl class="py attribute">
   <dt id="py:attribute:unittest.TestResult.buffer"><code class="sig-name">buffer</code></dt>
   <dd><p>If set to true, <code>sys.stdout</code> and <code>sys.stderr</code> will be buffered in between
-<a class="reference internal" href="unittest.html#py:method:unittest.TestResult.startTest"><code class="xref py method docutils literal">startTest</code></a> and <a class="reference internal" href="unittest.html#py:method:unittest.TestResult.stopTest"><code class="xref py method docutils literal">stopTest</code></a> being called. Collected output will
+<a class="reference internal" href="unittest.html#py:method:unittest.TestResult.startTest"><code class="xref py method docutils literal">startTest()</code></a> and <a class="reference internal" href="unittest.html#py:method:unittest.TestResult.stopTest"><code class="xref py method docutils literal">stopTest()</code></a> being called. Collected output will
 only be echoed onto the real <code>sys.stdout</code> and <code>sys.stderr</code> if the test
 fails or errors. Any output is also attached to the failure / error message.</p>
 <div class="versionadded">
@@ -2712,7 +2708,7 @@ fails or errors. Any output is also attached to the failure / error message.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:unittest.TestResult.failfast"><code class="sig-name">failfast</code></dt>
-  <dd><p>If set to true <a class="reference internal" href="unittest.html#py:method:unittest.TestResult.stop"><code class="xref py method docutils literal">stop</code></a> will be called on the first failure or error,
+  <dd><p>If set to true <a class="reference internal" href="unittest.html#py:method:unittest.TestResult.stop"><code class="xref py method docutils literal">stop()</code></a> will be called on the first failure or error,
 halting the test run.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
@@ -2734,7 +2730,7 @@ halting the test run.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>Returns <code>False</code> if there were any <a class="reference internal" href="unittest.html#py:attribute:unittest.TestResult.unexpectedSuccesses"><code class="xref py attribute docutils literal">unexpectedSuccesses</code></a>
-from tests marked with the <a class="reference internal" href="unittest.html#py:function:unittest.expectedFailure"><code class="xref py function docutils literal">expectedFailure</code></a> decorator.</p>
+from tests marked with the <a class="reference internal" href="unittest.html#py:function:unittest.expectedFailure"><code class="xref py function docutils literal">expectedFailure()</code></a> decorator.</p>
 </div>
 </dd>
 </dl>
@@ -2784,7 +2780,7 @@ outcome.</p>
 <dl class="py method">
   <dt id="py:method:unittest.TestResult.addError"><code class="sig-name">addError(test, err)</code></dt>
   <dd><p>Called when the test case <em>test</em> raises an unexpected exception. <em>err</em> is a
-tuple of the form returned by <a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info</code></a>: <code>(type, value,
+tuple of the form returned by <a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info()</code></a>: <code>(type, value,
 traceback)</code>.</p>
 <p>The default implementation appends a tuple <code>(test, formatted_err)</code> to
 the instance’s <a class="reference internal" href="unittest.html#py:attribute:unittest.TestResult.errors"><code class="xref py attribute docutils literal">errors</code></a> attribute, where <em>formatted_err</em> is a
@@ -2794,7 +2790,7 @@ formatted traceback derived from <em>err</em>.</p>
 <dl class="py method">
   <dt id="py:method:unittest.TestResult.addFailure"><code class="sig-name">addFailure(test, err)</code></dt>
   <dd><p>Called when the test case <em>test</em> signals a failure. <em>err</em> is a tuple of
-the form returned by <a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info</code></a>: <code>(type, value, traceback)</code>.</p>
+the form returned by <a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info()</code></a>: <code>(type, value, traceback)</code>.</p>
 <p>The default implementation appends a tuple <code>(test, formatted_err)</code> to
 the instance’s <a class="reference internal" href="unittest.html#py:attribute:unittest.TestResult.failures"><code class="xref py attribute docutils literal">failures</code></a> attribute, where <em>formatted_err</em> is a
 formatted traceback derived from <em>err</em>.</p>
@@ -2817,7 +2813,7 @@ instance’s <a class="reference internal" href="unittest.html#py:attribute:unit
 <dl class="py method">
   <dt id="py:method:unittest.TestResult.addExpectedFailure"><code class="sig-name">addExpectedFailure(test, err)</code></dt>
   <dd><p>Called when the test case <em>test</em> fails or errors, but was marked with
-the <a class="reference internal" href="unittest.html#py:function:unittest.expectedFailure"><code class="xref py function docutils literal">expectedFailure</code></a> decorator.</p>
+the <a class="reference internal" href="unittest.html#py:function:unittest.expectedFailure"><code class="xref py function docutils literal">expectedFailure()</code></a> decorator.</p>
 <p>The default implementation appends a tuple <code>(test, formatted_err)</code> to
 the instance’s <a class="reference internal" href="unittest.html#py:attribute:unittest.TestResult.expectedFailures"><code class="xref py attribute docutils literal">expectedFailures</code></a> attribute, where <em>formatted_err</em>
 is a formatted traceback derived from <em>err</em>.</p>
@@ -2826,7 +2822,7 @@ is a formatted traceback derived from <em>err</em>.</p>
 <dl class="py method">
   <dt id="py:method:unittest.TestResult.addUnexpectedSuccess"><code class="sig-name">addUnexpectedSuccess(test)</code></dt>
   <dd><p>Called when the test case <em>test</em> was marked with the
-<a class="reference internal" href="unittest.html#py:function:unittest.expectedFailure"><code class="xref py function docutils literal">expectedFailure</code></a> decorator, but succeeded.</p>
+<a class="reference internal" href="unittest.html#py:function:unittest.expectedFailure"><code class="xref py function docutils literal">expectedFailure()</code></a> decorator, but succeeded.</p>
 <p>The default implementation appends the test to the instance’s
 <a class="reference internal" href="unittest.html#py:attribute:unittest.TestResult.unexpectedSuccesses"><code class="xref py attribute docutils literal">unexpectedSuccesses</code></a> attribute.</p>
 </dd>
@@ -2838,7 +2834,7 @@ corresponding to the test method.  <em>subtest</em> is a custom
 <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">TestCase</code></a> instance describing the subtest.</p>
 <p>If <em>outcome</em> is <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a>, the subtest succeeded.  Otherwise,
 it failed with an exception where <em>outcome</em> is a tuple of the form
-returned by <a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info</code></a>: <code>(type, value, traceback)</code>.</p>
+returned by <a class="reference internal" href="sys.html#py:function:sys.exc_info"><code class="xref py function docutils literal">sys.exc_info()</code></a>: <code>(type, value, traceback)</code>.</p>
 <p>The default implementation does nothing when the outcome is a
 success, and records subtest failures as normal failures.</p>
 <div class="versionadded">
@@ -2911,7 +2907,7 @@ than import time.</p>
 </div>
 <dl class="py method">
   <dt id="py:method:unittest.TextTestRunner._makeResult"><code class="sig-name">_makeResult()</code></dt>
-  <dd><p>This method returns the instance of <code>TestResult</code> used by <a class="reference internal" href="unittest.html#py:method:unittest.TextTestRunner.run"><code class="xref py method docutils literal">run</code></a>.
+  <dd><p>This method returns the instance of <code>TestResult</code> used by <a class="reference internal" href="unittest.html#py:method:unittest.TextTestRunner.run"><code class="xref py method docutils literal">run()</code></a>.
 It is not intended to be called directly, but can be overridden in
 subclasses to provide a custom <code>TestResult</code>.</p>
 <p><code>_makeResult()</code> instantiates the class or callable passed in the
@@ -2927,7 +2923,7 @@ The result class is instantiated with the following arguments:</p>
   <dd><p>This method is the main public interface to the <code>TextTestRunner</code>. This
 method takes a <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">TestSuite</code></a> or <a class="reference internal" href="unittest.html#py:class:unittest.TestCase"><code class="xref py class docutils literal">TestCase</code></a> instance. A
 <a class="reference internal" href="unittest.html#py:class:unittest.TestResult"><code class="xref py class docutils literal">TestResult</code></a> is created by calling
-<a href="#" class="broken-link"><code class="xref py function docutils literal">_makeResult</code></a> and the test(s) are run and the
+<a href="#" class="broken-link"><code class="xref py function docutils literal">_makeResult()</code></a> and the test(s) are run and the
 results printed to stdout.</p>
 </dd>
 </dl>
@@ -2955,14 +2951,14 @@ tests found in <em>module</em> are run.</p>
 first element being the program name.  If not specified or <code>None</code>,
 the values of <a class="reference internal" href="sys.html#py:data:sys.argv"><code class="xref py data docutils literal">sys.argv</code></a> are used.</p>
 <p>The <em>testRunner</em> argument can either be a test runner class or an already
-created instance of it. By default <code>main</code> calls <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit</code></a> with
+created instance of it. By default <code>main</code> calls <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit()</code></a> with
 an exit code indicating success (0) or failure (1) of the tests run.
 An exit code of 5 indicates that no tests were run or skipped.</p>
 <p>The <em>testLoader</em> argument has to be a <a class="reference internal" href="unittest.html#py:class:unittest.TestLoader"><code class="xref py class docutils literal">TestLoader</code></a> instance,
 and defaults to <a class="reference internal" href="unittest.html#py:data:unittest.defaultTestLoader"><code class="xref py data docutils literal">defaultTestLoader</code></a>.</p>
 <p><code>main</code> supports being used from the interactive interpreter by passing in the
 argument <code>exit=False</code>. This displays the result on standard output without
-calling <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit</code></a>:</p>
+calling <a class="reference internal" href="sys.html#py:function:sys.exit"><code class="xref py function docutils literal">sys.exit()</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">unittest</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">main</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">module</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">test_module<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">exit</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">False</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -2998,7 +2994,7 @@ test names.</p>
 <p>Modules or packages can customize how tests are loaded from them during normal
 test runs or test discovery by implementing a function called <code>load_tests</code>.</p>
 <p>If a test module defines <code>load_tests</code> it will be called by
-<a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.loadTestsFromModule"><code class="xref py method docutils literal">TestLoader.loadTestsFromModule</code></a> with the following arguments:</p>
+<a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.loadTestsFromModule"><code class="xref py method docutils literal">TestLoader.loadTestsFromModule()</code></a> with the following arguments:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">load_tests</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loader</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">standard_tests</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pattern</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>where <em>pattern</em> is passed straight through from <code>loadTestsFromModule</code>.  It
@@ -3021,7 +3017,7 @@ The third argument is used when loading packages as part of test discovery.</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">suite</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">addTests</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tests</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">suite</span></span></span></pre></div>
 <p>If discovery is started in a directory containing a package, either from the
-command line or by calling <a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.discover"><code class="xref py method docutils literal">TestLoader.discover</code></a>, then the package
+command line or by calling <a class="reference internal" href="unittest.html#py:method:unittest.TestLoader.discover"><code class="xref py method docutils literal">TestLoader.discover()</code></a>, then the package
 :file:`__init__.py` will be checked for <code>load_tests</code>.  If that function does
 not exist, discovery will recurse into the package as though it were just
 another directory.  Otherwise, discovery of the package’s tests will be left up
@@ -3036,8 +3032,7 @@ continue (and potentially modify) test discovery. A ‘do nothing’
 <code>load_tests</code> function for a test package would look like:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">load_tests</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">loader</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">standard_tests</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">pattern</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> top level directory cached on loader instance
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> top level directory cached on loader instance</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">this_dir</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">path</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">dirname</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-variable hl-magic hl-python">__file__</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">package_tests</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loader</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">discover</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">start_dir</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">this_dir</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">pattern</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pattern</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">standard_tests</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">addTests</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">package_tests</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -3050,8 +3045,8 @@ impossibility of package names matching the default pattern.</p>
 <h2 id="class-and-module-fixtures">Class and Module Fixtures</h2>
 <p>Class and module level fixtures are implemented in <a class="reference internal" href="unittest.html#py:class:unittest.TestSuite"><code class="xref py class docutils literal">TestSuite</code></a>. When
 the test suite encounters a test from a new class then
-<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDownClass"><code class="xref py method docutils literal">tearDownClass</code></a> from the previous class (if there is one)
-is called, followed by <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUpClass"><code class="xref py method docutils literal">setUpClass</code></a> from the new class.</p>
+<a class="reference internal" href="unittest.html#py:method:unittest.TestCase.tearDownClass"><code class="xref py method docutils literal">tearDownClass()</code></a> from the previous class (if there is one)
+is called, followed by <a class="reference internal" href="unittest.html#py:method:unittest.TestCase.setUpClass"><code class="xref py method docutils literal">setUpClass()</code></a> from the new class.</p>
 <p>Similarly if a test is from a different module from the previous test then
 <code>tearDownModule</code> from the previous module is run, followed by
 <code>setUpModule</code> from the new module.</p>
@@ -3116,12 +3111,12 @@ instead of as an error.</p>
 <code>addModuleCleanup</code>:</p>
 <dl class="py function">
   <dt id="py:function:unittest.addModuleCleanup"><code class="sig-name">addModuleCleanup(function, /, *args, **kwargs)</code></dt>
-  <dd><p>Add a function to be called after <a class="reference internal" href="unittest.html#py:function:unittest.tearDownModule"><code class="xref py function docutils literal">tearDownModule</code></a> to cleanup
+  <dd><p>Add a function to be called after <a class="reference internal" href="unittest.html#py:function:unittest.tearDownModule"><code class="xref py function docutils literal">tearDownModule()</code></a> to cleanup
 resources used during the test class. Functions will be called in reverse
 order to the order they are added (:abbr:`LIFO (last-in, first-out)`).
 They are called with any arguments and keyword arguments passed into
-<a href="#" class="broken-link"><code class="xref py method docutils literal">addModuleCleanup</code></a> when they are added.</p>
-<p>If <a href="#" class="broken-link"><code class="xref py method docutils literal">setUpModule</code></a> fails, meaning that <a class="reference internal" href="unittest.html#py:function:unittest.tearDownModule"><code class="xref py function docutils literal">tearDownModule</code></a> is not
+<a href="#" class="broken-link"><code class="xref py method docutils literal">addModuleCleanup()</code></a> when they are added.</p>
+<p>If <a href="#" class="broken-link"><code class="xref py method docutils literal">setUpModule()</code></a> fails, meaning that <a class="reference internal" href="unittest.html#py:function:unittest.tearDownModule"><code class="xref py function docutils literal">tearDownModule()</code></a> is not
 called, then any cleanup functions added will still be called.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -3131,9 +3126,9 @@ called, then any cleanup functions added will still be called.</p>
 <dl class="py function">
   <dt id="py:function:unittest.enterModuleContext"><code class="sig-name">enterModuleContext(cm)</code></dt>
   <dd><p>Enter the supplied <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a>.  If successful, also
-add its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__</code></a> method as a cleanup function by
-<a class="reference internal" href="unittest.html#py:function:unittest.addModuleCleanup"><code class="xref py function docutils literal">addModuleCleanup</code></a> and return the result of the
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__</code></a> method.</p>
+add its <a class="reference internal" href="../reference/datamodel.html#py:method:object.__exit__"><code class="xref py method docutils literal">__exit__()</code></a> method as a cleanup function by
+<a class="reference internal" href="unittest.html#py:function:unittest.addModuleCleanup"><code class="xref py function docutils literal">addModuleCleanup()</code></a> and return the result of the
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__enter__"><code class="xref py method docutils literal">__enter__()</code></a> method.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.11:</span></p>
 </div>
@@ -3141,13 +3136,13 @@ add its <a class="reference internal" href="../reference/datamodel.html#py:metho
 </dl>
 <dl class="py function">
   <dt id="py:function:unittest.doModuleCleanups"><code class="sig-name">doModuleCleanups()</code></dt>
-  <dd><p>This function is called unconditionally after <a class="reference internal" href="unittest.html#py:function:unittest.tearDownModule"><code class="xref py function docutils literal">tearDownModule</code></a>, or
-after <a class="reference internal" href="unittest.html#py:function:unittest.setUpModule"><code class="xref py function docutils literal">setUpModule</code></a> if <a class="reference internal" href="unittest.html#py:function:unittest.setUpModule"><code class="xref py function docutils literal">setUpModule</code></a> raises an exception.</p>
+  <dd><p>This function is called unconditionally after <a class="reference internal" href="unittest.html#py:function:unittest.tearDownModule"><code class="xref py function docutils literal">tearDownModule()</code></a>, or
+after <a class="reference internal" href="unittest.html#py:function:unittest.setUpModule"><code class="xref py function docutils literal">setUpModule()</code></a> if <a class="reference internal" href="unittest.html#py:function:unittest.setUpModule"><code class="xref py function docutils literal">setUpModule()</code></a> raises an exception.</p>
 <p>It is responsible for calling all the cleanup functions added by
-<a class="reference internal" href="unittest.html#py:function:unittest.addModuleCleanup"><code class="xref py function docutils literal">addModuleCleanup</code></a>. If you need cleanup functions to be called
-<em>prior</em> to <a class="reference internal" href="unittest.html#py:function:unittest.tearDownModule"><code class="xref py function docutils literal">tearDownModule</code></a> then you can call
-<a class="reference internal" href="unittest.html#py:function:unittest.doModuleCleanups"><code class="xref py function docutils literal">doModuleCleanups</code></a> yourself.</p>
-<p><a class="reference internal" href="unittest.html#py:function:unittest.doModuleCleanups"><code class="xref py function docutils literal">doModuleCleanups</code></a> pops methods off the stack of cleanup
+<a class="reference internal" href="unittest.html#py:function:unittest.addModuleCleanup"><code class="xref py function docutils literal">addModuleCleanup()</code></a>. If you need cleanup functions to be called
+<em>prior</em> to <a class="reference internal" href="unittest.html#py:function:unittest.tearDownModule"><code class="xref py function docutils literal">tearDownModule()</code></a> then you can call
+<a class="reference internal" href="unittest.html#py:function:unittest.doModuleCleanups"><code class="xref py function docutils literal">doModuleCleanups()</code></a> yourself.</p>
+<p><a class="reference internal" href="unittest.html#py:function:unittest.doModuleCleanups"><code class="xref py function docutils literal">doModuleCleanups()</code></a> pops methods off the stack of cleanup
 functions one at a time, so it can be called at any time.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.8:</span></p>
@@ -3159,7 +3154,7 @@ functions one at a time, so it can be called at any time.</p>
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.2:</span></p>
 </div>
 <p>The <a class="reference internal" href="unittest.html#std:cmdoption:unittest.-c"><code class="xref std cmdoption docutils literal">-c/--catch</code></a> command-line option to unittest,
-along with the <code>catchbreak</code> parameter to <a class="reference internal" href="unittest.html#py:function:unittest.main"><code class="xref py function docutils literal">unittest.main</code></a>, provide
+along with the <code>catchbreak</code> parameter to <a class="reference internal" href="unittest.html#py:function:unittest.main"><code class="xref py function docutils literal">unittest.main()</code></a>, provide
 more friendly handling of control-C during a test run. With catch break
 behavior enabled control-C will allow the currently running test to complete,
 and the test run will then end and report all the results so far. A second
@@ -3170,7 +3165,7 @@ handler is called but <em>isn’t</em> the installed <a class="reference interna
 i.e. it has been replaced by the system under test and delegated to, then it
 calls the default handler. This will normally be the expected behavior by code
 that replaces an installed handler and delegates to it. For individual tests
-that need <code>unittest</code> control-c handling disabled the <a class="reference internal" href="unittest.html#py:function:unittest.removeHandler"><code class="xref py function docutils literal">removeHandler</code></a>
+that need <code>unittest</code> control-c handling disabled the <a class="reference internal" href="unittest.html#py:function:unittest.removeHandler"><code class="xref py function docutils literal">removeHandler()</code></a>
 decorator can be used.</p>
 <p>There are a few utility functions for framework authors to enable control-c
 handling functionality within test frameworks.</p>
@@ -3178,7 +3173,7 @@ handling functionality within test frameworks.</p>
   <dt id="py:function:unittest.installHandler"><code class="sig-name">installHandler()</code></dt>
   <dd><p>Install the control-c handler. When a <a class="reference internal" href="signal.html#py:data:signal.SIGINT"><code class="xref py data docutils literal">signal.SIGINT</code></a> is received
 (usually in response to the user pressing control-c) all registered results
-have <a class="reference internal" href="unittest.html#py:method:unittest.TestResult.stop"><code class="xref py method docutils literal">stop</code></a> called.</p>
+have <a class="reference internal" href="unittest.html#py:method:unittest.TestResult.stop"><code class="xref py method docutils literal">stop()</code></a> called.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -3194,7 +3189,7 @@ all results they create independently of whether or not handling is enabled.</p>
 <dl class="py function">
   <dt id="py:function:unittest.removeResult"><code class="sig-name">removeResult(result)</code></dt>
   <dd><p>Remove a registered result. Once a result has been removed then
-<a class="reference internal" href="unittest.html#py:method:unittest.TestResult.stop"><code class="xref py method docutils literal">stop</code></a> will no longer be called on that result object in
+<a class="reference internal" href="unittest.html#py:method:unittest.TestResult.stop"><code class="xref py method docutils literal">stop()</code></a> will no longer be called on that result object in
 response to a control-c.</p>
 </dd>
 </dl>

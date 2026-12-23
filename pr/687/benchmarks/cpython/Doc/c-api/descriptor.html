@@ -374,7 +374,7 @@ objects in Python.</p>
 <dl class="c member">
   <dt id="c:member:PyWrapperDescr_Type"><code class="sig-name">PyTypeObject PyWrapperDescr_Type</code></dt>
   <dd><p>The type object for wrapper descriptor objects created by
-<a class="reference internal" href="descriptor.html#c:function:PyDescr_NewWrapper"><code class="xref c function docutils literal">PyDescr_NewWrapper</code></a> and <a class="reference internal" href="descriptor.html#c:function:PyWrapper_New"><code class="xref c function docutils literal">PyWrapper_New</code></a>. Wrapper
+<a class="reference internal" href="descriptor.html#c:function:PyDescr_NewWrapper"><code class="xref c function docutils literal">PyDescr_NewWrapper()</code></a> and <a class="reference internal" href="descriptor.html#c:function:PyWrapper_New"><code class="xref c function docutils literal">PyWrapper_New()</code></a>. Wrapper
 descriptors are used internally to expose special methods implemented
 via wrapper structures, and appear in Python as
 <a href="#" class="broken-link"><code class="xref py class docutils literal">types.WrapperDescriptorType</code></a> objects.</p>
@@ -411,7 +411,7 @@ no error checking.</p>
 <dl class="c member">
   <dt id="c:member:PyClassMethodDescr_Type"><code class="sig-name">PyTypeObject PyClassMethodDescr_Type</code></dt>
   <dd><p>The type object for C-level class method descriptor objects.
-This is the type of the descriptors created for <a class="reference internal" href="../library/functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod</code></a> defined in
+This is the type of the descriptors created for <a class="reference internal" href="../library/functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod()</code></a> defined in
 C extension types, and is the same object as <a href="#" class="broken-link"><code class="xref py class docutils literal">classmethod</code></a>
 in Python.</p>
 </dd>

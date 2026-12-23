@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>stat — Interpreting stat results — Python</title>
+  <title>stat — Interpreting stat() results — Python</title>
   <link rel="stylesheet" href="../../default.css">
 </head>
 <body>
@@ -114,7 +114,7 @@
           </li>
         
           <li class="toctree-l3 current">
-            <a href="stat.html">stat — Interpreting stat results</a>
+            <a href="stat.html">stat — Interpreting stat() results</a>
             
           </li>
         
@@ -359,7 +359,7 @@
         <a class="next" href="filecmp.html">filecmp — File and Directory Comparisons &rarr;</a>
       </nav>
       
-      <h1 id="stat-interpreting-stat-results"><code class="xref py module docutils literal">stat</code> — Interpreting <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">stat</code></a> results</h1>
+      <h1 id="stat-interpreting-stat-results"><code class="xref py module docutils literal">stat</code> — Interpreting <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">stat()</code></a> results</h1>
 <dl class="py module">
   <dt id="py:module:stat"><code class="sig-name">stat</code></dt>
   <dd></dd>
@@ -371,9 +371,9 @@
 <p><strong>Source code:</strong> :source:`Lib/stat.py`</p>
 <hr />
 <p>The <a class="reference internal" href="stat.html#py:module:stat" title="stat: Utilities for interpreting the results of os.stat(), os.lstat() and os.fstat()."><code class="xref py module docutils literal">stat</code></a> module defines constants and functions for interpreting the
-results of <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat</code></a>, <a class="reference internal" href="os.html#py:function:os.fstat"><code class="xref py function docutils literal">os.fstat</code></a> and <a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat</code></a> (if they
-exist).  For complete details about the <a href="#" class="broken-link"><code class="xref c function docutils literal">stat</code></a>, <code class="xref c function docutils literal">fstat</code> and
-<code class="xref c function docutils literal">lstat</code> calls, consult the documentation for your system.</p>
+results of <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a>, <a class="reference internal" href="os.html#py:function:os.fstat"><code class="xref py function docutils literal">os.fstat()</code></a> and <a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat()</code></a> (if they
+exist).  For complete details about the <a href="#" class="broken-link"><code class="xref c function docutils literal">stat()</code></a>, <code class="xref c function docutils literal">fstat()</code> and
+<code class="xref c function docutils literal">lstat()</code> calls, consult the documentation for your system.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>The stat module is backed by a C implementation.</p>
@@ -444,19 +444,19 @@ mode:</p>
 <dl class="py function">
   <dt id="py:function:stat.S_IMODE"><code class="sig-name">S_IMODE(mode)</code></dt>
   <dd><p>Return the portion of the file’s mode that can be set by
-<a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod</code></a>—that is, the file’s permission bits, plus the sticky
+<a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod()</code></a>—that is, the file’s permission bits, plus the sticky
 bit, set-group-id, and set-user-id bits (on systems that support them).</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:stat.S_IFMT"><code class="sig-name">S_IFMT(mode)</code></dt>
   <dd><p>Return the portion of the file’s mode that describes the file type (used by the
-<code class="xref py function docutils literal">S_IS*</code> functions above).</p>
+<code class="xref py function docutils literal">S_IS*()</code> functions above).</p>
 </dd>
 </dl>
-<p>Normally, you would use the <code class="xref py function docutils literal">os.path.is*</code> functions for testing the type
+<p>Normally, you would use the <code class="xref py function docutils literal">os.path.is*()</code> functions for testing the type
 of a file; the functions here are useful when you are doing multiple tests of
-the same file and wish to avoid the overhead of the <a href="#" class="broken-link"><code class="xref c function docutils literal">stat</code></a> system call
+the same file and wish to avoid the overhead of the <a href="#" class="broken-link"><code class="xref c function docutils literal">stat()</code></a> system call
 for each test.  These are also useful when checking for information about a file
 that isn’t handled by <a class="reference internal" href="os.path.html#py:module:os.path" title="os.path: Operations on pathnames."><code class="xref py module docutils literal">os.path</code></a>, like the tests for block and character
 devices.</p>
@@ -473,16 +473,13 @@ devices.</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pathname</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">path</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">join</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">top</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mode</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">lstat</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pathname</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">st_mode</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">S_ISDIR</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mode</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
-<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> It&#39;s a directory, recurse into it
-</span></span>
+<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> It&#39;s a directory, recurse into it</span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">walktree</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pathname</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">callback</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-conditional hl-elseif hl-python"><span class="hl-keyword hl-control hl-conditional hl-elseif hl-python">elif</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">S_ISREG</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">mode</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-elseif hl-python">:</span></span></span>
-<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> It&#39;s a file, call the callback function
-</span></span>
+<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> It&#39;s a file, call the callback function</span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">callback</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pathname</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-statement hl-conditional hl-else hl-python"><span class="hl-keyword hl-control hl-conditional hl-else hl-python">else</span><span class="hl-punctuation hl-section hl-block hl-conditional hl-else hl-python">:</span></span></span>
-<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Unknown file type, print a message
-</span></span>
+<span class="hl-source hl-python">            <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Unknown file type, print a message</span></span>
 <span class="hl-source hl-python">            <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Skipping <span class="hl-constant hl-other hl-placeholder hl-python">%s</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">%</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pathname</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">visitfile</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">file</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
@@ -506,7 +503,7 @@ readable string:</p>
 </dd>
 </dl>
 <p>All the variables below are simply symbolic indexes into the 10-tuple returned
-by <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat</code></a>, <a class="reference internal" href="os.html#py:function:os.fstat"><code class="xref py function docutils literal">os.fstat</code></a> or <a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat</code></a>.</p>
+by <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a>, <a class="reference internal" href="os.html#py:function:os.fstat"><code class="xref py function docutils literal">os.fstat()</code></a> or <a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat()</code></a>.</p>
 <dl class="py data">
   <dt id="py:data:stat.ST_MODE"><code class="sig-name">ST_MODE</code></dt>
   <dd><p>Inode protection mode.</p>
@@ -562,8 +559,8 @@ creation time (see platform documentation for details).</p>
 <p>The interpretation of “file size” changes according to the file type.  For plain
 files this is the size of the file in bytes.  For FIFOs and sockets under most
 flavors of Unix (including Linux in particular), the “size” is the number of
-bytes waiting to be read at the time of the call to <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat</code></a>,
-<a class="reference internal" href="os.html#py:function:os.fstat"><code class="xref py function docutils literal">os.fstat</code></a>, or <a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat</code></a>; this can sometimes be useful, especially
+bytes waiting to be read at the time of the call to <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a>,
+<a class="reference internal" href="os.html#py:function:os.fstat"><code class="xref py function docutils literal">os.fstat()</code></a>, or <a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat()</code></a>; this can sometimes be useful, especially
 for polling one of these special files after a non-blocking open.  The meaning
 of the size field for other character and block devices varies more, depending
 on the implementation of the underlying system call.</p>
@@ -633,7 +630,7 @@ on the implementation of the underlying system call.</p>
 <p><a class="reference internal" href="stat.html#py:data:stat.S_IFDOOR"><code class="xref py data docutils literal">S_IFDOOR</code></a>, <a class="reference internal" href="stat.html#py:data:stat.S_IFPORT"><code class="xref py data docutils literal">S_IFPORT</code></a> or <a class="reference internal" href="stat.html#py:data:stat.S_IFWHT"><code class="xref py data docutils literal">S_IFWHT</code></a> are defined as
 0 when the platform does not have support for the file types.</p>
 </div>
-<p>The following flags can also be used in the <em>mode</em> argument of <a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod</code></a>:</p>
+<p>The following flags can also be used in the <em>mode</em> argument of <a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod()</code></a>:</p>
 <dl class="py data">
   <dt id="py:data:stat.S_ISUID"><code class="sig-name">S_ISUID</code></dt>
   <dd><p>Set UID bit.</p>
@@ -740,7 +737,7 @@ execution bit (<a class="reference internal" href="stat.html#py:data:stat.S_IXGR
   <dd><p>Unix V7 synonym for <a class="reference internal" href="stat.html#py:data:stat.S_IXUSR"><code class="xref py data docutils literal">S_IXUSR</code></a>.</p>
 </dd>
 </dl>
-<p>The following flags can be used in the <em>flags</em> argument of <a class="reference internal" href="os.html#py:function:os.chflags"><code class="xref py function docutils literal">os.chflags</code></a>:</p>
+<p>The following flags can be used in the <em>flags</em> argument of <a class="reference internal" href="os.html#py:function:os.chflags"><code class="xref py function docutils literal">os.chflags()</code></a>:</p>
 <dl class="py data">
   <dt id="py:data:stat.UF_SETTABLE"><code class="sig-name">UF_SETTABLE</code></dt>
   <dd><p>All user settable flags.</p>
@@ -883,7 +880,7 @@ execution bit (<a class="reference internal" href="stat.html#py:data:stat.S_IXGR
 </dl>
 <p>See the *BSD or macOS systems man page :manpage:`chflags(2)` for more information.</p>
 <p>On Windows, the following file attribute constants are available for use when
-testing bits in the <code>st_file_attributes</code> member returned by <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat</code></a>.
+testing bits in the <code>st_file_attributes</code> member returned by <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a>.
 See the <a href="https://msdn.microsoft.com/en-us/library/windows/desktop/gg258117.aspx">Windows API documentation</a>
 for more detail on the meaning of these constants.</p>
 <dl class="py data">
@@ -910,7 +907,7 @@ for more detail on the meaning of these constants.</p>
 </dd>
 </dl>
 <p>On Windows, the following constants are available for comparing against the
-<code>st_reparse_tag</code> member returned by <a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat</code></a>. These are well-known
+<code>st_reparse_tag</code> member returned by <a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat()</code></a>. These are well-known
 constants, but are not an exhaustive list.</p>
 <dl class="py data">
   <dt id="py:data:stat.IO_REPARSE_TAG_SYMLINK"><code class="sig-name">IO_REPARSE_TAG_SYMLINK</code></dt>

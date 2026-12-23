@@ -492,7 +492,7 @@ needed to destroy a cyclic isolate; this may change in a future version.</p>
 <dl class="c function">
   <dt id="c:function:PyObject_CallFinalizer"><code class="sig-name">void PyObject_CallFinalizer(PyObject *op)</code></dt>
   <dd><p>Finalizes the object as described in <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a>.
-Call this function (or <a class="reference internal" href="lifecycle.html#c:function:PyObject_CallFinalizerFromDealloc"><code class="xref c function docutils literal">PyObject_CallFinalizerFromDealloc</code></a>) instead
+Call this function (or <a class="reference internal" href="lifecycle.html#c:function:PyObject_CallFinalizerFromDealloc"><code class="xref c function docutils literal">PyObject_CallFinalizerFromDealloc()</code></a>) instead
 of calling <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_finalize"><code class="xref c member docutils literal">tp_finalize</code></a> directly because this
 function may deduplicate multiple calls to <code class="xref c member docutils literal">tp_finalize</code>.
 Currently, calls are only deduplicated if the type supports garbage
@@ -502,7 +502,7 @@ change in the future.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyObject_CallFinalizerFromDealloc"><code class="sig-name">int PyObject_CallFinalizerFromDealloc(PyObject *op)</code></dt>
-  <dd><p>Same as <a class="reference internal" href="lifecycle.html#c:function:PyObject_CallFinalizer"><code class="xref c function docutils literal">PyObject_CallFinalizer</code></a> but meant to be called at the
+  <dd><p>Same as <a class="reference internal" href="lifecycle.html#c:function:PyObject_CallFinalizer"><code class="xref c function docutils literal">PyObject_CallFinalizer()</code></a> but meant to be called at the
 beginning of the object’s destructor (<a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_dealloc"><code class="xref c member docutils literal">tp_dealloc</code></a>).
 There must not be any references to the object.  If the object’s finalizer
 resurrects the object, this function returns -1; no further destruction

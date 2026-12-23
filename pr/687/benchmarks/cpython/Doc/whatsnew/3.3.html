@@ -543,7 +543,7 @@ build, even under Windows.</p>
 <li><p>With the death of narrow builds, the problems specific to narrow builds have
 also been fixed, for example:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/functions.html#py:function:len"><code class="xref py function docutils literal">len</code></a> now always returns 1 for non-BMP characters,
+<li><p><a class="reference internal" href="../library/functions.html#py:function:len"><code class="xref py function docutils literal">len()</code></a> now always returns 1 for non-BMP characters,
 so <code>len('\U0010FFFF') == 1</code>;</p>
 </li>
 <li><p>surrogate pairs are not recombined in string literals,
@@ -558,7 +558,7 @@ non-BMP code points.</p>
 </ul>
 </li>
 <li><p>The value of <a class="reference internal" href="../library/sys.html#py:data:sys.maxunicode"><code class="xref py data docutils literal">sys.maxunicode</code></a> is now always <code>1114111</code> (<code>0x10FFFF</code>
-in hexadecimal).  The <code class="xref c function docutils literal">PyUnicode_GetMax</code> function still returns
+in hexadecimal).  The <code class="xref c function docutils literal">PyUnicode_GetMax()</code> function still returns
 either <code>0xFFFF</code> or <code>0x10FFFF</code> for backward compatibility, and it should
 not be used with the new Unicode API (see 13054).</p>
 </li>
@@ -745,18 +745,15 @@ return a final value to the outer generator:</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tallies</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-empty hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">acc</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">gather_tallies</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tallies</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">next</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">acc</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Ensure the accumulator is ready to accept values
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">next</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">acc</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Ensure the accumulator is ready to accept values</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">i</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">range</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">acc</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">send</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">acc</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">send</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Finish the first tally
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">acc</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">send</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Finish the first tally</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">i</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">range</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">acc</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">send</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">i</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">acc</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">send</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Finish the second tally
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">acc</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">send</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">None</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Finish the second tally</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tallies</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">6</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">10</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
 <p>The main principle driving this change is to allow even generators that are
@@ -924,9 +921,9 @@ consumption of programs creating many instances of non-builtin types.</p>
 </dl>
 </div>
 <h2 id="pep-362-function-signature-object">PEP 362: Function Signature Object</h2>
-<p>A new function <a class="reference internal" href="../library/inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">inspect.signature</code></a> makes introspection of python
+<p>A new function <a class="reference internal" href="../library/inspect.html#py:function:inspect.signature"><code class="xref py function docutils literal">inspect.signature()</code></a> makes introspection of python
 callables easy and straightforward.  A broad range of callables is supported:
-python functions, decorated or not, classes, and <a class="reference internal" href="../library/functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial</code></a>
+python functions, decorated or not, classes, and <a class="reference internal" href="../library/functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial()</code></a>
 objects.  New classes <a class="reference internal" href="../library/inspect.html#py:class:inspect.Signature"><code class="xref py class docutils literal">inspect.Signature</code></a>, <a class="reference internal" href="../library/inspect.html#py:class:inspect.Parameter"><code class="xref py class docutils literal">inspect.Parameter</code></a>
 and <a class="reference internal" href="../library/inspect.html#py:class:inspect.BoundArguments"><code class="xref py class docutils literal">inspect.BoundArguments</code></a> hold information about the call signatures,
 such as, annotations, default values, parameters kinds, and bound arguments,
@@ -978,7 +975,7 @@ through normal attribute access.</p>
 13959 - Re-implement parts of <code class="xref py module docutils literal">imp</code> in pure Python
 14605 - Make import machinery explicit
 14646 - Require loaders set __loader__ and __package__</p>
-<p>The <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> function is now powered by <a class="reference internal" href="../library/importlib.html#py:function:importlib.__import__"><code class="xref py function docutils literal">importlib.__import__</code></a>.
+<p>The <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a> function is now powered by <a class="reference internal" href="../library/importlib.html#py:function:importlib.__import__"><code class="xref py function docutils literal">importlib.__import__()</code></a>.
 This work leads to the completion of “phase 2” of <span class="target" id="index-20"></span><a class="pep reference external" href="https://peps.python.org/pep-0302/"><strong>PEP 302</strong></a>. There are
 multiple benefits to this change. First, it has allowed for more of the
 machinery powering import to be exposed instead of being implicit and hidden
@@ -1015,7 +1012,7 @@ direct use.</p>
 there is relevant data to provide. The message for failed imports will also
 provide the full name of the module now instead of just the tail end of the
 module’s name.</p>
-<p>The <a class="reference internal" href="../library/importlib.html#py:function:importlib.invalidate_caches"><code class="xref py function docutils literal">importlib.invalidate_caches</code></a> function will now call the method with
+<p>The <a class="reference internal" href="../library/importlib.html#py:function:importlib.invalidate_caches"><code class="xref py function docutils literal">importlib.invalidate_caches()</code></a> function will now call the method with
 the same name on all finders cached in <a class="reference internal" href="../library/sys.html#py:data:sys.path_importer_cache"><code class="xref py data docutils literal">sys.path_importer_cache</code></a> to help
 clean up any stored state as necessary.</p>
 <h3 id="visible-changes">Visible Changes</h3>
@@ -1047,13 +1044,13 @@ in the <a href="#porting-python-code">Porting Python code</a> section of this do
 <p>Some smaller changes made to the core Python language are:</p>
 <ul>
 <li><p>Added support for Unicode name aliases and named sequences.
-Both <a class="reference internal" href="../library/unicodedata.html#py:function:unicodedata.lookup"><code class="xref py function docutils literal">unicodedata.lookup</code></a> and <code>'\N{...}'</code> now resolve name aliases,
-and <a class="reference internal" href="../library/unicodedata.html#py:function:unicodedata.lookup"><code class="xref py function docutils literal">unicodedata.lookup</code></a> resolves named sequences too.</p>
+Both <a class="reference internal" href="../library/unicodedata.html#py:function:unicodedata.lookup"><code class="xref py function docutils literal">unicodedata.lookup()</code></a> and <code>'\N{...}'</code> now resolve name aliases,
+and <a class="reference internal" href="../library/unicodedata.html#py:function:unicodedata.lookup"><code class="xref py function docutils literal">unicodedata.lookup()</code></a> resolves named sequences too.</p>
 <p>(Contributed by Ezio Melotti in 12753.)</p>
 </li>
 <li><p>Unicode database updated to UCD version 6.1.0</p>
 </li>
-<li><p>Equality comparisons on <a href="#" class="broken-link"><code class="xref py function docutils literal">range</code></a> objects now return a result reflecting
+<li><p>Equality comparisons on <a href="#" class="broken-link"><code class="xref py function docutils literal">range()</code></a> objects now return a result reflecting
 the equality of the underlying sequences generated by those range objects.
 (13201)</p>
 </li>
@@ -1069,12 +1066,12 @@ argument.  (Contributed by Petri Lehtinen in 12380.)</p>
 <li><p>New methods have been added to <a class="reference internal" href="../library/stdtypes.html#py:class:list"><code class="xref py class docutils literal">list</code></a> and <a class="reference internal" href="../library/stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>:
 <code>copy()</code> and <code>clear()</code> (10516).  Consequently,
 <a class="reference internal" href="../library/collections.abc.html#py:class:collections.abc.MutableSequence"><code class="xref py class docutils literal">MutableSequence</code></a> now also defines a
-<code class="xref py method docutils literal">clear</code> method (11388).</p>
+<code class="xref py method docutils literal">clear()</code> method (11388).</p>
 </li>
 <li><p>Raw bytes literals can now be written <code>rb"..."</code> as well as <code>br"..."</code>.</p>
 <p>(Contributed by Antoine Pitrou in 13748.)</p>
 </li>
-<li><p><a class="reference internal" href="../library/stdtypes.html#py:method:dict.setdefault"><code class="xref py method docutils literal">dict.setdefault</code></a> now does only one lookup for the given key, making
+<li><p><a class="reference internal" href="../library/stdtypes.html#py:method:dict.setdefault"><code class="xref py method docutils literal">dict.setdefault()</code></a> now does only one lookup for the given key, making
 it atomic when used with built-in types.</p>
 <p>(Contributed by Filip Gruszczyński in 13521.)</p>
 </li>
@@ -1088,7 +1085,7 @@ signature have been significantly improved.</p>
 This led to unexpected annoyances, such as deadlocks when importing a module
 would trigger code execution in a different thread as a side-effect.
 Clumsy workarounds were sometimes employed, such as the
-<a class="reference internal" href="../c-api/import.html#c:function:PyImport_ImportModuleNoBlock"><code class="xref c function docutils literal">PyImport_ImportModuleNoBlock</code></a> C API function.</p>
+<a class="reference internal" href="../c-api/import.html#c:function:PyImport_ImportModuleNoBlock"><code class="xref c function docutils literal">PyImport_ImportModuleNoBlock()</code></a> C API function.</p>
 <p>In Python 3.3, importing a module takes a per-module lock.  This correctly
 serializes importation of a given module from multiple threads (preventing
 the exposure of incompletely initialized modules), while eliminating the
@@ -1096,19 +1093,19 @@ aforementioned annoyances.</p>
 <p>(Contributed by Antoine Pitrou in 9260.)</p>
 <h2 id="builtin-functions-and-types">Builtin functions and types</h2>
 <ul>
-<li><p><a class="reference internal" href="../library/functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> gets a new <em>opener</em> parameter: the underlying file descriptor
+<li><p><a class="reference internal" href="../library/functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> gets a new <em>opener</em> parameter: the underlying file descriptor
 for the file object is then obtained by calling <em>opener</em> with (<em>file</em>,
 <em>flags</em>). It can be used to use custom flags like <a class="reference internal" href="../library/os.html#py:data:os.O_CLOEXEC"><code class="xref py data docutils literal">os.O_CLOEXEC</code></a> for
 example. The <code>'x'</code> mode was added: open for exclusive creation, failing if
 the file already exists.</p>
 </li>
-<li><p><a class="reference internal" href="../library/functions.html#py:function:print"><code class="xref py function docutils literal">print</code></a>: added the <em>flush</em> keyword argument. If the <em>flush</em> keyword
+<li><p><a class="reference internal" href="../library/functions.html#py:function:print"><code class="xref py function docutils literal">print()</code></a>: added the <em>flush</em> keyword argument. If the <em>flush</em> keyword
 argument is true, the stream is forcibly flushed.</p>
 </li>
-<li><p><a class="reference internal" href="../library/functions.html#py:function:hash"><code class="xref py function docutils literal">hash</code></a>: hash randomization is enabled by default, see
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">object.__hash__</code></a> and :envvar:`PYTHONHASHSEED`.</p>
+<li><p><a class="reference internal" href="../library/functions.html#py:function:hash"><code class="xref py function docutils literal">hash()</code></a>: hash randomization is enabled by default, see
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">object.__hash__()</code></a> and :envvar:`PYTHONHASHSEED`.</p>
 </li>
-<li><p>The <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> type gets a new <a class="reference internal" href="../library/stdtypes.html#py:method:str.casefold"><code class="xref py method docutils literal">casefold</code></a> method: return a
+<li><p>The <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> type gets a new <a class="reference internal" href="../library/stdtypes.html#py:method:str.casefold"><code class="xref py method docutils literal">casefold()</code></a> method: return a
 casefolded copy of the string, casefolded strings may be used for caseless
 matching. For example, <code>'ß'.casefold()</code> returns <code>'ss'</code>.</p>
 </li>
@@ -1122,7 +1119,7 @@ documentation sections for the individual builtin sequence types
 <h3 id="faulthandler">faulthandler</h3>
 <p>This new debug module <a class="reference internal" href="../library/faulthandler.html#py:module:faulthandler" title="faulthandler: Dump the Python traceback."><code class="xref py module docutils literal">faulthandler</code></a> contains functions to dump Python tracebacks explicitly,
 on a fault (a crash like a segmentation fault), after a timeout, or on a user
-signal. Call <a class="reference internal" href="../library/faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">faulthandler.enable</code></a> to install fault handlers for the
+signal. Call <a class="reference internal" href="../library/faulthandler.html#py:function:faulthandler.enable"><code class="xref py function docutils literal">faulthandler.enable()</code></a> to install fault handlers for the
 <a class="reference internal" href="../library/signal.html#py:data:signal.SIGSEGV"><code class="xref py data docutils literal">SIGSEGV</code></a>, <a class="reference internal" href="../library/signal.html#py:data:signal.SIGFPE"><code class="xref py data docutils literal">SIGFPE</code></a>, <a class="reference internal" href="../library/signal.html#py:data:signal.SIGABRT"><code class="xref py data docutils literal">SIGABRT</code></a>,
 <a class="reference internal" href="../library/signal.html#py:data:signal.SIGBUS"><code class="xref py data docutils literal">SIGBUS</code></a>, and <a class="reference internal" href="../library/signal.html#py:data:signal.SIGILL"><code class="xref py data docutils literal">SIGILL</code></a> signals.
 You can also enable them at startup by setting the :envvar:`PYTHONFAULTHANDLER`
@@ -1158,17 +1155,17 @@ now to provide <code class="xref py attribute docutils literal">__isabstractmeth
 property. The built-in descriptors have been updated accordingly.</p>
 <ul>
 <li><p><a href="#" class="broken-link"><code class="xref py class docutils literal">abc.abstractproperty</code></a> has been deprecated, use <a class="reference internal" href="../library/functions.html#py:class:property"><code class="xref py class docutils literal">property</code></a>
-with <a class="reference internal" href="../library/abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abc.abstractmethod</code></a> instead.</p>
+with <a class="reference internal" href="../library/abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abc.abstractmethod()</code></a> instead.</p>
 </li>
 <li><p><a href="#" class="broken-link"><code class="xref py class docutils literal">abc.abstractclassmethod</code></a> has been deprecated, use
-<a href="#" class="broken-link"><code class="xref py class docutils literal">classmethod</code></a> with <a class="reference internal" href="../library/abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abc.abstractmethod</code></a> instead.</p>
+<a href="#" class="broken-link"><code class="xref py class docutils literal">classmethod</code></a> with <a class="reference internal" href="../library/abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abc.abstractmethod()</code></a> instead.</p>
 </li>
 <li><p><a href="#" class="broken-link"><code class="xref py class docutils literal">abc.abstractstaticmethod</code></a> has been deprecated, use
-<a href="#" class="broken-link"><code class="xref py class docutils literal">staticmethod</code></a> with <a class="reference internal" href="../library/abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abc.abstractmethod</code></a> instead.</p>
+<a href="#" class="broken-link"><code class="xref py class docutils literal">staticmethod</code></a> with <a class="reference internal" href="../library/abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abc.abstractmethod()</code></a> instead.</p>
 </li>
 </ul>
 <p>(Contributed by Darren Dale in 11610.)</p>
-<p><a class="reference internal" href="../library/abc.html#py:method:abc.ABCMeta.register"><code class="xref py method docutils literal">abc.ABCMeta.register</code></a> now returns the registered subclass, which means
+<p><a class="reference internal" href="../library/abc.html#py:method:abc.ABCMeta.register"><code class="xref py method docutils literal">abc.ABCMeta.register()</code></a> now returns the registered subclass, which means
 it can now be used as a class decorator (10868).</p>
 <h3 id="array">array</h3>
 <p>The <a class="reference internal" href="../library/array.html#py:module:array" title="array: Space efficient arrays of uniformly typed numeric values."><code class="xref py module docutils literal">array</code></a> module supports the :c:expr:`long long` type using <code>q</code> and
@@ -1186,21 +1183,21 @@ Pitrou in 13637.)</p>
 <p>The <a class="reference internal" href="../library/bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a> module has been rewritten from scratch. In the process, several
 new features have been added:</p>
 <ul>
-<li><p>New <a class="reference internal" href="../library/bz2.html#py:function:bz2.open"><code class="xref py function docutils literal">bz2.open</code></a> function: open a bzip2-compressed file in binary or
+<li><p>New <a class="reference internal" href="../library/bz2.html#py:function:bz2.open"><code class="xref py function docutils literal">bz2.open()</code></a> function: open a bzip2-compressed file in binary or
 text mode.</p>
 </li>
 <li><p><a class="reference internal" href="../library/bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">bz2.BZ2File</code></a> can now read from and write to arbitrary file-like
 objects, by means of its constructor’s <em>fileobj</em> argument.</p>
 <p>(Contributed by Nadeem Vawda in 5863.)</p>
 </li>
-<li><p><a class="reference internal" href="../library/bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">bz2.BZ2File</code></a> and <a class="reference internal" href="../library/bz2.html#py:function:bz2.decompress"><code class="xref py function docutils literal">bz2.decompress</code></a> can now decompress
+<li><p><a class="reference internal" href="../library/bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">bz2.BZ2File</code></a> and <a class="reference internal" href="../library/bz2.html#py:function:bz2.decompress"><code class="xref py function docutils literal">bz2.decompress()</code></a> can now decompress
 multi-stream inputs (such as those produced by the <strong class="program">pbzip2</strong> tool).
 <a class="reference internal" href="../library/bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">bz2.BZ2File</code></a> can now also be used to create this type of file, using
 the <code>'a'</code> (append) mode.</p>
 <p>(Contributed by Nir Aides in 1625.)</p>
 </li>
 <li><p><a class="reference internal" href="../library/bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">bz2.BZ2File</code></a> now implements all of the <a class="reference internal" href="../library/io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a> API,
-except for the <code class="xref py method docutils literal">detach</code> and <code class="xref py method docutils literal">truncate</code> methods.</p>
+except for the <code class="xref py method docutils literal">detach()</code> and <code class="xref py method docutils literal">truncate()</code> methods.</p>
 </li>
 </ul>
 <h3 id="codecs">codecs</h3>
@@ -1249,24 +1246,24 @@ their <code>__init__</code> method (for example, file objects) or in their
 <a class="reference internal" href="../library/threading.html#py:module:threading" title="threading: Thread-based parallelism."><code class="xref py module docutils literal">threading</code></a> module).</p>
 <p>(13585)</p>
 <h3 id="crypt">crypt</h3>
-<p>Addition of salt and modular crypt format (hashing method) and the <code class="xref py function docutils literal">mksalt</code>
+<p>Addition of salt and modular crypt format (hashing method) and the <code class="xref py function docutils literal">mksalt()</code>
 function to the <code class="xref py module docutils literal">crypt</code> module.</p>
 <p>(10924)</p>
 <h3 id="curses">curses</h3>
 <ul>
 <li><p>If the <a class="reference internal" href="../library/curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> module is linked to the ncursesw library, use Unicode
 functions when Unicode strings or characters are passed (e.g.
-<code class="xref c function docutils literal">waddwstr</code>), and bytes functions otherwise (e.g. <code class="xref c function docutils literal">waddstr</code>).</p>
+<code class="xref c function docutils literal">waddwstr()</code>), and bytes functions otherwise (e.g. <code class="xref c function docutils literal">waddstr()</code>).</p>
 </li>
 <li><p>Use the locale encoding instead of <code>utf-8</code> to encode Unicode strings.</p>
 </li>
 <li><p><a class="reference internal" href="../library/curses.html#py:class:curses.window"><code class="xref py class docutils literal">curses.window</code></a> has a new <a class="reference internal" href="../library/curses.html#py:attribute:curses.window.encoding"><code class="xref py attribute docutils literal">curses.window.encoding</code></a> attribute.</p>
 </li>
-<li><p>The <a class="reference internal" href="../library/curses.html#py:class:curses.window"><code class="xref py class docutils literal">curses.window</code></a> class has a new <a class="reference internal" href="../library/curses.html#py:method:curses.window.get_wch"><code class="xref py method docutils literal">get_wch</code></a>
+<li><p>The <a class="reference internal" href="../library/curses.html#py:class:curses.window"><code class="xref py class docutils literal">curses.window</code></a> class has a new <a class="reference internal" href="../library/curses.html#py:method:curses.window.get_wch"><code class="xref py method docutils literal">get_wch()</code></a>
 method to get a wide character</p>
 </li>
-<li><p>The <a class="reference internal" href="../library/curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> module has a new <a href="#" class="broken-link"><code class="xref py method docutils literal">unget_wch</code></a> function to
-push a wide character so the next <a class="reference internal" href="../library/curses.html#py:method:curses.window.get_wch"><code class="xref py method docutils literal">get_wch</code></a> will return
+<li><p>The <a class="reference internal" href="../library/curses.html#py:module:curses" title="curses: An interface to the curses library, providing portable terminal handling. (Unix)"><code class="xref py module docutils literal">curses</code></a> module has a new <a href="#" class="broken-link"><code class="xref py method docutils literal">unget_wch()</code></a> function to
+push a wide character so the next <a class="reference internal" href="../library/curses.html#py:method:curses.window.get_wch"><code class="xref py method docutils literal">get_wch()</code></a> will return
 it</p>
 </li>
 </ul>
@@ -1277,13 +1274,13 @@ it</p>
 instances now return <a class="reference internal" href="../library/constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> instead of raising <a class="reference internal" href="../library/exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>
 (15006).</p>
 </li>
-<li><p>New <a class="reference internal" href="../library/datetime.html#py:method:datetime.datetime.timestamp"><code class="xref py method docutils literal">datetime.datetime.timestamp</code></a> method: Return POSIX timestamp
+<li><p>New <a class="reference internal" href="../library/datetime.html#py:method:datetime.datetime.timestamp"><code class="xref py method docutils literal">datetime.datetime.timestamp()</code></a> method: Return POSIX timestamp
 corresponding to the <a class="reference internal" href="../library/datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime</code></a> instance.</p>
 </li>
-<li><p>The <a class="reference internal" href="../library/datetime.html#py:method:datetime.datetime.strftime"><code class="xref py method docutils literal">datetime.datetime.strftime</code></a> method supports formatting years
+<li><p>The <a class="reference internal" href="../library/datetime.html#py:method:datetime.datetime.strftime"><code class="xref py method docutils literal">datetime.datetime.strftime()</code></a> method supports formatting years
 older than 1000.</p>
 </li>
-<li><p>The <a class="reference internal" href="../library/datetime.html#py:method:datetime.datetime.astimezone"><code class="xref py method docutils literal">datetime.datetime.astimezone</code></a> method can now be
+<li><p>The <a class="reference internal" href="../library/datetime.html#py:method:datetime.datetime.astimezone"><code class="xref py method docutils literal">datetime.datetime.astimezone()</code></a> method can now be
 called without arguments to convert datetime instance to the system
 timezone.</p>
 </li>
@@ -1416,12 +1413,12 @@ the context limits and converts values with arbitrary exponents or precision
 exactly. Since the C version has internal limits, the following scheme is
 used: If possible, values are converted exactly, otherwise
 <a class="reference internal" href="../library/decimal.html#py:class:decimal.InvalidOperation"><code class="xref py exception docutils literal">InvalidOperation</code></a> is raised and the result is NaN. In the
-latter case it is always possible to use <a class="reference internal" href="../library/decimal.html#py:method:decimal.Context.create_decimal"><code class="xref py method docutils literal">create_decimal</code></a>
+latter case it is always possible to use <a class="reference internal" href="../library/decimal.html#py:method:decimal.Context.create_decimal"><code class="xref py method docutils literal">create_decimal()</code></a>
 in order to obtain a rounded or inexact value.</p>
 </li>
 <li><p>The power function in decimal.py is always correctly rounded. In the
 C version, it is defined in terms of the correctly rounded
-<a class="reference internal" href="../library/decimal.html#py:method:decimal.Decimal.exp"><code class="xref py method docutils literal">exp</code></a> and <a class="reference internal" href="../library/decimal.html#py:method:decimal.Decimal.ln"><code class="xref py method docutils literal">ln</code></a> functions,
+<a class="reference internal" href="../library/decimal.html#py:method:decimal.Decimal.exp"><code class="xref py method docutils literal">exp()</code></a> and <a class="reference internal" href="../library/decimal.html#py:method:decimal.Decimal.ln"><code class="xref py method docutils literal">ln()</code></a> functions,
 but the final result is only “almost always correctly rounded”.</p>
 </li>
 <li><p>In the C version, the context dictionary containing the signals is a
@@ -1437,9 +1434,9 @@ dictionary.</p>
 to have a common interchange format for the Python and C versions.</p>
 </li>
 <li><p>The order of arguments in the <a class="reference internal" href="../library/decimal.html#py:class:decimal.Context"><code class="xref py class docutils literal">Context</code></a> constructor has been
-changed to match the order displayed by <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a>.</p>
+changed to match the order displayed by <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a>.</p>
 </li>
-<li><p>The <code>watchexp</code> parameter in the <a class="reference internal" href="../library/decimal.html#py:method:decimal.Decimal.quantize"><code class="xref py method docutils literal">quantize</code></a> method
+<li><p>The <code>watchexp</code> parameter in the <a class="reference internal" href="../library/decimal.html#py:method:decimal.Decimal.quantize"><code class="xref py method docutils literal">quantize()</code></a> method
 is deprecated.</p>
 </li>
 </ul>
@@ -1500,7 +1497,7 @@ object’s <code>defects</code> list.</p>
 </tbody>
 </table>
 <p>A new policy instance, with new settings, is created using the
-<a class="reference internal" href="../library/email.policy.html#py:method:email.policy.Policy.clone"><code class="xref py method docutils literal">clone</code></a> method of policy objects.  <code>clone</code> takes
+<a class="reference internal" href="../library/email.policy.html#py:method:email.policy.Policy.clone"><code class="xref py method docutils literal">clone()</code></a> method of policy objects.  <code>clone</code> takes
 any of the above controls as keyword arguments.  Any control not specified in
 the call retains its default value.  Thus you can create a policy that uses
 <code>\r\n</code> linesep characters like this:</p>
@@ -1582,8 +1579,8 @@ do things like this:</p>
 <p>You will note that the unicode display name is automatically encoded as
 <code>utf-8</code> when the message is serialized, but that when the header is accessed
 directly, you get the unicode version.  This eliminates any need to deal with
-the <a class="reference internal" href="../library/email.header.html#py:module:email.header" title="email.header: Representing non-ASCII headers"><code class="xref py module docutils literal">email.header</code></a> <a href="#" class="broken-link"><code class="xref py method docutils literal">decode_header</code></a> or
-<a href="#" class="broken-link"><code class="xref py method docutils literal">make_header</code></a> functions.</p>
+the <a class="reference internal" href="../library/email.header.html#py:module:email.header" title="email.header: Representing non-ASCII headers"><code class="xref py module docutils literal">email.header</code></a> <a href="#" class="broken-link"><code class="xref py method docutils literal">decode_header()</code></a> or
+<a href="#" class="broken-link"><code class="xref py method docutils literal">make_header()</code></a> functions.</p>
 <p>You can also create addresses from parts:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">m</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">cc<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Group</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">pals<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Address</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Bob<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">bob<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">example.com<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span></span></span></span></span>
@@ -1616,14 +1613,14 @@ module to complement <a class="reference internal" href="../library/email.parser
 API.</p>
 <p>New utility functions:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/email.utils.html#py:function:email.utils.format_datetime"><code class="xref py function docutils literal">format_datetime</code></a>: given a <a class="reference internal" href="../library/datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime</code></a>,
+<li><p><a class="reference internal" href="../library/email.utils.html#py:function:email.utils.format_datetime"><code class="xref py function docutils literal">format_datetime()</code></a>: given a <a class="reference internal" href="../library/datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime</code></a>,
 produce a string formatted for use in an email header.</p>
 </li>
-<li><p><a class="reference internal" href="../library/email.utils.html#py:function:email.utils.parsedate_to_datetime"><code class="xref py function docutils literal">parsedate_to_datetime</code></a>: given a date string from
+<li><p><a class="reference internal" href="../library/email.utils.html#py:function:email.utils.parsedate_to_datetime"><code class="xref py function docutils literal">parsedate_to_datetime()</code></a>: given a date string from
 an email header, convert it into an aware <a class="reference internal" href="../library/datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime</code></a>,
 or a naive <a class="reference internal" href="../library/datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime</code></a> if the offset is <code>-0000</code>.</p>
 </li>
-<li><p><a class="reference internal" href="../library/email.utils.html#py:function:email.utils.localtime"><code class="xref py function docutils literal">localtime</code></a>: With no argument, returns the
+<li><p><a class="reference internal" href="../library/email.utils.html#py:function:email.utils.localtime"><code class="xref py function docutils literal">localtime()</code></a>: With no argument, returns the
 current local time as an aware <a class="reference internal" href="../library/datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime</code></a> using the local
 <a class="reference internal" href="../library/datetime.html#py:class:datetime.timezone"><code class="xref py class docutils literal">timezone</code></a>.  Given an aware <a class="reference internal" href="../library/datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime</code></a>,
 converts it into an aware <a class="reference internal" href="../library/datetime.html#py:class:datetime.datetime"><code class="xref py class docutils literal">datetime</code></a> using the
@@ -1638,18 +1635,18 @@ when creating the outgoing socket.  (Contributed by Giampaolo Rodolà
 in 8594.)</p>
 </li>
 <li><p>The <a class="reference internal" href="../library/ftplib.html#py:class:ftplib.FTP_TLS"><code class="xref py class docutils literal">FTP_TLS</code></a> class now provides a new
-<a href="#" class="broken-link"><code class="xref py function docutils literal">ccc</code></a> function to revert control channel back to
+<a href="#" class="broken-link"><code class="xref py function docutils literal">ccc()</code></a> function to revert control channel back to
 plaintext.  This can be useful to take advantage of firewalls that know how
 to handle NAT with non-secure FTP without opening fixed ports.  (Contributed
 by Giampaolo Rodolà in 12139.)</p>
 </li>
-<li><p>Added <a class="reference internal" href="../library/ftplib.html#py:method:ftplib.FTP.mlsd"><code class="xref py method docutils literal">ftplib.FTP.mlsd</code></a> method which provides a parsable directory
-listing format and deprecates <a class="reference internal" href="../library/ftplib.html#py:method:ftplib.FTP.nlst"><code class="xref py method docutils literal">ftplib.FTP.nlst</code></a> and
-<a class="reference internal" href="../library/ftplib.html#py:method:ftplib.FTP.dir"><code class="xref py method docutils literal">ftplib.FTP.dir</code></a>.  (Contributed by Giampaolo Rodolà in 11072.)</p>
+<li><p>Added <a class="reference internal" href="../library/ftplib.html#py:method:ftplib.FTP.mlsd"><code class="xref py method docutils literal">ftplib.FTP.mlsd()</code></a> method which provides a parsable directory
+listing format and deprecates <a class="reference internal" href="../library/ftplib.html#py:method:ftplib.FTP.nlst"><code class="xref py method docutils literal">ftplib.FTP.nlst()</code></a> and
+<a class="reference internal" href="../library/ftplib.html#py:method:ftplib.FTP.dir"><code class="xref py method docutils literal">ftplib.FTP.dir()</code></a>.  (Contributed by Giampaolo Rodolà in 11072.)</p>
 </li>
 </ul>
 <h3 id="functools">functools</h3>
-<p>The <a class="reference internal" href="../library/functools.html#py:function:functools.lru_cache"><code class="xref py function docutils literal">functools.lru_cache</code></a> decorator now accepts a <code>typed</code> keyword
+<p>The <a class="reference internal" href="../library/functools.html#py:function:functools.lru_cache"><code class="xref py function docutils literal">functools.lru_cache()</code></a> decorator now accepts a <code>typed</code> keyword
 argument (that defaults to <code>False</code> to ensure that it caches values of
 different types that compare equal in separate cache slots.  (Contributed
 by Raymond Hettinger in 13227.)</p>
@@ -1657,19 +1654,19 @@ by Raymond Hettinger in 13227.)</p>
 <p>It is now possible to register callbacks invoked by the garbage collector
 before and after collection using the new <a class="reference internal" href="../library/gc.html#py:data:gc.callbacks"><code class="xref py data docutils literal">callbacks</code></a> list.</p>
 <h3 id="hmac">hmac</h3>
-<p>A new <a class="reference internal" href="../library/hmac.html#py:function:hmac.compare_digest"><code class="xref py function docutils literal">compare_digest</code></a> function has been added to prevent side
+<p>A new <a class="reference internal" href="../library/hmac.html#py:function:hmac.compare_digest"><code class="xref py function docutils literal">compare_digest()</code></a> function has been added to prevent side
 channel attacks on digests through timing analysis.  (Contributed by Nick
 Coghlan and Christian Heimes in 15061.)</p>
 <h3 id="http">http</h3>
 <p><a class="reference internal" href="../library/http.server.html#py:class:http.server.BaseHTTPRequestHandler"><code class="xref py class docutils literal">http.server.BaseHTTPRequestHandler</code></a> now buffers the headers and writes
-them all at once when <a class="reference internal" href="../library/http.server.html#py:method:http.server.BaseHTTPRequestHandler.end_headers"><code class="xref py method docutils literal">end_headers</code></a> is
-called.  A new method <a class="reference internal" href="../library/http.server.html#py:method:http.server.BaseHTTPRequestHandler.flush_headers"><code class="xref py method docutils literal">flush_headers</code></a>
+them all at once when <a class="reference internal" href="../library/http.server.html#py:method:http.server.BaseHTTPRequestHandler.end_headers"><code class="xref py method docutils literal">end_headers()</code></a> is
+called.  A new method <a class="reference internal" href="../library/http.server.html#py:method:http.server.BaseHTTPRequestHandler.flush_headers"><code class="xref py method docutils literal">flush_headers()</code></a>
 can be used to directly manage when the accumulated headers are sent.
 (Contributed by Andrew Schaaf in 3709.)</p>
 <p><a href="#" class="broken-link"><code class="xref py class docutils literal">http.server</code></a> now produces valid <code>HTML 4.01 strict</code> output.
 (Contributed by Ezio Melotti in 13295.)</p>
 <p><a class="reference internal" href="../library/http.client.html#py:class:http.client.HTTPResponse"><code class="xref py class docutils literal">http.client.HTTPResponse</code></a> now has a
-<a class="reference internal" href="../library/http.client.html#py:method:http.client.HTTPResponse.readinto"><code class="xref py method docutils literal">readinto</code></a> method, which means it can be used
+<a class="reference internal" href="../library/http.client.html#py:method:http.client.HTTPResponse.readinto"><code class="xref py method docutils literal">readinto()</code></a> method, which means it can be used
 as an <a class="reference internal" href="../library/io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">io.RawIOBase</code></a> class.  (Contributed by John Kuhn in
 13464.)</p>
 <h3 id="html">html</h3>
@@ -1692,47 +1689,47 @@ Melotti in 11113 and 15156.)</p>
 parameter to control parameters of the secure channel.</p>
 <p>(Contributed by Sijin Joseph in 8808.)</p>
 <h3 id="inspect">inspect</h3>
-<p>A new <a class="reference internal" href="../library/inspect.html#py:function:inspect.getclosurevars"><code class="xref py function docutils literal">getclosurevars</code></a> function has been added. This function
+<p>A new <a class="reference internal" href="../library/inspect.html#py:function:inspect.getclosurevars"><code class="xref py function docutils literal">getclosurevars()</code></a> function has been added. This function
 reports the current binding of all names referenced from the function body and
 where those names were resolved, making it easier to verify correct internal
 state when testing code that relies on stateful closures.</p>
 <p>(Contributed by Meador Inge and Nick Coghlan in 13062.)</p>
-<p>A new <a class="reference internal" href="../library/inspect.html#py:function:inspect.getgeneratorlocals"><code class="xref py function docutils literal">getgeneratorlocals</code></a> function has been added. This
+<p>A new <a class="reference internal" href="../library/inspect.html#py:function:inspect.getgeneratorlocals"><code class="xref py function docutils literal">getgeneratorlocals()</code></a> function has been added. This
 function reports the current binding of local variables in the generator’s
 stack frame, making it easier to verify correct internal state when testing
 generators.</p>
 <p>(Contributed by Meador Inge in 15153.)</p>
 <h3 id="io">io</h3>
-<p>The <a class="reference internal" href="../library/io.html#py:function:io.open"><code class="xref py function docutils literal">open</code></a> function has a new <code>'x'</code> mode that can be used to
+<p>The <a class="reference internal" href="../library/io.html#py:function:io.open"><code class="xref py function docutils literal">open()</code></a> function has a new <code>'x'</code> mode that can be used to
 exclusively create a new file, and raise a <a class="reference internal" href="../library/exceptions.html#py:exception:FileExistsError"><code class="xref py exception docutils literal">FileExistsError</code></a> if the file
 already exists. It is based on the C11 ‘x’ mode to fopen().</p>
 <p>(Contributed by David Townshend in 12760.)</p>
 <p>The constructor of the <a class="reference internal" href="../library/io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">TextIOWrapper</code></a> class has a new
 <em>write_through</em> optional argument. If <em>write_through</em> is <code>True</code>, calls to
-<code class="xref py method docutils literal">write</code> are guaranteed not to be buffered: any data
+<code class="xref py method docutils literal">write()</code> are guaranteed not to be buffered: any data
 written on the <a class="reference internal" href="../library/io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">TextIOWrapper</code></a> object is immediately handled to its
 underlying binary buffer.</p>
 <h3 id="itertools">itertools</h3>
-<p><a class="reference internal" href="../library/itertools.html#py:function:itertools.accumulate"><code class="xref py function docutils literal">accumulate</code></a> now takes an optional <code>func</code> argument for
+<p><a class="reference internal" href="../library/itertools.html#py:function:itertools.accumulate"><code class="xref py function docutils literal">accumulate()</code></a> now takes an optional <code>func</code> argument for
 providing a user-supplied binary function.</p>
 <h3 id="logging">logging</h3>
-<p>The <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig</code></a> function now supports an optional <code>handlers</code>
+<p>The <a class="reference internal" href="../library/logging.html#py:function:logging.basicConfig"><code class="xref py function docutils literal">basicConfig()</code></a> function now supports an optional <code>handlers</code>
 argument taking an iterable of handlers to be added to the root logger.</p>
 <p>A class level attribute <code class="xref py attribute docutils literal">append_nul</code> has
 been added to <a class="reference internal" href="../library/logging.handlers.html#py:class:logging.handlers.SysLogHandler"><code class="xref py class docutils literal">SysLogHandler</code></a> to allow control of the
 appending of the <code>NUL</code> (<code>\000</code>) byte to syslog records, since for some
 daemons it is required while for others it is passed through to the log.</p>
 <h3 id="math">math</h3>
-<p>The <a class="reference internal" href="../library/math.html#py:module:math" title="math: Mathematical functions (sin() etc.)."><code class="xref py module docutils literal">math</code></a> module has a new function, <a class="reference internal" href="../library/math.html#py:function:math.log2"><code class="xref py function docutils literal">log2</code></a>,  which returns
+<p>The <a class="reference internal" href="../library/math.html#py:module:math" title="math: Mathematical functions (sin() etc.)."><code class="xref py module docutils literal">math</code></a> module has a new function, <a class="reference internal" href="../library/math.html#py:function:math.log2"><code class="xref py function docutils literal">log2()</code></a>,  which returns
 the base-2 logarithm of <em>x</em>.</p>
 <p>(Written by Mark Dickinson in 11888.)</p>
 <h3 id="mmap">mmap</h3>
-<p>The <a class="reference internal" href="../library/mmap.html#py:method:mmap.mmap.read"><code class="xref py method docutils literal">read</code></a> method is now more compatible with other file-like
+<p>The <a class="reference internal" href="../library/mmap.html#py:method:mmap.mmap.read"><code class="xref py method docutils literal">read()</code></a> method is now more compatible with other file-like
 objects: if the argument is omitted or specified as <code>None</code>, it returns the
 bytes from the current file position to the end of the mapping.  (Contributed
 by Petri Lehtinen in 12021.)</p>
 <h3 id="multiprocessing">multiprocessing</h3>
-<p>The new <a class="reference internal" href="../library/multiprocessing.html#py:function:multiprocessing.connection.wait"><code class="xref py function docutils literal">multiprocessing.connection.wait</code></a> function allows polling
+<p>The new <a class="reference internal" href="../library/multiprocessing.html#py:function:multiprocessing.connection.wait"><code class="xref py function docutils literal">multiprocessing.connection.wait()</code></a> function allows polling
 multiple objects (such as connections, sockets and pipes) with a timeout.
 (Contributed by Richard Oudkerk in 12328.)</p>
 <p><a class="reference internal" href="../library/multiprocessing.html#py:class:multiprocessing.connection.Connection"><code class="xref py class docutils literal">multiprocessing.connection.Connection</code></a> objects can now be transferred
@@ -1745,11 +1742,11 @@ the parent process (6064).</p>
 program to wait on multiple <a class="reference internal" href="../library/multiprocessing.html#py:class:multiprocessing.Process"><code class="xref py class docutils literal">Process</code></a> objects at one
 time using the appropriate OS primitives (for example, <a class="reference internal" href="../library/select.html#py:module:select" title="select: Wait for I/O completion on multiple streams."><code class="xref py module docutils literal">select</code></a> on
 posix systems).</p>
-<p>New methods <a class="reference internal" href="../library/multiprocessing.html#py:method:multiprocessing.pool.Pool.starmap"><code class="xref py method docutils literal">multiprocessing.pool.Pool.starmap</code></a> and
-<a class="reference internal" href="../library/multiprocessing.html#py:method:multiprocessing.pool.Pool.starmap_async"><code class="xref py method docutils literal">starmap_async</code></a> provide
-<a class="reference internal" href="../library/itertools.html#py:function:itertools.starmap"><code class="xref py function docutils literal">itertools.starmap</code></a> equivalents to the existing
-<a class="reference internal" href="../library/multiprocessing.html#py:method:multiprocessing.pool.Pool.map"><code class="xref py method docutils literal">multiprocessing.pool.Pool.map</code></a> and
-<a class="reference internal" href="../library/multiprocessing.html#py:method:multiprocessing.pool.Pool.map_async"><code class="xref py method docutils literal">map_async</code></a> functions.  (Contributed by Hynek
+<p>New methods <a class="reference internal" href="../library/multiprocessing.html#py:method:multiprocessing.pool.Pool.starmap"><code class="xref py method docutils literal">multiprocessing.pool.Pool.starmap()</code></a> and
+<a class="reference internal" href="../library/multiprocessing.html#py:method:multiprocessing.pool.Pool.starmap_async"><code class="xref py method docutils literal">starmap_async()</code></a> provide
+<a class="reference internal" href="../library/itertools.html#py:function:itertools.starmap"><code class="xref py function docutils literal">itertools.starmap()</code></a> equivalents to the existing
+<a class="reference internal" href="../library/multiprocessing.html#py:method:multiprocessing.pool.Pool.map"><code class="xref py method docutils literal">multiprocessing.pool.Pool.map()</code></a> and
+<a class="reference internal" href="../library/multiprocessing.html#py:method:multiprocessing.pool.Pool.map_async"><code class="xref py method docutils literal">map_async()</code></a> functions.  (Contributed by Hynek
 Schlawack in 12708.)</p>
 <h3 id="nntplib">nntplib</h3>
 <p>The <code class="xref py class docutils literal">nntplib.NNTP</code> class now supports the context management protocol to
@@ -1765,16 +1762,16 @@ connection when done:</p>
 <p>(Contributed by Giampaolo Rodolà in 9795.)</p>
 <h3 id="os">os</h3>
 <ul>
-<li><p>The <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module has a new <a class="reference internal" href="../library/os.html#py:function:os.pipe2"><code class="xref py function docutils literal">pipe2</code></a> function that makes it
+<li><p>The <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module has a new <a class="reference internal" href="../library/os.html#py:function:os.pipe2"><code class="xref py function docutils literal">pipe2()</code></a> function that makes it
 possible to create a pipe with <a class="reference internal" href="../library/os.html#py:data:os.O_CLOEXEC"><code class="xref py data docutils literal">O_CLOEXEC</code></a> or
 <a class="reference internal" href="../library/os.html#py:data:os.O_NONBLOCK"><code class="xref py data docutils literal">O_NONBLOCK</code></a> flags set atomically. This is especially useful to
 avoid race conditions in multi-threaded programs.</p>
 </li>
-<li><p>The <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module has a new <a class="reference internal" href="../library/os.html#py:function:os.sendfile"><code class="xref py function docutils literal">sendfile</code></a> function which provides
+<li><p>The <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module has a new <a class="reference internal" href="../library/os.html#py:function:os.sendfile"><code class="xref py function docutils literal">sendfile()</code></a> function which provides
 an efficient “zero-copy” way for copying data from one file (or socket)
 descriptor to another. The phrase “zero-copy” refers to the fact that all of
 the copying of data between the two descriptors is done entirely by the
-kernel, with no copying of data into userspace buffers. <a class="reference internal" href="../library/os.html#py:function:os.sendfile"><code class="xref py function docutils literal">sendfile</code></a>
+kernel, with no copying of data into userspace buffers. <a class="reference internal" href="../library/os.html#py:function:os.sendfile"><code class="xref py function docutils literal">sendfile()</code></a>
 can be used to efficiently copy data from a file on disk to a network socket,
 e.g. for downloading a file.</p>
 <p>(Patch submitted by Ross Lagerwall and Giampaolo Rodolà in 10882.)</p>
@@ -1785,124 +1782,124 @@ file descriptors instead of file names. Python 3.3 enhances existing functions
 and introduces new functions to work on file descriptors (4761,
 10755 and 14626).</p>
 <ul>
-<li><p>The <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module has a new <a class="reference internal" href="../library/os.html#py:function:os.fwalk"><code class="xref py function docutils literal">fwalk</code></a> function similar to
-<a class="reference internal" href="../library/os.html#py:function:os.walk"><code class="xref py function docutils literal">walk</code></a> except that it also yields file descriptors referring to the
+<li><p>The <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module has a new <a class="reference internal" href="../library/os.html#py:function:os.fwalk"><code class="xref py function docutils literal">fwalk()</code></a> function similar to
+<a class="reference internal" href="../library/os.html#py:function:os.walk"><code class="xref py function docutils literal">walk()</code></a> except that it also yields file descriptors referring to the
 directories visited. This is especially useful to avoid symlink races.</p>
 </li>
 <li><p>The following functions get new optional <em>dir_fd</em> (<a href="../library/os.html#dir-fd">paths relative to
 directory descriptors</a>) and/or <em>follow_symlinks</em> (<a href="../library/os.html#follow-symlinks">not
 following symlinks</a>):
-<a class="reference internal" href="../library/os.html#py:function:os.access"><code class="xref py function docutils literal">access</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.chflags"><code class="xref py function docutils literal">chflags</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.chmod"><code class="xref py function docutils literal">chmod</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.chown"><code class="xref py function docutils literal">chown</code></a>,
-<a class="reference internal" href="../library/os.html#py:function:os.link"><code class="xref py function docutils literal">link</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.lstat"><code class="xref py function docutils literal">lstat</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.mkdir"><code class="xref py function docutils literal">mkdir</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.mkfifo"><code class="xref py function docutils literal">mkfifo</code></a>,
-<a class="reference internal" href="../library/os.html#py:function:os.mknod"><code class="xref py function docutils literal">mknod</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.open"><code class="xref py function docutils literal">open</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.readlink"><code class="xref py function docutils literal">readlink</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.remove"><code class="xref py function docutils literal">remove</code></a>,
-<a class="reference internal" href="../library/os.html#py:function:os.rename"><code class="xref py function docutils literal">rename</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.replace"><code class="xref py function docutils literal">replace</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.rmdir"><code class="xref py function docutils literal">rmdir</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.stat"><code class="xref py function docutils literal">stat</code></a>,
-<a class="reference internal" href="../library/os.html#py:function:os.symlink"><code class="xref py function docutils literal">symlink</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.unlink"><code class="xref py function docutils literal">unlink</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.utime"><code class="xref py function docutils literal">utime</code></a>.  Platform
+<a class="reference internal" href="../library/os.html#py:function:os.access"><code class="xref py function docutils literal">access()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.chflags"><code class="xref py function docutils literal">chflags()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.chmod"><code class="xref py function docutils literal">chmod()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.chown"><code class="xref py function docutils literal">chown()</code></a>,
+<a class="reference internal" href="../library/os.html#py:function:os.link"><code class="xref py function docutils literal">link()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.lstat"><code class="xref py function docutils literal">lstat()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.mkdir"><code class="xref py function docutils literal">mkdir()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.mkfifo"><code class="xref py function docutils literal">mkfifo()</code></a>,
+<a class="reference internal" href="../library/os.html#py:function:os.mknod"><code class="xref py function docutils literal">mknod()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.open"><code class="xref py function docutils literal">open()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.readlink"><code class="xref py function docutils literal">readlink()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.remove"><code class="xref py function docutils literal">remove()</code></a>,
+<a class="reference internal" href="../library/os.html#py:function:os.rename"><code class="xref py function docutils literal">rename()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.replace"><code class="xref py function docutils literal">replace()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.rmdir"><code class="xref py function docutils literal">rmdir()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.stat"><code class="xref py function docutils literal">stat()</code></a>,
+<a class="reference internal" href="../library/os.html#py:function:os.symlink"><code class="xref py function docutils literal">symlink()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.unlink"><code class="xref py function docutils literal">unlink()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.utime"><code class="xref py function docutils literal">utime()</code></a>.  Platform
 support for using these parameters can be checked via the sets
 <a class="reference internal" href="../library/os.html#py:data:os.supports_dir_fd"><code class="xref py data docutils literal">os.supports_dir_fd</code></a> and <a class="reference internal" href="../library/os.html#py:data:os.supports_follow_symlinks"><code class="xref py data docutils literal">os.supports_follow_symlinks</code></a>.</p>
 </li>
 <li><p>The following functions now support a file descriptor for their path argument:
-<a class="reference internal" href="../library/os.html#py:function:os.chdir"><code class="xref py function docutils literal">chdir</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.chmod"><code class="xref py function docutils literal">chmod</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.chown"><code class="xref py function docutils literal">chown</code></a>,
-<a class="reference internal" href="../library/os.html#py:function:os.execve"><code class="xref py function docutils literal">execve</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.listdir"><code class="xref py function docutils literal">listdir</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.pathconf"><code class="xref py function docutils literal">pathconf</code></a>, <a class="reference internal" href="../library/os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">exists</code></a>,
-<a class="reference internal" href="../library/os.html#py:function:os.stat"><code class="xref py function docutils literal">stat</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.statvfs"><code class="xref py function docutils literal">statvfs</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.utime"><code class="xref py function docutils literal">utime</code></a>.  Platform support
+<a class="reference internal" href="../library/os.html#py:function:os.chdir"><code class="xref py function docutils literal">chdir()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.chmod"><code class="xref py function docutils literal">chmod()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.chown"><code class="xref py function docutils literal">chown()</code></a>,
+<a class="reference internal" href="../library/os.html#py:function:os.execve"><code class="xref py function docutils literal">execve()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.listdir"><code class="xref py function docutils literal">listdir()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.pathconf"><code class="xref py function docutils literal">pathconf()</code></a>, <a class="reference internal" href="../library/os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">exists()</code></a>,
+<a class="reference internal" href="../library/os.html#py:function:os.stat"><code class="xref py function docutils literal">stat()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.statvfs"><code class="xref py function docutils literal">statvfs()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.utime"><code class="xref py function docutils literal">utime()</code></a>.  Platform support
 for this can be checked via the <a class="reference internal" href="../library/os.html#py:data:os.supports_fd"><code class="xref py data docutils literal">os.supports_fd</code></a> set.</p>
 </li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.access"><code class="xref py function docutils literal">access</code></a> accepts an <code>effective_ids</code> keyword argument to turn on
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.access"><code class="xref py function docutils literal">access()</code></a> accepts an <code>effective_ids</code> keyword argument to turn on
 using the effective uid/gid rather than the real uid/gid in the access check.
 Platform support for this can be checked via the
 <a class="reference internal" href="../library/os.html#py:data:os.supports_effective_ids"><code class="xref py data docutils literal">supports_effective_ids</code></a> set.</p>
 </li>
-<li><p>The <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module has two new functions: <a class="reference internal" href="../library/os.html#py:function:os.getpriority"><code class="xref py function docutils literal">getpriority</code></a> and
-<a class="reference internal" href="../library/os.html#py:function:os.setpriority"><code class="xref py function docutils literal">setpriority</code></a>. They can be used to get or set process
-niceness/priority in a fashion similar to <a class="reference internal" href="../library/os.html#py:function:os.nice"><code class="xref py function docutils literal">os.nice</code></a> but extended to all
+<li><p>The <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> module has two new functions: <a class="reference internal" href="../library/os.html#py:function:os.getpriority"><code class="xref py function docutils literal">getpriority()</code></a> and
+<a class="reference internal" href="../library/os.html#py:function:os.setpriority"><code class="xref py function docutils literal">setpriority()</code></a>. They can be used to get or set process
+niceness/priority in a fashion similar to <a class="reference internal" href="../library/os.html#py:function:os.nice"><code class="xref py function docutils literal">os.nice()</code></a> but extended to all
 processes instead of just the current one.</p>
 <p>(Patch submitted by Giampaolo Rodolà in 10784.)</p>
 </li>
-<li><p>The new <a class="reference internal" href="../library/os.html#py:function:os.replace"><code class="xref py function docutils literal">os.replace</code></a> function allows cross-platform renaming of a
-file with overwriting the destination.  With <a class="reference internal" href="../library/os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename</code></a>, an existing
+<li><p>The new <a class="reference internal" href="../library/os.html#py:function:os.replace"><code class="xref py function docutils literal">os.replace()</code></a> function allows cross-platform renaming of a
+file with overwriting the destination.  With <a class="reference internal" href="../library/os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename()</code></a>, an existing
 destination file is overwritten under POSIX, but raises an error under
 Windows.
 (Contributed by Antoine Pitrou in 8828.)</p>
 </li>
-<li><p>The stat family of functions (<a class="reference internal" href="../library/os.html#py:function:os.stat"><code class="xref py function docutils literal">stat</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.fstat"><code class="xref py function docutils literal">fstat</code></a>,
-and <a class="reference internal" href="../library/os.html#py:function:os.lstat"><code class="xref py function docutils literal">lstat</code></a>) now support reading a file’s timestamps
-with nanosecond precision.  Symmetrically, <a class="reference internal" href="../library/os.html#py:function:os.utime"><code class="xref py function docutils literal">utime</code></a>
+<li><p>The stat family of functions (<a class="reference internal" href="../library/os.html#py:function:os.stat"><code class="xref py function docutils literal">stat()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.fstat"><code class="xref py function docutils literal">fstat()</code></a>,
+and <a class="reference internal" href="../library/os.html#py:function:os.lstat"><code class="xref py function docutils literal">lstat()</code></a>) now support reading a file’s timestamps
+with nanosecond precision.  Symmetrically, <a class="reference internal" href="../library/os.html#py:function:os.utime"><code class="xref py function docutils literal">utime()</code></a>
 can now write file timestamps with nanosecond precision.  (Contributed by
 Larry Hastings in 14127.)</p>
 </li>
-<li><p>The new <a class="reference internal" href="../library/os.html#py:function:os.get_terminal_size"><code class="xref py function docutils literal">os.get_terminal_size</code></a> function queries the size of the
+<li><p>The new <a class="reference internal" href="../library/os.html#py:function:os.get_terminal_size"><code class="xref py function docutils literal">os.get_terminal_size()</code></a> function queries the size of the
 terminal attached to a file descriptor. See also
-<a class="reference internal" href="../library/shutil.html#py:function:shutil.get_terminal_size"><code class="xref py function docutils literal">shutil.get_terminal_size</code></a>.
+<a class="reference internal" href="../library/shutil.html#py:function:shutil.get_terminal_size"><code class="xref py function docutils literal">shutil.get_terminal_size()</code></a>.
 (Contributed by Zbigniew Jędrzejewski-Szmek in 13609.)</p>
 </li>
 </ul>
 <ul>
 <li><p>New functions to support Linux extended attributes (12720):
-<a class="reference internal" href="../library/os.html#py:function:os.getxattr"><code class="xref py function docutils literal">getxattr</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.listxattr"><code class="xref py function docutils literal">listxattr</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.removexattr"><code class="xref py function docutils literal">removexattr</code></a>,
-<a class="reference internal" href="../library/os.html#py:function:os.setxattr"><code class="xref py function docutils literal">setxattr</code></a>.</p>
+<a class="reference internal" href="../library/os.html#py:function:os.getxattr"><code class="xref py function docutils literal">getxattr()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.listxattr"><code class="xref py function docutils literal">listxattr()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.removexattr"><code class="xref py function docutils literal">removexattr()</code></a>,
+<a class="reference internal" href="../library/os.html#py:function:os.setxattr"><code class="xref py function docutils literal">setxattr()</code></a>.</p>
 </li>
 <li><p>New interface to the scheduler. These functions
 control how a process is allocated CPU time by the operating system. New
 functions:
-<a class="reference internal" href="../library/os.html#py:function:os.sched_get_priority_max"><code class="xref py function docutils literal">sched_get_priority_max</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.sched_get_priority_min"><code class="xref py function docutils literal">sched_get_priority_min</code></a>,
-<a class="reference internal" href="../library/os.html#py:function:os.sched_getaffinity"><code class="xref py function docutils literal">sched_getaffinity</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.sched_getparam"><code class="xref py function docutils literal">sched_getparam</code></a>,
-<a class="reference internal" href="../library/os.html#py:function:os.sched_getscheduler"><code class="xref py function docutils literal">sched_getscheduler</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.sched_rr_get_interval"><code class="xref py function docutils literal">sched_rr_get_interval</code></a>,
-<a class="reference internal" href="../library/os.html#py:function:os.sched_setaffinity"><code class="xref py function docutils literal">sched_setaffinity</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.sched_setparam"><code class="xref py function docutils literal">sched_setparam</code></a>,
-<a class="reference internal" href="../library/os.html#py:function:os.sched_setscheduler"><code class="xref py function docutils literal">sched_setscheduler</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.sched_yield"><code class="xref py function docutils literal">sched_yield</code></a>,</p>
+<a class="reference internal" href="../library/os.html#py:function:os.sched_get_priority_max"><code class="xref py function docutils literal">sched_get_priority_max()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.sched_get_priority_min"><code class="xref py function docutils literal">sched_get_priority_min()</code></a>,
+<a class="reference internal" href="../library/os.html#py:function:os.sched_getaffinity"><code class="xref py function docutils literal">sched_getaffinity()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.sched_getparam"><code class="xref py function docutils literal">sched_getparam()</code></a>,
+<a class="reference internal" href="../library/os.html#py:function:os.sched_getscheduler"><code class="xref py function docutils literal">sched_getscheduler()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.sched_rr_get_interval"><code class="xref py function docutils literal">sched_rr_get_interval()</code></a>,
+<a class="reference internal" href="../library/os.html#py:function:os.sched_setaffinity"><code class="xref py function docutils literal">sched_setaffinity()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.sched_setparam"><code class="xref py function docutils literal">sched_setparam()</code></a>,
+<a class="reference internal" href="../library/os.html#py:function:os.sched_setscheduler"><code class="xref py function docutils literal">sched_setscheduler()</code></a>, <a class="reference internal" href="../library/os.html#py:function:os.sched_yield"><code class="xref py function docutils literal">sched_yield()</code></a>,</p>
 </li>
 <li><p>New functions to control the file system:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.posix_fadvise"><code class="xref py function docutils literal">posix_fadvise</code></a>: Announces an intention to access data in a
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.posix_fadvise"><code class="xref py function docutils literal">posix_fadvise()</code></a>: Announces an intention to access data in a
 specific pattern thus allowing the kernel to make optimizations.</p>
 </li>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.posix_fallocate"><code class="xref py function docutils literal">posix_fallocate</code></a>: Ensures that enough disk space is allocated
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.posix_fallocate"><code class="xref py function docutils literal">posix_fallocate()</code></a>: Ensures that enough disk space is allocated
 for a file.</p>
 </li>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.sync"><code class="xref py function docutils literal">sync</code></a>: Force write of everything to disk.</p>
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.sync"><code class="xref py function docutils literal">sync()</code></a>: Force write of everything to disk.</p>
 </li>
 </ul>
 </li>
 <li><p>Additional new  posix functions:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.lockf"><code class="xref py function docutils literal">lockf</code></a>: Apply, test or remove a POSIX lock on an open file descriptor.</p>
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.lockf"><code class="xref py function docutils literal">lockf()</code></a>: Apply, test or remove a POSIX lock on an open file descriptor.</p>
 </li>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.pread"><code class="xref py function docutils literal">pread</code></a>: Read from a file descriptor at an offset, the file
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.pread"><code class="xref py function docutils literal">pread()</code></a>: Read from a file descriptor at an offset, the file
 offset remains unchanged.</p>
 </li>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.pwrite"><code class="xref py function docutils literal">pwrite</code></a>: Write to a file descriptor from an offset, leaving
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.pwrite"><code class="xref py function docutils literal">pwrite()</code></a>: Write to a file descriptor from an offset, leaving
 the file offset unchanged.</p>
 </li>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.readv"><code class="xref py function docutils literal">readv</code></a>: Read from a file descriptor into a number of writable buffers.</p>
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.readv"><code class="xref py function docutils literal">readv()</code></a>: Read from a file descriptor into a number of writable buffers.</p>
 </li>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.truncate"><code class="xref py function docutils literal">truncate</code></a>: Truncate the file corresponding to <em>path</em>, so that
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.truncate"><code class="xref py function docutils literal">truncate()</code></a>: Truncate the file corresponding to <em>path</em>, so that
 it is at most <em>length</em> bytes in size.</p>
 </li>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.waitid"><code class="xref py function docutils literal">waitid</code></a>: Wait for the completion of one or more child processes.</p>
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.waitid"><code class="xref py function docutils literal">waitid()</code></a>: Wait for the completion of one or more child processes.</p>
 </li>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.writev"><code class="xref py function docutils literal">writev</code></a>: Write the contents of <em>buffers</em> to a file descriptor,
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.writev"><code class="xref py function docutils literal">writev()</code></a>: Write the contents of <em>buffers</em> to a file descriptor,
 where <em>buffers</em> is an arbitrary sequence of buffers.</p>
 </li>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.getgrouplist"><code class="xref py function docutils literal">getgrouplist</code></a> (9344): Return list of group ids that
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.getgrouplist"><code class="xref py function docutils literal">getgrouplist()</code></a> (9344): Return list of group ids that
 specified user belongs to.</p>
 </li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.times"><code class="xref py function docutils literal">times</code></a> and <a class="reference internal" href="../library/os.html#py:function:os.uname"><code class="xref py function docutils literal">uname</code></a>: Return type changed from a tuple to
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.times"><code class="xref py function docutils literal">times()</code></a> and <a class="reference internal" href="../library/os.html#py:function:os.uname"><code class="xref py function docutils literal">uname()</code></a>: Return type changed from a tuple to
 a tuple-like object with named attributes.</p>
 </li>
-<li><p>Some platforms now support additional constants for the <a class="reference internal" href="../library/os.html#py:function:os.lseek"><code class="xref py function docutils literal">lseek</code></a>
+<li><p>Some platforms now support additional constants for the <a class="reference internal" href="../library/os.html#py:function:os.lseek"><code class="xref py function docutils literal">lseek()</code></a>
 function, such as <code>os.SEEK_HOLE</code> and <code>os.SEEK_DATA</code>.</p>
 </li>
 <li><p>New constants <a class="reference internal" href="../library/os.html#py:data:os.RTLD_LAZY"><code class="xref py data docutils literal">RTLD_LAZY</code></a>, <a class="reference internal" href="../library/os.html#py:data:os.RTLD_NOW"><code class="xref py data docutils literal">RTLD_NOW</code></a>,
 <a class="reference internal" href="../library/os.html#py:data:os.RTLD_GLOBAL"><code class="xref py data docutils literal">RTLD_GLOBAL</code></a>, <a class="reference internal" href="../library/os.html#py:data:os.RTLD_LOCAL"><code class="xref py data docutils literal">RTLD_LOCAL</code></a>, <a class="reference internal" href="../library/os.html#py:data:os.RTLD_NODELETE"><code class="xref py data docutils literal">RTLD_NODELETE</code></a>,
 <a class="reference internal" href="../library/os.html#py:data:os.RTLD_NOLOAD"><code class="xref py data docutils literal">RTLD_NOLOAD</code></a>, and <a class="reference internal" href="../library/os.html#py:data:os.RTLD_DEEPBIND"><code class="xref py data docutils literal">RTLD_DEEPBIND</code></a> are available on
 platforms that support them.   These are for use with the
-<a class="reference internal" href="../library/sys.html#py:function:sys.setdlopenflags"><code class="xref py function docutils literal">sys.setdlopenflags</code></a> function, and supersede the similar constants
+<a class="reference internal" href="../library/sys.html#py:function:sys.setdlopenflags"><code class="xref py function docutils literal">sys.setdlopenflags()</code></a> function, and supersede the similar constants
 defined in <a class="reference internal" href="../library/ctypes.html#py:module:ctypes" title="ctypes: A foreign function library for Python."><code class="xref py module docutils literal">ctypes</code></a> and <code class="xref py module docutils literal">DLFCN</code>.  (Contributed by Victor Stinner
 in 13226.)</p>
 </li>
-<li><p><a class="reference internal" href="../library/os.html#py:function:os.symlink"><code class="xref py function docutils literal">os.symlink</code></a> now accepts (and ignores) the <code>target_is_directory</code>
+<li><p><a class="reference internal" href="../library/os.html#py:function:os.symlink"><code class="xref py function docutils literal">os.symlink()</code></a> now accepts (and ignores) the <code>target_is_directory</code>
 keyword argument on non-Windows platforms, to ease cross-platform support.</p>
 </li>
 </ul>
@@ -1917,15 +1914,15 @@ are completed.</p>
 reduction functions to be set.</p>
 <p>(Contributed by Richard Oudkerk in 14166.)</p>
 <h3 id="pydoc">pydoc</h3>
-<p>The Tk GUI and the <code class="xref py function docutils literal">serve</code> function have been removed from the
-<a class="reference internal" href="../library/pydoc.html#py:module:pydoc" title="pydoc: Documentation generator and online help system."><code class="xref py module docutils literal">pydoc</code></a> module: <code>pydoc -g</code> and <code class="xref py function docutils literal">serve</code> have been deprecated
+<p>The Tk GUI and the <code class="xref py function docutils literal">serve()</code> function have been removed from the
+<a class="reference internal" href="../library/pydoc.html#py:module:pydoc" title="pydoc: Documentation generator and online help system."><code class="xref py module docutils literal">pydoc</code></a> module: <code>pydoc -g</code> and <code class="xref py function docutils literal">serve()</code> have been deprecated
 in Python 3.2.</p>
 <h3 id="re">re</h3>
 <p><a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> regular expressions now support <code>\u</code> and <code>\U</code> escapes.</p>
 <p>(Contributed by Serhiy Storchaka in 3665.)</p>
 <h3 id="sched">sched</h3>
 <ul>
-<li><p><a class="reference internal" href="../library/sched.html#py:method:sched.scheduler.run"><code class="xref py method docutils literal">run</code></a> now accepts a <em>blocking</em> parameter which when
+<li><p><a class="reference internal" href="../library/sched.html#py:method:sched.scheduler.run"><code class="xref py method docutils literal">run()</code></a> now accepts a <em>blocking</em> parameter which when
 set to false makes the method execute the scheduled events due to expire
 soonest (if any) and then return immediately.
 This is useful in case you want to use the <a class="reference internal" href="../library/sched.html#py:class:sched.scheduler"><code class="xref py class docutils literal">scheduler</code></a> in
@@ -1936,15 +1933,15 @@ environments.  (Contributed by Josiah Carlson and Giampaolo Rodolà in
 8684.)</p>
 </li>
 <li><p><em>timefunc</em> and <em>delayfunct</em> parameters of <a class="reference internal" href="../library/sched.html#py:class:sched.scheduler"><code class="xref py class docutils literal">scheduler</code></a> class
-constructor are now optional and defaults to <a class="reference internal" href="../library/time.html#py:function:time.time"><code class="xref py function docutils literal">time.time</code></a> and
-<a class="reference internal" href="../library/time.html#py:function:time.sleep"><code class="xref py function docutils literal">time.sleep</code></a> respectively.  (Contributed by Chris Clark in
+constructor are now optional and defaults to <a class="reference internal" href="../library/time.html#py:function:time.time"><code class="xref py function docutils literal">time.time()</code></a> and
+<a class="reference internal" href="../library/time.html#py:function:time.sleep"><code class="xref py function docutils literal">time.sleep()</code></a> respectively.  (Contributed by Chris Clark in
 13245.)</p>
 </li>
-<li><p><a class="reference internal" href="../library/sched.html#py:method:sched.scheduler.enter"><code class="xref py method docutils literal">enter</code></a> and <a class="reference internal" href="../library/sched.html#py:method:sched.scheduler.enterabs"><code class="xref py method docutils literal">enterabs</code></a>
+<li><p><a class="reference internal" href="../library/sched.html#py:method:sched.scheduler.enter"><code class="xref py method docutils literal">enter()</code></a> and <a class="reference internal" href="../library/sched.html#py:method:sched.scheduler.enterabs"><code class="xref py method docutils literal">enterabs()</code></a>
 <em>argument</em> parameter is now optional.  (Contributed by Chris Clark in
 13245.)</p>
 </li>
-<li><p><a class="reference internal" href="../library/sched.html#py:method:sched.scheduler.enter"><code class="xref py method docutils literal">enter</code></a> and <a class="reference internal" href="../library/sched.html#py:method:sched.scheduler.enterabs"><code class="xref py method docutils literal">enterabs</code></a>
+<li><p><a class="reference internal" href="../library/sched.html#py:method:sched.scheduler.enter"><code class="xref py method docutils literal">enter()</code></a> and <a class="reference internal" href="../library/sched.html#py:method:sched.scheduler.enterabs"><code class="xref py method docutils literal">enterabs()</code></a>
 now accept a <em>kwargs</em> parameter.  (Contributed by Chris Clark in
 13245.)</p>
 </li>
@@ -1956,26 +1953,26 @@ for high performance asynchronous sockets via :file:`/dev/poll`.
 <h3 id="shlex">shlex</h3>
 <p>The previously undocumented helper function <code>quote</code> from the
 <code class="xref py module docutils literal">pipes</code> modules has been moved to the <a class="reference internal" href="../library/shlex.html#py:module:shlex" title="shlex: Simple lexical analysis for Unix shell-like languages."><code class="xref py module docutils literal">shlex</code></a> module and
-documented.  <a class="reference internal" href="../library/shlex.html#py:function:shlex.quote"><code class="xref py function docutils literal">quote</code></a> properly escapes all characters in a string
+documented.  <a class="reference internal" href="../library/shlex.html#py:function:shlex.quote"><code class="xref py function docutils literal">quote()</code></a> properly escapes all characters in a string
 that might be otherwise given special meaning by the shell.</p>
 <h3 id="shutil">shutil</h3>
 <ul>
 <li><p>New functions:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/shutil.html#py:function:shutil.disk_usage"><code class="xref py function docutils literal">disk_usage</code></a>: provides total, used and free disk space
+<li><p><a class="reference internal" href="../library/shutil.html#py:function:shutil.disk_usage"><code class="xref py function docutils literal">disk_usage()</code></a>: provides total, used and free disk space
 statistics.  (Contributed by Giampaolo Rodolà in 12442.)</p>
 </li>
-<li><p><a class="reference internal" href="../library/shutil.html#py:function:shutil.chown"><code class="xref py function docutils literal">chown</code></a>: allows one to change user and/or group of the given
+<li><p><a class="reference internal" href="../library/shutil.html#py:function:shutil.chown"><code class="xref py function docutils literal">chown()</code></a>: allows one to change user and/or group of the given
 path also specifying the user/group names and not only their numeric
 ids.  (Contributed by Sandro Tosi in 12191.)</p>
 </li>
-<li><p><a class="reference internal" href="../library/shutil.html#py:function:shutil.get_terminal_size"><code class="xref py function docutils literal">shutil.get_terminal_size</code></a>: returns the size of the terminal window
+<li><p><a class="reference internal" href="../library/shutil.html#py:function:shutil.get_terminal_size"><code class="xref py function docutils literal">shutil.get_terminal_size()</code></a>: returns the size of the terminal window
 to which the interpreter is attached.  (Contributed by Zbigniew
 Jędrzejewski-Szmek in 13609.)</p>
 </li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="../library/shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2</code></a> and <a class="reference internal" href="../library/shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat</code></a> now preserve file
+<li><p><a class="reference internal" href="../library/shutil.html#py:function:shutil.copy2"><code class="xref py function docutils literal">copy2()</code></a> and <a class="reference internal" href="../library/shutil.html#py:function:shutil.copystat"><code class="xref py function docutils literal">copystat()</code></a> now preserve file
 timestamps with nanosecond precision on platforms that support it.
 They also preserve file “extended attributes” on Linux.  (Contributed
 by Larry Hastings in 14127 and  15238.)</p>
@@ -1985,15 +1982,15 @@ parameter is true, symlinks aren’t dereferenced and the operation instead
 acts on the symlink itself (or creates one, if relevant).
 (Contributed by Hynek Schlawack in 12715.)</p>
 </li>
-<li><p>When copying files to a different file system, <a class="reference internal" href="../library/shutil.html#py:function:shutil.move"><code class="xref py function docutils literal">move</code></a> now
+<li><p>When copying files to a different file system, <a class="reference internal" href="../library/shutil.html#py:function:shutil.move"><code class="xref py function docutils literal">move()</code></a> now
 handles symlinks the way the posix <code>mv</code> command does, recreating the
 symlink rather than copying the target file contents.  (Contributed by
-Jonathan Niehof in 9993.)  <a class="reference internal" href="../library/shutil.html#py:function:shutil.move"><code class="xref py function docutils literal">move</code></a> now also returns
+Jonathan Niehof in 9993.)  <a class="reference internal" href="../library/shutil.html#py:function:shutil.move"><code class="xref py function docutils literal">move()</code></a> now also returns
 the <code>dst</code> argument as its result.</p>
 </li>
-<li><p><a class="reference internal" href="../library/shutil.html#py:function:shutil.rmtree"><code class="xref py function docutils literal">rmtree</code></a> is now resistant to symlink attacks on platforms
-which support the new <code>dir_fd</code> parameter in <a class="reference internal" href="../library/os.html#py:function:os.open"><code class="xref py function docutils literal">os.open</code></a> and
-<a class="reference internal" href="../library/os.html#py:function:os.unlink"><code class="xref py function docutils literal">os.unlink</code></a>.  (Contributed by Martin von Löwis and Hynek Schlawack
+<li><p><a class="reference internal" href="../library/shutil.html#py:function:shutil.rmtree"><code class="xref py function docutils literal">rmtree()</code></a> is now resistant to symlink attacks on platforms
+which support the new <code>dir_fd</code> parameter in <a class="reference internal" href="../library/os.html#py:function:os.open"><code class="xref py function docutils literal">os.open()</code></a> and
+<a class="reference internal" href="../library/os.html#py:function:os.unlink"><code class="xref py function docutils literal">os.unlink()</code></a>.  (Contributed by Martin von Löwis and Hynek Schlawack
 in 4489.)</p>
 </li>
 </ul>
@@ -2001,19 +1998,19 @@ in 4489.)</p>
 <ul>
 <li><p>The <a class="reference internal" href="../library/signal.html#py:module:signal" title="signal: Set handlers for asynchronous events."><code class="xref py module docutils literal">signal</code></a> module has new functions:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask</code></a>: fetch and/or change the signal mask of the
+<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.pthread_sigmask"><code class="xref py function docutils literal">pthread_sigmask()</code></a>: fetch and/or change the signal mask of the
 calling thread (Contributed by Jean-Paul Calderone in 8407);</p>
 </li>
-<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.pthread_kill"><code class="xref py function docutils literal">pthread_kill</code></a>: send a signal to a thread;</p>
+<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.pthread_kill"><code class="xref py function docutils literal">pthread_kill()</code></a>: send a signal to a thread;</p>
 </li>
-<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.sigpending"><code class="xref py function docutils literal">sigpending</code></a>: examine pending functions;</p>
+<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.sigpending"><code class="xref py function docutils literal">sigpending()</code></a>: examine pending functions;</p>
 </li>
-<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait</code></a>: wait a signal;</p>
+<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.sigwait"><code class="xref py function docutils literal">sigwait()</code></a>: wait a signal;</p>
 </li>
-<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.sigwaitinfo"><code class="xref py function docutils literal">sigwaitinfo</code></a>: wait for a signal, returning detailed
+<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.sigwaitinfo"><code class="xref py function docutils literal">sigwaitinfo()</code></a>: wait for a signal, returning detailed
 information about it;</p>
 </li>
-<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.sigtimedwait"><code class="xref py function docutils literal">sigtimedwait</code></a>: like <a class="reference internal" href="../library/signal.html#py:function:signal.sigwaitinfo"><code class="xref py function docutils literal">sigwaitinfo</code></a> but with a
+<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.sigtimedwait"><code class="xref py function docutils literal">sigtimedwait()</code></a>: like <a class="reference internal" href="../library/signal.html#py:function:signal.sigwaitinfo"><code class="xref py function docutils literal">sigwaitinfo()</code></a> but with a
 timeout.</p>
 </li>
 </ul>
@@ -2022,7 +2019,7 @@ timeout.</p>
 a nul byte into the wakeup file descriptor. So it is possible to wait more
 than one signal and know which signals were raised.</p>
 </li>
-<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.signal"><code class="xref py function docutils literal">signal.signal</code></a> and <a class="reference internal" href="../library/signal.html#py:function:signal.siginterrupt"><code class="xref py function docutils literal">signal.siginterrupt</code></a> raise an OSError,
+<li><p><a class="reference internal" href="../library/signal.html#py:function:signal.signal"><code class="xref py function docutils literal">signal.signal()</code></a> and <a class="reference internal" href="../library/signal.html#py:function:signal.siginterrupt"><code class="xref py function docutils literal">signal.siginterrupt()</code></a> raise an OSError,
 instead of a RuntimeError: OSError has an errno attribute.</p>
 </li>
 </ul>
@@ -2042,7 +2039,7 @@ when creating the outgoing socket.  (Contributed by Paulo Scardine in
 <p><a class="reference internal" href="../library/smtplib.html#py:class:smtplib.SMTP"><code class="xref py class docutils literal">SMTP</code></a> now supports the context management protocol, allowing an
 <code>SMTP</code> instance to be used in a <code>with</code> statement.  (Contributed
 by Giampaolo Rodolà in 11289.)</p>
-<p>The <a class="reference internal" href="../library/smtplib.html#py:class:smtplib.SMTP_SSL"><code class="xref py class docutils literal">SMTP_SSL</code></a> constructor and the <a class="reference internal" href="../library/smtplib.html#py:method:smtplib.SMTP.starttls"><code class="xref py method docutils literal">starttls</code></a>
+<p>The <a class="reference internal" href="../library/smtplib.html#py:class:smtplib.SMTP_SSL"><code class="xref py class docutils literal">SMTP_SSL</code></a> constructor and the <a class="reference internal" href="../library/smtplib.html#py:method:smtplib.SMTP.starttls"><code class="xref py method docutils literal">starttls()</code></a>
 method now accept an SSLContext parameter to control parameters of the secure
 channel.  (Contributed by Kasun Herath in 8809.)</p>
 <h3 id="socket">socket</h3>
@@ -2050,11 +2047,11 @@ channel.  (Contributed by Kasun Herath in 8809.)</p>
 <li><p>The <a class="reference internal" href="../library/socket.html#py:class:socket.socket"><code class="xref py class docutils literal">socket</code></a> class now exposes additional methods to process
 ancillary data when supported by the underlying platform:</p>
 <ul>
-<li><p><a href="#" class="broken-link"><code class="xref py function docutils literal">sendmsg</code></a></p>
+<li><p><a href="#" class="broken-link"><code class="xref py function docutils literal">sendmsg()</code></a></p>
 </li>
-<li><p><a href="#" class="broken-link"><code class="xref py function docutils literal">recvmsg</code></a></p>
+<li><p><a href="#" class="broken-link"><code class="xref py function docutils literal">recvmsg()</code></a></p>
 </li>
-<li><p><a href="#" class="broken-link"><code class="xref py function docutils literal">recvmsg_into</code></a></p>
+<li><p><a href="#" class="broken-link"><code class="xref py function docutils literal">recvmsg_into()</code></a></p>
 </li>
 </ul>
 <p>(Contributed by David Watson in 6560, based on an earlier patch by
@@ -2072,30 +2069,30 @@ Heiko Wundram)</p>
 <li><p>The <a class="reference internal" href="../library/socket.html#py:class:socket.socket"><code class="xref py class docutils literal">socket</code></a> class now supports the <code>PF_SYSTEM</code> protocol
 family on OS X.  (Contributed by Michael Goderbauer in 13777.)</p>
 </li>
-<li><p>New function <a class="reference internal" href="../library/socket.html#py:function:socket.sethostname"><code class="xref py function docutils literal">sethostname</code></a> allows the hostname to be set
+<li><p>New function <a class="reference internal" href="../library/socket.html#py:function:socket.sethostname"><code class="xref py function docutils literal">sethostname()</code></a> allows the hostname to be set
 on Unix systems if the calling process has sufficient privileges.
 (Contributed by Ross Lagerwall in 10866.)</p>
 </li>
 </ul>
 <h3 id="socketserver">socketserver</h3>
 <p><a class="reference internal" href="../library/socketserver.html#py:class:socketserver.BaseServer"><code class="xref py class docutils literal">BaseServer</code></a> now has an overridable method
-<a class="reference internal" href="../library/socketserver.html#py:method:socketserver.BaseServer.service_actions"><code class="xref py method docutils literal">service_actions</code></a> that is called by the
-<a class="reference internal" href="../library/socketserver.html#py:method:socketserver.BaseServer.serve_forever"><code class="xref py method docutils literal">serve_forever</code></a> method in the service loop.
+<a class="reference internal" href="../library/socketserver.html#py:method:socketserver.BaseServer.service_actions"><code class="xref py method docutils literal">service_actions()</code></a> that is called by the
+<a class="reference internal" href="../library/socketserver.html#py:method:socketserver.BaseServer.serve_forever"><code class="xref py method docutils literal">serve_forever()</code></a> method in the service loop.
 <a class="reference internal" href="../library/socketserver.html#py:class:socketserver.ForkingMixIn"><code class="xref py class docutils literal">ForkingMixIn</code></a> now uses this to clean up zombie
 child processes.  (Contributed by Justin Warkentin in 11109.)</p>
 <h3 id="sqlite3">sqlite3</h3>
 <p>New <a class="reference internal" href="../library/sqlite3.html#py:class:sqlite3.Connection"><code class="xref py class docutils literal">sqlite3.Connection</code></a> method
-<a class="reference internal" href="../library/sqlite3.html#py:method:sqlite3.Connection.set_trace_callback"><code class="xref py method docutils literal">set_trace_callback</code></a> can be used to capture a trace of
+<a class="reference internal" href="../library/sqlite3.html#py:method:sqlite3.Connection.set_trace_callback"><code class="xref py method docutils literal">set_trace_callback()</code></a> can be used to capture a trace of
 all sql commands processed by sqlite.  (Contributed by Torsten Landschoff
 in 11688.)</p>
 <h3 id="ssl">ssl</h3>
 <ul>
 <li><p>The <a class="reference internal" href="../library/ssl.html#py:module:ssl" title="ssl: TLS/SSL wrapper for socket objects"><code class="xref py module docutils literal">ssl</code></a> module has two new random generation functions:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/ssl.html#py:function:ssl.RAND_bytes"><code class="xref py function docutils literal">RAND_bytes</code></a>: generate cryptographically strong
+<li><p><a class="reference internal" href="../library/ssl.html#py:function:ssl.RAND_bytes"><code class="xref py function docutils literal">RAND_bytes()</code></a>: generate cryptographically strong
 pseudo-random bytes.</p>
 </li>
-<li><p><code class="xref py function docutils literal">RAND_pseudo_bytes</code>: generate pseudo-random bytes.</p>
+<li><p><code class="xref py function docutils literal">RAND_pseudo_bytes()</code>: generate pseudo-random bytes.</p>
 </li>
 </ul>
 <p>(Contributed by Victor Stinner in 12049.)</p>
@@ -2104,33 +2101,33 @@ pseudo-random bytes.</p>
 in order to make it easier to inspect the various kinds of errors.
 (Contributed by Antoine Pitrou in 11183.)</p>
 </li>
-<li><p><a class="reference internal" href="../library/ssl.html#py:method:ssl.SSLContext.load_cert_chain"><code class="xref py method docutils literal">load_cert_chain</code></a> now accepts a <em>password</em> argument
+<li><p><a class="reference internal" href="../library/ssl.html#py:method:ssl.SSLContext.load_cert_chain"><code class="xref py method docutils literal">load_cert_chain()</code></a> now accepts a <em>password</em> argument
 to be used if the private key is encrypted.
 (Contributed by Adam Simpkins in 12803.)</p>
 </li>
 <li><p>Diffie-Hellman key exchange, both regular and Elliptic Curve-based, is
-now supported through the <a class="reference internal" href="../library/ssl.html#py:method:ssl.SSLContext.load_dh_params"><code class="xref py method docutils literal">load_dh_params</code></a> and
-<a class="reference internal" href="../library/ssl.html#py:method:ssl.SSLContext.set_ecdh_curve"><code class="xref py method docutils literal">set_ecdh_curve</code></a> methods.
+now supported through the <a class="reference internal" href="../library/ssl.html#py:method:ssl.SSLContext.load_dh_params"><code class="xref py method docutils literal">load_dh_params()</code></a> and
+<a class="reference internal" href="../library/ssl.html#py:method:ssl.SSLContext.set_ecdh_curve"><code class="xref py method docutils literal">set_ecdh_curve()</code></a> methods.
 (Contributed by Antoine Pitrou in 13626 and 13627.)</p>
 </li>
-<li><p>SSL sockets have a new <a class="reference internal" href="../library/ssl.html#py:method:ssl.SSLSocket.get_channel_binding"><code class="xref py method docutils literal">get_channel_binding</code></a> method
+<li><p>SSL sockets have a new <a class="reference internal" href="../library/ssl.html#py:method:ssl.SSLSocket.get_channel_binding"><code class="xref py method docutils literal">get_channel_binding()</code></a> method
 allowing the implementation of certain authentication mechanisms such as
 SCRAM-SHA-1-PLUS.  (Contributed by Jacek Konieczny in 12551.)</p>
 </li>
 <li><p>You can query the SSL compression algorithm used by an SSL socket, thanks
-to its new <a class="reference internal" href="../library/ssl.html#py:method:ssl.SSLSocket.compression"><code class="xref py method docutils literal">compression</code></a> method.  The new attribute
+to its new <a class="reference internal" href="../library/ssl.html#py:method:ssl.SSLSocket.compression"><code class="xref py method docutils literal">compression()</code></a> method.  The new attribute
 <a class="reference internal" href="../library/ssl.html#py:data:ssl.OP_NO_COMPRESSION"><code class="xref py data docutils literal">OP_NO_COMPRESSION</code></a> can be used to disable compression.
 (Contributed by Antoine Pitrou in 13634.)</p>
 </li>
 <li><p>Support has been added for the Next Protocol Negotiation extension using
-the <a class="reference internal" href="../library/ssl.html#py:method:ssl.SSLContext.set_npn_protocols"><code class="xref py method docutils literal">ssl.SSLContext.set_npn_protocols</code></a> method.
+the <a class="reference internal" href="../library/ssl.html#py:method:ssl.SSLContext.set_npn_protocols"><code class="xref py method docutils literal">ssl.SSLContext.set_npn_protocols()</code></a> method.
 (Contributed by Colin Marc in 14204.)</p>
 </li>
 <li><p>SSL errors can now be introspected more easily thanks to
 <a class="reference internal" href="../library/ssl.html#py:attribute:ssl.SSLError.library"><code class="xref py attribute docutils literal">library</code></a> and <a class="reference internal" href="../library/ssl.html#py:attribute:ssl.SSLError.reason"><code class="xref py attribute docutils literal">reason</code></a> attributes.
 (Contributed by Antoine Pitrou in 14837.)</p>
 </li>
-<li><p>The <a class="reference internal" href="../library/ssl.html#py:function:ssl.get_server_certificate"><code class="xref py function docutils literal">get_server_certificate</code></a> function now supports IPv6.
+<li><p>The <a class="reference internal" href="../library/ssl.html#py:function:ssl.get_server_certificate"><code class="xref py function docutils literal">get_server_certificate()</code></a> function now supports IPv6.
 (Contributed by Charles-François Natali in 11811.)</p>
 </li>
 <li><p>New attribute <a class="reference internal" href="../library/ssl.html#py:data:ssl.OP_CIPHER_SERVER_PREFERENCE"><code class="xref py data docutils literal">OP_CIPHER_SERVER_PREFERENCE</code></a> allows setting
@@ -2140,7 +2137,7 @@ than the client’s (13635).</p>
 </ul>
 <h3 id="stat">stat</h3>
 <p>The undocumented tarfile.filemode function has been moved to
-<a class="reference internal" href="../library/stat.html#py:function:stat.filemode"><code class="xref py function docutils literal">stat.filemode</code></a>. It can be used to convert a file’s mode to a string of
+<a class="reference internal" href="../library/stat.html#py:function:stat.filemode"><code class="xref py function docutils literal">stat.filemode()</code></a>. It can be used to convert a file’s mode to a string of
 the form ‘-rwxrwxrwx’.</p>
 <p>(Contributed by Giampaolo Rodolà in 14807.)</p>
 <h3 id="struct">struct</h3>
@@ -2161,10 +2158,10 @@ tuple</span></a> holding information about the thread implementation
 <p><a class="reference internal" href="../library/tarfile.html#py:module:tarfile" title="tarfile: Read and write tar-format archive files."><code class="xref py module docutils literal">tarfile</code></a> now supports <code>lzma</code> encoding via the <a class="reference internal" href="../library/lzma.html#py:module:lzma" title="lzma: A Python wrapper for the liblzma compression library."><code class="xref py module docutils literal">lzma</code></a> module.
 (Contributed by Lars Gustäbel in 5689.)</p>
 <h3 id="tempfile">tempfile</h3>
-<p><a class="reference internal" href="../library/tempfile.html#py:class:tempfile.SpooledTemporaryFile"><code class="xref py class docutils literal">tempfile.SpooledTemporaryFile</code></a>'s <code class="xref py method docutils literal">truncate</code> method now accepts
+<p><a class="reference internal" href="../library/tempfile.html#py:class:tempfile.SpooledTemporaryFile"><code class="xref py class docutils literal">tempfile.SpooledTemporaryFile</code></a>'s <code class="xref py method docutils literal">truncate()</code> method now accepts
 a <code>size</code> parameter.  (Contributed by Ryan Kelly in 9957.)</p>
 <h3 id="textwrap">textwrap</h3>
-<p>The <a class="reference internal" href="../library/textwrap.html#py:module:textwrap" title="textwrap: Text wrapping and filling"><code class="xref py module docutils literal">textwrap</code></a> module has a new <a class="reference internal" href="../library/textwrap.html#py:function:textwrap.indent"><code class="xref py function docutils literal">indent</code></a> that makes
+<p>The <a class="reference internal" href="../library/textwrap.html#py:module:textwrap" title="textwrap: Text wrapping and filling"><code class="xref py module docutils literal">textwrap</code></a> module has a new <a class="reference internal" href="../library/textwrap.html#py:function:textwrap.indent"><code class="xref py function docutils literal">indent()</code></a> that makes
 it straightforward to add a common prefix to selected lines in a block
 of text  (13857).</p>
 <h3 id="threading">threading</h3>
@@ -2177,50 +2174,50 @@ Araujo in 10968.)</p>
 argument to override the default behavior of inheriting the <code>daemon</code> flag
 value from the parent thread (6064).</p>
 <p>The formerly private function <code>_thread.get_ident</code> is now available as the
-public function <a class="reference internal" href="../library/threading.html#py:function:threading.get_ident"><code class="xref py function docutils literal">threading.get_ident</code></a>.  This eliminates several cases of
+public function <a class="reference internal" href="../library/threading.html#py:function:threading.get_ident"><code class="xref py function docutils literal">threading.get_ident()</code></a>.  This eliminates several cases of
 direct access to the <code>_thread</code> module in the stdlib.  Third party code that
 used <code>_thread.get_ident</code> should likewise be changed to use the new public
 interface.</p>
 <h3 id="time">time</h3>
 <p>The <span class="target" id="index-26"></span><a class="pep reference external" href="https://peps.python.org/pep-0418/"><strong>PEP 418</strong></a> added new functions to the <a class="reference internal" href="../library/time.html#py:module:time" title="time: Time access and conversions."><code class="xref py module docutils literal">time</code></a> module:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/time.html#py:function:time.get_clock_info"><code class="xref py function docutils literal">get_clock_info</code></a>: Get information on a clock.</p>
+<li><p><a class="reference internal" href="../library/time.html#py:function:time.get_clock_info"><code class="xref py function docutils literal">get_clock_info()</code></a>: Get information on a clock.</p>
 </li>
-<li><p><a class="reference internal" href="../library/time.html#py:function:time.monotonic"><code class="xref py function docutils literal">monotonic</code></a>: Monotonic clock (cannot go backward), not affected
+<li><p><a class="reference internal" href="../library/time.html#py:function:time.monotonic"><code class="xref py function docutils literal">monotonic()</code></a>: Monotonic clock (cannot go backward), not affected
 by system clock updates.</p>
 </li>
-<li><p><a class="reference internal" href="../library/time.html#py:function:time.perf_counter"><code class="xref py function docutils literal">perf_counter</code></a>: Performance counter with the highest available
+<li><p><a class="reference internal" href="../library/time.html#py:function:time.perf_counter"><code class="xref py function docutils literal">perf_counter()</code></a>: Performance counter with the highest available
 resolution to measure a short duration.</p>
 </li>
-<li><p><a class="reference internal" href="../library/time.html#py:function:time.process_time"><code class="xref py function docutils literal">process_time</code></a>: Sum of the system and user CPU time of the
+<li><p><a class="reference internal" href="../library/time.html#py:function:time.process_time"><code class="xref py function docutils literal">process_time()</code></a>: Sum of the system and user CPU time of the
 current process.</p>
 </li>
 </ul>
 <p>Other new functions:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/time.html#py:function:time.clock_getres"><code class="xref py function docutils literal">clock_getres</code></a>, <a class="reference internal" href="../library/time.html#py:function:time.clock_gettime"><code class="xref py function docutils literal">clock_gettime</code></a> and
-<a class="reference internal" href="../library/time.html#py:function:time.clock_settime"><code class="xref py function docutils literal">clock_settime</code></a> functions with :samp:`CLOCK_{xxx}` constants.
+<li><p><a class="reference internal" href="../library/time.html#py:function:time.clock_getres"><code class="xref py function docutils literal">clock_getres()</code></a>, <a class="reference internal" href="../library/time.html#py:function:time.clock_gettime"><code class="xref py function docutils literal">clock_gettime()</code></a> and
+<a class="reference internal" href="../library/time.html#py:function:time.clock_settime"><code class="xref py function docutils literal">clock_settime()</code></a> functions with :samp:`CLOCK_{xxx}` constants.
 (Contributed by Victor Stinner in 10278.)</p>
 </li>
 </ul>
-<p>To improve cross platform consistency, <a class="reference internal" href="../library/time.html#py:function:time.sleep"><code class="xref py function docutils literal">sleep</code></a> now raises a
+<p>To improve cross platform consistency, <a class="reference internal" href="../library/time.html#py:function:time.sleep"><code class="xref py function docutils literal">sleep()</code></a> now raises a
 <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> when passed a negative sleep value.  Previously this was an
 error on posix, but produced an infinite sleep on Windows.</p>
 <h3 id="types">types</h3>
 <p>Add a new <a class="reference internal" href="../library/types.html#py:class:types.MappingProxyType"><code class="xref py class docutils literal">types.MappingProxyType</code></a> class: Read-only proxy of a mapping.
 (14386)</p>
-<p>The new functions <a class="reference internal" href="../library/types.html#py:function:types.new_class"><code class="xref py function docutils literal">types.new_class</code></a> and <a class="reference internal" href="../library/types.html#py:function:types.prepare_class"><code class="xref py function docutils literal">types.prepare_class</code></a> provide support
+<p>The new functions <a class="reference internal" href="../library/types.html#py:function:types.new_class"><code class="xref py function docutils literal">types.new_class()</code></a> and <a class="reference internal" href="../library/types.html#py:function:types.prepare_class"><code class="xref py function docutils literal">types.prepare_class()</code></a> provide support
 for <span class="target" id="index-27"></span><a class="pep reference external" href="https://peps.python.org/pep-3115/"><strong>PEP 3115</strong></a> compliant dynamic type creation. (14588)</p>
 <h3 id="unittest">unittest</h3>
-<p><a class="reference internal" href="../library/unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises</code></a>, <a class="reference internal" href="../library/unittest.html#py:method:unittest.TestCase.assertRaisesRegex"><code class="xref py method docutils literal">assertRaisesRegex</code></a>, <a class="reference internal" href="../library/unittest.html#py:method:unittest.TestCase.assertWarns"><code class="xref py method docutils literal">assertWarns</code></a>, and
-<a class="reference internal" href="../library/unittest.html#py:method:unittest.TestCase.assertWarnsRegex"><code class="xref py method docutils literal">assertWarnsRegex</code></a> now accept a keyword argument <em>msg</em> when used as
+<p><a class="reference internal" href="../library/unittest.html#py:method:unittest.TestCase.assertRaises"><code class="xref py method docutils literal">assertRaises()</code></a>, <a class="reference internal" href="../library/unittest.html#py:method:unittest.TestCase.assertRaisesRegex"><code class="xref py method docutils literal">assertRaisesRegex()</code></a>, <a class="reference internal" href="../library/unittest.html#py:method:unittest.TestCase.assertWarns"><code class="xref py method docutils literal">assertWarns()</code></a>, and
+<a class="reference internal" href="../library/unittest.html#py:method:unittest.TestCase.assertWarnsRegex"><code class="xref py method docutils literal">assertWarnsRegex()</code></a> now accept a keyword argument <em>msg</em> when used as
 context managers.  (Contributed by Ezio Melotti and Winston Ewert in
 10775.)</p>
-<p><a class="reference internal" href="../library/unittest.html#py:method:unittest.TestCase.run"><code class="xref py method docutils literal">unittest.TestCase.run</code></a> now returns the <a class="reference internal" href="../library/unittest.html#py:class:unittest.TestResult"><code class="xref py class docutils literal">TestResult</code></a>
+<p><a class="reference internal" href="../library/unittest.html#py:method:unittest.TestCase.run"><code class="xref py method docutils literal">unittest.TestCase.run()</code></a> now returns the <a class="reference internal" href="../library/unittest.html#py:class:unittest.TestResult"><code class="xref py class docutils literal">TestResult</code></a>
 object.</p>
 <h3 id="urllib">urllib</h3>
 <p>The <a class="reference internal" href="../library/urllib.request.html#py:class:urllib.request.Request"><code class="xref py class docutils literal">Request</code></a> class, now accepts a <em>method</em> argument
-used by <a class="reference internal" href="../library/urllib.request.html#py:method:urllib.request.Request.get_method"><code class="xref py method docutils literal">get_method</code></a> to determine what HTTP method
+used by <a class="reference internal" href="../library/urllib.request.html#py:method:urllib.request.Request.get_method"><code class="xref py method docutils literal">get_method()</code></a> to determine what HTTP method
 should be used.  For example, this will send a <code>'HEAD'</code> request:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">urlopen</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Request</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">https://www.python.org<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">method</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">HEAD<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -2275,7 +2272,7 @@ is 4 times faster</p>
 <ul>
 <li><p>New <span class="target" id="index-29"></span><a class="pep reference external" href="https://peps.python.org/pep-3118/"><strong>PEP 3118</strong></a> related function:</p>
 <ul>
-<li><p><a class="reference internal" href="../c-api/memoryview.html#c:function:PyMemoryView_FromMemory"><code class="xref c function docutils literal">PyMemoryView_FromMemory</code></a></p>
+<li><p><a class="reference internal" href="../c-api/memoryview.html#c:function:PyMemoryView_FromMemory"><code class="xref c function docutils literal">PyMemoryView_FromMemory()</code></a></p>
 </li>
 </ul>
 </li>
@@ -2283,17 +2280,17 @@ is 4 times faster</p>
 <ul>
 <li><p>High-level API:</p>
 <ul>
-<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_CopyCharacters"><code class="xref c function docutils literal">PyUnicode_CopyCharacters</code></a></p>
+<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_CopyCharacters"><code class="xref c function docutils literal">PyUnicode_CopyCharacters()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_FindChar"><code class="xref c function docutils literal">PyUnicode_FindChar</code></a></p>
+<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_FindChar"><code class="xref c function docutils literal">PyUnicode_FindChar()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_GetLength"><code class="xref c function docutils literal">PyUnicode_GetLength</code></a>, <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_GET_LENGTH"><code class="xref c macro docutils literal">PyUnicode_GET_LENGTH</code></a></p>
+<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_GetLength"><code class="xref c function docutils literal">PyUnicode_GetLength()</code></a>, <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_GET_LENGTH"><code class="xref c macro docutils literal">PyUnicode_GET_LENGTH</code></a></p>
 </li>
-<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_New"><code class="xref c function docutils literal">PyUnicode_New</code></a></p>
+<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_New"><code class="xref c function docutils literal">PyUnicode_New()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Substring"><code class="xref c function docutils literal">PyUnicode_Substring</code></a></p>
+<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Substring"><code class="xref c function docutils literal">PyUnicode_Substring()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_ReadChar"><code class="xref c function docutils literal">PyUnicode_ReadChar</code></a>, <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_WriteChar"><code class="xref c function docutils literal">PyUnicode_WriteChar</code></a></p>
+<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_ReadChar"><code class="xref c function docutils literal">PyUnicode_ReadChar()</code></a>, <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_WriteChar"><code class="xref c function docutils literal">PyUnicode_WriteChar()</code></a></p>
 </li>
 </ul>
 </li>
@@ -2305,9 +2302,9 @@ is 4 times faster</p>
 </li>
 <li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_READY"><code class="xref c macro docutils literal">PyUnicode_READY</code></a></p>
 </li>
-<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_FromKindAndData"><code class="xref c function docutils literal">PyUnicode_FromKindAndData</code></a></p>
+<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_FromKindAndData"><code class="xref c function docutils literal">PyUnicode_FromKindAndData()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsUCS4"><code class="xref c function docutils literal">PyUnicode_AsUCS4</code></a>, <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsUCS4Copy"><code class="xref c function docutils literal">PyUnicode_AsUCS4Copy</code></a></p>
+<li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsUCS4"><code class="xref c function docutils literal">PyUnicode_AsUCS4()</code></a>, <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsUCS4Copy"><code class="xref c function docutils literal">PyUnicode_AsUCS4Copy()</code></a></p>
 </li>
 <li><p><a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_DATA"><code class="xref c macro docutils literal">PyUnicode_DATA</code></a>, <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_1BYTE_DATA"><code class="xref c macro docutils literal">PyUnicode_1BYTE_DATA</code></a>,
 <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_2BYTE_DATA"><code class="xref c macro docutils literal">PyUnicode_2BYTE_DATA</code></a>, <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_4BYTE_DATA"><code class="xref c macro docutils literal">PyUnicode_4BYTE_DATA</code></a></p>
@@ -2343,10 +2340,10 @@ will produce a <a class="reference internal" href="../library/exceptions.html#py
 <span class="target" id="index-31"></span><a class="pep reference external" href="https://peps.python.org/pep-0393/"><strong>PEP 393</strong></a>, use UTF-8, UTF-16 (<code>utf-16-le</code> or <code>utf-16-be</code>), or UTF-32
 (<code>utf-32-le</code> or <code>utf-32-be</code>)</p>
 </li>
-<li><p><a class="reference internal" href="../library/ftplib.html#py:method:ftplib.FTP.nlst"><code class="xref py method docutils literal">ftplib.FTP.nlst</code></a> and <a class="reference internal" href="../library/ftplib.html#py:method:ftplib.FTP.dir"><code class="xref py method docutils literal">ftplib.FTP.dir</code></a>: use
-<a class="reference internal" href="../library/ftplib.html#py:method:ftplib.FTP.mlsd"><code class="xref py method docutils literal">ftplib.FTP.mlsd</code></a></p>
+<li><p><a class="reference internal" href="../library/ftplib.html#py:method:ftplib.FTP.nlst"><code class="xref py method docutils literal">ftplib.FTP.nlst()</code></a> and <a class="reference internal" href="../library/ftplib.html#py:method:ftplib.FTP.dir"><code class="xref py method docutils literal">ftplib.FTP.dir()</code></a>: use
+<a class="reference internal" href="../library/ftplib.html#py:method:ftplib.FTP.mlsd"><code class="xref py method docutils literal">ftplib.FTP.mlsd()</code></a></p>
 </li>
-<li><p><code class="xref py function docutils literal">platform.popen</code>: use the <a class="reference internal" href="../library/subprocess.html#py:module:subprocess" title="subprocess: Subprocess management."><code class="xref py module docutils literal">subprocess</code></a> module. Check especially
+<li><p><code class="xref py function docutils literal">platform.popen()</code>: use the <a class="reference internal" href="../library/subprocess.html#py:module:subprocess" title="subprocess: Subprocess management."><code class="xref py module docutils literal">subprocess</code></a> module. Check especially
 the <a href="../library/subprocess.html#subprocess-replacements">Replacing Older Functions with the subprocess Module</a> section (11377).</p>
 </li>
 <li><p>13374: The Windows bytes API has been deprecated in the <a class="reference internal" href="../library/os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a>
@@ -2356,29 +2353,29 @@ the ANSI code page anymore and to support any filename.</p>
 <li><p>13988: The <code class="xref py module docutils literal">xml.etree.cElementTree</code> module is deprecated.  The
 accelerator is used automatically whenever available.</p>
 </li>
-<li><p>The behaviour of <code class="xref py function docutils literal">time.clock</code> depends on the platform: use the new
-<a class="reference internal" href="../library/time.html#py:function:time.perf_counter"><code class="xref py function docutils literal">time.perf_counter</code></a> or <a class="reference internal" href="../library/time.html#py:function:time.process_time"><code class="xref py function docutils literal">time.process_time</code></a> function instead,
+<li><p>The behaviour of <code class="xref py function docutils literal">time.clock()</code> depends on the platform: use the new
+<a class="reference internal" href="../library/time.html#py:function:time.perf_counter"><code class="xref py function docutils literal">time.perf_counter()</code></a> or <a class="reference internal" href="../library/time.html#py:function:time.process_time"><code class="xref py function docutils literal">time.process_time()</code></a> function instead,
 depending on your requirements, to have a well defined behaviour.</p>
 </li>
-<li><p>The <code class="xref py function docutils literal">os.stat_float_times</code> function is deprecated.</p>
+<li><p>The <code class="xref py function docutils literal">os.stat_float_times()</code> function is deprecated.</p>
 </li>
 <li><p><a class="reference internal" href="../library/abc.html#py:module:abc" title="abc: Abstract base classes according to :pep:`3119`."><code class="xref py module docutils literal">abc</code></a> module:</p>
 <ul>
 <li><p><a href="#" class="broken-link"><code class="xref py class docutils literal">abc.abstractproperty</code></a> has been deprecated, use <a class="reference internal" href="../library/functions.html#py:class:property"><code class="xref py class docutils literal">property</code></a>
-with <a class="reference internal" href="../library/abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abc.abstractmethod</code></a> instead.</p>
+with <a class="reference internal" href="../library/abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abc.abstractmethod()</code></a> instead.</p>
 </li>
 <li><p><a href="#" class="broken-link"><code class="xref py class docutils literal">abc.abstractclassmethod</code></a> has been deprecated, use
-<a href="#" class="broken-link"><code class="xref py class docutils literal">classmethod</code></a> with <a class="reference internal" href="../library/abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abc.abstractmethod</code></a> instead.</p>
+<a href="#" class="broken-link"><code class="xref py class docutils literal">classmethod</code></a> with <a class="reference internal" href="../library/abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abc.abstractmethod()</code></a> instead.</p>
 </li>
 <li><p><a href="#" class="broken-link"><code class="xref py class docutils literal">abc.abstractstaticmethod</code></a> has been deprecated, use
-<a href="#" class="broken-link"><code class="xref py class docutils literal">staticmethod</code></a> with <a class="reference internal" href="../library/abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abc.abstractmethod</code></a> instead.</p>
+<a href="#" class="broken-link"><code class="xref py class docutils literal">staticmethod</code></a> with <a class="reference internal" href="../library/abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abc.abstractmethod()</code></a> instead.</p>
 </li>
 </ul>
 </li>
 <li><p><a class="reference internal" href="../library/importlib.html#py:module:importlib" title="importlib: The implementation of the import machinery."><code class="xref py module docutils literal">importlib</code></a> package:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/importlib.html#py:method:importlib.abc.SourceLoader.path_mtime"><code class="xref py method docutils literal">importlib.abc.SourceLoader.path_mtime</code></a> is now deprecated in favour of
-<a class="reference internal" href="../library/importlib.html#py:method:importlib.abc.SourceLoader.path_stats"><code class="xref py method docutils literal">importlib.abc.SourceLoader.path_stats</code></a> as bytecode files now store
+<li><p><a class="reference internal" href="../library/importlib.html#py:method:importlib.abc.SourceLoader.path_mtime"><code class="xref py method docutils literal">importlib.abc.SourceLoader.path_mtime()</code></a> is now deprecated in favour of
+<a class="reference internal" href="../library/importlib.html#py:method:importlib.abc.SourceLoader.path_stats"><code class="xref py method docutils literal">importlib.abc.SourceLoader.path_stats()</code></a> as bytecode files now store
 both the modification time and size of the source file the bytecode file was
 compiled from.</p>
 </li>
@@ -2391,84 +2388,84 @@ removed in Python 4. All functions using this type are deprecated:</p>
 <p>Unicode functions and methods using <a class="reference internal" href="../c-api/unicode.html#c:type:Py_UNICODE"><code class="xref c type docutils literal">Py_UNICODE</code></a> and
 :c:expr:`Py_UNICODE*` types:</p>
 <ul>
-<li><p><code class="xref c macro docutils literal">PyUnicode_FromUnicode</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_FromWideChar"><code class="xref c function docutils literal">PyUnicode_FromWideChar</code></a> or
-<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_FromKindAndData"><code class="xref c function docutils literal">PyUnicode_FromKindAndData</code></a></p>
+<li><p><code class="xref c macro docutils literal">PyUnicode_FromUnicode</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_FromWideChar"><code class="xref c function docutils literal">PyUnicode_FromWideChar()</code></a> or
+<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_FromKindAndData"><code class="xref c function docutils literal">PyUnicode_FromKindAndData()</code></a></p>
 </li>
-<li><p><code class="xref c macro docutils literal">PyUnicode_AS_UNICODE</code>, <code class="xref c function docutils literal">PyUnicode_AsUnicode</code>,
-<code class="xref c function docutils literal">PyUnicode_AsUnicodeAndSize</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsWideCharString"><code class="xref c function docutils literal">PyUnicode_AsWideCharString</code></a></p>
+<li><p><code class="xref c macro docutils literal">PyUnicode_AS_UNICODE</code>, <code class="xref c function docutils literal">PyUnicode_AsUnicode()</code>,
+<code class="xref c function docutils literal">PyUnicode_AsUnicodeAndSize()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsWideCharString"><code class="xref c function docutils literal">PyUnicode_AsWideCharString()</code></a></p>
 </li>
 <li><p><code class="xref c macro docutils literal">PyUnicode_AS_DATA</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_DATA"><code class="xref c macro docutils literal">PyUnicode_DATA</code></a> with
 <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_READ"><code class="xref c macro docutils literal">PyUnicode_READ</code></a> and <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_WRITE"><code class="xref c macro docutils literal">PyUnicode_WRITE</code></a></p>
 </li>
-<li><p><code class="xref c macro docutils literal">PyUnicode_GET_SIZE</code>, <code class="xref c function docutils literal">PyUnicode_GetSize</code>: use
-<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_GET_LENGTH"><code class="xref c macro docutils literal">PyUnicode_GET_LENGTH</code></a> or <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_GetLength"><code class="xref c function docutils literal">PyUnicode_GetLength</code></a></p>
+<li><p><code class="xref c macro docutils literal">PyUnicode_GET_SIZE</code>, <code class="xref c function docutils literal">PyUnicode_GetSize()</code>: use
+<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_GET_LENGTH"><code class="xref c macro docutils literal">PyUnicode_GET_LENGTH</code></a> or <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_GetLength"><code class="xref c function docutils literal">PyUnicode_GetLength()</code></a></p>
 </li>
 <li><p><code class="xref c macro docutils literal">PyUnicode_GET_DATA_SIZE</code>: use
 <code>PyUnicode_GET_LENGTH(str) * PyUnicode_KIND(str)</code> (only work on ready
 strings)</p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_AsUnicodeCopy</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsUCS4Copy"><code class="xref c function docutils literal">PyUnicode_AsUCS4Copy</code></a> or
-<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsWideCharString"><code class="xref c function docutils literal">PyUnicode_AsWideCharString</code></a></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_AsUnicodeCopy()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsUCS4Copy"><code class="xref c function docutils literal">PyUnicode_AsUCS4Copy()</code></a> or
+<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsWideCharString"><code class="xref c function docutils literal">PyUnicode_AsWideCharString()</code></a></p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_GetMax</code></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_GetMax()</code></p>
 </li>
 </ul>
 <p>Functions and macros manipulating Py_UNICODE* strings:</p>
 <ul>
-<li><p><code class="xref c macro docutils literal">Py_UNICODE_strlen()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_GetLength"><code class="xref c function docutils literal">PyUnicode_GetLength</code></a> or
+<li><p><code class="xref c macro docutils literal">Py_UNICODE_strlen()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_GetLength"><code class="xref c function docutils literal">PyUnicode_GetLength()</code></a> or
 <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_GET_LENGTH"><code class="xref c macro docutils literal">PyUnicode_GET_LENGTH</code></a></p>
 </li>
-<li><p><code class="xref c macro docutils literal">Py_UNICODE_strcat()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_CopyCharacters"><code class="xref c function docutils literal">PyUnicode_CopyCharacters</code></a> or
-<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_FromFormat"><code class="xref c function docutils literal">PyUnicode_FromFormat</code></a></p>
+<li><p><code class="xref c macro docutils literal">Py_UNICODE_strcat()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_CopyCharacters"><code class="xref c function docutils literal">PyUnicode_CopyCharacters()</code></a> or
+<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_FromFormat"><code class="xref c function docutils literal">PyUnicode_FromFormat()</code></a></p>
 </li>
 <li><p><code class="xref c macro docutils literal">Py_UNICODE_strcpy()</code>, <code class="xref c macro docutils literal">Py_UNICODE_strncpy()</code>,
-<code class="xref c macro docutils literal">Py_UNICODE_COPY()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_CopyCharacters"><code class="xref c function docutils literal">PyUnicode_CopyCharacters</code></a> or
-<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Substring"><code class="xref c function docutils literal">PyUnicode_Substring</code></a></p>
+<code class="xref c macro docutils literal">Py_UNICODE_COPY()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_CopyCharacters"><code class="xref c function docutils literal">PyUnicode_CopyCharacters()</code></a> or
+<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Substring"><code class="xref c function docutils literal">PyUnicode_Substring()</code></a></p>
 </li>
-<li><p><code class="xref c macro docutils literal">Py_UNICODE_strcmp()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Compare"><code class="xref c function docutils literal">PyUnicode_Compare</code></a></p>
+<li><p><code class="xref c macro docutils literal">Py_UNICODE_strcmp()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Compare"><code class="xref c function docutils literal">PyUnicode_Compare()</code></a></p>
 </li>
-<li><p><code class="xref c macro docutils literal">Py_UNICODE_strncmp()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Tailmatch"><code class="xref c function docutils literal">PyUnicode_Tailmatch</code></a></p>
+<li><p><code class="xref c macro docutils literal">Py_UNICODE_strncmp()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Tailmatch"><code class="xref c function docutils literal">PyUnicode_Tailmatch()</code></a></p>
 </li>
 <li><p><code class="xref c macro docutils literal">Py_UNICODE_strchr()</code>, <code class="xref c macro docutils literal">Py_UNICODE_strrchr()</code>: use
-<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_FindChar"><code class="xref c function docutils literal">PyUnicode_FindChar</code></a></p>
+<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_FindChar"><code class="xref c function docutils literal">PyUnicode_FindChar()</code></a></p>
 </li>
-<li><p><code class="xref c macro docutils literal">Py_UNICODE_FILL()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Fill"><code class="xref c function docutils literal">PyUnicode_Fill</code></a></p>
+<li><p><code class="xref c macro docutils literal">Py_UNICODE_FILL()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Fill"><code class="xref c function docutils literal">PyUnicode_Fill()</code></a></p>
 </li>
 <li><p><code class="xref c macro docutils literal">Py_UNICODE_MATCH</code></p>
 </li>
 </ul>
 <p>Encoders:</p>
 <ul>
-<li><p><code class="xref c function docutils literal">PyUnicode_Encode</code>: use <code class="xref c function docutils literal">PyUnicode_AsEncodedObject</code></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_Encode()</code>: use <code class="xref c function docutils literal">PyUnicode_AsEncodedObject()</code></p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_EncodeUTF7</code></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_EncodeUTF7()</code></p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_EncodeUTF8</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsUTF8"><code class="xref c function docutils literal">PyUnicode_AsUTF8</code></a> or
-<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsUTF8String"><code class="xref c function docutils literal">PyUnicode_AsUTF8String</code></a></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_EncodeUTF8()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsUTF8"><code class="xref c function docutils literal">PyUnicode_AsUTF8()</code></a> or
+<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsUTF8String"><code class="xref c function docutils literal">PyUnicode_AsUTF8String()</code></a></p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_EncodeUTF32</code></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_EncodeUTF32()</code></p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_EncodeUTF16</code></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_EncodeUTF16()</code></p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_EncodeUnicodeEscape</code> use
-<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsUnicodeEscapeString"><code class="xref c function docutils literal">PyUnicode_AsUnicodeEscapeString</code></a></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_EncodeUnicodeEscape()</code> use
+<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsUnicodeEscapeString"><code class="xref c function docutils literal">PyUnicode_AsUnicodeEscapeString()</code></a></p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_EncodeRawUnicodeEscape</code> use
-<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsRawUnicodeEscapeString"><code class="xref c function docutils literal">PyUnicode_AsRawUnicodeEscapeString</code></a></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_EncodeRawUnicodeEscape()</code> use
+<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsRawUnicodeEscapeString"><code class="xref c function docutils literal">PyUnicode_AsRawUnicodeEscapeString()</code></a></p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_EncodeLatin1</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsLatin1String"><code class="xref c function docutils literal">PyUnicode_AsLatin1String</code></a></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_EncodeLatin1()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsLatin1String"><code class="xref c function docutils literal">PyUnicode_AsLatin1String()</code></a></p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_EncodeASCII</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsASCIIString"><code class="xref c function docutils literal">PyUnicode_AsASCIIString</code></a></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_EncodeASCII()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsASCIIString"><code class="xref c function docutils literal">PyUnicode_AsASCIIString()</code></a></p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_EncodeCharmap</code></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_EncodeCharmap()</code></p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_TranslateCharmap</code></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_TranslateCharmap()</code></p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_EncodeMBCS</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsMBCSString"><code class="xref c function docutils literal">PyUnicode_AsMBCSString</code></a> or
-<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_EncodeCodePage"><code class="xref c function docutils literal">PyUnicode_EncodeCodePage</code></a> (with <code>CP_ACP</code> code_page)</p>
+<li><p><code class="xref c function docutils literal">PyUnicode_EncodeMBCS()</code>: use <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_AsMBCSString"><code class="xref c function docutils literal">PyUnicode_AsMBCSString()</code></a> or
+<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_EncodeCodePage"><code class="xref c function docutils literal">PyUnicode_EncodeCodePage()</code></a> (with <code>CP_ACP</code> code_page)</p>
 </li>
-<li><p><code class="xref c function docutils literal">PyUnicode_EncodeDecimal</code>,
-<code class="xref c function docutils literal">PyUnicode_TransformDecimalToASCII</code></p>
+<li><p><code class="xref c function docutils literal">PyUnicode_EncodeDecimal()</code>,
+<code class="xref c function docutils literal">PyUnicode_TransformDecimalToASCII()</code></p>
 </li>
 </ul>
 <h3 id="deprecated-features">Deprecated features</h3>
@@ -2482,7 +2479,7 @@ that may require changes to your code.</p>
 <ul>
 <li><p>Hash randomization is enabled by default. Set the :envvar:`PYTHONHASHSEED`
 environment variable to <code>0</code> to disable hash randomization. See also the
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">object.__hash__</code></a> method.</p>
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">object.__hash__()</code></a> method.</p>
 </li>
 <li><p>12326: On Linux, sys.platform doesn’t contain the major version
 anymore. It is now always ‘linux’, instead of ‘linux2’ or ‘linux3’ depending
@@ -2493,11 +2490,11 @@ you don’t need to support older Python versions.</p>
 <li><p>13847, 14180: <a class="reference internal" href="../library/time.html#py:module:time" title="time: Time access and conversions."><code class="xref py module docutils literal">time</code></a> and <a class="reference internal" href="../library/datetime.html#py:module:datetime" title="datetime: Basic date and time types."><code class="xref py module docutils literal">datetime</code></a>:
 <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a> is now raised instead of <a class="reference internal" href="../library/exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if a
 timestamp is out of range. <a class="reference internal" href="../library/exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is now raised if C functions
-<a href="#" class="broken-link"><code class="xref c function docutils literal">gmtime</code></a> or <a href="#" class="broken-link"><code class="xref c function docutils literal">localtime</code></a> failed.</p>
+<a href="#" class="broken-link"><code class="xref c function docutils literal">gmtime()</code></a> or <a href="#" class="broken-link"><code class="xref c function docutils literal">localtime()</code></a> failed.</p>
 </li>
 <li><p>The default finders used by import now utilize a cache of what is contained
 within a specific directory. If you create a Python source file or sourceless
-bytecode file, make sure to call <a class="reference internal" href="../library/importlib.html#py:function:importlib.invalidate_caches"><code class="xref py function docutils literal">importlib.invalidate_caches</code></a> to clear
+bytecode file, make sure to call <a class="reference internal" href="../library/importlib.html#py:function:importlib.invalidate_caches"><code class="xref py function docutils literal">importlib.invalidate_caches()</code></a> to clear
 out the cache for the finders to notice the new file.</p>
 </li>
 <li><p><a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> now uses the full name of the module that was attempted to
@@ -2505,20 +2502,20 @@ be imported. Doctests that check ImportErrors’ message will need to be
 updated to use the full name of the module instead of just the tail of the
 name.</p>
 </li>
-<li><p>The <em>index</em> argument to <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> now defaults to 0 instead of -1
+<li><p>The <em>index</em> argument to <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a> now defaults to 0 instead of -1
 and no longer support negative values. It was an oversight when <span class="target" id="index-33"></span><a class="pep reference external" href="https://peps.python.org/pep-0328/"><strong>PEP 328</strong></a> was
 implemented that the default value remained -1. If you need to continue to
 perform a relative import followed by an absolute import, then perform the
 relative import using an index of 1, followed by another import using an
 index of 0. It is preferred, though, that you use
-<a class="reference internal" href="../library/importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">importlib.import_module</code></a> rather than call <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> directly.</p>
+<a class="reference internal" href="../library/importlib.html#py:function:importlib.import_module"><code class="xref py function docutils literal">importlib.import_module()</code></a> rather than call <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a> directly.</p>
 </li>
-<li><p><a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> no longer allows one to use an index value other than 0
+<li><p><a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a> no longer allows one to use an index value other than 0
 for top-level modules. E.g. <code>__import__('sys', level=1)</code> is now an error.</p>
 </li>
 <li><p>Because <a class="reference internal" href="../library/sys.html#py:data:sys.meta_path"><code class="xref py data docutils literal">sys.meta_path</code></a> and <a class="reference internal" href="../library/sys.html#py:data:sys.path_hooks"><code class="xref py data docutils literal">sys.path_hooks</code></a> now have finders on
-them by default, you will most likely want to use <a class="reference internal" href="../library/stdtypes.html#py:method:list.insert"><code class="xref py method docutils literal">list.insert</code></a> instead
-of <a class="reference internal" href="../library/stdtypes.html#py:method:list.append"><code class="xref py method docutils literal">list.append</code></a> to add to those lists.</p>
+them by default, you will most likely want to use <a class="reference internal" href="../library/stdtypes.html#py:method:list.insert"><code class="xref py method docutils literal">list.insert()</code></a> instead
+of <a class="reference internal" href="../library/stdtypes.html#py:method:list.append"><code class="xref py method docutils literal">list.append()</code></a> to add to those lists.</p>
 </li>
 <li><p>Because <code>None</code> is now inserted into <a class="reference internal" href="../library/sys.html#py:data:sys.path_importer_cache"><code class="xref py data docutils literal">sys.path_importer_cache</code></a>, if you
 are clearing out entries in the dictionary of paths that do not have a
@@ -2538,12 +2535,12 @@ case of working with <a class="reference internal" href="../glossary.html#term-p
 eliminates many edge cases where the old behaviour of the <span class="target" id="index-34"></span><a class="pep reference external" href="https://peps.python.org/pep-0302/"><strong>PEP 302</strong></a> import
 emulation failed to match the behaviour of the real import system. The
 import emulation itself is still present, but is now deprecated. The
-<a class="reference internal" href="../library/pkgutil.html#py:function:pkgutil.iter_importers"><code class="xref py function docutils literal">pkgutil.iter_importers</code></a> and <a class="reference internal" href="../library/pkgutil.html#py:function:pkgutil.walk_packages"><code class="xref py function docutils literal">pkgutil.walk_packages</code></a> functions
+<a class="reference internal" href="../library/pkgutil.html#py:function:pkgutil.iter_importers"><code class="xref py function docutils literal">pkgutil.iter_importers()</code></a> and <a class="reference internal" href="../library/pkgutil.html#py:function:pkgutil.walk_packages"><code class="xref py function docutils literal">pkgutil.walk_packages()</code></a> functions
 special case the standard import hooks so they are still supported even
 though they do not provide the non-standard <code>iter_modules()</code> method.</p>
 </li>
 <li><p>A longstanding RFC-compliance bug (1079) in the parsing done by
-<a class="reference internal" href="../library/email.header.html#py:function:email.header.decode_header"><code class="xref py function docutils literal">email.header.decode_header</code></a> has been fixed.  Code that uses the
+<a class="reference internal" href="../library/email.header.html#py:function:email.header.decode_header"><code class="xref py function docutils literal">email.header.decode_header()</code></a> has been fixed.  Code that uses the
 standard idiom to convert encoded headers into unicode
 (<code>str(make_header(decode_header(h))</code>) will see no change, but code that
 looks at the individual tuples returned by decode_header will see that
@@ -2553,12 +2550,12 @@ also continue to work without change, since <code>make_header</code> continues t
 whitespace between <code>ASCII</code> and non-<code>ASCII</code> sections if it is not already
 present in the input strings.</p>
 </li>
-<li><p><a class="reference internal" href="../library/email.utils.html#py:function:email.utils.formataddr"><code class="xref py function docutils literal">email.utils.formataddr</code></a> now does the correct content transfer
+<li><p><a class="reference internal" href="../library/email.utils.html#py:function:email.utils.formataddr"><code class="xref py function docutils literal">email.utils.formataddr()</code></a> now does the correct content transfer
 encoding when passed non-<code>ASCII</code> display names.  Any code that depended on
 the previous buggy behavior that preserved the non-<code>ASCII</code> unicode in the
 formatted output string will need to be changed (1690608).</p>
 </li>
-<li><p><a class="reference internal" href="../library/poplib.html#py:method:poplib.POP3.quit"><code class="xref py method docutils literal">poplib.POP3.quit</code></a> may now raise protocol errors like all other
+<li><p><a class="reference internal" href="../library/poplib.html#py:method:poplib.POP3.quit"><code class="xref py method docutils literal">poplib.POP3.quit()</code></a> may now raise protocol errors like all other
 <code>poplib</code> methods.  Code that assumes <code>quit</code> does not raise
 <a class="reference internal" href="../library/poplib.html#py:exception:poplib.error_proto"><code class="xref py exception docutils literal">poplib.error_proto</code></a> errors may need to be changed if errors on <code>quit</code>
 are encountered by a particular application (11291).</p>
@@ -2577,9 +2574,9 @@ removed.</p>
 </li>
 <li><p>The undocumented internal helper class <code>SSLFakeFile</code> has been removed
 from <a class="reference internal" href="../library/smtplib.html#py:module:smtplib" title="smtplib: SMTP protocol client (requires sockets)."><code class="xref py module docutils literal">smtplib</code></a>, since its functionality has long been provided directly
-by <a class="reference internal" href="../library/socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">socket.socket.makefile</code></a>.</p>
+by <a class="reference internal" href="../library/socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">socket.socket.makefile()</code></a>.</p>
 </li>
-<li><p>Passing a negative value to <a class="reference internal" href="../library/time.html#py:function:time.sleep"><code class="xref py function docutils literal">time.sleep</code></a> on Windows now raises an
+<li><p>Passing a negative value to <a class="reference internal" href="../library/time.html#py:function:time.sleep"><code class="xref py function docutils literal">time.sleep()</code></a> on Windows now raises an
 error instead of sleeping forever.  It has always raised an error on posix.</p>
 </li>
 <li><p>The <code>ast.__version__</code> constant has been removed.  If you need to
@@ -2612,16 +2609,16 @@ construct and access unicode objects and you want to benefit of the
 memory footprint reduction provided by <span class="target" id="index-35"></span><a class="pep reference external" href="https://peps.python.org/pep-0393/"><strong>PEP 393</strong></a>, you have to convert
 your code to the new <a class="reference internal" href="../c-api/unicode.html"><span class="doc">Unicode API</span></a>.</p>
 <p>However, if you only have been using high-level functions such as
-<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Concat"><code class="xref c function docutils literal">PyUnicode_Concat()</code></a>, <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Join"><code class="xref c function docutils literal">PyUnicode_Join</code></a> or
+<a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Concat"><code class="xref c function docutils literal">PyUnicode_Concat()</code></a>, <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_Join"><code class="xref c function docutils literal">PyUnicode_Join()</code></a> or
 <a class="reference internal" href="../c-api/unicode.html#c:function:PyUnicode_FromFormat"><code class="xref c function docutils literal">PyUnicode_FromFormat()</code></a>, your code will automatically take
 advantage of the new unicode representations.</p>
 </li>
-<li><p><a class="reference internal" href="../c-api/import.html#c:function:PyImport_GetMagicNumber"><code class="xref c function docutils literal">PyImport_GetMagicNumber</code></a> now returns <code>-1</code> upon failure.</p>
+<li><p><a class="reference internal" href="../c-api/import.html#c:function:PyImport_GetMagicNumber"><code class="xref c function docutils literal">PyImport_GetMagicNumber()</code></a> now returns <code>-1</code> upon failure.</p>
 </li>
-<li><p>As a negative value for the <em>level</em> argument to <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> is no
-longer valid, the same now holds for <a class="reference internal" href="../c-api/import.html#c:function:PyImport_ImportModuleLevel"><code class="xref c function docutils literal">PyImport_ImportModuleLevel</code></a>.
+<li><p>As a negative value for the <em>level</em> argument to <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a> is no
+longer valid, the same now holds for <a class="reference internal" href="../c-api/import.html#c:function:PyImport_ImportModuleLevel"><code class="xref c function docutils literal">PyImport_ImportModuleLevel()</code></a>.
 This also means that the value of <em>level</em> used by
-<a class="reference internal" href="../c-api/import.html#c:function:PyImport_ImportModuleEx"><code class="xref c function docutils literal">PyImport_ImportModuleEx</code></a> is now <code>0</code> instead of <code>-1</code>.</p>
+<a class="reference internal" href="../c-api/import.html#c:function:PyImport_ImportModuleEx"><code class="xref c function docutils literal">PyImport_ImportModuleEx()</code></a> is now <code>0</code> instead of <code>-1</code>.</p>
 </li>
 </ul>
 <h3 id="building-c-extensions">Building C extensions</h3>

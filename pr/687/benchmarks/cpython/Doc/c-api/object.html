@@ -380,10 +380,10 @@ identifiers.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:Py_GetConstantBorrowed"><code class="sig-name">PyObject* Py_GetConstantBorrowed(unsigned int constant_id)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="object.html#c:function:Py_GetConstant"><code class="xref c function docutils literal">Py_GetConstant</code></a>, but return a <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed
+  <dd><p>Similar to <a class="reference internal" href="object.html#c:function:Py_GetConstant"><code class="xref c function docutils literal">Py_GetConstant()</code></a>, but return a <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed
 reference</span></a>.</p>
 <p>This function is primarily intended for backwards compatibility:
-using <a class="reference internal" href="object.html#c:function:Py_GetConstant"><code class="xref c function docutils literal">Py_GetConstant</code></a> is recommended for new code.</p>
+using <a class="reference internal" href="object.html#c:function:Py_GetConstant"><code class="xref c function docutils literal">Py_GetConstant()</code></a> is recommended for new code.</p>
 <p>The reference is borrowed from the interpreter, and is valid until the
 interpreter finalization.</p>
 <div class="versionadded">
@@ -407,17 +407,17 @@ to <a class="reference internal" href="../library/constants.html#py:data:NotImpl
 <dl class="c macro">
   <dt id="c:macro:Py_PRINT_RAW"><code class="sig-name">Py_PRINT_RAW</code></dt>
   <dd><p>Flag to be used with multiple functions that print the object (like
-<a class="reference internal" href="object.html#c:function:PyObject_Print"><code class="xref c function docutils literal">PyObject_Print</code></a> and <a class="reference internal" href="file.html#c:function:PyFile_WriteObject"><code class="xref c function docutils literal">PyFile_WriteObject</code></a>).
-If passed, these functions use the <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> of the object
-instead of the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a>.</p>
+<a class="reference internal" href="object.html#c:function:PyObject_Print"><code class="xref c function docutils literal">PyObject_Print()</code></a> and <a class="reference internal" href="file.html#c:function:PyFile_WriteObject"><code class="xref c function docutils literal">PyFile_WriteObject()</code></a>).
+If passed, these functions use the <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> of the object
+instead of the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyObject_Print"><code class="sig-name">int PyObject_Print(PyObject *o, FILE *fp, int flags)</code></dt>
   <dd><p>Print an object <em>o</em>, on file <em>fp</em>.  Returns <code>-1</code> on error.  The flags argument
 is used to enable certain printing options.  The only option currently supported
-is <a class="reference internal" href="object.html#c:macro:Py_PRINT_RAW"><code class="xref c macro docutils literal">Py_PRINT_RAW</code></a>; if given, the <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> of the object is written
-instead of the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a>.</p>
+is <a class="reference internal" href="object.html#c:macro:Py_PRINT_RAW"><code class="xref c macro docutils literal">Py_PRINT_RAW</code></a>; if given, the <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> of the object is written
+instead of the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -432,7 +432,7 @@ On failure, return <code>-1</code>.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyObject_HasAttrStringWithError"><code class="sig-name">int PyObject_HasAttrStringWithError(PyObject *o, const char *attr_name)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_HasAttrWithError"><code class="xref c function docutils literal">PyObject_HasAttrWithError</code></a>, but <em>attr_name</em> is
+  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_HasAttrWithError"><code class="xref c function docutils literal">PyObject_HasAttrWithError()</code></a>, but <em>attr_name</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
 <div class="versionadded">
@@ -446,27 +446,27 @@ rather than a :c:expr:`PyObject*`.</p>
 This function always succeeds.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Exceptions that occur when this calls <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__</code></a> and
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a> methods aren’t propagated,
-but instead given to <a class="reference internal" href="../library/sys.html#py:function:sys.unraisablehook"><code class="xref py function docutils literal">sys.unraisablehook</code></a>.
-For proper error handling, use <a class="reference internal" href="object.html#c:function:PyObject_HasAttrWithError"><code class="xref c function docutils literal">PyObject_HasAttrWithError</code></a>,
-<a class="reference internal" href="object.html#c:function:PyObject_GetOptionalAttr"><code class="xref c function docutils literal">PyObject_GetOptionalAttr</code></a> or <a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr</code></a> instead.</p>
+<p>Exceptions that occur when this calls <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__()</code></a> and
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__()</code></a> methods aren’t propagated,
+but instead given to <a class="reference internal" href="../library/sys.html#py:function:sys.unraisablehook"><code class="xref py function docutils literal">sys.unraisablehook()</code></a>.
+For proper error handling, use <a class="reference internal" href="object.html#c:function:PyObject_HasAttrWithError"><code class="xref c function docutils literal">PyObject_HasAttrWithError()</code></a>,
+<a class="reference internal" href="object.html#c:function:PyObject_GetOptionalAttr"><code class="xref c function docutils literal">PyObject_GetOptionalAttr()</code></a> or <a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr()</code></a> instead.</p>
 </div>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyObject_HasAttrString"><code class="sig-name">int PyObject_HasAttrString(PyObject *o, const char *attr_name)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_HasAttr"><code class="xref c function docutils literal">PyObject_HasAttr</code></a>, but <em>attr_name</em> is
+  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_HasAttr"><code class="xref c function docutils literal">PyObject_HasAttr()</code></a>, but <em>attr_name</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Exceptions that occur when this calls <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__</code></a> and
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__</code></a> methods or while creating the temporary
+<p>Exceptions that occur when this calls <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattr__"><code class="xref py method docutils literal">__getattr__()</code></a> and
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getattribute__"><code class="xref py method docutils literal">__getattribute__()</code></a> methods or while creating the temporary
 <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> object are silently ignored.
-For proper error handling, use <a class="reference internal" href="object.html#c:function:PyObject_HasAttrStringWithError"><code class="xref c function docutils literal">PyObject_HasAttrStringWithError</code></a>,
-<a class="reference internal" href="object.html#c:function:PyObject_GetOptionalAttrString"><code class="xref c function docutils literal">PyObject_GetOptionalAttrString</code></a>
-or <a class="reference internal" href="object.html#c:function:PyObject_GetAttrString"><code class="xref c function docutils literal">PyObject_GetAttrString</code></a> instead.</p>
+For proper error handling, use <a class="reference internal" href="object.html#c:function:PyObject_HasAttrStringWithError"><code class="xref c function docutils literal">PyObject_HasAttrStringWithError()</code></a>,
+<a class="reference internal" href="object.html#c:function:PyObject_GetOptionalAttrString"><code class="xref c function docutils literal">PyObject_GetOptionalAttrString()</code></a>
+or <a class="reference internal" href="object.html#c:function:PyObject_GetAttrString"><code class="xref c function docutils literal">PyObject_GetAttrString()</code></a> instead.</p>
 </div>
 </dd>
 </dl>
@@ -476,21 +476,21 @@ or <a class="reference internal" href="object.html#c:function:PyObject_GetAttrSt
 value on success, or <code>NULL</code> on failure.  This is the equivalent of the Python
 expression <code>o.attr_name</code>.</p>
 <p>If the missing attribute should not be treated as a failure, you can use
-<a class="reference internal" href="object.html#c:function:PyObject_GetOptionalAttr"><code class="xref c function docutils literal">PyObject_GetOptionalAttr</code></a> instead.</p>
+<a class="reference internal" href="object.html#c:function:PyObject_GetOptionalAttr"><code class="xref c function docutils literal">PyObject_GetOptionalAttr()</code></a> instead.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyObject_GetAttrString"><code class="sig-name">PyObject* PyObject_GetAttrString(PyObject *o, const char *attr_name)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr</code></a>, but <em>attr_name</em> is
+  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr()</code></a>, but <em>attr_name</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
 <p>If the missing attribute should not be treated as a failure, you can use
-<a class="reference internal" href="object.html#c:function:PyObject_GetOptionalAttrString"><code class="xref c function docutils literal">PyObject_GetOptionalAttrString</code></a> instead.</p>
+<a class="reference internal" href="object.html#c:function:PyObject_GetOptionalAttrString"><code class="xref c function docutils literal">PyObject_GetOptionalAttrString()</code></a> instead.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyObject_GetOptionalAttr"><code class="sig-name">int PyObject_GetOptionalAttr(PyObject *obj, PyObject *attr_name, PyObject **result);</code></dt>
-  <dd><p>Variant of <a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr</code></a> which doesn’t raise
+  <dd><p>Variant of <a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr()</code></a> which doesn’t raise
 <a class="reference internal" href="../library/exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> if the attribute is not found.</p>
 <p>If the attribute is found, return <code>1</code> and set <em>*result</em> to a new
 <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to the attribute.
@@ -505,7 +505,7 @@ set <em>*result</em> to <code>NULL</code>.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyObject_GetOptionalAttrString"><code class="sig-name">int PyObject_GetOptionalAttrString(PyObject *obj, const char *attr_name, PyObject **result);</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_GetOptionalAttr"><code class="xref c function docutils literal">PyObject_GetOptionalAttr</code></a>, but <em>attr_name</em> is
+  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_GetOptionalAttr"><code class="xref c function docutils literal">PyObject_GetOptionalAttr()</code></a>, but <em>attr_name</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
 <div class="versionadded">
@@ -530,23 +530,23 @@ descriptors don’t.  Otherwise, an <a class="reference internal" href="../libra
 return <code>0</code> on success.  This is the equivalent of the Python statement
 <code>o.attr_name = v</code>.</p>
 <p>If <em>v</em> is <code>NULL</code>, the attribute is deleted. This behaviour is deprecated
-in favour of using <a class="reference internal" href="object.html#c:function:PyObject_DelAttr"><code class="xref c function docutils literal">PyObject_DelAttr</code></a>, but there are currently no
+in favour of using <a class="reference internal" href="object.html#c:function:PyObject_DelAttr"><code class="xref c function docutils literal">PyObject_DelAttr()</code></a>, but there are currently no
 plans to remove it.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyObject_SetAttrString"><code class="sig-name">int PyObject_SetAttrString(PyObject *o, const char *attr_name, PyObject *v)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_SetAttr"><code class="xref c function docutils literal">PyObject_SetAttr</code></a>, but <em>attr_name</em> is
+  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_SetAttr"><code class="xref c function docutils literal">PyObject_SetAttr()</code></a>, but <em>attr_name</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
 <p>If <em>v</em> is <code>NULL</code>, the attribute is deleted, but this feature is
-deprecated in favour of using <a class="reference internal" href="object.html#c:function:PyObject_DelAttrString"><code class="xref c function docutils literal">PyObject_DelAttrString</code></a>.</p>
+deprecated in favour of using <a class="reference internal" href="object.html#c:function:PyObject_DelAttrString"><code class="xref c function docutils literal">PyObject_DelAttrString()</code></a>.</p>
 <p>The number of different attribute names passed to this function
 should be kept small, usually by using a statically allocated string
 as <em>attr_name</em>.
 For attribute names that aren’t known at compile time, prefer calling
-<a class="reference internal" href="unicode.html#c:function:PyUnicode_FromString"><code class="xref c function docutils literal">PyUnicode_FromString</code></a> and <a class="reference internal" href="object.html#c:function:PyObject_SetAttr"><code class="xref c function docutils literal">PyObject_SetAttr</code></a> directly.
-For more details, see <a class="reference internal" href="unicode.html#c:function:PyUnicode_InternFromString"><code class="xref c function docutils literal">PyUnicode_InternFromString</code></a>, which may be
+<a class="reference internal" href="unicode.html#c:function:PyUnicode_FromString"><code class="xref c function docutils literal">PyUnicode_FromString()</code></a> and <a class="reference internal" href="object.html#c:function:PyObject_SetAttr"><code class="xref c function docutils literal">PyObject_SetAttr()</code></a> directly.
+For more details, see <a class="reference internal" href="unicode.html#c:function:PyUnicode_InternFromString"><code class="xref c function docutils literal">PyUnicode_InternFromString()</code></a>, which may be
 used internally to create a key object.</p>
 </dd>
 </dl>
@@ -570,15 +570,15 @@ This is the equivalent of the Python statement <code>del o.attr_name</code>.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyObject_DelAttrString"><code class="sig-name">int PyObject_DelAttrString(PyObject *o, const char *attr_name)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_DelAttr"><code class="xref c function docutils literal">PyObject_DelAttr</code></a>, but <em>attr_name</em> is
+  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_DelAttr"><code class="xref c function docutils literal">PyObject_DelAttr()</code></a>, but <em>attr_name</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
 <p>The number of different attribute names passed to this function
 should be kept small, usually by using a statically allocated string
 as <em>attr_name</em>.
 For attribute names that aren’t known at compile time, prefer calling
-<a class="reference internal" href="unicode.html#c:function:PyUnicode_FromString"><code class="xref c function docutils literal">PyUnicode_FromString</code></a> and <a class="reference internal" href="object.html#c:function:PyObject_DelAttr"><code class="xref c function docutils literal">PyObject_DelAttr</code></a> directly.
-For more details, see <a class="reference internal" href="unicode.html#c:function:PyUnicode_InternFromString"><code class="xref c function docutils literal">PyUnicode_InternFromString</code></a>, which may be
+<a class="reference internal" href="unicode.html#c:function:PyUnicode_FromString"><code class="xref c function docutils literal">PyUnicode_FromString()</code></a> and <a class="reference internal" href="object.html#c:function:PyObject_DelAttr"><code class="xref c function docutils literal">PyObject_DelAttr()</code></a> directly.
+For more details, see <a class="reference internal" href="unicode.html#c:function:PyUnicode_InternFromString"><code class="xref c function docutils literal">PyUnicode_InternFromString()</code></a>, which may be
 used internally to create a key object for lookup.</p>
 </dd>
 </dl>
@@ -589,7 +589,7 @@ creates the dictionary if necessary.</p>
 <p>This function may also be called to get the <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a>
 of the object <em>o</em>. Pass <code>NULL</code> for <em>context</em> when calling it.
 Since this function may need to allocate memory for the
-dictionary, it may be more efficient to call <a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr</code></a>
+dictionary, it may be more efficient to call <a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr()</code></a>
 when accessing an attribute on the object.</p>
 <p>On failure, returns <code>NULL</code> with an exception set.</p>
 <div class="versionadded">
@@ -611,7 +611,7 @@ implementation does not allow the dictionary to be deleted.</p>
   <dd><p>Return a pointer to <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> of the object <em>obj</em>.
 If there is no <code>__dict__</code>, return <code>NULL</code> without setting an exception.</p>
 <p>This function may need to allocate memory for the
-dictionary, so it may be more efficient to call <a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr</code></a>
+dictionary, so it may be more efficient to call <a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr()</code></a>
 when accessing an attribute on the object.</p>
 </dd>
 </dl>
@@ -628,13 +628,13 @@ to <em>opid</em>. Returns the value of the comparison on success, or <code>NULL<
 <dl class="c function">
   <dt id="c:function:PyObject_RichCompareBool"><code class="sig-name">int PyObject_RichCompareBool(PyObject *o1, PyObject *o2, int opid)</code></dt>
   <dd><p>Compare the values of <em>o1</em> and <em>o2</em> using the operation specified by <em>opid</em>,
-like <a class="reference internal" href="object.html#c:function:PyObject_RichCompare"><code class="xref c function docutils literal">PyObject_RichCompare</code></a>, but returns <code>-1</code> on error, <code>0</code> if
+like <a class="reference internal" href="object.html#c:function:PyObject_RichCompare"><code class="xref c function docutils literal">PyObject_RichCompare()</code></a>, but returns <code>-1</code> on error, <code>0</code> if
 the result is false, <code>1</code> otherwise.</p>
 </dd>
 </dl>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>If <em>o1</em> and <em>o2</em> are the same object, <a class="reference internal" href="object.html#c:function:PyObject_RichCompareBool"><code class="xref c function docutils literal">PyObject_RichCompareBool</code></a>
+<p>If <em>o1</em> and <em>o2</em> are the same object, <a class="reference internal" href="object.html#c:function:PyObject_RichCompareBool"><code class="xref c function docutils literal">PyObject_RichCompareBool()</code></a>
 will always return <code>1</code> for <a class="reference internal" href="typeobj.html#c:macro:Py_EQ"><code class="xref c macro docutils literal">Py_EQ</code></a> and <code>0</code> for <a class="reference internal" href="typeobj.html#c:macro:Py_NE"><code class="xref c macro docutils literal">Py_NE</code></a>.</p>
 </div>
 <dl class="c function">
@@ -651,7 +651,7 @@ Returns the formatted string on success, <code>NULL</code> on failure.</p>
   <dd><span id="index-0"></span>
 <p>Compute a string representation of object <em>o</em>.  Returns the string
 representation on success, <code>NULL</code> on failure.  This is the equivalent of the
-Python expression <code>repr(o)</code>.  Called by the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> built-in function.</p>
+Python expression <code>repr(o)</code>.  Called by the <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> built-in function.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>This function now includes a debug assertion to help ensure that it
@@ -662,11 +662,11 @@ does not silently discard an active exception.</p>
 <dl class="c function">
   <dt id="c:function:PyObject_ASCII"><code class="sig-name">PyObject* PyObject_ASCII(PyObject *o)</code></dt>
   <dd><span id="index-1"></span>
-<p>As <a class="reference internal" href="object.html#c:function:PyObject_Repr"><code class="xref c function docutils literal">PyObject_Repr</code></a>, compute a string representation of object <em>o</em>, but
+<p>As <a class="reference internal" href="object.html#c:function:PyObject_Repr"><code class="xref c function docutils literal">PyObject_Repr()</code></a>, compute a string representation of object <em>o</em>, but
 escape the non-ASCII characters in the string returned by
-<a class="reference internal" href="object.html#c:function:PyObject_Repr"><code class="xref c function docutils literal">PyObject_Repr</code></a> with <code>\x</code>, <code>\u</code> or <code>\U</code> escapes.  This generates
-a string similar to that returned by <a class="reference internal" href="object.html#c:function:PyObject_Repr"><code class="xref c function docutils literal">PyObject_Repr</code></a> in Python 2.
-Called by the <a class="reference internal" href="../library/functions.html#py:function:ascii"><code class="xref py function docutils literal">ascii</code></a> built-in function.</p>
+<a class="reference internal" href="object.html#c:function:PyObject_Repr"><code class="xref c function docutils literal">PyObject_Repr()</code></a> with <code>\x</code>, <code>\u</code> or <code>\U</code> escapes.  This generates
+a string similar to that returned by <a class="reference internal" href="object.html#c:function:PyObject_Repr"><code class="xref c function docutils literal">PyObject_Repr()</code></a> in Python 2.
+Called by the <a class="reference internal" href="../library/functions.html#py:function:ascii"><code class="xref py function docutils literal">ascii()</code></a> built-in function.</p>
 <span id="index-2"></span>
 </dd>
 </dl>
@@ -674,8 +674,8 @@ Called by the <a class="reference internal" href="../library/functions.html#py:f
   <dt id="c:function:PyObject_Str"><code class="sig-name">PyObject* PyObject_Str(PyObject *o)</code></dt>
   <dd><p>Compute a string representation of object <em>o</em>.  Returns the string
 representation on success, <code>NULL</code> on failure.  This is the equivalent of the
-Python expression <code>str(o)</code>.  Called by the <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> built-in function
-and, therefore, by the <a class="reference internal" href="../library/functions.html#py:function:print"><code class="xref py function docutils literal">print</code></a> function.</p>
+Python expression <code>str(o)</code>.  Called by the <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> built-in function
+and, therefore, by the <a class="reference internal" href="../library/functions.html#py:function:print"><code class="xref py function docutils literal">print()</code></a> function.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>This function now includes a debug assertion to help ensure that it
@@ -700,7 +700,7 @@ bytes object.</p>
 <p>If <em>cls</em> is a tuple, the check will be done against every entry in <em>cls</em>.
 The result will be <code>1</code> when at least one of the checks returns <code>1</code>,
 otherwise it will be <code>0</code>.</p>
-<p>If <em>cls</em> has a <a class="reference internal" href="../reference/datamodel.html#py:method:type.__subclasscheck__"><code class="xref py method docutils literal">__subclasscheck__</code></a> method, it will be called to
+<p>If <em>cls</em> has a <a class="reference internal" href="../reference/datamodel.html#py:method:type.__subclasscheck__"><code class="xref py method docutils literal">__subclasscheck__()</code></a> method, it will be called to
 determine the subclass status as described in <span class="target" id="index-7"></span><a class="pep reference external" href="https://peps.python.org/pep-3119/"><strong>PEP 3119</strong></a>.  Otherwise,
 <em>derived</em> is a subclass of <em>cls</em> if it is a direct or indirect subclass,
 i.e. contained in <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__mro__"><code class="xref py attribute docutils literal">cls.__mro__</code></a>.</p>
@@ -716,7 +716,7 @@ a <a class="reference internal" href="../reference/datamodel.html#py:attribute:t
 <p>If <em>cls</em> is a tuple, the check will be done against every entry in <em>cls</em>.
 The result will be <code>1</code> when at least one of the checks returns <code>1</code>,
 otherwise it will be <code>0</code>.</p>
-<p>If <em>cls</em> has a <a class="reference internal" href="../reference/datamodel.html#py:method:type.__instancecheck__"><code class="xref py method docutils literal">__instancecheck__</code></a> method, it will be called to
+<p>If <em>cls</em> has a <a class="reference internal" href="../reference/datamodel.html#py:method:type.__instancecheck__"><code class="xref py method docutils literal">__instancecheck__()</code></a> method, it will be called to
 determine the subclass status as described in <span class="target" id="index-8"></span><a class="pep reference external" href="https://peps.python.org/pep-3119/"><strong>PEP 3119</strong></a>.  Otherwise, <em>inst</em>
 is an instance of <em>cls</em> if its class is a subclass of <em>cls</em>.</p>
 <p>An instance <em>inst</em> can override what is considered its class by having a
@@ -791,7 +791,7 @@ returned.  This is the equivalent to the Python expression <code>len(o)</code>.<
 <dl class="c function">
   <dt id="c:function:PyObject_LengthHint"><code class="sig-name">Py_ssize_t PyObject_LengthHint(PyObject *o, Py_ssize_t defaultvalue)</code></dt>
   <dd><p>Return an estimated length for the object <em>o</em>. First try to return its
-actual length, then an estimate using <a class="reference internal" href="../reference/datamodel.html#py:method:object.__length_hint__"><code class="xref py method docutils literal">__length_hint__</code></a>, and
+actual length, then an estimate using <a class="reference internal" href="../reference/datamodel.html#py:method:object.__length_hint__"><code class="xref py method docutils literal">__length_hint__()</code></a>, and
 finally return the default value. On error return <code>-1</code>. This is the
 equivalent to the Python expression <code>operator.length_hint(o, defaultvalue)</code>.</p>
 <div class="versionadded">
@@ -821,7 +821,7 @@ on failure.  This is equivalent to the Python statement <code>del o[key]</code>.
 </dl>
 <dl class="c function">
   <dt id="c:function:PyObject_DelItemString"><code class="sig-name">int PyObject_DelItemString(PyObject *o, const char *key)</code></dt>
-  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_DelItem"><code class="xref c function docutils literal">PyObject_DelItem</code></a>, but <em>key</em> is
+  <dd><p>This is the same as <a class="reference internal" href="object.html#c:function:PyObject_DelItem"><code class="xref c function docutils literal">PyObject_DelItem()</code></a>, but <em>key</em> is
 specified as a :c:expr:`const char*` UTF-8 encoded bytes string,
 rather than a :c:expr:`PyObject*`.</p>
 </dd>
@@ -832,7 +832,7 @@ rather than a :c:expr:`PyObject*`.</p>
 empty) list of strings appropriate for the object argument, or <code>NULL</code> if there
 was an error.  If the argument is <code>NULL</code>, this is like the Python <code>dir()</code>,
 returning the names of the current locals; in this case, if no execution frame
-is active then <code>NULL</code> is returned but <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> will return false.</p>
+is active then <code>NULL</code> is returned but <a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred()</code></a> will return false.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -876,9 +876,9 @@ Python does not check this.</p>
 <dl class="c function">
   <dt id="c:function:PyType_GetTypeDataSize"><code class="sig-name">Py_ssize_t PyType_GetTypeDataSize(PyTypeObject *cls)</code></dt>
   <dd><p>Return the size of the instance memory space reserved for <em>cls</em>, i.e. the size of the
-memory <a class="reference internal" href="object.html#c:function:PyObject_GetTypeData"><code class="xref c function docutils literal">PyObject_GetTypeData</code></a> returns.</p>
+memory <a class="reference internal" href="object.html#c:function:PyObject_GetTypeData"><code class="xref c function docutils literal">PyObject_GetTypeData()</code></a> returns.</p>
 <p>This may be larger than requested using <a class="reference internal" href="type.html#c:member:PyType_Spec.basicsize"><code class="xref c member docutils literal">-PyType_Spec.basicsize</code></a>;
-it is safe to use this larger size (e.g. with <code class="xref c function docutils literal">memset</code>).</p>
+it is safe to use this larger size (e.g. with <code class="xref c function docutils literal">memset()</code>).</p>
 <p>The type <em>cls</em> <strong>must</strong> have been created using
 negative <a class="reference internal" href="type.html#c:member:PyType_Spec.basicsize"><code class="xref c member docutils literal">PyType_Spec.basicsize</code></a>.
 Python does not check this.</p>
@@ -934,8 +934,8 @@ ignored by the interpreter, such as when deferred reference counting is already
 enabled on <em>obj</em>. This function is thread-safe, and cannot fail.</p>
 <p>This function does nothing on builds with the <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a> enabled, which do
 not support deferred reference counting. This also does nothing if <em>obj</em> is not
-an object tracked by the garbage collector (see <a class="reference internal" href="../library/gc.html#py:function:gc.is_tracked"><code class="xref py function docutils literal">gc.is_tracked</code></a> and
-<a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_IsTracked"><code class="xref c function docutils literal">PyObject_GC_IsTracked</code></a>).</p>
+an object tracked by the garbage collector (see <a class="reference internal" href="../library/gc.html#py:function:gc.is_tracked"><code class="xref py function docutils literal">gc.is_tracked()</code></a> and
+<a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_IsTracked"><code class="xref c function docutils literal">PyObject_GC_IsTracked()</code></a>).</p>
 <p>This function is intended to be used soon after <em>obj</em> is created,
 by the code that creates it, such as in the object’s <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_new"><code class="xref c member docutils literal">tp_new</code></a>
 slot.</p>
@@ -968,7 +968,7 @@ object as its argument, even if its refcount is <code>1</code>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-c">my_list <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-brackets hl-c"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-c">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">1</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">2</span><span class="hl-punctuation hl-separator hl-c">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-c">3</span><span class="hl-punctuation hl-section hl-brackets hl-end hl-c">]</span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">my_func</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">my_list</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span></span></pre></div>
-<p>See also the function <a class="reference internal" href="refcounting.html#c:function:Py_REFCNT"><code class="xref c function docutils literal">Py_REFCNT</code></a>.</p>
+<p>See also the function <a class="reference internal" href="refcounting.html#c:function:Py_REFCNT"><code class="xref c function docutils literal">Py_REFCNT()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
@@ -993,7 +993,7 @@ be immortal in another.</p>
   <dd><p>Increments the reference count of <em>obj</em> if it is not zero.  Returns <code>1</code>
 if the object’s reference count was successfully incremented. Otherwise,
 this function returns <code>0</code>.</p>
-<p><a class="reference internal" href="object.html#c:function:PyUnstable_EnableTryIncRef"><code class="xref c function docutils literal">PyUnstable_EnableTryIncRef</code></a> must have been called
+<p><a class="reference internal" href="object.html#c:function:PyUnstable_EnableTryIncRef"><code class="xref c function docutils literal">PyUnstable_EnableTryIncRef()</code></a> must have been called
 earlier on <em>obj</em> or this function may spuriously return <code>0</code> in the
 <a class="reference internal" href="../glossary.html#term-free-threading"><span class="xref std std-term">free threading</span></a> build.</p>
 <p>This function is logically equivalent to the following C code, except that
@@ -1033,21 +1033,17 @@ for a specific type:</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyMutex_Lock</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-keyword hl-operator hl-c">&amp;</span>mutex</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    PyObject <span class="hl-keyword hl-operator hl-c">*</span>result <span class="hl-keyword hl-operator hl-assignment hl-c">=</span> <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">weakmap_find</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">weakmap<span class="hl-punctuation hl-separator hl-c">,</span> key</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-c">if</span> <span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyUnstable_TryIncRef</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">result</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span> <span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> `result` is safe to use
-</span></span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> `result` is safe to use</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyMutex_Unlock</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-keyword hl-operator hl-c">&amp;</span>mutex</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">        <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> result<span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> if we get here, `result` is starting to be garbage-collected,
-</span></span></span></span>
-<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> but has not been removed from the weakmap yet
-</span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> if we get here, `result` is starting to be garbage-collected,</span></span></span></span>
+<span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> but has not been removed from the weakmap yet</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">PyMutex_Unlock</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-keyword hl-operator hl-c">&amp;</span>mutex</span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c">    <span class="hl-keyword hl-control hl-flow hl-return hl-c">return</span> <span class="hl-constant hl-language hl-c">NULL</span><span class="hl-punctuation hl-terminator hl-c">;</span></span></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-end hl-c">}</span></span></span></span>
 <span class="hl-source hl-c"></span>
-<span class="hl-source hl-c"><span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> tp_dealloc function for weakmap values
-</span></span>
+<span class="hl-source hl-c"><span class="hl-comment hl-line hl-double-slash hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">//</span> tp_dealloc function for weakmap values</span></span>
 <span class="hl-source hl-c"><span class="hl-storage hl-type hl-c">void</span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"><span class="hl-entity hl-name hl-function hl-c">value_dealloc</span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function hl-parameters hl-c"><span class="hl-meta hl-group hl-c">PyObject <span class="hl-keyword hl-operator hl-c">*</span><span class="hl-variable hl-parameter hl-c">value</span><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-meta hl-function hl-c"></span></span>
 <span class="hl-source hl-c"><span class="hl-meta hl-function hl-c"></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"><span class="hl-punctuation hl-section hl-block hl-begin hl-c">{</span></span></span><span class="hl-meta hl-function hl-c"><span class="hl-meta hl-block hl-c"></span></span></span>
@@ -1066,7 +1062,7 @@ for a specific type:</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyUnstable_EnableTryIncRef"><code class="sig-name">void PyUnstable_EnableTryIncRef(PyObject *obj)</code></dt>
-  <dd><p>Enables subsequent uses of <a class="reference internal" href="object.html#c:function:PyUnstable_TryIncRef"><code class="xref c function docutils literal">PyUnstable_TryIncRef</code></a> on <em>obj</em>.  The
+  <dd><p>Enables subsequent uses of <a class="reference internal" href="object.html#c:function:PyUnstable_TryIncRef"><code class="xref c function docutils literal">PyUnstable_TryIncRef()</code></a> on <em>obj</em>.  The
 caller must hold a <a class="reference internal" href="../glossary.html#term-strong-reference"><span class="xref std std-term">strong reference</span></a> to <em>obj</em> when calling this.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>

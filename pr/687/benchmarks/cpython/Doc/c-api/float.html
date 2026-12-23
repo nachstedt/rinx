@@ -313,14 +313,14 @@ type.  This is the same object as <a class="reference internal" href="../library
 <dl class="c function">
   <dt id="c:function:PyFloat_AsDouble"><code class="sig-name">double PyFloat_AsDouble(PyObject *pyfloat)</code></dt>
   <dd><p>Return a C :c:expr:`double` representation of the contents of <em>pyfloat</em>.  If
-<em>pyfloat</em> is not a Python floating-point object but has a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__float__"><code class="xref py method docutils literal">__float__</code></a>
+<em>pyfloat</em> is not a Python floating-point object but has a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__float__"><code class="xref py method docutils literal">__float__()</code></a>
 method, this method will first be called to convert <em>pyfloat</em> into a float.
-If <code class="xref py method docutils literal">__float__</code> is not defined then it falls back to <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a>.
+If <code class="xref py method docutils literal">__float__()</code> is not defined then it falls back to <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a>.
 This method returns <code>-1.0</code> upon failure, so one should call
-<a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> to check for errors.</p>
+<a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred()</code></a> to check for errors.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__</code></a> if available.</p>
+<p>Use <a class="reference internal" href="../reference/datamodel.html#py:method:object.__index__"><code class="xref py method docutils literal">__index__()</code></a> if available.</p>
 </div>
 </dd>
 </dl>
@@ -508,7 +508,7 @@ most likely <a class="reference internal" href="../library/exceptions.html#py:ex
 use the native endian: it is equal to <code>1</code> on big endian processor, or <code>0</code>
 on little endian processor.</p>
 <p>Return value: The unpacked double.  On error, this is <code>-1.0</code> and
-<a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred</code></a> is true (and an exception is set, most likely
+<a class="reference internal" href="exceptions.html#c:function:PyErr_Occurred"><code class="xref c function docutils literal">PyErr_Occurred()</code></a> is true (and an exception is set, most likely
 <a class="reference internal" href="../library/exceptions.html#py:exception:OverflowError"><code class="xref py exception docutils literal">OverflowError</code></a>).</p>
 <p>Note that on a non-IEEE platform this will refuse to unpack a bytes string that
 represents a NaN or infinity.</p>

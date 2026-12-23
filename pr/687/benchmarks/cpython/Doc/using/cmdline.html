@@ -282,7 +282,7 @@ as a script.  An example is the <a class="reference internal" href="../library/t
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <dl>
-<dt><a class="reference internal" href="../library/runpy.html#py:function:runpy.run_module"><code class="xref py function docutils literal">runpy.run_module</code></a></dt>
+<dt><a class="reference internal" href="../library/runpy.html#py:function:runpy.run_module"><code class="xref py function docutils literal">runpy.run_module()</code></a></dt>
 <dd><p>Equivalent functionality directly available to Python code</p>
 </dd>
 </dl>
@@ -550,7 +550,7 @@ and <a class="reference internal" href="cmdline.html#std:cmdoption:-I"><code cla
 :envvar:`PYTHONHASHSEED` environment variable is set to anything other
 than <code>random</code>, since hash randomization is enabled by default.</p>
 <p>On previous versions of Python, this option turns on hash randomization,
-so that the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__</code></a> values of str and bytes objects
+so that the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__hash__"><code class="xref py method docutils literal">__hash__()</code></a> values of str and bytes objects
 are “salted” with an unpredictable random value.  Although they remain
 constant within an individual Python process, they are not predictable
 between repeated invocations of Python.</p>
@@ -585,7 +585,7 @@ seed secret.</p>
   <dd><p>Disable the import of the module <a class="reference internal" href="../library/site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> and the site-dependent
 manipulations of <a class="reference internal" href="../library/sys.html#py:data:sys.path"><code class="xref py data docutils literal">sys.path</code></a> that it entails.  Also disable these
 manipulations if <a class="reference internal" href="../library/site.html#py:module:site" title="site: Module responsible for site-specific configuration."><code class="xref py module docutils literal">site</code></a> is explicitly imported later (call
-<a class="reference internal" href="../library/site.html#py:function:site.main"><code class="xref py function docutils literal">site.main</code></a> if you want them to be triggered).</p>
+<a class="reference internal" href="../library/site.html#py:function:site.main"><code class="xref py function docutils literal">site.main()</code></a> if you want them to be triggered).</p>
 </dd>
 </dl>
 <dl class="std cmdoption">
@@ -622,18 +622,12 @@ messages to <a class="reference internal" href="../library/sys.html#py:data:sys.
 warnings emitted by a process (even those that are otherwise ignored by
 default):</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">-Wdefault  <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Warn once per call location</span><span class="hl-comment hl-line hl-number-sign hl-shell">
-</span></span></span></span>
-<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">-Werror    <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Convert to exceptions</span><span class="hl-comment hl-line hl-number-sign hl-shell">
-</span></span></span></span>
-<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">-Walways   <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Warn every time</span><span class="hl-comment hl-line hl-number-sign hl-shell">
-</span></span></span></span>
-<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">-Wall      <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Same as -Walways</span><span class="hl-comment hl-line hl-number-sign hl-shell">
-</span></span></span></span>
-<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">-Wmodule   <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Warn once per calling module</span><span class="hl-comment hl-line hl-number-sign hl-shell">
-</span></span></span></span>
-<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">-Wonce     <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Warn once per Python process</span><span class="hl-comment hl-line hl-number-sign hl-shell">
-</span></span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">-Wdefault  <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Warn once per call location</span></span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">-Werror    <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Convert to exceptions</span></span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">-Walways   <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Warn every time</span></span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">-Wall      <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Same as -Walways</span></span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">-Wmodule   <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Warn once per calling module</span></span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">-Wonce     <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Warn once per Python process</span></span></span></span>
 <span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">-Wignore   <span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell"> Never warn</span></span></span></span></pre></div>
 <p>The action names can be abbreviated as desired and the interpreter will
 resolve them to the appropriate action name. For example, <code>-Wi</code> is the
@@ -662,7 +656,7 @@ one option, the action for the last matching option is performed. Invalid
 invalid options when the first warning is issued).</p>
 <p>Warnings can also be controlled using the :envvar:`PYTHONWARNINGS`
 environment variable and from within a Python program using the
-<a class="reference internal" href="../library/warnings.html#py:module:warnings" title="warnings: Issue warning messages and control their disposition."><code class="xref py module docutils literal">warnings</code></a> module. For example, the <a class="reference internal" href="../library/warnings.html#py:function:warnings.filterwarnings"><code class="xref py function docutils literal">warnings.filterwarnings</code></a>
+<a class="reference internal" href="../library/warnings.html#py:module:warnings" title="warnings: Issue warning messages and control their disposition."><code class="xref py module docutils literal">warnings</code></a> module. For example, the <a class="reference internal" href="../library/warnings.html#py:function:warnings.filterwarnings"><code class="xref py function docutils literal">warnings.filterwarnings()</code></a>
 function can be used to use a regular expression on the warning message.</p>
 <p>See <a href="../library/warnings.html#warning-filter">The Warnings Filter</a> and <a href="../library/warnings.html#describing-warning-filters">Describing Warning Filters</a> for more
 details.</p>
@@ -696,7 +690,7 @@ interactive interpreter. This only works on <a href="configure.html#debug-build"
 <a class="reference internal" href="../library/tracemalloc.html#py:module:tracemalloc" title="tracemalloc: Trace memory allocations."><code class="xref py module docutils literal">tracemalloc</code></a> module. By default, only the most recent frame is
 stored in a traceback of a trace. Use <code>-X tracemalloc=NFRAME</code> to start
 tracing with a traceback limit of <em>NFRAME</em> frames.
-See <a class="reference internal" href="../library/tracemalloc.html#py:function:tracemalloc.start"><code class="xref py function docutils literal">tracemalloc.start</code></a> and :envvar:`PYTHONTRACEMALLOC`
+See <a class="reference internal" href="../library/tracemalloc.html#py:function:tracemalloc.start"><code class="xref py function docutils literal">tracemalloc.start()</code></a> and :envvar:`PYTHONTRACEMALLOC`
 for more information.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -807,8 +801,8 @@ if is not supported on the current system. See also
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
 </li>
-<li><p>:samp:`-X cpu_count={n}` overrides <a class="reference internal" href="../library/os.html#py:function:os.cpu_count"><code class="xref py function docutils literal">os.cpu_count</code></a>,
-<a class="reference internal" href="../library/os.html#py:function:os.process_cpu_count"><code class="xref py function docutils literal">os.process_cpu_count</code></a>, and <a class="reference internal" href="../library/multiprocessing.html#py:function:multiprocessing.cpu_count"><code class="xref py function docutils literal">multiprocessing.cpu_count</code></a>.
+<li><p>:samp:`-X cpu_count={n}` overrides <a class="reference internal" href="../library/os.html#py:function:os.cpu_count"><code class="xref py function docutils literal">os.cpu_count()</code></a>,
+<a class="reference internal" href="../library/os.html#py:function:os.process_cpu_count"><code class="xref py function docutils literal">os.process_cpu_count()</code></a>, and <a class="reference internal" href="../library/multiprocessing.html#py:function:multiprocessing.cpu_count"><code class="xref py function docutils literal">multiprocessing.cpu_count()</code></a>.
 <em>n</em> must be greater than or equal to 1.
 This option may be useful for users who need to limit CPU resources of a
 container system. See also :envvar:`PYTHON_CPU_COUNT`.

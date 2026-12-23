@@ -260,7 +260,7 @@
 </dl>
 <dl class="c function">
   <dt id="c:function:PyImport_ImportModuleNoBlock"><code class="sig-name">PyObject* PyImport_ImportModuleNoBlock(const char *name)</code></dt>
-  <dd><p>This function is a deprecated alias of <a class="reference internal" href="import.html#c:function:PyImport_ImportModule"><code class="xref c function docutils literal">PyImport_ImportModule</code></a>.</p>
+  <dd><p>This function is a deprecated alias of <a class="reference internal" href="import.html#c:function:PyImport_ImportModule"><code class="xref c function docutils literal">PyImport_ImportModule()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>This function used to fail immediately when the import lock was held
@@ -279,23 +279,23 @@ behaviour isn’t needed anymore.</p>
   <dt id="c:function:PyImport_ImportModuleEx"><code class="sig-name">PyObject* PyImport_ImportModuleEx(const char *name, PyObject *globals, PyObject *locals, PyObject *fromlist)</code></dt>
   <dd><span id="index-1"></span>
 <p>Import a module.  This is best described by referring to the built-in Python
-function <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a>.</p>
+function <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a>.</p>
 <p>The return value is a new reference to the imported module or top-level
 package, or <code>NULL</code> with an exception set on failure.  Like for
-<a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a>, the return value when a submodule of a package was
+<a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a>, the return value when a submodule of a package was
 requested is normally the top-level package, unless a non-empty <em>fromlist</em>
 was given.</p>
 <p>Failing imports remove incomplete module objects, like with
-<a class="reference internal" href="import.html#c:function:PyImport_ImportModule"><code class="xref c function docutils literal">PyImport_ImportModule</code></a>.</p>
+<a class="reference internal" href="import.html#c:function:PyImport_ImportModule"><code class="xref c function docutils literal">PyImport_ImportModule()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyImport_ImportModuleLevelObject"><code class="sig-name">PyObject* PyImport_ImportModuleLevelObject(PyObject *name, PyObject *globals, PyObject *locals, PyObject *fromlist, int level)</code></dt>
   <dd><p>Import a module.  This is best described by referring to the built-in Python
-function <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a>, as the standard <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> function calls
+function <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a>, as the standard <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a> function calls
 this function directly.</p>
 <p>The return value is a new reference to the imported module or top-level package,
-or <code>NULL</code> with an exception set on failure.  Like for <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a>,
+or <code>NULL</code> with an exception set on failure.  Like for <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a>,
 the return value when a submodule of a package was requested is normally the
 top-level package, unless a non-empty <em>fromlist</em> was given.</p>
 <div class="versionadded">
@@ -305,7 +305,7 @@ top-level package, unless a non-empty <em>fromlist</em> was given.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyImport_ImportModuleLevel"><code class="sig-name">PyObject* PyImport_ImportModuleLevel(const char *name, PyObject *globals, PyObject *locals, PyObject *fromlist, int level)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="import.html#c:function:PyImport_ImportModuleLevelObject"><code class="xref c function docutils literal">PyImport_ImportModuleLevelObject</code></a>, but the name is a
+  <dd><p>Similar to <a class="reference internal" href="import.html#c:function:PyImport_ImportModuleLevelObject"><code class="xref c function docutils literal">PyImport_ImportModuleLevelObject()</code></a>, but the name is a
 UTF-8 encoded string instead of a Unicode object.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
@@ -317,7 +317,7 @@ UTF-8 encoded string instead of a Unicode object.</p>
   <dt id="c:function:PyImport_Import"><code class="sig-name">PyObject* PyImport_Import(PyObject *name)</code></dt>
   <dd><p>This is a higher-level interface that calls the current “import hook
 function” (with an explicit <em>level</em> of 0, meaning absolute import).  It
-invokes the <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__</code></a> function from the <code>__builtins__</code> of the
+invokes the <a class="reference internal" href="../library/functions.html#py:function:__import__"><code class="xref py function docutils literal">__import__()</code></a> function from the <code>__builtins__</code> of the
 current globals.  This means that the import is done using whatever import
 hooks are installed in the current environment.</p>
 <p>This function always uses absolute imports.</p>
@@ -340,7 +340,7 @@ with an exception set on failure.</p>
 <p>The module name <em>name</em> is decoded from UTF-8.</p>
 <p>This function does not load or import the module; if the module wasn’t
 already loaded, you will get an empty module object. Use
-<a class="reference internal" href="import.html#c:function:PyImport_ImportModule"><code class="xref c function docutils literal">PyImport_ImportModule</code></a> or one of its variants to import a module.
+<a class="reference internal" href="import.html#c:function:PyImport_ImportModule"><code class="xref c function docutils literal">PyImport_ImportModule()</code></a> or one of its variants to import a module.
 Package structures implied by a dotted name for <em>name</em> are not created if
 not already present.</p>
 <div class="versionadded">
@@ -350,7 +350,7 @@ not already present.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyImport_AddModuleObject"><code class="sig-name">PyObject* PyImport_AddModuleObject(PyObject *name)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="import.html#c:function:PyImport_AddModuleRef"><code class="xref c function docutils literal">PyImport_AddModuleRef</code></a>, but return a <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed
+  <dd><p>Similar to <a class="reference internal" href="import.html#c:function:PyImport_AddModuleRef"><code class="xref c function docutils literal">PyImport_AddModuleRef()</code></a>, but return a <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed
 reference</span></a> and <em>name</em> is a Python <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> object.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -359,7 +359,7 @@ reference</span></a> and <em>name</em> is a Python <a class="reference internal"
 </dl>
 <dl class="c function">
   <dt id="c:function:PyImport_AddModule"><code class="sig-name">PyObject* PyImport_AddModule(const char *name)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="import.html#c:function:PyImport_AddModuleRef"><code class="xref c function docutils literal">PyImport_AddModuleRef</code></a>, but return a <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed
+  <dd><p>Similar to <a class="reference internal" href="import.html#c:function:PyImport_AddModuleRef"><code class="xref c function docutils literal">PyImport_AddModuleRef()</code></a>, but return a <a class="reference internal" href="../glossary.html#term-borrowed-reference"><span class="xref std std-term">borrowed
 reference</span></a>.</p>
 </dd>
 </dl>
@@ -368,10 +368,10 @@ reference</span></a>.</p>
   <dd><span id="index-2"></span>
 <p>Given a module name (possibly of the form <code>package.module</code>) and a code object
 read from a Python bytecode file or obtained from the built-in function
-<a class="reference internal" href="../library/functions.html#py:function:compile"><code class="xref py function docutils literal">compile</code></a>, load the module.  Return a new reference to the module object,
+<a class="reference internal" href="../library/functions.html#py:function:compile"><code class="xref py function docutils literal">compile()</code></a>, load the module.  Return a new reference to the module object,
 or <code>NULL</code> with an exception set if an error occurred.  <em>name</em>
 is removed from <a class="reference internal" href="../library/sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a> in error cases, even if <em>name</em> was already
-in <a class="reference internal" href="../library/sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a> on entry to <a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModule"><code class="xref c function docutils literal">PyImport_ExecCodeModule</code></a>.  Leaving
+in <a class="reference internal" href="../library/sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a> on entry to <a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModule"><code class="xref c function docutils literal">PyImport_ExecCodeModule()</code></a>.  Leaving
 incompletely initialized modules in <a class="reference internal" href="../library/sys.html#py:data:sys.modules"><code class="xref py data docutils literal">sys.modules</code></a> is dangerous, as imports of
 such modules have no way to know that the module object is an unknown (and
 probably damaged with respect to the module author’s intents) state.</p>
@@ -383,11 +383,11 @@ of <a class="reference internal" href="../library/importlib.html#py:class:import
 object’s <a class="reference internal" href="../reference/datamodel.html#py:attribute:codeobject.co_filename"><code class="xref py attribute docutils literal">co_filename</code></a>.  If applicable,
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__cached__"><code class="xref py attribute docutils literal">__cached__</code></a> will also be set.</p>
 <p>This function will reload the module if it was already imported.  See
-<a class="reference internal" href="import.html#c:function:PyImport_ReloadModule"><code class="xref c function docutils literal">PyImport_ReloadModule</code></a> for the intended way to reload a module.</p>
+<a class="reference internal" href="import.html#c:function:PyImport_ReloadModule"><code class="xref c function docutils literal">PyImport_ReloadModule()</code></a> for the intended way to reload a module.</p>
 <p>If <em>name</em> points to a dotted name of the form <code>package.module</code>, any package
 structures not already created will still not be created.</p>
-<p>See also <a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModuleEx"><code class="xref c function docutils literal">PyImport_ExecCodeModuleEx</code></a> and
-<a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModuleWithPathnames"><code class="xref c function docutils literal">PyImport_ExecCodeModuleWithPathnames</code></a>.</p>
+<p>See also <a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModuleEx"><code class="xref c function docutils literal">PyImport_ExecCodeModuleEx()</code></a> and
+<a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModuleWithPathnames"><code class="xref c function docutils literal">PyImport_ExecCodeModuleWithPathnames()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.12:</span></p>
 <p>The setting of <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__cached__"><code class="xref py attribute docutils literal">__cached__</code></a> and <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__loader__"><code class="xref py attribute docutils literal">__loader__</code></a>
@@ -398,14 +398,14 @@ alternatives.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyImport_ExecCodeModuleEx"><code class="sig-name">PyObject* PyImport_ExecCodeModuleEx(const char *name, PyObject *co, const char *pathname)</code></dt>
-  <dd><p>Like <a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModule"><code class="xref c function docutils literal">PyImport_ExecCodeModule</code></a>, but the <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a>
+  <dd><p>Like <a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModule"><code class="xref c function docutils literal">PyImport_ExecCodeModule()</code></a>, but the <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__file__"><code class="xref py attribute docutils literal">__file__</code></a>
 attribute of the module object is set to <em>pathname</em> if it is non-<code>NULL</code>.</p>
-<p>See also <a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModuleWithPathnames"><code class="xref c function docutils literal">PyImport_ExecCodeModuleWithPathnames</code></a>.</p>
+<p>See also <a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModuleWithPathnames"><code class="xref c function docutils literal">PyImport_ExecCodeModuleWithPathnames()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyImport_ExecCodeModuleObject"><code class="sig-name">PyObject* PyImport_ExecCodeModuleObject(PyObject *name, PyObject *co, PyObject *pathname, PyObject *cpathname)</code></dt>
-  <dd><p>Like <a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModuleEx"><code class="xref c function docutils literal">PyImport_ExecCodeModuleEx</code></a>, but the <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__cached__"><code class="xref py attribute docutils literal">__cached__</code></a>
+  <dd><p>Like <a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModuleEx"><code class="xref c function docutils literal">PyImport_ExecCodeModuleEx()</code></a>, but the <a class="reference internal" href="../reference/datamodel.html#py:attribute:module.__cached__"><code class="xref py attribute docutils literal">__cached__</code></a>
 attribute of the module object is set to <em>cpathname</em> if it is
 non-<code>NULL</code>.  Of the three functions, this is the preferred one to use.</p>
 <div class="versionadded">
@@ -420,7 +420,7 @@ non-<code>NULL</code>.  Of the three functions, this is the preferred one to use
 </dl>
 <dl class="c function">
   <dt id="c:function:PyImport_ExecCodeModuleWithPathnames"><code class="sig-name">PyObject* PyImport_ExecCodeModuleWithPathnames(const char *name, PyObject *co, const char *pathname, const char *cpathname)</code></dt>
-  <dd><p>Like <a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModuleObject"><code class="xref c function docutils literal">PyImport_ExecCodeModuleObject</code></a>, but <em>name</em>, <em>pathname</em> and
+  <dd><p>Like <a class="reference internal" href="import.html#c:function:PyImport_ExecCodeModuleObject"><code class="xref c function docutils literal">PyImport_ExecCodeModuleObject()</code></a>, but <em>name</em>, <em>pathname</em> and
 <em>cpathname</em> are UTF-8 encoded strings. Attempts are also made to figure out
 what the value for <em>pathname</em> should be from <em>cpathname</em> if the former is
 set to <code>NULL</code>.</p>
@@ -429,7 +429,7 @@ set to <code>NULL</code>.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
-<p>Uses <code class="xref py function docutils literal">imp.source_from_cache</code> in calculating the source path if
+<p>Uses <code class="xref py function docutils literal">imp.source_from_cache()</code> in calculating the source path if
 only the bytecode path is provided.</p>
 </div>
 <div class="versionchanged">
@@ -491,7 +491,7 @@ Return a new reference to the finder object.</p>
   <dd><p>Load a frozen module named <em>name</em>.  Return <code>1</code> for success, <code>0</code> if the
 module is not found, and <code>-1</code> with an exception set if the initialization
 failed.  To access the imported module on a successful load, use
-<a class="reference internal" href="import.html#c:function:PyImport_ImportModule"><code class="xref c function docutils literal">PyImport_ImportModule</code></a>.  (Note the misnomer — this function would
+<a class="reference internal" href="import.html#c:function:PyImport_ImportModule"><code class="xref c function docutils literal">PyImport_ImportModule()</code></a>.  (Note the misnomer — this function would
 reload the module if it was already imported.)</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.3:</span></p>
@@ -504,7 +504,7 @@ reload the module if it was already imported.)</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyImport_ImportFrozenModule"><code class="sig-name">int PyImport_ImportFrozenModule(const char *name)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="import.html#c:function:PyImport_ImportFrozenModuleObject"><code class="xref c function docutils literal">PyImport_ImportFrozenModuleObject</code></a>, but the name is a
+  <dd><p>Similar to <a class="reference internal" href="import.html#c:function:PyImport_ImportFrozenModuleObject"><code class="xref c function docutils literal">PyImport_ImportFrozenModuleObject()</code></a>, but the name is a
 UTF-8 encoded string instead of a Unicode object.</p>
 </dd>
 </dl>
@@ -540,11 +540,11 @@ tricks with this to provide a dynamically created collection of frozen modules.<
 <dl class="c function">
   <dt id="c:function:PyImport_AppendInittab"><code class="sig-name">int PyImport_AppendInittab(const char *name, PyObject* (*initfunc)(void))</code></dt>
   <dd><p>Add a single module to the existing table of built-in modules.  This is a
-convenience wrapper around <a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab</code></a>, returning <code>-1</code> if
+convenience wrapper around <a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab()</code></a>, returning <code>-1</code> if
 the table could not be extended.  The new module can be imported by the name
 <em>name</em>, and uses the function <em>initfunc</em> as the initialization function called
 on the first attempted import.  This should be called before
-<a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.</p>
+<a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>.</p>
 </dd>
 </dl>
 <dl class="c struct">
@@ -552,7 +552,7 @@ on the first attempted import.  This should be called before
   <dd><p>Structure describing a single entry in the list of built-in modules.
 Programs which
 embed Python may use an array of these structures in conjunction with
-<a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab</code></a> to provide additional built-in modules.
+<a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab()</code></a> to provide additional built-in modules.
 The structure consists of two members:</p>
 <dl class="c member">
   <dt id="c:member:_inittab.name"><code class="sig-name">const char *name</code></dt>
@@ -573,16 +573,16 @@ array must end with a sentinel entry which contains <code>NULL</code> for the <a
 field; failure to provide the sentinel value can result in a memory fault.
 Returns <code>0</code> on success or <code>-1</code> if insufficient memory could be allocated to
 extend the internal table.  In the event of failure, no modules are added to the
-internal table.  This must be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize</code></a>.</p>
-<p>If Python is initialized multiple times, <a class="reference internal" href="import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab</code></a> or
-<a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab</code></a> must be called before each Python
+internal table.  This must be called before <a class="reference internal" href="init.html#c:function:Py_Initialize"><code class="xref c function docutils literal">Py_Initialize()</code></a>.</p>
+<p>If Python is initialized multiple times, <a class="reference internal" href="import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab()</code></a> or
+<a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab()</code></a> must be called before each Python
 initialization.</p>
 </dd>
 </dl>
 <dl class="c member">
   <dt id="c:member:PyImport_Inittab"><code class="sig-name">struct _inittab *PyImport_Inittab</code></dt>
   <dd><p>The table of built-in modules used by Python initialization. Do not use this directly;
-use <a class="reference internal" href="import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab</code></a> and <a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab</code></a>
+use <a class="reference internal" href="import.html#c:function:PyImport_AppendInittab"><code class="xref c function docutils literal">PyImport_AppendInittab()</code></a> and <a class="reference internal" href="import.html#c:function:PyImport_ExtendInittab"><code class="xref c function docutils literal">PyImport_ExtendInittab()</code></a>
 instead.</p>
 </dd>
 </dl>
@@ -590,8 +590,8 @@ instead.</p>
   <dt id="c:function:PyImport_ImportModuleAttr"><code class="sig-name">PyObject* PyImport_ImportModuleAttr(PyObject *mod_name, PyObject *attr_name)</code></dt>
   <dd><p>Import the module <em>mod_name</em> and get its attribute <em>attr_name</em>.</p>
 <p>Names must be Python <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> objects.</p>
-<p>Helper function combining <a class="reference internal" href="import.html#c:function:PyImport_Import"><code class="xref c function docutils literal">PyImport_Import</code></a> and
-<a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr</code></a>. For example, it can raise <a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> if
+<p>Helper function combining <a class="reference internal" href="import.html#c:function:PyImport_Import"><code class="xref c function docutils literal">PyImport_Import()</code></a> and
+<a class="reference internal" href="object.html#c:function:PyObject_GetAttr"><code class="xref c function docutils literal">PyObject_GetAttr()</code></a>. For example, it can raise <a class="reference internal" href="../library/exceptions.html#py:exception:ImportError"><code class="xref py exception docutils literal">ImportError</code></a> if
 the module is not found, and <a class="reference internal" href="../library/exceptions.html#py:exception:AttributeError"><code class="xref py exception docutils literal">AttributeError</code></a> if the attribute doesn’t
 exist.</p>
 <div class="versionadded">
@@ -601,7 +601,7 @@ exist.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyImport_ImportModuleAttrString"><code class="sig-name">PyObject* PyImport_ImportModuleAttrString(const char *mod_name, const char *attr_name)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="import.html#c:function:PyImport_ImportModuleAttr"><code class="xref c function docutils literal">PyImport_ImportModuleAttr</code></a>, but names are UTF-8 encoded
+  <dd><p>Similar to <a class="reference internal" href="import.html#c:function:PyImport_ImportModuleAttr"><code class="xref c function docutils literal">PyImport_ImportModuleAttr()</code></a>, but names are UTF-8 encoded
 strings instead of Python <a class="reference internal" href="../library/stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> objects.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>

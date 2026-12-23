@@ -290,37 +290,37 @@ while its contents are maintained by the monitoring API functions described belo
 <dl class="c function">
   <dt id="c:function:PyMonitoring_FirePyThrowEvent"><code class="sig-name">int PyMonitoring_FirePyThrowEvent(PyMonitoringState *state, PyObject *codelike, int32_t offset)</code></dt>
   <dd><p>Fire a <code>PY_THROW</code> event with the current exception (as returned by
-<a class="reference internal" href="exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException</code></a>).</p>
+<a class="reference internal" href="exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException()</code></a>).</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyMonitoring_FireRaiseEvent"><code class="sig-name">int PyMonitoring_FireRaiseEvent(PyMonitoringState *state, PyObject *codelike, int32_t offset)</code></dt>
   <dd><p>Fire a <code>RAISE</code> event with the current exception (as returned by
-<a class="reference internal" href="exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException</code></a>).</p>
+<a class="reference internal" href="exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException()</code></a>).</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyMonitoring_FireCRaiseEvent"><code class="sig-name">int PyMonitoring_FireCRaiseEvent(PyMonitoringState *state, PyObject *codelike, int32_t offset)</code></dt>
   <dd><p>Fire a <code>C_RAISE</code> event with the current exception (as returned by
-<a class="reference internal" href="exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException</code></a>).</p>
+<a class="reference internal" href="exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException()</code></a>).</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyMonitoring_FireReraiseEvent"><code class="sig-name">int PyMonitoring_FireReraiseEvent(PyMonitoringState *state, PyObject *codelike, int32_t offset)</code></dt>
   <dd><p>Fire a <code>RERAISE</code> event with the current exception (as returned by
-<a class="reference internal" href="exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException</code></a>).</p>
+<a class="reference internal" href="exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException()</code></a>).</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyMonitoring_FireExceptionHandledEvent"><code class="sig-name">int PyMonitoring_FireExceptionHandledEvent(PyMonitoringState *state, PyObject *codelike, int32_t offset)</code></dt>
   <dd><p>Fire an <code>EXCEPTION_HANDLED</code> event with the current exception (as returned by
-<a class="reference internal" href="exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException</code></a>).</p>
+<a class="reference internal" href="exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException()</code></a>).</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyMonitoring_FirePyUnwindEvent"><code class="sig-name">int PyMonitoring_FirePyUnwindEvent(PyMonitoringState *state, PyObject *codelike, int32_t offset)</code></dt>
   <dd><p>Fire a <code>PY_UNWIND</code> event with the current exception (as returned by
-<a class="reference internal" href="exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException</code></a>).</p>
+<a class="reference internal" href="exceptions.html#c:function:PyErr_GetRaisedException"><code class="xref c function docutils literal">PyErr_GetRaisedException()</code></a>).</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -340,16 +340,16 @@ event is the value <code>PY_MONITORING_EVENT_PY_START</code>, which is numerical
 to the base-2 logarithm of <code>sys.monitoring.events.PY_START</code>.
 <code>state_array</code> is an array with a monitoring state entry for each event in
 <code>event_types</code>, it is allocated by the user but populated by
-<code class="xref c function docutils literal">PyMonitoring_EnterScope</code> with information about the activation state of
+<code class="xref c function docutils literal">PyMonitoring_EnterScope()</code> with information about the activation state of
 the event. The size of <code>event_types</code> (and hence also of <code>state_array</code>)
 is given in <code>length</code>.</p>
 <p>The <code>version</code> argument is a pointer to a value which should be allocated
 by the user together with <code>state_array</code> and initialized to 0,
-and then set only by <code class="xref c function docutils literal">PyMonitoring_EnterScope</code> itself. It allows this
+and then set only by <code class="xref c function docutils literal">PyMonitoring_EnterScope()</code> itself. It allows this
 function to determine whether event states have changed since the previous call,
 and to return quickly if they have not.</p>
 <p>The scopes referred to here are lexical scopes: a function, class or method.
-<code class="xref c function docutils literal">PyMonitoring_EnterScope</code> should be called whenever the lexical scope is
+<code class="xref c function docutils literal">PyMonitoring_EnterScope()</code> should be called whenever the lexical scope is
 entered. Scopes can be reentered, reusing the same <em>state_array</em> and <em>version</em>,
 in situations like when emulating a recursive Python function. When a code-like’s
 execution is paused, such as when emulating a generator, the scope needs to
@@ -533,7 +533,7 @@ be exited and re-entered.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyMonitoring_ExitScope"><code class="sig-name">int PyMonitoring_ExitScope(void)</code></dt>
-  <dd><p>Exit the last scope that was entered with <code class="xref c function docutils literal">PyMonitoring_EnterScope</code>.</p>
+  <dd><p>Exit the last scope that was entered with <code class="xref c function docutils literal">PyMonitoring_EnterScope()</code>.</p>
 </dd>
 </dl>
 <dl class="c function">

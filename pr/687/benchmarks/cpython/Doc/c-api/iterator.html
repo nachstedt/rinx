@@ -335,14 +335,14 @@
       
       <h1 id="iterator-objects">Iterator Objects</h1>
 <p>Python provides two general-purpose iterator objects.  The first, a sequence
-iterator, works with an arbitrary sequence supporting the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a>
+iterator, works with an arbitrary sequence supporting the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__()</code></a>
 method.  The second works with a callable object and a sentinel value, calling
 the callable for each item in the sequence, and ending the iteration when the
 sentinel value is returned.</p>
 <dl class="c member">
   <dt id="c:member:PySeqIter_Type"><code class="sig-name">PyTypeObject PySeqIter_Type</code></dt>
-  <dd><p>Type object for iterator objects returned by <a class="reference internal" href="iterator.html#c:function:PySeqIter_New"><code class="xref c function docutils literal">PySeqIter_New</code></a> and the
-one-argument form of the <a class="reference internal" href="../library/functions.html#py:function:iter"><code class="xref py function docutils literal">iter</code></a> built-in function for built-in sequence
+  <dd><p>Type object for iterator objects returned by <a class="reference internal" href="iterator.html#c:function:PySeqIter_New"><code class="xref c function docutils literal">PySeqIter_New()</code></a> and the
+one-argument form of the <a class="reference internal" href="../library/functions.html#py:function:iter"><code class="xref py function docutils literal">iter()</code></a> built-in function for built-in sequence
 types.</p>
 </dd>
 </dl>
@@ -361,8 +361,8 @@ operation.</p>
 </dl>
 <dl class="c member">
   <dt id="c:member:PyCallIter_Type"><code class="sig-name">PyTypeObject PyCallIter_Type</code></dt>
-  <dd><p>Type object for iterator objects returned by <a class="reference internal" href="iterator.html#c:function:PyCallIter_New"><code class="xref c function docutils literal">PyCallIter_New</code></a> and the
-two-argument form of the <a class="reference internal" href="../library/functions.html#py:function:iter"><code class="xref py function docutils literal">iter</code></a> built-in function.</p>
+  <dd><p>Type object for iterator objects returned by <a class="reference internal" href="iterator.html#c:function:PyCallIter_New"><code class="xref c function docutils literal">PyCallIter_New()</code></a> and the
+two-argument form of the <a class="reference internal" href="../library/functions.html#py:function:iter"><code class="xref py function docutils literal">iter()</code></a> built-in function.</p>
 </dd>
 </dl>
 <dl class="c function">
@@ -512,7 +512,7 @@ provide no additional functions. They are here for completeness.</p>
   <dt id="c:member:PyODictIter_Type"><code class="sig-name">PyTypeObject PyODictIter_Type</code></dt>
   <dd><p>Type objects for iterators of various built-in objects.</p>
 <p>Do not create instances of these directly; prefer calling
-<a class="reference internal" href="object.html#c:function:PyObject_GetIter"><code class="xref c function docutils literal">PyObject_GetIter</code></a> instead.</p>
+<a class="reference internal" href="object.html#c:function:PyObject_GetIter"><code class="xref c function docutils literal">PyObject_GetIter()</code></a> instead.</p>
 <p>Note that there is no guarantee that a given built-in type uses a given iterator
 type. For example, iterating over <a class="reference internal" href="../library/stdtypes.html#py:class:range"><code class="xref py class docutils literal">range</code></a> will use one of two iterator
 types depending on the size of the range. Other types may start using a

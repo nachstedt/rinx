@@ -579,14 +579,14 @@ are reported immediately.  Can be used for debugging. (X11 only)</p>
 instead of it being created as an independent toplevel window. <em>id</em> must
 be specified in the same way as the value for the -use option for
 toplevel widgets (that is, it has a form like that returned by
-<a href="#" class="broken-link"><code class="xref py method docutils literal">winfo_id</code></a>).</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">winfo_id()</code></a>).</p>
 <p>Note that on some platforms this will only work correctly if <em>id</em> refers
 to a Tk frame or toplevel that has its -container option enabled.</p>
 </dd>
 </dl>
 <p><a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a> reads and interprets profile files, named
 :file:`.{className}.tcl` and :file:`.{baseName}.tcl`, into the Tcl
-interpreter and calls <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec</code></a> on the contents of
+interpreter and calls <a class="reference internal" href="functions.html#py:function:exec"><code class="xref py function docutils literal">exec()</code></a> on the contents of
 :file:`.{className}.py` and :file:`.{baseName}.py`.  The path for the
 profile files is the :envvar:`HOME` environment variable or, if that
 isn’t defined, then <a class="reference internal" href="os.html#py:data:os.curdir"><code class="xref py data docutils literal">os.curdir</code></a>.</p>
@@ -603,7 +603,7 @@ attribute.</p>
   <dd><p>The widget object that contains this widget.  For <a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a>, the
 <em>master</em> is <a class="reference internal" href="constants.html#py:data:None"><code class="xref py data docutils literal">None</code></a> because it is the main window.  The terms
 <em>master</em> and <em>parent</em> are similar and sometimes used interchangeably
-as argument names; however, calling <a href="#" class="broken-link"><code class="xref py method docutils literal">winfo_parent</code></a> returns a
+as argument names; however, calling <a href="#" class="broken-link"><code class="xref py method docutils literal">winfo_parent()</code></a> returns a
 string of the widget name whereas <a class="reference internal" href="tkinter.html#py:attribute:tkinter.Tk.master"><code class="xref py attribute docutils literal">master</code></a> returns the object.
 <em>parent</em>/<em>child</em> reflects the tree-like relationship while
 <em>master</em>/<em>slave</em> reflects the container structure.</p>
@@ -620,13 +620,13 @@ values.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:tkinter.Tcl"><code class="sig-name">Tcl(screenName=None, baseName=None, className='Tk', useTk=False)</code></dt>
-  <dd><p>The <a class="reference internal" href="tkinter.html#py:function:tkinter.Tcl"><code class="xref py function docutils literal">Tcl</code></a> function is a factory function which creates an object much like
+  <dd><p>The <a class="reference internal" href="tkinter.html#py:function:tkinter.Tcl"><code class="xref py function docutils literal">Tcl()</code></a> function is a factory function which creates an object much like
 that created by the <a class="reference internal" href="tkinter.html#py:class:tkinter.Tk"><code class="xref py class docutils literal">Tk</code></a> class, except that it does not initialize the Tk
 subsystem.  This is most often useful when driving the Tcl interpreter in an
 environment where one doesn’t want to create extraneous toplevel windows, or
 where one cannot (such as Unix/Linux systems without an X server).  An object
-created by the <a class="reference internal" href="tkinter.html#py:function:tkinter.Tcl"><code class="xref py function docutils literal">Tcl</code></a> object can have a Toplevel window created (and the Tk
-subsystem initialized) by calling its <a href="#" class="broken-link"><code class="xref py method docutils literal">loadtk</code></a> method.</p>
+created by the <a class="reference internal" href="tkinter.html#py:function:tkinter.Tcl"><code class="xref py function docutils literal">Tcl()</code></a> object can have a Toplevel window created (and the Tk
+subsystem initialized) by calling its <a href="#" class="broken-link"><code class="xref py method docutils literal">loadtk()</code></a> method.</p>
 </dd>
 </dl>
 <p>The modules that provide Tk support include:</p>
@@ -721,11 +721,11 @@ window of the application.</p>
 a label and a button we’ll create next. The frame is fit inside the root
 window.</p>
 <p>The next line creates a label widget holding a static text string. The
-<a href="#" class="broken-link"><code class="xref py method docutils literal">grid</code></a> method is used to specify the relative layout (position) of the
+<a href="#" class="broken-link"><code class="xref py method docutils literal">grid()</code></a> method is used to specify the relative layout (position) of the
 label within its containing frame widget, similar to how tables in HTML work.</p>
 <p>A button widget is then created, and placed to the right of the label. When
-pressed, it will call the <a href="#" class="broken-link"><code class="xref py method docutils literal">destroy</code></a> method of the root window.</p>
-<p>Finally, the <a href="#" class="broken-link"><code class="xref py method docutils literal">mainloop</code></a> method puts everything on the display, and
+pressed, it will call the <a href="#" class="broken-link"><code class="xref py method docutils literal">destroy()</code></a> method of the root window.</p>
+<p>Finally, the <a href="#" class="broken-link"><code class="xref py method docutils literal">mainloop()</code></a> method puts everything on the display, and
 responds to user input until the program terminates.</p>
 <h3 id="important-tk-concepts">Important Tk Concepts</h3>
 <p>Even this simple program illustrates the following key Tk concepts:</p>
@@ -809,12 +809,12 @@ documentation, make sure it corresponds to the Python and Tcl/Tk versions
 installed on your system.</p>
 <p>When searching for how to use an API, it helps to know the exact name of the
 class, option, or method that you’re using. Introspection, either in an
-interactive Python shell or with <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print</code></a>, can help you identify what
+interactive Python shell or with <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print()</code></a>, can help you identify what
 you need.</p>
 <p>To find out what configuration options are available on any widget, call its
-<a href="#" class="broken-link"><code class="xref py method docutils literal">configure</code></a> method, which returns a dictionary containing a variety of
+<a href="#" class="broken-link"><code class="xref py method docutils literal">configure()</code></a> method, which returns a dictionary containing a variety of
 information about each object, including its default and current values. Use
-<a href="#" class="broken-link"><code class="xref py method docutils literal">keys</code></a> to get just the names of each option.</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">keys()</code></a> to get just the names of each option.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">btn</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ttk</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Button</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">frm</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-language hl-python">...</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">btn</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">configure</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">keys</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -825,7 +825,7 @@ do that.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">set</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">btn</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">configure</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">keys</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">set</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">frm</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">configure</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">keys</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Similarly, you can find the available methods for a widget object using the
-standard <a class="reference internal" href="functions.html#py:function:dir"><code class="xref py function docutils literal">dir</code></a> function. If you try it, you’ll see there are over 200
+standard <a class="reference internal" href="functions.html#py:function:dir"><code class="xref py function docutils literal">dir()</code></a> function. If you try it, you’ll see there are over 200
 common widget methods, so again identifying those specific to a widget class
 is helpful.</p>
 <div class="highlight hl-code"><pre>
@@ -852,7 +852,7 @@ name of a method to call).</p>
 <span class="hl-source hl-python">.<span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">frm</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">lbl</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">configure</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">-</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">text</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Goodbye<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span></pre></div>
 <p>In the official Tcl/Tk reference documentation, you’ll find most operations
 that look like method calls on the man page for a specific widget (e.g.,
-you’ll find the <a href="#" class="broken-link"><code class="xref py method docutils literal">invoke</code></a> method on the
+you’ll find the <a href="#" class="broken-link"><code class="xref py method docutils literal">invoke()</code></a> method on the
 <a href="https://www.tcl.tk/man/tcl8.6/TkCmd/ttk_button.htm">ttk::button</a>
 man page), while functions that take a widget as a parameter often have
 their own man page (e.g.,
@@ -862,7 +862,7 @@ their own man page (e.g.,
 <a href="https://www.tcl.tk/man/tcl8.6/TkCmd/ttk_widget.htm">ttk::widget</a> man
 pages, while others are found in the man page for a specific widget class.</p>
 <p>You’ll also find that many Tkinter methods have compound names, e.g.,
-<a href="#" class="broken-link"><code class="xref py function docutils literal">winfo_x</code></a>, <a href="#" class="broken-link"><code class="xref py function docutils literal">winfo_height</code></a>, <a href="#" class="broken-link"><code class="xref py function docutils literal">winfo_viewable</code></a>. You’d find
+<a href="#" class="broken-link"><code class="xref py function docutils literal">winfo_x()</code></a>, <a href="#" class="broken-link"><code class="xref py function docutils literal">winfo_height()</code></a>, <a href="#" class="broken-link"><code class="xref py function docutils literal">winfo_viewable()</code></a>. You’d find
 documentation for all of these in the
 <a href="https://www.tcl.tk/man/tcl8.6/TkCmd/winfo.htm">winfo</a> man page.</p>
 <div class="admonition note">
@@ -888,7 +888,7 @@ from a thread other than the one that created the <a href="#" class="broken-link
 is posted to the interpreter’s event queue, and when executed, the result is
 returned to the calling Python thread.</p>
 <p>Tcl/Tk applications are normally event-driven, meaning that after initialization,
-the interpreter runs an event loop (i.e. <a href="#" class="broken-link"><code class="xref py function docutils literal">Tk.mainloop</code></a>) and responds to events.
+the interpreter runs an event loop (i.e. <a href="#" class="broken-link"><code class="xref py function docutils literal">Tk.mainloop()</code></a>) and responds to events.
 Because it is single-threaded, event handlers must respond quickly, otherwise they
 will block other events from being processed. To avoid this, any long-running
 computations should not run in an event handler, but are either broken into smaller
@@ -952,8 +952,8 @@ document.  Some options don’t apply to some kinds of widgets. Whether a given
 widget responds to a particular option depends on the class of the widget;
 buttons have a <code>command</code> option, labels do not.</p>
 <p>The options supported by a given widget are listed in that widget’s man page, or
-can be queried at runtime by calling the <a href="#" class="broken-link"><code class="xref py method docutils literal">config</code></a> method without
-arguments, or by calling the <a href="#" class="broken-link"><code class="xref py method docutils literal">keys</code></a> method on that widget.  The return
+can be queried at runtime by calling the <a href="#" class="broken-link"><code class="xref py method docutils literal">config()</code></a> method without
+arguments, or by calling the <a href="#" class="broken-link"><code class="xref py method docutils literal">keys()</code></a> method on that widget.  The return
 value of these calls is a dictionary whose key is the name of the option as a
 string (for example, <code>'relief'</code>) and whose values are 5-tuples.</p>
 <p>Some options, like <code>bg</code> are synonyms for common options with long names
@@ -1040,13 +1040,12 @@ changes to the configuration, once it is packed.</p>
 with a geometry manager.  It’s a common early mistake to leave out the geometry
 specification, and then be surprised when the widget is created but nothing
 appears.  A widget will appear only after it has had, for example, the packer’s
-<a href="#" class="broken-link"><code class="xref py method docutils literal">pack</code></a> method applied to it.</p>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">pack()</code></a> method applied to it.</p>
 <p>The pack() method can be called with keyword-option/value pairs that control
 where the widget is to appear within its container, and how it is to behave when
 the main application window is resized.  Here are some examples:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fred</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pack</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>                     <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> defaults to side = &quot;top&quot;
-</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fred</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pack</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>                     <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> defaults to side = &quot;top&quot;</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fred</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pack</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">side</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">left<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fred</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pack</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">expand</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="packer-options">Packer Options</h3>
@@ -1086,7 +1085,7 @@ defined in <a class="reference internal" href="tkinter.html#py:module:tkinter" t
 <p>There are many useful subclasses of Variable already defined:
 <a href="#" class="broken-link"><code class="xref py class docutils literal">StringVar</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">IntVar</code></a>, <a href="#" class="broken-link"><code class="xref py class docutils literal">DoubleVar</code></a>, and
 <a href="#" class="broken-link"><code class="xref py class docutils literal">BooleanVar</code></a>.  To read the current value of such a variable, call the
-<a href="#" class="broken-link"><code class="xref py method docutils literal">get</code></a> method on it, and to change its value you call the <code class="xref py method docutils literal">set</code>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">get()</code></a> method on it, and to change its value you call the <code class="xref py method docutils literal">set()</code>
 method.  If you follow this protocol, the widget will always track the value of
 the variable, with no further intervention on your part.</p>
 <p>For example:</p>
@@ -1101,20 +1100,15 @@ the variable, with no further intervention on your part.</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">entrythingy</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tk</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Entry</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">entrythingy</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pack</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create the application variable.
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create the application variable.</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">contents</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">tk</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">StringVar</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Set it to some value.
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Set it to some value.</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">contents</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">set</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">this is a variable<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Tell the entry widget to watch this variable.
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Tell the entry widget to watch this variable.</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">entrythingy</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">textvariable<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">contents</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Define a callback for when the user hits return.
-</span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> It prints the current value of the variable.
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Define a callback for when the user hits return.</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> It prints the current value of the variable.</span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">entrythingy</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">bind</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">&lt;Key-Return&gt;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">                             <span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">print_contents</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
@@ -1136,7 +1130,7 @@ directly.</p>
 <p>To get at the toplevel window that contains a given widget, you can often just
 refer to the widget’s master.  Of course if the widget has been packed inside of
 a frame, the master won’t represent a toplevel window.  To get at the toplevel
-window that contains an arbitrary widget, you can call the <a href="#" class="broken-link"><code class="xref py method docutils literal">_root</code></a> method.
+window that contains an arbitrary widget, you can call the <a href="#" class="broken-link"><code class="xref py method docutils literal">_root()</code></a> method.
 This method begins with an underscore to denote the fact that this function is
 part of the implementation, and not an interface to Tk functionality.</p>
 <p>Here are some examples of typical usage:</p>
@@ -1148,21 +1142,16 @@ part of the implementation, and not an interface to Tk functionality.</p>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">super</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-magic hl-python">__init__</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">master</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-language hl-python">self</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pack</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> create the application
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> create the application</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myapp</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">App</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> here are method calls to the window manager class
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span>
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span></span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> here are method calls to the window manager class</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myapp</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">master</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">title</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">My Do-Nothing Application<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myapp</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">master</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">maxsize</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1000</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">400</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> start the program
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> start the program</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">myapp</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">mainloop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <h3 id="tk-option-data-types">Tk Option Data Types</h3>
 <span id="index-2"></span>
@@ -1229,7 +1218,7 @@ distance (see above).  For example: <code>"2 3 4 5"</code> and <code>"3i 2i 4.5i
 <code>"raised"</code>, <code>"sunken"</code>, <code>"flat"</code>, <code>"groove"</code>, and <code>"ridge"</code>.</p>
 </dd>
 <dt>scrollcommand</dt>
-<dd><p>This is almost always the <code class="xref py method docutils literal">set</code> method of some scrollbar widget, but can
+<dd><p>This is almost always the <code class="xref py method docutils literal">set()</code> method of some scrollbar widget, but can
 be any widget method that takes a single argument.</p>
 </dd>
 <dt>wrap</dt>
@@ -1423,13 +1412,13 @@ is supported starting with Tk 8.6.</p>
 option (other options are available as well).</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Added the <code class="xref py class docutils literal">PhotoImage</code> method <code class="xref py method docutils literal">copy_replace</code> to copy a region
+<p>Added the <code class="xref py class docutils literal">PhotoImage</code> method <code class="xref py method docutils literal">copy_replace()</code> to copy a region
 from one image to other image, possibly with pixel zooming and/or
 subsampling.
-Add <em>from_coords</em> parameter to <code class="xref py class docutils literal">PhotoImage</code> methods <code class="xref py method docutils literal">copy</code>,
-<code class="xref py method docutils literal">zoom</code> and <code class="xref py method docutils literal">subsample</code>.
+Add <em>from_coords</em> parameter to <code class="xref py class docutils literal">PhotoImage</code> methods <code class="xref py method docutils literal">copy()</code>,
+<code class="xref py method docutils literal">zoom()</code> and <code class="xref py method docutils literal">subsample()</code>.
 Add <em>zoom</em> and <em>subsample</em> parameters to <code class="xref py class docutils literal">PhotoImage</code> method
-<code class="xref py method docutils literal">copy</code>.</p>
+<code class="xref py method docutils literal">copy()</code>.</p>
 </div>
 <p>The image object can then be used wherever an <code>image</code> option is supported by
 some widget (e.g. labels, buttons, menus). In these cases, Tk will not keep a
@@ -1456,15 +1445,15 @@ Only one handler may be registered per file descriptor. Example code:</p>
 <p>This feature is not available on Windows.</p>
 <p>Since you don’t know how many bytes are available for reading, you may not
 want to use the <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a> or <a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">TextIOBase</code></a>
-<a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read</code></a> or <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline</code></a> methods,
+<a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read()</code></a> or <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline()</code></a> methods,
 since these will insist on reading a predefined number of bytes.
-For sockets, the <a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">recv</code></a> or
-<a class="reference internal" href="socket.html#py:method:socket.socket.recvfrom"><code class="xref py method docutils literal">recvfrom</code></a> methods will work fine; for other files,
+For sockets, the <a class="reference internal" href="socket.html#py:method:socket.socket.recv"><code class="xref py method docutils literal">recv()</code></a> or
+<a class="reference internal" href="socket.html#py:method:socket.socket.recvfrom"><code class="xref py method docutils literal">recvfrom()</code></a> methods will work fine; for other files,
 use raw reads or <code>os.read(file.fileno(), maxbytecount)</code>.</p>
 <dl class="py method">
   <dt id="py:method:_tkinter.Widget.tk.createfilehandler"><code class="sig-name">Widget.tk.createfilehandler(file, mask, func)</code></dt>
   <dd><p>Registers the file handler callback function <em>func</em>. The <em>file</em> argument
-may either be an object with a <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> method (such as
+may either be an object with a <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno()</code></a> method (such as
 a file or socket object), or an integer file descriptor. The <em>mask</em>
 argument is an ORed combination of any of the three constants below.
 The callback is called as follows:</p>

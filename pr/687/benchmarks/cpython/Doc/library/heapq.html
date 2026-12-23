@@ -171,7 +171,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="reprlib.html">reprlib — Alternate repr implementation</a>
+            <a href="reprlib.html">reprlib — Alternate repr() implementation</a>
             
           </li>
         
@@ -459,13 +459,13 @@ favors min-heaps as they better correspond to Python <a class="reference interna
 <p>These two aspects make it possible to view the heap as a regular Python list
 without surprises: <code>heap[0]</code> is the smallest item, and <code>heap.sort()</code>
 maintains the heap invariant!</p>
-<p>Like <a class="reference internal" href="stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort</code></a>, this implementation uses only the <code>&lt;</code> operator
+<p>Like <a class="reference internal" href="stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort()</code></a>, this implementation uses only the <code>&lt;</code> operator
 for comparisons, for both min-heaps and max-heaps.</p>
 <p>In the API below, and in this documentation, the unqualified term <em>heap</em>
 generally refers to a min-heap.
 The API for max-heaps is named using a <code>_max</code>  suffix.</p>
 <p>To create a heap, use a list initialized as <code>[]</code>, or transform an existing list
-into a min-heap or max-heap using the <a class="reference internal" href="heapq.html#py:function:heapq.heapify"><code class="xref py function docutils literal">heapify</code></a> or <a class="reference internal" href="heapq.html#py:function:heapq.heapify_max"><code class="xref py function docutils literal">heapify_max</code></a>
+into a min-heap or max-heap using the <a class="reference internal" href="heapq.html#py:function:heapq.heapify"><code class="xref py function docutils literal">heapify()</code></a> or <a class="reference internal" href="heapq.html#py:function:heapq.heapify_max"><code class="xref py function docutils literal">heapify_max()</code></a>
 functions, respectively.</p>
 <p>The following functions are provided for min-heaps:</p>
 <dl class="py function">
@@ -488,20 +488,20 @@ smallest item without popping it, use <code>heap[0]</code>.</p>
 <dl class="py function">
   <dt id="py:function:heapq.heappushpop"><code class="sig-name">heappushpop(heap, item)</code></dt>
   <dd><p>Push <em>item</em> on the heap, then pop and return the smallest item from the
-<em>heap</em>.  The combined action runs more efficiently than <a class="reference internal" href="heapq.html#py:function:heapq.heappush"><code class="xref py function docutils literal">heappush</code></a>
-followed by a separate call to <a class="reference internal" href="heapq.html#py:function:heapq.heappop"><code class="xref py function docutils literal">heappop</code></a>.</p>
+<em>heap</em>.  The combined action runs more efficiently than <a class="reference internal" href="heapq.html#py:function:heapq.heappush"><code class="xref py function docutils literal">heappush()</code></a>
+followed by a separate call to <a class="reference internal" href="heapq.html#py:function:heapq.heappop"><code class="xref py function docutils literal">heappop()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:heapq.heapreplace"><code class="sig-name">heapreplace(heap, item)</code></dt>
   <dd><p>Pop and return the smallest item from the <em>heap</em>, and also push the new <em>item</em>.
 The heap size doesn’t change. If the heap is empty, <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> is raised.</p>
-<p>This one step operation is more efficient than a <a class="reference internal" href="heapq.html#py:function:heapq.heappop"><code class="xref py function docutils literal">heappop</code></a> followed by
-<a class="reference internal" href="heapq.html#py:function:heapq.heappush"><code class="xref py function docutils literal">heappush</code></a> and can be more appropriate when using a fixed-size heap.
+<p>This one step operation is more efficient than a <a class="reference internal" href="heapq.html#py:function:heapq.heappop"><code class="xref py function docutils literal">heappop()</code></a> followed by
+<a class="reference internal" href="heapq.html#py:function:heapq.heappush"><code class="xref py function docutils literal">heappush()</code></a> and can be more appropriate when using a fixed-size heap.
 The pop/push combination always returns an element from the heap and replaces
 it with <em>item</em>.</p>
 <p>The value returned may be larger than the <em>item</em> added.  If that isn’t
-desired, consider using <a class="reference internal" href="heapq.html#py:function:heapq.heappushpop"><code class="xref py function docutils literal">heappushpop</code></a> instead.  Its push/pop
+desired, consider using <a class="reference internal" href="heapq.html#py:function:heapq.heappushpop"><code class="xref py function docutils literal">heappushpop()</code></a> instead.  Its push/pop
 combination returns the smaller of the two values, leaving the larger value
 on the heap.</p>
 </dd>
@@ -538,8 +538,8 @@ To access the largest item without popping it, use <code>maxheap[0]</code>.</p>
   <dt id="py:function:heapq.heappushpop_max"><code class="sig-name">heappushpop_max(heap, item)</code></dt>
   <dd><p>Push <em>item</em> on the max-heap <em>heap</em>, then pop and return the largest item
 from <em>heap</em>.
-The combined action runs more efficiently than <a class="reference internal" href="heapq.html#py:function:heapq.heappush_max"><code class="xref py function docutils literal">heappush_max</code></a>
-followed by a separate call to <a class="reference internal" href="heapq.html#py:function:heapq.heappop_max"><code class="xref py function docutils literal">heappop_max</code></a>.</p>
+The combined action runs more efficiently than <a class="reference internal" href="heapq.html#py:function:heapq.heappush_max"><code class="xref py function docutils literal">heappush_max()</code></a>
+followed by a separate call to <a class="reference internal" href="heapq.html#py:function:heapq.heappop_max"><code class="xref py function docutils literal">heappop_max()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
@@ -552,7 +552,7 @@ new <em>item</em>.
 The max-heap size doesn’t change. If the max-heap is empty,
 <a class="reference internal" href="exceptions.html#py:exception:IndexError"><code class="xref py exception docutils literal">IndexError</code></a> is raised.</p>
 <p>The value returned may be smaller than the <em>item</em> added.  Refer to the
-analogous function <a class="reference internal" href="heapq.html#py:function:heapq.heapreplace"><code class="xref py function docutils literal">heapreplace</code></a> for detailed usage notes.</p>
+analogous function <a class="reference internal" href="heapq.html#py:function:heapq.heapreplace"><code class="xref py function docutils literal">heapreplace()</code></a> for detailed usage notes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
@@ -599,8 +599,8 @@ used to extract a comparison key from each element in <em>iterable</em> (for exa
 </dd>
 </dl>
 <p>The latter two functions perform best for smaller values of <em>n</em>.  For larger
-values, it is more efficient to use the <a class="reference internal" href="functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted</code></a> function.  Also, when
-<code>n==1</code>, it is more efficient to use the built-in <a class="reference internal" href="functions.html#py:function:min"><code class="xref py function docutils literal">min</code></a> and <a class="reference internal" href="functions.html#py:function:max"><code class="xref py function docutils literal">max</code></a>
+values, it is more efficient to use the <a class="reference internal" href="functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted()</code></a> function.  Also, when
+<code>n==1</code>, it is more efficient to use the built-in <a class="reference internal" href="functions.html#py:function:min"><code class="xref py function docutils literal">min()</code></a> and <a class="reference internal" href="functions.html#py:function:max"><code class="xref py function docutils literal">max()</code></a>
 functions.  If repeated usage of these functions is required, consider turning
 the iterable into an actual heap.</p>
 <h2 id="basic-examples">Basic Examples</h2>
@@ -616,7 +616,7 @@ time:</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">heapsort</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">7</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">9</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">6</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">8</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">3</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">4</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">6</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">7</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">8</span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">9</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span></span></pre></div>
-<p>This is similar to <code>sorted(iterable)</code>, but unlike <a class="reference internal" href="functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted</code></a>, this
+<p>This is similar to <code>sorted(iterable)</code>, but unlike <a class="reference internal" href="functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted()</code></a>, this
 implementation is not stable.</p>
 <p>Heap elements can be tuples.  This is useful for assigning comparison values
 (such as task priorities) alongside the main record being tracked:</p>
@@ -667,14 +667,10 @@ with a dictionary pointing to an entry in the queue.</p>
 break the heap structure invariants.  So, a possible solution is to mark the
 entry as removed and add a new entry with the revised priority:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pq</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-empty hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span>                         <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> list of entries arranged in a heap
-</span></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">entry_finder</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-empty hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span>               <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> mapping of tasks to entries
-</span></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">REMOVED</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">&lt;removed-task&gt;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span>      <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> placeholder for a removed task
-</span></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">counter</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">itertools</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">count</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>     <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> unique sequence count
-</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pq</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-empty hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span>                         <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> list of entries arranged in a heap</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">entry_finder</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-empty hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span>               <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> mapping of tasks to entries</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">REMOVED</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">&lt;removed-task&gt;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span>      <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> placeholder for a removed task</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">counter</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">itertools</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">count</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>     <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> unique sequence count</span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_task</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">task</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">priority</span></span><span class="hl-meta hl-function hl-parameters hl-default-value hl-python"><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Add a new task or update the priority of an existing task<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>

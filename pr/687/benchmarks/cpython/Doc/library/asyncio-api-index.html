@@ -490,7 +490,7 @@ await on multiple things with timeouts.</p>
 </colgroup>
 <tbody>
 <tr>
-<td><p><a class="reference internal" href="asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">run</code></a></p>
+<td><p><a class="reference internal" href="asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">run()</code></a></p>
 </td>
 <td><p>Create event loop, run a coroutine, close the loop.</p>
 </td>
@@ -516,73 +516,73 @@ finish.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-task.html#py:function:asyncio.create_task"><code class="xref py function docutils literal">create_task</code></a></p>
+<td><p><a class="reference internal" href="asyncio-task.html#py:function:asyncio.create_task"><code class="xref py function docutils literal">create_task()</code></a></p>
 </td>
 <td><p>Start an asyncio Task, then returns it.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-task.html#py:function:asyncio.current_task"><code class="xref py function docutils literal">current_task</code></a></p>
+<td><p><a class="reference internal" href="asyncio-task.html#py:function:asyncio.current_task"><code class="xref py function docutils literal">current_task()</code></a></p>
 </td>
 <td><p>Return the current Task.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-task.html#py:function:asyncio.all_tasks"><code class="xref py function docutils literal">all_tasks</code></a></p>
+<td><p><a class="reference internal" href="asyncio-task.html#py:function:asyncio.all_tasks"><code class="xref py function docutils literal">all_tasks()</code></a></p>
 </td>
 <td><p>Return all tasks that are not yet finished for an event loop.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>await</code> <a class="reference internal" href="asyncio-task.html#py:function:asyncio.sleep"><code class="xref py function docutils literal">sleep</code></a></p>
+<td><p><code>await</code> <a class="reference internal" href="asyncio-task.html#py:function:asyncio.sleep"><code class="xref py function docutils literal">sleep()</code></a></p>
 </td>
 <td><p>Sleep for a number of seconds.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>await</code> <a href="#" class="broken-link"><code class="xref py function docutils literal">gather</code></a></p>
+<td><p><code>await</code> <a href="#" class="broken-link"><code class="xref py function docutils literal">gather()</code></a></p>
 </td>
 <td><p>Schedule and wait for things concurrently.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>await</code> <a class="reference internal" href="asyncio-task.html#py:function:asyncio.wait_for"><code class="xref py function docutils literal">wait_for</code></a></p>
+<td><p><code>await</code> <a class="reference internal" href="asyncio-task.html#py:function:asyncio.wait_for"><code class="xref py function docutils literal">wait_for()</code></a></p>
 </td>
 <td><p>Run with a timeout.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>await</code> <a href="#" class="broken-link"><code class="xref py function docutils literal">shield</code></a></p>
+<td><p><code>await</code> <a href="#" class="broken-link"><code class="xref py function docutils literal">shield()</code></a></p>
 </td>
 <td><p>Shield from cancellation.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>await</code> <a class="reference internal" href="asyncio-task.html#py:function:asyncio.wait"><code class="xref py function docutils literal">wait</code></a></p>
+<td><p><code>await</code> <a class="reference internal" href="asyncio-task.html#py:function:asyncio.wait"><code class="xref py function docutils literal">wait()</code></a></p>
 </td>
 <td><p>Monitor for completion.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-task.html#py:function:asyncio.timeout"><code class="xref py function docutils literal">timeout</code></a></p>
+<td><p><a class="reference internal" href="asyncio-task.html#py:function:asyncio.timeout"><code class="xref py function docutils literal">timeout()</code></a></p>
 </td>
 <td><p>Run with a timeout. Useful in cases when <code>wait_for</code> is not suitable.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-task.html#py:function:asyncio.to_thread"><code class="xref py function docutils literal">to_thread</code></a></p>
+<td><p><a class="reference internal" href="asyncio-task.html#py:function:asyncio.to_thread"><code class="xref py function docutils literal">to_thread()</code></a></p>
 </td>
 <td><p>Asynchronously run a function in a separate OS thread.</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="asyncio-task.html#py:function:asyncio.run_coroutine_threadsafe"><code class="xref py function docutils literal">run_coroutine_threadsafe</code></a></p>
+<td><p><a class="reference internal" href="asyncio-task.html#py:function:asyncio.run_coroutine_threadsafe"><code class="xref py function docutils literal">run_coroutine_threadsafe()</code></a></p>
 </td>
 <td><p>Schedule a coroutine from another OS thread.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>for in</code> <a class="reference internal" href="asyncio-task.html#py:function:asyncio.as_completed"><code class="xref py function docutils literal">as_completed</code></a></p>
+<td><p><code>for in</code> <a class="reference internal" href="asyncio-task.html#py:function:asyncio.as_completed"><code class="xref py function docutils literal">as_completed()</code></a></p>
 </td>
 <td><p>Monitor for completion with a <code>for</code> loop.</p>
 </td>
@@ -654,13 +654,13 @@ Tasks</a>.</p>
 </colgroup>
 <tbody>
 <tr>
-<td><p><code>await</code> <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_exec"><code class="xref py function docutils literal">create_subprocess_exec</code></a></p>
+<td><p><code>await</code> <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_exec"><code class="xref py function docutils literal">create_subprocess_exec()</code></a></p>
 </td>
 <td><p>Create a subprocess.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>await</code> <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_shell"><code class="xref py function docutils literal">create_subprocess_shell</code></a></p>
+<td><p><code>await</code> <a class="reference internal" href="asyncio-subprocess.html#py:function:asyncio.create_subprocess_shell"><code class="xref py function docutils literal">create_subprocess_shell()</code></a></p>
 </td>
 <td><p>Run a shell command.</p>
 </td>
@@ -687,25 +687,25 @@ documentation.</p>
 </colgroup>
 <tbody>
 <tr>
-<td><p><code>await</code> <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.open_connection"><code class="xref py function docutils literal">open_connection</code></a></p>
+<td><p><code>await</code> <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.open_connection"><code class="xref py function docutils literal">open_connection()</code></a></p>
 </td>
 <td><p>Establish a TCP connection.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>await</code> <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.open_unix_connection"><code class="xref py function docutils literal">open_unix_connection</code></a></p>
+<td><p><code>await</code> <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.open_unix_connection"><code class="xref py function docutils literal">open_unix_connection()</code></a></p>
 </td>
 <td><p>Establish a Unix socket connection.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>await</code> <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.start_server"><code class="xref py function docutils literal">start_server</code></a></p>
+<td><p><code>await</code> <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.start_server"><code class="xref py function docutils literal">start_server()</code></a></p>
 </td>
 <td><p>Start a TCP server.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>await</code> <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.start_unix_server"><code class="xref py function docutils literal">start_unix_server</code></a></p>
+<td><p><code>await</code> <a class="reference internal" href="asyncio-stream.html#py:function:asyncio.start_unix_server"><code class="xref py function docutils literal">start_unix_server()</code></a></p>
 </td>
 <td><p>Start a Unix socket server.</p>
 </td>
@@ -804,13 +804,13 @@ documentation.</p>
 <tr>
 <td><p><a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.CancelledError"><code class="xref py exception docutils literal">asyncio.CancelledError</code></a></p>
 </td>
-<td><p>Raised when a Task is cancelled. See also <a class="reference internal" href="asyncio-task.html#py:method:asyncio.Task.cancel"><code class="xref py method docutils literal">Task.cancel</code></a>.</p>
+<td><p>Raised when a Task is cancelled. See also <a class="reference internal" href="asyncio-task.html#py:method:asyncio.Task.cancel"><code class="xref py method docutils literal">Task.cancel()</code></a>.</p>
 </td>
 </tr>
 <tr>
 <td><p><a class="reference internal" href="asyncio-sync.html#py:exception:asyncio.BrokenBarrierError"><code class="xref py exception docutils literal">asyncio.BrokenBarrierError</code></a></p>
 </td>
-<td><p>Raised when a Barrier is broken. See also <a class="reference internal" href="asyncio-sync.html#py:method:asyncio.Barrier.wait"><code class="xref py method docutils literal">Barrier.wait</code></a>.</p>
+<td><p>Raised when a Barrier is broken. See also <a class="reference internal" href="asyncio-sync.html#py:method:asyncio.Barrier.wait"><code class="xref py method docutils literal">Barrier.wait()</code></a>.</p>
 </td>
 </tr>
 </tbody>

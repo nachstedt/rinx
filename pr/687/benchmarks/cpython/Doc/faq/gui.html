@@ -212,12 +212,12 @@ handling for Tkinter applications built-in.</p>
 <h3 id="can-i-have-tk-events-handled-while-waiting-for-i-o">Can I have Tk events handled while waiting for I/O?</h3>
 <p>On platforms other than Windows, yes, and you don’t even
 need threads!  But you’ll have to restructure your I/O
-code a bit.  Tk has the equivalent of Xt’s <code class="xref c function docutils literal">XtAddInput</code> call, which allows you
+code a bit.  Tk has the equivalent of Xt’s <code class="xref c function docutils literal">XtAddInput()</code> call, which allows you
 to register a callback function which will be called from the Tk mainloop when
 I/O is possible on a file descriptor.  See <a href="../library/tkinter.html#tkinter-file-handlers">File Handlers</a>.</p>
 <h3 id="i-can-t-get-key-bindings-to-work-in-tkinter-why">I can’t get key bindings to work in Tkinter: why?</h3>
 <p>An often-heard complaint is that event handlers <a href="../library/tkinter.html#bindings-and-events">bound</a>
-to events with the <code class="xref py method docutils literal">bind</code> method
+to events with the <code class="xref py method docutils literal">bind()</code> method
 don’t get handled even when the appropriate key is pressed.</p>
 <p>The most common cause is that the widget to which the binding applies doesn’t
 have “keyboard focus”.  Check out the Tk documentation for the focus command.

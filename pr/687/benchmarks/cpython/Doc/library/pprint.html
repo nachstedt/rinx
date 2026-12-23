@@ -171,7 +171,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="reprlib.html">reprlib — Alternate repr implementation</a>
+            <a href="reprlib.html">reprlib — Alternate repr() implementation</a>
             
           </li>
         
@@ -408,7 +408,7 @@
       
       <nav class="page-relations">
         <a class="prev" href="copy.html">&larr; copy — Shallow and deep copy operations</a>
-        <a class="next" href="reprlib.html">reprlib — Alternate repr implementation &rarr;</a>
+        <a class="next" href="reprlib.html">reprlib — Alternate repr() implementation &rarr;</a>
       </nav>
       
       <h1 id="pprint-data-pretty-printer"><code class="xref py module docutils literal">pprint</code> — Data pretty printer</h1>
@@ -449,7 +449,7 @@ adjustable by the <em>width</em> parameter defaulting to 80 characters.</p>
   <dt id="py:function:pprint.pp"><code class="sig-name">pp(object, stream=None, indent=1, width=80, depth=None, *, compact=False, sort_dicts=False, underscore_numbers=False)</code></dt>
   <dd><p>Prints the formatted representation of <em>object</em>, followed by a newline.
 This function may be used in the interactive interpreter
-instead of the <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print</code></a> function for inspecting values.
+instead of the <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print()</code></a> function for inspecting values.
 Tip: you can reassign <code>print = pprint.pp</code> for use within a scope.</p>
 <dl>
 <dt>:param object:</dt>
@@ -457,7 +457,7 @@ Tip: you can reassign <code>print = pprint.pp</code> for use within a scope.</p>
 </dd>
 <dt>:param stream:</dt>
 <dd><p>A file-like object to which the output will be written
-by calling its <code class="xref py method docutils literal">write</code> method.
+by calling its <code class="xref py method docutils literal">write()</code> method.
 If <code>None</code> (the default), <a class="reference internal" href="sys.html#py:data:sys.stdout"><code class="xref py data docutils literal">sys.stdout</code></a> is used.</p>
 </dd>
 </dl>
@@ -517,9 +517,9 @@ otherwise underscores are not displayed (the default).</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:pprint.pprint"><code class="sig-name">pprint(object, stream=None, indent=1, width=80, depth=None, *, compact=False, sort_dicts=True, underscore_numbers=False)</code></dt>
-  <dd><p>Alias for <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp</code></a> with <em>sort_dicts</em> set to <code>True</code> by default,
+  <dd><p>Alias for <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp()</code></a> with <em>sort_dicts</em> set to <code>True</code> by default,
 which would automatically sort the dictionaries’ keys,
-you might want to use <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp</code></a> instead where it is <code>False</code> by default.</p>
+you might want to use <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp()</code></a> instead where it is <code>False</code> by default.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -534,7 +534,7 @@ and their meanings are as described in the documentation above.</p>
   <dt id="py:function:pprint.isreadable"><code class="sig-name">isreadable(object)</code></dt>
   <dd><span id="index-0"></span>
 <p>Determine if the formatted representation of <em>object</em> is “readable”, or can be
-used to reconstruct the value using <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>.  This always returns <code>False</code>
+used to reconstruct the value using <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a>.  This always returns <code>False</code>
 for recursive objects.</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -546,7 +546,7 @@ False</pre></div>
 <dl class="py function">
   <dt id="py:function:pprint.isrecursive"><code class="sig-name">isrecursive(object)</code></dt>
   <dd><p>Determine if <em>object</em> requires a recursive representation.  This function is
-subject to the same limitations as noted in <a class="reference internal" href="pprint.html#py:function:pprint.saferepr"><code class="xref py function docutils literal">saferepr</code></a> below and may raise an
+subject to the same limitations as noted in <a class="reference internal" href="pprint.html#py:function:pprint.saferepr"><code class="xref py function docutils literal">saferepr()</code></a> below and may raise an
 <a class="reference internal" href="exceptions.html#py:exception:RecursionError"><code class="xref py exception docutils literal">RecursionError</code></a> if it fails to detect a recursive object.</p>
 </dd>
 </dl>
@@ -568,7 +568,7 @@ representation is not otherwise formatted.</p>
 <dl class="py class">
   <dt id="py:class:pprint.PrettyPrinter"><em class="property">class</em> <code class="sig-name">PrettyPrinter(indent=1, width=80, depth=None, stream=None, *, compact=False, sort_dicts=True, underscore_numbers=False)</code></dt>
   <dd><p>Construct a <a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> instance.</p>
-<p>Arguments have the same meaning as for <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp</code></a>.
+<p>Arguments have the same meaning as for <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp()</code></a>.
 Note that they are in a different order, and that <em>sort_dicts</em> defaults to <code>True</code>.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; import pprint
@@ -632,7 +632,7 @@ created.</p>
   <dt id="py:method:pprint.PrettyPrinter.isreadable"><code class="sig-name">PrettyPrinter.isreadable(object)</code></dt>
   <dd><span id="index-2"></span>
 <p>Determine if the formatted representation of the object is “readable,” or can be
-used to reconstruct the value using <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval</code></a>.  Note that this returns
+used to reconstruct the value using <a class="reference internal" href="functions.html#py:function:eval"><code class="xref py function docutils literal">eval()</code></a>.  Note that this returns
 <code>False</code> for recursive objects.  If the <em>depth</em> parameter of the
 <a class="reference internal" href="pprint.html#py:class:pprint.PrettyPrinter"><code class="xref py class docutils literal">PrettyPrinter</code></a> is set and the object is deeper than allowed, this
 returns <code>False</code>.</p>
@@ -645,17 +645,17 @@ returns <code>False</code>.</p>
 </dl>
 <p>This method is provided as a hook to allow subclasses to modify the way objects
 are converted to strings.  The default implementation uses the internals of the
-<a class="reference internal" href="pprint.html#py:function:pprint.saferepr"><code class="xref py function docutils literal">saferepr</code></a> implementation.</p>
+<a class="reference internal" href="pprint.html#py:function:pprint.saferepr"><code class="xref py function docutils literal">saferepr()</code></a> implementation.</p>
 <dl class="py method">
   <dt id="py:method:pprint.PrettyPrinter.format"><code class="sig-name">PrettyPrinter.format(object, context, maxlevels, level)</code></dt>
   <dd><p>Returns three values: the formatted version of <em>object</em> as a string, a flag
 indicating whether the result is readable, and a flag indicating whether
 recursion was detected.  The first argument is the object to be presented.  The
-second is a dictionary which contains the <a class="reference internal" href="functions.html#py:function:id"><code class="xref py function docutils literal">id</code></a> of objects that are part of
+second is a dictionary which contains the <a class="reference internal" href="functions.html#py:function:id"><code class="xref py function docutils literal">id()</code></a> of objects that are part of
 the current presentation context (direct and indirect containers for <em>object</em>
 that are affecting the presentation) as the keys; if an object needs to be
 presented which is already represented in <em>context</em>, the third return value
-should be <code>True</code>.  Recursive calls to the <a class="reference internal" href="pprint.html#py:method:pprint.PrettyPrinter.format"><code class="xref py method docutils literal">format</code></a> method should add
+should be <code>True</code>.  Recursive calls to the <a class="reference internal" href="pprint.html#py:method:pprint.PrettyPrinter.format"><code class="xref py method docutils literal">format()</code></a> method should add
 additional entries for containers to this dictionary.  The third argument,
 <em>maxlevels</em>, gives the requested limit to recursion; this will be <code>0</code> if there
 is no requested limit.  This argument should be passed unmodified to recursive
@@ -665,7 +665,7 @@ should be passed a value less than that of the current call.</p>
 </dl>
 <a id="pprint-example"></a>
 <h2 id="example">Example</h2>
-<p>To demonstrate several uses of the <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp</code></a> function and its parameters,
+<p>To demonstrate several uses of the <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp()</code></a> function and its parameters,
 let’s fetch information about a project from <a href="https://pypi.org">PyPI</a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">json</span></span></span></span>
@@ -673,7 +673,7 @@ let’s fetch information about a project from <a href="https://pypi.org">PyPI</
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">urllib</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-import-name hl-python">request</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">urlopen</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">urlopen</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">https://pypi.org/pypi/sampleproject/1.2.0/json<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">resp</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">project_info</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">json</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">load</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">resp</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">info<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span></pre></div>
-<p>In its basic form, <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp</code></a> shows the whole object:</p>
+<p>In its basic form, <a class="reference internal" href="pprint.html#py:function:pprint.pp"><code class="xref py function docutils literal">pp()</code></a> shows the whole object:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pprint</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">pp</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">project_info</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">author<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">The Python Packaging Authority<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-python">,</span></span></span>
@@ -825,7 +825,7 @@ cannot be split, the specified width will be exceeded:</p>
       
       <nav class="page-relations">
         <a class="prev" href="copy.html">&larr; copy — Shallow and deep copy operations</a>
-        <a class="next" href="reprlib.html">reprlib — Alternate repr implementation &rarr;</a>
+        <a class="next" href="reprlib.html">reprlib — Alternate repr() implementation &rarr;</a>
       </nav>
       
     </main>
