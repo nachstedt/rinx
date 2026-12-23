@@ -36,6 +36,7 @@ suite('Preview (e2e)', () => {
 
     test('the preview command opens a preview panel', async () => {
         // Given
+        const api = await rinx();
         await vscode.window.showTextDocument(workspaceFile('with_include.rst'));
 
         // When
@@ -43,6 +44,9 @@ suite('Preview (e2e)', () => {
 
         // Then
         await waitFor('the preview tab', () => tabLabelled('Rinx Preview'));
+        // — which shows its page. Closed while it is still loading, it can
+        // leave the next panel empty until that one is replaced.
+        await waitFor('the page in it', () => api.previewHtml());
     });
 
     test('the preview shows an image of a Sphinx project where it lies', async () => {

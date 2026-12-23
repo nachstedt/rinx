@@ -481,6 +481,9 @@ incompatible ways.
   also in a heading or glossary term, which are referenced by that text. The new
   `add_function_parentheses = false` in `rinx_parser.toml` turns it off; the
   language server and `rinx init` read the setting from `conf.py`.
+- The editor preview no longer stays empty when it is closed and opened again
+  while VS Code is still loading it for the first time: a page that has not
+  loaded after five seconds is shown in a new panel.
 
 ## [0.2.1] - 2026-12-14
 

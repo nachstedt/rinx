@@ -1,4 +1,7 @@
 import * as assert from 'assert';
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
 import * as vscode from 'vscode';
 import { SCROLL_SYNC, THROTTLED } from '../../scrollSync';
 import {
@@ -17,11 +20,14 @@ import {
     PreviewLinkResult,
     PreviewParams,
     PageDelivery,
+    PanelClient,
+    PreviewPanel,
     renderPage,
     resolveLink,
     Shown,
     withPageUpdater,
 } from '../../preview';
+import { waitFor } from '../e2e/wait';
 
 suite('Preview Test Suite', () => {
     test('IMAGE_FILES: watches every type of image the renderer knows', () => {
@@ -436,6 +442,36 @@ suite('PageDelivery Test Suite', () => {
         assert.strictEqual(delivery.show(pageOf('two'), true).action, 'post');
     });
 
+    test('awaits the script of a page being loaded, while the panel is visible', () => {
+        // Given
+        const delivery = new PageDelivery();
+        const awaited = [delivery.awaitsReady];
+
+        // When — a page is loaded, the panel hidden, shown again, and the page ready
+        delivery.show(pageOf('one'), true);
+        awaited.push(delivery.awaitsReady);
+        delivery.onViewState(false);
+        awaited.push(delivery.awaitsReady);
+        delivery.onViewState(true);
+        awaited.push(delivery.awaitsReady);
+        delivery.onReady();
+        awaited.push(delivery.awaitsReady);
+
+        // Then
+        assert.deepStrictEqual(awaited, [false, true, false, true, false]);
+    });
+
+    test('awaits no script of a message page, which has none', () => {
+        // Given
+        const delivery = new PageDelivery();
+
+        // When
+        delivery.show({ kind: 'message', html: NO_SERVER_PAGE, document: 'file:///a.rst' }, true);
+
+        // Then
+        assert.ok(!delivery.awaitsReady);
+    });
+
     test('a page posted before the panel was hidden is loaded when it is shown again', () => {
         // Given — `webview.html` still holds the first page
         const delivery = new PageDelivery();
@@ -517,5 +553,87 @@ suite('PageDelivery Test Suite', () => {
         // Then
         assert.strictEqual(whileHidden.action, 'assign');
         assert.deepStrictEqual(shown, { action: 'none' });
+    });
+});
+
+suite('PreviewPanel Test Suite', () => {
+    /** The page `body`, whose scripts never run when `blocked`. */
+    function documentPage(body: string, blocked: boolean): string {
+        const policy = '<meta http-equiv="Content-Security-Policy" content="script-src \'none\'">';
+        return `<!DOCTYPE html><html><head>${blocked ? policy : ''}</head><body>${body}</body></html>`;
+    }
+
+    /**
+     * A client whose pages run no script in the first panel, as when VS Code
+     * leaves its webview empty; `later` says whether they do in the next.
+     */
+    function clientOfStuckPanel(later: 'loads' | 'stuck'): { client: PanelClient; asked: Set<string> } {
+        const asked = new Set<string>();
+        const client: PanelClient = {
+            sendRequest: (_method: string, params: PreviewParams | PreviewLinkParams) => {
+                asked.add(params.textDocument.uri);
+                const first = stuckPanel === undefined || PreviewPanel.currentPanel === stuckPanel;
+                const html = documentPage('Shown', first || later === 'stuck');
+                // No link is followed here, but the type is that of both answers.
+                return Promise.resolve({ html, kind: 'file' as const, uri: '' });
+            },
+        };
+        return { client, asked };
+    }
+
+    let stuckPanel: PreviewPanel | undefined;
+    let directory: string;
+
+    setup(() => {
+        directory = fs.mkdtempSync(path.join(os.tmpdir(), 'rinx-preview-'));
+    });
+
+    /** Opens a preview with `client`, returning the document it is of. */
+    async function openPreview(client: PanelClient): Promise<vscode.TextDocument> {
+        const extension = vscode.extensions.getExtension('nachstedt.rinx');
+        assert.ok(extension);
+        const file = path.join(directory, 'stuck.rst');
+        fs.writeFileSync(file, 'Text\n');
+        const document = await vscode.workspace.openTextDocument(file);
+        await vscode.window.showTextDocument(document);
+        PreviewPanel.createOrShow(() => client, extension.extensionUri, 1000);
+        stuckPanel = PreviewPanel.currentPanel;
+        return document;
+    }
+
+    teardown(async () => {
+        PreviewPanel.currentPanel?.dispose();
+        stuckPanel = undefined;
+        await vscode.commands.executeCommand('workbench.action.closeAllEditors');
+        fs.rmSync(directory, { recursive: true, force: true });
+    });
+
+    test('a page that never loads is shown in a new panel', async () => {
+        // Given
+        const { client, asked } = clientOfStuckPanel('loads');
+
+        // When
+        const document = await openPreview(client);
+
+        // Then — the same document, though no editor was activated since
+        await waitFor('the page in the new panel', () => PreviewPanel.currentPanel?.html?.includes('Shown'));
+        assert.notStrictEqual(PreviewPanel.currentPanel, stuckPanel);
+        assert.deepStrictEqual([...asked], [document.uri.toString()]);
+    });
+
+    test('the new panel is not replaced in turn', async () => {
+        // Given
+        const { client } = clientOfStuckPanel('stuck');
+        await openPreview(client);
+        const second = await waitFor(
+            'the new panel',
+            () => PreviewPanel.currentPanel !== stuckPanel && PreviewPanel.currentPanel,
+        );
+
+        // When — longer than the first was given
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+
+        // Then
+        assert.strictEqual(PreviewPanel.currentPanel, second);
     });
 });

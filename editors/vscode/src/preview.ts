@@ -20,6 +20,11 @@
 // `webview.html` instead reloads the document, which VS Code then scrolls
 // back down — visibly, under the theme's smooth scrolling.
 //
+// VS Code can leave a webview empty for good: when a second one is created
+// while the service worker the first one registered is starting, it may wait
+// for a worker that never takes control of it. A page whose script has not
+// said it is ready within `LOAD_TIMEOUT_MS` is therefore shown in a new panel.
+//
 // A click on a link is the panel's to follow, since the page's addresses are
 // the site's, which the webview has none of (roadmap #40). A `#fragment`
 // scrolls the page in the webview itself; an `http(s):` or `mailto:` link
@@ -106,6 +111,9 @@ export const PRESENTATION_FILES = '**/*.{css,html}';
 
 /** How long after the last edit the page is asked for again. */
 export const PREVIEW_DELAY_MS = 150;
+
+/** How long a page may take to load before the panel is replaced. */
+export const LOAD_TIMEOUT_MS = 5000;
 
 /** `text` with the characters HTML gives a meaning escaped. */
 export function escapeHtml(text: string): string {
@@ -477,6 +485,11 @@ export class PageDelivery {
     /** `engine`, when given, draws the diagrams of every page loaded. */
     constructor(private readonly engine?: DiagramEngine) {}
 
+    /** Whether a visible webview is loading a page whose script has not said it is ready. */
+    get awaitsReady(): boolean {
+        return this.visible && this.loading;
+    }
+
     /** How to show `shown` in a webview that is `visible`. */
     show(shown: Shown, visible: boolean): Delivery {
         this.latest = shown;
@@ -569,6 +582,20 @@ interface UpdateOptions {
     onlyIfChanged?: boolean;
 }
 
+/** What a panel is created with. */
+interface PanelSetup {
+    client: () => PanelClient | undefined;
+    extensionUri: vscode.Uri;
+    /** How long a page may take to load before the panel is replaced; never replaced without. */
+    loadTimeout?: number;
+}
+
+/** The document a panel shows, and the editor column it was last active in. */
+interface Source {
+    document: vscode.Uri | undefined;
+    column: vscode.ViewColumn | undefined;
+}
+
 /** Whether `document` is one the preview can show. */
 function isRestructuredText(document: vscode.TextDocument): boolean {
     return document.languageId === 'restructuredtext';
@@ -587,6 +614,8 @@ export class PreviewPanel {
     /** The editor column the shown document was last active in. */
     private sourceColumn: vscode.ViewColumn | undefined;
     private debounceTimer: NodeJS.Timeout | undefined;
+    /** Runs while the webview loads a page; see {@link watchLoading}. */
+    private loadTimer: NodeJS.Timeout | undefined;
     // Set once the panel is closed. A render already running when the user
     // closes it finishes later, and must not write into the disposed webview.
     private disposed = false;
@@ -608,28 +637,47 @@ export class PreviewPanel {
      * which keeps the focus, as Markdown's preview to the side opens, so the
      * page can be watched while typing; `client` gives the running language
      * client, if any, and `extensionUri` the extension, whose diagram engine
-     * the page loads.
+     * the page loads. A panel whose page has not loaded after `loadTimeout`
+     * milliseconds is replaced, once.
      */
-    public static createOrShow(client: () => PanelClient | undefined, extensionUri: vscode.Uri): void {
+    public static createOrShow(
+        client: () => PanelClient | undefined,
+        extensionUri: vscode.Uri,
+        loadTimeout = LOAD_TIMEOUT_MS,
+    ): void {
         const placement = { viewColumn: vscode.ViewColumn.Beside, preserveFocus: true };
         if (PreviewPanel.currentPanel) {
             PreviewPanel.currentPanel.panel.reveal(placement.viewColumn, placement.preserveFocus);
             return;
         }
+        PreviewPanel.create(placement, { client, extensionUri, loadTimeout });
+    }
+
+    /** Creates the panel at `placement`, showing `source`, or else the active editor's document. */
+    private static create(
+        placement: { viewColumn: vscode.ViewColumn; preserveFocus: boolean },
+        setup: PanelSetup,
+        source?: Source,
+    ): void {
         const panel = vscode.window.createWebviewPanel('rinxPreview', 'Rinx Preview', placement, {
             enableScripts: true,
-            localResourceRoots: resourceRoots(extensionUri),
+            localResourceRoots: resourceRoots(setup.extensionUri),
         });
-        PreviewPanel.currentPanel = new PreviewPanel(panel, client, extensionUri);
+        PreviewPanel.currentPanel = new PreviewPanel(panel, setup, source);
     }
 
     private constructor(
         private readonly panel: vscode.WebviewPanel,
-        private readonly client: () => PanelClient | undefined,
-        private readonly extensionUri: vscode.Uri,
+        private readonly setup: PanelSetup,
+        source?: Source,
     ) {
-        this.delivery = new PageDelivery(diagramEngine(panel.webview, extensionUri));
-        this.followEditor(vscode.window.activeTextEditor);
+        this.delivery = new PageDelivery(diagramEngine(panel.webview, setup.extensionUri));
+        if (source) {
+            this.document = source.document;
+            this.sourceColumn = source.column;
+        } else {
+            this.followEditor(vscode.window.activeTextEditor);
+        }
         this.panel.onDidDispose(() => this.dispose(), null, this.disposables);
         this.panel.webview.onDidReceiveMessage(
             (message: { type?: string; href?: unknown; line?: unknown; y?: unknown }) => {
@@ -717,7 +765,7 @@ export class PreviewPanel {
             () => {
                 this.panel.webview.options = {
                     ...this.panel.webview.options,
-                    localResourceRoots: resourceRoots(this.extensionUri),
+                    localResourceRoots: resourceRoots(this.setup.extensionUri),
                 };
                 this.scheduleUpdate();
             },
@@ -788,7 +836,7 @@ export class PreviewPanel {
     public async followLink(href: string): Promise<void> {
         const document = this.document;
         if (!document) return;
-        const action = await resolveLink(this.client(), document, href);
+        const action = await resolveLink(this.setup.client(), document, href);
         if (this.disposed) return;
         const placement = { viewColumn: this.sourceColumn ?? vscode.ViewColumn.One, preserveFocus: true };
         switch (action.kind) {
@@ -826,6 +874,7 @@ export class PreviewPanel {
     public dispose(): void {
         this.disposed = true;
         this.cancelUpdate();
+        clearTimeout(this.loadTimer);
         PreviewPanel.currentPanel = undefined;
         this.panel.dispose();
         for (const disposable of this.disposables.splice(0)) disposable.dispose();
@@ -894,7 +943,7 @@ export class PreviewPanel {
         if (!document) return;
         const request = this.requests.next();
         const resourceRoot = this.panel.webview.asWebviewUri(vscode.Uri.file('/')).toString();
-        const shown = await renderPage(this.client(), document, resourceRoot);
+        const shown = await renderPage(this.setup.client(), document, resourceRoot);
         if (fragment !== undefined && shown.kind === 'page') shown.fragment = fragment;
         const editor = this.visibleEditor();
         const line = editor && visibleLine(editor);
@@ -906,8 +955,33 @@ export class PreviewPanel {
         this.deliver(onlyIfChanged ? this.delivery.showIfChanged(shown, visible) : this.delivery.show(shown, visible));
     }
 
+    /**
+     * Replaces the panel when the page its webview is loading does not say in
+     * time that it is ready. Assigning the page again would not help: VS Code
+     * holds back whatever the webview is given until its worker is there.
+     */
+    private watchLoading(): void {
+        const { loadTimeout } = this.setup;
+        if (loadTimeout === undefined) return;
+        if (!this.delivery.awaitsReady) {
+            clearTimeout(this.loadTimer);
+            this.loadTimer = undefined;
+        } else if (this.loadTimer === undefined) {
+            this.loadTimer = setTimeout(() => this.replace(), loadTimeout);
+        }
+    }
+
+    /** Shows the document in a new panel instead, which is not replaced in turn. */
+    private replace(): void {
+        const { viewColumn = vscode.ViewColumn.Beside, active } = this.panel;
+        const source = { document: this.document, column: this.sourceColumn };
+        this.dispose();
+        PreviewPanel.create({ viewColumn, preserveFocus: !active }, { ...this.setup, loadTimeout: undefined }, source);
+    }
+
     private deliver(delivery: Delivery): void {
         if (this.disposed) return;
+        this.watchLoading();
         if (delivery.action === 'assign') {
             this.panel.webview.html = delivery.html;
             // A message page has no script to say it is shown.
