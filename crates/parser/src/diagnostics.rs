@@ -3,7 +3,11 @@
 
 use rinx_ast::{Diagnostic, FileId, IncludeSite, Suppression};
 
-use crate::include_budget::IncludeBudget;
+use crate::expansion_budget::ExpansionBudget;
+
+/// The least one repeated include counts for, in bytes: finding and reading a
+/// file takes time however little it holds.
+const MIN_INCLUDE_COST: usize = 1024;
 
 /// The collector every block-level parser is handed.
 ///
@@ -25,7 +29,7 @@ pub(crate) struct Diagnostics {
     suppressions: Vec<Suppression>,
     source_files: Vec<String>,
     include_sites: Vec<IncludeSite>,
-    include_budget: IncludeBudget,
+    include_budget: ExpansionBudget,
 }
 
 impl Diagnostics {
@@ -69,7 +73,7 @@ impl Diagnostics {
     /// always fits.
     pub(crate) fn spend_include_budget(&mut self, file: &str, length: usize) -> bool {
         let repeated = self.source_files.iter().any(|known| known == file);
-        !repeated || self.include_budget.spend(length)
+        !repeated || self.include_budget.spend(length.max(MIN_INCLUDE_COST))
     }
 
     /// The include sites recorded so far, leaving none behind — for the
@@ -212,6 +216,21 @@ mod tests {
         assert!(diagnostics.spend_include_budget("a.rst", 1));
         assert!(!diagnostics.spend_include_budget("a.rst", usize::MAX));
         assert!(diagnostics.spend_include_budget("b.rst", usize::MAX));
+    }
+
+    #[test]
+    fn test_the_number_of_empty_includes_is_bounded() {
+        // Given
+        let mut diagnostics = Diagnostics::default();
+        diagnostics.intern_source_file("a.rst");
+
+        // When
+        let accepted = std::iter::repeat_with(|| diagnostics.spend_include_budget("a.rst", 0))
+            .take_while(|accepted| *accepted)
+            .count();
+
+        // Then
+        assert_eq!(accepted, 16 * 1024);
     }
 
     #[test]

@@ -805,6 +805,12 @@ diagnostic_codes! {
     /// A chain of more than 32 `replace` substitutions, each holding a
     /// reference to the next. The reference below that is shown as written.
     SubstitutionDepthExceeded => "substitution.depth-exceeded",
+    /// The content put in place of a document's substitution references adds
+    /// up to more than 16 MiB, counted as it is stored in the `.ast` file and
+    /// including references inside definitions. Definitions that each use the
+    /// next one several times over multiply with every level. A reference that
+    /// does not fit is shown as written.
+    SubstitutionTotalExceeded => "substitution.total-exceeded",
     /// A `unicode` substitution's codepoint token was neither a decimal
     /// number, a recognized hexadecimal form, nor an XML character entity.
     SubstitutionInvalidUnicodeCode => "substitution.invalid-unicode-code",

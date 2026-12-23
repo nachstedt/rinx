@@ -1360,6 +1360,15 @@ substitution.depth-exceeded
 A chain of more than 32 ``replace`` substitutions, each holding a reference to
 the next. The reference below that is shown as written.
 
+substitution.total-exceeded
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The content put in place of a document's substitution references adds up to
+more than 16 MiB, counted as it is stored in the ``.ast`` file and including
+references inside definitions. Definitions that each use the next one several
+times over multiply with every level. A reference that does not fit is shown as
+written.
+
 substitution.invalid-unicode-code
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

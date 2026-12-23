@@ -66,6 +66,9 @@ incompatible ways.
   language server, nor does a long chain of substitutions. Blocks past 32
   levels are reported as `block.depth-exceeded` and shown as written, and
   substitutions as `substitution.depth-exceeded`.
+- Substitutions that each use the next one several times no longer fill the
+  memory: past 16 MiB of inserted content a document's references are reported
+  as `substitution.total-exceeded` and shown as written.
 - A document with about 20 to 32 blocks inside each other builds. Before, it
   was parsed and then failed the build with "recursion limit exceeded".
 - `.. include::` and `.. literalinclude::` search the end marker below the
