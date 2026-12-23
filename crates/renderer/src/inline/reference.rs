@@ -4,7 +4,7 @@ use std::fmt::Write as _;
 
 use rinx_ast::{EntityId, InventorySelector, Span, TargetName};
 use rinx_index::relative_doc_href;
-use rinx_index::{DefinitionKey, ProjectIndex, SpecialPage};
+use rinx_index::{ProjectIndex, SpecialPage};
 
 use super::external_link::write_external_link;
 use crate::resolution::{ExternalHit, LABEL_ENTRY_TYPE, resolve_external, unresolved_kind};
@@ -188,7 +188,7 @@ pub(super) fn label_reference_target(
         target_doc,
         Some(anchor.to_string()),
     )
-    .defined_as(DefinitionKey::Label(name.clone()));
+    .defined_as(index.target_definition(name));
     match entity_at(index, anchor, target_doc) {
         Some(id) => found.naming_entity(id),
         None => found,

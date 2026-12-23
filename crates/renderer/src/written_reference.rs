@@ -13,14 +13,14 @@
 
 use rinx_ast::{
     Child, Directive, Document, HyperlinkTarget, InlineNode, LinkDestination, Node, NonEmptyVector,
-    SourceMap, Span, TargetName, TocEntry, for_each_child, walk_nodes,
+    SourceMap, Span, TargetName, TocEntry, WrittenDestinations, explicit_targets, for_each_child,
+    walk_nodes,
 };
 use rinx_entity::EntitySchema;
 use rinx_index::ProjectIndex;
 use rinx_scope::{DocumentScopes, Scope};
 
 use crate::config::SiteConfig;
-use crate::hyperlink_target::{alias_chain, written_link_targets};
 use crate::numbering::Numbering;
 use crate::resolution::{DomainObjectResolver, EntityResolver, OptionResolver};
 use crate::{ReferenceResolver, ReferenceTarget};
@@ -75,10 +75,10 @@ impl WrittenUse {
 #[must_use]
 pub fn written_uses(doc: &Document, source_map: &SourceMap) -> Vec<WrittenUse> {
     let scopes = DocumentScopes::of(&doc.nodes);
-    let link_targets = written_link_targets(doc);
+    let written = WrittenDestinations::of(&explicit_targets(&doc.nodes));
     let named = |name: &TargetName, span: Option<Span>| {
         Some(WrittenUse::NamedReference {
-            chain: alias_chain(&link_targets, name)?,
+            chain: written.alias_chain(name)?,
             span: span?,
         })
     };
@@ -451,6 +451,19 @@ mod tests {
     }
 
     #[test]
+    fn test_written_uses_leads_a_label_above_an_alias_through_it() {
+        // Given
+        let text = "See a_ and b_.\n\n.. _a:\n.. _docs: install_\n\n\
+                    .. _b:\n.. _python: https://python.org\n";
+
+        // When / Then — `a_` and the alias's own line; `.. _a:` writes no name
+        assert_eq!(
+            named_chains(text),
+            vec![vec!["a", "install"], vec!["install"]]
+        );
+    }
+
+    #[test]
     fn test_written_uses_skips_a_name_leading_to_a_uri_or_round_a_cycle() {
         // Given
         let text = "See python_ and loop_.\n\n.. _python: https://python.org\n\
@@ -515,25 +528,24 @@ mod tests {
         // Given — `docs` is both an alias and an internal target of the page,
         // so the reference has two destinations and the page draws it broken
         let mut index = ProjectIndex::default();
-        for name in ["install", "docs"] {
-            index
-                .targets
-                .insert(TargetName::new(name), "index.rst".to_string());
-        }
+        index
+            .targets
+            .insert(TargetName::new("install"), "index.rst".to_string());
 
         // When
-        let titles = named_titles("See docs_.\n\n.. _docs: install_\n", &index);
+        let titles = named_titles(
+            "See docs_.\n\n.. _docs: install_\n\n.. _docs:\n\nText.\n",
+            &index,
+        );
 
-        // Then — the reference leads nowhere; the alias line still names `install`
+        // Then — the reference is no use of anything; the alias line still
+        // names `install`
         assert_eq!(
             titles,
-            vec![
-                vec![],
-                vec![format!(
-                    "{:?}",
-                    Some(rinx_index::DefinitionKey::Label(TargetName::new("install")))
-                )],
-            ]
+            vec![vec![format!(
+                "{:?}",
+                Some(rinx_index::DefinitionKey::Label(TargetName::new("install")))
+            )]]
         );
     }
 }

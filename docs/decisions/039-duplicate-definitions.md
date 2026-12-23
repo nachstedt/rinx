@@ -79,6 +79,11 @@ signatures split into junk names, external targets indexed project-wide
   document the one claimant, so `:ref:` reports `link.ambiguous-target` as for
   a cross-document clash, and the index phase does not warn a second time.
   The renderer writes the name's anchor `id` once.
+  A label chained to the target below it (`.. _a:` above `.. _b: url`) is
+  compared as the label it is written as, before it takes that destination, as
+  in docutils: giving `a` the same URL elsewhere is a clash. An alias of one of
+  the document's own places is a `:ref:` target, as in Sphinx, so two documents
+  defining one contest it like any label.
 - So do a glossary term, an equation label, a domain object and an entity id
   defined twice in one document (#479). The indexing walk records every
   definition under the key the index names it by (`DefinitionSpans`), after

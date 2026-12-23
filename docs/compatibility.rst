@@ -114,6 +114,9 @@ Inline markup
          backquotes (``.. _`_a`: url``): ``.. __a: url`` is malformed.
        - An anonymous target without a destination (``.. __:``, or ``__`` on
          a line of its own) leads to what follows it.
+       - A target without a destination directly above another target leads
+         where that one does (chaining). ``:ref:`` reaches an indirect target
+         of a label or section, but none leading to a URL, as in Sphinx.
        - A document with more or fewer anonymous references than anonymous
          targets links as many as pair up, in order; docutils links none.
        - A label or section whose ``id`` would be a glossary term's, an

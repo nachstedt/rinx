@@ -1,0 +1,232 @@
+//! Recording the aliases of a document's labels and sections as `:ref:`
+//! targets of their own.
+//!
+//! Sphinx's standard domain makes every explicit target of a document a
+//! label. For an indirect one — `.. _docs: install_`, a `.. _docs:` directly
+//! above it, or the text of an embedded `` `docs <install_>`_ `` — it is the
+//! label of what the target leads to in the end, with that element's title
+//! and number. One leading to a URL is no label at all.
+
+use std::collections::BTreeSet;
+
+use rinx_ast::{
+    DocumentAnchors, ExplicitTargetKind, LinkDestination, Node, TargetName, WrittenDestinations,
+    explicit_targets, inline_plain_text,
+};
+use rinx_index::{AliasedTarget, NumrefSubject, NumrefTarget, ProjectIndex};
+
+/// Records every alias `nodes`, the document at `doc_path`, define of one of
+/// their own labels or sections, with the anchor, title and `:numref:`
+/// subject `index` already holds for what it stands for.
+///
+/// An alias defined twice is contested, as a label is
+/// (`docs/decisions/039-duplicate-definitions.md`).
+pub(super) fn index_label_aliases(
+    nodes: &[Node],
+    anchors: &DocumentAnchors,
+    doc_path: &str,
+    index: &mut ProjectIndex,
+) {
+    let targets = explicit_targets(nodes);
+    let written = WrittenDestinations::of(&targets);
+    let labels: BTreeSet<&TargetName> = targets
+        .iter()
+        .filter(|target| {
+            matches!(
+                target.kind,
+                ExplicitTargetKind::Internal | ExplicitTargetKind::Entity
+            )
+        })
+        .map(|target| &target.name)
+        .collect();
+    let sections = anchors.sections_by_title(nodes);
+    for target in &targets {
+        let Some(LinkDestination::Name(next)) = target.destination() else {
+            continue;
+        };
+        let Some(chain) = written.alias_chain(next) else {
+            continue;
+        };
+        let Some(last) = chain.as_slice().last() else {
+            continue;
+        };
+        let aliased = if labels.contains(last) {
+            AliasedTarget::Label(last.clone())
+        } else {
+            match sections.get(last).map(Vec::as_slice) {
+                Some([id]) => AliasedTarget::Section(id.clone()),
+                _ => continue,
+            }
+        };
+        if written.duplicated().contains(&target.name) {
+            index
+                .ambiguous_definitions
+                .targets
+                .entry(target.name.clone())
+                .or_default()
+                .insert(doc_path.to_string());
+        } else {
+            record_alias(&target.name, aliased, nodes, anchors, doc_path, index);
+        }
+    }
+}
+
+/// Records `alias`, defined in the document at `doc_path`, as a target
+/// standing for `aliased`.
+fn record_alias(
+    alias: &TargetName,
+    aliased: AliasedTarget,
+    nodes: &[Node],
+    anchors: &DocumentAnchors,
+    doc_path: &str,
+    index: &mut ProjectIndex,
+) {
+    let (anchor, title, subject) = match &aliased {
+        AliasedTarget::Label(label) => (
+            index.target_anchor(label).to_string(),
+            index.target_titles.get(label).cloned(),
+            index.numref_targets.get(label).cloned(),
+        ),
+        AliasedTarget::Section(id) => (
+            id.as_str().to_string(),
+            section_title(nodes, anchors, id),
+            Some(NumrefTarget {
+                doc_path: doc_path.to_string(),
+                subject: NumrefSubject::Section(id.clone()),
+            }),
+        ),
+    };
+    index.targets.insert(alias.clone(), doc_path.to_string());
+    index.target_anchors.insert(alias.clone(), anchor);
+    if let Some(title) = title {
+        index.target_titles.insert(alias.clone(), title);
+    }
+    if let Some(subject) = subject {
+        index.numref_targets.insert(alias.clone(), subject);
+    }
+    index.target_aliases.insert(alias.clone(), aliased);
+}
+
+/// The title of the section of `nodes` whose id is `id`.
+fn section_title(
+    nodes: &[Node],
+    anchors: &DocumentAnchors,
+    id: &rinx_ast::SectionId,
+) -> Option<String> {
+    let (position, _) = anchors.sections().iter().find(|(_, found)| *found == id)?;
+    match nodes.get(*position)? {
+        Node::Heading { text, .. } => Some(inline_plain_text(text)),
+        _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The index of the document `page.rst` written as `source`.
+    fn index_of(source: &str) -> ProjectIndex {
+        let parsed = rinx_parser::parse("page.rst", source, &rinx_parser::ParseCtx::default());
+        crate::analyze(&parsed.document)
+    }
+
+    fn name(name: &str) -> TargetName {
+        TargetName::new(name)
+    }
+
+    #[test]
+    fn test_index_label_aliases_records_each_spelling_of_an_alias() {
+        // Given
+        let index = index_of(
+            "`guide <install_>`_\n\n.. _chained:\n.. _docs: install_\n\n\
+             .. _twice: docs_\n\n.. _install:\n\nInstalling\n----------\n",
+        );
+
+        // When / Then
+        for alias in ["guide", "chained", "docs", "twice"] {
+            let alias = name(alias);
+            assert_eq!(index.targets[&alias], "page.rst");
+            assert_eq!(index.target_anchor(&alias), "install");
+            assert_eq!(index.target_titles[&alias], "Installing");
+            assert_eq!(
+                index.numref_targets[&alias],
+                index.numref_targets[&name("install")]
+            );
+            assert_eq!(
+                index.target_aliases[&alias],
+                AliasedTarget::Label(name("install"))
+            );
+        }
+        assert!(!index.target_aliases.contains_key(&name("install")));
+    }
+
+    #[test]
+    fn test_index_label_aliases_leads_an_alias_of_a_title_to_its_section() {
+        // Given
+        let index = index_of(".. _docs: `Getting Started`_\n\nGetting Started\n---------------\n");
+
+        // When / Then
+        let id = rinx_ast::SectionId::from_title("Getting Started");
+        assert_eq!(index.target_anchor(&name("docs")), "getting-started");
+        assert_eq!(index.target_titles[&name("docs")], "Getting Started");
+        assert_eq!(
+            index.numref_targets[&name("docs")].subject,
+            NumrefSubject::Section(id.clone())
+        );
+        assert_eq!(
+            index.target_aliases[&name("docs")],
+            AliasedTarget::Section(id)
+        );
+    }
+
+    #[test]
+    fn test_index_label_aliases_leads_an_alias_to_an_untitled_label() {
+        // Given
+        let index = index_of(".. _docs: note_\n\n.. _note:\n\nText.\n");
+
+        // When / Then
+        assert_eq!(index.target_anchor(&name("docs")), "note");
+        assert!(!index.target_titles.contains_key(&name("docs")));
+        assert!(!index.numref_targets.contains_key(&name("docs")));
+    }
+
+    #[test]
+    fn test_index_label_aliases_leaves_out_what_leads_nowhere_in_the_document() {
+        // Given — to a URL, chained and through an alias, to nothing, and to
+        // a title two sections have
+        let index = index_of(
+            ".. _a:\n.. _b: https://b.example\n\n.. _c:\n.. _d: b_\n\n.. _e: missing_\n\n\
+             .. _f: Usage_\n\nUsage\n-----\n\nUsage\n-----\n",
+        );
+
+        // When / Then
+        assert!(index.targets.is_empty());
+        assert!(index.target_aliases.is_empty());
+    }
+
+    #[test]
+    fn test_index_label_aliases_contests_an_alias_defined_twice() {
+        // Given
+        let index = index_of(".. _docs: a_\n.. _docs: b_\n\n.. _a:\n\nText.\n\n.. _b:\n\nText.\n");
+
+        // When / Then
+        assert!(!index.targets.contains_key(&name("docs")));
+        assert!(index.ambiguous_definitions.targets[&name("docs")].contains("page.rst"));
+    }
+
+    #[test]
+    fn test_section_title_is_none_for_an_id_the_document_lacks() {
+        // Given
+        let nodes = [];
+
+        // When / Then
+        assert_eq!(
+            section_title(
+                &nodes,
+                &DocumentAnchors::of(&nodes),
+                &rinx_ast::SectionId::from_title("x")
+            ),
+            None
+        );
+    }
+}

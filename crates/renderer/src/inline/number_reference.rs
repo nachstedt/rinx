@@ -133,7 +133,7 @@ pub(super) fn number_reference_target(
             resolved.doc_path,
             Some(index.target_anchor(&resolved.label).to_string()),
         )
-        .defined_as(rinx_index::DefinitionKey::Label(resolved.label)),
+        .defined_as(index.target_definition(&resolved.label)),
     )
 }
 

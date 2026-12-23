@@ -21,6 +21,7 @@ mod element_numbering;
 mod entity_index;
 mod entity_update_apply;
 mod equation_numbering;
+mod label_aliases;
 mod nav_diagnostics;
 mod numbering_steps;
 mod outline;

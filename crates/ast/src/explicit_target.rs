@@ -14,6 +14,7 @@
 use std::collections::BTreeMap;
 
 use crate::block_id::BlockId;
+use crate::chained_targets::ChainedTargets;
 use crate::children::{Child, for_each_child};
 use crate::directive::Directive;
 use crate::inline_node::InlineNode;
@@ -47,6 +48,9 @@ pub enum ExplicitTargetKind<'a> {
     Internal,
     /// An entity, whose id is a `:ref:` target too.
     Entity,
+    /// Where the target written directly below leads: a `.. _label:` above a
+    /// target with this destination ([`ChainedTargets`]).
+    Chained(&'a LinkDestination),
     /// Wherever `destination` leads: a URI or another target's name, written
     /// as `.. _name: destination` or as an embedded
     /// `` `name <destination>`_ ``.
@@ -62,7 +66,18 @@ pub enum TargetSite {
     Span(Option<Span>),
 }
 
-impl ExplicitTarget<'_> {
+impl<'a> ExplicitTarget<'a> {
+    /// The destination the name stands for, written with it or with the
+    /// target it is chained to — `None` for a place in the document.
+    #[must_use]
+    pub fn destination(&self) -> Option<&'a LinkDestination> {
+        match self.kind {
+            ExplicitTargetKind::Chained(destination)
+            | ExplicitTargetKind::Destination(destination) => Some(destination),
+            ExplicitTargetKind::Internal | ExplicitTargetKind::Entity => None,
+        }
+    }
+
     /// Where the target is defined: its construct's lines, else — for a
     /// construct the parser gave no position of its own — where its name was
     /// written. `None` without a `source_map` for what only one places.
@@ -86,14 +101,23 @@ impl ExplicitTarget<'_> {
     }
 }
 
-/// Every explicit target written in `nodes`, nested ones included: those of
-/// each block in document order, then the embedded references of its inline
-/// content.
+/// Every explicit target written in `nodes`, a whole document's, nested ones
+/// included: those of each block in document order, then the embedded
+/// references of its inline content.
 #[must_use]
 pub fn explicit_targets(nodes: &[Node]) -> Vec<ExplicitTarget<'_>> {
+    explicit_targets_among(nodes, &ChainedTargets::of(nodes))
+}
+
+/// [`explicit_targets`] of a part of a document, whose chained targets are
+/// `chained`.
+pub(crate) fn explicit_targets_among<'a>(
+    nodes: &'a [Node],
+    chained: &ChainedTargets<'a>,
+) -> Vec<ExplicitTarget<'a>> {
     let mut targets = Vec::new();
     walk_nodes(nodes, &mut |node| {
-        block_targets(node, &mut targets);
+        block_targets(node, chained, &mut targets);
         for_each_child(node, &mut |child| {
             if let Child::Inline(inlines) = child {
                 embedded_targets(inlines, &mut targets);
@@ -109,7 +133,8 @@ pub fn explicit_targets(nodes: &[Node]) -> Vec<ExplicitTarget<'_>> {
 /// A name defined twice stands for neither definition, unless both lead to
 /// the same destination — docutils lets `.. _python: https://python.org` be
 /// repeated, and an embedded `` `Python <https://python.org>`_ `` be written
-/// twice. Two entities sharing an id are left out: that clash is the entity
+/// twice. A target chained to that destination is no repetition: docutils
+/// compares the names before it hands them on. Two entities sharing an id are left out: that clash is the entity
 /// family's, not the target namespace's.
 #[must_use]
 pub fn duplicate_explicit_targets<'t, 'a>(
@@ -136,7 +161,11 @@ fn defines_twice(definitions: &[&ExplicitTarget<'_>]) -> bool {
 }
 
 /// The explicit target `node` itself defines, if any — not its children's.
-fn block_targets<'a>(node: &'a Node, targets: &mut Vec<ExplicitTarget<'a>>) {
+fn block_targets<'a>(
+    node: &'a Node,
+    chained: &ChainedTargets<'a>,
+    targets: &mut Vec<ExplicitTarget<'a>>,
+) {
     match node {
         Node::Target {
             name,
@@ -144,10 +173,11 @@ fn block_targets<'a>(node: &'a Node, targets: &mut Vec<ExplicitTarget<'a>>) {
             block,
         } => targets.push(ExplicitTarget {
             name: name.value().clone(),
-            kind: destination.as_ref().map_or(
-                ExplicitTargetKind::Internal,
-                ExplicitTargetKind::Destination,
-            ),
+            kind: match (destination, chained.destination_of(node)) {
+                (Some(destination), _) => ExplicitTargetKind::Destination(destination),
+                (None, Some(destination)) => ExplicitTargetKind::Chained(destination),
+                (None, None) => ExplicitTargetKind::Internal,
+            },
             written: name.id(),
             site: TargetSite::Block(*block),
         }),
@@ -427,6 +457,36 @@ mod tests {
         assert!(
             duplicated(&[embedded("a", "https://one"), embedded("a", "https://one")]).is_empty()
         );
+    }
+
+    #[test]
+    fn test_explicit_targets_chains_a_label_to_the_destination_below() {
+        // Given
+        let nodes = [label("a"), external("b", "https://b"), label("c")];
+
+        // When
+        let targets = explicit_targets(&nodes);
+
+        // Then
+        let destination = LinkDestination::Uri("https://b".to_string());
+        assert_eq!(targets[0].kind, ExplicitTargetKind::Chained(&destination));
+        assert_eq!(targets[0].destination(), Some(&destination));
+        assert_eq!(targets[1].destination(), Some(&destination));
+        assert_eq!(targets[2].kind, ExplicitTargetKind::Internal);
+        assert_eq!(targets[2].destination(), None);
+    }
+
+    #[test]
+    fn test_duplicate_explicit_targets_finds_a_chained_name_given_its_url_again() {
+        // Given — as docutils, which compares the two before chaining `a`
+        let nodes = [
+            label("a"),
+            external("b", "https://one"),
+            external("a", "https://one"),
+        ];
+
+        // When / Then
+        assert_eq!(duplicated(&nodes), ["a"]);
     }
 
     #[test]
