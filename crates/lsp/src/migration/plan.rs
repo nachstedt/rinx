@@ -11,6 +11,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use rinx_ast::Domain;
+use rinx_parser::ParserConfig;
 
 use super::build_file::BuildFile;
 use super::finding::MigrationFinding;
@@ -79,6 +80,21 @@ impl MigrationPlan {
             .map(|file| file.path.as_path())
             .collect()
     }
+}
+
+/// The `rinx_parser.toml` saying what `conf.py` itself sets of `config`, empty
+/// when that is the default.
+fn parser_config_text(config: &ParserConfig) -> String {
+    [
+        ("smartquotes = false\n", config.smartquotes),
+        (
+            "add_function_parentheses = false\n",
+            config.add_function_parentheses,
+        ),
+    ]
+    .into_iter()
+    .filter_map(|(line, is_on)| (!is_on).then_some(line))
+    .collect()
 }
 
 /// What migrating `project` writes, or `None` when it is no Sphinx project.
@@ -165,9 +181,9 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
     let parse_config = if root.join(PARSER_CONFIG_FILE).is_file() {
         Some(PARSER_CONFIG_FILE.to_string())
     } else {
-        // Of a parse configuration, `conf.py` itself sets this only.
-        (!settings.parse.config.smartquotes)
-            .then(|| create(PARSER_CONFIG_FILE, "smartquotes = false\n".to_string()))
+        let text = parser_config_text(&settings.parse.config);
+        (!text.is_empty())
+            .then(|| create(PARSER_CONFIG_FILE, text))
             .flatten()
     };
     let entity_schema = match &facts.needs {
@@ -345,6 +361,23 @@ impl Planner<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_parser_config_text_names_only_what_is_turned_off() {
+        // Given
+        let on = ParserConfig::default();
+        let off = ParserConfig {
+            add_function_parentheses: false,
+            ..ParserConfig::default()
+        };
+
+        // When / Then
+        assert_eq!(parser_config_text(&on), "");
+        assert_eq!(
+            parser_config_text(&off),
+            "add_function_parentheses = false\n"
+        );
+    }
 
     #[test]
     fn test_build_path_of_outside_is_what_follows_the_climb_above_the_root() {

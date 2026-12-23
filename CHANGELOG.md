@@ -477,6 +477,10 @@ incompatible ways.
 - A C declaration with thousands of `[]` or `()`, a `:filter:` with thousands of
   `and`, `or` or `not`, or a `conf.py` with thousands of nested brackets no longer
   crashes the build or the language server.
+- ``:func:`print` `` and ``:meth:`m` `` show `print()` and `m()`, as in Sphinx,
+  also in a heading or glossary term, which are referenced by that text. The new
+  `add_function_parentheses = false` in `rinx_parser.toml` turns it off; the
+  language server and `rinx init` read the setting from `conf.py`.
 
 ## [0.2.1] - 2026-12-14
 

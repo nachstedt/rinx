@@ -7,6 +7,7 @@
 
 use rinx_ast::{Domain, InlineNode, InventoryName, InventorySelector};
 
+use crate::ParserConfig;
 use crate::context::ParseCtx;
 
 use super::backquotes::backquoted_text;
@@ -176,33 +177,64 @@ fn named_role_node(m_str: &str, default_domain: Domain, ctx: &ParseCtx<'_>) -> I
         .unwrap_or_else(|| refused_unknown_role(m_str, written_role_name(m_str), default_domain))
 }
 
+/// How a domain-object role becomes its node: from the text matched, the
+/// default domain and, where the role's title depends on it, the library's
+/// parse configuration.
+#[derive(Clone, Copy)]
+enum DomainRoleHandler {
+    /// A role showing the name as it is written.
+    Named(fn(&str, Domain) -> Option<InlineNode>),
+    /// A role naming something to call, shown with a `()` unless the
+    /// configuration turns that off.
+    Callable(fn(&str, Domain, &ParserConfig) -> Option<InlineNode>),
+}
+
+impl DomainRoleHandler {
+    fn node(
+        self,
+        m_str: &str,
+        default_domain: Domain,
+        config: &ParserConfig,
+    ) -> Option<InlineNode> {
+        match self {
+            Self::Named(handler) => handler(m_str, default_domain),
+            Self::Callable(handler) => handler(m_str, default_domain, config),
+        }
+    }
+}
+
 /// The handler of the domain-object role `kind`, or `None` for any other kind.
 ///
 /// It answers `None` for a role the domain it is written in lacks: a pattern
 /// matches the bare name whatever the default domain, so a bare `:macro:` in
 /// a `py` document gets here though only `c` has it.
-fn domain_role_handler(kind: &str) -> Option<fn(&str, Domain) -> Option<InlineNode>> {
-    match kind {
-        "func" => Some(handle_func_match),
-        "mod" => Some(handle_mod_match),
-        "data" => Some(handle_data_match),
-        "member" => Some(handle_member_match),
-        "meth" => Some(handle_meth_match),
-        "class" => Some(handle_class_match),
-        "attr" => Some(handle_attr_match),
-        "exc" => Some(handle_exc_match),
-        "macro" => Some(handle_macro_match),
-        "struct" => Some(handle_struct_match),
-        "union" => Some(handle_union_match),
-        "type" => Some(handle_type_match),
-        _ => None,
-    }
+fn domain_role_handler(kind: &str) -> Option<DomainRoleHandler> {
+    let of_name = match kind {
+        "func" => return Some(DomainRoleHandler::Callable(handle_func_match)),
+        "meth" => return Some(DomainRoleHandler::Callable(handle_meth_match)),
+        "mod" => handle_mod_match,
+        "data" => handle_data_match,
+        "member" => handle_member_match,
+        "class" => handle_class_match,
+        "attr" => handle_attr_match,
+        "exc" => handle_exc_match,
+        "macro" => handle_macro_match,
+        "struct" => handle_struct_match,
+        "union" => handle_union_match,
+        "type" => handle_type_match,
+        _ => return None,
+    };
+    Some(DomainRoleHandler::Named(of_name))
 }
 
 /// Whether `m_str`, matched by the pattern of `kind`, is written bare though
 /// the default domain has no such role, so that it is none of the fixed ones.
 pub(super) fn is_of_another_domain(kind: &str, m_str: &str, default_domain: Domain) -> bool {
-    domain_role_handler(kind).is_some_and(|handler| handler(m_str, default_domain).is_none())
+    domain_role_handler(kind).is_some_and(|handler| {
+        handler
+            .node(m_str, default_domain, ParserConfig::empty_ref())
+            .is_none()
+    })
 }
 
 /// The reference of an entity role the schema declares with capitals, written
@@ -229,7 +261,8 @@ fn build_inline_node(
         return node;
     }
     if let Some(handler) = domain_role_handler(kind) {
-        return handler(m_str, default_domain)
+        return handler
+            .node(m_str, default_domain, ctx.parser_config())
             .unwrap_or_else(|| named_role_node(m_str, default_domain, ctx));
     }
     match kind {
@@ -266,6 +299,27 @@ mod tests {
         assert!(domain_role_handler("macro").is_some());
         assert!(domain_role_handler("ref").is_none());
         assert!(domain_role_handler("named_role").is_none());
+    }
+
+    #[test]
+    fn test_domain_role_handler_node_hands_the_configuration_to_callables_only() {
+        // Given
+        let config = ParserConfig {
+            add_function_parentheses: false,
+            ..ParserConfig::default()
+        };
+        let displayed = |kind, m_str| {
+            let handler = domain_role_handler(kind).expect("a domain role");
+            match handler.node(m_str, Domain::Py, &config) {
+                Some(InlineNode::DomainObjectReference { display, .. }) => display,
+                node => panic!("no reference: {node:?}"),
+            }
+        };
+
+        // When / Then
+        assert_eq!(displayed("func", ":func:`x()`"), "x");
+        assert_eq!(displayed("meth", ":meth:`x()`"), "x");
+        assert_eq!(displayed("class", ":class:`x()`"), "x()");
     }
 
     #[test]

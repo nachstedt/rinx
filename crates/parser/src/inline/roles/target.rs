@@ -1,3 +1,4 @@
+use crate::ParserConfig;
 use crate::explicit_title::split_explicit_title;
 use crate::inline::escapes::unescape;
 use regex::Captures;
@@ -70,6 +71,38 @@ impl DomainObjectTarget {
 /// here; see [`strip_trailing_call_parens`]. A `!`-suppressed target is
 /// excluded along with everything else, since it is never looked up.
 pub(super) fn parse_domain_object_target(raw: &str, domain: Domain) -> DomainObjectTarget {
+    parse_target_titled_with(raw, domain, str::to_string)
+}
+
+/// Parses the target of a role naming something to call, `:func:` or `:meth:`,
+/// as [`parse_domain_object_target`] does, and shows it with a `()` after it,
+/// or without one where `config` says so. A title the author wrote stays as it
+/// is. Sphinx's `fix_parens` roles do the same while reading the role, so the
+/// `()` counts for a section's id or a glossary term made of the text.
+///
+/// Behind a `!` even `title <target>` gets it: Sphinx shows all of that text.
+pub(super) fn parse_callable_target(
+    raw: &str,
+    domain: Domain,
+    config: &ParserConfig,
+) -> DomainObjectTarget {
+    parse_target_titled_with(raw, domain, |name| {
+        let bare = name.strip_suffix("()").unwrap_or(name);
+        if config.add_function_parentheses {
+            format!("{bare}()")
+        } else {
+            bare.to_string()
+        }
+    })
+}
+
+/// Parses a target whose display, where the author gave it no title, is
+/// `title_of` the name otherwise shown.
+fn parse_target_titled_with(
+    raw: &str,
+    domain: Domain,
+    title_of: impl Fn(&str) -> String,
+) -> DomainObjectTarget {
     // A role sees its content already un-escaped: docutils un-escapes the
     // captured text before handing it to the role, so `foo\(\)` reaches the
     // domain as `foo()` and strips its parens like any other call-shaped
@@ -82,7 +115,7 @@ pub(super) fn parse_domain_object_target(raw: &str, domain: Domain) -> DomainObj
     if let Some(name) = raw.strip_prefix('!') {
         return DomainObjectTarget {
             name: name.to_string(),
-            display: name.to_string(),
+            display: title_of(name),
             link: false,
             search_order: TargetSearchOrder::default(),
         };
@@ -105,8 +138,8 @@ pub(super) fn parse_domain_object_target(raw: &str, domain: Domain) -> DomainObj
     };
     let display = match &explicit_title {
         Some(title) => title.clone(),
-        None if shorten_display => name.rsplit('.').next().unwrap_or(name).to_string(),
-        None => name.to_string(),
+        None if shorten_display => title_of(name.rsplit('.').next().unwrap_or(name)),
+        None => title_of(name),
     };
 
     DomainObjectTarget {
@@ -328,6 +361,60 @@ mod tests {
         // Then
         assert_eq!(target.name, "pkg.mod.foo");
         assert_eq!(target.display, "Custom");
+        assert!(target.link);
+    }
+    /// What a callable's role shows for `raw`, with the parentheses added and
+    /// with them left out.
+    fn callable_displays(raw: &str) -> [String; 2] {
+        [true, false].map(|add_function_parentheses| {
+            let config = ParserConfig {
+                add_function_parentheses,
+                ..ParserConfig::default()
+            };
+            parse_callable_target(raw, Domain::Py, &config).display
+        })
+    }
+    #[test]
+    fn test_parse_callable_target_shows_the_name_with_parentheses_or_without() {
+        // Given / When / Then — what Sphinx 9.0.4 shows for each
+        for (raw, displays) in [
+            ("foo", ["foo()", "foo"]),
+            ("foo()", ["foo()", "foo"]),
+            ("foo ()", ["foo ()", "foo "]),
+            ("foo()()", ["foo()()", "foo()"]),
+            (
+                "operator.add(a, b)",
+                ["operator.add(a, b)()", "operator.add(a, b)"],
+            ),
+            ("~pkg.foo", ["foo()", "foo"]),
+            ("~pkg.foo()", ["foo()", "foo"]),
+            (".foo", ["foo()", "foo"]),
+            ("!foo", ["foo()", "foo"]),
+            ("!foo()", ["foo()", "foo"]),
+            ("!~pkg.foo", ["~pkg.foo()", "~pkg.foo"]),
+            ("!title <foo>", ["title <foo>()", "title <foo>"]),
+        ] {
+            assert_eq!(callable_displays(raw), displays, "{raw}");
+        }
+    }
+    #[test]
+    fn test_parse_callable_target_leaves_a_written_title_alone() {
+        // Given / When / Then
+        for (raw, title) in [
+            ("title <foo>", "title"),
+            ("title <~pkg.foo()>", "title"),
+            ("title() <foo>", "title()"),
+        ] {
+            assert_eq!(callable_displays(raw), [title, title], "{raw}");
+        }
+    }
+    #[test]
+    fn test_parse_callable_target_adds_nothing_to_the_name_looked_up() {
+        // Given / When
+        let target = parse_callable_target("~pkg.foo", Domain::Py, ParserConfig::empty_ref());
+
+        // Then
+        assert_eq!(target.name, "pkg.foo");
         assert!(target.link);
     }
     #[test]

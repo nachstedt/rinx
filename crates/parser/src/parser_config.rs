@@ -1,10 +1,10 @@
 //! A library's parse configuration — its `rinx_parser.toml`.
 //!
 //! What a project tells the parser that is neither a document nor a single
-//! setting a build rule can spell: the roles it ignores, and whether its prose
-//! is set in smart typography. Kept apart
-//! from the site's `rinx.toml`, which only the renderer reads, so that each
-//! is a cache firewall for the other: editing renderer metadata re-parses
+//! setting a build rule can spell: the roles it ignores, whether its prose is
+//! set in smart typography, and whether a function's name is shown with a `()`.
+//! Kept apart from the site's `rinx.toml`, which only the renderer reads, so
+//! that each is a cache firewall for the other: editing renderer metadata re-parses
 //! nothing, and editing this re-parses only the libraries naming it.
 //!
 //! The Bazel build hands it to every parse action of a `rinx_library` that
@@ -32,6 +32,10 @@ pub struct ParserConfig {
     /// Whether prose is set in smart typography: Sphinx's `conf.py` setting
     /// of the same name, which covers dashes and ellipses too.
     pub smartquotes: bool,
+    /// Whether `:func:` and `:meth:` show a `()` after the name: Sphinx's
+    /// `conf.py` setting of the same name. Turned off, they also leave out one
+    /// the author wrote.
+    pub add_function_parentheses: bool,
 }
 
 impl Default for ParserConfig {
@@ -39,6 +43,7 @@ impl Default for ParserConfig {
         Self {
             ignored_roles: IgnoredRoles::default(),
             smartquotes: true,
+            add_function_parentheses: true,
         }
     }
 }
@@ -171,11 +176,13 @@ pub fn load_parser_config(text: &str) -> Result<ParserConfig, Vec<String>> {
     let raw: RawParserConfig = toml::from_str(text).map_err(|error| vec![error.to_string()])?;
     let ignored_roles = IgnoredRoles::new(raw.ignored_roles)
         .map_err(|errors| errors.iter().map(ToString::to_string).collect::<Vec<_>>())?;
+    let defaults = ParserConfig::empty_ref();
     Ok(ParserConfig {
         ignored_roles,
-        smartquotes: raw
-            .smartquotes
-            .unwrap_or(ParserConfig::empty_ref().smartquotes),
+        smartquotes: raw.smartquotes.unwrap_or(defaults.smartquotes),
+        add_function_parentheses: raw
+            .add_function_parentheses
+            .unwrap_or(defaults.add_function_parentheses),
     })
 }
 
@@ -185,6 +192,7 @@ struct RawParserConfig {
     #[serde(default)]
     ignored_roles: Vec<String>,
     smartquotes: Option<bool>,
+    add_function_parentheses: Option<bool>,
 }
 
 #[cfg(test)]
@@ -270,6 +278,16 @@ mod tests {
         assert_eq!(smartquotes("smartquotes = true\n"), Ok(true));
         assert_eq!(smartquotes("smartquotes = false\n"), Ok(false));
         assert!(smartquotes("smartquotes = \"qDe\"\n").is_err());
+    }
+
+    #[test]
+    fn test_load_parser_config_reads_add_function_parentheses() {
+        // Given / When / Then
+        let added = |text| load_parser_config(text).map(|config| config.add_function_parentheses);
+        assert_eq!(added(""), Ok(true));
+        assert_eq!(added("add_function_parentheses = true\n"), Ok(true));
+        assert_eq!(added("add_function_parentheses = false\n"), Ok(false));
+        assert!(added("add_function_parentheses = \"no\"\n").is_err());
     }
 
     #[test]

@@ -105,6 +105,7 @@ rinx_library(
         "//examples/default_role:docs",
         "//examples/ignored_roles:docs",
         "//examples/smartquotes_off:docs",
+        "//examples/function_parentheses_off:docs",
         "//examples/rst_prolog:docs",
         "//examples/sectnum:docs",
         "//examples/dropdown:docs",

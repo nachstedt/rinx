@@ -1,10 +1,11 @@
 use rinx_ast::{Domain, InlineNode, ObjectType};
 
+use crate::ParserConfig;
 use crate::inline::backquotes::backquoted_text;
 use crate::inline::regexes::FUNC_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
-use super::super::target::{parse_domain_object_target, written_domain};
+use super::super::target::{parse_callable_target, written_domain};
 
 /// The role this module reads, as the role table lists it.
 pub(crate) const SPEC: RoleSpec = RoleSpec {
@@ -16,11 +17,17 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
 
 /// Builds the `InlineNode` for a matched `:func:`/`:py:func:`/`:c:func:` role,
 /// or `None` if the given domain had no such role, as every domain does.
-pub(crate) fn handle_func_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
+pub(crate) fn handle_func_match(
+    m_str: &str,
+    default_domain: Domain,
+    config: &ParserConfig,
+) -> Option<InlineNode> {
     let caps = FUNC_ROLE_REGEX.captures(m_str).unwrap();
     let domain = written_domain(&caps, default_domain);
     let object_type = ObjectType::from_role_name(domain, "func")?;
-    Some(parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type))
+    Some(
+        parse_callable_target(backquoted_text(m_str), domain, config).into_inline_node(object_type),
+    )
 }
 
 #[cfg(test)]
@@ -41,13 +48,14 @@ mod tests {
 
     #[test]
     fn test_handle_func_match_resolves_via_given_domain() {
-        let result = handle_func_match(":func:`foo`", Domain::C).unwrap();
+        let result =
+            handle_func_match(":func:`foo`", Domain::C, ParserConfig::empty_ref()).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
                 object_type: ObjectType::C(rinx_ast::CObjectType::Function),
                 name: "foo".to_string(),
-                display: "foo".to_string(),
+                display: "foo()".to_string(),
                 link: true,
                 search_order: TargetSearchOrder::LeastQualifiedFirst,
                 span: None,
@@ -69,7 +77,7 @@ mod tests {
             InlineNode::DomainObjectReference {
                 object_type: ObjectType::C(rinx_ast::CObjectType::Function),
                 name: "foo".to_string(),
-                display: "foo".to_string(),
+                display: "foo()".to_string(),
                 link: true,
                 search_order: TargetSearchOrder::LeastQualifiedFirst,
                 span: None,
@@ -91,7 +99,7 @@ mod tests {
             InlineNode::DomainObjectReference {
                 object_type: ObjectType::Py(rinx_ast::PyObjectType::Function),
                 name: "foo".to_string(),
-                display: "foo".to_string(),
+                display: "foo()".to_string(),
                 link: true,
                 search_order: TargetSearchOrder::LeastQualifiedFirst,
                 span: None,
@@ -113,7 +121,7 @@ mod tests {
             InlineNode::DomainObjectReference {
                 object_type: ObjectType::C(rinx_ast::CObjectType::Function),
                 name: "add".to_string(),
-                display: "add".to_string(),
+                display: "add()".to_string(),
                 link: true,
                 search_order: TargetSearchOrder::LeastQualifiedFirst,
                 span: None,
@@ -135,7 +143,7 @@ mod tests {
             InlineNode::DomainObjectReference {
                 object_type: ObjectType::Py(rinx_ast::PyObjectType::Function),
                 name: "foo".to_string(),
-                display: "foo".to_string(),
+                display: "foo()".to_string(),
                 link: false,
                 search_order: TargetSearchOrder::LeastQualifiedFirst,
                 span: None,
@@ -157,7 +165,7 @@ mod tests {
             InlineNode::DomainObjectReference {
                 object_type: ObjectType::Py(rinx_ast::PyObjectType::Function),
                 name: "pkg.mod.foo".to_string(),
-                display: "foo".to_string(),
+                display: "foo()".to_string(),
                 link: true,
                 search_order: TargetSearchOrder::LeastQualifiedFirst,
                 span: None,
@@ -194,7 +202,8 @@ mod tests {
     #[test]
     fn test_handle_func_match_strips_call_parens_from_a_c_domain_target() {
         // Given / When — `Doc/c-api/object.rst`'s own spelling.
-        let result = handle_func_match(":c:func:`Py_TYPE()`", Domain::C).unwrap();
+        let result =
+            handle_func_match(":c:func:`Py_TYPE()`", Domain::C, ParserConfig::empty_ref()).unwrap();
 
         // Then
         assert_eq!(
@@ -213,7 +222,12 @@ mod tests {
     #[test]
     fn test_handle_func_match_strips_call_parens_from_a_py_domain_target() {
         // Given / When — `Doc/library/compileall.rst`'s own spelling.
-        let result = handle_func_match(":py:func:`sys.getrecursionlimit()`", Domain::Py).unwrap();
+        let result = handle_func_match(
+            ":py:func:`sys.getrecursionlimit()`",
+            Domain::Py,
+            ParserConfig::empty_ref(),
+        )
+        .unwrap();
 
         // Then
         assert_eq!(
