@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colours — rinx</title>
+  <link rel="stylesheet" href="../../../../default.css">
+  <script defer src="../../../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../entities/index.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="basics.html">&larr; Basics</a>
+        <a class="next" href="layout.html">Layout &rarr;</a>
+      </nav>
+      
+      <a id="button-link-colors"></a>
+<h1 id="colours">Colours</h1>
+<p><code>:color:</code> takes any of sphinx-design’s eleven semantic colours — the same
+eleven a <code>.. dropdown::</code> paints its summary bar with. Each becomes one CSS
+class this site’s stylesheet defines, so a colour nobody styled would render
+as an unpainted button rather than as an error; that is why the value is
+checked while parsing.</p>
+<h2 id="filled">Filled</h2>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary" href="https://example.com/primary"><span>primary</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-secondary" href="https://example.com/secondary"><span>secondary</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-success" href="https://example.com/success"><span>success</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-info" href="https://example.com/info"><span>info</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-warning" href="https://example.com/warning"><span>warning</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-danger" href="https://example.com/danger"><span>danger</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-light" href="https://example.com/light"><span>light</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-muted" href="https://example.com/muted"><span>muted</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-dark" href="https://example.com/dark"><span>dark</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-white" href="https://example.com/white"><span>white</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-black" href="https://example.com/black"><span>black</span></a>
+</p>
+<h2 id="outlined">Outlined</h2>
+<p><code>:outline:</code> draws the same colour as a border and text on no fill. It needs
+a <code>:color:</code> to outline — written alone it produces no class at all, which is
+why this build reports that pair rather than leaving it silently invisible
+(see <code>diagnostics</code>).</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-primary" href="https://example.com/primary-outline"><span>primary, outlined</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-danger" href="https://example.com/danger-outline"><span>danger, outlined</span></a>
+</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-outline-dark" href="https://example.com/dark-outline"><span>dark, outlined</span></a>
+</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="basics.html">&larr; Basics</a>
+        <a class="next" href="layout.html">Layout &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

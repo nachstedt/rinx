@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV Tables — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="list_table.html">&larr; List Tables</a>
+        <a class="next" href="../code/index.html">Code &rarr;</a>
+      </nav>
+      
+      <h1 id="csv-tables">CSV Tables</h1>
+<p><code>.. csv-table::</code> specifies a table as CSV data rather than character-art or a
+nested bullet list. It shares every presentation option with
+<code>.. list-table::</code> — the two parse into the same node and render through the
+same code — and adds its own options for where the data comes from and how it
+is tokenized.</p>
+<p>Cell content is parsed as full block-level RST, exactly like a grid table cell.</p>
+<h2 id="basic-csv-table">Basic CSV Table</h2>
+<table class="csv-table">
+<tbody>
+<tr>
+<td><p>Fruit</p>
+</td>
+<td><p>Colour</p>
+</td>
+</tr>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+<tr>
+<td><p>Banana</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="table-with-a-title">Table with a Title</h2>
+<p>The directive’s argument, if given, becomes the table’s caption:</p>
+<table class="csv-table">
+<caption><span class="caption-number">Table 5 </span>Popular Fruits</caption>
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+<tr>
+<td><p>Banana</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="header-rows"><code>:header-rows:</code></h2>
+<p>Marks the leading N rows of the data as header rows, rendered inside
+<code>&lt;thead&gt;</code>:</p>
+<table class="csv-table">
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Colour</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+<tr>
+<td><p>Banana</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="header"><code>:header:</code></h2>
+<p>Supplies header rows as CSV data in the option itself, so the body holds only
+the table’s real data. They are prepended to the rows and counted as header
+rows automatically:</p>
+<table class="csv-table">
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Colour</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+<tr>
+<td><p>Banana</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><code>:header:</code> and <code>:header-rows:</code> add up — the table below has two header
+rows, one from each:</p>
+<table class="csv-table">
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Colour</p>
+</th>
+</tr>
+<tr>
+<th><p>Citrus</p>
+</th>
+<th><p>Group</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Lemon</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stub-columns"><code>:stub-columns:</code></h2>
+<p>Marks the leading N columns as stub (row-header) columns in every row,
+rendered as <code>&lt;th scope="row"&gt;</code>:</p>
+<table class="csv-table">
+<thead>
+<tr>
+<th><p>Setting</p>
+</th>
+<th><p>Default</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><p>verbose</p>
+</th>
+<td><p>false</p>
+</td>
+</tr>
+<tr>
+<th scope="row"><p>retries</p>
+</th>
+<td><p>3</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="widths"><code>:widths:</code></h2>
+<p>Sets relative column widths — <code>auto</code> and <code>grid</code> both let the renderer
+decide, while an explicit list of integers is normalized into percentages:</p>
+<table class="csv-table">
+<colgroup>
+<col style="width: 20.00%" />
+<col style="width: 80.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Key</p>
+</th>
+<th><p>Description</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>name</p>
+</td>
+<td><p>A short human-readable identifier.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="width"><code>:width:</code></h2>
+<p>Sets the overall table width:</p>
+<table class="csv-table" style="width: 60%">
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="align"><code>:align:</code></h2>
+<p>Aligns the table on the page — <code>left</code>, <code>center</code>, or <code>right</code>:</p>
+<table class="csv-table align-center" style="width: 50%">
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="class"><code>:class:</code></h2>
+<p>Adds extra CSS classes to the rendered <code>&lt;table&gt;</code>, after the <code>csv-table</code>
+class the directive always carries:</p>
+<table class="csv-table compact">
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="name-and-cross-referencing"><code>:name:</code> and Cross-Referencing</h2>
+<p>Gives the table a hyperlink target, referenceable via <code>:ref:</code>. As with any
+other internal target in rinx today, the link resolves to this
+<em>document</em>, not precisely to the table itself.</p>
+<a id="fruit-csv-table"></a>
+<table class="csv-table">
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="csv_table.html#fruit-csv-table">fruit-csv-table</a> for the fruit table above.</p>
+<h2 id="quoting">Quoting</h2>
+<p>A field wrapped in double quotes may contain the delimiter, a doubled quote
+(which stands for one literal quote), and even line breaks:</p>
+<table class="csv-table">
+<thead>
+<tr>
+<th><p>Name</p>
+</th>
+<th><p>Note</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apple, Braeburn</p>
+</td>
+<td><p>A cultivar whose name contains a comma.</p>
+</td>
+</tr>
+<tr>
+<td><p>He said “hello”</p>
+</td>
+<td><p>A doubled quote is one literal quote.</p>
+</td>
+</tr>
+<tr>
+<td><p>First line
+second line</p>
+</td>
+<td><p>A quoted field may span lines.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="delim"><code>:delim:</code></h2>
+<p>Changes the field delimiter. It accepts a literal character, the words
+<code>space</code> and <code>tab</code>, or a character code such as <code>0x3B</code>:</p>
+<table class="csv-table">
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+<tr>
+<td><p>Banana</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="csv-table">
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+<tr>
+<td><p>Banana</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quote"><code>:quote:</code></h2>
+<p>Changes the quoting character:</p>
+<table class="csv-table">
+<tbody>
+<tr>
+<td><p>Apple, Braeburn</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="escape"><code>:escape:</code></h2>
+<p>Sets an escape character, an alternative to doubling the quote:</p>
+<table class="csv-table">
+<tbody>
+<tr>
+<td><p>He said “hello”</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="keepspace"><code>:keepspace:</code></h2>
+<p>By default the whitespace following a delimiter is stripped. <code>:keepspace:</code>
+keeps it in the field text:</p>
+<table class="csv-table">
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><blockquote>
+<p>Red</p>
+</blockquote>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="file"><code>:file:</code></h2>
+<p>Reads the data from a file instead of the directive body. The path resolves
+relative to this document, and the file must be declared in the library’s
+<code>parse_data</code> attribute in <code>BUILD.bazel</code> so it reaches the parse action:</p>
+<table class="csv-table">
+<caption><span class="caption-number">Table 6 </span>Fruits, from a file</caption>
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Colour</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+<tr>
+<td><p>Banana</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+<tr>
+<td><p>Grape, Concord</p>
+</td>
+<td><p>Purple</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>A file a Bazel rule generates is declared the same way, and named by its path
+in the workspace, as if it lay beside its source:</p>
+<table class="csv-table">
+<caption><span class="caption-number">Table 7 </span>Fruits, from a file a genrule wrote</caption>
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Colour</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+</tr>
+<tr>
+<td><p>Banana</p>
+</td>
+<td><p>Yellow</p>
+</td>
+</tr>
+<tr>
+<td><p>Grape, Concord</p>
+</td>
+<td><p>Purple</p>
+</td>
+</tr>
+<tr>
+<td><p>Quince</p>
+</td>
+<td><p>Golden</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ragged-rows">Ragged Rows</h2>
+<p>A row with fewer fields than the widest row is padded with empty cells rather
+than rejected:</p>
+<table class="csv-table">
+<thead>
+<tr>
+<th><p>Fruit</p>
+</th>
+<th><p>Colour</p>
+</th>
+<th><p>Note</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Apple</p>
+</td>
+<td><p>Red</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p>Banana</p>
+</td>
+<td><p>Yellow</p>
+</td>
+<td><p>Best when speckled.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rst-inside-a-cell">RST Inside a Cell</h2>
+<p>Every field is reparsed as block-level RST, so inline markup, literals and
+cross-references all work inside a cell:</p>
+<table class="csv-table">
+<thead>
+<tr>
+<th><p>Construct</p>
+</th>
+<th><p>Example</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Emphasis</p>
+</td>
+<td><p><em>emphasized text</em></p>
+</td>
+</tr>
+<tr>
+<td><p>Literal</p>
+</td>
+<td><p><code>literal text</code></p>
+</td>
+</tr>
+<tr>
+<td><p>Reference</p>
+</td>
+<td><p><a href="csv_table.html#fruit-csv-table">fruit-csv-table</a></p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="markup-in-the-title">Markup in the Title</h2>
+<p>A title is inline markup:</p>
+<table class="csv-table">
+<caption><span class="caption-number">Table 8 </span>Sizes in <code>px</code>, <em>rounded</em></caption>
+<tbody>
+<tr>
+<td><p>Small</p>
+</td>
+<td><p>8</p>
+</td>
+</tr>
+<tr>
+<td><p>Large</p>
+</td>
+<td><p>32</p>
+</td>
+</tr>
+</tbody>
+</table>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="list_table.html">&larr; List Tables</a>
+        <a class="next" href="../code/index.html">Code &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

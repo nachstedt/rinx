@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sectnum Directives — rinx</title>
+  <link rel="stylesheet" href="../../../../default.css">
+  <script defer src="../../../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../entities/index.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="../contents/index.html">&larr; Contents Directives</a>
+        <a class="next" href="default.html">Default Numbering &rarr;</a>
+      </nav>
+      
+      <a id="sectnum-index"></a>
+<h1 id="sectnum-directives">Sectnum Directives</h1>
+<p><code>.. sectnum::</code> (docutils’ other spelling: <code>.. section-numbering::</code>) numbers
+every section in the document it’s written in, wherever it’s written — unlike
+<code>.. contents::</code>, its effect is document-wide rather than scoped to where the
+directive sits, so unlike <a href="../contents/index.html#contents-index">Contents Directives</a> each option combination below
+gets its own page instead of a single page with several <code>:local:</code> examples.</p>
+<ul>
+  <li><a href="default.html">Default Numbering</a>
+<ul>
+  <li><a href="default.html#installing"><span class="section-number">1. </span>Installing</a>
+<ul>
+  <li><a href="default.html#from-source"><span class="section-number">1.1. </span>From Source</a></li>
+</ul>
+  </li>
+  <li><a href="default.html#configuring"><span class="section-number">2. </span>Configuring</a></li>
+</ul>
+  </li>
+  <li><a href="depth.html">Depth Limit</a>
+<ul>
+  <li><a href="depth.html#installing"><span class="section-number">1. </span>Installing</a>
+<ul>
+  <li><a href="depth.html#from-source">From Source</a></li>
+</ul>
+  </li>
+  <li><a href="depth.html#configuring"><span class="section-number">2. </span>Configuring</a></li>
+</ul>
+  </li>
+  <li><a href="start.html">Start Value</a>
+<ul>
+  <li><a href="start.html#installing"><span class="section-number">5. </span>Installing</a></li>
+  <li><a href="start.html#configuring"><span class="section-number">6. </span>Configuring</a></li>
+</ul>
+  </li>
+  <li><a href="prefix_suffix.html">Prefix and Suffix</a>
+<ul>
+  <li><a href="prefix_suffix.html#installing"><span class="section-number">1. </span>Installing</a></li>
+  <li><a href="prefix_suffix.html#configuring"><span class="section-number">2. </span>Configuring</a></li>
+</ul>
+  </li>
+</ul>
+<h2 id="default-numbering">Default numbering</h2>
+<p>“Default” numbers every section and subsection with no options at all.</p>
+<h2 id="depth-limit">Depth limit</h2>
+<p>“Depth” stops one level short with <code>:depth: 1</code>.</p>
+<h2 id="start-value">Start value</h2>
+<p>“Start” begins its first chapter at <code>:start: 5</code> instead of <code>1</code>.</p>
+<h2 id="prefix-and-suffix">Prefix and suffix</h2>
+<p>“Prefix and Suffix” wraps every number in literal text with <code>:prefix:</code> and
+<code>:suffix:</code>.</p>
+<h2 id="precedence-with-numbered">Precedence with <code>:numbered:</code></h2>
+<p>A document reached by a <code>:numbered:</code> toctree that also writes its own
+<code>.. sectnum::</code> ignores the directive entirely — the toctree’s numbering
+wins, exactly like a nested <code>:numbered:</code> toctree is ignored inside an
+already-numbered subtree. See <a href="../toctree/index.html#toctree-index">Toctree Directives</a>’s own “Numbering” section
+for that page.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="../contents/index.html">&larr; Contents Directives</a>
+        <a class="next" href="default.html">Default Numbering &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

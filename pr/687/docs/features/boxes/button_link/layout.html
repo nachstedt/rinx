@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout — rinx</title>
+  <link rel="stylesheet" href="../../../../default.css">
+  <script defer src="../../../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../entities/index.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="colors.html">&larr; Colours</a>
+        <a class="next" href="diagnostics.html">Diagnostics &rarr;</a>
+      </nav>
+      
+      <a id="button-link-layout"></a>
+<h1 id="layout">Layout</h1>
+<h2 id="alignment">Alignment</h2>
+<p><code>:align:</code> takes <code>left</code>, <code>right</code>, <code>center</code> or <code>justify</code>. It is
+written on the <em>paragraph</em> holding the button rather than on the button
+itself, which is how sphinx-design builds it — so it aligns the button within
+the line it occupies:</p>
+<p class="sd-text-left">
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary" href="https://example.com/left"><span>left</span></a>
+</p>
+<p class="sd-text-center">
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary" href="https://example.com/center"><span>center</span></a>
+</p>
+<p class="sd-text-right">
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary" href="https://example.com/right"><span>right</span></a>
+</p>
+<h2 id="expanding">Expanding</h2>
+<p><code>:expand:</code> fills the width available. The button is wrapped in a grid
+container, so the width belongs to the container and the button fills it:</p>
+<p>
+<span class="sd-d-grid"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-success" href="https://example.com/expanded"><span>This button fills the width of its container</span></a></span>
+</p>
+<h2 id="shadow-and-tooltip">Shadow and tooltip</h2>
+<p><code>:shadow:</code> draws the button raised, and <code>:tooltip:</code> becomes the <code>title</code>
+attribute — a native tooltip, so hovering shows it:</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-info sd-shadow-sm" href="https://example.com/raised" title="Shown by the browser on hover"><span>Raised, with a tooltip</span></a>
+</p>
+<h2 id="clickable-parent">Clickable parent</h2>
+<p><code>:click-parent:</code> stretches the button’s hit area over its whole positioned
+ancestor, which is how a card becomes clickable through the button inside it.
+Inside a <code>.. grid-item::</code> — the shape it is written in most often:</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row docutils">
+<div class="sd-col sd-d-flex-column sd-border-1 docutils">
+<p>A cell whose whole area is clickable, because the button in it carries
+<code>:click-parent:</code>.</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-primary sd-stretched-link" href="https://example.com/stretched"><span>Click anywhere in this cell</span></a>
+</p>
+</div>
+</div>
+</div>
+<h2 id="extra-classes">Extra classes</h2>
+<p><code>:class:</code> adds classes to the button itself — the escape hatch a project’s
+own stylesheet hooks into. This site defines nothing for the name below, so
+the button renders unchanged:</p>
+<p>
+<a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-dark example-button" href="https://example.com/classed"><span>With an extra class</span></a>
+</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="colors.html">&larr; Colours</a>
+        <a class="next" href="diagnostics.html">Diagnostics &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

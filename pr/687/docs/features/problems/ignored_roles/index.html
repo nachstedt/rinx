@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ignored Roles — rinx</title>
+  <link rel="stylesheet" href="../../../../default.css">
+  <script defer src="../../../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../entities/index.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="../noqa.html">&larr; Suppressing diagnostics</a>
+        <a class="next" href="../../../entities.html">Entities &rarr;</a>
+      </nav>
+      
+      <a id="ignored-roles-index"></a>
+<h1 id="ignored-roles">Ignored Roles</h1>
+<p>A Sphinx project may use roles its own extensions provide, which rinx does not
+implement. Its library lists them as <code>ignored_roles</code> in the
+<code>rinx_parser.toml</code> its <code>parse_config</code> names, and each is shown as its text,
+as docutils shows a role it has no meaning for:</p>
+<ul>
+<li><p>Before the text: fixed in 4321.</p>
+</li>
+<li><p>After the text: reported in 1234.</p>
+</li>
+<li><p>With a domain: as knuth1984 shows.</p>
+</li>
+</ul>
+<p>A role neither implemented nor ignored keeps the source it was written as,
+and is reported as <code>interpreted.unknown-role</code> — silenced here:</p>
+<p>:gh:`99`.</p>
+<p>A role Sphinx defines that rinx does not implement yet is reported as
+<code>interpreted.unsupported-role</code> instead, which the language server shows as
+information in a Sphinx project:</p>
+<p>Press :kbd:`Ctrl+C`.</p>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="../noqa.html">&larr; Suppressing diagnostics</a>
+        <a class="next" href="../../../entities.html">Entities &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
