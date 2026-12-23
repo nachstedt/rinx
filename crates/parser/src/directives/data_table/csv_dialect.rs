@@ -3,9 +3,10 @@
 //!
 //! docutils builds a Python `csv.Dialect` from `:delim:`, `:quote:`,
 //! `:escape:` and `:keepspace:`; this module builds the `csv` crate's
-//! equivalent. Two places where the two cannot be made identical are called
-//! out at their implementations below — non-ASCII delimiters, and the exact
-//! reach of `skipinitialspace`.
+//! equivalent. The one place where the two cannot be made identical, a
+//! non-ASCII delimiter, is called out at its implementation below.
+
+use std::borrow::Cow;
 
 use crate::diagnostics::Diagnostics;
 use rinx_ast::{Diagnostic, DiagnosticCode, Span, TableSource};
@@ -169,7 +170,12 @@ fn resolve_single_char(raw: &str) -> Option<char> {
 /// unterminated quoted field, say), for the caller to surface as a
 /// diagnostic.
 pub(super) fn parse_csv_rows(data: &str, dialect: &CsvDialect) -> Result<Vec<Vec<String>>, String> {
-    if has_unterminated_quote(data, dialect) {
+    let data = if dialect.keepspace {
+        Cow::Borrowed(data)
+    } else {
+        Cow::Owned(without_initial_spaces(data, dialect))
+    };
+    if has_unterminated_quote(&data, dialect) {
         return Err("unterminated quoted field".to_string());
     }
 
@@ -192,12 +198,7 @@ pub(super) fn parse_csv_rows(data: &str, dialect: &CsvDialect) -> Result<Vec<Vec
     let mut rows = Vec::new();
     for record in reader.records() {
         let record = record.map_err(|error| error.to_string())?;
-        rows.push(
-            record
-                .iter()
-                .map(|field| trim_leading_space(field, dialect.keepspace))
-                .collect(),
-        );
+        rows.push(record.iter().map(str::to_string).collect());
     }
     Ok(rows)
 }
@@ -230,21 +231,44 @@ fn has_unterminated_quote(data: &str, dialect: &CsvDialect) -> bool {
     in_quotes
 }
 
-/// **Deliberate deviation from docutils:** Python's `skipinitialspace` strips
-/// leading whitespace only where it sits between the delimiter and an
-/// *unquoted* field, whereas by the time the `csv` crate hands a field back,
-/// whether it was quoted is no longer visible. So the trim is applied to
-/// every field. The observable outcome differs only for a quoted field
-/// deliberately opening with a space, which the author can preserve with
-/// `:keepspace:`. Do not "fix" this by switching to the crate's
-/// `Trim::Fields`, which would also strip *trailing* whitespace that docutils
-/// keeps.
-fn trim_leading_space(field: &str, keepspace: bool) -> String {
-    if keepspace {
-        field.to_string()
-    } else {
-        field.trim_start_matches([' ', '\t']).to_string()
+/// `data` without the spaces between the start of a field and what it holds,
+/// which Python's `skipinitialspace` leaves out for docutils.
+///
+/// Done before the data is split, since a quote opens a quoted field only as
+/// the field's first character: behind a space, the field would be cut at the
+/// first delimiter or line break inside its quotes.
+fn without_initial_spaces(data: &str, dialect: &CsvDialect) -> String {
+    let delimiter = char::from(dialect.delimiter);
+    let quote = char::from(dialect.quote);
+    let escape = dialect.escape.map(char::from);
+    let mut kept = String::with_capacity(data.len());
+    let mut at_start = true;
+    let mut quoted = false;
+    let mut chars = data.chars().peekable();
+    while let Some(char) = chars.next() {
+        if at_start && char == ' ' {
+            continue;
+        }
+        kept.push(char);
+        if escape == Some(char) {
+            kept.extend(chars.next());
+            at_start = false;
+        } else if quoted {
+            // A doubled quote stands for one and closes nothing.
+            if char == quote
+                && chars
+                    .next_if_eq(&quote)
+                    .map(|next| kept.push(next))
+                    .is_none()
+            {
+                quoted = false;
+            }
+        } else {
+            quoted = at_start && char == quote;
+            at_start = char == delimiter || char == '\n';
+        }
     }
+    kept
 }
 
 #[cfg(test)]
@@ -666,10 +690,36 @@ mod tests {
     }
 
     #[test]
-    fn test_trim_leading_space_leaves_the_field_alone_under_keepspace() {
-        // Given / When / Then
-        assert_eq!(trim_leading_space("  x ", true), "  x ");
-        assert_eq!(trim_leading_space("  x ", false), "x ");
-        assert_eq!(trim_leading_space("\tx", false), "x");
+    fn test_parse_csv_rows_reads_a_quoted_field_behind_a_space() {
+        // Given
+        let data = "Quince, \"Cook it,\nthen again.\"\n\"a\"\"b, c\",  \" d\"\n";
+
+        // When
+        let parsed = rows(data, &CsvDialect::default());
+
+        // Then
+        assert_eq!(
+            parsed,
+            vec![
+                vec!["Quince", "Cook it,\nthen again."],
+                vec!["a\"b, c", " d"]
+            ]
+        );
+    }
+
+    #[test]
+    fn test_without_initial_spaces_keeps_every_other_space() {
+        // Given
+        let dialect = CsvDialect {
+            escape: Some(b'\\'),
+            ..CsvDialect::default()
+        };
+        let data = "  a b ,  \"x,  y\" ,  \\\"z\n  c";
+
+        // When
+        let kept = without_initial_spaces(data, &dialect);
+
+        // Then
+        assert_eq!(kept, "a b ,\"x,  y\" ,\\\"z\nc");
     }
 }
