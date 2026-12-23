@@ -23,12 +23,18 @@ host: it points `FONTCONFIG_FILE` at a configuration listing no fonts, which
 works whether or not the host has `libfontconfig` at all, and names the
 bundled DejaVu faces in the properties file. It also gives Java a fresh
 `user.home`, since Java caches what fontconfig told it under `~/.java/fonts`
-and trusts that cache over fontconfig. Java on macOS takes its fonts from
-CoreText instead and ignores both, so there the host's fonts still apply.
+and trusts that cache over fontconfig.
+
+Java on macOS takes its fonts from CoreText instead and ignores both (#462), so
+PlantUML does not ask Java for a font at all: `//rules/plantuml:bundled_fonts`
+replaces the one class that did, on every platform, and loads the faces from
+the directory the launcher names in the `rinx.plantuml.fonts` property. The
+above remains for Java itself, which sets up its own fonts before it loads any.
 """
 
 # The oldest runtime the jar's ELK classes load on (class file version 65).
 _PLANTUML_JAVA_RUNTIME = "remotejdk_21"
+_PLANTUML_JAVA_LANGUAGE = "21"
 
 # Java's logical fonts, each with the bundled face for its plain, bold, italic
 # and bold-italic style. PlantUML draws in `SansSerif` unless a diagram names
@@ -70,18 +76,27 @@ cat > "$tmp/fontconfig.properties" <<EOF
 FONTCONFIG_FILE="$tmp/fonts.conf" JAVA_RUNFILES="$runfiles" "$runfiles/{binary}" \\
   "--jvm_flag=-Duser.home=$tmp/home" \\
   "--jvm_flag=-Dsun.awt.fontconfig=$tmp/fontconfig.properties" \\
+  "--jvm_flag=-Drinx.plantuml.fonts=$fonts" \\
   "$@"
 """
 
 def _pin_java_runtime_impl(_settings, _attr):
     # Reached from `rinx_site`'s `cfg = "exec"` attribute, so this already is
     # the exec configuration, whose Java runtime is `java_runtime_version`.
-    return {"//command_line_option:java_runtime_version": _PLANTUML_JAVA_RUNTIME}
+    # The language version is pinned with it: a build set to a newer one would
+    # compile `//rules/plantuml` to classes this runtime cannot load.
+    return {
+        "//command_line_option:java_language_version": _PLANTUML_JAVA_LANGUAGE,
+        "//command_line_option:java_runtime_version": _PLANTUML_JAVA_RUNTIME,
+    }
 
 _pin_java_runtime = transition(
     implementation = _pin_java_runtime_impl,
     inputs = [],
-    outputs = ["//command_line_option:java_runtime_version"],
+    outputs = [
+        "//command_line_option:java_language_version",
+        "//command_line_option:java_runtime_version",
+    ],
 )
 
 def _runfiles_path(workspace_name, short_path):

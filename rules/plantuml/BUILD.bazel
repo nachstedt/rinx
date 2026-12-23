@@ -1,0 +1,30 @@
+load("@rules_java//java:defs.bzl", "java_library", "java_test")
+
+# PlantUML's font lookup, replaced by one that reads the bundled font files.
+# It takes effect by coming before the jar on `//:plantuml_binary`'s class path.
+java_library(
+    name = "bundled_fonts",
+    srcs = ["net/sourceforge/plantuml/klimt/font/FontStack.java"],
+    visibility = ["//:__pkg__"],
+    deps = ["//:plantuml_import"],
+)
+
+java_test(
+    name = "bundled_fonts_test",
+    size = "small",
+    srcs = ["net/sourceforge/plantuml/klimt/font/FontStackTest.java"],
+    data = [
+        "@dejavu_fonts//:fonts",
+        "@plantuml_jar//file",
+    ],
+    env = {
+        "FONT_FILES": "$(rootpaths @dejavu_fonts//:fonts)",
+        "PLANTUML_JAR": "$(rootpath @plantuml_jar//file)",
+    },
+    main_class = "net.sourceforge.plantuml.klimt.font.FontStackTest",
+    use_testrunner = False,
+    deps = [
+        ":bundled_fonts",
+        "//:plantuml_import",
+    ],
+)

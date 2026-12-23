@@ -14,12 +14,17 @@ alias(
 java_import(
     name = "plantuml_import",
     jars = ["@plantuml_jar//file"],
+    visibility = ["//rules/plantuml:__pkg__"],
 )
 
 java_binary(
     name = "plantuml_binary",
     main_class = "net.sourceforge.plantuml.Run",
-    runtime_deps = [":plantuml_import"],
+    # In class path order: the first replaces a class of the jar.
+    runtime_deps = [
+        "//rules/plantuml:bundled_fonts",
+        ":plantuml_import",
+    ],
 )
 
 # What rules/site.bzl runs: the binary above, pinned to the Java runtime the

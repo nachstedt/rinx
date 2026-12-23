@@ -306,9 +306,6 @@ jobs:
     - name: Run diagram cache firewall test
       run: ./tests/test_diagram_cache_firewall.sh
 
-    - name: Run diagram fonts test
-      run: ./tests/test_diagram_fonts.sh
-
     - name: Run intersphinx test
       run: ./tests/test_intersphinx.sh
 
@@ -323,6 +320,36 @@ jobs:
 
     - name: Run init from Sphinx test
       run: ./tests/test_init_from_sphinx.sh
+
+  # A diagram must have the same bytes on every platform (#462), which only
+  # compiling it on macOS as well can show: Java takes its fonts from the host
+  # there in a way no Linux test reproduces. macOS runs when the `macos` input
+  # asks for it.
+  diagram-fonts:
+    name: Bazel / diagram fonts (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.macos && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Set up Bazel
+      uses: bazel-contrib/setup-bazel@0.19.2
+      with:
+        bazelisk-cache: true
+        # Restores what the `bazel` job saved, and never saves its own subset.
+        disk-cache: bazel
+        repository-cache: true
+        cache-save: false
+
+    - name: Test the bundled font lookup
+      run: bazel test //rules/plantuml:all
+
+    - name: Run diagram fonts test
+      run: ./tests/test_diagram_fonts.sh
 
   # The Bazel Central Registry's presubmit (.bcr/presubmit.yml), replayed on
   # every pull request so a release never learns of a failure from the registry
@@ -848,7 +875,7 @@ jobs:
   ci-ok:
     name: CI result
     if: always()
-    needs: [rust-lint, rust-test, rust-coverage, fuzz-smoke, rust-package, bazel, bcr-presubmit, benchmarks, python, rinx-binary, vscode-lint, vscode, vscode-package, vscode-vsix, editor-neovim, editor-emacs, editor-helix]
+    needs: [rust-lint, rust-test, rust-coverage, fuzz-smoke, rust-package, bazel, diagram-fonts, bcr-presubmit, benchmarks, python, rinx-binary, vscode-lint, vscode, vscode-package, vscode-vsix, editor-neovim, editor-emacs, editor-helix]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

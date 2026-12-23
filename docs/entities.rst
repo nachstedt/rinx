@@ -1144,7 +1144,7 @@ each diagram's expanded source, and a per-document compile turns it into an
 SVG; an edit that leaves a diagram's text unchanged starts no JVM. The layout
 engine is ELK, which ships inside the PlantUML jar, and the text is measured
 with DejaVu fonts the build brings, so neither a Graphviz ``dot`` nor any fonts
-need to be installed, and a diagram looks the same on every Linux machine. See
+need to be installed, and a diagram looks the same on every machine. See
 ``docs/decisions/012-entity-diagrams.md``.
 
 Migrating from sphinx-needs

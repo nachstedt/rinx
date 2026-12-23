@@ -254,6 +254,17 @@ on rinx. So `//:plantuml_tool` is a `plantuml_tool` rule (`rules/plantuml.bzl`)
 whose transition runs the PlantUML `java_binary` on `remotejdk_21`. The
 transition sits on that one edge, so no other target's configuration changes.
 
+The same tool brings the DejaVu fonts PlantUML measures text with, since the
+host's would be an undeclared input of every diagram. Pointing Java at them
+works on Linux only: on macOS the JDK hard-codes its logical fonts to CoreText's
+and ignores `fontconfig.properties`, and `GraphicsEnvironment.registerFont`
+cannot replace a logical font and refuses a family the host has. So
+`rules/plantuml/` replaces `FontStack`, the one PlantUML class that turns a name
+into a Java font, with one that loads the bundled files. Java draws a font
+loaded from a file with its own FreeType on every platform. The cost is a class
+that must follow PlantUML's upgrades; it is used on Linux too, so a pull request
+that breaks it fails there rather than in the nightly macOS run.
+
 Two alternatives were rejected:
 
 - **Smetana**, PlantUML's Java port of Graphviz, was the first choice, being

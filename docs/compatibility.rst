@@ -705,7 +705,8 @@ always available, and its name cannot be used by an entity schema.
        - Laid out by the ELK engine bundled in PlantUML, never a Graphviz
          ``dot`` on the host, so layouts differ from a Sphinx build's.
        - Text is measured with the DejaVu fonts the build brings, never the
-         host's, so a Linux host needs no fonts installed.
+         host's, whatever font a diagram names, so a Linux host needs no fonts
+         installed.
        - ``:scale:`` without ``:width:`` warns.
        - ``:save:``, ``:alt:``, ``:height:``, ``:max-width:``,
          ``:html_format:`` and ``:latex_format:`` are refused.

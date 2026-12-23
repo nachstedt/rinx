@@ -32,6 +32,7 @@ bazel run //scripts:benchmark     # CPython docs benchmark (see docs/benchmark.r
 # Python scripts (scripts/, examples/shared/) — see docs/dev/python.md
 uv run ruff format && uv run ruff check && uv run ty check && uv run pytest --cov
 bazel test //scripts:all //tests/js:all   # the scripts' pytest files, and the theme's browser scripts (Bazel only)
+bazel test //rules/plantuml:all   # the Java class giving PlantUML its fonts (Bazel only)
 
 # VS Code extension (editors/vscode) — npm, not Bazel
 npm ci && npm run typecheck && npm run lint && npm run format:check
