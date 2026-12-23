@@ -1,0 +1,34 @@
+load("//rules:pagefind.bzl", "pagefind_tool")
+
+_PLATFORMS = [
+    (os, cpu)
+    for os in ["linux", "macos"]
+    for cpu in ["x86_64", "aarch64"]
+]
+
+[
+    config_setting(
+        name = "%s_%s" % (os, cpu),
+        constraint_values = [
+            "@platforms//os:" + os,
+            "@platforms//cpu:" + cpu,
+        ],
+    )
+    for os, cpu in _PLATFORMS
+]
+
+# What a site's search index is built with. An attribute with `cfg = "exec"`
+# makes the platform chosen here the one the action runs on, and the binaries
+# of the others are never downloaded.
+pagefind_tool(
+    name = "pagefind",
+    binary = select({
+        ":%s_%s" % (os, cpu): "@pagefind_%s_%s//:pagefind" % (os, cpu)
+        for os, cpu in _PLATFORMS
+    } | {
+        "//conditions:default": None,
+    }),
+    visibility = ["//visibility:public"],
+)
+
+exports_files(["index_pages.sh.tpl"])

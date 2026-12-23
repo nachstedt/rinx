@@ -78,6 +78,37 @@ licences (permissive; the `LICENSE` file in the archive). Like the PlantUML
 jar, they are downloaded by the consuming Bazel build rather than vendored.
 The generated SVGs name a font family only; they do not embed the fonts.
 
+## Pagefind
+
+A site's full-text search index is built by [Pagefind](https://pagefind.app),
+which `MODULE.bazel` fetches as the `pagefind_*` repositories: the prebuilt
+binaries of its GitHub release 1.6.0, pinned by `sha256`. Pagefind is licensed
+under the **MIT** licence (`LICENSE` in
+[its repository](https://github.com/Pagefind/pagefind/blob/v1.6.0/LICENSE);
+the release archives hold the binary alone, without a licence file).
+
+rinx neither links nor redistributes it. The consuming Bazel build downloads
+the binary for its own platform and runs it as a separate program.
+
+Parts of what it writes are program code, though, and are **published with
+every site that has a search index**, in its `_search/` directory:
+`pagefind.js`, `pagefind-worker.js` and the WebAssembly modules
+(`wasm.*.pagefind`). These are Pagefind's (MIT, "Copyright 2022 Pagefind") and
+contain code of others, chiefly:
+
+- [`fflate`](https://github.com/101arrowz/fflate) (MIT, "Copyright (c) 2020
+  Arjun Barrett"), in both scripts;
+- the [Snowball](https://snowballstem.org/) stemmers, as `pagefind_stem`
+  (MIT and BSD-3-Clause), and [`minicbor`](https://crates.io/crates/minicbor)
+  (Blue Oak Model License 1.0.0), in the WebAssembly modules.
+
+Those licences ask for their notices to accompany copies, and the files
+Pagefind writes contain none. Whoever publishes a site with a search index may
+want to reproduce them.
+
+The remaining files (`index/`, `fragment/`, `*.pf_meta`, `pagefind-entry.json`)
+are data derived from the site's own pages.
+
 ## Everything else
 
 The remaining dependencies are listed in each crate's `Cargo.toml` and resolved

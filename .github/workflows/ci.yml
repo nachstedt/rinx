@@ -351,6 +351,11 @@ jobs:
     - name: Test the bundled font lookup
       run: bazel test //rules/plantuml:all
 
+    # Here for macOS too: the tool is a shell script around one binary for each
+    # platform, and must build the same index with all of them.
+    - name: Test the search index tool
+      run: bazel test //tests/pagefind:all
+
     - name: Run diagram fonts test
       run: ./tests/test_diagram_fonts.sh
 
