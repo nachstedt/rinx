@@ -14,8 +14,7 @@ use crate::directives::error_node::malformed_node;
 use crate::directives::options::{DirectiveOptions, OptionLine, classify_options, uri_argument};
 
 use super::options::{
-    BlockImageOption, CommonImageOptions, ImageContext, ImageSite, read_image_align,
-    read_image_option,
+    BlockImageOption, CommonImageOptions, read_block_only_image_option, read_image_option,
 };
 
 pub(in crate::directives) const DIRECTIVE: &str = "image";
@@ -51,20 +50,21 @@ pub(in crate::directives) fn parse_image_directive(
 ) -> Directive {
     let ctx = &invocation.ctx;
     let option_lines = &invocation.options;
-    let image = ImageSite {
-        directive: DIRECTIVE,
-        context: ImageContext::Standalone,
-    };
     let mut common = CommonImageOptions::empty();
     for (option, line) in
         classify_options::<BlockImageOption>(option_lines, DIRECTIVE, diagnostics, ctx)
     {
         match option {
-            BlockImageOption::Image(option) => {
-                read_image_option(option, line, &mut common, image, diagnostics, ctx);
-            }
-            BlockImageOption::Align(_) => {
-                read_image_align(line, &mut common, image, diagnostics, ctx);
+            BlockImageOption::Image(option) => read_image_option(option, &mut common),
+            BlockImageOption::BlockOnly(option) => {
+                read_block_only_image_option(
+                    option,
+                    line,
+                    &mut common,
+                    DIRECTIVE,
+                    diagnostics,
+                    ctx,
+                );
             }
         }
     }

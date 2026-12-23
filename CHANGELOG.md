@@ -107,7 +107,8 @@ incompatible ways.
   finding references from that line works, as for every named directive.
 - Completing the `:align:` of a figure, a block-level image or a chart no
   longer offers `top`, `middle` and `bottom`, which only an image inside a
-  substitution definition takes; there completion offers all six.
+  substitution definition takes; there completion offers all six, and no
+  longer `:name:`, which is refused there.
 - Completing an entity relation that takes one target — any relation not
   declared `multiple = true` — no longer treats its value as a
   comma-separated list: an id replaces the whole value, and nothing is

@@ -1,10 +1,11 @@
 //! The nine options `.. image::` and `.. figure::` share.
 //!
-//! [`ImageOption`] declares the eight both spell the same way wherever they
-//! stand; `:align:` is a group of its own, [`BlockImageAlign`] or
-//! [`SubstitutionImageAlign`], since which values it takes depends on whether
-//! the picture stands alone or inside a substitution definition — so each
-//! directive's spec offers an editor only the values its parser accepts.
+//! [`ImageOption`] declares the seven both spell the same way wherever they
+//! stand. The other two depend on whether the picture stands alone or inside a
+//! substitution definition, so each place has a group of its own:
+//! [`BlockOnlyImageOption`] holds `:name:` and the horizontal `:align:`,
+//! [`SubstitutionImageAlign`] an `:align:` with the vertical values too. Each
+//! directive's spec thus offers an editor only what its parser accepts.
 //! `.. figure::` layers its own `:figwidth:`/`:figclass:` on top.
 //!
 //! This is `directives::table_options`' shape, and exists for the same reason:
@@ -23,18 +24,15 @@ use crate::directives::options::{
     DirectiveOptions, OptionLine, OptionRead, choice_names, directive_options,
 };
 
-/// Which of the two places an image's options may be written in — the two
-/// differ in which `:align:` values are valid and whether `:name:` is
-/// allowed at all.
+/// Which of the two places an image's `:align:` may be written in — the two
+/// differ in which values are valid.
 ///
 /// A block-level `.. image::`/`.. figure::` accepts only the three horizontal
-/// alignments and does allow `:name:`; an image inside a substitution
-/// definition (`.. |name| image:: ...`) additionally accepts the three
-/// vertical alignments — docutils' own rule, since only there is there a text
-/// baseline to align to — but refuses `:name:`, since a substitution may be
-/// referenced more than once while a name must be unique.
+/// alignments; an image inside a substitution definition
+/// (`.. |name| image:: ...`) also accepts the three vertical ones, since only
+/// there is there a text baseline to align to.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(in crate::directives) enum ImageContext {
+enum ImageContext {
     Standalone,
     Substitution,
 }
@@ -91,7 +89,7 @@ impl CommonImageOptions {
 
 directive_options! {
     /// The options every image directive takes: docutils' nine but
-    /// `:align:`, whose values depend on where the picture stands.
+    /// `:align:` and `:name:`, which depend on where the picture stands.
     pub(in crate::directives) enum ImageOption {
         /// `:alt:`.
         Alt(String) => (["alt"], "Text describing the picture, for readers who cannot see it."),
@@ -105,18 +103,20 @@ directive_options! {
         Target(NonEmptyText) => (["target"], "Where clicking the picture leads."),
         /// `:class:`.
         Class(Classes) => (["class"], "Classes for the picture."),
-        /// `:name:`.
-        Name(Named<TargetName>) => (["name"], "A label to reference the picture by."),
         /// `:loading:`.
         Loading(ImageLoading) => (["loading"], ImageInvalidLoading, "How the page loads the picture."),
     }
 }
 
 directive_options! {
-    /// A block-level picture's `:align:`, which takes the horizontal three.
-    pub(in crate::directives) enum BlockImageAlign {
+    /// What only a block-level picture takes: an `:align:` of the horizontal
+    /// three, and a `:name:`, which must be unique while a substitution may
+    /// be referenced more than once.
+    pub(in crate::directives) enum BlockOnlyImageOption {
         /// `:align:`.
         Align => (["align"], Choice(|| choice_names(ImageAlign::HORIZONTAL, ImageAlign::as_str)), "Where the picture sits."),
+        /// `:name:`.
+        Name(Named<TargetName>) => (["name"], "A label to reference the picture by."),
     }
 }
 
@@ -135,13 +135,13 @@ directive_options! {
     pub(in crate::directives) enum BlockImageOption {
         ;
         Image(ImageOption),
-        Align(BlockImageAlign),
+        BlockOnly(BlockOnlyImageOption),
     }
 }
 
 directive_options! {
     /// The options an image inside a substitution definition takes:
-    /// docutils' nine, `:align:` with the vertical values too.
+    /// docutils' nine but `:name:`, `:align:` with the vertical values too.
     pub(in crate::directives) enum SubstitutionImageOption {
         ;
         Image(ImageOption),
@@ -150,18 +150,10 @@ directive_options! {
 }
 
 /// Records one of the options every image directive takes.
-///
-/// `directive` only shapes the diagnostics' wording, so a `.. image::` author
-/// is never told about `:figwidth:`.
 pub(in crate::directives) fn read_image_option(
     option: ImageOption,
-    line: &OptionLine,
     options: &mut CommonImageOptions,
-    image: ImageSite<'_>,
-    diagnostics: &mut Diagnostics,
-    ctx: &ParseCtx<'_>,
 ) {
-    let ImageSite { directive, context } = image;
     match option {
         // docutils' `unchanged`, so an empty `:alt:` is a deliberate
         // empty alt attribute — the accessible spelling for a purely
@@ -172,11 +164,30 @@ pub(in crate::directives) fn read_image_option(
         ImageOption::Scale(scale) => options.scale = Some(scale.0),
         ImageOption::Target(target) => options.target = Some(ImageTarget::new(&target.0)),
         ImageOption::Class(classes) => options.classes = classes.0,
-        ImageOption::Name(_) if context == ImageContext::Substitution => {
-            report_name_not_allowed(line, directive, diagnostics, ctx);
-        }
-        ImageOption::Name(name) => options.name = Some(name),
         ImageOption::Loading(loading) => options.loading = loading,
+    }
+}
+
+/// Records one of the options only a block-level picture takes.
+///
+/// `directive` only shapes the diagnostics' wording.
+pub(in crate::directives) fn read_block_only_image_option(
+    option: BlockOnlyImageOption,
+    line: &OptionLine,
+    options: &mut CommonImageOptions,
+    directive: &str,
+    diagnostics: &mut Diagnostics,
+    ctx: &ParseCtx<'_>,
+) {
+    match option {
+        BlockOnlyImageOption::Align => {
+            let image = ImageSite {
+                directive,
+                context: ImageContext::Standalone,
+            };
+            read_image_align(line, options, image, diagnostics, ctx);
+        }
+        BlockOnlyImageOption::Name(name) => options.name = Some(name),
     }
 }
 
@@ -185,7 +196,7 @@ pub(in crate::directives) fn read_image_option(
 ///
 /// Read here rather than into a typed value, so a vertical value written
 /// outside a substitution definition gets its own explanation.
-pub(in crate::directives) fn read_image_align(
+fn read_image_align(
     line: &OptionLine,
     options: &mut CommonImageOptions,
     image: ImageSite<'_>,
@@ -203,18 +214,21 @@ pub(in crate::directives) fn read_image_align(
     }
 }
 
-/// Which image directive an option is read for, and where it stands.
+/// Which image directive an `:align:` is read for, and where it stands.
 #[derive(Clone, Copy)]
-pub(in crate::directives) struct ImageSite<'a> {
+struct ImageSite<'a> {
     /// The directive's name, for the diagnostics' wording.
-    pub(in crate::directives) directive: &'a str,
+    directive: &'a str,
     /// Whether it stands alone or in a substitution definition.
-    pub(in crate::directives) context: ImageContext,
+    context: ImageContext,
 }
 
 /// Consumes the options of an image inside a substitution definition out of
 /// `option_lines`, returning them together with the lines it did not
 /// recognize, in source order, for the caller to report.
+///
+/// `:name:` is no option there, so an editor is not offered it, but it is
+/// reported here with the reason, rather than handed back as unknown.
 pub(in crate::directives) fn parse_substitution_image_options<'a>(
     option_lines: &[&'a OptionLine],
     directive: &str,
@@ -230,12 +244,15 @@ pub(in crate::directives) fn parse_substitution_image_options<'a>(
     for line in option_lines {
         match SubstitutionImageOption::read(line, directive, diagnostics, ctx) {
             OptionRead::Read(SubstitutionImageOption::Image(option)) => {
-                read_image_option(option, line, &mut options, image, diagnostics, ctx);
+                read_image_option(option, &mut options);
             }
             OptionRead::Read(SubstitutionImageOption::Align(SubstitutionImageAlign::Align)) => {
                 read_image_align(line, &mut options, image, diagnostics, ctx);
             }
             OptionRead::Refused => {}
+            OptionRead::NotTaken if line.name == "name" => {
+                report_name_not_allowed(line, directive, diagnostics, ctx);
+            }
             OptionRead::NotTaken => unrecognized.push(*line),
         }
     }
@@ -321,20 +338,19 @@ mod tests {
         let mut diagnostics = Diagnostics::default();
         let ctx = ParseCtx::with_domain(Domain::Py);
         let mut options = CommonImageOptions::empty();
-        let image = ImageSite {
-            directive: DIRECTIVE,
-            context: ImageContext::Standalone,
-        };
         for (option, line) in
             classify_options::<BlockImageOption>(&option_lines, DIRECTIVE, &mut diagnostics, &ctx)
         {
             match option {
-                BlockImageOption::Image(option) => {
-                    read_image_option(option, line, &mut options, image, &mut diagnostics, &ctx);
-                }
-                BlockImageOption::Align(_) => {
-                    read_image_align(line, &mut options, image, &mut diagnostics, &ctx);
-                }
+                BlockImageOption::Image(option) => read_image_option(option, &mut options),
+                BlockImageOption::BlockOnly(option) => read_block_only_image_option(
+                    option,
+                    line,
+                    &mut options,
+                    DIRECTIVE,
+                    &mut diagnostics,
+                    &ctx,
+                ),
             }
         }
         (options, diagnostics)
@@ -759,18 +775,20 @@ mod tests {
 
     #[test]
     fn test_substitution_context_rejects_a_name_option() {
-        // Given
-        let body = [":name: My Logo"];
+        // Given — with and without a value, which docutils refuses alike
+        for line in [":name: My Logo", ":name:"] {
+            // When
+            let (options, leftovers, diagnostics) = parse_in_substitution(&[line]);
 
-        // When
-        let (options, _, diagnostics) = parse_in_substitution(&body);
-
-        // Then
-        assert_eq!(options.name, None);
-        assert_eq!(
-            codes(&diagnostics),
-            vec![DiagnosticCode::SubstitutionImageNameNotAllowed]
-        );
+            // Then — reported once, not as an unknown option as well
+            assert_eq!(options.name, None);
+            assert!(leftovers.is_empty(), "{line}");
+            assert_eq!(
+                codes(&diagnostics),
+                vec![DiagnosticCode::SubstitutionImageNameNotAllowed],
+                "{line}"
+            );
+        }
     }
 
     #[test]

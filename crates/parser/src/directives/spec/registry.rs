@@ -198,9 +198,10 @@ pub fn directive_spec(
 
 /// The spec of the directive written as `name` inside a substitution
 /// definition (`.. |sub| name::`): `image`'s, whose `:align:` takes the
-/// vertical values a block-level image refuses. `None` for any other name:
-/// `replace` takes no options, `unicode`'s trim flags are read without a
-/// spec, and no other directive is modelled inside a substitution.
+/// vertical values a block-level image refuses, and which takes no `:name:`.
+/// `None` for any other name: `replace` takes no options, `unicode`'s trim
+/// flags are read without a spec, and no other directive is modelled inside a
+/// substitution.
 #[must_use]
 pub fn substitution_directive_spec(name: &str) -> Option<&'static DirectiveSpec<'static>> {
     (name == "image").then_some(&substitution::SUBSTITUTION_IMAGE_SPEC)

@@ -23,7 +23,7 @@ use crate::headings::Adornment;
 
 use super::image_directive::{image_uri, report_option_conflicts};
 use super::options::{
-    BlockImageAlign, CommonImageOptions, ImageContext, ImageOption, ImageSite, read_image_align,
+    BlockOnlyImageOption, CommonImageOptions, ImageOption, read_block_only_image_option,
     read_image_option,
 };
 
@@ -44,7 +44,7 @@ directive_options! {
         /// `:figclass:`.
         Figclass(Classes) => (["figclass"], "Classes for the figure.");
         Image(ImageOption),
-        Align(BlockImageAlign),
+        BlockOnly(BlockOnlyImageOption),
     }
 }
 
@@ -59,20 +59,23 @@ fn parse_figure_options(
         figwidth: None,
         figclasses: Vec::new(),
     };
-    let image = ImageSite {
-        directive: DIRECTIVE,
-        context: ImageContext::Standalone,
-    };
     for (option, line) in
         classify_options::<FigureOption>(option_lines, DIRECTIVE, diagnostics, ctx)
     {
         match option {
             FigureOption::Figwidth(figwidth) => options.figwidth = Some(figwidth),
             FigureOption::Figclass(classes) => options.figclasses = classes.0,
-            FigureOption::Image(option) => {
-                read_image_option(option, line, &mut common, image, diagnostics, ctx);
+            FigureOption::Image(option) => read_image_option(option, &mut common),
+            FigureOption::BlockOnly(option) => {
+                read_block_only_image_option(
+                    option,
+                    line,
+                    &mut common,
+                    DIRECTIVE,
+                    diagnostics,
+                    ctx,
+                );
             }
-            FigureOption::Align(_) => read_image_align(line, &mut common, image, diagnostics, ctx),
         }
     }
     (common, options)
