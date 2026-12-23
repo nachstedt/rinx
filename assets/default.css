@@ -2170,28 +2170,30 @@ table td p:last-child {
   margin-bottom: 0;
 }
 
-/* `.. list-table::`'s `:align:` option only has a visible effect once the
- * table is narrower than the page, so list-tables size to their content by
- * default instead of inheriting the 100%-width rule above; `:width:` (an
+/* An `:align:` only has a visible effect once the table is narrower than the
+ * page, so an aligned table, and every list and CSV table, sizes to its
+ * content instead of inheriting the 100%-width rule above; `:width:` (an
  * inline `style` attribute) always wins over this when given. */
-table.list-table {
+table.list-table,
+table.csv-table,
+table[class*="align-"] {
   width: auto;
 }
 
-table.list-table.align-left {
+table.align-left {
   margin-right: auto;
 }
 
-table.list-table.align-center {
+table.align-center {
   margin-left: auto;
   margin-right: auto;
 }
 
-table.list-table.align-right {
+table.align-right {
   margin-left: auto;
 }
 
-table.list-table caption {
+table caption {
   caption-side: top;
   text-align: left;
   font-style: italic;

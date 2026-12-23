@@ -38,8 +38,7 @@ Supported:
      :ref:`what it covers <cache key>`.
 - Bullet, enumerated, definition and option lists, line blocks, block quotes,
   literal blocks and doctest blocks.
-- Grid and simple tables, ``.. table::``, ``.. list-table::`` and
-  ``.. csv-table::`` (the last including ``:file:``).
+- Drawn tables, list tables and CSV tables: :ref:`features-tables`.
 - Substitutions, ``.. include::``, ``.. image::``, ``.. figure::``,
   ``.. contents::`` and ``.. sectnum::``. Substitutions and roles every page
   shares can live in a library's ``rst_prolog`` or ``rst_epilog`` file, which

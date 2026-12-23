@@ -101,6 +101,9 @@ incompatible ways.
 
 ### Fixed
 
+- A quoted `.. csv-table::` cell after a space, as in `Quince, "one, two"`, is
+  read as one cell, also across lines. CSV tables and the captions of drawn
+  tables look like those of list tables, and `:align:` moves a drawn table.
 - The default theme draws a coloured `.. button-link::`'s label in a readable
   colour and its border on all sides, gives `hint`, `attention` and `error`
   admonitions a colour, and no longer draws a second box around the title of

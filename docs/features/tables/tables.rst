@@ -1,107 +1,95 @@
-Grid Tables
+.. _grid-tables:
+
+Grid tables
 ===========
 
-Grid tables use "ASCII art" made of ``+``, ``-``, ``=``, and ``|`` to lay out
-rows and columns. Every ``+``/``|`` column boundary must line up in the same
-column across all rows — a table whose boundaries are misaligned
-is rejected as malformed.
+A grid table is drawn with ``+``, ``-``, ``=`` and ``|``. It takes the most
+typing, and in return its cells may span rows and columns. The line of ``=``
+ends the header:
 
-Simple Table with a Header
---------------------------
+.. rst-example::
 
-The ``=`` divider line marks the boundary between the header row and the body:
+   +--------+--------+---------+
+   | Fruit  | Colour | Baskets |
+   +========+========+=========+
+   | Apple  | Red    | 12      |
+   +--------+--------+---------+
+   | Quince | Yellow | 3       |
+   +--------+--------+---------+
 
-+-------------+---------------+----------+
-| Fruit       | Colour        | Quantity |
-+=============+===============+==========+
-| Apple       | Red           | 12       |
-+-------------+---------------+----------+
-| Banana      | Yellow        | 7        |
-+-------------+---------------+----------+
+Without a line of ``=``, every row is an ordinary one:
 
-Table Without a Header Row
---------------------------
+.. rst-example::
 
-Header rows are optional; omit the ``=`` divider and every row is a body row:
+   +--------+--------+
+   | Apple  | Red    |
+   +--------+--------+
+   | Quince | Yellow |
+   +--------+--------+
 
-+-------------+---------------+
-| Setting     | Default       |
-+-------------+---------------+
-| verbose     | false         |
-+-------------+---------------+
-| retries     | 3             |
-+-------------+---------------+
+The borders have to line up in every row. A table whose borders do not is
+reported and shown as its source.
 
-Cells Spanning Columns
-----------------------
-
-Dropping the ``|`` (and the ``+`` above/below it) merges a cell across
-columns:
-
-+-------------+---------------+----------+
-| Region      | Q1            | Q2       |
-+=============+===============+==========+
-| North       | Sales grew steadily.     |
-+-------------+---------------+----------+
-| South       | 40            | 55       |
-+-------------+---------------+----------+
-
-Cells Spanning Rows
--------------------
-
-Dropping the ``-`` divider between two rows in one column merges that cell
-downward, so it spans multiple rows while its neighbours do not:
-
-+-------------+---------------+
-| Component   | Status        |
-+=============+===============+
-| Parser      | Stable and    |
-+-------------+ well covered  |
-| Renderer    | by tests.     |
-+-------------+---------------+
-
-Hierarchical (Nested) Headers
-------------------------------
-
-A header row can span multiple lines and introduce a new column split partway
-through — the ``+`` on the second header line divides "Example values" into
-two sub-columns, even though the top border only shows one wide column there:
-
-+---------------+------+-----------------------+
-|               | Bits | Example values        |
-|               |      +------------+----------+
-| Field         | (n)  | Little-end | Big-end  |
-+===============+======+============+==========+
-| Major version |   8  | 0x03       | 0x03     |
-+---------------+------+------------+----------+
-| Minor version |   8  | 0x0A       | 0x04     |
-+---------------+------+------------+----------+
-
-Border Characters in Text
--------------------------
-
-Only the drawn borders divide a table, so a ``|``, ``+`` or ``-`` in a cell's
-text is plain text, even right below or above a column boundary:
-
-+-------------+---------------+
-| Operation   | Syntax        |
-+=============+===============+
-| Bitwise or  | ``a | b``     |
-+-------------+----+----------+
-| Addition    | +  | a + b    |
-+-------------+----+----------+
-
-Wide and Combining Characters
+Cells across columns and rows
 -----------------------------
 
-Borders line up by display column: a wide East Asian character takes two
-columns, and a combining character, such as the accent in "Café" below,
-takes none:
+Leave out a border to join the cells on both sides of it:
 
-+----------+----------------+
-| Word     | Meaning        |
-+==========+================+
-| 漢字     | Kanji          |
-+----------+----------------+
-| Café     | Coffee house   |
-+----------+----------------+
+.. rst-example::
+
+   +---------+-----------+-----------+
+   | Tree    | Spring    | Autumn    |
+   +=========+===========+===========+
+   | Apple   | Blossoms  | Harvest   |
+   +---------+           +-----------+
+   | Pear    | in April  | Harvest   |
+   +---------+-----------+-----------+
+   | Walnut  | Leave it alone.       |
+   +---------+-----------------------+
+
+This works in the header as well, for columns under a shared title:
+
+.. rst-example::
+
+   +--------+-------------------+
+   |        | Baskets           |
+   | Fruit  +---------+---------+
+   |        | Morning | Evening |
+   +========+=========+=========+
+   | Apple  | 12      | 8       |
+   +--------+---------+---------+
+
+What fits in a cell
+-------------------
+
+A cell holds whatever a page does: paragraphs, lists, literals, notes. Only
+the drawn borders divide the table, so a ``|`` or ``+`` in the text is just
+text:
+
+.. rst-example::
+
+   +--------------+------------------------+
+   | Before       | - Sharpen the shears.  |
+   | winter       | - Empty the *barrels*. |
+   +--------------+------------------------+
+   | Mixing ratio | 3 + 1, or ``3 | 1``    |
+   +--------------+------------------------+
+
+Wide characters
+---------------
+
+Borders line up by the width of what is shown: a wide East Asian character
+takes two columns, and a combining accent none.
+
+.. rst-example::
+
+   +--------+--------+
+   | 林檎   | Apple  |
+   +--------+--------+
+   | Café   | Coffee |
+   +--------+--------+
+
+See also
+--------
+
+:doc:`table_directive`, to give a grid table a title, a width or a label.

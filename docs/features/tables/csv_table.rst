@@ -1,257 +1,146 @@
-CSV Tables
+.. _csv-tables:
+
+CSV tables
 ==========
 
-``.. csv-table::`` specifies a table as CSV data rather than character-art or a
-nested bullet list. It shares every presentation option with
-``.. list-table::`` — the two parse into the same node and render through the
-same code — and adds its own options for where the data comes from and how it
-is tokenized.
+``.. csv-table::`` makes a table of comma-separated values, written on the page
+or read from a file.
 
-Cell content is parsed as full block-level RST, exactly like a grid table cell.
+.. rst-example::
 
-Basic CSV Table
----------------
+   .. csv-table:: Baskets picked by *noon*
+      :header: Fruit, Baskets
 
-.. csv-table::
+      Apples, 12
+      Pears, 5
 
-   Fruit, Colour
-   Apple, Red
-   Banana, Yellow
+Every cell is parsed like a page, so inline markup, links and more work in it.
 
-Table with a Title
-------------------
-
-The directive's argument, if given, becomes the table's caption:
-
-.. csv-table:: Popular Fruits
-
-   Apple, Red
-   Banana, Yellow
-
-``:header-rows:``
------------------
-
-Marks the leading N rows of the data as header rows, rendered inside
-``<thead>``:
-
-.. csv-table::
-   :header-rows: 1
-
-   Fruit, Colour
-   Apple, Red
-   Banana, Yellow
-
-``:header:``
-------------
-
-Supplies header rows as CSV data in the option itself, so the body holds only
-the table's real data. They are prepended to the rows and counted as header
-rows automatically:
-
-.. csv-table::
-   :header: Fruit, Colour
-
-   Apple, Red
-   Banana, Yellow
-
-``:header:`` and ``:header-rows:`` add up — the table below has two header
-rows, one from each:
-
-.. csv-table::
-   :header: Fruit, Colour
-   :header-rows: 1
-
-   Citrus, Group
-   Lemon, Yellow
-
-``:stub-columns:``
-------------------
-
-Marks the leading N columns as stub (row-header) columns in every row,
-rendered as ``<th scope="row">``:
-
-.. csv-table::
-   :header-rows: 1
-   :stub-columns: 1
-
-   Setting, Default
-   verbose, false
-   retries, 3
-
-``:widths:``
-------------
-
-Sets relative column widths — ``auto`` and ``grid`` both let the renderer
-decide, while an explicit list of integers is normalized into percentages:
-
-.. csv-table::
-   :header-rows: 1
-   :widths: 20 80
-
-   Key, Description
-   name, A short human-readable identifier.
-
-``:width:``
------------
-
-Sets the overall table width:
-
-.. csv-table::
-   :width: 60%
-
-   Apple, Red
-
-``:align:``
------------
-
-Aligns the table on the page — ``left``, ``center``, or ``right``:
-
-.. csv-table::
-   :width: 50%
-   :align: center
-
-   Apple, Red
-
-``:class:``
------------
-
-Adds extra CSS classes to the rendered ``<table>``, after the ``csv-table``
-class the directive always carries:
-
-.. csv-table::
-   :class: compact
-
-   Apple, Red
-
-``:name:`` and Cross-Referencing
---------------------------------
-
-Gives the table a hyperlink target, referenceable via ``:ref:``. As with any
-other internal target in rinx today, the link resolves to this
-*document*, not precisely to the table itself.
-
-.. csv-table::
-   :name: fruit-csv-table
-
-   Apple, Red
-
-See :ref:`fruit-csv-table` for the fruit table above.
-
-Quoting
+Options
 -------
 
-A field wrapped in double quotes may contain the delimiter, a doubled quote
-(which stands for one literal quote), and even line breaks:
-
-.. csv-table::
+.. list-table::
    :header-rows: 1
+   :widths: 25 75
 
-   Name, Note
-   "Apple, Braeburn", A cultivar whose name contains a comma.
-   "He said ""hello""", A doubled quote is one literal quote.
-   "First line
-   second line", A quoted field may span lines.
+   * - Option
+     - Effect
+   * - ``:header:``
+     - A header, written as CSV.
+   * - ``:header-rows:``
+     - How many rows of the data are header rows, below the one ``:header:``
+       gives.
+   * - ``:stub-columns:``
+     - How many columns are the header of their row.
+   * - ``:file:``
+     - Reads the data from a file.
+   * - ``:delim:``
+     - The character between two cells: itself, ``tab``, ``space``, or a code
+       such as ``0x3B``.
+   * - ``:quote:``
+     - The character around a cell, ``"`` by default.
+   * - ``:escape:``
+     - A character that escapes a quote inside a quoted cell.
+   * - ``:keepspace:``
+     - Keeps the spaces after a delimiter.
+   * - ``:encoding:``
+     - The file's encoding.
+   * - ``:widths:``, ``:width:``, ``:align:``, ``:name:``, ``:class:``
+     - As for a :doc:`list table <list_table>`.
 
-``:delim:``
+From a file
 -----------
 
-Changes the field delimiter. It accepts a literal character, the words
-``space`` and ``tab``, or a character code such as ``0x3B``:
+``:file:`` is relative to the page:
 
-.. csv-table::
-   :delim: ;
+.. rst-example::
 
-   Apple; Red
-   Banana; Yellow
+   .. csv-table:: What we grow
+      :header: Fruit, Colour
+      :file: ../data/fruits.csv
 
-.. csv-table::
-   :delim: tab
+**Bazel setup:** name the file in the library's ``parse_data``, or the build
+does not see it:
 
-   Apple	Red
-   Banana	Yellow
+.. code-block:: python
 
-``:quote:``
------------
+   rinx_library(
+       name = "docs",
+       srcs = glob(["*.rst"]),
+       parse_data = ["data/fruits.csv"],
+   )
 
-Changes the quoting character:
+A file that another rule generates works the same way. Declare its target, and
+write its path as if it lay in the source tree. This table comes from a
+``genrule``:
 
-.. csv-table::
-   :quote: '
+.. rst-example::
 
-   'Apple, Braeburn', Red
+   .. csv-table::
+      :header: Fruit, Colour
+      :file: ../data/generated_harvest.csv
 
-``:escape:``
-------------
+Commas, quotes and line breaks
+------------------------------
 
-Sets an escape character, an alternative to doubling the quote:
+A cell in quotes may hold commas and line breaks. Two quotes in a row stand for
+one:
 
-.. csv-table::
-   :escape: \
+.. rst-example::
 
-   "He said \"hello\"", Red
+   .. csv-table::
+      :header: Name, Note
 
-``:keepspace:``
----------------
+      "Apple, Braeburn", A name with a comma.
+      "The ""good"" pear", A name with quotes.
+      "Quince", "Cook it.
+      Then cook it again."
 
-By default the whitespace following a delimiter is stripped. ``:keepspace:``
-keeps it in the field text:
+Other separators
+----------------
 
-.. csv-table::
-   :keepspace:
+.. rst-example::
 
-   Apple,   Red
+   .. csv-table::
+      :delim: ;
+      :quote: '
 
-``:file:``
-----------
+      'Apple; Braeburn'; Red
+      Quince; Yellow
 
-Reads the data from a file instead of the directive body. The path resolves
-relative to this document, and the file must be declared in the library's
-``parse_data`` attribute in ``BUILD.bazel`` so it reaches the parse action:
+   .. csv-table::
+      :escape: \
 
-.. csv-table:: Fruits, from a file
-   :header: Fruit, Colour
-   :file: ../data/fruits.csv
+      "The \"good\" pear", Green
 
-A file a Bazel rule generates is declared the same way, and named by its path
-in the workspace, as if it lay beside its source:
+Header rows and missing cells
+-----------------------------
 
-.. csv-table:: Fruits, from a file a genrule wrote
-   :header: Fruit, Colour
-   :file: ../data/generated_harvest.csv
+``:header:`` and ``:header-rows:`` add up. A row that is too short is filled
+with empty cells:
 
-Ragged Rows
------------
+.. rst-example::
 
-A row with fewer fields than the widest row is padded with empty cells rather
-than rejected:
+   .. csv-table::
+      :header: Fruit, Baskets, Notes
+      :header-rows: 1
+      :stub-columns: 1
 
-.. csv-table::
-   :header-rows: 1
+      , by noon, for the cellar
+      Apples, 12, Keep them dry.
+      Pears, 5
 
-   Fruit, Colour, Note
-   Apple, Red
-   Banana, Yellow, Best when speckled.
+Differences from Sphinx
+-----------------------
 
-RST Inside a Cell
------------------
+- ``:url:`` is not supported: the build never fetches anything.
+- ``:encoding:`` takes UTF-8 only.
+- ``:delim:``, ``:quote:`` and ``:escape:`` have to be ASCII characters.
+- ``:delim: tab`` also splits what is written on the page. docutils turns its
+  tabs into spaces first, and makes one column of it.
+- A ``:file:`` has to be declared in ``parse_data``.
 
-Every field is reparsed as block-level RST, so inline markup, literals and
-cross-references all work inside a cell:
+See also
+--------
 
-.. csv-table::
-   :header-rows: 1
-
-   Construct, Example
-   Emphasis, *emphasized text*
-   Literal, ``literal text``
-   Reference, :ref:`fruit-csv-table`
-
-Markup in the Title
--------------------
-
-A title is inline markup:
-
-.. csv-table:: Sizes in ``px``, *rounded*
-
-   Small, 8
-   Large, 32
+:doc:`list_table`, for longer texts.

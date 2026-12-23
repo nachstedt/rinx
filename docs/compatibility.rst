@@ -350,26 +350,22 @@ Tables
    * - Feature
      - Status
      - Notes
-   * - Grid tables
+   * - :doc:`Grid tables <features/tables/tables>`
      - ✅
      -
-   * - Simple tables
+   * - :doc:`Simple tables <features/tables/simple_tables>`
      - ✅
      -
-   * - ``.. table::``
+   * - :doc:`A title for a drawn table <features/tables/table_directive>`
+       (``.. table::``)
      - ✅
      -
-   * - ``.. list-table::``
+   * - :doc:`List tables <features/tables/list_table>` (``.. list-table::``)
      - ✅
      -
-   * - ``.. csv-table::``
+   * - :doc:`CSV tables <features/tables/csv_table>` (``.. csv-table::``)
      - ✅ ℹ️
-     - - ``:url:`` is not supported: the build never fetches.
-       - ``:encoding:`` is UTF-8 only.
-       - ``:delim:``, ``:quote:`` and ``:escape:`` must be ASCII.
-       - ``:delim: tab`` also splits content written in the document; docutils
-         expands its tabs to spaces first and makes one column of it.
-       - A ``:file:`` must be declared in ``parse_data``.
+     - No ``:url:``; files in UTF-8 only.
 
 .. _compatibility-directives:
 
