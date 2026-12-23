@@ -9,7 +9,7 @@ use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use crate::headings::Adornment;
 use crate::indent::{common_indent, unindent_body_lines};
-use crate::inline::{SourceMap, parse_named_inline_text};
+use crate::inline::{SourceMap, has_substitution, parse_named_inline_text};
 use rinx_ast::{
     BlockKind, Diagnostic, DiagnosticCode, Directive, GlossaryEntry, GlossaryTerm, Node, TermName,
 };
@@ -217,9 +217,11 @@ fn find_entries(
 fn parse_term(line: &str, index: usize, ctx: &ParseCtx<'_>) -> GlossaryTerm {
     let (written, index_key) = split_index_key(line);
     let map = SourceMap::single_line(written, index, 0);
-    let (text, name) = parse_named_inline_text(written, ctx.default_domain, &map, ctx);
+    let (text, as_written) = parse_named_inline_text(written, ctx.default_domain, &map, ctx);
+    let name = TermName::new(&as_written);
     GlossaryTerm {
-        name: TermName::new(&name),
+        sorted_as_shown: has_substitution(&text) || name.as_str() != as_written,
+        name,
         text,
         index_key: index_key.map(str::to_string),
         block: ctx.record_block_lines(ctx.line_span(index, line.trim_end())),
@@ -402,6 +404,20 @@ mod tests {
             ("std::x :y", ("std::x :y", None)),
         ] {
             assert_eq!(split_index_key(line), split, "{line:?}");
+        }
+    }
+
+    #[test]
+    fn test_parse_term_sorts_a_term_as_shown_where_its_name_is_not_what_was_written() {
+        // Given / When / Then
+        for (line, as_shown) in [
+            ("*a* -- b…", false),
+            ("a |b|", true),
+            ("a  b", true),
+            ("a\u{a0}b", true),
+        ] {
+            let term = parse_term(line, 0, &ParseCtx::default());
+            assert_eq!(term.sorted_as_shown, as_shown, "{line}");
         }
     }
 

@@ -184,7 +184,7 @@ fn parse_definition(
     let kind = match directive {
         EmbeddableDirective::Replace => parse_replace_kind(&invocation, diagnostics),
         EmbeddableDirective::Unicode => parse_unicode_kind(&invocation, diagnostics),
-        EmbeddableDirective::Image => parse_image_kind(&invocation, diagnostics),
+        EmbeddableDirective::Image => parse_image_kind(&name, &invocation, diagnostics),
     };
     let marker_name = format!("|{name}| {inner}");
     match kind {
@@ -320,7 +320,10 @@ pub(in crate::directives) const SUBSTITUTION_IMAGE_SPEC: DirectiveSpec = Directi
     accepts_further: false,
 };
 
+/// Reads the `image` substitution `defined`, whose name is its alternative
+/// text unless it gives one, as in docutils.
 fn parse_image_kind(
+    defined: &str,
     invocation: &DirectiveInvocation<'_, '_>,
     diagnostics: &mut Diagnostics,
 ) -> Result<SubstitutionKind, Lacking> {
@@ -335,6 +338,7 @@ fn parse_image_kind(
     ))?;
     let mut image = common.with_uri(uri);
     image.span = invocation.span;
+    image.alt.get_or_insert_with(|| defined.to_string());
     report_option_conflicts(&image, &invocation.options, name, diagnostics, ctx);
     Ok(SubstitutionKind::Image(Box::new(image)))
 }
@@ -361,6 +365,22 @@ mod tests {
             }
         );
         assert_eq!(codes(&diagnostics), [DiagnosticCode::DirectiveUnknown]);
+    }
+
+    #[test]
+    fn test_an_image_without_alternative_text_has_the_name_as_one() {
+        // Given / When / Then
+        for (options, alt) in [(&[][..], "my logo"), (&["   :alt: Logo"], "Logo")] {
+            let (directive, _) = dispatch("|my  logo| image", "logo.png", options);
+            let Directive::SubstitutionDefinition(SubstitutionDefinition {
+                kind: SubstitutionKind::Image(image),
+                ..
+            }) = directive
+            else {
+                panic!("expected an image, got {directive:?}");
+            };
+            assert_eq!(image.alt.as_deref(), Some(alt));
+        }
     }
 
     #[test]

@@ -466,6 +466,10 @@ incompatible ways.
 - `:number-lines:` on an `.. include::` numbers the lines from the number given,
   rather than always from 1, and a value that is no positive integer is
   reported as `code-block.invalid-integer`.
+- A `:sorted:` glossary no longer sorts a typed dash, ellipsis or curly quote as
+  if it were `--`, `...` or a straight quote.
+- An image substitution without an `:alt:` has its name as alternative text, as
+  in docutils, instead of the image's path.
 
 ## [0.2.1] - 2026-12-14
 
