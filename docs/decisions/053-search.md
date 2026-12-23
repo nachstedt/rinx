@@ -103,7 +103,7 @@ The list a reader sees is:
 So several words put a name above full text only if they *are* that name or
 title, and names never take more than five rows there. A title shared
 by several entries is not strong because it says nothing about where to go:
-CPython has over 700 of them, such as "Examples" and one "json" per release note.
+CPython has over 700 of them, such as "Examples" and "Exceptions".
 
 ### 3. The contract of `search_symbols.js`
 
@@ -115,7 +115,9 @@ rinxSearchSymbols({
   "kinds": [["term", "title"], ["function", "name"], ["C function", "name"],
             ["Requirement", "name"], ["section", "title"]],
   "pages": [["library/json.html", "json — JSON encoder and decoder"]],
-  "entries": [["json.dumps", 1, 0, "py:function:json.dumps"],
+  "entries": [["JSON object", 0, 0, "term-JSON-object"],
+              ["json.dumps", 1, 0, "py:function:json.dumps"],
+              ["PyJSON_Dumps", 2, 0, "c:function:PyJSON_Dumps"],
               ["REQ_001", 3, 0, "entity-REQ_001", "Stop within 40 m"],
               ["Basic Usage", 4, 0, "basic-usage"]]
 });
@@ -151,18 +153,31 @@ What becomes an entry:
 
 | | name | anchor | |
 |---|---|---|---|
-| object | the qualified name, as defined | `py:function:json.dumps` | |
+| object | the qualified name, as defined | `py:function:json.dumps` | one entry per document defining it, see below |
 | option | the qualified name (`trace.--file`) | `std:cmdoption:trace.--file` | each spelling is an entry |
 | term | the term | `term-…` | |
-| entity | its id | the target's anchor | the fifth element is its title, if it has one |
+| entity | its id | `rinx_ast::entity_anchor(id)` | the fifth element is its title, if it has one |
 | section | the heading as plain text | its id | not the heading that is the page's title |
 | index entry | `primary`, or `primary; subentry` | `index-…` | see below |
+
+An object two definitions claim is not in `ProjectIndex::domain_objects` but in
+`ambiguous_definitions`: a reference to it is ambiguous, but a reader searching
+for it wants to see every place. Objects come from both. An entity whose id is
+claimed twice has no record left and is omitted. An entity's anchor is not
+looked up through `target_anchor`, which knows targets by their lowercased name
+and so confuses `REQ_001` with a label `req_001`.
+
+A document with a single level-1 heading has it as its title, and its outline
+does not hold it. With several, the first is the title: it is skipped, and the
+sections below it are kept.
 
 `genindex_entries` also holds what the other rows cover. Left out are therefore
 an entry whose page and anchor are those of an object or term; one whose text,
 ignoring case, is the title of its page or a section or term on it; and those a
 registry role (`:pep:`, `:rfc:`) makes, 1,740 on CPython, which say where a
-document is cited, not where it is explained. `see` and `seealso` entries lead
+document is cited, not where it is explained. Such an entry carries no mark, so
+the rule is: its `primary` is a registry's `index_group()` and it has a
+subentry. One written by hand in that form is left out too. `see` and `seealso` entries lead
 nowhere and are left out as well. Labels are not entries: the reader never sees
 one, and what it marks has its own.
 
@@ -172,7 +187,8 @@ said what readers will look for.
 
 **From an entry to a link.** The template gets
 `search = {script, root, page_href}`, each relative to the page as `css_path`
-is. `root` leads to the site root and **always ends in `/`**; for a page at the
+is, and is undefined where search is off. `script` is `search.js`, `page_href`
+is `search.html`. `root` leads to the site root and **always ends in `/`**; for a page at the
 root it is `./`, never empty, since an empty reference means the page itself.
 The link is
 
@@ -193,7 +209,7 @@ Writing `$` for the name inside an anchor, as `objects.inv` does, would save
 
 ### 4. Full text: two attributes on each object
 
-A `<dt>` with an `id` names its object for Pagefind:
+A domain object's `<dt>` with an `id` names the object for Pagefind:
 
 ```html
 <dt id="py:function:os.path.join" data-pagefind-title="os.path.join"
@@ -204,7 +220,9 @@ A `<dt>` with an `id` names its object for Pagefind:
 its full name as title and a link to its anchor. `data-pagefind-index-attrs`
 puts the full name into the text, where the page only says `join(path, …)`. An
 excerpt can therefore start with it. The value is the qualified name the `id`
-ends in; a `<dt>` without an `id` gets neither attribute.
+ends in; an object's `<dt>` without an `id` gets neither attribute, and nor does
+a glossary term's. Where one line describes several options (`-c, --compress`),
+only the first has the `<dt>`'s `id`; the others are found by name.
 
 **The script picks the sub-result to link to**: one whose title, ignoring case,
 is a word of the query or ends in `.` and that word, otherwise Pagefind's
