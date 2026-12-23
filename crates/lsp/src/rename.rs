@@ -311,6 +311,9 @@ pub enum RenameRefusal {
     DomainObject,
     /// A name several documents define, which leads nowhere.
     Ambiguous { name: String },
+    /// A use leading to the definition `name` through an alias
+    /// (`.. _docs: install_`), whose name the use writes instead.
+    ThroughAlias { name: String },
     /// An entity id composed from attributes, generated or imported.
     UnwrittenId { id: String },
     /// A definition whose name's characters are unknown.
@@ -347,6 +350,11 @@ impl fmt::Display for RenameRefusal {
             Self::Ambiguous { name } => write!(
                 f,
                 "'{name}' is defined more than once in this project, so it names nothing"
+            ),
+            Self::ThroughAlias { name } => write!(
+                f,
+                "this leads to '{name}' through an alias, which cannot be renamed; rename \
+                 '{name}' where it is written"
             ),
             Self::UnwrittenId { id } => write!(
                 f,

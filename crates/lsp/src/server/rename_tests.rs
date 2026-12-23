@@ -660,3 +660,122 @@ fn test_rename_rewrites_an_inline_target_and_its_uses() {
         );
     }
 }
+
+#[test]
+fn test_rename_refuses_at_a_use_of_an_alias() {
+    // Given — `docs` and `up` stand for the label, `emb` through the text of
+    // an embedded reference, and a table the label names holds one in its title
+    let text = ".. table:: By :ref:`docs`\n   :name: install\n\n   == ==\n   a  b\n   == ==\n\n\
+                :ref:`docs` :any:`docs` :ref:`T <up>` :ref:`emb` :ref:`install`\n\n\
+                .. _up:\n.. _docs: install_\n\n`emb <install_>`_\n";
+    let (workspace, mut state) = server_over("rename_at_alias", &[], text);
+    let notes = workspace.uri("notes.rst");
+    let refusal = "this leads to 'install' through an alias, which cannot be renamed; \
+                   rename 'install' where it is written"
+        .to_string();
+
+    // When — on each use of an alias
+    for (line, character) in [(0, 20), (7, 7), (7, 18), (7, 33), (7, 44)] {
+        let prepared = prepare_rename_at(&mut state, notes.clone(), line, character);
+        let renamed = rename_at(&mut state, notes.clone(), line, character, "setup");
+
+        // Then — the label, which is not under the cursor, is left alone
+        assert_eq!(prepared, Err(refusal.clone()), "{line}:{character}");
+        assert_eq!(renamed, Err(refusal.clone()), "{line}:{character}");
+    }
+    // The label's own use beside them still renames it.
+    assert!(matches!(
+        rename_at(&mut state, notes, 7, 56, "setup"),
+        Ok(Some(_))
+    ));
+}
+
+#[test]
+fn test_rename_refuses_at_a_use_of_an_entity_s_alias() {
+    // Given
+    let text = "See :ref:`brakes`.\n\n.. _brakes: R_2_\n\n.. req:: Discs\n   :id: R_2\n";
+    let (workspace, mut state) = project_with("rename_at_entity_alias", text);
+    let index = workspace.uri("index.rst");
+
+    // When
+    let prepared = prepare_rename_at(&mut state, index.clone(), 0, 12);
+    let renamed = rename_at(&mut state, index, 0, 12, "R_9");
+
+    // Then
+    let refusal = "this leads to 'R_2' through an alias, which cannot be renamed; \
+                   rename 'R_2' where it is written";
+    assert_eq!(prepared, Err(refusal.to_string()));
+    assert_eq!(renamed, Err(refusal.to_string()));
+}
+
+#[test]
+fn test_prepare_rename_finds_a_name_written_in_an_option() {
+    // Given — options below the line their directive's definition spans
+    let text = ".. code-block:: sh\n   :name: build\n\n   make\n\n\
+                .. math::\n   :label: euler\n\n   x\n\n.. req:: Discs\n   :id: R_2\n";
+    let (workspace, mut state) = project_with("rename_prepare_option", text);
+
+    for (line, start, name) in [(1, 10, "build"), (6, 11, "euler"), (11, 8, "R_2")] {
+        // When — on the value
+        let prepared = prepare_rename_at(&mut state, workspace.uri("index.rst"), line, start + 1);
+
+        // Then
+        let end = start + u32::try_from(name.len()).expect("a short name");
+        assert_eq!(
+            prepared,
+            Ok(Some(PrepareRenameResponse::RangeWithPlaceholder {
+                range: Range::new(Position::new(line, start), Position::new(line, end)),
+                placeholder: name.to_string(),
+            }))
+        );
+    }
+}
+
+/// Every kind of name, and every way of reaching one.
+const EVERY_NAME: &str = "Notes\n=====\n\n.. _my label:\n\nSec\n---\n\n\
+.. _alias: `my label`_\n\n.. _up:\n.. _down: alias_\n\n.. _to sec: Sec_\n\n.. __: `my label`_\n\n\
+A :ref:`alias` :any:`alias` :ref:`T <my label>` alias_ `x`__ `y <alias_>`_ |sub| Sec_.\n\n\
+:ref:`up` :any:`my label` :ref:`to sec` `emb <my label_>`_ :ref:`emb` :doc:`reqs` :ref:`r_1`\n\n\
+.. |sub| replace:: see :ref:`alias` or :ref:`my label`\n\n\
+.. code-block:: py\n   :caption: C\n   :name: code\n\n   x\n\n:ref:`code` :eq:`eq` :term:`API`\n\n\
+.. math::\n   :label: eq\n\n   x\n\n.. toctree::\n   :name: tree\n\n   reqs\n\n\
+.. py:function:: f()\n\nBy :py:func:`f` and _`a spot`.\n\n.. glossary::\n\n   API\n      A contract.\n\n\
+.. spec:: Discs\n   :id: S_2\n   :implements: S_1 , R_1\n\n   Body :need:`S_2`.\n\n\
+.. entity-update:: S_2\n   :priority: low\n   :+implements: S_1\n";
+
+#[test]
+fn test_rename_answers_where_prepare_rename_does_and_rewrites_the_name_it_showed() {
+    // Given
+    let (workspace, mut state) = project_with("rename_agrees", EVERY_NAME);
+    let index = workspace.uri("index.rst");
+    let mut offered = 0;
+
+    for (line, text) in (0..).zip(EVERY_NAME.lines()) {
+        for character in 0..=u32::try_from(text.len()).expect("a short line") {
+            // When
+            let prepared = prepare_rename_at(&mut state, index.clone(), line, character);
+            let renamed = rename_at(&mut state, index.clone(), line, character, "X_9");
+
+            // Then
+            let at = format!("{line}:{character} of {text:?}");
+            match (prepared, renamed) {
+                (Ok(None), Ok(None)) => {}
+                (Err(prepared), Err(renamed)) => assert_eq!(prepared, renamed, "{at}"),
+                (
+                    Ok(Some(PrepareRenameResponse::RangeWithPlaceholder { range, .. })),
+                    Ok(Some(edit)),
+                ) => {
+                    offered += 1;
+                    assert!(
+                        edits_by_file(edit)["index.rst"]
+                            .iter()
+                            .any(|edit| edit.range == range),
+                        "{at}"
+                    );
+                }
+                (prepared, renamed) => panic!("{at}: {prepared:?} but {renamed:?}"),
+            }
+        }
+    }
+    assert!(offered > 0);
+}

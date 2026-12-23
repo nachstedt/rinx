@@ -10,19 +10,19 @@
 
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use lsp_types::{
     DocumentChangeOperation, DocumentChanges, OneOf, OptionalVersionedTextDocumentIdentifier,
     PrepareRenameResponse, TextDocumentEdit, TextEdit, Uri, WorkspaceEdit,
 };
 use rinx_ast::{Position, Span, TargetName};
-use rinx_index::ProjectIndex;
+use rinx_index::{NameRange, ProjectIndex};
 
 use super::projects::ProjectId;
 use super::state::{ServerState, file_text};
 use crate::position::to_lsp_range;
-use crate::project::UseForm;
+use crate::project::{DefinitionLocation, UseForm};
 use crate::rename::{NamePlace, RenameRefusal, Renamed, definition_name_place, use_name_place};
 use crate::uri::file_uri;
 
@@ -41,17 +41,37 @@ pub enum EditShape {
 struct RenamePlan {
     renamed: Renamed,
     project: ProjectId,
-    /// Each place, with the whole construct it stands in, for finding the
-    /// one under the cursor.
     places: Vec<Placed>,
+    /// The one of `places` the cursor is on, in the cursor's document.
+    under_cursor: NamePlace,
 }
 
 /// One place a name stands, in a file.
 struct Placed {
     path: PathBuf,
     place: NamePlace,
-    /// The construct the name stands in: the use, or the definition.
-    around: (Position, Position),
+}
+
+/// Where the cursor is: a file, and the place in it as the parser counts it.
+struct Cursor {
+    path: PathBuf,
+    at: Position,
+}
+
+impl Cursor {
+    /// Whether it is on what the file at `path` holds from `start` up to
+    /// `end`.
+    fn is_in(&self, path: &Path, start: Position, end: Position) -> bool {
+        self.path == path && start <= self.at && self.at < end
+    }
+
+    /// Whether it is on the definition at `site`, or anywhere on the lines of
+    /// its `name`: an option naming its directive (`:name:`, `:id:`) need not
+    /// be in the definition's range.
+    fn is_on_definition(&self, site: &DefinitionLocation, name: NameRange) -> bool {
+        self.is_in(&site.path, site.start, site.end)
+            || (self.path == site.path && (name.start.line..=name.end.line).contains(&self.at.line))
+    }
 }
 
 impl ServerState {
@@ -70,25 +90,14 @@ impl ServerState {
         let Some(plan) = self.rename_plan(uri, position)? else {
             return Ok(None);
         };
-        let (Some(path), Some(at)) = (crate::uri::file_path(uri), self.position_in(uri, position))
-        else {
+        let Some(open) = self.documents.get(uri) else {
             return Ok(None);
         };
-        let under = plan
-            .places
-            .iter()
-            .filter(|placed| placed.path == path)
-            .find(|placed| placed.around.0 <= at && at < placed.around.1);
-        let Some(under) = under else {
-            return Ok(None);
-        };
-        let Some(text) = file_text(&self.documents, &under.path) else {
-            return Ok(None);
-        };
-        let span = Span::new(under.place.start, under.place.end);
+        let under = plan.under_cursor;
+        let span = Span::new(under.start, under.end);
         Ok(Some(PrepareRenameResponse::RangeWithPlaceholder {
-            range: to_lsp_range(span, &text, self.encoding),
-            placeholder: under.place.written.clone(),
+            range: to_lsp_range(span, &open.text, self.encoding),
+            placeholder: under.written,
         }))
     }
 
@@ -151,11 +160,20 @@ impl ServerState {
     /// Every place renaming what `position` in `uri` names would rewrite,
     /// each read and checked against its text — `None` where the cursor
     /// names nothing.
+    ///
+    /// Both requests ask this, so a rename is offered exactly where one is
+    /// made, and only of a name the cursor is on: a use leading to the
+    /// definition through an alias writes the alias's name, and is refused.
     fn rename_plan(
         &mut self,
         uri: &Uri,
         position: lsp_types::Position,
     ) -> Result<Option<RenamePlan>, RenameRefusal> {
+        let (Some(path), Some(at)) = (crate::uri::file_path(uri), self.position_in(uri, position))
+        else {
+            return Ok(None);
+        };
+        let cursor = Cursor { path, at };
         let Some((targets, project_id)) = self.use_targets_at(uri, position) else {
             return Ok(None);
         };
@@ -203,52 +221,45 @@ impl ServerState {
                 .ok_or_else(|| RenameRefusal::Unreadable { path: path.clone() })
         };
         let definition = text_of(&site.path)?;
-        let mut places = vec![checked(
+        let defined = checked(
             &renamed,
             site.path.clone(),
             definition_name_place(&definition, name),
-            (site.start, site.end),
             name.start.line,
-        )?];
+        )?;
+        let mut under_cursor = cursor
+            .is_on_definition(&site, name)
+            .then(|| defined.place.clone());
+        let mut places = vec![defined];
         for use_site in project.uses_of(target) {
             let Some(path) = use_site.path else {
                 return Err(RenameRefusal::InPrologOrEpilog {
                     name: renamed.name().to_string(),
                 });
             };
-            if goes_through_an_alias(&use_site.form, &renamed) {
-                continue;
-            }
+            let on_use = cursor.is_in(&path, use_site.start, use_site.end);
             let text = text_of(&path)?;
             let place = use_name_place(&use_site.form, &text, use_site.start, use_site.end);
-            // A role naming an alias keeps that name too.
-            if use_site.form == UseForm::Role
-                && let Some(written) = place.as_ref().map(|place| place.written.as_str())
-                && !renamed.is_named_by(written)
-                && aliases.contains(&TargetName::new(written))
-            {
+            let written = place.as_ref().map(|place| place.written.as_str());
+            if goes_through_an_alias(&use_site.form, written, &renamed, &aliases) {
+                if on_use {
+                    return Err(RenameRefusal::ThroughAlias {
+                        name: renamed.name().to_string(),
+                    });
+                }
                 continue;
             }
-            places.push(checked(
-                &renamed,
-                path,
-                place,
-                (use_site.start, use_site.end),
-                use_site.start.line,
-            )?);
+            let used = checked(&renamed, path, place, use_site.start.line)?;
+            // A use may stand within the definition, as in its title.
+            if on_use {
+                under_cursor = Some(used.place.clone());
+            }
+            places.push(used);
         }
-        if !self.folders.is_empty()
-            && let Some(outside) = places.iter().find(|placed| {
-                !self
-                    .folders
-                    .iter()
-                    .any(|root| placed.path.starts_with(root))
-            })
-        {
-            return Err(RenameRefusal::OutsideWorkspace {
-                path: outside.path.clone(),
-            });
-        }
+        let Some(under_cursor) = under_cursor else {
+            return Ok(None);
+        };
+        check_inside(&self.folders, &places)?;
         // A fragment two documents include holds each of its uses twice.
         places.sort_by_key(|placed| (placed.path.clone(), placed.place.start));
         places.dedup_by(|a, b| a.path == b.path && a.place == b.place);
@@ -256,6 +267,7 @@ impl ServerState {
             renamed,
             project: project_id,
             places,
+            under_cursor,
         }))
     }
 
@@ -303,21 +315,16 @@ impl ServerState {
     }
 }
 
-/// `place`, found in the file at `path` for a construct spanning `around`
-/// that starts on `line`, when it names `renamed`.
+/// `place`, found in the file at `path` for a construct starting on `line`,
+/// when it names `renamed`.
 fn checked(
     renamed: &Renamed,
     path: PathBuf,
     place: Option<NamePlace>,
-    around: (Position, Position),
     line: u32,
 ) -> Result<Placed, RenameRefusal> {
     match place {
-        Some(place) if renamed.is_named_by(&place.written) => Ok(Placed {
-            path,
-            place,
-            around,
-        }),
+        Some(place) if renamed.is_named_by(&place.written) => Ok(Placed { path, place }),
         _ => Err(RenameRefusal::Stale {
             path,
             line,
@@ -326,14 +333,35 @@ fn checked(
     }
 }
 
-/// Whether a named or anonymous reference written as `form` reaches `renamed`
-/// through an alias, so that it stays as it is: it writes the alias's name, or
-/// none, and the alias's own line is the use that is rewritten.
-fn goes_through_an_alias(form: &UseForm, renamed: &Renamed) -> bool {
+/// Refuses `places` when one is in a file outside every one of `folders`,
+/// the workspace's — where any file will do when it has none.
+fn check_inside(folders: &[PathBuf], places: &[Placed]) -> Result<(), RenameRefusal> {
+    let inside = |placed: &&Placed| folders.iter().any(|root| placed.path.starts_with(root));
+    match places.iter().find(|placed| !inside(placed)) {
+        Some(outside) if !folders.is_empty() => Err(RenameRefusal::OutsideWorkspace {
+            path: outside.path.clone(),
+        }),
+        _ => Ok(()),
+    }
+}
+
+/// Whether a use written as `form`, holding the name `written`, reaches
+/// `renamed` through one of the project's `aliases`, so that it stays as it
+/// is: it writes the alias's name, or none, and the alias's own line is the
+/// use that is rewritten.
+fn goes_through_an_alias(
+    form: &UseForm,
+    written: Option<&str>,
+    renamed: &Renamed,
+    aliases: &BTreeSet<TargetName>,
+) -> bool {
     match form {
-        UseForm::Named(written) => !renamed.is_named_by(written.as_str()),
+        UseForm::Named(name) => !renamed.is_named_by(name.as_str()),
         UseForm::Anonymous => true,
-        UseForm::Role | UseForm::TocEntry | UseForm::RelationId(_) | UseForm::Name => false,
+        UseForm::Role => written.is_some_and(|written| {
+            !renamed.is_named_by(written) && aliases.contains(&TargetName::new(written))
+        }),
+        UseForm::TocEntry | UseForm::RelationId(_) | UseForm::Name => false,
     }
 }
 
@@ -394,15 +422,79 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_goes_through_an_alias_tells_a_reference_writing_another_name_or_none() {
+    fn test_goes_through_an_alias_tells_a_use_writing_an_alias_s_name_or_none() {
         // Given
         let install = Renamed::Label(TargetName::new("install"));
+        let aliases = BTreeSet::from([TargetName::new("docs")]);
+        let through = |form: &UseForm, written: Option<&str>| {
+            goes_through_an_alias(form, written, &install, &aliases)
+        };
         let named = |name: &str| UseForm::Named(TargetName::new(name));
 
         // When / Then
-        assert!(goes_through_an_alias(&named("docs"), &install));
-        assert!(goes_through_an_alias(&UseForm::Anonymous, &install));
-        assert!(!goes_through_an_alias(&named("Install"), &install));
-        assert!(!goes_through_an_alias(&UseForm::Role, &install));
+        assert!(through(&named("docs"), Some("docs")));
+        assert!(through(&UseForm::Anonymous, None));
+        assert!(through(&UseForm::Role, Some("Docs")));
+        assert!(!through(&named("Install"), Some("Install")));
+        assert!(!through(&UseForm::Role, Some("Install")));
+        // Neither the label's name nor an alias: a stale place, not a detour.
+        assert!(!through(&UseForm::Role, Some("other")));
+    }
+
+    #[test]
+    fn test_cursor_is_on_a_definition_in_its_range_or_on_its_name_s_line() {
+        // Given — a definition on line 1, named by an option on line 3
+        let site = DefinitionLocation {
+            path: PathBuf::from("/project/a.rst"),
+            start: Position::new(1, 1),
+            end: Position::new(1, 10),
+            name: None,
+        };
+        let name = NameRange {
+            start: Position::new(3, 11),
+            end: Position::new(3, 15),
+        };
+        let on = |path: &str, line, column| {
+            Cursor {
+                path: PathBuf::from(path),
+                at: Position::new(line, column),
+            }
+            .is_on_definition(&site, name)
+        };
+
+        // When / Then
+        assert!(on("/project/a.rst", 1, 9));
+        assert!(!on("/project/a.rst", 1, 10));
+        assert!(!on("/project/a.rst", 2, 4));
+        assert!(on("/project/a.rst", 3, 4));
+        assert!(!on("/project/b.rst", 1, 9));
+        assert!(!on("/project/b.rst", 3, 11));
+    }
+
+    #[test]
+    fn test_check_inside_refuses_a_place_outside_every_folder() {
+        // Given
+        let folders = [PathBuf::from("/project"), PathBuf::from("/shared")];
+        let placed = |path: &str| Placed {
+            path: PathBuf::from(path),
+            place: NamePlace {
+                start: Position::new(1, 1),
+                end: Position::new(1, 2),
+                written: "a".to_string(),
+                bare_reference: false,
+            },
+        };
+
+        // When / Then
+        let inside = [placed("/project/a.rst"), placed("/shared/b.rst")];
+        assert_eq!(check_inside(&folders, &inside), Ok(()));
+        let outside = [placed("/project/a.rst"), placed("/other/b.rst")];
+        assert_eq!(
+            check_inside(&folders, &outside),
+            Err(RenameRefusal::OutsideWorkspace {
+                path: PathBuf::from("/other/b.rst")
+            })
+        );
+        assert_eq!(check_inside(&[], &outside), Ok(()));
     }
 }

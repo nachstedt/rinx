@@ -75,7 +75,10 @@ visible text, as renaming any identifier changes what is written. A bare
 `install_` gains backquotes when the new name is not a simple reference name.
 A reference that reaches the label through an alias (`docs_` with
 `.. _docs: install_`) keeps naming the alias, whose own line is the use that
-is rewritten. An anonymous reference (`` `the guide`__ ``) writes no name at
+is rewritten. With the cursor on such a use, whether a role or a named
+reference, the rename is refused: the name there is the alias's, and rewriting
+the label would leave it as it is. `prepareRename` and `rename` find the name
+under the cursor by one lookup, so both refuse alike. An anonymous reference (`` `the guide`__ ``) writes no name at
 all: find-references lists it, and a rename rewrites its target's alias
 (`.. __: install_`) only.
 
