@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rinx — rinx</title>
+  <link rel="stylesheet" href="../default.css">
+  <script defer src="../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="entities/index.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="features/structure/toctree/unlisted.html">&larr; A page of its own</a>
+        <a class="next" href="getting_started.html">Getting started &rarr;</a>
+      </nav>
+      
+      <a id="home"></a>
+<h1 id="rinx">rinx</h1>
+<p><strong>rinx</strong> is a Rust re-implementation of (a subset of) the <a href="https://www.sphinx-doc.org/">Sphinx</a> documentation generator, built to be a
+first-class <a href="https://bazel.build/">Bazel</a> build step rather than an external
+tool wrapped by one. It turns reStructuredText into an HTML site with
+cross-references, toctree navigation, syntax highlighting, math and diagrams,
+and it models requirements and other project-specific constructs the way
+<a href="https://sphinx-needs.com/">sphinx-needs</a> does.</p>
+<p>This site is itself built by rinx, from the <code>docs/</code> directory of its
+repository.</p>
+<div class="admonition note">
+  <p class="admonition-title">Note</p>
+<p>rinx is early and pre-1.0. The rule and CLI interfaces may still change
+between minor versions. <a href="syntax.html#syntax">Supported syntax</a> lists what is supported today, and
+<a href="compatibility.html#compatibility">Compatibility status</a> has the details.</p>
+</div>
+<h2 id="why">Why</h2>
+<p>A Sphinx build is a single process: it re-reads the whole project and decides
+for itself what is out of date. rinx splits the work into small, deterministic
+steps (parse, index, render), each of them a separate Bazel action. So:</p>
+<ul>
+<li><p><strong>Only what changed is rebuilt.</strong> Editing one page re-parses that page only.
+Results are cached like any other Bazel output, including remote caches.</p>
+</li>
+<li><p><strong>Documentation composes like code.</strong> A <code>rinx_library</code> per team or
+component, a <code>rinx_site</code> that assembles them, and dependency checking that
+fails the build when a toctree points at a library that isn’t declared.</p>
+</li>
+<li><p><strong>Fast.</strong> CPython’s documentation (about 500 documents) builds as a Bazel
+target; see <a href="benchmark.html#benchmark">Benchmarking Rinx</a>.</p>
+</li>
+<li><p><strong>Resilient parsing.</strong> A half-written document still produces a page, which
+is what makes the <a href="vscode.html#vscode">VS Code live preview</a> possible.</p>
+</li>
+</ul>
+<h2 id="where-to-go">Where to go</h2>
+<ul>
+<li><p><a href="getting_started.html#getting-started">Getting started</a> sets up a first site.</p>
+</li>
+<li><p><a href="features/index.html#features">Features</a> has a page for everything you can write, each with its
+source beside the result.</p>
+</li>
+<li><p><a href="compatibility.html#compatibility">Compatibility status</a> lists what is supported and what is not.</p>
+</li>
+<li><p><a href="entities/index.html#entities">Entities</a> are for requirements and other things of your own.</p>
+</li>
+<li><p><a href="rules.html#rules">Bazel rules</a> describes the rules and their attributes.</p>
+</li>
+<li><p><a href="vscode.html#vscode">VS Code Extension</a> and <a href="editors.html#editors">Other editors</a> show the live preview.</p>
+</li>
+</ul>
+<h2 id="more">More</h2>
+<ul>
+<li><p>The <a href="../example-site/examples/index.html">example project</a> is a small
+multi-team project, built from <code>examples/</code> in the repository.</p>
+</li>
+<li><p>The <a href="https://github.com/nachstedt/rinx/tree/main/docs/decisions">architecture decision records</a> explain why
+rinx is built the way it is.</p>
+</li>
+<li><p>The source, issues and discussions are on <a href="https://github.com/nachstedt/rinx">GitHub</a>.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="features/structure/toctree/unlisted.html">&larr; A page of its own</a>
+        <a class="next" href="getting_started.html">Getting started &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

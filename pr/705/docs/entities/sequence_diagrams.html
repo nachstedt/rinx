@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sequence diagrams — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Entities</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Entities"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="writing.html">Writing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="schema.html">Declaring entity types</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="updates.html">Updating entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="appearance.html">How entities look</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html">Tables and filters</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="charts.html">Charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="flowcharts.html">Flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="sequence_diagrams.html">Sequence diagrams</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Sequence diagrams"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="sequence_diagrams.html#options">Options</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="sequence_diagrams.html#differences-from-sphinx-needs">Differences from sphinx-needs</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="sequence_diagrams.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="architecture.html">Architecture diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="sphinx_needs.html">Migrating from sphinx-needs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="importing.html">Importing a needs.json</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="flowcharts.html">&larr; Flowcharts</a>
+        <a class="next" href="architecture.html">Architecture diagrams &rarr;</a>
+      </nav>
+      
+      <a id="entity-sequences"></a>
+<h1 id="sequence-diagrams">Sequence diagrams</h1>
+<p><code>.. entity-sequence::</code> follows the messages that entities send each other, and
+draws them in order. <code>.. needsequence::</code> is the name of sphinx-needs for it.</p>
+<p>It needs two types of entity: those that send, and the messages. A sender names
+its messages, and a message names its receivers, with a relation of the same
+name:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> component<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Control panel</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>id<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> COMP_PANEL</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>calls<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> MSG_START</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> message<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> start</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>id<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> MSG_START</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>calls<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> COMP_PRESS</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> component<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Press</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>id<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> COMP_PRESS</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>calls<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> MSG_CHECK, MSG_RUN</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>stops<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> MSG_OFF</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> message<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> lid closed?</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>id<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> MSG_CHECK</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>calls<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> COMP_SWITCH</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="entity entity-component" id="entity-COMP_PANEL"><p class="entity-header"><span class="entity-type">Component</span><span class="entity-title">Control panel</span><span class="entity-id">COMP_PANEL</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><div class="entity-links"><p class="entity-link-label">Sends</p><ul class="entity-link-list"><li><a class="reference internal" href="sequence_diagrams.html#entity-MSG_START">MSG_START</a></li></ul></div></details></div><div class="entity entity-message" id="entity-MSG_START"><p class="entity-header"><span class="entity-type">Message</span><span class="entity-title">start</span><span class="entity-id">MSG_START</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><div class="entity-links"><p class="entity-link-label">Received by</p><ul class="entity-link-list"><li><a class="reference internal" href="sequence_diagrams.html#entity-COMP_PRESS">COMP_PRESS</a></li></ul></div></details></div><div class="entity entity-component" id="entity-COMP_PRESS"><p class="entity-header"><span class="entity-type">Component</span><span class="entity-title">Press</span><span class="entity-id">COMP_PRESS</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><div class="entity-links"><p class="entity-link-label">Sends</p><ul class="entity-link-list"><li><a class="reference internal" href="sequence_diagrams.html#entity-MSG_CHECK">MSG_CHECK</a></li><li><a class="reference internal" href="sequence_diagrams.html#entity-MSG_RUN">MSG_RUN</a></li></ul><p class="entity-link-label">Sends when stopping</p><ul class="entity-link-list"><li><a class="reference internal" href="sequence_diagrams.html#entity-MSG_OFF">MSG_OFF</a></li></ul></div></details></div><div class="entity entity-message" id="entity-MSG_CHECK"><p class="entity-header"><span class="entity-type">Message</span><span class="entity-title">lid closed?</span><span class="entity-id">MSG_CHECK</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><div class="entity-links"><p class="entity-link-label">Received by</p><ul class="entity-link-list"><li><a class="reference internal" href="sequence_diagrams.html#entity-COMP_SWITCH">COMP_SWITCH</a></li></ul></div></details></div></div>
+</div>
+<p>Begin at one of them, and name the relation to follow:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> entity-sequence<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Pressing apples</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>start<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> COMP_PANEL</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>relations<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> calls</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>name<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> pressing</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Every button of <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>pressing<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> is red.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="plantuml-diagram" id="pressing">
+  <img src="../../_images/54d6ac97d0391ae17d950b0ec105a9ac9488fc9441de1d66f2c1b74c7df2e31b.svg" alt="PlantUML Diagram" />
+  <p class="caption">Pressing apples</p>
+</div>
+<p>Every button of <a href="sequence_diagrams.html#pressing">pressing</a> is red.</p>
+</div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">The other components and messages</span>
+<span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/></svg></span>
+</summary>
+<div class="sd-summary-content sd-card-body">
+<div class="entity entity-component" id="entity-COMP_SWITCH"><p class="entity-header"><span class="entity-type">Component</span><span class="entity-title">Lid switch</span><span class="entity-id">COMP_SWITCH</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><div class="entity-links"><p class="entity-link-label">Sends</p><ul class="entity-link-list"><li><a class="reference internal" href="sequence_diagrams.html#entity-MSG_CLOSED">MSG_CLOSED</a></li></ul></div></details></div><div class="entity entity-message" id="entity-MSG_CLOSED"><p class="entity-header"><span class="entity-type">Message</span><span class="entity-title">closed</span><span class="entity-id">MSG_CLOSED</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><div class="entity-links"><p class="entity-link-label">Received by</p><ul class="entity-link-list"><li><a class="reference internal" href="sequence_diagrams.html#entity-COMP_PRESS">COMP_PRESS</a></li></ul></div></details></div><div class="entity entity-message" id="entity-MSG_RUN"><p class="entity-header"><span class="entity-type">Message</span><span class="entity-title">run</span><span class="entity-id">MSG_RUN</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><div class="entity-links"><p class="entity-link-label">Received by</p><ul class="entity-link-list"><li><a class="reference internal" href="sequence_diagrams.html#entity-COMP_MOTOR">COMP_MOTOR</a></li></ul></div></details></div><div class="entity entity-component" id="entity-COMP_MOTOR"><p class="entity-header"><span class="entity-type">Component</span><span class="entity-title">Motor</span><span class="entity-id">COMP_MOTOR</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><div class="entity-links"><p class="entity-link-label">Sends</p><ul class="entity-link-list"><li><a class="reference internal" href="sequence_diagrams.html#entity-MSG_RUNNING">MSG_RUNNING</a></li></ul></div></details></div><div class="entity entity-message" id="entity-MSG_RUNNING"><p class="entity-header"><span class="entity-type">Message</span><span class="entity-title">running</span><span class="entity-id">MSG_RUNNING</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><div class="entity-links"><p class="entity-link-label">Received by</p><ul class="entity-link-list"><li><a class="reference internal" href="sequence_diagrams.html#entity-COMP_PANEL">COMP_PANEL</a></li></ul></div></details></div><div class="entity entity-message" id="entity-MSG_OFF"><p class="entity-header"><span class="entity-type">Message</span><span class="entity-title">off</span><span class="entity-id">MSG_OFF</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><div class="entity-links"><p class="entity-link-label">Received when stopping by</p><ul class="entity-link-list"><li><a class="reference internal" href="sequence_diagrams.html#entity-COMP_MOTOR">COMP_MOTOR</a></li><li><a class="reference internal" href="sequence_diagrams.html#entity-COMP_PANEL">COMP_PANEL</a></li></ul></div></details></div></div>
+</details>
+<p>The first entity sends its messages, one after the other. Each receiver that has
+not had its turn yet then sends its own, before the next message goes out. Each
+name in the diagram is a link to its entity.</p>
+<p><strong>Bazel setup:</strong> set <code>diagrams = True</code> on the library, as for every
+<a href="../features/media/diagrams.html#diagrams">compiled diagram</a>.</p>
+<h2 id="options">Options</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 30.00%" />
+<col style="width: 70.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Option</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>:start:</code></p>
+</td>
+<td><p>Where to begin. Separate several ids by <code>,</code> or <code>;</code>. Always needed.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:relations:</code></p>
+</td>
+<td><p>The relations to follow. Always needed. <code>:link_types:</code> is the name of
+sphinx-needs for it.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:filter:</code></p>
+</td>
+<td><p>Which receivers to draw. The others get no message and send none.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:max-items:</code></p>
+</td>
+<td><p>How many messages to draw at most. <code>0</code> draws all of them.
+<code>:max_items:</code> is the name of sphinx-needs for it.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:caption:</code></p>
+</td>
+<td><p>The caption, instead of the text after the <code>::</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:config:</code>, <code>:debug:</code></p>
+</td>
+<td><p>As on a <a class="reference internal" href="flowcharts.html"><span class="doc">flowchart</span></a>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:name:</code>, <code>:align:</code>, <code>:width:</code>, <code>:scale:</code>, <code>:class:</code></p>
+</td>
+<td><p>As on every <a href="../features/media/diagrams.html#diagrams">diagram</a>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> entity-sequence<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Lid opened</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>start<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> COMP_PRESS</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>relations<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> stops</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> entity-sequence<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Pressing without a motor</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>start<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> COMP_PANEL</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>relations<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> calls</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>filter<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> id != &quot;COMP_MOTOR&quot;</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="plantuml-diagram">
+  <img src="../../_images/b3c0607643fc2e47e1817cca4b904ab1bf173dd3a6f94795731b626a6099cdef.svg" alt="PlantUML Diagram" />
+  <p class="caption">Lid opened</p>
+</div>
+<div class="plantuml-diagram">
+  <img src="../../_images/92163fb7b4631c0ddc9eea1506c4d5210ef7ab4920607b25fb91f7f09084d138.svg" alt="PlantUML Diagram" />
+  <p class="caption">Pressing without a motor</p>
+</div>
+</div>
+</div>
+<p>If <code>:max-items:</code> cuts a diagram short, a line below it says so, and you get a
+warning. <a class="reference internal" href="../features/problems/noqa.html"><span class="doc">Silence it</span></a> if that is what you want:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"><span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> noqa: entity-sequence.truncated</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> entity-sequence<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>start<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> COMP_PANEL</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>relations<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> calls</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   :max-items: 2</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="plantuml-diagram">
+  <img src="../../_images/9c3e861a2d372f41375349159aa16c41b214f4d6f0fdf7b85de55e5c634217c6.svg" alt="PlantUML Diagram" />
+</div>
+<p class="entity-sequence-truncated">Showing the first 2 of 5 messages; raise :max-items: (0 for all) to draw more.</p>
+</div>
+</div>
+<h2 id="differences-from-sphinx-needs">Differences from sphinx-needs</h2>
+<ul>
+<li><p><code>:relations:</code> is always needed.</p>
+</li>
+<li><p>With several starts, nothing is drawn twice.</p>
+</li>
+<li><p>Every participant is shown with its title, not its id.</p>
+</li>
+<li><p>A start that does not exist gets a warning. The others are still drawn.</p>
+</li>
+<li><p><code>:show_filters:</code>, <code>:show_legend:</code>, <code>:show_link_names:</code>,
+<code>:highlight:</code>, <code>:filter-func:</code>, <code>:sort_by:</code>, <code>:export_id:</code>,
+<code>:filter_warning:</code>, <code>:height:</code>, <code>:engine:</code>, <code>:tags:</code>, <code>:status:</code> and
+<code>:types:</code> are not supported.</p>
+</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a href="../diagnostics.html#diagnostics">Diagnostic codes</a>: the codes that start with <code>entity-sequence.</code>.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="flowcharts.html">&larr; Flowcharts</a>
+        <a class="next" href="architecture.html">Architecture diagrams &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

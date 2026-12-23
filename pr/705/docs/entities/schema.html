@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Declaring entity types — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Entities</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Entities"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="writing.html">Writing entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2 current has-children">
+            <a href="schema.html">Declaring entity types</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Declaring entity types"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="schema.html#the-type">The type</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="schema.html#attributes">Attributes</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="schema.html#sections">Sections</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="schema.html#relations">Relations</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="schema.html#roles">Roles</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="schema.html#mistakes-in-the-schema">Mistakes in the schema</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="schema.html#the-schema-of-these-pages">The schema of these pages</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="schema.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="updates.html">Updating entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="appearance.html">How entities look</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html">Tables and filters</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="charts.html">Charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="flowcharts.html">Flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="sequence_diagrams.html">Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="architecture.html">Architecture diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="sphinx_needs.html">Migrating from sphinx-needs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="importing.html">Importing a needs.json</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="writing.html">&larr; Writing entities</a>
+        <a class="next" href="updates.html">Updating entities &rarr;</a>
+      </nav>
+      
+      <a id="entity-schema"></a>
+<h1 id="declaring-entity-types">Declaring entity types</h1>
+<p>The kinds of entity a project has are declared in a TOML file, usually called
+<code>entities.toml</code>. A type needs no more than a name:</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>risk<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span></pre></div>
+</div>
+<p>Now <code>.. risk::</code> is a directive, with a text and an <code>:id:</code>. What else it has
+is up to you:</p>
+<table class="list-table">
+<colgroup>
+<col style="width: 20.00%" />
+<col style="width: 50.00%" />
+<col style="width: 30.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Declaration</p>
+</th>
+<th><p>What it is</p>
+</th>
+<th><p>In <code>.. req::</code></p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>An <strong>attribute</strong></p>
+</td>
+<td><p>A value: a word, a number, one of several choices, or a list. You can
+filter by it.</p>
+</td>
+<td><p><code>:status:</code></p>
+</td>
+</tr>
+<tr>
+<td><p>A <strong>section</strong></p>
+</td>
+<td><p>A text with everything a page can hold: paragraphs, notes, code. You
+cannot filter by it.</p>
+</td>
+<td><p><code>.. verification-criteria::</code></p>
+</td>
+</tr>
+<tr>
+<td><p>A <strong>relation</strong></p>
+</td>
+<td><p>A connection to other entities. You can filter by it, in both
+directions.</p>
+</td>
+<td><p><code>:links:</code></p>
+</td>
+</tr>
+<tr>
+<td><p>A <strong>role</strong></p>
+</td>
+<td><p>A way to link to entities from the text.</p>
+</td>
+<td><p><code>:req:</code></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bazel setup:</strong> name the schema on every library that uses it, and on the
+site:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_library</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">name</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">docs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">srcs</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">glob</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">*.rst<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">entity_schema</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">entities.toml<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+<span class="hl-source hl-python"></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_site</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">name</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">site<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">entity_schema</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">entities.toml<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">deps</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">:docs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<p>It has to be the same file; you get a warning if it is not. A library without
+entities needs no schema. Every document of these libraries is read again when
+the schema changes.</p>
+<h2 id="the-type">The type</h2>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>req<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Requirement<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">argument</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">fields</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">id</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">prefix</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>REQ_<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span></pre></div>
+</div>
+<table class="list-table">
+<colgroup>
+<col style="width: 25.00%" />
+<col style="width: 75.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Key</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>name</code></p>
+</td>
+<td><p>The name of the directive. Always needed.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>label</code></p>
+</td>
+<td><p>What readers see. The name, unless you set it.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>argument</code></p>
+</td>
+<td><p>What the text after <code>::</code> means.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>id</code></p>
+</td>
+<td><p>How entities get their ids.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>template</code></p>
+</td>
+<td><p>The template that draws the entity. See <a class="reference internal" href="appearance.html"><span class="doc">How entities look</span></a>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-argument">The argument</h3>
+<p><code>fields</code> names the attributes that the text after <code>::</code> fills. Declare each
+of them as an attribute as well. Without <code>argument</code>, the directive takes no
+such text.</p>
+<dl>
+<dt><code>{ fields = ["title"] }</code></dt>
+<dd><p>The whole text is the title.</p>
+</dd>
+<dt><code>{ fields = ["variety", "weight"], split = "comma" }</code></dt>
+<dd><p>The text is split at its commas. You may write fewer parts than there are
+fields, but not more.</p>
+</dd>
+</dl>
+<p>An attribute called <code>title</code> is the heading of the entity and the text of the
+links to it. It is an ordinary attribute in every other way.</p>
+<h3 id="the-id">The id</h3>
+<p>An <code>:id:</code> that you write is used as it is. For an entity without one, <code>id</code>
+says what to do:</p>
+<table class="list-table">
+<colgroup>
+<col style="width: 25.00%" />
+<col style="width: 75.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Key</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>from</code></p>
+</td>
+<td><p>Build the id from these attributes, joined with <code>_</code>. Characters that
+an id cannot hold become <code>_</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>prefix</code></p>
+</td>
+<td><p>Put this in front of an id that is built or made up.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>required</code></p>
+</td>
+<td><p>Do not make up ids: <code>:id:</code> is mandatory.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>pattern</code></p>
+</td>
+<td><p>What every id should look like. One that does not gets a warning and is
+used all the same, so the links to it keep working.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">id</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">required</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span><span class="hl-punctuation hl-separator hl-inline-table hl-toml">,</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">pattern</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>^REQ_[0-9]+$<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span></pre></div>
+</div>
+<h2 id="attributes">Attributes</h2>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>status<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Status<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>enum<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">values</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>open<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>in_progress<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>closed<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">default</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>open<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span></pre></div>
+</div>
+<p>An attribute belongs to the <code>[[entity_type]]</code> above it. Its <code>name</code> is that
+of the option.</p>
+<table class="list-table">
+<colgroup>
+<col style="width: 25.00%" />
+<col style="width: 75.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p><code>type</code></p>
+</th>
+<th><p>Values</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>string</code>, <code>text</code></p>
+</td>
+<td><p>Any text.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>int</code></p>
+</td>
+<td><p>A whole number.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>bool</code></p>
+</td>
+<td><p><code>true</code> or <code>false</code>. The option without a value means <code>true</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>enum</code></p>
+</td>
+<td><p>One of the <code>values</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>list&lt;string&gt;</code></p>
+</td>
+<td><p>Several texts, separated by commas.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>list&lt;enum&gt;</code></p>
+</td>
+<td><p>Several of the <code>values</code>, separated by commas.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><code>name</code> and <code>type</code> are always needed. The other keys are:</p>
+<table class="list-table">
+<colgroup>
+<col style="width: 25.00%" />
+<col style="width: 75.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Key</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>label</code></p>
+</td>
+<td><p>What readers see.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>values</code></p>
+</td>
+<td><p>The choices. Only for <code>enum</code> and <code>list&lt;enum&gt;</code>, which need it.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>default</code></p>
+</td>
+<td><p>The value of an entity that sets none.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>required</code></p>
+</td>
+<td><p>Every entity has to set a value. Cannot be combined with <code>default</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>pattern</code></p>
+</td>
+<td><p>What a text, or each text of a list, has to look like.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>A value that does not fit gets a warning and is left out.</p>
+<a id="entity-patterns"></a>
+<h3 id="patterns">Patterns</h3>
+<p>A <code>pattern</code> is a regular expression, here and in <code>id</code>. It may match anywhere
+in the value, so put it between <code>^</code> and <code>$</code> to describe the whole value:</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>ticket<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>string<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">pattern</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>^JIRA-[0-9]+$<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span></pre></div>
+</div>
+<p>Patterns have the syntax of Rust’s <a href="https://docs.rs/regex/latest/regex/#syntax">regex</a> library, which has no
+look-around and no backreferences.</p>
+<h2 id="sections">Sections</h2>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">section</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>safety-comment<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Safety comment<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">multiple</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span></pre></div>
+</div>
+<p>With <code>multiple</code>, an entity may have the section more than once. With
+<code>required</code>, it must have it. The entity shows its sections in the order in
+which the schema declares them. A section cannot have the name of a directive
+that rinx already has, such as <code>note</code>.</p>
+<h2 id="relations">Relations</h2>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">relation</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>verifies<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Verifies<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">to</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>req<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">required</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">multiple</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">incoming</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>verified_by<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">incoming_label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Verified by<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span></pre></div>
+</div>
+<table class="list-table">
+<colgroup>
+<col style="width: 25.00%" />
+<col style="width: 75.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Key</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>name</code>, <code>label</code></p>
+</td>
+<td><p>The option, and what readers see.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>to</code></p>
+</td>
+<td><p>The types it may lead to. Without it, any type.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>multiple</code></p>
+</td>
+<td><p>More than one id may be given.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>required</code></p>
+</td>
+<td><p>At least one id has to be given.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>incoming</code>, <code>incoming_label</code></p>
+</td>
+<td><p>The <em>back-link</em>: the name and the label of the connection as the other
+entity sees it. Without <code>incoming</code>, the other entity shows nothing.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>You declare a relation only on the type that writes it. The requirement gets its
+<code>verified_by</code> without a word about it in its own type.</p>
+<p>Two relations may share a name, or a back-link. Only two things have to fit:</p>
+<ul>
+<li><p>Two relations with the same back-link on the same type need the same
+<code>incoming_label</code>.</p>
+</li>
+<li><p>A back-link cannot have the name of something that the type it appears on
+declares itself.</p>
+</li>
+</ul>
+<a id="entity-roles"></a>
+<h2 id="roles">Roles</h2>
+<p><code>:entity:</code> and <code>:ref:</code> reach every entity. Declare a role to say in the text
+what kind of entity you mean, and to be warned when it is another kind:</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">role</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>req<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">types</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>req<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">role</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>need<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">types</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>req<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>spec<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>impl<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>test<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span></pre></div>
+</div>
+<p>Without <code>types</code>, the role accepts every entity.</p>
+<h2 id="mistakes-in-the-schema">Mistakes in the schema</h2>
+<p>A schema with a mistake stops the build, which then lists all mistakes in the
+file at once.</p>
+<p>Your editor can help you before that. In VS Code, install <em>Even Better TOML</em>;
+for other editors there is the <a href="https://taplo.tamasfe.dev/">Taplo</a> language
+server. Begin the file with the address of the <a href="https://github.com/nachstedt/rinx/blob/main/schemas/entities.schema.json">JSON schema</a>
+for it, and the editor completes the keys and marks those that do not exist:</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span>:schema path/to/entities.schema.json</span></span></pre></div>
+</div>
+<p>It checks names and types of the keys. Whether a relation leads to a type that
+exists, for example, only the build can tell.</p>
+<a id="example-schema"></a>
+<h2 id="the-schema-of-these-pages">The schema of these pages</h2>
+<p>The examples in this chapter use the following schema. The types <code>req</code>,
+<code>spec</code>, <code>impl</code> and <code>test</code> are those of sphinx-needs.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">entities.toml</span>
+<span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/></svg></span>
+</summary>
+<div class="sd-summary-content sd-card-body">
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span>:schema ../../schemas/entities.schema.json</span></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> The entity types that the pages in this directory use. The first four are</span></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> the ones sphinx-needs has built in; the others show that an entity need not</span></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> be a requirement. `schema.rst` explains what each key means.</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> Names that a `.. needimport::` may write instead of a path.</span></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-begin hl-toml">[</span><span class="hl-meta hl-tag hl-table hl-toml"><span class="hl-entity hl-name hl-table hl-toml">import_keys</span></span><span class="hl-punctuation hl-definition hl-table hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">press_maker</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>needs.json<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> ── Requirements ────────────────────────────────────────────────────</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>req<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Requirement<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">argument</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">fields</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">id</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">prefix</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>REQ_<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>string<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>status<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Status<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>enum<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">values</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>open<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>in_progress<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>closed<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">default</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>open<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>tags<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Tags<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>list&lt;string&gt;<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>owner<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Owner<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>string<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">section</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>verification-criteria<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Verification criteria<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">section</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>safety-comment<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Safety comment<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">multiple</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">relation</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>links<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Links to<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">to</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>spec<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>impl<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">multiple</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">incoming</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>linked_by<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">incoming_label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Linked by<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">relation</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>supersedes<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Supersedes<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">to</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>req<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">incoming</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>superseded_by<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">incoming_label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Superseded by<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> ── Specifications ──────────────────────────────────────────────────</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>spec<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Specification<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">argument</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">fields</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">id</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">prefix</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>SPEC_<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>string<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>status<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Status<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>enum<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">values</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>draft<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>approved<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">default</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>draft<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">section</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>rationale<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Rationale<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">relation</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>implemented_by<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Implemented by<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">to</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>impl<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">multiple</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">incoming</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>implements<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">incoming_label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Implements<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> ── Implementations ─────────────────────────────────────────────────</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>impl<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Implementation<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">argument</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">fields</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">id</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">prefix</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>IMPL_<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-inline-table hl-toml">,</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">pattern</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>^IMPL_[0-9]{3}$<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>string<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> A dotted Python module path. A TOML literal string, in single quotes, needs</span></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> no second backslash.</span></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>module<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Module<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>string<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">pattern</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-single hl-literal hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&#39;</span>^[a-z_]+(\.[a-z_]+)*$<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&#39;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> ── Tests ───────────────────────────────────────────────────────────</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>test<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Test case<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">argument</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">fields</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">id</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">prefix</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>TEST_<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>string<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>automated<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Automated<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>bool<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">default</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>true<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">relation</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>verifies<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Verifies<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">to</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>req<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">required</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">multiple</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">incoming</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>verified_by<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">incoming_label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Verified by<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> ── Components and the messages between them ────────────────────────</span></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> A component *calls* a message, and the message *calls* the component that</span></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> receives it. The same relation on both types is what `.. entity-sequence::`</span></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> follows from sender to receiver.</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>component<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Component<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">argument</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">fields</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">id</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">prefix</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>COMP_<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>string<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">relation</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>calls<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Sends<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">to</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>message<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">multiple</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">relation</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>stops<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Sends when stopping<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">to</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>message<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">multiple</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>message<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Message<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">argument</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">fields</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">id</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">prefix</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>MSG_<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Title<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>string<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">relation</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>calls<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Received by<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">to</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>component<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">multiple</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">relation</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>stops<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Received when stopping by<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">to</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>component<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">multiple</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> ── Harvests ────────────────────────────────────────────────────────</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>harvest<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Harvest<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">argument</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">fields</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>variety<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>weight<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>picked<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span><span class="hl-punctuation hl-separator hl-inline-table hl-toml">,</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">split</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>comma<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">id</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-inline-table hl-begin hl-toml">{</span> <span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">from</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>variety<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>picked<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span> <span class="hl-punctuation hl-definition hl-inline-table hl-end hl-toml">}</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">template</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>entity_harvest.html<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>variety<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Variety<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>string<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>weight<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Weight<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>string<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">entity_type</span><span class="hl-punctuation hl-separator hl-table hl-toml">.</span><span class="hl-entity hl-name hl-table hl-toml">attribute</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>picked<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">label</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Picked on<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">type</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>string<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> ── Roles ───────────────────────────────────────────────────────────</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">role</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>req<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">types</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>req<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">role</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>spec<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">types</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>spec<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">role</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>test<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">types</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>test<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-comment hl-line hl-number-sign hl-toml"><span class="hl-punctuation hl-definition hl-comment hl-toml">#</span> As in sphinx-needs, for any of the four.</span></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">role</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>need<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">types</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>req<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>spec<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>impl<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-separator hl-array hl-toml">,</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>test<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"></span>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-array hl-begin hl-toml">[[</span><span class="hl-meta hl-tag hl-table hl-array hl-toml"><span class="hl-entity hl-name hl-table hl-toml">role</span></span><span class="hl-punctuation hl-definition hl-table hl-array hl-end hl-toml">]]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">name</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>harvest<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">types</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-punctuation hl-definition hl-array hl-begin hl-toml">[</span><span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>harvest<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span><span class="hl-punctuation hl-definition hl-array hl-end hl-toml">]</span></span></pre></div>
+</div>
+</div>
+</details>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a class="reference internal" href="sphinx_needs.html"><span class="doc">Migrating from sphinx-needs</span></a>, for turning the configuration of a sphinx-needs project
+into a schema.</p>
+</li>
+<li><p><a href="../rules.html#rules">Bazel rules</a>, for the attributes of <code>rinx_library</code> and <code>rinx_site</code>.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="writing.html">&larr; Writing entities</a>
+        <a class="next" href="updates.html">Updating entities &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>

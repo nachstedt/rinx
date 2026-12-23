@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing entities — rinx</title>
+  <link rel="stylesheet" href="../../default.css">
+  <script defer src="../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="index.html">Entities</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Entities"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2 current has-children">
+            <a href="writing.html">Writing entities</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Writing entities"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3">
+            <a href="writing.html#connecting-entities">Connecting entities</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="writing.html#sections">Sections</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="writing.html#ids">Ids</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="writing.html#linking-to-entities">Linking to entities</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="writing.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="schema.html">Declaring entity types</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="updates.html">Updating entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="appearance.html">How entities look</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="tables.html">Tables and filters</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="charts.html">Charts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="flowcharts.html">Flowcharts</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="sequence_diagrams.html">Sequence diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="architecture.html">Architecture diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="sphinx_needs.html">Migrating from sphinx-needs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="importing.html">Importing a needs.json</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; Entities</a>
+        <a class="next" href="schema.html">Declaring entity types &rarr;</a>
+      </nav>
+      
+      <h1 id="writing-entities">Writing entities</h1>
+<p>An entity is written with the directive that its type gives its name to. This
+page uses the types of <a href="schema.html#example-schema">the example schema</a>:
+requirements, specifications, implementations and tests.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> req<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> The press stops when its lid is opened</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>id<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> REQ_LID</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>owner<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> workshop</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>status<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> in_progress</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>tags<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> safety, motor</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Fingers are worth more than cider.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="entity entity-req" id="entity-REQ_LID"><p class="entity-header"><span class="entity-type">Requirement</span><span class="entity-title">The press stops when its lid is opened</span><span class="entity-id">REQ_LID</span></p><div class="entity-content"><p>Fingers are worth more than cider.</p>
+</div><details class="entity-more"><summary class="entity-more-toggle">Details</summary><table class="entity-attributes"><tbody><tr><th>Status</th><td>in_progress</td></tr><tr><th>Tags</th><td>safety, motor</td></tr><tr><th>Owner</th><td>workshop</td></tr></tbody></table><div class="entity-links"><p class="entity-link-label">Verified by</p><ul class="entity-link-list"><li><a class="reference internal" href="writing.html#entity-TEST_LID">TEST_LID</a></li></ul></div></details></div></div>
+</div>
+<p>The options are what the type declares. A value it does not allow, or an option
+it does not know, gets a warning. An option you leave out takes the default of
+the type, if there is one.</p>
+<h2 id="connecting-entities">Connecting entities</h2>
+<p>Some options name other entities by their ids. Several are separated by commas.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> spec<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> A switch under the lid</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>id<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> SPEC_LID</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>status<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> approved</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>implemented_by<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> IMPL_001</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> impl<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Lid watcher</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>id<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> IMPL_001</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>module<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> press.lid</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> test<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Open the lid while pressing</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>id<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> TEST_LID</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>verifies<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> REQ_LID</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="entity entity-spec" id="entity-SPEC_LID"><p class="entity-header"><span class="entity-type">Specification</span><span class="entity-title">A switch under the lid</span><span class="entity-id">SPEC_LID</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><table class="entity-attributes"><tbody><tr><th>Status</th><td>approved</td></tr></tbody></table><div class="entity-links"><p class="entity-link-label">Implemented by</p><ul class="entity-link-list"><li><a class="reference internal" href="writing.html#entity-IMPL_001">IMPL_001</a></li><li><a class="reference internal" href="updates.html#entity-IMPL_002">IMPL_002</a></li></ul><p class="entity-link-label">Linked by</p><ul class="entity-link-list"><li><a class="reference internal" href="writing.html#entity-REQ_BASKET">REQ_BASKET</a></li></ul></div></details></div><div class="entity entity-impl" id="entity-IMPL_001"><p class="entity-header"><span class="entity-type">Implementation</span><span class="entity-title">Lid watcher</span><span class="entity-id">IMPL_001</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><table class="entity-attributes"><tbody><tr><th>Module</th><td>press.lid</td></tr></tbody></table><div class="entity-links"><p class="entity-link-label">Implements</p><ul class="entity-link-list"><li><a class="reference internal" href="writing.html#entity-SPEC_LID">SPEC_LID</a></li></ul></div></details></div><div class="entity entity-test" id="entity-TEST_LID"><p class="entity-header"><span class="entity-type">Test case</span><span class="entity-title">Open the lid while pressing</span><span class="entity-id">TEST_LID</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><table class="entity-attributes"><tbody><tr><th>Automated</th><td>true</td></tr></tbody></table><div class="entity-links"><p class="entity-link-label">Verifies</p><ul class="entity-link-list"><li><a class="reference internal" href="writing.html#entity-REQ_LID">REQ_LID</a></li></ul></div></details></div></div>
+</div>
+<p>You write a connection on one side only. The other side shows it by itself:
+<code>REQ_LID</code> above is now <em>verified by</em> <code>TEST_LID</code>, whichever documents the two
+are in.</p>
+<p>The connected entity may be anywhere in the site. If there is none with that
+id, you get a warning.</p>
+<h2 id="sections">Sections</h2>
+<p>The text of an entity may hold anything a page may hold, except section titles.
+A type can also declare named <em>sections</em>, which you write as directives inside
+the entity:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> req<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> The basket never spills</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>id<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> REQ_BASKET</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>owner<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> cellar</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>links<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> SPEC_LID</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Juice on the floor attracts wasps.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> verification-criteria<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      Fill the basket to the brim and press. Then look down.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      <span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> tip<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Wear old shoes.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> safety-comment<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      A wet floor is slippery.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> safety-comment<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      Wasps sting.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="entity entity-req" id="entity-REQ_BASKET"><p class="entity-header"><span class="entity-type">Requirement</span><span class="entity-title">The basket never spills</span><span class="entity-id">REQ_BASKET</span></p><div class="entity-content"><p>Juice on the floor attracts wasps.</p>
+</div><details class="entity-more"><summary class="entity-more-toggle">Details</summary><table class="entity-attributes"><tbody><tr><th>Status</th><td>open</td></tr><tr><th>Owner</th><td>cellar</td></tr></tbody></table><div class="entity-section entity-section-verification-criteria"><p class="entity-section-label">Verification criteria</p><p>Fill the basket to the brim and press. Then look down.</p>
+<div class="admonition tip">
+  <p class="admonition-title">Tip</p>
+<p>Wear old shoes.</p>
+</div>
+</div><div class="entity-section entity-section-safety-comment"><p class="entity-section-label">Safety comment</p><p>A wet floor is slippery.</p>
+</div><div class="entity-section entity-section-safety-comment"><p class="entity-section-label">Safety comment</p><p>Wasps sting.</p>
+</div><div class="entity-links"><p class="entity-link-label">Links to</p><ul class="entity-link-list"><li><a class="reference internal" href="writing.html#entity-SPEC_LID">SPEC_LID</a></li></ul></div></details></div></div>
+</div>
+<p>The sections are folded away under <em>Details</em>, along with the values and the
+connections. A section belongs to the entities whose type declares it. Written elsewhere, or
+inside another section, it gets a warning. An entity inside a section is fine.</p>
+<h2 id="ids">Ids</h2>
+<p>An id may hold letters, digits, <code>_</code>, <code>-</code>, <code>.</code> and <code>:</code>. <code>REQ_LID</code> and
+<code>req_lid</code> are two different ids. Two entities with the same id get a warning.</p>
+<p>Without an <code>:id:</code>, the entity gets one that its type builds from other
+options, or else one that rinx makes up:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> req<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> The press is easy to clean</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>owner<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> cellar</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> harvest<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Discovery, 120 kg, 2026-08-20</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   The first apples of the year.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>harvest<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>Discovery_2026-08-20<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> was a good start.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="entity entity-req" id="entity-REQ_req-8826cd9c"><p class="entity-header"><span class="entity-type">Requirement</span><span class="entity-title">The press is easy to clean</span><span class="entity-id">REQ_req-8826cd9c</span></p><details class="entity-more"><summary class="entity-more-toggle">Details</summary><table class="entity-attributes"><tbody><tr><th>Status</th><td>open</td></tr><tr><th>Owner</th><td>cellar</td></tr></tbody></table></details></div>
+<div class="harvest" id="entity-Discovery_2026-08-20">
+  <p>
+    🧺 <strong>Discovery</strong>, 120 kg,
+    picked on 2026-08-20
+  </p>
+  <p>The first apples of the year.</p>
+
+</div><p><a class="reference internal" href="writing.html#entity-Discovery_2026-08-20"><span class="xref entity entity-harvest">Discovery_2026-08-20</span></a> was a good start.</p>
+</div>
+</div>
+<p>A made-up id depends on the line the entity is written on, and changes when you
+insert a line above it. Give an entity an <code>:id:</code> if you want to link to it.</p>
+<h2 id="linking-to-entities">Linking to entities</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 30.00%" />
+<col style="width: 70.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Role</p>
+</th>
+<th><p>Links to</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>:entity:</code></p>
+</td>
+<td><p>An entity of any type.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:req:</code>, <code>:need:</code>, …</p>
+</td>
+<td><p>An entity of the types that the <a href="schema.html#entity-roles">schema</a> names for
+the role. An entity of another type is linked too, with a warning.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:ref:</code></p>
+</td>
+<td><p>An entity, as well as any other label.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>req<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>REQ_LID<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> is checked by <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>entity<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>TEST_LID<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>, and</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>REQ_BASKET<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> by nobody. See also</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>need<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>the lid switch &lt;SPEC_LID&gt;<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p><a class="reference internal" href="writing.html#entity-REQ_LID"><span class="xref entity entity-req">The press stops when its lid is opened</span></a> is checked by <a class="reference internal" href="writing.html#entity-TEST_LID"><span class="xref entity entity-test">Open the lid while pressing</span></a>, and
+<a href="writing.html#entity-REQ_BASKET">REQ_BASKET</a> by nobody. See also
+<a class="reference internal" href="writing.html#entity-SPEC_LID"><span class="xref entity entity-spec">the lid switch</span></a>.</p>
+</div>
+</div>
+<p>A link shows the title of the entity, or its id if it has none.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a class="reference internal" href="schema.html"><span class="doc">Declaring entity types</span></a>, for what a type can declare.</p>
+</li>
+<li><p><a class="reference internal" href="tables.html"><span class="doc">Tables and filters</span></a>, for the filters that select entities.</p>
+</li>
+<li><p><a href="../diagnostics.html#diagnostics">Diagnostic codes</a>: the codes that start with <code>entity.</code>.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; Entities</a>
+        <a class="next" href="schema.html">Declaring entity types &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
