@@ -70,9 +70,9 @@ pub struct PreviewSettings<'a> {
     /// Reads the bytes of an image to embed: one the client does not serve,
     /// or, when it serves none, one the document embeds.
     pub read_image: &'a dyn Fn(&Path) -> io::Result<Vec<u8>>,
-    /// Reads when an image the client serves was last modified, to version
-    /// its address.
-    pub image_modified: &'a dyn Fn(&Path) -> io::Result<SystemTime>,
+    /// Reads when an image or stylesheet the client serves was last
+    /// modified, to version its address.
+    pub file_modified: &'a dyn Fn(&Path) -> io::Result<SystemTime>,
     /// Where the document's blocks were written, when the page is to name
     /// each one's line.
     pub source_lines: Option<&'a SourceMap>,
@@ -165,7 +165,7 @@ pub fn render_preview(
     let images = settings.resources.map(|resources| SourceImages {
         resources,
         files,
-        image_modified: settings.image_modified,
+        file_modified: settings.file_modified,
     });
     let output = rinx_renderer::render_with_page_assets(
         document,
@@ -190,6 +190,7 @@ pub fn render_preview(
     let css_path = stylesheet_href(
         &settings.presentation.stylesheet,
         settings.resources,
+        settings.file_modified,
         &read_file,
     )?;
     rinx_renderer::render_document_page(
@@ -232,7 +233,7 @@ pub fn render_preview_alone(
         source_root: Path::new(""),
         resources: None,
         read_image: &no_image,
-        image_modified: &no_modification_time,
+        file_modified: &no_modification_time,
         source_lines,
     };
     render_preview(document, &index, &settings, read)
@@ -249,7 +250,7 @@ fn no_image(path: &Path) -> io::Result<Vec<u8>> {
     ))
 }
 
-/// Knows no image's modification time: a page no client serves files to
+/// Knows no file's modification time: a page no client serves files to
 /// versions no address.
 fn no_modification_time(path: &Path) -> io::Result<SystemTime> {
     Err(io::Error::new(
@@ -262,15 +263,19 @@ fn no_modification_time(path: &Path) -> io::Result<SystemTime> {
 }
 
 /// Where the page finds `stylesheet`: under `resources` when it is a file
-/// the client serves, else embedded as a `data:` address.
+/// the client serves, versioned by when it was `file_modified`, else embedded
+/// as a `data:` address, which changes with the text itself.
 fn stylesheet_href(
     stylesheet: &PageFile,
     resources: Option<ResourceRoot<'_>>,
+    file_modified: &dyn Fn(&Path) -> io::Result<SystemTime>,
     read_file: &dyn Fn(&Path) -> Result<String, PreviewError>,
 ) -> Result<String, PreviewError> {
     let text = match stylesheet {
         PageFile::File(path) => {
-            if let Some(href) = resources.and_then(|resources| resources.href(path)) {
+            if let Some(href) =
+                resources.and_then(|resources| resources.versioned_href(path, file_modified))
+            {
                 return Ok(href);
             }
             read_file(path)?
@@ -283,6 +288,7 @@ fn stylesheet_href(
 #[cfg(test)]
 mod tests {
     use std::collections::BTreeSet;
+    use std::time::Duration;
 
     use super::*;
 
@@ -352,7 +358,7 @@ mod tests {
             source_root: Path::new("/work"),
             resources: resource_root.map(|address| ResourceRoot::new(address, &folders)),
             read_image: &image_disk(&[]),
-            image_modified: &no_modification_time,
+            file_modified: &no_modification_time,
             source_lines: None,
         };
         render_preview(&document, &index, &settings, &disk(files))
@@ -393,7 +399,7 @@ mod tests {
             source_root: Path::new("/work"),
             resources: Some(ResourceRoot::new("https://webview/", folders)),
             read_image: &image_disk(images),
-            image_modified: &no_modification_time,
+            file_modified: &no_modification_time,
             source_lines: None,
         };
         render_preview(&document, &index, &settings, &disk(&[])).unwrap()
@@ -418,7 +424,7 @@ mod tests {
             source_root: Path::new("/work"),
             resources: None,
             read_image: &image_disk(images),
-            image_modified: &no_modification_time,
+            file_modified: &no_modification_time,
             source_lines: None,
         };
         render_preview(&document, &index, &settings, &disk(&[])).unwrap()
@@ -461,7 +467,7 @@ mod tests {
             source_root: Path::new("/work"),
             resources: None,
             read_image: &no_image,
-            image_modified: &no_modification_time,
+            file_modified: &no_modification_time,
             source_lines: Some(&parsed.source_map),
         };
 
@@ -541,6 +547,26 @@ mod tests {
 
         // Then
         assert_eq!(page, "https://webview/work/my%20site.css");
+    }
+
+    #[test]
+    fn test_stylesheet_href_versions_a_served_stylesheet_by_its_modification_time() {
+        // Given — a stylesheet last modified 1.5 seconds after the epoch
+        let folders = [PathBuf::from("/work")];
+        let resources = ResourceRoot::new("https://webview/", &folders);
+        let stylesheet = PageFile::File(PathBuf::from("/work/site.css"));
+        let modified = |_: &Path| Ok(SystemTime::UNIX_EPOCH + Duration::from_millis(1500));
+
+        // When
+        let href = stylesheet_href(&stylesheet, Some(resources), &modified, &|path| {
+            panic!("`{}` is linked, not read", path.display())
+        });
+
+        // Then — an edited stylesheet is a new address, which no cache holds
+        assert_eq!(
+            href.as_deref(),
+            Ok("https://webview/work/site.css?v=1500000000")
+        );
     }
 
     #[test]

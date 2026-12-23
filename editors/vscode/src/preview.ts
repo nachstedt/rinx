@@ -8,10 +8,11 @@
 // The page links its stylesheet and images where they lie, under the address
 // the webview serves the file system at (`resourceRoot`), which reaches the
 // workspace folders alone (`localResourceRoots`) — the server links nothing
-// outside them. A linked image's address names when its file was modified
-// (`?v=`), and the panel asks for the page again whenever an image of the
-// workspace changes, so an image edited on disk is loaded anew rather than
-// shown as the webview cached it.
+// outside them. The address of a linked file names when it was modified
+// (`?v=`), and the panel asks for the page again whenever an image, a
+// stylesheet or a template of the workspace changes, so a file edited on disk
+// shows at once: a linked one is loaded anew rather than shown as the webview
+// cached it, and what the server puts into the page itself it reads anew.
 //
 // A page is loaded into the webview once; every later page of the same panel
 // is posted to it and swapped into the open document by the script loaded
@@ -95,6 +96,13 @@ export interface PreviewLinkClient {
  * a type the renderer knows (`IMAGE_MEDIA_TYPES` in rinx_renderer).
  */
 export const IMAGE_FILES = '**/*.{svg,png,jpg,jpeg,gif,webp,avif,ico,bmp}';
+
+/**
+ * The files of the workspace a page may be drawn with whose change asks for
+ * it again: a `rinx_site`'s `css`, `template` and `entity_templates`, which
+ * the rule takes with these extensions alone.
+ */
+export const PRESENTATION_FILES = '**/*.{css,html}';
 
 /** How long after the last edit the page is asked for again. */
 export const PREVIEW_DELAY_MS = 150;
@@ -318,6 +326,23 @@ const PAGE_UPDATER = `(() => {
         else window.scrollTo(0, 0);
     };
     const remember = () => vscode.setState({ document: current, y: window.scrollY });
+    // Shows what the head next holds. The stylesheets shown stay until those
+    // of next have loaded, or the page would be drawn unstyled meanwhile,
+    // and scrolled elsewhere, as it is then of another height.
+    const swapHead = (next) => {
+        const stylesheets = (head) => [...head.querySelectorAll('link[rel~="stylesheet"]')];
+        const shown = stylesheets(document.head);
+        const loaded = stylesheets(next).map(
+            (link) =>
+                new Promise((resolve) => {
+                    link.addEventListener('load', resolve, { once: true });
+                    link.addEventListener('error', resolve, { once: true });
+                }),
+        );
+        for (const child of [...document.head.childNodes]) if (!shown.includes(child)) child.remove();
+        document.head.append(...document.adoptNode(next).childNodes);
+        void Promise.all(loaded).then(() => scrollOwn(() => shown.forEach((link) => link.remove())));
+    };
     const followEditor = throttled((line) => {
         scrollOwn(() => sync.revealLine(line));
         vscode.postMessage({ type: 'revealed', line, y: window.scrollY });
@@ -372,9 +397,7 @@ const PAGE_UPDATER = `(() => {
         const y = same ? window.scrollY : 0;
         const next = new DOMParser().parseFromString(message.html, 'text/html');
         // An unchanged head is kept, so the stylesheet is not applied again.
-        if (next.head.innerHTML !== document.head.innerHTML) {
-            document.head.replaceWith(document.adoptNode(next.head));
-        }
+        if (next.head.innerHTML !== document.head.innerHTML) swapHead(next.head);
         document.body.replaceWith(document.adoptNode(next.body));
         current = message.document;
         if (message.fragment) scrollToAnchor(message.fragment);
@@ -470,6 +493,17 @@ export class PageDelivery {
         return this.assign(shown);
     }
 
+    /**
+     * How to show `shown`, the page asked for again because a file changed —
+     * not at all when it is the page last shown, as when the file is none of
+     * its own, so building a site into the workspace does not redraw it.
+     */
+    showIfChanged(shown: Shown, visible: boolean): Delivery {
+        const latest = this.latest;
+        const same = latest?.document === shown.document && latest.kind === shown.kind && latest.html === shown.html;
+        return same ? { action: 'none' } : this.show(shown, visible);
+    }
+
     /** The webview's page says it listens: what was held back is posted. */
     onReady(): Delivery {
         this.ready = true;
@@ -526,6 +560,14 @@ function resourceRoots(extensionUri: vscode.Uri): vscode.Uri[] {
 
 /** What the panel asks of the language client: pages, and where their links lead. */
 export type PanelClient = PreviewClient & PreviewLinkClient;
+
+/** How the panel shows a page it asks for. */
+interface UpdateOptions {
+    /** The anchor to show the page at. */
+    fragment?: string;
+    /** Whether to leave the webview alone when the page is the one last shown. */
+    onlyIfChanged?: boolean;
+}
 
 /** Whether `document` is one the preview can show. */
 function isRestructuredText(document: vscode.TextDocument): boolean {
@@ -660,13 +702,16 @@ export class PreviewPanel {
             null,
             this.disposables,
         );
-        // An image edited on disk is linked under a new address, which the
-        // webview loads anew rather than showing the copy it cached.
-        const images = vscode.workspace.createFileSystemWatcher(IMAGE_FILES);
-        images.onDidChange(() => this.scheduleUpdate(), null, this.disposables);
-        images.onDidCreate(() => this.scheduleUpdate(), null, this.disposables);
-        images.onDidDelete(() => this.scheduleUpdate(), null, this.disposables);
-        this.disposables.push(images);
+        // A linked file edited on disk is at a new address, which the webview
+        // loads anew rather than showing the copy it cached; a template is
+        // read anew by the server.
+        for (const files of [IMAGE_FILES, PRESENTATION_FILES]) {
+            const watcher = vscode.workspace.createFileSystemWatcher(files);
+            watcher.onDidChange(() => this.scheduleFileUpdate(), null, this.disposables);
+            watcher.onDidCreate(() => this.scheduleFileUpdate(), null, this.disposables);
+            watcher.onDidDelete(() => this.scheduleFileUpdate(), null, this.disposables);
+            this.disposables.push(watcher);
+        }
         vscode.window.onDidChangeActiveTextEditor((editor) => this.followEditor(editor), null, this.disposables);
         vscode.workspace.onDidChangeWorkspaceFolders(
             () => {
@@ -760,8 +805,8 @@ export class PreviewPanel {
                 await vscode.window.showTextDocument(target, placement);
                 if (this.disposed) return;
                 this.document = target;
-                clearTimeout(this.debounceTimer);
-                await this.update(action.fragment);
+                this.cancelUpdate();
+                await this.update({ fragment: action.fragment });
                 break;
             }
             case 'file':
@@ -780,7 +825,7 @@ export class PreviewPanel {
 
     public dispose(): void {
         this.disposed = true;
-        clearTimeout(this.debounceTimer);
+        this.cancelUpdate();
         PreviewPanel.currentPanel = undefined;
         this.panel.dispose();
         for (const disposable of this.disposables.splice(0)) disposable.dispose();
@@ -816,13 +861,35 @@ export class PreviewPanel {
         this.scheduleUpdate();
     }
 
+    /** Asks for the page once no document was edited for a moment. */
     private scheduleUpdate(): void {
-        clearTimeout(this.debounceTimer);
-        this.debounceTimer = setTimeout(() => void this.update(), PREVIEW_DELAY_MS);
+        this.cancelUpdate();
+        this.startUpdateTimer({});
     }
 
-    /** Asks for the page of the document shown, at the anchor `fragment` when given. */
-    private async update(fragment?: string): Promise<void> {
+    /**
+     * Asks for the page a moment after a file it may be drawn with changed.
+     * It never puts off an update already due, or a build writing file after
+     * file into the workspace would hold the preview still until it is done.
+     */
+    private scheduleFileUpdate(): void {
+        if (this.debounceTimer === undefined) this.startUpdateTimer({ onlyIfChanged: true });
+    }
+
+    private startUpdateTimer(options: UpdateOptions): void {
+        this.debounceTimer = setTimeout(() => {
+            this.debounceTimer = undefined;
+            void this.update(options);
+        }, PREVIEW_DELAY_MS);
+    }
+
+    private cancelUpdate(): void {
+        clearTimeout(this.debounceTimer);
+        this.debounceTimer = undefined;
+    }
+
+    /** Asks for the page of the document shown, and shows it as the options say. */
+    private async update({ fragment, onlyIfChanged = false }: UpdateOptions = {}): Promise<void> {
         const document = this.document;
         if (!document) return;
         const request = this.requests.next();
@@ -835,7 +902,8 @@ export class PreviewPanel {
             shown.line = line;
         }
         if (this.disposed || !this.requests.isLatest(request)) return;
-        this.deliver(this.delivery.show(shown, this.panel.visible));
+        const visible = this.panel.visible;
+        this.deliver(onlyIfChanged ? this.delivery.showIfChanged(shown, visible) : this.delivery.show(shown, visible));
     }
 
     private deliver(delivery: Delivery): void {

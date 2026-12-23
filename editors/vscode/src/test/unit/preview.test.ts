@@ -8,6 +8,7 @@ import {
     LatestRequest,
     messagePage,
     NO_SERVER_PAGE,
+    PRESENTATION_FILES,
     PREVIEW_LINK_METHOD,
     PREVIEW_METHOD,
     PreviewClient,
@@ -29,6 +30,17 @@ suite('Preview Test Suite', () => {
 
         // When
         const watched = /^\*\*\/\*\.\{(.*)\}$/.exec(IMAGE_FILES)?.[1].split(',');
+
+        // Then
+        assert.deepStrictEqual(watched, extensions);
+    });
+
+    test('PRESENTATION_FILES: watches what a rinx_site takes as its css and templates', () => {
+        // Given — the extensions rules/site.bzl allows
+        const extensions = ['css', 'html'];
+
+        // When
+        const watched = /^\*\*\/\*\.\{(.*)\}$/.exec(PRESENTATION_FILES)?.[1].split(',');
 
         // Then
         assert.deepStrictEqual(watched, extensions);
@@ -363,6 +375,51 @@ suite('PageDelivery Test Suite', () => {
             shown: { kind: 'message', html: '<h1>No</h1>', document: 'file:///docs/a.rst' },
         });
         assert.strictEqual(next.action, 'assign');
+    });
+
+    test('a page asked for again after a file changed is not shown when it is the same', () => {
+        // Given — a page loaded and listening, and one still loading
+        const listening = new PageDelivery();
+        listening.show(pageOf('one'), true);
+        listening.onReady();
+        const loading = new PageDelivery();
+        loading.show(pageOf('one'), true);
+
+        // When
+        const deliveries = [
+            listening.showIfChanged({ ...pageOf('one'), line: 3 }, true),
+            loading.showIfChanged(pageOf('one'), true),
+            loading.onReady(),
+        ];
+
+        // Then
+        assert.deepStrictEqual(deliveries, [{ action: 'none' }, { action: 'none' }, { action: 'none' }]);
+    });
+
+    test('a page asked for again after a file changed is shown when it differs', () => {
+        // Given
+        const delivery = new PageDelivery();
+        delivery.show(pageOf('one'), true);
+        delivery.onReady();
+
+        // When — another page, then the same page of another document
+        const edited = delivery.showIfChanged(pageOf('two'), true);
+        const other = delivery.showIfChanged(pageOf('two', 'file:///docs/b.rst'), true);
+
+        // Then
+        assert.deepStrictEqual(edited, {
+            action: 'post',
+            message: { type: 'page', html: 'two', document: 'file:///docs/a.rst' },
+        });
+        assert.strictEqual(other.action, 'post');
+    });
+
+    test('the first page asked for after a file changed is loaded', () => {
+        // When
+        const delivery = new PageDelivery().showIfChanged(pageOf('one'), true);
+
+        // Then
+        assert.strictEqual(delivery.action, 'assign');
     });
 
     test('the panel gaining or losing the focus changes nothing', () => {
