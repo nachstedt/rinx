@@ -1,62 +1,35 @@
-See Also Directive
-==================
+.. _seealso:
 
-The ``.. seealso::`` directive points readers to related resources.
-It always renders with the fixed title **"See also"**.
+See also
+========
 
-Basic Usage
------------
+``.. seealso::`` points readers to related pages. It is an
+:doc:`admonition <admonitions>` whose title is always "See also".
 
-A simple paragraph body:
+.. rst-example::
 
-.. seealso::
+   .. seealso::
 
-   The :ref:`admonitions` page covers related block-level elements.
+      :doc:`admonitions` for every other kind of box.
 
-Bullet List Body
-----------------
+On one line, or as a list
+-------------------------
 
-The body can also contain a bullet list:
+Text after the ``::`` is the first line of the body, so a single pointer needs
+only one line. Several read best as a list:
 
-.. seealso::
+.. rst-example::
 
-   * `Sphinx seealso documentation <https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-seealso>`_
-   * The :ref:`version-changes` page for version-related directives.
-   * Sphinx_ itself — here, its page on directives.
+   .. seealso:: :pep:`8`, the style guide for Python code.
 
-.. _Sphinx: https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html
+   .. seealso::
 
-That last ``Sphinx_`` link goes to this page's own target, while the
-:ref:`hyperlinks <hyperlinks-own-targets>` page defines ``Sphinx`` as the
-project's home page: an external target belongs to the page it is written on.
+      * :ref:`version-changes`, for what is new in a release
+      * Sphinx_, for its own description of the directive
 
-Multiple Paragraphs
--------------------
+   .. _Sphinx: https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-seealso
 
-Multiple paragraphs are supported in the body:
+Differences from Sphinx
+-----------------------
 
-.. seealso::
-
-   First related resource: the admonitions showcase.
-
-   Second related resource: the inline roles page.
-
-Content on the Directive Line
------------------------------
-
-As in Sphinx, text after the ``::`` is the first line of the body, and lines
-indented below it continue the same paragraph:
-
-.. seealso:: The :ref:`admonitions` page, in one line.
-
-.. seealso:: The :ref:`version-changes` page, starting on the directive line
-   and continued below it.
-
-   A second paragraph follows after a blank line.
-
-Empty Body
-----------
-
-An empty body is tolerated without errors:
-
-.. seealso::
+- ``:class:``, ``:name:`` and ``:collapsible:`` are not supported.

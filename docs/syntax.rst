@@ -154,11 +154,7 @@ Supported:
   the same ``rfc_base_url`` and shows *RFC 2822*, with no general index entry
   and no bold. Its target is a number of at least 1 with an optional ``#``
   section; anything else is reported as ``rfc-reference.invalid-number``.
-- Admonitions, ``.. seealso::``, ``.. versionadded::``,
-  ``.. versionchanged::`` and ``.. deprecated::``. As in Sphinx, text after
-  the ``::`` starts the body — ``.. seealso:: :pep:`634``` is a complete
-  directive — except for the generic ``.. admonition::``, whose argument is
-  its title, and a version change's version, which is its first word.
+- Admonitions, ``.. seealso::`` and version changes: :ref:`features-boxes`.
 - ``.. code-block::``, ``.. highlight::`` and ``.. literalinclude::``, all
   highlighted at build time.
 - ``.. math::``, rendered to MathML at build time.
@@ -200,8 +196,9 @@ Extensions
 These directives come from popular Sphinx extensions and are always
 available. rinx has no ``extensions =`` setting.
 
-- **sphinx-design:** ``.. dropdown::``, ``.. grid::`` and
-  ``.. button-link::``.
+- **sphinx-design:** :doc:`dropdowns <features/boxes/dropdown>`,
+  :doc:`grids <features/boxes/grid>` and
+  :doc:`buttons <features/boxes/button_link>`.
 - **sphinx-needs:** project-defined entities with ``needtable``,
   ``needflow``, ``needsequence``, ``needpie``, ``needbar``, ``needimport`` and
   ``needextend``, under their own names and rinx's. See :ref:`entities`.

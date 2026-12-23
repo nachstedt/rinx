@@ -38,11 +38,20 @@ steps (parse, index, render), each of them a separate Bazel action. So:
 - **Resilient parsing.** A half-written document still produces a page, which
   is what makes the :ref:`VS Code live preview <vscode>` possible.
 
-Contents
-========
+Where to go
+===========
+
+- :ref:`getting-started` sets up a first site.
+- :ref:`features` has a page for everything you can write, each with its
+  source beside the result.
+- :ref:`compatibility` lists what is supported and what is not.
+- :ref:`entities` are for requirements and other things of your own.
+- :ref:`rules` describes the rules and their attributes.
+- :ref:`vscode` and :ref:`editors` show the live preview.
 
 .. toctree::
-   :maxdepth: 2
+   :hidden:
+   :maxdepth: 3
 
    getting_started
    rules
@@ -55,14 +64,8 @@ Contents
    vscode
    editors
    benchmark
-
-Reference
-=========
-
-.. toctree::
-   :maxdepth: 1
-
    diagnostics
+
 
 More
 ====

@@ -49,9 +49,6 @@ rinx_library(
     # The libraries whose documents the toctrees of these pages name.
     deps = [
         ":doctests",
-        "//docs/features/boxes/button_link:docs",
-        "//docs/features/boxes/dropdown:docs",
-        "//docs/features/boxes/grid:docs",
         "//docs/features/domains/function_parentheses_off:docs",
         "//docs/features/links/intersphinx:docs",
         "//docs/features/problems/ignored_roles:docs",
