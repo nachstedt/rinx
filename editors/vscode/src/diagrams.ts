@@ -41,22 +41,55 @@ export function diagramEngine(webview: Pick<vscode.Webview, 'asWebviewUri'>, ext
     return { globals: ENGINE_GLOBALS.map(address), module: address(ENGINE_MODULE) };
 }
 
-/** `value` as an HTML attribute's value, quoted. */
-function attribute(value: string): string {
-    return `"${value.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`;
+/** The part of a `<script>` element the engine's loader sets. */
+export interface EngineScript {
+    src: string;
+    type: string;
+    async: boolean;
+    textContent: string | null;
+}
+
+/** The part of a page's document the engine's loader touches. */
+export interface EngineDocument {
+    documentElement: { append(script: EngineScript): void };
+    createElement(tag: 'script'): EngineScript;
 }
 
 /**
- * The tags loading `engine`: the globals first, then the engine, which hands
- * its `renderToString` to the drawer and asks it to draw what the page holds.
+ * Adds the scripts of `engine` to the page `document` shows, to run in order:
+ * the globals, then the engine, which hands its `renderToString` to the drawer
+ * and asks it to draw what the page holds.
+ *
+ * All are added at once, and beside the body. Written as tags into the body,
+ * each would keep the parser waiting until it has loaded, and VS Code delivers
+ * messages to a page 200 ms old even while it loads: a page posted then takes
+ * the body off the document, and the parser goes on in the body taken off,
+ * where no script runs — the engine never loads, and no diagram is ever drawn.
+ *
+ * It runs in the webview, loaded as its own source, so it names nothing
+ * outside itself.
  */
+export function engineLoader(document: EngineDocument, engine: DiagramEngine): void {
+    const add = (properties: Partial<EngineScript>) => {
+        // `async` is on for a script added by a script, which would then run
+        // as soon as it has loaded, rather than after those before it.
+        document.documentElement.append(Object.assign(document.createElement('script'), { async: false }, properties));
+    };
+    for (const src of engine.globals) add({ src });
+    add({
+        type: 'module',
+        textContent:
+            `import { renderToString } from ${JSON.stringify(engine.module)};` +
+            'window.rinxRenderPlantuml = renderToString;' +
+            'if (window.rinxDrawDiagrams) window.rinxDrawDiagrams();',
+    });
+}
+
+/** The tag loading `engine` with {@link engineLoader}. */
 export function engineScripts(engine: DiagramEngine): string {
-    const globals = engine.globals.map((src) => `<script src=${attribute(src)}></script>`).join('');
-    const module =
-        `import { renderToString } from ${JSON.stringify(engine.module).replace(/</g, '\\u003c')};` +
-        'window.rinxRenderPlantuml = renderToString;' +
-        'if (window.rinxDrawDiagrams) window.rinxDrawDiagrams();';
-    return `${globals}<script type="module">${module}</script>`;
+    // `<` escaped, so no address can end the script early.
+    const literal = JSON.stringify(engine).replace(/</g, '\\u003c');
+    return `<script>(${engineLoader.toString()})(document, ${literal});</script>`;
 }
 
 /** What the webview reports once every diagram of its page is drawn. */
