@@ -459,6 +459,10 @@ incompatible ways.
   `#equation-0`, `#equation-1`, …, and so is one whose label has no ASCII letter
   or digit (`公式`, was `#equation-公式`). The permalink of an equation in a
   copied `.. entity-update::` justification leads to the original.
+- Renaming with the cursor on a use of an alias (``:ref:`docs` `` with
+  `.. _docs: install_`) is refused, saying why, rather than renaming the label
+  the alias leads to. Rename Symbol now also works on a `:name:`, `:id:` or
+  `:label:` option, where editors that ask first were told nothing is named.
 
 ## [0.2.1] - 2026-12-14
 

@@ -55,7 +55,7 @@ pub use discover::{
     is_visible_under, sources_under,
 };
 pub use extension_profile::ExtensionProfiles;
-pub use index::{Definitions, IndexedDocument, Project};
+pub use index::{DefinitionLocation, Definitions, IndexedDocument, Project};
 pub use inventories::Fetched;
 pub use model::ProjectSettings;
 pub(crate) use model::{DEFAULT_ROOT_DOC, RST_SUFFIX};
