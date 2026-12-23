@@ -30,11 +30,8 @@ use crate::context::ParseCtx;
 /// A role written right after a closing backquote, at the start of `after`:
 /// its name and the bytes `:name:` takes, or `None` when none is.
 ///
-/// A role name is docutils' simple name, which is wider than the names this
-/// build's roles have, so a role written as ``:a.b:`x` `` is still recognized
-/// as a role — and left alone — rather than its text being taken for bare
-/// interpreted text. Read as docutils' pattern reads it: the longest name a
-/// colon closes.
+/// A role name is docutils' simple name, read as docutils' pattern reads it:
+/// the longest name a colon closes.
 fn read_suffix_role(after: &str) -> Option<(&str, usize)> {
     let name = after.strip_prefix(':')?;
     let length = group_ends(name)
@@ -46,7 +43,7 @@ fn read_suffix_role(after: &str) -> Option<(&str, usize)> {
 /// Where the role ending `before` starts, at its leading colon, when `before`
 /// ends with a ``:name:`` role, as a backquote written after it would make
 /// ``:name:`text` `` — the leftmost colon that opens one.
-fn prefix_role_start(before: &str) -> Option<usize> {
+pub(super) fn prefix_role_start(before: &str) -> Option<usize> {
     let name = before.strip_suffix(':')?;
     group_starts_before(name)
         .filter(|&start| name[..start].ends_with(':'))
@@ -312,13 +309,8 @@ fn matching_role_kind(role: &str, body: &str, ctx: &ParseCtx<'_>) -> Option<&'st
     }
     let spelled = spell_role(role, body);
     let body_start = spelled.len() - body.len() - 1;
-    let kind = scan_patterns().find_map(|pattern| {
-        pattern
-            .regex
-            .find(&spelled)
-            .is_some_and(|m| m.start() == 0 && m.end() == body_start)
-            .then_some(pattern.kind)
-    })?;
+    let kind = scan_patterns()
+        .find_map(|pattern| pattern.opens(&spelled, body_start).then_some(pattern.kind))?;
     let known = kind != "named_role"
         || handle_entity_role_match(&spelled, ctx.schema).is_some()
         || handle_custom_role_match(&spelled, ctx.document_roles()).is_some();

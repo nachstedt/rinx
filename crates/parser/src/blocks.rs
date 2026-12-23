@@ -14,7 +14,7 @@ mod docinfo;
 mod doctest_block;
 mod duplicate_targets;
 mod enumerated_list;
-mod field_marker;
+pub(crate) mod field_marker;
 mod index_ids;
 mod line_block;
 mod literal_block;
@@ -35,6 +35,8 @@ mod definition_term_tests;
 mod marked_line_tests;
 #[cfg(test)]
 mod pipeline_tests;
+#[cfg(test)]
+mod simple_name_pipeline_tests;
 
 pub(crate) use block_marker::opens_marked_block;
 pub use dispatch::{Parsed, PrefixParse, parse, parse_prefix};

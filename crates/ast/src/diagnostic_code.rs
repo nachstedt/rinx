@@ -296,7 +296,9 @@ diagnostic_codes! {
     /// A directive name this build does not recognize. Its body is never
     /// parsed, so everything inside it is lost to every later phase — which is
     /// why this is reported rather than left to the visible error block the
-    /// renderer draws in its place.
+    /// renderer draws in its place. Also reported where docutils silently reads
+    /// a comment, for a name that differs from a directive's only in blanks,
+    /// punctuation or case, such as ``code block`` for ``code-block``.
     DirectiveUnknown => "directive.unknown",
     /// An option the directive does not take. The option is ignored.
     DirectiveUnknownOption => "directive.unknown-option",

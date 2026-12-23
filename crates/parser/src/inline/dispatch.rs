@@ -10,7 +10,8 @@ use rinx_ast::{Domain, InlineNode, InventoryName, InventorySelector};
 use crate::context::ParseCtx;
 
 use super::backquotes::backquoted_text;
-use super::regexes::{EXTERNAL_PREFIX_REGEX, NAMED_ROLE_REGEX};
+use super::named_role::written_role_name;
+use super::regexes::EXTERNAL_PREFIX_REGEX;
 use super::roles::any::handle_any_match;
 use super::roles::c::macro_::handle_macro_match;
 use super::roles::c::struct_::handle_struct_match;
@@ -158,18 +159,14 @@ fn apply_inventory_selector(node: InlineNode, selector: InventorySelector) -> In
 /// configuration ignores, as plain text — what docutils' generic role shows —
 /// or `None` when it does not ignore it.
 fn ignored_role_text(m_str: &str, ctx: &ParseCtx<'_>) -> Option<InlineNode> {
-    let caps = NAMED_ROLE_REGEX.captures(m_str)?;
-    ctx.ignores_role(&caps["role"])
+    ctx.ignores_role(written_role_name(m_str))
         .then(|| InlineNode::Text(backquoted_text(m_str).to_string()))
 }
 
 /// A ``:name:`target` `` whose name no role answers to, refused so the
 /// whole-document pass reports it, by its name, and shows `m_str` as written.
 fn unknown_role(m_str: &str) -> InlineNode {
-    let name = NAMED_ROLE_REGEX
-        .captures(m_str)
-        .map_or_else(String::new, |caps| caps["role"].to_string());
-    refused_unknown_role(m_str, &name)
+    refused_unknown_role(m_str, written_role_name(m_str))
 }
 
 /// Builds the node for one matched role, dispatching on its `kind`.

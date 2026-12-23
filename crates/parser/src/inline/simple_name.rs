@@ -37,7 +37,7 @@ pub(super) fn is_name_char(c: char) -> bool {
 }
 
 /// Whether `c` may join two groups of a simple name.
-fn is_joiner(c: char) -> bool {
+pub(super) fn is_joiner(c: char) -> bool {
     matches!(c, '-' | '.' | '_' | '+' | ':')
 }
 
@@ -78,7 +78,7 @@ fn group_edges(chars: impl Iterator<Item = (char, usize)>) -> impl Iterator<Item
 }
 
 /// Whether `name` is what docutils calls a simple reference name, and so may
-/// be written `name_` without backquotes.
+/// be written `name_` without backquotes, or name a role or a directive.
 #[must_use]
 pub fn is_simple_reference_name(name: &str) -> bool {
     group_ends(name).last() == Some(name.len())

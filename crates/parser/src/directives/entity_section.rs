@@ -139,7 +139,7 @@ fn section_node(
 /// The test that separates "a section in the wrong place", which is worth a
 /// diagnostic, from "a directive this build does not implement", which is not
 /// this module's business.
-fn declares_section_anywhere(name: &str, ctx: &ParseCtx<'_>) -> bool {
+pub(super) fn declares_section_anywhere(name: &str, ctx: &ParseCtx<'_>) -> bool {
     ctx.schema
         .types()
         .iter()

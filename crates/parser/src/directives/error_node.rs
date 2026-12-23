@@ -16,16 +16,18 @@
 
 use crate::diagnostics::Diagnostics;
 use crate::indent::strip_common_indent;
-use rinx_ast::{Diagnostic, DiagnosticCode, DiagnosticSubject, Directive, Span};
+use rinx_ast::{Diagnostic, DiagnosticCode, DiagnosticSubject, Directive, Span, did_you_mean};
 
 /// Degrades a directive whose name this build does not recognize.
 ///
 /// The wording follows docutils' own (`unknown directive type "foo"`), since a
 /// reader who knows Sphinx will recognize it. The diagnostic names the
 /// directive as its subject too, so a front end can tell which extension it
-/// belongs to without reading the message.
+/// belongs to without reading the message. It asks for the directives in
+/// `meant`, those the name was probably meant for.
 pub(in crate::directives) fn unknown_directive(
     name: String,
+    meant: &[String],
     argument: String,
     body_lines: &[&str],
     span: Option<Span>,
@@ -34,7 +36,10 @@ pub(in crate::directives) fn unknown_directive(
     diagnostics.push(
         Diagnostic::at(
             DiagnosticCode::DirectiveUnknown,
-            format!("unknown directive type '{name}'"),
+            format!(
+                "unknown directive type '{name}'{}",
+                did_you_mean(meant, "; ")
+            ),
             span,
         )
         .about(DiagnosticSubject::Directive(name.clone())),
@@ -101,6 +106,7 @@ mod tests {
         // When
         let directive = unknown_directive(
             "mermaid".to_string(),
+            &["uml".to_string()],
             "flow".to_string(),
             &["   graph TD;", "     A --> B;"],
             None,
@@ -111,7 +117,10 @@ mod tests {
         let (found, _, _) = diagnostics.into_parts();
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].code, DiagnosticCode::DirectiveUnknown);
-        assert_eq!(found[0].message, "unknown directive type 'mermaid'");
+        assert_eq!(
+            found[0].message,
+            "unknown directive type 'mermaid'; did you mean 'uml'?"
+        );
         assert_eq!(
             found[0].subject,
             Some(DiagnosticSubject::Directive("mermaid".to_string()))

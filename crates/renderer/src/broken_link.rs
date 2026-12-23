@@ -2,7 +2,9 @@
 //! failed to resolve against the [`ProjectIndex`](rinx_index::ProjectIndex),
 //! and references that resolved only through an object-type fallback.
 
-use rinx_ast::{DiagnosticCode, DiagnosticSubject, Domain, InventoryName, ObjectType, Span};
+use rinx_ast::{
+    DiagnosticCode, DiagnosticSubject, Domain, InventoryName, ObjectType, Span, did_you_mean,
+};
 
 /// The kind of cross-reference role that produced a [`BrokenLink`].
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -263,20 +265,6 @@ impl BrokenLinkKind {
             _ => String::new(),
         }
     }
-}
-
-/// The question a reference that missed only by case ends its explanation
-/// with — `did you mean 'PyObject_Malloc'?` — after `separator`, or nothing
-/// when no spelling differs only in case.
-fn did_you_mean(case_variants: &[String], separator: &str) -> String {
-    if case_variants.is_empty() {
-        return String::new();
-    }
-    let quoted: Vec<String> = case_variants
-        .iter()
-        .map(|spelling| format!("'{spelling}'"))
-        .collect();
-    format!("{separator}did you mean {}?", quoted.join(" or "))
 }
 
 /// A domain-object reference that *did* resolve, but only via

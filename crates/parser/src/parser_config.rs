@@ -15,10 +15,9 @@ use std::collections::BTreeSet;
 use std::fmt;
 use std::sync::LazyLock;
 
-use regex::Regex;
 use serde::Deserialize;
 
-use crate::inline::is_fixed_role_name;
+use crate::inline::{is_fixed_role_name, is_simple_reference_name};
 
 /// A library's parse configuration.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -58,7 +57,7 @@ impl IgnoredRoles {
         let mut set = BTreeSet::new();
         let mut errors = Vec::new();
         for name in names {
-            let reason = if !is_role_spelling(&name) {
+            let reason = if !is_simple_reference_name(&name) {
                 Some(IgnoredRoleFault::NotARoleName)
             } else if is_fixed_role_name(&name) {
                 Some(IgnoredRoleFault::Implemented)
@@ -91,15 +90,6 @@ impl IgnoredRoles {
     pub fn iter(&self) -> impl Iterator<Item = &str> {
         self.0.iter().map(String::as_str)
     }
-}
-
-/// Whether `name` is spelled as a role a document can write: a name,
-/// optionally qualified by domains (`cite:p`, `cpp:class`).
-fn is_role_spelling(name: &str) -> bool {
-    static SPELLING: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new("^[a-zA-Z][a-zA-Z0-9_-]*(?::[a-zA-Z][a-zA-Z0-9_-]*)*$").unwrap()
-    });
-    SPELLING.is_match(name)
 }
 
 /// A name [`IgnoredRoles::new`] refused, and why.
@@ -208,7 +198,7 @@ mod tests {
     #[test]
     fn test_load_parser_config_reports_every_refused_role() {
         // Given
-        let text = "ignored_roles = [\"ref\", \"10:30\", \"gh\", \"gh\"]\n";
+        let text = "ignored_roles = [\"ref\", \"s-\", \"gh\", \"gh\"]\n";
 
         // When
         let errors = load_parser_config(text).expect_err("the config should be refused");
@@ -218,7 +208,7 @@ mod tests {
             errors,
             [
                 "ignored role 'ref' is one rinx implements",
-                "ignored role '10:30' is not a name a role is written with",
+                "ignored role 's-' is not a name a role is written with",
                 "ignored role 'gh' is listed twice",
             ]
         );
@@ -245,12 +235,23 @@ mod tests {
     }
 
     #[test]
-    fn test_is_role_spelling_takes_domain_qualified_names() {
-        // Given / When / Then
-        assert!(is_role_spelling("cpp:class"));
-        assert!(is_role_spelling("monitoring-event"));
-        assert!(!is_role_spelling(""));
-        assert!(!is_role_spelling(":issue:"));
-        assert!(!is_role_spelling("a::b"));
+    fn test_ignored_roles_take_every_name_a_document_can_write() {
+        // Given
+        let written = ["cpp:class", "monitoring-event", "a.b", "é"];
+        let unwritable = ["", ":issue:", "a::b", "s-"];
+
+        // When
+        let taken = IgnoredRoles::new(written.map(String::from).to_vec());
+        let refused = IgnoredRoles::new(unwritable.map(String::from).to_vec());
+
+        // Then
+        assert!(taken.is_ok(), "{taken:?}");
+        let errors = refused.unwrap_err();
+        assert_eq!(errors.len(), unwritable.len());
+        assert!(
+            errors
+                .iter()
+                .all(|error| error.fault == IgnoredRoleFault::NotARoleName)
+        );
     }
 }

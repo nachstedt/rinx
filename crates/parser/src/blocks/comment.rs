@@ -1,4 +1,6 @@
+use crate::context::ParseCtx;
 use crate::directives::body::collect_directive_body;
+use crate::directives::opens_directive;
 use crate::indent::indent_width;
 use rinx_ast::{DiagnosticCode, Node, SuppressionCodes};
 
@@ -20,7 +22,11 @@ use rinx_ast::{DiagnosticCode, Node, SuppressionCodes};
 /// - `..` (bare) with no body at all
 ///
 /// The comment body is consumed but discarded; only [`Node::Comment`] is returned.
-pub(super) fn try_parse_comment(lines: &[&str], i: usize) -> Option<(usize, Node)> {
+pub(super) fn try_parse_comment(
+    lines: &[&str],
+    i: usize,
+    ctx: &ParseCtx<'_>,
+) -> Option<(usize, Node)> {
     let line = lines[i].trim_end();
     let trimmed = line.trim();
 
@@ -29,8 +35,7 @@ pub(super) fn try_parse_comment(lines: &[&str], i: usize) -> Option<(usize, Node
     if trimmed != ".." && !trimmed.starts_with(".. ") {
         return None;
     }
-    // Directives require "::" somewhere on the intro line.
-    if line.contains("::") {
+    if opens_directive(line, ctx) {
         return None;
     }
     // Targets start with ".. _".
@@ -106,6 +111,7 @@ pub(super) struct NoqaComment {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rinx_ast::Domain;
 
     // --- try_parse_comment unit tests ---
 
@@ -114,7 +120,7 @@ mod tests {
         // Given
         let lines = vec!["Hello world"];
         // When
-        let result = try_parse_comment(&lines, 0);
+        let result = try_parse_comment(&lines, 0, &ParseCtx::with_domain(Domain::Py));
         // Then
         assert!(result.is_none());
     }
@@ -124,7 +130,7 @@ mod tests {
         // Given
         let lines = vec![".. a comment"];
         // When
-        let result = try_parse_comment(&lines, 0);
+        let result = try_parse_comment(&lines, 0, &ParseCtx::with_domain(Domain::Py));
         // Then
         assert_eq!(result, Some((1, Node::Comment)));
     }
@@ -134,7 +140,7 @@ mod tests {
         // Given
         let lines = vec![".."];
         // When
-        let result = try_parse_comment(&lines, 0);
+        let result = try_parse_comment(&lines, 0, &ParseCtx::with_domain(Domain::Py));
         // Then
         assert_eq!(result, Some((1, Node::Comment)));
     }
@@ -144,7 +150,7 @@ mod tests {
         // Given
         let lines = vec![".. comment text", "   continuation line"];
         // When
-        let result = try_parse_comment(&lines, 0);
+        let result = try_parse_comment(&lines, 0, &ParseCtx::with_domain(Domain::Py));
         // Then
         assert_eq!(result, Some((2, Node::Comment)));
     }
@@ -154,7 +160,7 @@ mod tests {
         // Given
         let lines = vec!["..", "   indented body"];
         // When
-        let result = try_parse_comment(&lines, 0);
+        let result = try_parse_comment(&lines, 0, &ParseCtx::with_domain(Domain::Py));
         // Then
         assert_eq!(result, Some((2, Node::Comment)));
     }
@@ -164,7 +170,7 @@ mod tests {
         // Given — "..." is not an RST explicit markup start
         let lines = vec!["..."];
         // When
-        let result = try_parse_comment(&lines, 0);
+        let result = try_parse_comment(&lines, 0, &ParseCtx::with_domain(Domain::Py));
         // Then
         assert!(result.is_none());
     }
@@ -174,7 +180,7 @@ mod tests {
         // Given — "... some text" starts with two dots but the third char is not a space
         let lines = vec!["... some text"];
         // When
-        let result = try_parse_comment(&lines, 0);
+        let result = try_parse_comment(&lines, 0, &ParseCtx::with_domain(Domain::Py));
         // Then
         assert!(result.is_none());
     }
@@ -184,19 +190,32 @@ mod tests {
         // Given — the exact reported regression: heading text beginning with "..."
         let lines = vec!["... install scientific Python packages?"];
         // When
-        let result = try_parse_comment(&lines, 0);
+        let result = try_parse_comment(&lines, 0, &ParseCtx::with_domain(Domain::Py));
         // Then
         assert!(result.is_none());
     }
 
     #[test]
     fn test_try_parse_comment_does_not_match_directive() {
-        // Given — directive lines contain "::" and are handled by try_parse_directive
+        // Given — directive lines are handled by try_parse_directive
         let lines = vec![".. note::"];
         // When
-        let result = try_parse_comment(&lines, 0);
+        let result = try_parse_comment(&lines, 0, &ParseCtx::with_domain(Domain::Py));
         // Then
         assert!(result.is_none());
+    }
+
+    #[test]
+    fn test_try_parse_comment_takes_a_line_whose_colons_follow_no_directive_name() {
+        // Given / When / Then — as docutils, which asks for a simple name
+        for line in [
+            ".. this comment names std::vector",
+            ".. std::vector",
+            ".. For example::",
+        ] {
+            let found = try_parse_comment(&[line], 0, &ParseCtx::with_domain(Domain::Py));
+            assert_eq!(found, Some((1, Node::Comment)), "{line}");
+        }
     }
 
     #[test]
@@ -204,7 +223,7 @@ mod tests {
         // Given — named targets start with ".. _"
         let lines = vec![".. _label:"];
         // When
-        let result = try_parse_comment(&lines, 0);
+        let result = try_parse_comment(&lines, 0, &ParseCtx::with_domain(Domain::Py));
         // Then
         assert!(result.is_none());
     }
@@ -214,7 +233,7 @@ mod tests {
         // Given — anonymous targets start with ".. __:"
         let lines = vec![".. __: https://example.com"];
         // When
-        let result = try_parse_comment(&lines, 0);
+        let result = try_parse_comment(&lines, 0, &ParseCtx::with_domain(Domain::Py));
         // Then
         assert!(result.is_none());
     }
@@ -224,7 +243,7 @@ mod tests {
         // Given
         let lines = vec!["..", "   line one", "   line two", "Not part of comment"];
         // When
-        let result = try_parse_comment(&lines, 0);
+        let result = try_parse_comment(&lines, 0, &ParseCtx::with_domain(Domain::Py));
         // Then
         assert_eq!(result, Some((3, Node::Comment)));
     }

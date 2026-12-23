@@ -130,6 +130,7 @@ pub(in crate::directives) fn unknown(
 ) -> Vec<Node> {
     single(unknown_directive(
         invocation.name.to_string(),
+        &[],
         invocation.arguments.join(" "),
         invocation.source_body,
         invocation.span,
