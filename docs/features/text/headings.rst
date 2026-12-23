@@ -1,128 +1,122 @@
-.. _headings-example:
+.. _headings:
 
-Section headings
-================
+Headings
+========
 
-A section heading is a line of text with a run of one repeated punctuation
-character under it, and optionally an identical run above it. The character
-picks the level: the first adornment style a document uses is level 1, the
-next new one level 2, and so on.
+A heading is a line of text with a line of punctuation under it. It starts a
+section, which the sidebar, the table of contents and links can lead to.
 
-Overlined headings
-------------------
+.. code-block:: rst
 
-The three-line form is a style of its own, distinct from an underline of the
-same character, so the two get different levels even where the character
-matches.
+   Growing apples
+   ==============
 
-++++++++++++++++++
-Overlined and deep
-++++++++++++++++++
+   Pruning
+   -------
 
-An overline and its underline must be the same length; the title is measured
-against them the same way.
+   In winter
+   ~~~~~~~~~
 
-Titles wider than they look
----------------------------
+   In summer
+   ~~~~~~~~~
 
-The adornment is measured against the title's **display width**, not against
-the bytes it takes to encode. That is what lets an author draw the underline
-under what they actually see, whatever the title is written in:
+   Picking
+   -------
 
-🔍 An emoji-prefixed title
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+The first character that a page uses is its highest level, the next new one is
+the level below, and so on. Any punctuation character will do. The first
+heading is also the title of the page.
 
-漢字 in a title
-~~~~~~~~~~~~~~~
+A line above the title as well makes another style, with a level of its own:
 
-Inline markup in a title
-------------------------
+.. code-block:: rst
 
-Markup delimiters are part of the source line, so they count toward the width
-the underline has to cover, even though the reader never sees them.
+   ==============
+   Growing apples
+   ==============
 
-A **bold** word in a title
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Pruning
+   =======
 
-Underlines that are too short
------------------------------
+How long the line is
+--------------------
 
-An underline narrower than its title still makes a heading, and the build
-reports ``heading.underline-too-short`` rather than silently turning the pair
-into a paragraph. The comment below silences that warning for the heading
-after it, so this page stays clean:
+It must be at least as long as the title looks. Count a wide character, such as
+🍎 or 漢, as two columns, and include markup such as the asterisks:
 
-.. noqa: heading.underline-too-short
+.. code-block:: rst
 
-A deliberately under-drawn heading
-~~~~~~~~~~~~
+   🍎 Eating *fresh* fruit
+   -----------------------
 
-Below four characters, though, the run is too short to be read as an
-adornment at all, and the two lines stay ordinary text:
+With a shorter line it is still a heading, and the build warns. A line of fewer
+than four characters makes no heading if the title is longer than that.
 
-Not a heading
-~~~
+Where a heading may stand
+-------------------------
+
+A section belongs to the page, so its title cannot stand in a note, a list, a
+table or a quote. Use a :doc:`rubric <rubric>` there. The exceptions are
+descriptions of Python and C objects, :doc:`included files
+<../structure/includes>` and ``.. if-builder::``.
+
+A line between sections
+-----------------------
+
+A line of at least four punctuation characters, with a blank line above and
+below, is a *transition*. It draws a rule across the page:
+
+.. rst-example::
+
+   The harvest is in.
+
+   ----
+
+   Half a year later, the trees are in bloom.
+
+It separates two pieces of text, so it cannot be the first or the last thing on
+a page.
 
 .. _headings-misplaced:
 
-Malformed and misplaced titles
-------------------------------
+When a heading goes wrong
+-------------------------
 
-docutils rejects four more ways of drawing a title, and the build reports each
-of them. Each case below is preceded by a comment silencing its warning, so this
-page stays clean.
+.. list-table::
+   :header-rows: 1
+   :widths: 45 55
 
-An overline and an underline that differ, in length or in character, still make
-a heading, styled by the overline. The build reports
-``heading.overline-mismatch``:
+   * - Warning
+     - What happened
+   * - ``heading.underline-too-short``
+     - The line is shorter than the title.
+   * - ``heading.overline-mismatch``
+     - The lines above and below differ. The one above decides the level.
+   * - ``heading.missing-underline``
+     - There is a line above the text, but none below. It stays text.
+   * - ``heading.adornment-without-title``
+     - Two lines have no title between them. They stay text.
+   * - ``heading.no-blank-line``
+     - The title directly follows a paragraph, and is read as part of it.
+   * - ``heading.unexpected``
+     - The title stands in a note, a list, a table or a quote.
 
-.. noqa: heading.overline-mismatch
+What starts like a list, such as ``- Apples``, is never a title.
 
-##################
-Unevenly adorned
-######################
+Differences from Sphinx
+-----------------------
 
-An overline with no underline below its title stays text. It is reported as
-``heading.missing-underline``, because a rule written directly above prose is
-as likely a transition missing its blank line:
+- A title whose two lines differ, and one in a place where none may stand, is
+  still shown as a heading. docutils leaves it out.
+- An underline of fewer than four characters below a longer title is text,
+  without a warning.
+- Each page has levels of its own. Sphinx continues those of the page whose
+  ``.. toctree::`` lists it.
+- A transition at an odd place, such as directly before a heading, is not
+  reported.
 
-.. noqa: heading.missing-underline
+See also
+--------
 
-++++++++++++++++++
-Never closed
-
-Two adornments with no title between them stay text too, reported as
-``heading.adornment-without-title``:
-
-.. noqa: heading.adornment-without-title
-
-##################
-------------------
-
-A line that opens a bullet list, an option list, a line block or a doctest
-block is never a section title, as in docutils. The block ends at the
-underline, which becomes a transition. A bullet list that ends without a blank
-line is reported as ``list.bullet-no-blank-line``:
-
-.. noqa: list.bullet-no-blank-line
-
-- Not a title
-=============
-
-A section title may only stand at the top level of a document, not inside a
-block quote, a list, a table or a directive's content. One written there is
-reported as ``heading.unexpected``. It still renders, but takes no level from
-the document's own headings. Python and C object descriptions allow titles in
-their content, as Sphinx does, and so do ``.. include::`` and
-``.. if-builder::``, whose content belongs to the enclosing document.
-
-.. noqa: heading.unexpected
-
-.. note::
-
-   Inside a note
-   ~~~~~~~~~~~~~
-
-   The title above is reported.
-
-Use a :ref:`rubric <rubric>` there instead: a heading that is no section.
+- :doc:`../structure/contents/index`, to list the headings on the page.
+- :doc:`../structure/sectnum/index`, to number them.

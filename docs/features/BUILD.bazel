@@ -59,7 +59,6 @@ rinx_library(
         "//docs/features/structure/sectnum:docs",
         "//docs/features/structure/toctree:docs",
         "//docs/features/text/default_role:docs",
-        "//docs/features/text/smartquotes_off:docs",
     ],
 )
 

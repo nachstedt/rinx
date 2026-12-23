@@ -19,14 +19,9 @@ reStructuredText
 
 Supported:
 
-- Sections (underlined and overlined headings), paragraphs, transitions and
-  comments.
-- Inline markup: emphasis, strong, inline literals, hyperlinks (named and
-  anonymous) and backslash escapes.
-- Smart typography, as in Sphinx: in prose, ``"quotes"`` and apostrophes become
-  curly, ``--`` and ``---`` an en and an em dash, and ``...`` an ellipsis. Code
-  and names stay as written, and a backslash keeps a single character:
-  ``\"``. ``smartquotes = false`` turns it off (see :ref:`parser-config`).
+- Headings, lists, quotations, inline markup, smart typography, roles,
+  substitutions and comments: :ref:`features-text`.
+- Hyperlinks, named and anonymous.
 - Inline internal targets, which make a phrase of a sentence something to link
   to, by its text within the page and with a titled ``:ref:`` from any page:
 
@@ -36,56 +31,11 @@ Supported:
 
      A changed `cache key`_ runs the action again; see
      :ref:`what it covers <cache key>`.
-- Bullet, enumerated, definition and option lists, line blocks and block
-  quotes.
 - Drawn tables, list tables and CSV tables: :ref:`features-tables`.
-- Substitutions, ``.. include::``, ``.. image::``, ``.. figure::``,
-  ``.. contents::`` and ``.. sectnum::``. Substitutions and roles every page
-  shares can live in a library's ``rst_prolog`` or ``rst_epilog`` file, which
-  is parsed with each document (see :ref:`rules`).
-- The ``:code:`` role, and roles derived from it with ``.. role::``, which
-  give inline code a language to be highlighted as:
-
-  .. code-block:: rst
-
-     .. role:: python(code)
-        :language: python
-
-     Call :python:`print("hi")`, or write :code:`x = 1` unhighlighted.
-
-  A role applies from its definition to the end of the document, and its
-  ``:class:`` names are added to the rendered ``<code>``.
-- The ``:sub:``/``:subscript:`` and ``:sup:``/``:superscript:`` roles, whose
-  text is set below or above the line. Escaped spaces join one to its word:
-
-  .. code-block:: rst
-
-     .. role:: chem(sub)
-
-     Water is H\ :sub:`2`\ O, E = mc\ :sup:`2`, and glucose
-     C\ :chem:`6`\ H\ :chem:`12`\ O\ :chem:`6`.
-
-  A role derived from one takes ``:class:``, and without it has its own name
-  as its class. These four and ``code`` are the only base roles: any other,
-  or none, is reported as ``role.unsupported-base``, and a name rinx already
-  gives a role as ``role.builtin-name``.
-- Interpreted text: text in single backquotes with no role, read as the
-  *default role*. That is ``title-reference`` (``:title-reference:``,
-  ``:title:`` or ``:t:``), shown as a citation, unless a library's
-  ``default_role`` or a ``.. default-role::`` chooses another — any role rinx
-  knows. A role may also be written after the text:
-
-  .. code-block:: rst
-
-     `Dune` is a novel; water is H\ `2`:sub:\ O.
-
-     .. default-role:: any
-
-     See `the syntax page <syntax>`.
-
-  ``.. default-role::`` applies to the rest of the document; without an
-  argument it restores ``title-reference``. A name no role answers to is
-  reported as ``default-role.unknown-role``.
+- ``.. include::``, ``.. image::``, ``.. figure::``, ``.. contents::`` and
+  ``.. sectnum::``. Substitutions and roles every page shares can live in a
+  library's ``rst_prolog`` or ``rst_epilog`` file, which is parsed with each
+  document (see :ref:`rules`).
 
 Not yet supported: footnotes and citations, field lists beyond a document's
 leading ``:orphan:``, ``.. raw::``, ``.. class::``, ``.. role::`` with a base
@@ -99,7 +49,7 @@ Supported:
 
 - ``.. toctree::`` (including ``:glob:``, ``:numbered:``, ``:maxdepth:`` and
   ``:hidden:``), with navigation, previous/next links and the general index.
-- The ``:ref:``, ``:doc:``, ``:term:`` and ``:program:`` roles, ``:math:``
+- The ``:ref:``, ``:doc:`` and ``:term:`` roles, ``:math:``
   and ``:eq:``, and ``:any:``, which searches labels, documents, terms, options,
   equations and domain objects at once and reports a target naming several
   of them as ``link.ambiguous-any`` rather than guessing. A ``:doc:`` names a
@@ -154,7 +104,6 @@ Supported:
   and no bold. Its target is a number of at least 1 with an optional ``#``
   section; anything else is reported as ``rfc-reference.invalid-number``.
 - Admonitions, ``.. seealso::`` and version changes: :ref:`features-boxes`.
-- ``.. rubric::``, a heading that is no section: :ref:`rubric`.
 - Literal blocks, code blocks, code from a file and tested examples:
   :ref:`features-code`.
 - ``.. math::``, rendered to MathML at build time.

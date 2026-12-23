@@ -1,88 +1,87 @@
+.. _substitutions:
+
 Substitutions
 =============
 
-A substitution definition, ``.. |name| directive::``, gives a name to
-whatever an embedded directive produces; ``|name|`` anywhere in the document's
-text is replaced with it. Three of docutils' substitution-only directives are
-supported: ``replace``, ``unicode`` and ``image``.
+A substitution gives a name to something you use often. Write the name between
+two bars, and define it anywhere on the page:
 
-Simple text substitution
+.. rst-example::
+
+   |press| makes |litres| a day.
+
+   .. |press| replace:: The **big** press
+   .. |litres| replace:: 600 litres
+
+To share definitions between pages, put them in the library's :doc:`prolog
+<../structure/rst_prolog/index>`, or in a file that each page :doc:`includes
+<../structure/includes>`.
+
+What a name can stand for
 -------------------------
 
-``replace`` is a simple macro: whatever follows ``::`` becomes the
-substitution's content, and it may contain inline markup of its own — the
-one place this build allows a piece of text to gain markup it wasn't written
-with directly.
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
 
-This project is called |project name|, and the current release is |release|.
+   * - Directive
+     - Stands for
+   * - ``replace``
+     - Text with inline markup, and other substitutions.
+   * - ``unicode``
+     - Characters, given by their numbers.
+   * - ``image``
+     - An image in the line of text.
 
-.. |project name| replace:: **rinx**
-.. |release| replace:: 3.13.0
+Characters
+----------
 
-A definition may be written anywhere in the document — including, as above,
-*after* its only use. Real projects usually collect every definition in one
-place, such as the bottom of the page or a shared included file.
+``unicode`` is for characters that are hard to type or to see. A number can be
+written as ``0xA9``, ``U+A9`` or ``&#xA9;``, among others. Other text stays as
+it is, the spaces between are dropped, and what follows ``..`` is a comment:
 
-A long name or a long definition may wrap: the name over the definition's
-lines, and the directive onto the line below it. This page shows
-|a rather long substitution name|.
+.. rst-example::
 
-.. |a rather long
-   substitution name|
-   replace:: a definition written over three lines
+   |copy| Pippinfield. The press weighs 200 |nbsp| kg.
 
-A definition that is malformed, with no directive after its name for example,
-is reported as ``substitution.malformed`` and quoted where it stands.
+   .. |copy| unicode:: 0xA9 .. copyright sign
+   .. |nbsp| unicode:: U+A0 .. a space where no line breaks
+      :trim:
 
-Unicode characters
--------------------
+``:ltrim:`` removes the space before the name, ``:rtrim:`` the one after it, and
+``:trim:`` both.
 
-``unicode`` decodes decimal numbers, hexadecimal numbers (prefixed by
-``0x``, ``x``, ``\x``, ``U+``, ``u`` or ``\u``), or XML-style hexadecimal
-character entities, into the literal characters they name. Any other text stays
-as it is, and the spaces in between are dropped. Anything from a literal
-``" .. "`` onward is a comment, not part of the codes.
+Images
+------
 
-Copyright |copy| 2024 by |BogusMegaCorp (TM)|. This project is a trademark |tm|.
+``image`` takes the options of :doc:`.. image:: <../media/images>`, except
+``:name:``. Its ``:align:`` is ``top``, ``middle`` or ``bottom``:
 
-.. |copy| unicode:: 0xA9 .. copyright sign
-.. |tm| unicode:: U+2122
-.. |BogusMegaCorp (TM)| unicode:: BogusMegaCorp U+2122
+.. rst-example::
 
-``:ltrim:`` and ``:rtrim:`` (or ``:trim:`` for both) strip whitespace from the
-text immediately surrounding a reference at its point of use — handy for a
-substitution that should sit flush against its neighbours despite being
-written with spaces around it for readability.
+   Look for the |logo| on the bottle.
 
-Left |nbsp| Right — written with an ordinary space on each side (needed for
-the reference to be recognized at all), both stripped by ``:trim:`` so only
-the non-breaking space itself separates the two words.
+   .. |logo| image:: ../data/logo.svg
+      :alt: rinx logo
+      :align: middle
+      :width: 24px
 
-.. |nbsp| unicode:: 0xA0
-   :trim:
+Where names are not replaced
+----------------------------
 
-Inline images
---------------
+A name inside emphasis or inline code stays as it is written. So does one that
+the page does not define, and the build warns about it.
 
-``image`` makes a picture part of running text rather than a block of its
-own. Every option ``.. image::`` takes applies here too, with two exceptions:
-``:align:`` takes the three *vertical* alignments (``top``, ``middle``,
-``bottom``) in place of the horizontal ones, since an inline image has a text
-baseline to align to, and ``:name:`` is refused — a substitution may be
-referenced more than once, while a name must be unique.
+Differences from Sphinx
+-----------------------
 
-|logo| — the rinx logo, inline with this text.
-
-.. |logo| image:: ../data/logo.svg
-   :alt: The rinx logo
-   :align: middle
-   :width: 24px
-
-Substitutions and inline markup do not nest: a substitution reference written
-inside emphasis or a literal is not recognized as one, matching every other
-inline markup construct.
-
-A ``|name|`` matching no definition anywhere in the document — or matching
-one only case-insensitively, with more than one candidate — is reported as a
-warning rather than silently vanishing, and rendered as the literal text it
-was written as.
+- ``raw`` and ``date`` are not supported. A date would change the site with every
+  build.
+- ``|name|_``, a substitution that is also a link, is shown as text.
+- Definitions can refer to each other 32 deep, and what they add to a page is
+  limited to 16 MiB.
+- A definition with a mistake is reported, as in docutils, but often still
+  used: one with several paragraphs or a missing space, an unknown character
+  number, or an image with a horizontal ``:align:``.
+- A link target in a ``replace`` is reported and shown as text. docutils
+  refuses the definition.
