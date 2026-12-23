@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markup that rinx cannot read — rinx</title>
+  <link rel="stylesheet" href="../../../default.css">
+  <script defer src="../../../version_switcher.js"></script>
+</head>
+<body>
+  <div class="document-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="project-name">rinx</h2>
+        
+        <div class="version-switcher" data-json-url="https:&#x2f;&#x2f;nachstedt.github.io&#x2f;rinx&#x2f;versions.json" hidden></div>
+        <p class="sidebar-index-link"><a href="../../../genindex.html">Index</a></p>
+        <p class="sidebar-index-link"><a href="../../../py-modindex.html">Module Index</a></p>
+      </div>
+      <nav class="sidebar-nav">
+        
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../../getting_started.html">Getting started</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../rules.html">Bazel rules</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../syntax.html">Supported syntax</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../compatibility.html">Compatibility status</a>
+            
+          </li>
+        
+          <li class="toctree-l1 ancestor has-children">
+            <a href="../index.html">Features</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Features"></span></summary>
+              <ul>
+                
+          <li class="toctree-l2">
+            <a href="../text/index.html">Text</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../tables/index.html">Tables</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../code/index.html">Code</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../media/index.html">Images, diagrams and formulas</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../links/index.html">Links and references</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../boxes/index.html">Boxes and buttons</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../structure/index.html">Structure</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="../domains/index.html">Describing code</a>
+            
+          </li>
+        
+          <li class="toctree-l2 ancestor has-children">
+            <a href="index.html">When something is wrong</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle When something is wrong"></span></summary>
+              <ul>
+                
+          <li class="toctree-l3 current">
+            <a href="unknown_directives.html">Markup that rinx cannot read</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="noqa.html">Silencing a warning</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="ignored_roles/index.html">Roles of your own extensions</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../entities/index.html">Entities</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../intersphinx.html">Linking between documentation sites</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../editors.html">Other editors</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="../../diagnostics.html">Diagnostic codes</a>
+            
+          </li>
+        
+        </ul>
+        
+      </nav>
+    </aside>
+    <main class="document">
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; When something is wrong</a>
+        <a class="next" href="noqa.html">Silencing a warning &rarr;</a>
+      </nav>
+      
+      <a id="unknown-directives-example"></a>
+<h1 id="markup-that-rinx-cannot-read">Markup that rinx cannot read</h1>
+<p>Each problem is a warning with the file, the line, the column and a code:</p>
+<div class="highlight-none notranslate">
+<div class="highlight hl-code"><pre>
+trees.rst:12:1: directive.unknown: unknown directive type 'mermaid'</pre></div>
+</div>
+<p>The page shows the source, so that nothing is lost.</p>
+<h2 id="unknown-directives">Unknown directives</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"><span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> noqa: directive.unknown</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> mermaid<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> From tree to glass</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   graph LR;</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">     Tree --&gt; Basket --&gt; Press --&gt; Glass;</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">unknown directive type 'mermaid'</p>
+<pre class="directive-error-source">.. mermaid:: From tree to glass
+
+   graph LR;
+     Tree --&gt; Basket --&gt; Press --&gt; Glass;</pre>
+</div>
+</div>
+</div>
+<p>The comment in the first line <a class="reference internal" href="noqa.html"><span class="doc">silences the warning</span></a>. The box stays.</p>
+<h2 id="directives-with-a-mistake">Directives with a mistake</h2>
+<p>The box says what is wrong. Here, the figure lacks its picture:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"><span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> noqa: directive.missing-argument</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> figure<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   The biggest apple of all times.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="directive-error">
+<p class="directive-error-message">figure: the directive needs an image path or URL as its argument</p>
+<pre class="directive-error-source">.. figure::
+
+   The biggest apple of all times.</pre>
+</div>
+</div>
+</div>
+<h2 id="unknown-roles">Unknown roles</h2>
+<p>They stay in the sentence, just as you wrote them:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"><span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> noqa: interpreted.unknown-role, interpreted.unsupported-role</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span>Press <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>kbd<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>Enter<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>, then <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>fruit<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>apples<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Press :kbd:`Enter`, then :fruit:`apples`.</p>
+</div>
+</div>
+<p>Sphinx knows <code>:kbd:</code> and rinx does not, yet. The warning is
+<code>interpreted.unsupported-role</code> for such a role, and <code>interpreted.unknown-role</code>
+for one that nobody knows.</p>
+<h2 id="warnings-and-errors">Warnings and errors</h2>
+<p>A build with warnings succeeds. With <code>strict_links = True</code>, a link that leads
+nowhere makes it fail.</p>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<ul>
+<li><p>An unknown directive is a warning. For Sphinx, it is an error, and the page
+does not show the content.</p>
+</li>
+<li><p>All warnings have a code.</p>
+</li>
+<li><p>The place of a warning is less exact in two cases. For a mistake in a formula,
+it is the first line of the formula, and for one in a cell of a <code>.. csv-table::</code>
+there is none.</p>
+</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a href="../../diagnostics.html#diagnostics">Diagnostic codes</a>, for all codes and what they mean.</p>
+</li>
+<li><p><a href="../../compatibility.html#compatibility">Compatibility status</a>, for what is not supported.</p>
+</li>
+</ul>
+
+      
+      <nav class="page-relations">
+        <a class="prev" href="index.html">&larr; When something is wrong</a>
+        <a class="next" href="noqa.html">Silencing a warning &rarr;</a>
+      </nav>
+      
+    </main>
+  </div>
+</body>
+</html>
