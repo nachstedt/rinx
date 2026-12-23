@@ -1281,6 +1281,15 @@ grid.item-outside-grid
 A ``.. grid-item::`` written outside any ``.. grid::``. Likewise reported and
 still rendered.
 
+rubric
+------
+
+rubric.invalid-heading-level
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A ``:heading-level:`` other than a number from 1 to 6. The rubric is rendered
+as if the option were not written.
+
 button-link
 -----------
 

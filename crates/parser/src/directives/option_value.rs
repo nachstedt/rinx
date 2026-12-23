@@ -368,6 +368,7 @@ choice_values!(
     rinx_ast::ChildDirection,
     rinx_ast::ChildAlign,
     rinx_ast::ImageLoading,
+    rinx_ast::RubricLevel,
 );
 
 /// Implements [`OptionValueType`] for types whose `parse` already says why a

@@ -11,6 +11,8 @@ incompatible ways.
 
 ### Added
 
+- `.. rubric::`, a heading that is no section and so may stand inside an
+  admonition or a table cell, with Sphinx's `:heading-level:`.
 - `.. rst-example::`, sphinx-immaterial's directive showing a piece of
   reStructuredText as its source and as what it renders to, also under
   sphinx-toolbox's name `.. rest-example::`.

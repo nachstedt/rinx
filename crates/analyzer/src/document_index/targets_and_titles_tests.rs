@@ -1312,3 +1312,25 @@ fn test_analyze_records_a_title_across_directives_without_an_element() {
             .contains_key(&sec)
     );
 }
+
+#[test]
+fn test_a_rubric_titles_its_name_and_the_target_above_it() {
+    // Given
+    let source = ".. _above:\n\n.. rubric:: Before *you* climb\n   :name: own\n";
+    let parsed = rinx_parser::parse("test.rst", source, &rinx_parser::ParseCtx::default());
+
+    // When
+    let index = analyze(&parsed.document);
+
+    // Then
+    for name in ["above", "own"] {
+        assert_eq!(
+            index
+                .target_titles
+                .get(&TargetName::new(name))
+                .map(String::as_str),
+            Some("Before you climb"),
+            "{name}"
+        );
+    }
+}

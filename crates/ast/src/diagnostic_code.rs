@@ -765,6 +765,11 @@ diagnostic_codes! {
     /// and still rendered.
     GridItemOutsideGrid => "grid.item-outside-grid",
 
+    // --- `.. rubric::` -----------------------------------------------------
+    /// A `:heading-level:` other than a number from 1 to 6. The rubric is
+    /// rendered as if the option were not written.
+    RubricInvalidHeadingLevel => "rubric.invalid-heading-level",
+
     // --- `.. button-link::` -------------------------------------------------
     //
     // Named for the directive rather than for buttons in general: sphinx-design

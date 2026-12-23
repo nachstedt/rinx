@@ -9,6 +9,7 @@ Paragraphs, lists and the markup inside them.
    :maxdepth: 1
 
    headings
+   rubric
    transitions
    inline_markup
    inline_roles

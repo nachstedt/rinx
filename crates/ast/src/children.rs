@@ -186,6 +186,7 @@ macro_rules! child_walker {
                 // Inline markup only: a button's content is its label, not a
                 // body.
                 Directive::ButtonLink(button) => visit($child::Inline(& $($m)? button.label)),
+                Directive::Rubric(rubric) => visit($child::Inline(& $($m)? rubric.title)),
                 Directive::Glossary { entries, .. } => {
                     for entry in entries {
                         for term in & $($m)? entry.terms {

@@ -37,7 +37,7 @@ directives = ["versionremoved"]
 
 [[row]]
 anchor = "compatibility-topic"
-directives = ["topic", "sidebar", "rubric"]
+directives = ["topic", "sidebar"]
 
 [[row]]
 anchor = "compatibility-epigraph"

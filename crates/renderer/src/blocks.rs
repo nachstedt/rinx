@@ -53,6 +53,7 @@ mod option_list;
 #[cfg(test)]
 pub(crate) mod render_test_support;
 mod rst_example;
+mod rubric;
 mod source_line;
 mod table_directive;
 mod table_shell;

@@ -189,6 +189,7 @@ macro_rules! inline_list_walker {
                 // Inline markup only: a button's content is its label, not a
                 // body.
                 Directive::ButtonLink(button) => visit(& $($m)? button.label),
+                Directive::Rubric(rubric) => visit(& $($m)? rubric.title),
                 Directive::DomainObject { object: body, .. } => $walk(body.$body(), visit),
                 Directive::Figure(figure) => {
                     figure.caption.$iter().for_each(&mut *visit);

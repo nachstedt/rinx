@@ -249,6 +249,7 @@ fn directive_target<'a>(
         Directive::Uml(uml) => (uml.name.as_ref(), TargetSite::Span(uml.span)),
         Directive::Dropdown(dropdown) => (dropdown.name.as_ref(), TargetSite::Span(dropdown.span)),
         Directive::RstExample(example) => (example.name.as_ref(), TargetSite::Span(example.span)),
+        Directive::Rubric(rubric) => (rubric.name.as_ref(), TargetSite::Span(rubric.span)),
         // A `.. math::` label is an equation's, in a namespace of its own.
         Directive::Math { .. }
         | Directive::Admonition { .. }

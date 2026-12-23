@@ -124,3 +124,5 @@ their content, as Sphinx does, and so do ``.. include::`` and
    ~~~~~~~~~~~~~
 
    The title above is reported.
+
+Use a :ref:`rubric <rubric>` there instead: a heading that is no section.

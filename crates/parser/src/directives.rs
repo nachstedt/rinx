@@ -93,6 +93,7 @@ mod options;
 mod reader;
 mod role;
 mod rst_example;
+mod rubric;
 mod scope;
 mod sectnum;
 mod spec;

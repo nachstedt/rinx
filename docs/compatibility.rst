@@ -503,9 +503,12 @@ Directives
        autodoc (``.. automodule::``, ``.. autofunction::``, …)
      - ❌
      - - Out of scope: it would import user code.
+   * - :doc:`Rubrics <features/text/rubric>` (``.. rubric::``)
+     - ✅
+     -
    * - .. _compatibility-topic:
 
-       ``.. topic::``, ``.. sidebar::``, ``.. rubric::``
+       ``.. topic::``, ``.. sidebar::``
      - ❌
      -
    * - .. _compatibility-epigraph:
