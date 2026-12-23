@@ -1,7 +1,7 @@
 //! Page-level rendering: CSS path computation and template rendering.
 
 use crate::config::SiteConfig;
-use crate::nav::{PageLink, ResolvedNavEntry, page_neighbors};
+use crate::nav::{PageLink, ResolvedNavEntry, SidebarGroup, page_neighbors};
 use anyhow::{Context, Result};
 use rinx_index::ProjectIndex;
 
@@ -35,8 +35,10 @@ pub struct PageMeta<'a> {
     /// The `.rst` path this page was parsed from, which is the key the
     /// navigation graph and the reading order are stored under.
     pub source_path: &'a str,
-    /// The sidebar's navigation entries, already expanded and resolved.
-    pub nav_tree: Vec<ResolvedNavEntry>,
+    /// The sidebar's navigation entries, already expanded and resolved. The
+    /// template gets them as `nav_groups`, and without the captions as
+    /// `nav_tree`.
+    pub nav_groups: Vec<SidebarGroup>,
     /// Whether a `genindex_href` link (computed via [`css_relative_path`],
     /// since `genindex.html` always lives at the site root like
     /// `default.css`) is made available to the template — sites with no
@@ -64,12 +66,8 @@ impl PageMeta<'_> {
     /// [`SiteConfig::sidebar_tree`]).
     #[must_use]
     pub fn with_navigation(mut self, index: &ProjectIndex, config: &SiteConfig) -> Self {
-        self.nav_tree = crate::nav::sidebar_entries(
-            index,
-            self.doc_path,
-            self.source_path,
-            config.sidebar_tree,
-        );
+        self.nav_groups =
+            crate::nav::sidebar_groups(index, self.doc_path, self.source_path, config.sidebar_tree);
         let (previous, next) = page_neighbors(index, self.source_path, self.doc_path);
         self.previous = previous;
         self.next = next;
@@ -108,6 +106,11 @@ pub fn render_page(
     });
 
     let version_switcher = version_switcher_context(config, meta.doc_path);
+    let nav_tree: Vec<&ResolvedNavEntry> = meta
+        .nav_groups
+        .iter()
+        .flat_map(|group| &group.entries)
+        .collect();
 
     let mut env = minijinja::Environment::new();
     env.add_template("page.html", template_str)
@@ -121,7 +124,8 @@ pub fn render_page(
         version => &config.version,
         css_path => minijinja::Value::from_safe_string(meta.css_path.to_string()),
         page_title => meta.page_title,
-        nav_tree => &meta.nav_tree,
+        nav_groups => &meta.nav_groups,
+        nav_tree => nav_tree,
         genindex_href => genindex_href,
         modindex_href => modindex_href,
         prev => &meta.previous,
@@ -341,6 +345,14 @@ mod tests {
         assert!(result.contains("1.0 &lt;script&gt;"));
     }
 
+    /// A sidebar of one toctree without a caption.
+    fn uncaptioned(entries: Vec<ResolvedNavEntry>) -> Vec<SidebarGroup> {
+        vec![SidebarGroup {
+            caption: None,
+            entries,
+        }]
+    }
+
     #[test]
     fn test_render_page_escapes_html_in_nav_entry_title() {
         // Given a nav entry whose title contains raw HTML
@@ -363,7 +375,7 @@ mod tests {
             &config,
             &PageMeta {
                 css_path: "default.css",
-                nav_tree: entries,
+                nav_groups: uncaptioned(entries),
                 ..PageMeta::default()
             },
         )
@@ -420,7 +432,7 @@ mod tests {
             &config,
             &PageMeta {
                 css_path: "default.css",
-                nav_tree: entries,
+                nav_groups: uncaptioned(entries),
                 ..PageMeta::default()
             },
         )
@@ -672,16 +684,16 @@ mod tests {
         }
     }
 
-    /// Renders `nav_tree` through the default template and returns the
+    /// Renders `nav_groups` through the default template and returns the
     /// sidebar's `<nav>` alone.
-    fn render_default_sidebar(nav_tree: Vec<ResolvedNavEntry>) -> String {
+    fn render_default_sidebar(nav_groups: Vec<SidebarGroup>) -> String {
         let page = render_page(
             "body",
             DEFAULT_TEMPLATE,
             &SiteConfig::default(),
             &PageMeta {
                 css_path: "default.css",
-                nav_tree,
+                nav_groups,
                 ..PageMeta::default()
             },
         )
@@ -689,6 +701,27 @@ mod tests {
         let start = page.find("<nav class=\"sidebar-nav\">").unwrap();
         let end = start + page[start..].find("</nav>").unwrap();
         page[start..end].to_string()
+    }
+
+    #[test]
+    fn test_default_template_shows_a_caption_above_its_entries() {
+        // Given — one toctree with a caption and one without.
+        let captioned = SidebarGroup {
+            caption: Some("Apples & pears".to_string()),
+            entries: vec![nav_page("orchard", false, vec![])],
+        };
+        let mut nav_groups = uncaptioned(vec![nav_page("intro", false, vec![])]);
+        nav_groups.push(captioned);
+
+        // When
+        let sidebar = render_default_sidebar(nav_groups);
+
+        // Then
+        assert_eq!(sidebar.matches("class=\"caption\"").count(), 1, "{sidebar}");
+        let caption = sidebar.find("Apples &amp; pears").expect("the caption");
+        assert!(sidebar.find("intro.html").unwrap() < caption, "{sidebar}");
+        assert!(caption < sidebar.find("orchard.html").unwrap(), "{sidebar}");
+        assert_eq!(sidebar.matches("toctree-l1").count(), 2, "{sidebar}");
     }
 
     #[test]
@@ -705,7 +738,7 @@ mod tests {
         )];
 
         // When
-        let sidebar = render_default_sidebar(nav_tree);
+        let sidebar = render_default_sidebar(uncaptioned(nav_tree));
 
         // Then — the ancestor and the current page are both open.
         assert_eq!(sidebar.matches("<details open>").count(), 2, "{sidebar}");
@@ -721,7 +754,7 @@ mod tests {
         ];
 
         // When
-        let sidebar = render_default_sidebar(nav_tree);
+        let sidebar = render_default_sidebar(uncaptioned(nav_tree));
 
         // Then
         assert!(sidebar.contains("<details>"), "{sidebar}");
@@ -734,7 +767,7 @@ mod tests {
         let nav_tree = vec![nav_page("intro", false, vec![])];
 
         // When
-        let sidebar = render_default_sidebar(nav_tree);
+        let sidebar = render_default_sidebar(uncaptioned(nav_tree));
 
         // Then
         assert!(!sidebar.contains("<details"), "{sidebar}");
@@ -751,7 +784,7 @@ mod tests {
         )];
 
         // When
-        let sidebar = render_default_sidebar(nav_tree);
+        let sidebar = render_default_sidebar(uncaptioned(nav_tree));
 
         // Then — the title link comes before the `<details>`, so clicking it
         // navigates rather than folding.
@@ -770,7 +803,7 @@ mod tests {
         )];
 
         // When
-        let sidebar = render_default_sidebar(nav_tree);
+        let sidebar = render_default_sidebar(uncaptioned(nav_tree));
 
         // Then
         assert!(

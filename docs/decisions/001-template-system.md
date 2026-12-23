@@ -66,7 +66,7 @@ Site metadata — project name and version — is specified in a single `rinx.to
 
 ## Navigation
 
-The sidebar renders a hierarchical, toctree-aware navigation tree matching Sphinx's behaviour. The tree is built during the indexing phase (Phase 2) by following toctree relationships between documents. Each document that declares a `.. toctree::` becomes a parent, and its entries become children. The resulting `nav_tree` is part of the serialised `ProjectIndex` and passed as a template variable to MiniJinja.
+The sidebar renders a hierarchical, toctree-aware navigation tree matching Sphinx's behaviour. The tree is built during the indexing phase (Phase 2) by following toctree relationships between documents. Each document that declares a `.. toctree::` becomes a parent, and its entries become children. The resulting `nav_tree` is part of the serialised `ProjectIndex` and passed as a template variable to MiniJinja. `nav_groups` holds the same entries, grouped by the toctree they come from, each group with that toctree's `caption`; the default template uses it to print the captions.
 
 This requires no additional Bazel actions — the nav tree flows through the existing `project.index` file that the render action already depends on.
 
