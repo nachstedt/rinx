@@ -395,7 +395,7 @@
 <p>This module provides access to mathematical functions for complex numbers.  The
 functions in this module accept integers, floating-point numbers or complex
 numbers as arguments. They will also accept any Python object that has either a
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__</code></a> or a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__float__"><code class="xref py method docutils literal">__float__</code></a> method: these methods are used to
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__complex__"><code class="xref py method docutils literal">__complex__()</code></a> or a <a class="reference internal" href="../reference/datamodel.html#py:method:object.__float__"><code class="xref py method docutils literal">__float__()</code></a> method: these methods are used to
 convert the object to a complex or floating-point number, respectively, and
 the function is then applied to the result of the conversion.</p>
 <div class="admonition note">
@@ -407,7 +407,7 @@ standards, we use the sign of zero to distinguish one side of the branch cut
 from the other: for a branch cut along (a portion of) the real axis we look
 at the sign of the imaginary part, while for a branch cut along the
 imaginary axis we look at the sign of the real part.</p>
-<p>For example, the <a class="reference internal" href="cmath.html#py:function:cmath.sqrt"><code class="xref py function docutils literal">cmath.sqrt</code></a> function has a branch cut along the
+<p>For example, the <a class="reference internal" href="cmath.html#py:function:cmath.sqrt"><code class="xref py function docutils literal">cmath.sqrt()</code></a> function has a branch cut along the
 negative real axis. An argument of <code>-2-0j</code> is treated as
 though it lies <em>below</em> the branch cut, and so gives a result on the negative
 imaginary axis:</p>
@@ -657,7 +657,7 @@ sign of <code>z.imag</code>, even when <code>z.imag</code> is zero:</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The modulus (absolute value) of a complex number <em>z</em> can be
-computed using the built-in <a class="reference internal" href="functions.html#py:function:abs"><code class="xref py function docutils literal">abs</code></a> function.  There is no
+computed using the built-in <a class="reference internal" href="functions.html#py:function:abs"><code class="xref py function docutils literal">abs()</code></a> function.  There is no
 separate <a class="reference internal" href="cmath.html#py:module:cmath" title="cmath: Mathematical functions for complex numbers."><code class="xref py module docutils literal">cmath</code></a> module function for this operation.</p>
 </div>
 <dl class="py function">
@@ -691,12 +691,12 @@ from 0 along the negative real axis to -∞.</p>
 <dl class="py function">
   <dt id="py:function:cmath.log10"><code class="sig-name">log10(z)</code></dt>
   <dd><p>Return the base-10 logarithm of <em>z</em>. This has the same branch cut as
-<a class="reference internal" href="cmath.html#py:function:cmath.log"><code class="xref py function docutils literal">log</code></a>.</p>
+<a class="reference internal" href="cmath.html#py:function:cmath.log"><code class="xref py function docutils literal">log()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:cmath.sqrt"><code class="sig-name">sqrt(z)</code></dt>
-  <dd><p>Return the square root of <em>z</em>. This has the same branch cut as <a class="reference internal" href="cmath.html#py:function:cmath.log"><code class="xref py function docutils literal">log</code></a>.</p>
+  <dd><p>Return the square root of <em>z</em>. This has the same branch cut as <a class="reference internal" href="cmath.html#py:function:cmath.log"><code class="xref py function docutils literal">log()</code></a>.</p>
 </dd>
 </dl>
 <h2 id="trigonometric-functions">Trigonometric functions</h2>
@@ -709,7 +709,7 @@ real axis to -∞.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:cmath.asin"><code class="sig-name">asin(z)</code></dt>
-  <dd><p>Return the arc sine of <em>z</em>. This has the same branch cuts as <a class="reference internal" href="cmath.html#py:function:cmath.acos"><code class="xref py function docutils literal">acos</code></a>.</p>
+  <dd><p>Return the arc sine of <em>z</em>. This has the same branch cuts as <a class="reference internal" href="cmath.html#py:function:cmath.acos"><code class="xref py function docutils literal">acos()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py function">

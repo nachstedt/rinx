@@ -522,7 +522,7 @@ correct line separator characters when creating the binary string to feed into
 separators.</p>
 <p>Some email package methods accept a <em>policy</em> keyword argument, allowing the
 policy to be overridden for that method.  For example, the following code uses
-the <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.as_bytes"><code class="xref py method docutils literal">as_bytes</code></a> method of the <em>msg</em> object from
+the <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.as_bytes"><code class="xref py method docutils literal">as_bytes()</code></a> method of the <em>msg</em> object from
 the previous example and writes the message to a file using the native line
 separators for the platform on which it is running:</p>
 <div class="highlight hl-code"><pre>
@@ -552,7 +552,7 @@ added matters.  To illustrate:</p>
   <dt id="py:class:email.policy.Policy"><em class="property">class</em> <code class="sig-name">Policy(**kw)</code></dt>
   <dd><p>This is the <a class="reference internal" href="../glossary.html#term-abstract-base-class"><span class="xref std std-term">abstract base class</span></a> for all policy classes.  It provides
 default implementations for a couple of trivial methods, as well as the
-implementation of the immutability property, the <a class="reference internal" href="email.policy.html#py:method:email.policy.Policy.clone"><code class="xref py method docutils literal">clone</code></a> method, and
+implementation of the immutability property, the <a class="reference internal" href="email.policy.html#py:method:email.policy.Policy.clone"><code class="xref py method docutils literal">clone()</code></a> method, and
 the constructor semantics.</p>
 <p>The constructor of a policy class can be passed various keyword arguments.
 The arguments that may be specified are any non-method properties on this
@@ -599,7 +599,7 @@ quoted-printable or base64 encoding.</p>
 </td>
 <td><p>data is not constrained to be 7 bit clean.  Data in headers is
 still required to be ASCII-only and so will be encoded (see
-<a class="reference internal" href="email.policy.html#py:method:email.policy.Policy.fold_binary"><code class="xref py method docutils literal">fold_binary</code></a> and <a class="reference internal" href="email.policy.html#py:attribute:email.policy.EmailPolicy.utf8"><code class="xref py attribute docutils literal">utf8</code></a> below for
+<a class="reference internal" href="email.policy.html#py:method:email.policy.Policy.fold_binary"><code class="xref py method docutils literal">fold_binary()</code></a> and <a class="reference internal" href="email.policy.html#py:attribute:email.policy.EmailPolicy.utf8"><code class="xref py attribute docutils literal">utf8</code></a> below for
 exceptions), but body parts may use the <code>8bit</code> CTE.</p>
 </td>
 </tr>
@@ -615,7 +615,7 @@ exceptions), but body parts may use the <code>8bit</code> CTE.</p>
   <dt id="py:attribute:email.policy.Policy.raise_on_defect"><code class="sig-name">raise_on_defect</code></dt>
   <dd><p>If <a class="reference internal" href="constants.html#py:data:True"><code class="xref py data docutils literal">True</code></a>, any defects encountered will be raised as errors.  If
 <a class="reference internal" href="constants.html#py:data:False"><code class="xref py data docutils literal">False</code></a> (the default), defects will be passed to the
-<a class="reference internal" href="email.policy.html#py:method:email.policy.Policy.register_defect"><code class="xref py method docutils literal">register_defect</code></a> method.</p>
+<a class="reference internal" href="email.policy.html#py:method:email.policy.Policy.register_defect"><code class="xref py method docutils literal">register_defect()</code></a> method.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -675,7 +675,7 @@ method, <em>defect</em> will always be a subclass of
 <a class="reference internal" href="email.errors.html#py:exception:email.errors.MessageDefect"><code class="xref py class docutils literal">MessageDefect</code></a>.</p>
 <p>The default implementation checks the <a class="reference internal" href="email.policy.html#py:attribute:email.policy.Policy.raise_on_defect"><code class="xref py attribute docutils literal">raise_on_defect</code></a> flag.  If
 it is <code>True</code>, <em>defect</em> is raised as an exception.  If it is <code>False</code>
-(the default), <em>obj</em> and <em>defect</em> are passed to <a class="reference internal" href="email.policy.html#py:method:email.policy.Policy.register_defect"><code class="xref py method docutils literal">register_defect</code></a>.</p>
+(the default), <em>obj</em> and <em>defect</em> are passed to <a class="reference internal" href="email.policy.html#py:method:email.policy.Policy.register_defect"><code class="xref py method docutils literal">register_defect()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -767,7 +767,7 @@ surrogateescaped binary data in the string returned by the method.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:email.policy.Policy.fold_binary"><code class="sig-name">fold_binary(name, value)</code></dt>
-  <dd><p>The same as <a class="reference internal" href="email.policy.html#py:method:email.policy.Policy.fold"><code class="xref py method docutils literal">fold</code></a>, except that the returned value should be a
+  <dd><p>The same as <a class="reference internal" href="email.policy.html#py:method:email.policy.Policy.fold"><code class="xref py method docutils literal">fold()</code></a>, except that the returned value should be a
 bytes object rather than a string.</p>
 <p><em>value</em> may contain surrogateescaped binary data.  These could be
 converted back into binary data in the returned bytes object.</p>
@@ -848,8 +848,8 @@ additional custom parsing will be added in the future.</p>
 <dl class="py attribute">
   <dt id="py:attribute:email.policy.EmailPolicy.content_manager"><code class="sig-name">content_manager</code></dt>
   <dd><p>An object with at least two methods: get_content and set_content.  When
-the <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.get_content"><code class="xref py method docutils literal">get_content</code></a> or
-<a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.set_content"><code class="xref py method docutils literal">set_content</code></a> method of an
+the <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.get_content"><code class="xref py method docutils literal">get_content()</code></a> or
+<a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.set_content"><code class="xref py method docutils literal">set_content()</code></a> method of an
 <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> object is called, it calls the
 corresponding method of this object, passing it the message object as its
 first argument, and any arguments or keywords that were passed to it as
@@ -906,7 +906,7 @@ according to the policy, it is converted into a header object by
 passing the <em>name</em> and the <em>value</em> with any CR and LF characters removed
 to the <code>header_factory</code>.  Folding of a header object is done by
 calling its <code>fold</code> method with the current policy.</p>
-<p>Source values are split into lines using <a class="reference internal" href="stdtypes.html#py:method:str.splitlines"><code class="xref py method docutils literal">splitlines</code></a>.  If
+<p>Source values are split into lines using <a class="reference internal" href="stdtypes.html#py:method:str.splitlines"><code class="xref py method docutils literal">splitlines()</code></a>.  If
 the value is not to be refolded, the lines are rejoined using the
 <code>linesep</code> from the policy and returned.  The exception is lines
 containing non-ascii binary data.  In that case the value is refolded
@@ -916,7 +916,7 @@ to be CTE encoded using the <code>unknown-8bit</code> charset.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:email.policy.EmailPolicy.fold_binary"><code class="sig-name">fold_binary(name, value)</code></dt>
-  <dd><p>The same as <a class="reference internal" href="email.policy.html#py:method:email.policy.EmailPolicy.fold"><code class="xref py method docutils literal">fold</code></a> if <a class="reference internal" href="email.policy.html#py:attribute:email.policy.Policy.cte_type"><code class="xref py attribute docutils literal">cte_type</code></a> is <code>7bit</code>, except
+  <dd><p>The same as <a class="reference internal" href="email.policy.html#py:method:email.policy.EmailPolicy.fold"><code class="xref py method docutils literal">fold()</code></a> if <a class="reference internal" href="email.policy.html#py:attribute:email.policy.Policy.cte_type"><code class="xref py attribute docutils literal">cte_type</code></a> is <code>7bit</code>, except
 that the returned value is bytes.</p>
 <p>If <a class="reference internal" href="email.policy.html#py:attribute:email.policy.Policy.cte_type"><code class="xref py attribute docutils literal">cte_type</code></a> is <code>8bit</code>, non-ASCII binary data is
 converted back
@@ -951,7 +951,7 @@ compliant.</p>
 Useful for serializing messages to a message store without using encoded
 words in the headers.  Should only be used for SMTP transmission if the
 sender or recipient addresses have non-ASCII characters (the
-<a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.send_message"><code class="xref py method docutils literal">smtplib.SMTP.send_message</code></a> method handles this automatically).</p>
+<a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.send_message"><code class="xref py method docutils literal">smtplib.SMTP.send_message()</code></a> method handles this automatically).</p>
 </dd>
 </dl>
 <dl class="py data">

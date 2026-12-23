@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>reprlib — Alternate repr implementation — Python</title>
+  <title>reprlib — Alternate repr() implementation — Python</title>
   <link rel="stylesheet" href="../../default.css">
 </head>
 <body>
@@ -149,10 +149,10 @@
           </li>
         
           <li class="toctree-l3 current has-children">
-            <a href="reprlib.html">reprlib — Alternate repr implementation</a>
+            <a href="reprlib.html">reprlib — Alternate repr() implementation</a>
             
             <details open>
-              <summary><span class="toctree-toggle" role="img" aria-label="Toggle reprlib — Alternate repr implementation"></span></summary>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle reprlib — Alternate repr() implementation"></span></summary>
               <ul>
                 
           <li class="toctree-l4">
@@ -406,7 +406,7 @@
         <a class="next" href="enum.html">enum — Support for enumerations &rarr;</a>
       </nav>
       
-      <h1 id="reprlib-alternate-repr-implementation"><code class="xref py module docutils literal">reprlib</code> — Alternate <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> implementation</h1>
+      <h1 id="reprlib-alternate-repr-implementation"><code class="xref py module docutils literal">reprlib</code> — Alternate <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> implementation</h1>
 <dl class="py module">
   <dt id="py:module:reprlib"><code class="sig-name">reprlib</code></dt>
   <dd></dd>
@@ -424,7 +424,7 @@ debugger and may be useful in other contexts as well.</p>
 <dl class="py class">
   <dt id="py:class:reprlib.Repr"><em class="property">class</em> <code class="sig-name">Repr(*, maxlevel=6, maxtuple=6, maxlist=6, maxarray=5, maxdict=4, maxset=6, maxfrozenset=6, maxdeque=6, maxstring=30, maxlong=40, maxother=30, fillvalue="...", indent=None)</code></dt>
   <dd><p>Class which provides formatting services useful in implementing functions
-similar to the built-in <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a>; size limits for  different object types
+similar to the built-in <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a>; size limits for  different object types
 are added to avoid the generation of representations which are excessively long.</p>
 <p>The keyword arguments of the constructor can be used as a shortcut to set the
 attributes of the <a class="reference internal" href="reprlib.html#py:class:reprlib.Repr"><code class="xref py class docutils literal">Repr</code></a> instance. Which means that the following
@@ -446,27 +446,27 @@ attributes.</p>
 <dl class="py data">
   <dt id="py:data:reprlib.aRepr"><code class="sig-name">aRepr</code></dt>
   <dd><p>This is an instance of <a class="reference internal" href="reprlib.html#py:class:reprlib.Repr"><code class="xref py class docutils literal">Repr</code></a> which is used to provide the
-<a class="reference internal" href="reprlib.html#py:function:reprlib.repr"><code class="xref py function docutils literal">repr</code></a> function described below.  Changing the attributes of this
-object will affect the size limits used by <a class="reference internal" href="reprlib.html#py:function:reprlib.repr"><code class="xref py function docutils literal">repr</code></a> and the Python
+<a class="reference internal" href="reprlib.html#py:function:reprlib.repr"><code class="xref py function docutils literal">repr()</code></a> function described below.  Changing the attributes of this
+object will affect the size limits used by <a class="reference internal" href="reprlib.html#py:function:reprlib.repr"><code class="xref py function docutils literal">repr()</code></a> and the Python
 debugger.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:reprlib.repr"><code class="sig-name">repr(obj)</code></dt>
-  <dd><p>This is the <a class="reference internal" href="reprlib.html#py:method:reprlib.Repr.repr"><code class="xref py method docutils literal">repr</code></a> method of <code>aRepr</code>.  It returns a string
+  <dd><p>This is the <a class="reference internal" href="reprlib.html#py:method:reprlib.Repr.repr"><code class="xref py method docutils literal">repr()</code></a> method of <code>aRepr</code>.  It returns a string
 similar to that returned by the built-in function of the same name, but with
 limits on most sizes.</p>
 </dd>
 </dl>
 <p>In addition to size-limiting tools, the module also provides a decorator for
-detecting recursive calls to <a class="reference internal" href="../reference/datamodel.html#py:method:object.__repr__"><code class="xref py method docutils literal">__repr__</code></a> and substituting a
+detecting recursive calls to <a class="reference internal" href="../reference/datamodel.html#py:method:object.__repr__"><code class="xref py method docutils literal">__repr__()</code></a> and substituting a
 placeholder string instead.</p>
 <span id="index-0"></span>
 <dl class="py function">
   <dt id="py:function:reprlib.recursive_repr"><code class="sig-name">@recursive_repr(fillvalue="...")</code></dt>
-  <dd><p>Decorator for <a class="reference internal" href="../reference/datamodel.html#py:method:object.__repr__"><code class="xref py method docutils literal">__repr__</code></a> methods to detect recursive calls within the
+  <dd><p>Decorator for <a class="reference internal" href="../reference/datamodel.html#py:method:object.__repr__"><code class="xref py method docutils literal">__repr__()</code></a> methods to detect recursive calls within the
 same thread.  If a recursive call is made, the <em>fillvalue</em> is returned,
-otherwise, the usual <code class="xref py method docutils literal">__repr__</code> call is made.  For example:</p>
+otherwise, the usual <code class="xref py method docutils literal">__repr__()</code> call is made.  For example:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from reprlib import recursive_repr
 &gt;&gt;&gt; class MyList(list):
@@ -539,7 +539,7 @@ similar manner as <a class="reference internal" href="reprlib.html#py:attribute:
 <dl class="py attribute">
   <dt id="py:attribute:reprlib.Repr.indent"><code class="sig-name">Repr.indent</code></dt>
   <dd><p>If this attribute is set to <code>None</code> (the default), the output is formatted
-with no line breaks or indentation, like the standard <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a>.
+with no line breaks or indentation, like the standard <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a>.
 For example:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; example = [
@@ -591,15 +591,15 @@ was set to a string with that number of spaces:</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:reprlib.Repr.repr"><code class="sig-name">Repr.repr(obj)</code></dt>
-  <dd><p>The equivalent to the built-in <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> that uses the formatting imposed by
+  <dd><p>The equivalent to the built-in <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> that uses the formatting imposed by
 the instance.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:reprlib.Repr.repr1"><code class="sig-name">Repr.repr1(obj, level)</code></dt>
-  <dd><p>Recursive implementation used by <a class="reference internal" href="reprlib.html#py:method:reprlib.Repr.repr"><code class="xref py method docutils literal">repr</code></a>.  This uses the type of <em>obj</em> to
+  <dd><p>Recursive implementation used by <a class="reference internal" href="reprlib.html#py:method:reprlib.Repr.repr"><code class="xref py method docutils literal">repr()</code></a>.  This uses the type of <em>obj</em> to
 determine which formatting method to call, passing it <em>obj</em> and <em>level</em>.  The
-type-specific methods should call <a class="reference internal" href="reprlib.html#py:method:reprlib.Repr.repr1"><code class="xref py method docutils literal">repr1</code></a> to perform recursive formatting,
+type-specific methods should call <a class="reference internal" href="reprlib.html#py:method:reprlib.Repr.repr1"><code class="xref py method docutils literal">repr1()</code></a> to perform recursive formatting,
 with <code>level - 1</code> for the value of <em>level</em> in the recursive  call.</p>
 </dd>
 </dl>
@@ -608,13 +608,13 @@ with <code>level - 1</code> for the value of <em>level</em> in the recursive  ca
   <dd><p>Formatting methods for specific types are implemented as methods with a name
 based on the type name.  In the method name, <strong>TYPE</strong> is replaced by
 <code>'_'.join(type(obj).__name__.split())</code>. Dispatch to these methods is
-handled by <a class="reference internal" href="reprlib.html#py:method:reprlib.Repr.repr1"><code class="xref py method docutils literal">repr1</code></a>. Type-specific methods which need to recursively
+handled by <a class="reference internal" href="reprlib.html#py:method:reprlib.Repr.repr1"><code class="xref py method docutils literal">repr1()</code></a>. Type-specific methods which need to recursively
 format a value should call <code>self.repr1(subobj, level - 1)</code>.</p>
 </dd>
 </dl>
 <a id="subclassing-reprs"></a>
 <h2 id="subclassing-repr-objects">Subclassing Repr Objects</h2>
-<p>The use of dynamic dispatching by <a class="reference internal" href="reprlib.html#py:method:reprlib.Repr.repr1"><code class="xref py method docutils literal">Repr.repr1</code></a> allows subclasses of
+<p>The use of dynamic dispatching by <a class="reference internal" href="reprlib.html#py:method:reprlib.Repr.repr1"><code class="xref py method docutils literal">Repr.repr1()</code></a> allows subclasses of
 <a class="reference internal" href="reprlib.html#py:class:reprlib.Repr"><code class="xref py class docutils literal">Repr</code></a> to add support for additional built-in object types or to modify
 the handling of types already supported. This example shows how special support
 for file objects could be added:</p>

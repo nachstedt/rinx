@@ -463,7 +463,7 @@ alias of <a class="reference internal" href="exceptions.html#py:exception:OSErro
   <dt id="py:exception:urllib.error.HTTPError"><em class="property">exception</em> <code class="sig-name">HTTPError(url, code, msg, hdrs, fp)</code></dt>
   <dd><p>Though being an exception (a subclass of <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.URLError"><code class="xref py exception docutils literal">URLError</code></a>), an
 <a class="reference internal" href="urllib.error.html#py:exception:urllib.error.HTTPError"><code class="xref py exception docutils literal">HTTPError</code></a> can also function as a non-exceptional file-like return
-value (the same thing that <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen</code></a> returns).  This
+value (the same thing that <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlopen"><code class="xref py function docutils literal">urlopen()</code></a> returns).  This
 is useful when handling exotic HTTP errors, such as requests for
 authentication.</p>
 <dl class="py attribute">
@@ -504,7 +504,7 @@ An alias for <em>hdrs</em> attribute.</p>
 </dl>
 <dl class="py exception">
   <dt id="py:exception:urllib.error.ContentTooShortError"><em class="property">exception</em> <code class="sig-name">ContentTooShortError(msg, content)</code></dt>
-  <dd><p>This exception is raised when the <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve</code></a>
+  <dd><p>This exception is raised when the <a class="reference internal" href="urllib.request.html#py:function:urllib.request.urlretrieve"><code class="xref py function docutils literal">urlretrieve()</code></a>
 function detects that
 the amount of the downloaded data is less than the expected amount (given by
 the <em>Content-Length</em> header).</p>

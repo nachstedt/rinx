@@ -408,13 +408,13 @@
 decompressing data using the bzip2 compression algorithm.</p>
 <p>The <a class="reference internal" href="bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a> module contains:</p>
 <ul>
-<li><p>The <a class="reference internal" href="bz2.html#py:function:bz2.open"><code class="xref py function docutils literal">open</code></a> function and <a class="reference internal" href="bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">BZ2File</code></a> class for reading and
+<li><p>The <a class="reference internal" href="bz2.html#py:function:bz2.open"><code class="xref py function docutils literal">open()</code></a> function and <a class="reference internal" href="bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">BZ2File</code></a> class for reading and
 writing compressed files.</p>
 </li>
 <li><p>The <a class="reference internal" href="bz2.html#py:class:bz2.BZ2Compressor"><code class="xref py class docutils literal">BZ2Compressor</code></a> and <a class="reference internal" href="bz2.html#py:class:bz2.BZ2Decompressor"><code class="xref py class docutils literal">BZ2Decompressor</code></a> classes for
 incremental (de)compression.</p>
 </li>
-<li><p>The <a class="reference internal" href="bz2.html#py:function:bz2.compress"><code class="xref py function docutils literal">compress</code></a> and <a class="reference internal" href="bz2.html#py:function:bz2.decompress"><code class="xref py function docutils literal">decompress</code></a> functions for one-shot
+<li><p>The <a class="reference internal" href="bz2.html#py:function:bz2.compress"><code class="xref py function docutils literal">compress()</code></a> and <a class="reference internal" href="bz2.html#py:function:bz2.decompress"><code class="xref py function docutils literal">decompress()</code></a> functions for one-shot
 (de)compression.</p>
 </li>
 </ul>
@@ -474,8 +474,8 @@ least compression, and <code>9</code> (default) produces the most compression.</
 <p>If <em>mode</em> is <code>'r'</code>, the input file may be the concatenation of multiple
 compressed streams.</p>
 <p><a class="reference internal" href="bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">BZ2File</code></a> provides all of the members specified by the
-<a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a>, except for <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.detach"><code class="xref py method docutils literal">detach</code></a>
-and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate</code></a>.
+<a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">io.BufferedIOBase</code></a>, except for <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.detach"><code class="xref py method docutils literal">detach()</code></a>
+and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate()</code></a>.
 Iteration and the :keyword:`with` statement are supported.</p>
 <p><a class="reference internal" href="bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">BZ2File</code></a> also provides the following methods and attributes:</p>
 <dl class="py method">
@@ -485,7 +485,7 @@ byte of data will be returned (unless at EOF). The exact number of bytes
 returned is unspecified.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>While calling <a class="reference internal" href="bz2.html#py:method:bz2.BZ2File.peek"><code class="xref py method docutils literal">peek</code></a> does not change the file position of
+<p>While calling <a class="reference internal" href="bz2.html#py:method:bz2.BZ2File.peek"><code class="xref py method docutils literal">peek()</code></a> does not change the file position of
 the <a class="reference internal" href="bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">BZ2File</code></a>, it may change the position of the underlying file
 object (e.g. if the <a class="reference internal" href="bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">BZ2File</code></a> was constructed by passing a file
 object for <em>filename</em>).</p>
@@ -581,7 +581,7 @@ multi-stream files.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.5:</span></p>
-<p>The <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read</code></a> method now accepts an argument of
+<p>The <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read()</code></a> method now accepts an argument of
 <code>None</code>.</p>
 </div>
 <div class="versionchanged">
@@ -607,7 +607,7 @@ readers or writers, just like its equivalent classes in <a class="reference inte
 <dl class="py class">
   <dt id="py:class:bz2.BZ2Compressor"><em class="property">class</em> <code class="sig-name">BZ2Compressor(compresslevel=9)</code></dt>
   <dd><p>Create a new compressor object. This object may be used to compress data
-incrementally. For one-shot compression, use the <a class="reference internal" href="bz2.html#py:function:bz2.compress"><code class="xref py function docutils literal">compress</code></a> function
+incrementally. For one-shot compression, use the <a class="reference internal" href="bz2.html#py:function:bz2.compress"><code class="xref py function docutils literal">compress()</code></a> function
 instead.</p>
 <p><em>compresslevel</em>, if given, must be an integer between <code>1</code> and <code>9</code>. The
 default is <code>9</code>.</p>
@@ -616,7 +616,7 @@ default is <code>9</code>.</p>
   <dd><p>Provide data to the compressor object. Returns a chunk of compressed data
 if possible, or an empty byte string otherwise.</p>
 <p>When you have finished providing data to the compressor, call the
-<a class="reference internal" href="bz2.html#py:method:bz2.BZ2Compressor.flush"><code class="xref py method docutils literal">flush</code></a> method to finish the compression process.</p>
+<a class="reference internal" href="bz2.html#py:method:bz2.BZ2Compressor.flush"><code class="xref py method docutils literal">flush()</code></a> method to finish the compression process.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -631,12 +631,12 @@ internal buffers.</p>
 <dl class="py class">
   <dt id="py:class:bz2.BZ2Decompressor"><em class="property">class</em> <code class="sig-name">BZ2Decompressor()</code></dt>
   <dd><p>Create a new decompressor object. This object may be used to decompress data
-incrementally. For one-shot compression, use the <a class="reference internal" href="bz2.html#py:function:bz2.decompress"><code class="xref py function docutils literal">decompress</code></a> function
+incrementally. For one-shot compression, use the <a class="reference internal" href="bz2.html#py:function:bz2.decompress"><code class="xref py function docutils literal">decompress()</code></a> function
 instead.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>This class does not transparently handle inputs containing multiple
-compressed streams, unlike <a class="reference internal" href="bz2.html#py:function:bz2.decompress"><code class="xref py function docutils literal">decompress</code></a> and <a class="reference internal" href="bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">BZ2File</code></a>. If
+compressed streams, unlike <a class="reference internal" href="bz2.html#py:function:bz2.decompress"><code class="xref py function docutils literal">decompress()</code></a> and <a class="reference internal" href="bz2.html#py:class:bz2.BZ2File"><code class="xref py class docutils literal">BZ2File</code></a>. If
 you need to decompress a multi-stream input with <a class="reference internal" href="bz2.html#py:class:bz2.BZ2Decompressor"><code class="xref py class docutils literal">BZ2Decompressor</code></a>,
 you must use a new decompressor for each stream.</p>
 </div>
@@ -644,14 +644,14 @@ you must use a new decompressor for each stream.</p>
   <dt id="py:method:bz2.BZ2Decompressor.decompress"><code class="sig-name">decompress(data, max_length=-1)</code></dt>
   <dd><p>Decompress <em>data</em> (a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a>), returning
 uncompressed data as bytes. Some of <em>data</em> may be buffered
-internally, for use in later calls to <a class="reference internal" href="bz2.html#py:method:bz2.BZ2Decompressor.decompress"><code class="xref py method docutils literal">decompress</code></a>. The
+internally, for use in later calls to <a class="reference internal" href="bz2.html#py:method:bz2.BZ2Decompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a>. The
 returned data should be concatenated with the output of any
-previous calls to <a class="reference internal" href="bz2.html#py:method:bz2.BZ2Decompressor.decompress"><code class="xref py method docutils literal">decompress</code></a>.</p>
+previous calls to <a class="reference internal" href="bz2.html#py:method:bz2.BZ2Decompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a>.</p>
 <p>If <em>max_length</em> is nonnegative, returns at most <em>max_length</em>
 bytes of decompressed data. If this limit is reached and further
 output can be produced, the <a class="reference internal" href="bz2.html#py:attribute:bz2.BZ2Decompressor.needs_input"><code class="xref py attribute docutils literal">needs_input</code></a> attribute will
 be set to <code>False</code>. In this case, the next call to
-<a class="reference internal" href="bz2.html#py:method:bz2.BZ2Decompressor.decompress"><code class="xref py method docutils literal">decompress</code></a> may provide <em>data</em> as <code>b''</code> to obtain
+<a class="reference internal" href="bz2.html#py:method:bz2.BZ2Decompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a> may provide <em>data</em> as <code>b''</code> to obtain
 more of the output.</p>
 <p>If all of the input data was decompressed and returned (either
 because this was less than <em>max_length</em> bytes, or because
@@ -683,7 +683,7 @@ reached, its value will be <code>b''</code>.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:bz2.BZ2Decompressor.needs_input"><code class="sig-name">needs_input</code></dt>
-  <dd><p><code>False</code> if the <a class="reference internal" href="bz2.html#py:method:bz2.BZ2Decompressor.decompress"><code class="xref py method docutils literal">decompress</code></a> method can provide more
+  <dd><p><code>False</code> if the <a class="reference internal" href="bz2.html#py:method:bz2.BZ2Decompressor.decompress"><code class="xref py method docutils literal">decompress()</code></a> method can provide more
 decompressed data before requiring new uncompressed input.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -716,7 +716,7 @@ all of the streams.</p>
 <a id="bz2-usage-examples"></a>
 <h2 id="examples-of-usage">Examples of usage</h2>
 <p>Below are some examples of typical usage of the <a class="reference internal" href="bz2.html#py:module:bz2" title="bz2: Interfaces for bzip2 compression and decompression."><code class="xref py module docutils literal">bz2</code></a> module.</p>
-<p>Using <a class="reference internal" href="bz2.html#py:function:bz2.compress"><code class="xref py function docutils literal">compress</code></a> and <a class="reference internal" href="bz2.html#py:function:bz2.decompress"><code class="xref py function docutils literal">decompress</code></a> to demonstrate round-trip compression:</p>
+<p>Using <a class="reference internal" href="bz2.html#py:function:bz2.compress"><code class="xref py function docutils literal">compress()</code></a> and <a class="reference internal" href="bz2.html#py:function:bz2.decompress"><code class="xref py function docutils literal">decompress()</code></a> to demonstrate round-trip compression:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; import bz2

@@ -492,8 +492,8 @@ key/value dictionary and is passed directly to <a class="reference internal" hre
 <p>A subclass of <a class="reference internal" href="email.mime.html#py:class:email.mime.base.MIMEBase"><code class="xref py class docutils literal">MIMEBase</code></a>, this is an intermediate base
 class for MIME messages that are not :mimetype:`multipart`.  The primary
 purpose of this class is to prevent the use of the
-<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.attach"><code class="xref py method docutils literal">attach</code></a> method, which only makes sense for
-:mimetype:`multipart` messages.  If <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.attach"><code class="xref py method docutils literal">attach</code></a>
+<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.attach"><code class="xref py method docutils literal">attach()</code></a> method, which only makes sense for
+:mimetype:`multipart` messages.  If <a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.attach"><code class="xref py method docutils literal">attach()</code></a>
 is called, a <a class="reference internal" href="email.errors.html#py:exception:email.errors.MultipartConversionError"><code class="xref py exception docutils literal">MultipartConversionError</code></a> exception is raised.</p>
 </dd>
 </dl>
@@ -541,8 +541,8 @@ to :mimetype:`octet-stream`.</p>
 <p>Optional <em>_encoder</em> is a callable (i.e. function) which will perform the actual
 encoding of the data for transport.  This callable takes one argument, which is
 the <a class="reference internal" href="email.mime.html#py:class:email.mime.application.MIMEApplication"><code class="xref py class docutils literal">MIMEApplication</code></a> instance. It should use
-<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.get_payload"><code class="xref py method docutils literal">get_payload</code></a> and
-<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.set_payload"><code class="xref py method docutils literal">set_payload</code></a> to change the payload to encoded
+<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.get_payload"><code class="xref py method docutils literal">get_payload()</code></a> and
+<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.set_payload"><code class="xref py method docutils literal">set_payload()</code></a> to change the payload to encoded
 form.  It should also add
 any :mailheader:`Content-Transfer-Encoding` or other headers to the message
 object as necessary.  The default encoding is base64.  See the
@@ -573,8 +573,8 @@ then <a class="reference internal" href="exceptions.html#py:exception:TypeError"
 <p>Optional <em>_encoder</em> is a callable (i.e. function) which will perform the actual
 encoding of the audio data for transport.  This callable takes one argument,
 which is the <a class="reference internal" href="email.mime.html#py:class:email.mime.audio.MIMEAudio"><code class="xref py class docutils literal">MIMEAudio</code></a> instance. It should use
-<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.get_payload"><code class="xref py method docutils literal">get_payload</code></a> and
-<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.set_payload"><code class="xref py method docutils literal">set_payload</code></a> to change the payload to encoded
+<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.get_payload"><code class="xref py method docutils literal">get_payload()</code></a> and
+<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.set_payload"><code class="xref py method docutils literal">set_payload()</code></a> to change the payload to encoded
 form.  It should also add
 any :mailheader:`Content-Transfer-Encoding` or other headers to the message
 object as necessary.  The default encoding is base64.  See the
@@ -606,8 +606,8 @@ If the minor type could not be guessed and <em>_subtype</em> was not given, then
 <p>Optional <em>_encoder</em> is a callable (i.e. function) which will perform the actual
 encoding of the image data for transport.  This callable takes one argument,
 which is the <a class="reference internal" href="email.mime.html#py:class:email.mime.image.MIMEImage"><code class="xref py class docutils literal">MIMEImage</code></a> instance. It should use
-<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.get_payload"><code class="xref py method docutils literal">get_payload</code></a> and
-<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.set_payload"><code class="xref py method docutils literal">set_payload</code></a> to change the payload to encoded
+<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.get_payload"><code class="xref py method docutils literal">get_payload()</code></a> and
+<a class="reference internal" href="email.compat32-message.html#py:method:email.message.Message.set_payload"><code class="xref py method docutils literal">set_payload()</code></a> to change the payload to encoded
 form.  It should also add
 any :mailheader:`Content-Transfer-Encoding` or other headers to the message
 object as necessary.  The default encoding is base64.  See the

@@ -451,7 +451,7 @@ modules and functions can be found in the following sections.</p>
    or :ref:`WebAssembly platforms &lt;wasm-availability&gt;`.</pre>
 </div>
 <h2 id="using-the-subprocess-module">Using the <a class="reference internal" href="subprocess.html#py:module:subprocess" title="subprocess: Subprocess management."><code class="xref py module docutils literal">subprocess</code></a> Module</h2>
-<p>The recommended approach to invoking subprocesses is to use the <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a>
+<p>The recommended approach to invoking subprocesses is to use the <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a>
 function for all use cases it can handle. For more advanced use cases, the
 underlying <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> interface can be used directly.</p>
 <dl class="py function">
@@ -473,13 +473,13 @@ set <em>stdout</em> to <a class="reference internal" href="subprocess.html#py:da
 and <em>stderr</em> to <a class="reference internal" href="subprocess.html#py:data:subprocess.STDOUT"><code class="xref py data docutils literal">STDOUT</code></a>,
 instead of using <em>capture_output</em>.</p>
 <p>A <em>timeout</em> may be specified in seconds, it is internally passed on to
-<a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate</code></a>. If the timeout expires, the child process will be
+<a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate()</code></a>. If the timeout expires, the child process will be
 killed and waited for. The <a class="reference internal" href="subprocess.html#py:exception:subprocess.TimeoutExpired"><code class="xref py exception docutils literal">TimeoutExpired</code></a> exception will be
 re-raised after the child process has terminated. The initial process
 creation itself cannot be interrupted on many platform APIs so you are not
 guaranteed to see a timeout exception until at least after however long
 process creation takes.</p>
-<p>The <em>input</em> argument is passed to <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate</code></a> and thus to the
+<p>The <em>input</em> argument is passed to <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate()</code></a> and thus to the
 subprocess’s stdin.  If used it must be a byte sequence, or a string if
 <em>encoding</em> or <em>errors</em> is specified or <em>text</em> is true.  When
 used, the internal <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> object is automatically created with
@@ -502,8 +502,7 @@ or bytes to bytes on POSIX platforms much like <a class="reference internal" hre
 <a class="reference internal" href="os.html#py:data:os.environb"><code class="xref py data docutils literal">os.environb</code></a>.</p>
 <p>Examples:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">subprocess</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">ls<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-l<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> doesn&#39;t capture output
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">subprocess</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">ls<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">-l<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> doesn&#39;t capture output</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">CompletedProcess</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">args</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ls<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">-l<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">returncode</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">subprocess</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">exit 1<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">shell</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">check</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -538,7 +537,7 @@ longer works.</p>
 </dl>
 <dl class="py class">
   <dt id="py:class:subprocess.CompletedProcess"><em class="property">class</em> <code class="sig-name">CompletedProcess</code></dt>
-  <dd><p>The return value from <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a>, representing a process that has finished.</p>
+  <dd><p>The return value from <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a>, representing a process that has finished.</p>
 <dl class="py attribute">
   <dt id="py:attribute:subprocess.CompletedProcess.args"><code class="sig-name">args</code></dt>
   <dd><p>The arguments used to launch the process. This may be a list or a string.</p>
@@ -555,7 +554,7 @@ that it ran successfully.</p>
 <dl class="py attribute">
   <dt id="py:attribute:subprocess.CompletedProcess.stdout"><code class="sig-name">stdout</code></dt>
   <dd><p>Captured stdout from the child process. A bytes sequence, or a string if
-<a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a> was called with an encoding, errors, or text=True.
+<a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> was called with an encoding, errors, or text=True.
 <code>None</code> if stdout was not captured.</p>
 <p>If you ran the process with <code>stderr=subprocess.STDOUT</code>, stdout and
 stderr will be combined in this attribute, and <a class="reference internal" href="subprocess.html#py:attribute:subprocess.CompletedProcess.stderr"><code class="xref py attribute docutils literal">stderr</code></a> will be
@@ -565,7 +564,7 @@ stderr will be combined in this attribute, and <a class="reference internal" hre
 <dl class="py attribute">
   <dt id="py:attribute:subprocess.CompletedProcess.stderr"><code class="sig-name">stderr</code></dt>
   <dd><p>Captured stderr from the child process. A bytes sequence, or a string if
-<a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a> was called with an encoding, errors, or text=True.
+<a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> was called with an encoding, errors, or text=True.
 <code>None</code> if stderr was not captured.</p>
 </dd>
 </dl>
@@ -593,7 +592,7 @@ will be used.</p>
   <dt id="py:data:subprocess.PIPE"><code class="sig-name">PIPE</code></dt>
   <dd><p>Special value that can be used as the <em>stdin</em>, <em>stdout</em> or <em>stderr</em> argument
 to <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> and indicates that a pipe to the standard stream should be
-opened.  Most useful with <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate</code></a>.</p>
+opened.  Most useful with <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
@@ -627,8 +626,8 @@ while waiting for a child process.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:subprocess.TimeoutExpired.output"><code class="sig-name">output</code></dt>
-  <dd><p>Output of the child process if it was captured by <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a> or
-<a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output</code></a>.  Otherwise, <code>None</code>.  This is always
+  <dd><p>Output of the child process if it was captured by <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> or
+<a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output()</code></a>.  Otherwise, <code>None</code>.  This is always
 <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> when any output was captured regardless of the
 <code>text=True</code> setting.  It may remain <code>None</code> instead of <code>b''</code>
 when no output was observed.</p>
@@ -641,7 +640,7 @@ when no output was observed.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:subprocess.TimeoutExpired.stderr"><code class="sig-name">stderr</code></dt>
-  <dd><p>Stderr output of the child process if it was captured by <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a>.
+  <dd><p>Stderr output of the child process if it was captured by <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a>.
 Otherwise, <code>None</code>.  This is always <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> when stderr output
 was captured regardless of the <code>text=True</code> setting.  It may remain
 <code>None</code> instead of <code>b''</code> when no stderr output was observed.</p>
@@ -659,7 +658,7 @@ was captured regardless of the <code>text=True</code> setting.  It may remain
 <dl class="py exception">
   <dt id="py:exception:subprocess.CalledProcessError"><em class="property">exception</em> <code class="sig-name">CalledProcessError</code></dt>
   <dd><p>Subclass of <a class="reference internal" href="subprocess.html#py:exception:subprocess.SubprocessError"><code class="xref py exception docutils literal">SubprocessError</code></a>, raised when a process run by
-<a class="reference internal" href="subprocess.html#py:function:subprocess.check_call"><code class="xref py function docutils literal">check_call</code></a>, <a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output</code></a>, or <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a> (with <code>check=True</code>)
+<a class="reference internal" href="subprocess.html#py:function:subprocess.check_call"><code class="xref py function docutils literal">check_call()</code></a>, <a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output()</code></a>, or <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> (with <code>check=True</code>)
 returns a non-zero exit status.</p>
 <dl class="py attribute">
   <dt id="py:attribute:subprocess.CalledProcessError.returncode"><code class="sig-name">returncode</code></dt>
@@ -674,8 +673,8 @@ signal, this will be the negative signal number.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:subprocess.CalledProcessError.output"><code class="sig-name">output</code></dt>
-  <dd><p>Output of the child process if it was captured by <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a> or
-<a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output</code></a>.  Otherwise, <code>None</code>.</p>
+  <dd><p>Output of the child process if it was captured by <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> or
+<a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output()</code></a>.  Otherwise, <code>None</code>.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -685,7 +684,7 @@ signal, this will be the negative signal number.</p>
 </dl>
 <dl class="py attribute">
   <dt id="py:attribute:subprocess.CalledProcessError.stderr"><code class="sig-name">stderr</code></dt>
-  <dd><p>Stderr output of the child process if it was captured by <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a>.
+  <dd><p>Stderr output of the child process if it was captured by <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a>.
 Otherwise, <code>None</code>.</p>
 </dd>
 </dl>
@@ -743,7 +742,7 @@ binary streams. No encoding or line ending conversion is performed.</p>
   <p class="admonition-title">Note</p>
 <p>The newlines attribute of the file objects <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.stdin"><code class="xref py attribute docutils literal">Popen.stdin</code></a>,
 <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.stdout"><code class="xref py attribute docutils literal">Popen.stdout</code></a> and <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.stderr"><code class="xref py attribute docutils literal">Popen.stderr</code></a> are not updated by
-the <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate</code></a> method.</p>
+the <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate()</code></a> method.</p>
 </div>
 <p>If <em>shell</em> is <code>True</code>, the specified command will be executed through
 the shell.  This can be useful if you are using Python primarily for the
@@ -752,8 +751,8 @@ convenient access to other shell features such as shell pipes, filename
 wildcards, environment variable expansion, and expansion of <code>~</code> to a
 user’s home directory.  However, note that Python itself offers
 implementations of many shell-like features (in particular, <a class="reference internal" href="glob.html#py:module:glob" title="glob: Unix shell style pathname pattern expansion."><code class="xref py module docutils literal">glob</code></a>,
-<a class="reference internal" href="fnmatch.html#py:module:fnmatch" title="fnmatch: Unix shell style filename pattern matching."><code class="xref py module docutils literal">fnmatch</code></a>, <a class="reference internal" href="os.html#py:function:os.walk"><code class="xref py function docutils literal">os.walk</code></a>, <a class="reference internal" href="os.path.html#py:function:os.path.expandvars"><code class="xref py function docutils literal">os.path.expandvars</code></a>,
-<a class="reference internal" href="os.path.html#py:function:os.path.expanduser"><code class="xref py function docutils literal">os.path.expanduser</code></a>, and <a class="reference internal" href="shutil.html#py:module:shutil" title="shutil: High-level file operations, including copying."><code class="xref py module docutils literal">shutil</code></a>).</p>
+<a class="reference internal" href="fnmatch.html#py:module:fnmatch" title="fnmatch: Unix shell style filename pattern matching."><code class="xref py module docutils literal">fnmatch</code></a>, <a class="reference internal" href="os.html#py:function:os.walk"><code class="xref py function docutils literal">os.walk()</code></a>, <a class="reference internal" href="os.path.html#py:function:os.path.expandvars"><code class="xref py function docutils literal">os.path.expandvars()</code></a>,
+<a class="reference internal" href="os.path.html#py:function:os.path.expanduser"><code class="xref py function docutils literal">os.path.expanduser()</code></a>, and <a class="reference internal" href="shutil.html#py:module:shutil" title="shutil: High-level file operations, including copying."><code class="xref py module docutils literal">shutil</code></a>).</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>When <em>universal_newlines</em> is <code>True</code>, the class uses the encoding
@@ -776,7 +775,7 @@ functions.</p>
 <dl class="py class">
   <dt id="py:class:subprocess.Popen"><em class="property">class</em> <code class="sig-name">Popen(args, bufsize=-1, executable=None, stdin=None, stdout=None, stderr=None, preexec_fn=None, close_fds=True, shell=False, cwd=None, env=None, universal_newlines=None, startupinfo=None, creationflags=0, restore_signals=True, start_new_session=False, pass_fds=(), *, group=None, extra_groups=None, user=None, umask=-1, encoding=None, errors=None, text=None, pipesize=-1, process_group=None)</code></dt>
   <dd><p>Execute a child program in a new process.  On POSIX, the class uses
-<a href="#" class="broken-link"><code class="xref py method docutils literal">os.execvpe</code></a>-like behavior to execute the child program.  On Windows,
+<a href="#" class="broken-link"><code class="xref py method docutils literal">os.execvpe()</code></a>-like behavior to execute the child program.  On Windows,
 the class uses the Windows <code>CreateProcess()</code> function.  The arguments to
 <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> are as follows.</p>
 <p><em>args</em> should be a sequence of program arguments or else a single string
@@ -790,11 +789,11 @@ otherwise stated, it is recommended to pass <em>args</em> as a sequence.</p>
   <p class="admonition-title">Warning</p>
 <p>For maximum reliability, use a fully qualified path for the executable.
 To search for an unqualified name on :envvar:`PATH`, use
-<a href="#" class="broken-link"><code class="xref py method docutils literal">shutil.which</code></a>. On all platforms, passing <a class="reference internal" href="sys.html#py:data:sys.executable"><code class="xref py data docutils literal">sys.executable</code></a>
+<a href="#" class="broken-link"><code class="xref py method docutils literal">shutil.which()</code></a>. On all platforms, passing <a class="reference internal" href="sys.html#py:data:sys.executable"><code class="xref py data docutils literal">sys.executable</code></a>
 is the recommended way to launch the current Python interpreter again,
 and use the <code>-m</code> command-line format to launch an installed module.</p>
 <p>Resolving the path of <em>executable</em> (or the first item of <em>args</em>) is
-platform dependent. For POSIX, see <a href="#" class="broken-link"><code class="xref py method docutils literal">os.execvpe</code></a>, and note that
+platform dependent. For POSIX, see <a href="#" class="broken-link"><code class="xref py method docutils literal">os.execvpe()</code></a>, and note that
 when resolving or searching for the executable path, <em>cwd</em> overrides the
 current working directory and <em>env</em> can override the <code>PATH</code>
 environment variable. For Windows, see the documentation of the
@@ -814,7 +813,7 @@ passing arguments to the program.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>It may not be obvious how to break a shell command into a sequence of arguments,
-especially in complex cases. <a href="#" class="broken-link"><code class="xref py method docutils literal">shlex.split</code></a> can illustrate how to
+especially in complex cases. <a href="#" class="broken-link"><code class="xref py method docutils literal">shlex.split()</code></a> can illustrate how to
 determine the correct tokenization for <em>args</em>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">shlex</span></span><span class="hl-punctuation hl-separator hl-import-list hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">subprocess</span></span></span></span>
@@ -867,7 +866,7 @@ into the shell (e.g. :command:`dir` or :command:`copy`).  You do not need
 <p>Read the <a href="#security-considerations">Security Considerations</a> section before using <code>shell=True</code>.</p>
 </div>
 <p><em>bufsize</em> will be supplied as the corresponding argument to the
-<a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> function when creating the stdin/stdout/stderr pipe
+<a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> function when creating the stdin/stdout/stderr pipe
 file objects:</p>
 <ul>
 <li><p><code>0</code> means unbuffered (read and write are one
@@ -941,7 +940,7 @@ called.</p>
 <p>If you need to modify the environment for the child use the <em>env</em>
 parameter rather than doing it in a <em>preexec_fn</em>.
 The <em>start_new_session</em> and <em>process_group</em> parameters should take the place of
-code using <em>preexec_fn</em> to call <a class="reference internal" href="os.html#py:function:os.setsid"><code class="xref py function docutils literal">os.setsid</code></a> or <a class="reference internal" href="os.html#py:function:os.setpgid"><code class="xref py function docutils literal">os.setpgid</code></a> in the child.</p>
+code using <em>preexec_fn</em> to call <a class="reference internal" href="os.html#py:function:os.setsid"><code class="xref py function docutils literal">os.setsid()</code></a> or <a class="reference internal" href="os.html#py:function:os.setpgid"><code class="xref py function docutils literal">os.setpgid()</code></a> in the child.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
@@ -1022,7 +1021,7 @@ be made in the child process prior to the execution of the subprocess.</p>
 </div>
 <p>If <em>group</em> is not <code>None</code>, the setregid() system call will be made in the
 child process prior to the execution of the subprocess. If the provided
-value is a string, it will be looked up via <a class="reference internal" href="grp.html#py:function:grp.getgrnam"><code class="xref py function docutils literal">grp.getgrnam</code></a> and
+value is a string, it will be looked up via <a class="reference internal" href="grp.html#py:function:grp.getgrnam"><code class="xref py function docutils literal">grp.getgrnam()</code></a> and
 the value in <code>gr_gid</code> will be used. If the value is an integer, it
 will be passed verbatim. (POSIX only)</p>
 <div class="directive-error">
@@ -1035,7 +1034,7 @@ will be passed verbatim. (POSIX only)</p>
 <p>If <em>extra_groups</em> is not <code>None</code>, the setgroups() system call will be
 made in the child process prior to the execution of the subprocess.
 Strings provided in <em>extra_groups</em> will be looked up via
-<a class="reference internal" href="grp.html#py:function:grp.getgrnam"><code class="xref py function docutils literal">grp.getgrnam</code></a> and the values in <code>gr_gid</code> will be used.
+<a class="reference internal" href="grp.html#py:function:grp.getgrnam"><code class="xref py function docutils literal">grp.getgrnam()</code></a> and the values in <code>gr_gid</code> will be used.
 Integer values will be passed verbatim. (POSIX only)</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'availability'</p>
@@ -1046,7 +1045,7 @@ Integer values will be passed verbatim. (POSIX only)</p>
 </div>
 <p>If <em>user</em> is not <code>None</code>, the setreuid() system call will be made in the
 child process prior to the execution of the subprocess. If the provided
-value is a string, it will be looked up via <a class="reference internal" href="pwd.html#py:function:pwd.getpwnam"><code class="xref py function docutils literal">pwd.getpwnam</code></a> and
+value is a string, it will be looked up via <a class="reference internal" href="pwd.html#py:function:pwd.getpwnam"><code class="xref py function docutils literal">pwd.getpwnam()</code></a> and
 the value in <code>pw_uid</code> will be used. If the value is an integer, it will
 be passed verbatim. (POSIX only)</p>
 <div class="directive-error">
@@ -1151,9 +1150,9 @@ process is still running.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p>Popen can use <a class="reference internal" href="os.html#py:function:os.posix_spawn"><code class="xref py function docutils literal">os.posix_spawn</code></a> in some cases for better
+<p>Popen can use <a class="reference internal" href="os.html#py:function:os.posix_spawn"><code class="xref py function docutils literal">os.posix_spawn()</code></a> in some cases for better
 performance. On Windows Subsystem for Linux and QEMU User Emulation,
-Popen constructor using <a class="reference internal" href="os.html#py:function:os.posix_spawn"><code class="xref py function docutils literal">os.posix_spawn</code></a> no longer raise an
+Popen constructor using <a class="reference internal" href="os.html#py:function:os.posix_spawn"><code class="xref py function docutils literal">os.posix_spawn()</code></a> no longer raise an
 exception on errors like missing program, but the child process fails
 with a non-zero <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.returncode"><code class="xref py attribute docutils literal">returncode</code></a>.</p>
 </div>
@@ -1170,11 +1169,11 @@ To determine if the shell failed to find the requested application, it is
 necessary to check the return code or output from the subprocess.</p>
 <p>A <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> will be raised if <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> is called with invalid
 arguments.</p>
-<p><a class="reference internal" href="subprocess.html#py:function:subprocess.check_call"><code class="xref py function docutils literal">check_call</code></a> and <a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output</code></a> will raise
+<p><a class="reference internal" href="subprocess.html#py:function:subprocess.check_call"><code class="xref py function docutils literal">check_call()</code></a> and <a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output()</code></a> will raise
 <a class="reference internal" href="subprocess.html#py:exception:subprocess.CalledProcessError"><code class="xref py exception docutils literal">CalledProcessError</code></a> if the called process returns a non-zero return
 code.</p>
 <p>All of the functions and methods that accept a <em>timeout</em> parameter, such as
-<a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a> and <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate</code></a> will raise <a class="reference internal" href="subprocess.html#py:exception:subprocess.TimeoutExpired"><code class="xref py exception docutils literal">TimeoutExpired</code></a> if
+<a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> and <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate()</code></a> will raise <a class="reference internal" href="subprocess.html#py:exception:subprocess.TimeoutExpired"><code class="xref py exception docutils literal">TimeoutExpired</code></a> if
 the timeout expires before the process exits.</p>
 <p>Exceptions defined in this module all inherit from <a class="reference internal" href="subprocess.html#py:exception:subprocess.SubprocessError"><code class="xref py exception docutils literal">SubprocessError</code></a>.</p>
 <div class="versionadded">
@@ -1191,7 +1190,7 @@ responsibility to ensure that all whitespace and metacharacters are
 quoted appropriately to avoid
 <a href="https://en.wikipedia.org/wiki/Shell_injection#Shell_injection">shell injection</a>
 vulnerabilities. On <a href="shlex.html#shlex-quote-warning">some platforms</a>, it is possible
-to use <a class="reference internal" href="shlex.html#py:function:shlex.quote"><code class="xref py function docutils literal">shlex.quote</code></a> for this escaping.</p>
+to use <a class="reference internal" href="shlex.html#py:function:shlex.quote"><code class="xref py function docutils literal">shlex.quote()</code></a> for this escaping.</p>
 <p>On Windows, batch files (:file:`*.bat` or :file:`*.cmd`) may be launched by the
 operating system in a system shell regardless of the arguments passed to this
 library. This could result in arguments being parsed according to shell rules,
@@ -1219,7 +1218,7 @@ retry the wait.</p>
 <p>This will deadlock when using <code>stdout=PIPE</code> or <code>stderr=PIPE</code>
 and the child process generates enough output to a pipe such that
 it blocks waiting for the OS pipe buffer to accept more data.
-Use <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate</code></a> when using pipes to avoid that.</p>
+Use <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate()</code></a> when using pipes to avoid that.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
@@ -1242,7 +1241,7 @@ until end-of-file is reached.  Wait for process to terminate and set the
 data to be sent to the child process, or <code>None</code>, if no data should be sent
 to the child.  If streams were opened in text mode, <em>input</em> must be a string.
 Otherwise, it must be bytes.</p>
-<p><a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">communicate</code></a> returns a tuple <code>(stdout_data, stderr_data)</code>.
+<p><a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">communicate()</code></a> returns a tuple <code>(stdout_data, stderr_data)</code>.
 The data will be strings if streams were opened in text mode; otherwise,
 bytes.</p>
 <p>Note that if you want to send data to the process’s stdin, you need to create
@@ -1252,7 +1251,7 @@ the Popen object with <code>stdin=PIPE</code>.  Similarly, to get anything other
 <p>If the process does not terminate after <em>timeout</em> seconds, a
 <a class="reference internal" href="subprocess.html#py:exception:subprocess.TimeoutExpired"><code class="xref py exception docutils literal">TimeoutExpired</code></a> exception will be raised.  Catching this exception and
 retrying communication will not lose any output.  Supplying <em>input</em> to a
-subsequent post-timeout <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">communicate</code></a> call is in undefined behavior
+subsequent post-timeout <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">communicate()</code></a> call is in undefined behavior
 and may become an error in the future.</p>
 <p>The child process is not killed if the timeout expires, so in order to
 cleanup properly a well-behaved application should kill the child process and
@@ -1264,8 +1263,8 @@ finish communication:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-exception hl-catch hl-python"><span class="hl-keyword hl-control hl-exception hl-catch hl-python">except</span> <span class="hl-meta hl-generic-name hl-python">TimeoutExpired</span><span class="hl-punctuation hl-section hl-block hl-exception hl-catch hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">proc</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">kill</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">outs</span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">errs</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">proc</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">communicate</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>After a call to <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">communicate</code></a> raises <a class="reference internal" href="subprocess.html#py:exception:subprocess.TimeoutExpired"><code class="xref py exception docutils literal">TimeoutExpired</code></a>, do
-not call <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.wait"><code class="xref py method docutils literal">wait</code></a>. Use an additional <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">communicate</code></a>
+<p>After a call to <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">communicate()</code></a> raises <a class="reference internal" href="subprocess.html#py:exception:subprocess.TimeoutExpired"><code class="xref py exception docutils literal">TimeoutExpired</code></a>, do
+not call <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.wait"><code class="xref py method docutils literal">wait()</code></a>. Use an additional <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">communicate()</code></a>
 call to finish handling pipes and populate the <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.returncode"><code class="xref py attribute docutils literal">returncode</code></a>
 attribute.</p>
 <div class="admonition note">
@@ -1285,7 +1284,7 @@ size is large or unlimited.</p>
 <p>Do nothing if the process completed.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>On Windows, SIGTERM is an alias for <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.terminate"><code class="xref py method docutils literal">terminate</code></a>. CTRL_C_EVENT and
+<p>On Windows, SIGTERM is an alias for <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.terminate"><code class="xref py method docutils literal">terminate()</code></a>. CTRL_C_EVENT and
 CTRL_BREAK_EVENT can be sent to processes started with a <em>creationflags</em>
 parameter which includes <code>CREATE_NEW_PROCESS_GROUP</code>.</p>
 </div>
@@ -1294,14 +1293,14 @@ parameter which includes <code>CREATE_NEW_PROCESS_GROUP</code>.</p>
 <dl class="py method">
   <dt id="py:method:subprocess.Popen.terminate"><code class="sig-name">Popen.terminate()</code></dt>
   <dd><p>Stop the child. On POSIX OSs the method sends <a class="reference internal" href="signal.html#py:data:signal.SIGTERM"><code class="xref py data docutils literal">SIGTERM</code></a> to the
-child. On Windows the Win32 API function <code class="xref c function docutils literal">TerminateProcess</code> is called
+child. On Windows the Win32 API function <code class="xref c function docutils literal">TerminateProcess()</code> is called
 to stop the child.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:subprocess.Popen.kill"><code class="sig-name">Popen.kill()</code></dt>
   <dd><p>Kills the child. On POSIX OSs the function sends SIGKILL to the child.
-On Windows <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.kill"><code class="xref py method docutils literal">kill</code></a> is an alias for <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.terminate"><code class="xref py method docutils literal">terminate</code></a>.</p>
+On Windows <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.kill"><code class="xref py method docutils literal">kill()</code></a> is an alias for <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.terminate"><code class="xref py method docutils literal">terminate()</code></a>.</p>
 </dd>
 </dl>
 <p>The following attributes are also set by the class for you to access.
@@ -1318,7 +1317,7 @@ sequence of program arguments or else a single string.</p>
 <dl class="py attribute">
   <dt id="py:attribute:subprocess.Popen.stdin"><code class="sig-name">Popen.stdin</code></dt>
   <dd><p>If the <em>stdin</em> argument was <a class="reference internal" href="subprocess.html#py:data:subprocess.PIPE"><code class="xref py data docutils literal">PIPE</code></a>, this attribute is a writeable
-stream object as returned by <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>. If the <em>encoding</em> or <em>errors</em>
+stream object as returned by <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>. If the <em>encoding</em> or <em>errors</em>
 arguments were specified or the <em>text</em> or <em>universal_newlines</em> argument
 was <code>True</code>, the stream is a text stream, otherwise it is a byte stream.
 If the <em>stdin</em> argument was not <a class="reference internal" href="subprocess.html#py:data:subprocess.PIPE"><code class="xref py data docutils literal">PIPE</code></a>, this attribute is <code>None</code>.</p>
@@ -1327,7 +1326,7 @@ If the <em>stdin</em> argument was not <a class="reference internal" href="subpr
 <dl class="py attribute">
   <dt id="py:attribute:subprocess.Popen.stdout"><code class="sig-name">Popen.stdout</code></dt>
   <dd><p>If the <em>stdout</em> argument was <a class="reference internal" href="subprocess.html#py:data:subprocess.PIPE"><code class="xref py data docutils literal">PIPE</code></a>, this attribute is a readable
-stream object as returned by <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>. Reading from the stream provides
+stream object as returned by <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>. Reading from the stream provides
 output from the child process. If the <em>encoding</em> or <em>errors</em> arguments were
 specified or the <em>text</em> or <em>universal_newlines</em> argument was <code>True</code>, the
 stream is a text stream, otherwise it is a byte stream. If the <em>stdout</em>
@@ -1337,7 +1336,7 @@ argument was not <a class="reference internal" href="subprocess.html#py:data:sub
 <dl class="py attribute">
   <dt id="py:attribute:subprocess.Popen.stderr"><code class="sig-name">Popen.stderr</code></dt>
   <dd><p>If the <em>stderr</em> argument was <a class="reference internal" href="subprocess.html#py:data:subprocess.PIPE"><code class="xref py data docutils literal">PIPE</code></a>, this attribute is a readable
-stream object as returned by <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>. Reading from the stream provides
+stream object as returned by <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>. Reading from the stream provides
 error output from the child process. If the <em>encoding</em> or <em>errors</em> arguments
 were specified or the <em>text</em> or <em>universal_newlines</em> argument was <code>True</code>, the
 stream is a text stream, otherwise it is a byte stream. If the <em>stderr</em> argument
@@ -1346,7 +1345,7 @@ was not <a class="reference internal" href="subprocess.html#py:data:subprocess.P
 </dl>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
-<p>Use <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">communicate</code></a> rather than <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.stdin"><code class="xref py attribute docutils literal">.stdin.write</code></a>,
+<p>Use <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">communicate()</code></a> rather than <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.stdin"><code class="xref py attribute docutils literal">.stdin.write</code></a>,
 <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.stdout"><code class="xref py attribute docutils literal">.stdout.read</code></a> or <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.stderr"><code class="xref py attribute docutils literal">.stderr.read</code></a> to avoid
 deadlocks due to any of the other OS pipe buffers filling up and blocking the
 child process.</p>
@@ -1361,7 +1360,7 @@ of the spawned shell.</p>
 <dl class="py attribute">
   <dt id="py:attribute:subprocess.Popen.returncode"><code class="sig-name">Popen.returncode</code></dt>
   <dd><p>The child return code. Initially <code>None</code>, <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.returncode"><code class="xref py attribute docutils literal">returncode</code></a> is set by
-a call to the <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.poll"><code class="xref py method docutils literal">poll</code></a>, <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.wait"><code class="xref py method docutils literal">wait</code></a>, or <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">communicate</code></a> methods
+a call to the <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.poll"><code class="xref py method docutils literal">poll()</code></a>, <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.wait"><code class="xref py method docutils literal">wait()</code></a>, or <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">communicate()</code></a> methods
 if they detect that the process has terminated.</p>
 <p>A <code>None</code> value indicates that the process hadn’t yet terminated at the
 time of the last method call.</p>
@@ -1437,7 +1436,7 @@ ignored.</p>
 <dd><p>Sequence of handles that will be inherited. <em>close_fds</em> must be true if
 non-empty.</p>
 <p>The handles must be temporarily made inheritable by
-<a class="reference internal" href="os.html#py:function:os.set_handle_inheritable"><code class="xref py function docutils literal">os.set_handle_inheritable</code></a> when passed to the <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a>
+<a class="reference internal" href="os.html#py:function:os.set_handle_inheritable"><code class="xref py function docutils literal">os.set_handle_inheritable()</code></a> when passed to the <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a>
 constructor, else <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py class docutils literal">OSError</code></a> will be raised with Windows error
 <code>ERROR_INVALID_PARAMETER</code> (87).</p>
 <div class="admonition warning">
@@ -1445,7 +1444,7 @@ constructor, else <a class="reference internal" href="exceptions.html#py:excepti
 <p>In a multithreaded process, use caution to avoid leaking handles
 that are marked inheritable when combining this feature with
 concurrent calls to other process creation functions that inherit
-all handles such as <a class="reference internal" href="os.html#py:function:os.system"><code class="xref py function docutils literal">os.system</code></a>.  This also applies to
+all handles such as <a class="reference internal" href="os.html#py:function:os.system"><code class="xref py function docutils literal">os.system()</code></a>.  This also applies to
 standard handle redirection, which temporarily creates inheritable
 handles.</p>
 </div>
@@ -1525,7 +1524,7 @@ console (the default).</p>
 <dl class="py data">
   <dt id="py:data:subprocess.CREATE_NEW_PROCESS_GROUP"><code class="sig-name">CREATE_NEW_PROCESS_GROUP</code></dt>
   <dd><p>A <a class="reference internal" href="subprocess.html#py:class:subprocess.Popen"><code class="xref py class docutils literal">Popen</code></a> <code>creationflags</code> parameter to specify that a new process
-group will be created. This flag is necessary for using <a class="reference internal" href="os.html#py:function:os.kill"><code class="xref py function docutils literal">os.kill</code></a>
+group will be created. This flag is necessary for using <a class="reference internal" href="os.html#py:function:os.kill"><code class="xref py function docutils literal">os.kill()</code></a>
 on the subprocess.</p>
 <p>This flag is ignored if <a class="reference internal" href="subprocess.html#py:data:subprocess.CREATE_NEW_CONSOLE"><code class="xref py data docutils literal">CREATE_NEW_CONSOLE</code></a> is specified.</p>
 </dd>
@@ -1631,13 +1630,13 @@ is not associated with the job.</p>
 <a id="call-function-trio"></a>
 <h2 id="older-high-level-api">Older high-level API</h2>
 <p>Prior to Python 3.5, these three functions comprised the high level API to
-subprocess. You can now use <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a> in many cases, but lots of existing code
+subprocess. You can now use <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> in many cases, but lots of existing code
 calls these functions.</p>
 <dl class="py function">
   <dt id="py:function:subprocess.call"><code class="sig-name">call(args, *, stdin=None, stdout=None, stderr=None, shell=False, cwd=None, timeout=None, **other_popen_kwargs)</code></dt>
   <dd><p>Run the command described by <em>args</em>.  Wait for command to complete, then
 return the <a class="reference internal" href="subprocess.html#py:attribute:subprocess.Popen.returncode"><code class="xref py attribute docutils literal">returncode</code></a> attribute.</p>
-<p>Code needing to capture stdout or stderr should use <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a> instead:</p>
+<p>Code needing to capture stdout or stderr should use <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> instead:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">...</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">returncode</span></span></pre></div>
 <p>To suppress stdout or stderr, supply a value of <a class="reference internal" href="subprocess.html#py:data:subprocess.DEVNULL"><code class="xref py data docutils literal">DEVNULL</code></a>.</p>
@@ -1672,9 +1671,9 @@ longer works.</p>
 code was zero then return, otherwise raise <a class="reference internal" href="subprocess.html#py:exception:subprocess.CalledProcessError"><code class="xref py exception docutils literal">CalledProcessError</code></a>. The
 <a class="reference internal" href="subprocess.html#py:exception:subprocess.CalledProcessError"><code class="xref py exception docutils literal">CalledProcessError</code></a> object will have the return code in the
 <a class="reference internal" href="subprocess.html#py:attribute:subprocess.CalledProcessError.returncode"><code class="xref py attribute docutils literal">returncode</code></a> attribute.
-If <a class="reference internal" href="subprocess.html#py:function:subprocess.check_call"><code class="xref py function docutils literal">check_call</code></a> was unable to start the process it will propagate the exception
+If <a class="reference internal" href="subprocess.html#py:function:subprocess.check_call"><code class="xref py function docutils literal">check_call()</code></a> was unable to start the process it will propagate the exception
 that was raised.</p>
-<p>Code needing to capture stdout or stderr should use <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a> instead:</p>
+<p>Code needing to capture stdout or stderr should use <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> instead:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">...</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">check</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>To suppress stdout or stderr, supply a value of <a class="reference internal" href="subprocess.html#py:data:subprocess.DEVNULL"><code class="xref py data docutils literal">DEVNULL</code></a>.</p>
@@ -1714,9 +1713,9 @@ longer works.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-language hl-python">...</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">check</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">stdout</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">PIPE</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">stdout</span></span></pre></div>
 <p>The arguments shown above are merely some common ones.
-The full function signature is largely the same as that of <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a> -
+The full function signature is largely the same as that of <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> -
 most arguments are passed directly through to that interface.
-One API deviation from <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a> behavior exists: passing <code>input=None</code>
+One API deviation from <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> behavior exists: passing <code>input=None</code>
 will behave the same as <code>input=b''</code> (or <code>input=''</code>, depending on other
 arguments) rather than using the parent’s standard input file handle.</p>
 <p>By default, this function will return the data as encoded bytes. The actual
@@ -1724,7 +1723,7 @@ encoding of the output data may depend on the command being invoked, so the
 decoding to text will often need to be handled at the application level.</p>
 <p>This behaviour may be overridden by setting <em>text</em>, <em>encoding</em>, <em>errors</em>,
 or <em>universal_newlines</em> to <code>True</code> as described in
-<a href="subprocess.html#frequently-used-arguments">Frequently Used Arguments</a> and <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a>.</p>
+<a href="subprocess.html#frequently-used-arguments">Frequently Used Arguments</a> and <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a>.</p>
 <p>To also capture standard error in the result, use
 <code>stderr=subprocess.STDOUT</code>:</p>
 <div class="highlight hl-code"><pre>
@@ -1746,7 +1745,7 @@ or <em>universal_newlines</em> to <code>True</code> as described in
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p><em>encoding</em> and <em>errors</em> were added.  See <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a> for details.</p>
+<p><em>encoding</em> and <em>errors</em> were added.  See <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a> for details.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.7:</span></p>
@@ -1770,7 +1769,7 @@ longer works.</p>
 <p>All “a” functions in this section fail (more or less) silently if the
 executed program cannot be found; the “b” replacements raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>
 instead.</p>
-<p>In addition, the replacements using <a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output</code></a> will fail with a
+<p>In addition, the replacements using <a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output()</code></a> will fail with a
 <a class="reference internal" href="subprocess.html#py:exception:subprocess.CalledProcessError"><code class="xref py exception docutils literal">CalledProcessError</code></a> if the requested operation produces a non-zero
 return code. The output is still available as the
 <a class="reference internal" href="subprocess.html#py:attribute:subprocess.CalledProcessError.output"><code class="xref py attribute docutils literal">output</code></a> attribute of the raised exception.</p>
@@ -1794,8 +1793,7 @@ been imported from the <a class="reference internal" href="subprocess.html#py:mo
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p1</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Popen</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">dmesg<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">stdout</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">PIPE</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p2</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Popen</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">grep<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">hda<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">stdin</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p1</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">stdout</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">stdout</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">PIPE</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p1</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">stdout</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Allow p1 to receive a SIGPIPE if p2 exits.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p1</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">stdout</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Allow p1 to receive a SIGPIPE if p2 exits.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">output</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p2</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">communicate</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span></span></pre></div>
 <p>The <code>p1.stdout.close()</code> call after starting the p2 is important in order for
 p1 to receive a SIGPIPE if p2 exits before p1.</p>
@@ -1808,20 +1806,19 @@ be used directly:</p>
 <p>becomes:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">output</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">check_output</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">dmesg | grep hda<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">shell</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<h3 id="replacing-os-system">Replacing <a class="reference internal" href="os.html#py:function:os.system"><code class="xref py function docutils literal">os.system</code></a></h3>
+<h3 id="replacing-os-system">Replacing <a class="reference internal" href="os.html#py:function:os.system"><code class="xref py function docutils literal">os.system()</code></a></h3>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">sts</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">system</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">mycmd<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"> myarg<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> becomes
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> becomes</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">retcode</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">call</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">mycmd<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"> myarg<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">shell</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Notes:</p>
 <ul>
 <li><p>Calling the program through the shell is usually not required.</p>
 </li>
-<li><p>The <a class="reference internal" href="subprocess.html#py:function:subprocess.call"><code class="xref py function docutils literal">call</code></a> return value is encoded differently to that of
-<a class="reference internal" href="os.html#py:function:os.system"><code class="xref py function docutils literal">os.system</code></a>.</p>
+<li><p>The <a class="reference internal" href="subprocess.html#py:function:subprocess.call"><code class="xref py function docutils literal">call()</code></a> return value is encoded differently to that of
+<a class="reference internal" href="os.html#py:function:os.system"><code class="xref py function docutils literal">os.system()</code></a>.</p>
 </li>
-<li><p>The <a class="reference internal" href="os.html#py:function:os.system"><code class="xref py function docutils literal">os.system</code></a> function ignores SIGINT and SIGQUIT signals while
+<li><p>The <a class="reference internal" href="os.html#py:function:os.system"><code class="xref py function docutils literal">os.system()</code></a> function ignores SIGINT and SIGQUIT signals while
 the command is running, but the caller must do this separately when
 using the <a class="reference internal" href="subprocess.html#py:module:subprocess" title="subprocess: Subprocess management."><code class="xref py module docutils literal">subprocess</code></a> module.</p>
 </li>
@@ -1857,7 +1854,7 @@ using the <a class="reference internal" href="subprocess.html#py:module:subproce
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">spawnlpe</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-variable hl-other hl-constant hl-python">P_NOWAIT</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">/bin/mycmd<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">mycmd<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">myarg<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">env</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">==</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Popen</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">/bin/mycmd<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">myarg<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">env</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">PATH<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">/usr/bin<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<h3 id="replacing-os-popen">Replacing <a class="reference internal" href="os.html#py:function:os.popen"><code class="xref py function docutils literal">os.popen</code></a></h3>
+<h3 id="replacing-os-popen">Replacing <a class="reference internal" href="os.html#py:function:os.popen"><code class="xref py function docutils literal">os.popen()</code></a></h3>
 <p>Return code handling translates as follows:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pipe</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">popen</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cmd</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">w<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1879,7 +1876,7 @@ handling consistency are valid for these functions.</p>
 <dl class="py function">
   <dt id="py:function:subprocess.getstatusoutput"><code class="sig-name">getstatusoutput(cmd, *, encoding=None, errors=None)</code></dt>
   <dd><p>Return <code>(exitcode, output)</code> of executing <em>cmd</em> in a shell.</p>
-<p>Execute the string <em>cmd</em> in a shell with <a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output</code></a> and
+<p>Execute the string <em>cmd</em> in a shell with <a class="reference internal" href="subprocess.html#py:function:subprocess.check_output"><code class="xref py function docutils literal">check_output()</code></a> and
 return a 2-tuple <code>(exitcode, output)</code>.
 <em>encoding</em> and <em>errors</em> are used to decode output;
 see the notes on <a href="subprocess.html#frequently-used-arguments">Frequently Used Arguments</a> for more details.</p>
@@ -1915,7 +1912,7 @@ as it did in Python 3.3.3 and earlier.  exitcode has the same value as
 <dl class="py function">
   <dt id="py:function:subprocess.getoutput"><code class="sig-name">getoutput(cmd, *, encoding=None, errors=None)</code></dt>
   <dd><p>Return output (stdout and stderr) of executing <em>cmd</em> in a shell.</p>
-<p>Like <a class="reference internal" href="subprocess.html#py:function:subprocess.getstatusoutput"><code class="xref py function docutils literal">getstatusoutput</code></a>, except the exit code is ignored and the return
+<p>Like <a class="reference internal" href="subprocess.html#py:function:subprocess.getstatusoutput"><code class="xref py function docutils literal">getstatusoutput()</code></a>, except the exit code is ignored and the return
 value is a string containing the command’s output.  Example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">subprocess</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getoutput</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">ls /bin/ls<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1937,8 +1934,8 @@ value is a string containing the command’s output.  Example:</p>
 <h2 id="notes">Notes</h2>
 <a id="subprocess-timeout-behavior"></a>
 <h3 id="timeout-behavior">Timeout Behavior</h3>
-<p>When using the <code>timeout</code> parameter in functions like <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run</code></a>,
-<a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.wait"><code class="xref py method docutils literal">Popen.wait</code></a>, or <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate</code></a>,
+<p>When using the <code>timeout</code> parameter in functions like <a class="reference internal" href="subprocess.html#py:function:subprocess.run"><code class="xref py function docutils literal">run()</code></a>,
+<a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.wait"><code class="xref py method docutils literal">Popen.wait()</code></a>, or <a class="reference internal" href="subprocess.html#py:method:subprocess.Popen.communicate"><code class="xref py method docutils literal">Popen.communicate()</code></a>,
 users should be aware of the following behaviors:</p>
 <ol class="arabic period">
 <li><p><strong>Process Creation Delay</strong>: The initial process creation itself cannot be interrupted

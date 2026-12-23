@@ -432,7 +432,7 @@ and <a href="https://www.freedesktop.org/wiki/Software/pkg-config/">pkg-config</
   <dt id="std:cmdoption:--enable-loadable-sqlite-extensions"><code class="sig-name">--enable-loadable-sqlite-extensions</code></dt>
   <dd><p>Support loadable extensions in the <code class="xref py module docutils literal">_sqlite</code> extension module (default
 is no) of the <a class="reference internal" href="../library/sqlite3.html#py:module:sqlite3" title="sqlite3: A DB-API 2.0 implementation using SQLite 3.x."><code class="xref py module docutils literal">sqlite3</code></a> module.</p>
-<p>See the <a class="reference internal" href="../library/sqlite3.html#py:method:sqlite3.Connection.enable_load_extension"><code class="xref py method docutils literal">sqlite3.Connection.enable_load_extension</code></a> method of the
+<p>See the <a class="reference internal" href="../library/sqlite3.html#py:method:sqlite3.Connection.enable_load_extension"><code class="xref py method docutils literal">sqlite3.Connection.enable_load_extension()</code></a> method of the
 <a class="reference internal" href="../library/sqlite3.html#py:module:sqlite3" title="sqlite3: A DB-API 2.0 implementation using SQLite 3.x."><code class="xref py module docutils literal">sqlite3</code></a> module.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
@@ -567,13 +567,13 @@ cleared.</p>
 </li>
 <li><p>Add functions to the <a class="reference internal" href="../library/sys.html#py:module:sys" title="sys: Access system-specific parameters and functions."><code class="xref py module docutils literal">sys</code></a> module:</p>
 <ul>
-<li><p><code class="xref py function docutils literal">sys._stats_on</code>: Turns on statistics gathering.</p>
+<li><p><code class="xref py function docutils literal">sys._stats_on()</code>: Turns on statistics gathering.</p>
 </li>
-<li><p><code class="xref py function docutils literal">sys._stats_off</code>: Turns off statistics gathering.</p>
+<li><p><code class="xref py function docutils literal">sys._stats_off()</code>: Turns off statistics gathering.</p>
 </li>
-<li><p><code class="xref py function docutils literal">sys._stats_clear</code>: Clears the statistics.</p>
+<li><p><code class="xref py function docutils literal">sys._stats_clear()</code>: Clears the statistics.</p>
 </li>
-<li><p><code class="xref py function docutils literal">sys._stats_dump</code>: Dump statistics to file, and clears the statistics.</p>
+<li><p><code class="xref py function docutils literal">sys._stats_dump()</code>: Dump statistics to file, and clears the statistics.</p>
 </li>
 </ul>
 </li>
@@ -1140,7 +1140,7 @@ in the <a class="reference internal" href="../library/warnings.html#py:module:wa
 </li>
 <li><p>Add <code>d</code> to <a class="reference internal" href="../library/sys.html#py:data:sys.abiflags"><code class="xref py data docutils literal">sys.abiflags</code></a>.</p>
 </li>
-<li><p>Add <code class="xref py function docutils literal">sys.gettotalrefcount</code> function.</p>
+<li><p>Add <code class="xref py function docutils literal">sys.gettotalrefcount()</code> function.</p>
 </li>
 <li><p>Add <a class="reference internal" href="cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X showrefcount</code></a> command line option.</p>
 </li>
@@ -1170,7 +1170,7 @@ not called with an exception raised.</p>
 </li>
 <li><p>Check that deallocator functions don’t change the current exception.</p>
 </li>
-<li><p>The garbage collector (<a class="reference internal" href="../library/gc.html#py:function:gc.collect"><code class="xref py function docutils literal">gc.collect</code></a> function) runs some basic checks
+<li><p>The garbage collector (<a class="reference internal" href="../library/gc.html#py:function:gc.collect"><code class="xref py function docutils literal">gc.collect()</code></a> function) runs some basic checks
 on objects consistency.</p>
 </li>
 <li><p>The <code class="xref c macro docutils literal">Py_SAFE_DOWNCAST()</code> macro checks for integer underflow and
@@ -1201,7 +1201,7 @@ macro (disabled by default).</p>
 <ul>
 <li><p>Define the <code>Py_TRACE_REFS</code> macro.</p>
 </li>
-<li><p>Add <a class="reference internal" href="../library/sys.html#py:function:sys.getobjects"><code class="xref py function docutils literal">sys.getobjects</code></a> function.</p>
+<li><p>Add <a class="reference internal" href="../library/sys.html#py:function:sys.getobjects"><code class="xref py function docutils literal">sys.getobjects()</code></a> function.</p>
 </li>
 <li><p>Add :envvar:`PYTHONDUMPREFS` environment variable.</p>
 </li>
@@ -1608,12 +1608,9 @@ the version of the cross compiled host Python.</p>
 <p>Example <em>config.site</em> file:</p>
 <div class="highlight-ini notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-ini"><span class="hl-comment hl-line hl-semicolon hl-ini"><span class="hl-punctuation hl-definition hl-comment hl-ini">#</span> config.site-aarch64
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">ac_cv_buggy_getaddrinfo</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">no</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">ac_cv_file__dev_ptmx</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">yes</span></span>
-</span></span>
+<span class="hl-source hl-ini"><span class="hl-comment hl-line hl-semicolon hl-ini"><span class="hl-punctuation hl-definition hl-comment hl-ini">#</span> config.site-aarch64</span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">ac_cv_buggy_getaddrinfo</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">no</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">ac_cv_file__dev_ptmx</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">yes</span></span></span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">ac_cv_file__dev_ptc</span><span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span><span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">no</span></span></span></span></pre></div>
 </div>
 </dd>
@@ -1628,12 +1625,9 @@ the version of the cross compiled host Python.</p>
 </dl>
 <p>Cross compiling example:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-shell hl-bash"><span class="hl-variable hl-other hl-readwrite hl-assignment hl-shell">CONFIG_SITE</span><span class="hl-keyword hl-operator hl-assignment hl-shell">=</span><span class="hl-string hl-unquoted hl-shell">config.site-aarch64</span> <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">../configure</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> <span class="hl-punctuation hl-separator hl-continuation hl-line hl-shell">\
-</span></span></span>
-<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-arguments hl-shell"><span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell">    --</span>build</span><span class="hl-keyword hl-operator hl-assignment hl-option hl-shell">=</span>x86_64-pc-linux-gnu <span class="hl-punctuation hl-separator hl-continuation hl-line hl-shell">\
-</span></span></span>
-<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-arguments hl-shell"><span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell">    --</span>host</span><span class="hl-keyword hl-operator hl-assignment hl-option hl-shell">=</span>aarch64-unknown-linux-gnu <span class="hl-punctuation hl-separator hl-continuation hl-line hl-shell">\
-</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-variable hl-other hl-readwrite hl-assignment hl-shell">CONFIG_SITE</span><span class="hl-keyword hl-operator hl-assignment hl-shell">=</span><span class="hl-string hl-unquoted hl-shell">config.site-aarch64</span> <span class="hl-meta hl-function-call hl-shell"><span class="hl-variable hl-function hl-shell">../configure</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> <span class="hl-punctuation hl-separator hl-continuation hl-line hl-shell">\</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-arguments hl-shell"><span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell">    --</span>build</span><span class="hl-keyword hl-operator hl-assignment hl-option hl-shell">=</span>x86_64-pc-linux-gnu <span class="hl-punctuation hl-separator hl-continuation hl-line hl-shell">\</span></span></span>
+<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-arguments hl-shell"><span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell">    --</span>host</span><span class="hl-keyword hl-operator hl-assignment hl-option hl-shell">=</span>aarch64-unknown-linux-gnu <span class="hl-punctuation hl-separator hl-continuation hl-line hl-shell">\</span></span></span>
 <span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-arguments hl-shell"><span class="hl-variable hl-parameter hl-option hl-shell"><span class="hl-punctuation hl-definition hl-parameter hl-shell">    --</span>with-build-python</span><span class="hl-keyword hl-operator hl-assignment hl-option hl-shell">=</span>../x86_64/python</span></span></pre></div>
 <h2 id="python-build-system"><span class="section-number">3.4. </span>Python Build System</h2>
 <h3 id="main-files-of-the-build-system"><span class="section-number">3.4.1. </span>Main files of the build system</h3>

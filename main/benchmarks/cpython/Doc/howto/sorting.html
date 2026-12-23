@@ -302,38 +302,38 @@
       <a id="sortinghowto"></a>
 <h1 id="sorting-techniques">Sorting Techniques</h1>
 <p>:Author: Andrew Dalke and Raymond Hettinger</p>
-<p>Python lists have a built-in <a class="reference internal" href="../library/stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort</code></a> method that modifies the list
-in-place.  There is also a <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted</code></a> built-in function that builds a new
+<p>Python lists have a built-in <a class="reference internal" href="../library/stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort()</code></a> method that modifies the list
+in-place.  There is also a <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted()</code></a> built-in function that builds a new
 sorted list from an iterable.</p>
 <p>In this document, we explore the various techniques for sorting data using Python.</p>
 <h2 id="sorting-basics">Sorting Basics</h2>
-<p>A simple ascending sort is very easy: just call the <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted</code></a> function. It
+<p>A simple ascending sort is very easy: just call the <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted()</code></a> function. It
 returns a new sorted list:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; sorted([5, 2, 3, 1, 4])
 [1, 2, 3, 4, 5]</pre></div>
-<p>You can also use the <a class="reference internal" href="../library/stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort</code></a> method. It modifies the list
+<p>You can also use the <a class="reference internal" href="../library/stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort()</code></a> method. It modifies the list
 in-place (and returns <code>None</code> to avoid confusion). Usually it’s less convenient
-than <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted</code></a> - but if you don’t need the original list, it’s slightly
+than <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted()</code></a> - but if you don’t need the original list, it’s slightly
 more efficient.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; a = [5, 2, 3, 1, 4]
 &gt;&gt;&gt; a.sort()
 &gt;&gt;&gt; a
 [1, 2, 3, 4, 5]</pre></div>
-<p>Another difference is that the <a class="reference internal" href="../library/stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort</code></a> method is only defined for
-lists. In contrast, the <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted</code></a> function accepts any iterable.</p>
+<p>Another difference is that the <a class="reference internal" href="../library/stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort()</code></a> method is only defined for
+lists. In contrast, the <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted()</code></a> function accepts any iterable.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; sorted({1: 'D', 2: 'B', 3: 'B', 4: 'E', 5: 'A'})
 [1, 2, 3, 4, 5]</pre></div>
 <h2 id="key-functions">Key Functions</h2>
-<p>The <a class="reference internal" href="../library/stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort</code></a> method and the functions <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted</code></a>,
-<a class="reference internal" href="../library/functions.html#py:function:min"><code class="xref py function docutils literal">min</code></a>, <a class="reference internal" href="../library/functions.html#py:function:max"><code class="xref py function docutils literal">max</code></a>, <a class="reference internal" href="../library/heapq.html#py:function:heapq.nsmallest"><code class="xref py function docutils literal">heapq.nsmallest</code></a>, and
-<a class="reference internal" href="../library/heapq.html#py:function:heapq.nlargest"><code class="xref py function docutils literal">heapq.nlargest</code></a> have a <em>key</em> parameter to specify a function (or
+<p>The <a class="reference internal" href="../library/stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort()</code></a> method and the functions <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted()</code></a>,
+<a class="reference internal" href="../library/functions.html#py:function:min"><code class="xref py function docutils literal">min()</code></a>, <a class="reference internal" href="../library/functions.html#py:function:max"><code class="xref py function docutils literal">max()</code></a>, <a class="reference internal" href="../library/heapq.html#py:function:heapq.nsmallest"><code class="xref py function docutils literal">heapq.nsmallest()</code></a>, and
+<a class="reference internal" href="../library/heapq.html#py:function:heapq.nlargest"><code class="xref py function docutils literal">heapq.nlargest()</code></a> have a <em>key</em> parameter to specify a function (or
 other callable) to be called on each list element prior to making
 comparisons.</p>
 <p>For example, here’s a case-insensitive string comparison using
-<a class="reference internal" href="../library/stdtypes.html#py:method:str.casefold"><code class="xref py method docutils literal">str.casefold</code></a>:</p>
+<a class="reference internal" href="../library/stdtypes.html#py:method:str.casefold"><code class="xref py method docutils literal">str.casefold()</code></a>:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; sorted("This is a test string from Andrew".split(), key=str.casefold)
 ['a', 'Andrew', 'from', 'is', 'string', 'test', 'This']</pre></div>
@@ -374,8 +374,8 @@ a <a class="reference internal" href="../glossary.html#term-named-tuple"><span c
 <h2 id="operator-module-functions-and-partial-function-evaluation">Operator Module Functions and Partial Function Evaluation</h2>
 <p>The <a class="reference internal" href="../glossary.html#term-key-function"><span class="xref std std-term">key function</span></a> patterns shown above are very common, so Python provides
 convenience functions to make accessor functions easier and faster. The
-<a class="reference internal" href="../library/operator.html#py:module:operator" title="operator: Functions corresponding to the standard operators."><code class="xref py module docutils literal">operator</code></a> module has <a class="reference internal" href="../library/operator.html#py:function:operator.itemgetter"><code class="xref py function docutils literal">itemgetter</code></a>,
-<a class="reference internal" href="../library/operator.html#py:function:operator.attrgetter"><code class="xref py function docutils literal">attrgetter</code></a>, and a <a class="reference internal" href="../library/operator.html#py:function:operator.methodcaller"><code class="xref py function docutils literal">methodcaller</code></a> function.</p>
+<a class="reference internal" href="../library/operator.html#py:module:operator" title="operator: Functions corresponding to the standard operators."><code class="xref py module docutils literal">operator</code></a> module has <a class="reference internal" href="../library/operator.html#py:function:operator.itemgetter"><code class="xref py function docutils literal">itemgetter()</code></a>,
+<a class="reference internal" href="../library/operator.html#py:function:operator.attrgetter"><code class="xref py function docutils literal">attrgetter()</code></a>, and a <a class="reference internal" href="../library/operator.html#py:function:operator.methodcaller"><code class="xref py function docutils literal">methodcaller()</code></a> function.</p>
 <p>Using those functions, the above examples become simpler and faster:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from operator import itemgetter, attrgetter
@@ -394,7 +394,7 @@ sort by <em>grade</em> then by <em>age</em>:</p>
 &gt;&gt;&gt; sorted(student_objects, key=attrgetter('grade', 'age'))
 [('john', 'A', 15), ('dave', 'B', 10), ('jane', 'B', 12)]</pre></div>
 <p>The <a class="reference internal" href="../library/functools.html#py:module:functools" title="functools: Higher-order functions and operations on callable objects."><code class="xref py module docutils literal">functools</code></a> module provides another helpful tool for making
-key-functions.  The <a class="reference internal" href="../library/functools.html#py:function:functools.partial"><code class="xref py function docutils literal">partial</code></a> function can reduce the
+key-functions.  The <a class="reference internal" href="../library/functools.html#py:function:functools.partial"><code class="xref py function docutils literal">partial()</code></a> function can reduce the
 <a href="https://en.wikipedia.org/wiki/Arity">arity</a> of a multi-argument
 function making it suitable for use as a key-function.</p>
 <div class="highlight hl-code"><pre>
@@ -409,7 +409,7 @@ function making it suitable for use as a key-function.</p>
 &gt;&gt;&gt; sorted(names, key=partial(normalize, 'NFC'))
 ['Abe', 'Eloise', 'Nubia', 'Núñez', 'Zeke', 'Zoë', 'Åbjørn', 'Élana']</pre></div>
 <h2 id="ascending-and-descending">Ascending and Descending</h2>
-<p>Both <a class="reference internal" href="../library/stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort</code></a> and <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted</code></a> accept a <em>reverse</em> parameter with a
+<p>Both <a class="reference internal" href="../library/stdtypes.html#py:method:list.sort"><code class="xref py method docutils literal">list.sort()</code></a> and <a class="reference internal" href="../library/functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted()</code></a> accept a <em>reverse</em> parameter with a
 boolean value. This is used to flag descending sorts. For example, to get the
 student data in reverse <em>age</em> order:</p>
 <div class="highlight hl-code"><pre>
@@ -493,7 +493,7 @@ value for less-than, zero if the inputs are equal, or a positive value for
 greater-than.</p>
 <p>It is common to encounter comparison functions when translating algorithms from
 other languages.  Also, some libraries provide comparison functions as part of
-their API.  For example, <a class="reference internal" href="../library/locale.html#py:function:locale.strcoll"><code class="xref py function docutils literal">locale.strcoll</code></a> is a comparison function.</p>
+their API.  For example, <a class="reference internal" href="../library/locale.html#py:function:locale.strcoll"><code class="xref py function docutils literal">locale.strcoll()</code></a> is a comparison function.</p>
 <p>To accommodate those situations, Python provides
 <a href="#" class="broken-link"><code class="xref py class docutils literal">functools.cmp_to_key</code></a> to wrap the comparison function
 to make it usable as a key function:</p>
@@ -553,14 +553,14 @@ deterministic order.  For example, <code>list({'a', 'b'})</code> may produce
 either <code>['a', 'b']</code> or <code>['b', 'a']</code>.</p>
 <h2 id="odds-and-ends">Odds and Ends</h2>
 <ul>
-<li><p>For locale aware sorting, use <a class="reference internal" href="../library/locale.html#py:function:locale.strxfrm"><code class="xref py function docutils literal">locale.strxfrm</code></a> for a key function or
-<a class="reference internal" href="../library/locale.html#py:function:locale.strcoll"><code class="xref py function docutils literal">locale.strcoll</code></a> for a comparison function.  This is necessary
+<li><p>For locale aware sorting, use <a class="reference internal" href="../library/locale.html#py:function:locale.strxfrm"><code class="xref py function docutils literal">locale.strxfrm()</code></a> for a key function or
+<a class="reference internal" href="../library/locale.html#py:function:locale.strcoll"><code class="xref py function docutils literal">locale.strcoll()</code></a> for a comparison function.  This is necessary
 because “alphabetical” sort orderings can vary across cultures even
 if the underlying alphabet is the same.</p>
 </li>
 <li><p>The <em>reverse</em> parameter still maintains sort stability (so that records with
 equal keys retain the original order). Interestingly, that effect can be
-simulated without the parameter by using the builtin <a class="reference internal" href="../library/functions.html#py:function:reversed"><code class="xref py function docutils literal">reversed</code></a> function
+simulated without the parameter by using the builtin <a class="reference internal" href="../library/functions.html#py:function:reversed"><code class="xref py function docutils literal">reversed()</code></a> function
 twice:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; data = [('red', 1), ('blue', 1), ('red', 2), ('blue', 2)]
@@ -572,16 +572,16 @@ twice:</p>
 </li>
 <li><p>The sort routines use <code>&lt;</code> when making comparisons
 between two objects. So, it is easy to add a standard sort order to a class by
-defining an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__lt__"><code class="xref py method docutils literal">__lt__</code></a> method:</p>
+defining an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__lt__"><code class="xref py method docutils literal">__lt__()</code></a> method:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; Student.__lt__ = lambda self, other: self.age &lt; other.age
 &gt;&gt;&gt; sorted(student_objects)
 [('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]</pre></div>
-<p>However, note that <code>&lt;</code> can fall back to using <a class="reference internal" href="../reference/datamodel.html#py:method:object.__gt__"><code class="xref py method docutils literal">__gt__</code></a> if
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__lt__"><code class="xref py method docutils literal">__lt__</code></a> is not implemented (see <a href="#" class="broken-link"><code class="xref py function docutils literal">object.__lt__</code></a>
+<p>However, note that <code>&lt;</code> can fall back to using <a class="reference internal" href="../reference/datamodel.html#py:method:object.__gt__"><code class="xref py method docutils literal">__gt__()</code></a> if
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__lt__"><code class="xref py method docutils literal">__lt__()</code></a> is not implemented (see <a href="#" class="broken-link"><code class="xref py function docutils literal">object.__lt__()</code></a>
 for details on the mechanics).  To avoid surprises, <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0008/"><strong>PEP 8</strong></a>
 recommends that all six comparison methods be implemented.
-The <a class="reference internal" href="../library/functools.html#py:function:functools.total_ordering"><code class="xref py function docutils literal">total_ordering</code></a> decorator is provided to make that
+The <a class="reference internal" href="../library/functools.html#py:function:functools.total_ordering"><code class="xref py function docutils literal">total_ordering()</code></a> decorator is provided to make that
 task easier.</p>
 </li>
 <li><p>Key functions need not depend directly on the objects being sorted. A key
@@ -599,17 +599,17 @@ names:</p>
 <p>Some applications require only some of the data to be ordered.  The standard
 library provides several tools that do less work than a full sort:</p>
 <ul>
-<li><p><a class="reference internal" href="../library/functions.html#py:function:min"><code class="xref py function docutils literal">min</code></a> and <a class="reference internal" href="../library/functions.html#py:function:max"><code class="xref py function docutils literal">max</code></a> return the smallest and largest values,
+<li><p><a class="reference internal" href="../library/functions.html#py:function:min"><code class="xref py function docutils literal">min()</code></a> and <a class="reference internal" href="../library/functions.html#py:function:max"><code class="xref py function docutils literal">max()</code></a> return the smallest and largest values,
 respectively.  These functions make a single pass over the input data and
 require almost no auxiliary memory.</p>
 </li>
-<li><p><a class="reference internal" href="../library/heapq.html#py:function:heapq.nsmallest"><code class="xref py function docutils literal">heapq.nsmallest</code></a> and <a class="reference internal" href="../library/heapq.html#py:function:heapq.nlargest"><code class="xref py function docutils literal">heapq.nlargest</code></a> return
+<li><p><a class="reference internal" href="../library/heapq.html#py:function:heapq.nsmallest"><code class="xref py function docutils literal">heapq.nsmallest()</code></a> and <a class="reference internal" href="../library/heapq.html#py:function:heapq.nlargest"><code class="xref py function docutils literal">heapq.nlargest()</code></a> return
 the <em>n</em> smallest and largest values, respectively.  These functions
 make a single pass over the data keeping only <em>n</em> elements in memory
 at a time.  For values of <em>n</em> that are small relative to the number of
 inputs, these functions make far fewer comparisons than a full sort.</p>
 </li>
-<li><p><a class="reference internal" href="../library/heapq.html#py:function:heapq.heappush"><code class="xref py function docutils literal">heapq.heappush</code></a> and <a class="reference internal" href="../library/heapq.html#py:function:heapq.heappop"><code class="xref py function docutils literal">heapq.heappop</code></a> create and maintain a
+<li><p><a class="reference internal" href="../library/heapq.html#py:function:heapq.heappush"><code class="xref py function docutils literal">heapq.heappush()</code></a> and <a class="reference internal" href="../library/heapq.html#py:function:heapq.heappop"><code class="xref py function docutils literal">heapq.heappop()</code></a> create and maintain a
 partially sorted arrangement of data that keeps the smallest element
 at position <code>0</code>.  These functions are suitable for implementing
 priority queues which are commonly used for task scheduling.</p>

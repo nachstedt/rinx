@@ -161,7 +161,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="stat.html">stat — Interpreting stat results</a>
+            <a href="stat.html">stat — Interpreting stat() results</a>
             
           </li>
         
@@ -500,12 +500,11 @@ we also call <em>flavours</em>:</p>
   <dd><p>A generic class that represents the system’s path flavour (instantiating
 it creates either a <a class="reference internal" href="pathlib.html#py:class:pathlib.PurePosixPath"><code class="xref py class docutils literal">PurePosixPath</code></a> or a <a class="reference internal" href="pathlib.html#py:class:pathlib.PureWindowsPath"><code class="xref py class docutils literal">PureWindowsPath</code></a>):</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PurePath</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">setup.py<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>      <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Running on a Unix machine
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PurePath</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">setup.py<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>      <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Running on a Unix machine</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PurePosixPath</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">setup.py<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Each element of <em>pathsegments</em> can be either a string representing a
 path segment, or an object implementing the <a class="reference internal" href="os.html#py:class:os.PathLike"><code class="xref py class docutils literal">os.PathLike</code></a> interface
-where the <a class="reference internal" href="os.html#py:method:os.PathLike.__fspath__"><code class="xref py method docutils literal">__fspath__</code></a> method returns a string,
+where the <a class="reference internal" href="os.html#py:method:os.PathLike.__fspath__"><code class="xref py method docutils literal">__fspath__()</code></a> method returns a string,
 such as another path object:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PurePath</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">some/path<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">bar<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -517,7 +516,7 @@ such as another path object:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PurePath</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PurePosixPath</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">.<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>If a segment is an absolute path, all previous segments are ignored
-(like <a class="reference internal" href="os.path.html#py:function:os.path.join"><code class="xref py function docutils literal">os.path.join</code></a>):</p>
+(like <a class="reference internal" href="os.path.html#py:function:os.path.join"><code class="xref py function docutils literal">os.path.join()</code></a>):</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PurePath</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/etc<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/usr<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">lib64<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PurePosixPath</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/usr/lib64<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -597,7 +596,7 @@ semantics:</p>
 <span class="hl-source hl-python">  <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">File</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">&lt;stdin&gt;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span>, <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">line</span></span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span>, <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-keyword hl-operator hl-comparison hl-python">&lt;</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module</span></span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-exception hl-python">TypeError</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">&lt;<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">supported</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">between</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">instances</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">of</span></span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">PureWindowsPath<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">and</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">PurePosixPath<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <h3 id="operators">Operators</h3>
-<p>The slash operator helps create child paths, like <a class="reference internal" href="os.path.html#py:function:os.path.join"><code class="xref py function docutils literal">os.path.join</code></a>.
+<p>The slash operator helps create child paths, like <a class="reference internal" href="os.path.html#py:function:os.path.join"><code class="xref py function docutils literal">os.path.join()</code></a>.
 If the argument is an absolute path, the previous path is ignored.
 On Windows, the drive is not reset when the argument is a rooted
 relative path (e.g., <code>r'\foo'</code>):</p>
@@ -632,7 +631,7 @@ pass to any function taking a file path as a string:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">str</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">c:<span class="hl-constant hl-character hl-escape hl-python">\\</span>Program Files<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p>Similarly, calling <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> on a path gives the raw filesystem path as a
-bytes object, as encoded by <a class="reference internal" href="os.html#py:function:os.fsencode"><code class="xref py function docutils literal">os.fsencode</code></a>:</p>
+bytes object, as encoded by <a class="reference internal" href="os.html#py:function:os.fsencode"><code class="xref py function docutils literal">os.fsencode()</code></a>:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">bytes</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-storage hl-type hl-string hl-python">b</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/etc<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
@@ -773,7 +772,7 @@ the path:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">parent</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PurePosixPath</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">foo<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>If you want to walk an arbitrary filesystem path upwards, it is
-recommended to first call <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.resolve"><code class="xref py method docutils literal">Path.resolve</code></a> so as to resolve
+recommended to first call <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.resolve"><code class="xref py method docutils literal">Path.resolve()</code></a> so as to resolve
 symlinks and eliminate <code>".."</code> components.</p>
 </div>
 </dd>
@@ -966,7 +965,7 @@ if matching is successful, <code>False</code> otherwise.  For example:</p>
   <dt id="py:method:pathlib.PurePath.match"><code class="sig-name">PurePath.match(pattern, *, case_sensitive=None)</code></dt>
   <dd><p>Match this path against the provided non-recursive glob-style pattern.
 Return <code>True</code> if matching is successful, <code>False</code> otherwise.</p>
-<p>This method is similar to <a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.full_match"><code class="xref py method docutils literal">full_match</code></a>, but empty patterns
+<p>This method is similar to <a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.full_match"><code class="xref py method docutils literal">full_match()</code></a>, but empty patterns
 aren’t allowed (<a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> is raised), the recursive wildcard
 “<code>**</code>” isn’t supported (it acts like non-recursive “<code>*</code>”), and if a
 relative pattern is provided, then matching is done from the right:</p>
@@ -1021,7 +1020,7 @@ different drives, <a class="reference internal" href="exceptions.html#py:excepti
 <p>This function is part of <a class="reference internal" href="pathlib.html#py:class:pathlib.PurePath"><code class="xref py class docutils literal">PurePath</code></a> and works with strings.
 It does not check or access the underlying file structure.
 This can impact the <em>walk_up</em> option as it assumes that no symlinks
-are present in the path; call <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.resolve"><code class="xref py method docutils literal">resolve</code></a> first if
+are present in the path; call <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.resolve"><code class="xref py method docutils literal">resolve()</code></a> first if
 necessary to resolve symlinks.</p>
 </div>
 <div class="versionchanged">
@@ -1105,7 +1104,7 @@ versions, <a class="reference internal" href="exceptions.html#py:exception:Value
   <dt id="py:method:pathlib.PurePath.with_segments"><code class="sig-name">PurePath.with_segments(*pathsegments)</code></dt>
   <dd><p>Create a new path object of the same type by combining the given
 <em>pathsegments</em>. This method is called whenever a derivative path is created,
-such as from <a class="reference internal" href="pathlib.html#py:attribute:pathlib.PurePath.parent"><code class="xref py attribute docutils literal">parent</code></a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.relative_to"><code class="xref py method docutils literal">relative_to</code></a>. Subclasses may
+such as from <a class="reference internal" href="pathlib.html#py:attribute:pathlib.PurePath.parent"><code class="xref py attribute docutils literal">parent</code></a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.relative_to"><code class="xref py method docutils literal">relative_to()</code></a>. Subclasses may
 override this method to pass information to derivative paths, for example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-from hl-python">from</span></span><span class="hl-meta hl-statement hl-import hl-python"><span class="hl-meta hl-import-source hl-python"> <span class="hl-meta hl-import-path hl-python"><span class="hl-meta hl-import-name hl-python">pathlib</span></span> <span class="hl-meta hl-statement hl-import hl-python"><span class="hl-keyword hl-control hl-import hl-python">import</span></span></span></span><span class="hl-meta hl-statement hl-import hl-python"></span><span class="hl-meta hl-statement hl-import hl-python"> <span class="hl-meta hl-generic-name hl-python">PurePosixPath</span></span></span>
@@ -1261,7 +1260,7 @@ the path isn’t absolute.</p>
 <dl class="py method">
   <dt id="py:method:pathlib.Path.home"><em class="property">classmethod</em> <code class="sig-name">Path.home()</code></dt>
   <dd><p>Return a new path object representing the user’s home directory (as
-returned by <a class="reference internal" href="os.path.html#py:function:os.path.expanduser"><code class="xref py function docutils literal">os.path.expanduser</code></a> with <code>~</code> construct). If the home
+returned by <a class="reference internal" href="os.path.html#py:function:os.path.expanduser"><code class="xref py function docutils literal">os.path.expanduser()</code></a> with <code>~</code> construct). If the home
 directory can’t be resolved, <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> is raised.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Path</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">home</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1274,7 +1273,7 @@ directory can’t be resolved, <a class="reference internal" href="exceptions.ht
 <dl class="py method">
   <dt id="py:method:pathlib.Path.expanduser"><code class="sig-name">Path.expanduser()</code></dt>
   <dd><p>Return a new path with expanded <code>~</code> and <code>~user</code> constructs,
-as returned by <a href="#" class="broken-link"><code class="xref py method docutils literal">os.path.expanduser</code></a>. If a home directory can’t be
+as returned by <a href="#" class="broken-link"><code class="xref py method docutils literal">os.path.expanduser()</code></a>. If a home directory can’t be
 resolved, <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> is raised.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PosixPath</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">~/films/Monty Python<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1288,7 +1287,7 @@ resolved, <a class="reference internal" href="exceptions.html#py:exception:Runti
 <dl class="py method">
   <dt id="py:method:pathlib.Path.cwd"><em class="property">classmethod</em> <code class="sig-name">Path.cwd()</code></dt>
   <dd><p>Return a new path object representing the current directory (as returned
-by <a class="reference internal" href="os.html#py:function:os.getcwd"><code class="xref py function docutils literal">os.getcwd</code></a>):</p>
+by <a class="reference internal" href="os.html#py:function:os.getcwd"><code class="xref py function docutils literal">os.getcwd()</code></a>):</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Path</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">cwd</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">PosixPath</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/home/antoine/pathlib<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -1340,7 +1339,7 @@ versions, <a class="reference internal" href="exceptions.html#py:exception:Runti
 <dl class="py method">
   <dt id="py:method:pathlib.Path.readlink"><code class="sig-name">Path.readlink()</code></dt>
   <dd><p>Return the path to which the symbolic link points (as returned by
-<a class="reference internal" href="os.html#py:function:os.readlink"><code class="xref py function docutils literal">os.readlink</code></a>):</p>
+<a class="reference internal" href="os.html#py:function:os.readlink"><code class="xref py function docutils literal">os.readlink()</code></a>):</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Path</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">mylink<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">symlink_to</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">setup.py<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1351,7 +1350,7 @@ versions, <a class="reference internal" href="exceptions.html#py:exception:Runti
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Raises <a class="reference internal" href="pathlib.html#py:exception:pathlib.UnsupportedOperation"><code class="xref py exception docutils literal">UnsupportedOperation</code></a> if <a class="reference internal" href="os.html#py:function:os.readlink"><code class="xref py function docutils literal">os.readlink</code></a> is not
+<p>Raises <a class="reference internal" href="pathlib.html#py:exception:pathlib.UnsupportedOperation"><code class="xref py exception docutils literal">UnsupportedOperation</code></a> if <a class="reference internal" href="os.html#py:function:os.readlink"><code class="xref py function docutils literal">os.readlink()</code></a> is not
 available. In previous versions, <a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a> was raised.</p>
 </div>
 </dd>
@@ -1359,10 +1358,10 @@ available. In previous versions, <a class="reference internal" href="exceptions.
 <h3 id="querying-file-type-and-status">Querying file type and status</h3>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.exists"><code class="xref py method docutils literal">exists</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_dir"><code class="xref py method docutils literal">is_dir</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_file"><code class="xref py method docutils literal">is_file</code></a>,
-<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_mount"><code class="xref py method docutils literal">is_mount</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_symlink"><code class="xref py method docutils literal">is_symlink</code></a>,
-<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_block_device"><code class="xref py method docutils literal">is_block_device</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_char_device"><code class="xref py method docutils literal">is_char_device</code></a>,
-<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_fifo"><code class="xref py method docutils literal">is_fifo</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_socket"><code class="xref py method docutils literal">is_socket</code></a> now return <code>False</code>
+<p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.exists"><code class="xref py method docutils literal">exists()</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_dir"><code class="xref py method docutils literal">is_dir()</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_file"><code class="xref py method docutils literal">is_file()</code></a>,
+<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_mount"><code class="xref py method docutils literal">is_mount()</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_symlink"><code class="xref py method docutils literal">is_symlink()</code></a>,
+<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_block_device"><code class="xref py method docutils literal">is_block_device()</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_char_device"><code class="xref py method docutils literal">is_char_device()</code></a>,
+<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_fifo"><code class="xref py method docutils literal">is_fifo()</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_socket"><code class="xref py method docutils literal">is_socket()</code></a> now return <code>False</code>
 instead of raising an exception for paths that contain characters
 unrepresentable at the OS level.</p>
 </div>
@@ -1371,16 +1370,16 @@ unrepresentable at the OS level.</p>
 <p>The methods given above now return <code>False</code> instead of raising any
 <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> exception from the operating system. In previous versions,
 some kinds of <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> exception are raised, and others suppressed.
-The new behaviour is consistent with <a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">os.path.exists</code></a>,
-<a class="reference internal" href="os.path.html#py:function:os.path.isdir"><code class="xref py function docutils literal">os.path.isdir</code></a>, etc. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">stat</code></a> to retrieve the file
+The new behaviour is consistent with <a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">os.path.exists()</code></a>,
+<a class="reference internal" href="os.path.html#py:function:os.path.isdir"><code class="xref py function docutils literal">os.path.isdir()</code></a>, etc. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">stat()</code></a> to retrieve the file
 status without suppressing exceptions.</p>
 </div>
 <dl class="py method">
   <dt id="py:method:pathlib.Path.stat"><code class="sig-name">Path.stat(*, follow_symlinks=True)</code></dt>
-  <dd><p>Return an <a class="reference internal" href="os.html#py:class:os.stat_result"><code class="xref py class docutils literal">os.stat_result</code></a> object containing information about this path, like <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat</code></a>.
+  <dd><p>Return an <a class="reference internal" href="os.html#py:class:os.stat_result"><code class="xref py class docutils literal">os.stat_result</code></a> object containing information about this path, like <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a>.
 The result is looked up at each call to this method.</p>
 <p>This method normally follows symlinks; to stat a symlink add the argument
-<code>follow_symlinks=False</code>, or use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.lstat"><code class="xref py method docutils literal">lstat</code></a>.</p>
+<code>follow_symlinks=False</code>, or use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.lstat"><code class="xref py method docutils literal">lstat()</code></a>.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Path</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">setup.py<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">stat</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">st_size</span></span>
@@ -1395,7 +1394,7 @@ The result is looked up at each call to this method.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:pathlib.Path.lstat"><code class="sig-name">Path.lstat()</code></dt>
-  <dd><p>Like <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat</code></a> but, if the path points to a symbolic link, return
+  <dd><p>Like <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat()</code></a> but, if the path points to a symbolic link, return
 the symbolic link’s information rather than its target’s.</p>
 </dd>
 </dl>
@@ -1403,7 +1402,7 @@ the symbolic link’s information rather than its target’s.</p>
   <dt id="py:method:pathlib.Path.exists"><code class="sig-name">Path.exists(*, follow_symlinks=True)</code></dt>
   <dd><p>Return <code>True</code> if the path points to an existing file or directory.
 <code>False</code> will be returned if the path is invalid, inaccessible or missing.
-Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat</code></a> to distinguish between these cases.</p>
+Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat()</code></a> to distinguish between these cases.</p>
 <p>This method normally follows symlinks; to check if a symlink exists, add
 the argument <code>follow_symlinks=False</code>.</p>
 <div class="highlight hl-code"><pre>
@@ -1425,7 +1424,7 @@ the argument <code>follow_symlinks=False</code>.</p>
   <dt id="py:method:pathlib.Path.is_file"><code class="sig-name">Path.is_file(*, follow_symlinks=True)</code></dt>
   <dd><p>Return <code>True</code> if the path points to a regular file. <code>False</code> will be
 returned if the path is invalid, inaccessible or missing, or if it points
-to something other than a regular file. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat</code></a> to
+to something other than a regular file. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat()</code></a> to
 distinguish between these cases.</p>
 <p>This method normally follows symlinks; to exclude symlinks, add the
 argument <code>follow_symlinks=False</code>.</p>
@@ -1439,7 +1438,7 @@ argument <code>follow_symlinks=False</code>.</p>
   <dt id="py:method:pathlib.Path.is_dir"><code class="sig-name">Path.is_dir(*, follow_symlinks=True)</code></dt>
   <dd><p>Return <code>True</code> if the path points to a directory. <code>False</code> will be
 returned if the path is invalid, inaccessible or missing, or if it points
-to something other than a directory. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat</code></a> to distinguish
+to something other than a directory. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat()</code></a> to distinguish
 between these cases.</p>
 <p>This method normally follows symlinks; to exclude symlinks to directories,
 add the argument <code>follow_symlinks=False</code>.</p>
@@ -1454,7 +1453,7 @@ add the argument <code>follow_symlinks=False</code>.</p>
   <dd><p>Return <code>True</code> if the path points to a symbolic link, even if that symlink
 is broken. <code>False</code> will be returned if the path is invalid, inaccessible
 or missing, or if it points to something other than a symbolic link. Use
-<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat</code></a> to distinguish between these cases.</p>
+<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat()</code></a> to distinguish between these cases.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -1489,7 +1488,7 @@ mounted filesystem directory.</p>
   <dt id="py:method:pathlib.Path.is_socket"><code class="sig-name">Path.is_socket()</code></dt>
   <dd><p>Return <code>True</code> if the path points to a Unix socket. <code>False</code> will be
 returned if the path is invalid, inaccessible or missing, or if it points
-to something other than a Unix socket. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat</code></a> to
+to something other than a Unix socket. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat()</code></a> to
 distinguish between these cases.</p>
 </dd>
 </dl>
@@ -1497,7 +1496,7 @@ distinguish between these cases.</p>
   <dt id="py:method:pathlib.Path.is_fifo"><code class="sig-name">Path.is_fifo()</code></dt>
   <dd><p>Return <code>True</code> if the path points to a FIFO. <code>False</code> will be returned if
 the path is invalid, inaccessible or missing, or if it points to something
-other than a FIFO. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat</code></a> to distinguish between these
+other than a FIFO. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat()</code></a> to distinguish between these
 cases.</p>
 </dd>
 </dl>
@@ -1505,7 +1504,7 @@ cases.</p>
   <dt id="py:method:pathlib.Path.is_block_device"><code class="sig-name">Path.is_block_device()</code></dt>
   <dd><p>Return <code>True</code> if the path points to a block device. <code>False</code> will be
 returned if the path is invalid, inaccessible or missing, or if it points
-to something other than a block device. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat</code></a> to
+to something other than a block device. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat()</code></a> to
 distinguish between these cases.</p>
 </dd>
 </dl>
@@ -1513,7 +1512,7 @@ distinguish between these cases.</p>
   <dt id="py:method:pathlib.Path.is_char_device"><code class="sig-name">Path.is_char_device()</code></dt>
   <dd><p>Return <code>True</code> if the path points to a character device. <code>False</code> will be
 returned if the path is invalid, inaccessible or missing, or if it points
-to something other than a character device. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat</code></a> to
+to something other than a character device. Use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat()</code></a> to
 distinguish between these cases.</p>
 </dd>
 </dl>
@@ -1521,7 +1520,7 @@ distinguish between these cases.</p>
   <dt id="py:method:pathlib.Path.samefile"><code class="sig-name">Path.samefile(other_path)</code></dt>
   <dd><p>Return whether this path points to the same file as <em>other_path</em>, which
 can be either a Path object, or a string.  The semantics are similar
-to <a class="reference internal" href="os.path.html#py:function:os.path.samefile"><code class="xref py function docutils literal">os.path.samefile</code></a> and <a class="reference internal" href="os.path.html#py:function:os.path.samestat"><code class="xref py function docutils literal">os.path.samestat</code></a>.</p>
+to <a class="reference internal" href="os.path.html#py:function:os.path.samefile"><code class="xref py function docutils literal">os.path.samefile()</code></a> and <a class="reference internal" href="os.path.html#py:function:os.path.samestat"><code class="xref py function docutils literal">os.path.samestat()</code></a>.</p>
 <p>An <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> can be raised if either file cannot be accessed for some
 reason.</p>
 <div class="highlight hl-code"><pre>
@@ -1554,12 +1553,12 @@ For example:</p>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span>     <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">not found<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">directory</span></span></span></pre></div>
-<p>If the path was generated from <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.iterdir"><code class="xref py method docutils literal">Path.iterdir</code></a> then this attribute is
+<p>If the path was generated from <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.iterdir"><code class="xref py method docutils literal">Path.iterdir()</code></a> then this attribute is
 initialized with some information about the file type gleaned from scanning
 the parent directory. Merely accessing <a class="reference internal" href="pathlib.html#py:attribute:pathlib.Path.info"><code class="xref py attribute docutils literal">Path.info</code></a> does not perform
 any filesystem queries.</p>
-<p>To fetch up-to-date information, it’s best to call <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_dir"><code class="xref py method docutils literal">Path.is_dir</code></a>,
-<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_file"><code class="xref py method docutils literal">is_file</code></a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_symlink"><code class="xref py method docutils literal">is_symlink</code></a> rather than methods of
+<p>To fetch up-to-date information, it’s best to call <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_dir"><code class="xref py method docutils literal">Path.is_dir()</code></a>,
+<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_file"><code class="xref py method docutils literal">is_file()</code></a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_symlink"><code class="xref py method docutils literal">is_symlink()</code></a> rather than methods of
 this attribute. There is no way to reset the cache; instead you can create
 a new path object with an empty info cache via <code>p = Path(p)</code>.</p>
 <div class="versionadded">
@@ -1570,7 +1569,7 @@ a new path object with an empty info cache via <code>p = Path(p)</code>.</p>
 <h3 id="reading-and-writing-files">Reading and writing files</h3>
 <dl class="py method">
   <dt id="py:method:pathlib.Path.open"><code class="sig-name">Path.open(mode='r', buffering=-1, encoding=None, errors=None, newline=None)</code></dt>
-  <dd><p>Open the file pointed to by the path, like the built-in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>
+  <dd><p>Open the file pointed to by the path, like the built-in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>
 function does:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Path</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">setup.py<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1590,7 +1589,7 @@ function does:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read_text</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Text file contents<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p>The file is opened and then closed. The optional parameters have the same
-meaning as in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>.</p>
+meaning as in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
@@ -1625,7 +1624,7 @@ file:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read_text</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Text file contents<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span></pre></div>
 <p>An existing file of the same name is overwritten. The optional parameters
-have the same meaning as in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>.</p>
+have the same meaning as in <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
@@ -1728,10 +1727,10 @@ cases, but not all.</p>
 <dl class="py method">
   <dt id="py:method:pathlib.Path.rglob"><code class="sig-name">Path.rglob(pattern, *, case_sensitive=None, recurse_symlinks=False)</code></dt>
   <dd><p>Glob the given relative <em>pattern</em> recursively.  This is like calling
-<a href="#" class="broken-link"><code class="xref py function docutils literal">Path.glob</code></a> with “<code>**/</code>” added in front of the <em>pattern</em>.</p>
+<a href="#" class="broken-link"><code class="xref py function docutils literal">Path.glob()</code></a> with “<code>**/</code>” added in front of the <em>pattern</em>.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p><a href="pathlib.html#pathlib-pattern-language">Pattern language</a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">Path.glob</code></a> documentation.</p>
+<p><a href="pathlib.html#pathlib-pattern-language">Pattern language</a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">Path.glob()</code></a> documentation.</p>
 </div>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
@@ -1773,40 +1772,40 @@ for a directory is generated after the triples for all of its subdirectories
 list of subdirectories is retrieved before the triples for the directory and
 its subdirectories are walked.</p>
 <p>When <em>top_down</em> is true, the caller can modify the <em>dirnames</em> list in-place
-(for example, using :keyword:`del` or slice assignment), and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk</code></a>
+(for example, using :keyword:`del` or slice assignment), and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk()</code></a>
 will only recurse into the subdirectories whose names remain in <em>dirnames</em>.
 This can be used to prune the search, or to impose a specific order of visiting,
-or even to inform <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk</code></a> about directories the caller creates or
-renames before it resumes <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk</code></a> again. Modifying <em>dirnames</em> when
-<em>top_down</em> is false has no effect on the behavior of <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk</code></a> since the
+or even to inform <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk()</code></a> about directories the caller creates or
+renames before it resumes <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk()</code></a> again. Modifying <em>dirnames</em> when
+<em>top_down</em> is false has no effect on the behavior of <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk()</code></a> since the
 directories in <em>dirnames</em> have already been generated by the time <em>dirnames</em>
 is yielded to the caller.</p>
-<p>By default, errors from <a class="reference internal" href="os.html#py:function:os.scandir"><code class="xref py function docutils literal">os.scandir</code></a> are ignored.  If the optional
+<p>By default, errors from <a class="reference internal" href="os.html#py:function:os.scandir"><code class="xref py function docutils literal">os.scandir()</code></a> are ignored.  If the optional
 argument <em>on_error</em> is specified, it should be a callable; it will be
 called with one argument, an <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> instance. The callable can handle the
 error to continue the walk or re-raise it to stop the walk. Note that the
 filename is available as the <code>filename</code> attribute of the exception object.</p>
-<p>By default, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk</code></a> does not follow symbolic links, and instead adds them
+<p>By default, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk()</code></a> does not follow symbolic links, and instead adds them
 to the <em>filenames</em> list. Set <em>follow_symlinks</em> to true to resolve symlinks
 and place them in <em>dirnames</em> and <em>filenames</em> as appropriate for their targets, and
 consequently visit directories pointed to by symlinks (where supported).</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Be aware that setting <em>follow_symlinks</em> to true can lead to infinite
-recursion if a link points to a parent directory of itself. <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk</code></a>
+recursion if a link points to a parent directory of itself. <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk()</code></a>
 does not keep track of the directories it has already visited.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk</code></a> assumes the directories it walks are not modified during
+<p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk()</code></a> assumes the directories it walks are not modified during
 execution. For example, if a directory from <em>dirnames</em> has been replaced
-with a symlink and <em>follow_symlinks</em> is false, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk</code></a> will
+with a symlink and <em>follow_symlinks</em> is false, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk()</code></a> will
 still try to descend into it. To prevent such behavior, remove directories
 from <em>dirnames</em> as appropriate.</p>
 </div>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Unlike <a class="reference internal" href="os.html#py:function:os.walk"><code class="xref py function docutils literal">os.walk</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk</code></a> lists symlinks to directories in
+<p>Unlike <a class="reference internal" href="os.html#py:function:os.walk"><code class="xref py function docutils literal">os.walk()</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk()</code></a> lists symlinks to directories in
 <em>filenames</em> if <em>follow_symlinks</em> is false.</p>
 </div>
 <p>This example displays the number of bytes used by all files in each directory,
@@ -1824,16 +1823,13 @@ while ignoring <code>__pycache__</code> directories:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">  <span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">  <span class="hl-meta hl-statement hl-conditional hl-if hl-python"><span class="hl-keyword hl-control hl-conditional hl-if hl-python">if</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">__pycache__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">dirs</span></span><span class="hl-punctuation hl-section hl-block hl-conditional hl-if hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">dirs</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">remove</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">__pycache__<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
-<p>This next example is a simple implementation of <a class="reference internal" href="shutil.html#py:function:shutil.rmtree"><code class="xref py function docutils literal">shutil.rmtree</code></a>.
-Walking the tree bottom-up is essential as <a href="#" class="broken-link"><code class="xref py function docutils literal">rmdir</code></a> doesn’t allow
+<p>This next example is a simple implementation of <a class="reference internal" href="shutil.html#py:function:shutil.rmtree"><code class="xref py function docutils literal">shutil.rmtree()</code></a>.
+Walking the tree bottom-up is essential as <a href="#" class="broken-link"><code class="xref py function docutils literal">rmdir()</code></a> doesn’t allow
 deleting a directory before it is empty:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Delete everything reachable from the directory &quot;top&quot;.
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> CAUTION:  This is dangerous! For example, if top == Path(&#39;/&#39;),
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> it could delete all of your files.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Delete everything reachable from the directory &quot;top&quot;.</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> CAUTION:  This is dangerous! For example, if top == Path(&#39;/&#39;),</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> it could delete all of your files.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">root</span><span class="hl-punctuation hl-separator hl-target-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">dirs</span><span class="hl-punctuation hl-separator hl-target-list hl-python">,</span> <span class="hl-meta hl-generic-name hl-python">files</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">top</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">walk</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">top_down</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">False</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">name</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">files</span></span></span><span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-punctuation hl-section hl-block hl-loop hl-for hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-group hl-python"><span class="hl-punctuation hl-section hl-group hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">root</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">/</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span><span class="hl-punctuation hl-section hl-group hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">unlink</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
@@ -1854,8 +1850,8 @@ is true (and its modification time is updated to the current time),
 otherwise <a class="reference internal" href="exceptions.html#py:exception:FileExistsError"><code class="xref py exception docutils literal">FileExistsError</code></a> is raised.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
-<p>The <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.open"><code class="xref py method docutils literal">open</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.write_text"><code class="xref py method docutils literal">write_text</code></a> and
-<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.write_bytes"><code class="xref py method docutils literal">write_bytes</code></a> methods are often used to create files.</p>
+<p>The <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.open"><code class="xref py method docutils literal">open()</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.write_text"><code class="xref py method docutils literal">write_text()</code></a> and
+<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.write_bytes"><code class="xref py method docutils literal">write_bytes()</code></a> methods are often used to create files.</p>
 </div>
 </dd>
 </dl>
@@ -1901,11 +1897,11 @@ default) otherwise.  On non-Windows platforms, <em>target_is_directory</em> is i
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The order of arguments (link, target) is the reverse
-of <a class="reference internal" href="os.html#py:function:os.symlink"><code class="xref py function docutils literal">os.symlink</code></a>’s.</p>
+of <a class="reference internal" href="os.html#py:function:os.symlink"><code class="xref py function docutils literal">os.symlink()</code></a>’s.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Raises <a class="reference internal" href="pathlib.html#py:exception:pathlib.UnsupportedOperation"><code class="xref py exception docutils literal">UnsupportedOperation</code></a> if <a class="reference internal" href="os.html#py:function:os.symlink"><code class="xref py function docutils literal">os.symlink</code></a> is not
+<p>Raises <a class="reference internal" href="pathlib.html#py:exception:pathlib.UnsupportedOperation"><code class="xref py exception docutils literal">UnsupportedOperation</code></a> if <a class="reference internal" href="os.html#py:function:os.symlink"><code class="xref py function docutils literal">os.symlink()</code></a> is not
 available. In previous versions, <a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a> was raised.</p>
 </div>
 </dd>
@@ -1916,14 +1912,14 @@ available. In previous versions, <a class="reference internal" href="exceptions.
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>The order of arguments (link, target) is the reverse
-of <a class="reference internal" href="os.html#py:function:os.link"><code class="xref py function docutils literal">os.link</code></a>’s.</p>
+of <a class="reference internal" href="os.html#py:function:os.link"><code class="xref py function docutils literal">os.link()</code></a>’s.</p>
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.13:</span></p>
-<p>Raises <a class="reference internal" href="pathlib.html#py:exception:pathlib.UnsupportedOperation"><code class="xref py exception docutils literal">UnsupportedOperation</code></a> if <a class="reference internal" href="os.html#py:function:os.link"><code class="xref py function docutils literal">os.link</code></a> is not
+<p>Raises <a class="reference internal" href="pathlib.html#py:exception:pathlib.UnsupportedOperation"><code class="xref py exception docutils literal">UnsupportedOperation</code></a> if <a class="reference internal" href="os.html#py:function:os.link"><code class="xref py function docutils literal">os.link()</code></a> is not
 available. In previous versions, <a class="reference internal" href="exceptions.html#py:exception:NotImplementedError"><code class="xref py exception docutils literal">NotImplementedError</code></a> was raised.</p>
 </div>
 </dd>
@@ -1958,7 +1954,7 @@ modified. This is known as copy-on-write.</p>
   <dt id="py:method:pathlib.Path.copy_into"><code class="sig-name">Path.copy_into(target_dir, *, follow_symlinks=True, preserve_metadata=False)</code></dt>
   <dd><p>Copy this file or directory tree into the given <em>target_dir</em>, which should
 be an existing directory. Other arguments are handled identically to
-<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.copy"><code class="xref py method docutils literal">Path.copy</code></a>. Returns a new <code class="xref py class docutils literal">Path</code> instance pointing to the
+<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.copy"><code class="xref py method docutils literal">Path.copy()</code></a>. Returns a new <code class="xref py class docutils literal">Path</code> instance pointing to the
 copy.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -1984,7 +1980,7 @@ On Windows, if <em>target</em> exists, <a class="reference internal" href="excep
 <p>The target path may be absolute or relative. Relative paths are interpreted
 relative to the current working directory, <em>not</em> the directory of the
 <code class="xref py class docutils literal">Path</code> object.</p>
-<p>It is implemented in terms of <a class="reference internal" href="os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename</code></a> and gives the same guarantees.</p>
+<p>It is implemented in terms of <a class="reference internal" href="os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename()</code></a> and gives the same guarantees.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
 <p>Added return value, return the new <code class="xref py class docutils literal">Path</code> instance.</p>
@@ -2014,7 +2010,7 @@ relative to the current working directory, <em>not</em> the directory of the
 point to the same file or directory, or the <em>target</em> is a non-empty
 directory, then <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a> is raised.</p>
 <p>If both paths are on the same filesystem, the move is performed with
-<a class="reference internal" href="os.html#py:function:os.replace"><code class="xref py function docutils literal">os.replace</code></a>. Otherwise, this path is copied (preserving metadata and
+<a class="reference internal" href="os.html#py:function:os.replace"><code class="xref py function docutils literal">os.replace()</code></a>. Otherwise, this path is copied (preserving metadata and
 symlinks) and then deleted.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
@@ -2034,7 +2030,7 @@ the moved path.</p>
 <dl class="py method">
   <dt id="py:method:pathlib.Path.unlink"><code class="sig-name">Path.unlink(missing_ok=False)</code></dt>
   <dd><p>Remove this file or symbolic link.  If the path points to a directory,
-use <a href="#" class="broken-link"><code class="xref py function docutils literal">Path.rmdir</code></a> instead.</p>
+use <a href="#" class="broken-link"><code class="xref py function docutils literal">Path.rmdir()</code></a> instead.</p>
 <p>If <em>missing_ok</em> is false (the default), <a class="reference internal" href="exceptions.html#py:exception:FileNotFoundError"><code class="xref py exception docutils literal">FileNotFoundError</code></a> is
 raised if the path does not exist.</p>
 <p>If <em>missing_ok</em> is true, <a class="reference internal" href="exceptions.html#py:exception:FileNotFoundError"><code class="xref py exception docutils literal">FileNotFoundError</code></a> exceptions will be
@@ -2087,10 +2083,10 @@ available. In earlier versions, <a class="reference internal" href="exceptions.h
 </dl>
 <dl class="py method">
   <dt id="py:method:pathlib.Path.chmod"><code class="sig-name">Path.chmod(mode, *, follow_symlinks=True)</code></dt>
-  <dd><p>Change the file mode and permissions, like <a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod</code></a>.</p>
+  <dd><p>Change the file mode and permissions, like <a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod()</code></a>.</p>
 <p>This method normally follows symlinks. Some Unix flavours support changing
 permissions on the symlink itself; on these platforms you may add the
-argument <code>follow_symlinks=False</code>, or use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.lchmod"><code class="xref py method docutils literal">lchmod</code></a>.</p>
+argument <code>follow_symlinks=False</code>, or use <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.lchmod"><code class="xref py method docutils literal">lchmod()</code></a>.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">Path</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">setup.py<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">p</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">stat</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">st_mode</span></span>
@@ -2106,14 +2102,14 @@ argument <code>follow_symlinks=False</code>, or use <a class="reference internal
 </dl>
 <dl class="py method">
   <dt id="py:method:pathlib.Path.lchmod"><code class="sig-name">Path.lchmod(mode)</code></dt>
-  <dd><p>Like <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.chmod"><code class="xref py method docutils literal">Path.chmod</code></a> but, if the path points to a symbolic link, the
+  <dd><p>Like <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.chmod"><code class="xref py method docutils literal">Path.chmod()</code></a> but, if the path points to a symbolic link, the
 symbolic link’s mode is changed rather than its target’s.</p>
 </dd>
 </dl>
 <a id="pathlib-pattern-language"></a>
 <h2 id="pattern-language">Pattern language</h2>
 <p>The following wildcards are supported in patterns for
-<a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.full_match"><code class="xref py method docutils literal">full_match</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">glob</code></a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.rglob"><code class="xref py method docutils literal">rglob</code></a>:</p>
+<a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.full_match"><code class="xref py method docutils literal">full_match()</code></a>, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">glob()</code></a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.rglob"><code class="xref py method docutils literal">rglob()</code></a>:</p>
 <dl>
 <dt><code>**</code> (entire segment)</dt>
 <dd><p>Matches any number of file or directory segments, including zero.</p>
@@ -2185,7 +2181,7 @@ Large directory trees may take a long time to search.</p>
 <p>Globbing with a pattern that ends with “<code>**</code>” returns both files and
 directories. In previous versions, only directories were returned.</p>
 </div>
-<p>In <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">Path.glob</code></a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.rglob"><code class="xref py method docutils literal">rglob</code></a>, a trailing slash may be added to
+<p>In <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">Path.glob()</code></a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.rglob"><code class="xref py method docutils literal">rglob()</code></a>, a trailing slash may be added to
 the pattern to match only directories.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
@@ -2193,21 +2189,21 @@ the pattern to match only directories.</p>
 (<a class="reference internal" href="os.html#py:data:os.sep"><code class="xref py data docutils literal">sep</code></a> or <a class="reference internal" href="os.html#py:data:os.altsep"><code class="xref py data docutils literal">altsep</code></a>) returns only directories.</p>
 </div>
 <h2 id="comparison-to-the-glob-module">Comparison to the <a class="reference internal" href="glob.html#py:module:glob" title="glob: Unix shell style pathname pattern expansion."><code class="xref py module docutils literal">glob</code></a> module</h2>
-<p>The patterns accepted and results generated by <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">Path.glob</code></a> and
-<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.rglob"><code class="xref py method docutils literal">Path.rglob</code></a> differ slightly from those by the <a class="reference internal" href="glob.html#py:module:glob" title="glob: Unix shell style pathname pattern expansion."><code class="xref py module docutils literal">glob</code></a> module:</p>
+<p>The patterns accepted and results generated by <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">Path.glob()</code></a> and
+<a class="reference internal" href="pathlib.html#py:method:pathlib.Path.rglob"><code class="xref py method docutils literal">Path.rglob()</code></a> differ slightly from those by the <a class="reference internal" href="glob.html#py:module:glob" title="glob: Unix shell style pathname pattern expansion."><code class="xref py module docutils literal">glob</code></a> module:</p>
 <ol class="arabic period">
 <li><p>Files beginning with a dot are not special in pathlib. This is
-like passing <code>include_hidden=True</code> to <a class="reference internal" href="glob.html#py:function:glob.glob"><code class="xref py function docutils literal">glob.glob</code></a>.</p>
+like passing <code>include_hidden=True</code> to <a class="reference internal" href="glob.html#py:function:glob.glob"><code class="xref py function docutils literal">glob.glob()</code></a>.</p>
 </li>
 <li><p>“<code>**</code>” pattern components are always recursive in pathlib. This is like
-passing <code>recursive=True</code> to <a class="reference internal" href="glob.html#py:function:glob.glob"><code class="xref py function docutils literal">glob.glob</code></a>.</p>
+passing <code>recursive=True</code> to <a class="reference internal" href="glob.html#py:function:glob.glob"><code class="xref py function docutils literal">glob.glob()</code></a>.</p>
 </li>
 <li><p>“<code>**</code>” pattern components do not follow symlinks by default in pathlib.
-This behaviour has no equivalent in <a class="reference internal" href="glob.html#py:function:glob.glob"><code class="xref py function docutils literal">glob.glob</code></a>, but you can pass
-<code>recurse_symlinks=True</code> to <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">Path.glob</code></a> for compatible behaviour.</p>
+This behaviour has no equivalent in <a class="reference internal" href="glob.html#py:function:glob.glob"><code class="xref py function docutils literal">glob.glob()</code></a>, but you can pass
+<code>recurse_symlinks=True</code> to <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">Path.glob()</code></a> for compatible behaviour.</p>
 </li>
 <li><p>Like all <a class="reference internal" href="pathlib.html#py:class:pathlib.PurePath"><code class="xref py class docutils literal">PurePath</code></a> and <a class="reference internal" href="pathlib.html#py:class:pathlib.Path"><code class="xref py class docutils literal">Path</code></a> objects, the values returned
-from <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">Path.glob</code></a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.rglob"><code class="xref py method docutils literal">Path.rglob</code></a> don’t include trailing
+from <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.glob"><code class="xref py method docutils literal">Path.glob()</code></a> and <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.rglob"><code class="xref py method docutils literal">Path.rglob()</code></a> don’t include trailing
 slashes.</p>
 </li>
 <li><p>The values returned from pathlib’s <code>path.glob()</code> and <code>path.rglob()</code>
@@ -2233,9 +2229,9 @@ available in pathlib.</p>
 <a class="reference internal" href="os.path.html#py:module:os.path" title="os.path: Operations on pathnames."><code class="xref py module docutils literal">os.path</code></a> modules, are written in C and are very speedy. pathlib is
 written in pure Python and is often slower, but rarely slow enough to matter.</p>
 <p>pathlib’s path normalization is slightly more opinionated and consistent than
-<a class="reference internal" href="os.path.html#py:module:os.path" title="os.path: Operations on pathnames."><code class="xref py module docutils literal">os.path</code></a>. For example, whereas <a class="reference internal" href="os.path.html#py:function:os.path.abspath"><code class="xref py function docutils literal">os.path.abspath</code></a> eliminates
+<a class="reference internal" href="os.path.html#py:module:os.path" title="os.path: Operations on pathnames."><code class="xref py module docutils literal">os.path</code></a>. For example, whereas <a class="reference internal" href="os.path.html#py:function:os.path.abspath"><code class="xref py function docutils literal">os.path.abspath()</code></a> eliminates
 “<code>..</code>” segments from a path, which may change its meaning if symlinks are
-involved, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.absolute"><code class="xref py method docutils literal">Path.absolute</code></a> preserves these segments for greater safety.</p>
+involved, <a class="reference internal" href="pathlib.html#py:method:pathlib.Path.absolute"><code class="xref py method docutils literal">Path.absolute()</code></a> preserves these segments for greater safety.</p>
 <p>pathlib’s path normalization may render it unsuitable for some applications:</p>
 <ol class="arabic period">
 <li><p>pathlib normalizes <code>Path("my_folder/")</code> to <code>Path("my_folder")</code>, which
@@ -2267,189 +2263,189 @@ for <a class="reference internal" href="os.path.html#py:module:os.path" title="o
 </thead>
 <tbody>
 <tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.dirname"><code class="xref py function docutils literal">os.path.dirname</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.dirname"><code class="xref py function docutils literal">os.path.dirname()</code></a></p>
 </td>
 <td><p><a class="reference internal" href="pathlib.html#py:attribute:pathlib.PurePath.parent"><code class="xref py attribute docutils literal">PurePath.parent</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.basename"><code class="xref py function docutils literal">os.path.basename</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.basename"><code class="xref py function docutils literal">os.path.basename()</code></a></p>
 </td>
 <td><p><a class="reference internal" href="pathlib.html#py:attribute:pathlib.PurePath.name"><code class="xref py attribute docutils literal">PurePath.name</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.splitext"><code class="xref py function docutils literal">os.path.splitext</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.splitext"><code class="xref py function docutils literal">os.path.splitext()</code></a></p>
 </td>
 <td><p><a class="reference internal" href="pathlib.html#py:attribute:pathlib.PurePath.stem"><code class="xref py attribute docutils literal">PurePath.stem</code></a>, <a class="reference internal" href="pathlib.html#py:attribute:pathlib.PurePath.suffix"><code class="xref py attribute docutils literal">PurePath.suffix</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.join"><code class="xref py function docutils literal">os.path.join</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.join"><code class="xref py function docutils literal">os.path.join()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.joinpath"><code class="xref py method docutils literal">PurePath.joinpath</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.isabs"><code class="xref py function docutils literal">os.path.isabs</code></a></p>
-</td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.is_absolute"><code class="xref py method docutils literal">PurePath.is_absolute</code></a></p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.joinpath"><code class="xref py method docutils literal">PurePath.joinpath()</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.relpath"><code class="xref py function docutils literal">os.path.relpath</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.isabs"><code class="xref py function docutils literal">os.path.isabs()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.relative_to"><code class="xref py method docutils literal">PurePath.relative_to</code></a> [1]_</p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.expanduser"><code class="xref py function docutils literal">os.path.expanduser</code></a></p>
-</td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.expanduser"><code class="xref py method docutils literal">Path.expanduser</code></a> [2]_</p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.is_absolute"><code class="xref py method docutils literal">PurePath.is_absolute()</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.realpath"><code class="xref py function docutils literal">os.path.realpath</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.relpath"><code class="xref py function docutils literal">os.path.relpath()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.resolve"><code class="xref py method docutils literal">Path.resolve</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.abspath"><code class="xref py function docutils literal">os.path.abspath</code></a></p>
-</td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.absolute"><code class="xref py method docutils literal">Path.absolute</code></a> [3]_</p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.PurePath.relative_to"><code class="xref py method docutils literal">PurePath.relative_to()</code></a> [1]_</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">os.path.exists</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.expanduser"><code class="xref py function docutils literal">os.path.expanduser()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.exists"><code class="xref py method docutils literal">Path.exists</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.isfile"><code class="xref py function docutils literal">os.path.isfile</code></a></p>
-</td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_file"><code class="xref py method docutils literal">Path.is_file</code></a></p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.expanduser"><code class="xref py method docutils literal">Path.expanduser()</code></a> [2]_</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.isdir"><code class="xref py function docutils literal">os.path.isdir</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.realpath"><code class="xref py function docutils literal">os.path.realpath()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_dir"><code class="xref py method docutils literal">Path.is_dir</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.islink"><code class="xref py function docutils literal">os.path.islink</code></a></p>
-</td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_symlink"><code class="xref py method docutils literal">Path.is_symlink</code></a></p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.resolve"><code class="xref py method docutils literal">Path.resolve()</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.isjunction"><code class="xref py function docutils literal">os.path.isjunction</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.abspath"><code class="xref py function docutils literal">os.path.abspath()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_junction"><code class="xref py method docutils literal">Path.is_junction</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.ismount"><code class="xref py function docutils literal">os.path.ismount</code></a></p>
-</td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_mount"><code class="xref py method docutils literal">Path.is_mount</code></a></p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.absolute"><code class="xref py method docutils literal">Path.absolute()</code></a> [3]_</p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.path.html#py:function:os.path.samefile"><code class="xref py function docutils literal">os.path.samefile</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">os.path.exists()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.samefile"><code class="xref py method docutils literal">Path.samefile</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.getcwd"><code class="xref py function docutils literal">os.getcwd</code></a></p>
-</td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.cwd"><code class="xref py method docutils literal">Path.cwd</code></a></p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.exists"><code class="xref py method docutils literal">Path.exists()</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.isfile"><code class="xref py function docutils literal">os.path.isfile()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat</code></a></p>
-</td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.lstat"><code class="xref py method docutils literal">Path.lstat</code></a></p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_file"><code class="xref py method docutils literal">Path.is_file()</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.listdir"><code class="xref py function docutils literal">os.listdir</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.isdir"><code class="xref py function docutils literal">os.path.isdir()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.iterdir"><code class="xref py method docutils literal">Path.iterdir</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.walk"><code class="xref py function docutils literal">os.walk</code></a></p>
-</td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk</code></a> [4]_</p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_dir"><code class="xref py method docutils literal">Path.is_dir()</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.mkdir"><code class="xref py function docutils literal">os.mkdir</code></a>, <a class="reference internal" href="os.html#py:function:os.makedirs"><code class="xref py function docutils literal">os.makedirs</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.islink"><code class="xref py function docutils literal">os.path.islink()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.mkdir"><code class="xref py method docutils literal">Path.mkdir</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.link"><code class="xref py function docutils literal">os.link</code></a></p>
-</td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.hardlink_to"><code class="xref py method docutils literal">Path.hardlink_to</code></a></p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_symlink"><code class="xref py method docutils literal">Path.is_symlink()</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.symlink"><code class="xref py function docutils literal">os.symlink</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.isjunction"><code class="xref py function docutils literal">os.path.isjunction()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.symlink_to"><code class="xref py method docutils literal">Path.symlink_to</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.readlink"><code class="xref py function docutils literal">os.readlink</code></a></p>
-</td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.readlink"><code class="xref py method docutils literal">Path.readlink</code></a></p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_junction"><code class="xref py method docutils literal">Path.is_junction()</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.ismount"><code class="xref py function docutils literal">os.path.ismount()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.rename"><code class="xref py method docutils literal">Path.rename</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.replace"><code class="xref py function docutils literal">os.replace</code></a></p>
-</td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.replace"><code class="xref py method docutils literal">Path.replace</code></a></p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.is_mount"><code class="xref py method docutils literal">Path.is_mount()</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.remove"><code class="xref py function docutils literal">os.remove</code></a>, <a class="reference internal" href="os.html#py:function:os.unlink"><code class="xref py function docutils literal">os.unlink</code></a></p>
+<td><p><a class="reference internal" href="os.path.html#py:function:os.path.samefile"><code class="xref py function docutils literal">os.path.samefile()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.unlink"><code class="xref py method docutils literal">Path.unlink</code></a></p>
-</td>
-</tr>
-<tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.rmdir"><code class="xref py function docutils literal">os.rmdir</code></a></p>
-</td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.rmdir"><code class="xref py method docutils literal">Path.rmdir</code></a></p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.samefile"><code class="xref py method docutils literal">Path.samefile()</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod</code></a></p>
+<td><p><a class="reference internal" href="os.html#py:function:os.getcwd"><code class="xref py function docutils literal">os.getcwd()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.chmod"><code class="xref py method docutils literal">Path.chmod</code></a></p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.cwd"><code class="xref py method docutils literal">Path.cwd()</code></a></p>
 </td>
 </tr>
 <tr>
-<td><p><a class="reference internal" href="os.html#py:function:os.lchmod"><code class="xref py function docutils literal">os.lchmod</code></a></p>
+<td><p><a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a></p>
 </td>
-<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.lchmod"><code class="xref py method docutils literal">Path.lchmod</code></a></p>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.stat"><code class="xref py method docutils literal">Path.stat()</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat()</code></a></p>
+</td>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.lstat"><code class="xref py method docutils literal">Path.lstat()</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="os.html#py:function:os.listdir"><code class="xref py function docutils literal">os.listdir()</code></a></p>
+</td>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.iterdir"><code class="xref py method docutils literal">Path.iterdir()</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="os.html#py:function:os.walk"><code class="xref py function docutils literal">os.walk()</code></a></p>
+</td>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.walk"><code class="xref py method docutils literal">Path.walk()</code></a> [4]_</p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="os.html#py:function:os.mkdir"><code class="xref py function docutils literal">os.mkdir()</code></a>, <a class="reference internal" href="os.html#py:function:os.makedirs"><code class="xref py function docutils literal">os.makedirs()</code></a></p>
+</td>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.mkdir"><code class="xref py method docutils literal">Path.mkdir()</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="os.html#py:function:os.link"><code class="xref py function docutils literal">os.link()</code></a></p>
+</td>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.hardlink_to"><code class="xref py method docutils literal">Path.hardlink_to()</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="os.html#py:function:os.symlink"><code class="xref py function docutils literal">os.symlink()</code></a></p>
+</td>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.symlink_to"><code class="xref py method docutils literal">Path.symlink_to()</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="os.html#py:function:os.readlink"><code class="xref py function docutils literal">os.readlink()</code></a></p>
+</td>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.readlink"><code class="xref py method docutils literal">Path.readlink()</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="os.html#py:function:os.rename"><code class="xref py function docutils literal">os.rename()</code></a></p>
+</td>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.rename"><code class="xref py method docutils literal">Path.rename()</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="os.html#py:function:os.replace"><code class="xref py function docutils literal">os.replace()</code></a></p>
+</td>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.replace"><code class="xref py method docutils literal">Path.replace()</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="os.html#py:function:os.remove"><code class="xref py function docutils literal">os.remove()</code></a>, <a class="reference internal" href="os.html#py:function:os.unlink"><code class="xref py function docutils literal">os.unlink()</code></a></p>
+</td>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.unlink"><code class="xref py method docutils literal">Path.unlink()</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="os.html#py:function:os.rmdir"><code class="xref py function docutils literal">os.rmdir()</code></a></p>
+</td>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.rmdir"><code class="xref py method docutils literal">Path.rmdir()</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="os.html#py:function:os.chmod"><code class="xref py function docutils literal">os.chmod()</code></a></p>
+</td>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.chmod"><code class="xref py method docutils literal">Path.chmod()</code></a></p>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="os.html#py:function:os.lchmod"><code class="xref py function docutils literal">os.lchmod()</code></a></p>
+</td>
+<td><p><a class="reference internal" href="pathlib.html#py:method:pathlib.Path.lchmod"><code class="xref py method docutils literal">Path.lchmod()</code></a></p>
 </td>
 </tr>
 </tbody>

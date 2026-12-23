@@ -468,7 +468,7 @@
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>Policies are deprecated and will be removed in Python 3.16.
-Users are encouraged to use the <a class="reference internal" href="asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">asyncio.run</code></a> function
+Users are encouraged to use the <a class="reference internal" href="asyncio-runner.html#py:function:asyncio.run"><code class="xref py function docutils literal">asyncio.run()</code></a> function
 or the <a class="reference internal" href="asyncio-runner.html#py:class:asyncio.Runner"><code class="xref py class docutils literal">asyncio.Runner</code></a> with <em>loop_factory</em> to use
 the desired loop implementation.</p>
 </div>
@@ -485,7 +485,7 @@ gets and sets a separate event loop per <em>context</em>.
 This is per-thread by default,
 though custom policies could define <em>context</em> differently.</p>
 <p>Custom event loop policies can control the behavior of
-<a class="reference internal" href="asyncio-eventloop.html#py:function:asyncio.get_event_loop"><code class="xref py function docutils literal">get_event_loop</code></a>, <a class="reference internal" href="asyncio-eventloop.html#py:function:asyncio.set_event_loop"><code class="xref py function docutils literal">set_event_loop</code></a>, and <a class="reference internal" href="asyncio-eventloop.html#py:function:asyncio.new_event_loop"><code class="xref py function docutils literal">new_event_loop</code></a>.</p>
+<a class="reference internal" href="asyncio-eventloop.html#py:function:asyncio.get_event_loop"><code class="xref py function docutils literal">get_event_loop()</code></a>, <a class="reference internal" href="asyncio-eventloop.html#py:function:asyncio.set_event_loop"><code class="xref py function docutils literal">set_event_loop()</code></a>, and <a class="reference internal" href="asyncio-eventloop.html#py:function:asyncio.new_event_loop"><code class="xref py function docutils literal">new_event_loop()</code></a>.</p>
 <p>Policy objects should implement the APIs defined
 in the <a class="reference internal" href="asyncio-policy.html#py:class:asyncio.AbstractEventLoopPolicy"><code class="xref py class docutils literal">AbstractEventLoopPolicy</code></a> abstract base class.</p>
 <a id="asyncio-policy-get-set"></a>
@@ -497,7 +497,7 @@ for the current process:</p>
   <dd><p>Return the current process-wide policy.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.14:</span></p>
-<p>The <a class="reference internal" href="asyncio-policy.html#py:function:asyncio.get_event_loop_policy"><code class="xref py function docutils literal">get_event_loop_policy</code></a> function is deprecated and
+<p>The <a class="reference internal" href="asyncio-policy.html#py:function:asyncio.get_event_loop_policy"><code class="xref py function docutils literal">get_event_loop_policy()</code></a> function is deprecated and
 will be removed in Python 3.16.</p>
 </div>
 </dd>
@@ -508,7 +508,7 @@ will be removed in Python 3.16.</p>
 <p>If <em>policy</em> is set to <code>None</code>, the default policy is restored.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.14:</span></p>
-<p>The <a class="reference internal" href="asyncio-policy.html#py:function:asyncio.set_event_loop_policy"><code class="xref py function docutils literal">set_event_loop_policy</code></a> function is deprecated and
+<p>The <a class="reference internal" href="asyncio-policy.html#py:function:asyncio.set_event_loop_policy"><code class="xref py function docutils literal">set_event_loop_policy()</code></a> function is deprecated and
 will be removed in Python 3.16.</p>
 </div>
 </dd>
@@ -562,7 +562,7 @@ is configured to use the default policy automatically.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.14:</span></p>
-<p>The <a href="#" class="broken-link"><code class="xref py method docutils literal">get_event_loop</code></a> method of the default asyncio policy now
+<p>The <a href="#" class="broken-link"><code class="xref py method docutils literal">get_event_loop()</code></a> method of the default asyncio policy now
 raises a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a> if there is no set event loop.</p>
 </div>
 <div class="deprecated">
@@ -616,8 +616,7 @@ custom behavior is wanted, e.g.:</p>
 <span class="hl-source hl-python"><span class="hl-comment hl-block hl-documentation hl-python">        This may be None or an instance of EventLoop.</span></span>
 <span class="hl-source hl-python"><span class="hl-comment hl-block hl-documentation hl-python">        <span class="hl-punctuation hl-definition hl-comment hl-end hl-python">&quot;&quot;&quot;</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">super</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_event_loop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Do something with loop ...
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Do something with loop ...</span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">set_event_loop_policy</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">MyEventLoopPolicy</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>

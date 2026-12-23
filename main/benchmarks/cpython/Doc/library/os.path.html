@@ -114,7 +114,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="stat.html">stat — Interpreting stat results</a>
+            <a href="stat.html">stat — Interpreting stat() results</a>
             
           </li>
         
@@ -356,7 +356,7 @@
       
       <nav class="page-relations">
         <a class="prev" href="pathlib.html">&larr; pathlib — Object-oriented filesystem paths</a>
-        <a class="next" href="stat.html">stat — Interpreting stat results &rarr;</a>
+        <a class="next" href="stat.html">stat — Interpreting stat() results &rarr;</a>
       </nav>
       
       <h1 id="os-path-common-pathname-manipulations"><code class="xref py module docutils literal">os.path</code> — Common pathname manipulations</h1>
@@ -369,11 +369,11 @@
 <span id="index-0"></span>
 <hr />
 <p>This module implements some useful functions on pathnames. To read or write
-files see <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>, and for accessing the filesystem see the <a class="reference internal" href="os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a>
+files see <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>, and for accessing the filesystem see the <a class="reference internal" href="os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a>
 module. The path parameters can be passed as strings, or bytes, or any object
 implementing the <a class="reference internal" href="os.html#py:class:os.PathLike"><code class="xref py class docutils literal">os.PathLike</code></a> protocol.</p>
 <p>Unlike a Unix shell, Python does not do any <em>automatic</em> path expansions.
-Functions such as <a class="reference internal" href="os.path.html#py:function:os.path.expanduser"><code class="xref py function docutils literal">expanduser</code></a> and <a class="reference internal" href="os.path.html#py:function:os.path.expandvars"><code class="xref py function docutils literal">expandvars</code></a> can be invoked
+Functions such as <a class="reference internal" href="os.path.html#py:function:os.path.expanduser"><code class="xref py function docutils literal">expanduser()</code></a> and <a class="reference internal" href="os.path.html#py:function:os.path.expandvars"><code class="xref py function docutils literal">expandvars()</code></a> can be invoked
 explicitly when an application desires shell-like path expansion.  (See also
 the <a class="reference internal" href="glob.html#py:module:glob" title="glob: Unix shell style pathname pattern expansion."><code class="xref py module docutils literal">glob</code></a> module.)</p>
 <div class="admonition seealso">
@@ -404,15 +404,15 @@ same interface:</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.8:</span></p>
-<p><a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">exists</code></a>, <a class="reference internal" href="os.path.html#py:function:os.path.lexists"><code class="xref py function docutils literal">lexists</code></a>, <a class="reference internal" href="os.path.html#py:function:os.path.isdir"><code class="xref py function docutils literal">isdir</code></a>, <a class="reference internal" href="os.path.html#py:function:os.path.isfile"><code class="xref py function docutils literal">isfile</code></a>,
-<a class="reference internal" href="os.path.html#py:function:os.path.islink"><code class="xref py function docutils literal">islink</code></a>, and <a class="reference internal" href="os.path.html#py:function:os.path.ismount"><code class="xref py function docutils literal">ismount</code></a> now return <code>False</code> instead of
+<p><a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">exists()</code></a>, <a class="reference internal" href="os.path.html#py:function:os.path.lexists"><code class="xref py function docutils literal">lexists()</code></a>, <a class="reference internal" href="os.path.html#py:function:os.path.isdir"><code class="xref py function docutils literal">isdir()</code></a>, <a class="reference internal" href="os.path.html#py:function:os.path.isfile"><code class="xref py function docutils literal">isfile()</code></a>,
+<a class="reference internal" href="os.path.html#py:function:os.path.islink"><code class="xref py function docutils literal">islink()</code></a>, and <a class="reference internal" href="os.path.html#py:function:os.path.ismount"><code class="xref py function docutils literal">ismount()</code></a> now return <code>False</code> instead of
 raising an exception for paths that contain characters or bytes
 unrepresentable at the OS level.</p>
 </div>
 <dl class="py function">
   <dt id="py:function:os.path.abspath"><code class="sig-name">abspath(path)</code></dt>
   <dd><p>Return a normalized absolutized version of the pathname <em>path</em>. On most
-platforms, this is equivalent to calling the function <a class="reference internal" href="os.path.html#py:function:os.path.normpath"><code class="xref py function docutils literal">normpath</code></a> as
+platforms, this is equivalent to calling the function <a class="reference internal" href="os.path.html#py:function:os.path.normpath"><code class="xref py function docutils literal">normpath()</code></a> as
 follows: <code>normpath(join(os.getcwd(), path))</code>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -423,10 +423,10 @@ follows: <code>normpath(join(os.getcwd(), path))</code>.</p>
 <dl class="py function">
   <dt id="py:function:os.path.basename"><code class="sig-name">basename(path, /)</code></dt>
   <dd><p>Return the base name of pathname <em>path</em>.  This is the second element of the
-pair returned by passing <em>path</em> to the function <a class="reference internal" href="os.path.html#py:function:os.path.split"><code class="xref py function docutils literal">split</code></a>.  Note that
+pair returned by passing <em>path</em> to the function <a class="reference internal" href="os.path.html#py:function:os.path.split"><code class="xref py function docutils literal">split()</code></a>.  Note that
 the result of this function is different
 from the Unix <strong class="program">basename</strong> program; where <strong class="program">basename</strong> for
-<code>'/foo/bar/'</code> returns <code>'bar'</code>, the <a class="reference internal" href="os.path.html#py:function:os.path.basename"><code class="xref py function docutils literal">basename</code></a> function returns an
+<code>'/foo/bar/'</code> returns <code>'bar'</code>, the <a class="reference internal" href="os.path.html#py:function:os.path.basename"><code class="xref py function docutils literal">basename()</code></a> function returns an
 empty string (<code>''</code>).</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -439,7 +439,7 @@ empty string (<code>''</code>).</p>
   <dd><p>Return the longest common sub-path of each pathname in the iterable
 <em>paths</em>.  Raise <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> if <em>paths</em> contain both absolute
 and relative pathnames, if <em>paths</em> are on different drives, or
-if <em>paths</em> is empty.  Unlike <a class="reference internal" href="os.path.html#py:function:os.path.commonprefix"><code class="xref py function docutils literal">commonprefix</code></a>, this returns a
+if <em>paths</em> is empty.  Unlike <a class="reference internal" href="os.path.html#py:function:os.path.commonprefix"><code class="xref py function docutils literal">commonprefix()</code></a>, this returns a
 valid path.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
@@ -463,7 +463,7 @@ prefix of all paths in  <em>list</em>.  If <em>list</em> is empty, return the em
   <p class="admonition-title">Note</p>
 <p>This function may return invalid paths because it works a
 character at a time.  To obtain a valid path, see
-<a class="reference internal" href="os.path.html#py:function:os.path.commonpath"><code class="xref py function docutils literal">commonpath</code></a>.</p>
+<a class="reference internal" href="os.path.html#py:function:os.path.commonpath"><code class="xref py function docutils literal">commonpath()</code></a>.</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">os</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">path</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">commonprefix</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/usr/lib<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-sequence hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/usr/local/lib<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">/usr/l<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span></span>
@@ -480,7 +480,7 @@ character at a time.  To obtain a valid path, see
 <dl class="py function">
   <dt id="py:function:os.path.dirname"><code class="sig-name">dirname(path, /)</code></dt>
   <dd><p>Return the directory name of pathname <em>path</em>.  This is the first element of
-the pair returned by passing <em>path</em> to the function <a class="reference internal" href="os.path.html#py:function:os.path.split"><code class="xref py function docutils literal">split</code></a>.</p>
+the pair returned by passing <em>path</em> to the function <a class="reference internal" href="os.path.html#py:function:os.path.split"><code class="xref py function docutils literal">split()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p>Accepts a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
@@ -492,7 +492,7 @@ the pair returned by passing <em>path</em> to the function <a class="reference i
   <dd><p>Return <code>True</code> if <em>path</em> refers to an existing path or an open
 file descriptor.  Returns <code>False</code> for broken symbolic links.  On
 some platforms, this function may return <code>False</code> if permission is
-not granted to execute <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat</code></a> on the requested file, even
+not granted to execute <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a> on the requested file, even
 if the <em>path</em> physically exists.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
@@ -508,8 +508,8 @@ open file descriptor, <code>False</code> otherwise.</p>
 <dl class="py function">
   <dt id="py:function:os.path.lexists"><code class="sig-name">lexists(path)</code></dt>
   <dd><p>Return <code>True</code> if <em>path</em> refers to an existing path, including
-broken symbolic links.   Equivalent to <a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">exists</code></a> on platforms lacking
-<a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat</code></a>.</p>
+broken symbolic links.   Equivalent to <a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">exists()</code></a> on platforms lacking
+<a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p>Accepts a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
@@ -617,7 +617,7 @@ drive letter, colon, and (back)slash together.</p>
 <dl class="py function">
   <dt id="py:function:os.path.isfile"><code class="sig-name">isfile(path)</code></dt>
   <dd><p>Return <code>True</code> if <em>path</em> is an <a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">existing</code></a> regular file.
-This follows symbolic links, so both <a class="reference internal" href="os.path.html#py:function:os.path.islink"><code class="xref py function docutils literal">islink</code></a> and <a class="reference internal" href="os.path.html#py:function:os.path.isfile"><code class="xref py function docutils literal">isfile</code></a> can
+This follows symbolic links, so both <a class="reference internal" href="os.path.html#py:function:os.path.islink"><code class="xref py function docutils literal">islink()</code></a> and <a class="reference internal" href="os.path.html#py:function:os.path.isfile"><code class="xref py function docutils literal">isfile()</code></a> can
 be true for the same path.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -628,7 +628,7 @@ be true for the same path.</p>
 <dl class="py function">
   <dt id="py:function:os.path.isdir"><code class="sig-name">isdir(path, /)</code></dt>
   <dd><p>Return <code>True</code> if <em>path</em> is an <a class="reference internal" href="os.path.html#py:function:os.path.exists"><code class="xref py function docutils literal">existing</code></a> directory.  This
-follows symbolic links, so both <a class="reference internal" href="os.path.html#py:function:os.path.islink"><code class="xref py function docutils literal">islink</code></a> and <a class="reference internal" href="os.path.html#py:function:os.path.isdir"><code class="xref py function docutils literal">isdir</code></a> can be true
+follows symbolic links, so both <a class="reference internal" href="os.path.html#py:function:os.path.islink"><code class="xref py function docutils literal">islink()</code></a> and <a class="reference internal" href="os.path.html#py:function:os.path.isdir"><code class="xref py function docutils literal">isdir()</code></a> can be true
 for the same path.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
@@ -761,7 +761,7 @@ On other operating systems, return the path unchanged.</p>
 references so that <code>A//B</code>, <code>A/B/</code>, <code>A/./B</code> and <code>A/foo/../B</code> all
 become <code>A/B</code>.  This string manipulation may change the meaning of a path
 that contains symbolic links.  On Windows, it converts forward slashes to
-backward slashes. To normalize case, use <a class="reference internal" href="os.path.html#py:function:os.path.normcase"><code class="xref py function docutils literal">normcase</code></a>.</p>
+backward slashes. To normalize case, use <a class="reference internal" href="os.path.html#py:function:os.path.normcase"><code class="xref py function docutils literal">normcase()</code></a>.</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>On POSIX systems, in accordance with <a href="https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html#tag_04_13">IEEE Std 1003.1 2013 Edition; 4.13
@@ -828,7 +828,7 @@ was added.</p>
 </dl>
 <dl class="py data">
   <dt id="py:data:os.path.ALLOW_MISSING"><code class="sig-name">ALLOW_MISSING</code></dt>
-  <dd><p>Special value used for the <em>strict</em> argument in <a class="reference internal" href="os.path.html#py:function:os.path.realpath"><code class="xref py function docutils literal">realpath</code></a>.</p>
+  <dd><p>Special value used for the <em>strict</em> argument in <a class="reference internal" href="os.path.html#py:function:os.path.realpath"><code class="xref py function docutils literal">realpath()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.14:</span></p>
 </div>
@@ -852,7 +852,7 @@ are on different drives.</p>
   <dt id="py:function:os.path.samefile"><code class="sig-name">samefile(path1, path2, /)</code></dt>
   <dd><p>Return <code>True</code> if both pathname arguments refer to the same file or directory.
 This is determined by the device number and i-node number and raises an
-exception if an <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat</code></a> call on either pathname fails.</p>
+exception if an <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a> call on either pathname fails.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
 <p>Added Windows support.</p>
@@ -883,9 +883,9 @@ exception if an <a class="reference internal" href="os.html#py:function:os.stat"
 <dl class="py function">
   <dt id="py:function:os.path.samestat"><code class="sig-name">samestat(stat1, stat2, /)</code></dt>
   <dd><p>Return <code>True</code> if the stat tuples <em>stat1</em> and <em>stat2</em> refer to the same file.
-These structures may have been returned by <a class="reference internal" href="os.html#py:function:os.fstat"><code class="xref py function docutils literal">os.fstat</code></a>,
-<a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat</code></a>, or <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat</code></a>.  This function implements the
-underlying comparison used by <a class="reference internal" href="os.path.html#py:function:os.path.samefile"><code class="xref py function docutils literal">samefile</code></a> and <a class="reference internal" href="os.path.html#py:function:os.path.sameopenfile"><code class="xref py function docutils literal">sameopenfile</code></a>.</p>
+These structures may have been returned by <a class="reference internal" href="os.html#py:function:os.fstat"><code class="xref py function docutils literal">os.fstat()</code></a>,
+<a class="reference internal" href="os.html#py:function:os.lstat"><code class="xref py function docutils literal">os.lstat()</code></a>, or <a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a>.  This function implements the
+underlying comparison used by <a class="reference internal" href="os.path.html#py:function:os.path.samefile"><code class="xref py function docutils literal">samefile()</code></a> and <a class="reference internal" href="os.path.html#py:function:os.path.sameopenfile"><code class="xref py function docutils literal">sameopenfile()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>Added Windows support.</p>
@@ -901,8 +901,8 @@ will be empty.  If there is no slash in <em>path</em>, <em>head</em> will be emp
 <em>path</em> is empty, both <em>head</em> and <em>tail</em> are empty.  Trailing slashes are
 stripped from <em>head</em> unless it is the root (one or more slashes only).  In
 all cases, <code>join(head, tail)</code> returns a path to the same location as <em>path</em>
-(but the strings may differ).  Also see the functions <a class="reference internal" href="os.path.html#py:function:os.path.dirname"><code class="xref py function docutils literal">dirname</code></a> and
-<a class="reference internal" href="os.path.html#py:function:os.path.basename"><code class="xref py function docutils literal">basename</code></a>.</p>
+(but the strings may differ).  Also see the functions <a class="reference internal" href="os.path.html#py:function:os.path.dirname"><code class="xref py function docutils literal">dirname()</code></a> and
+<a class="reference internal" href="os.path.html#py:function:os.path.basename"><code class="xref py function docutils literal">basename()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
 <p>Accepts a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
@@ -1002,7 +1002,7 @@ imposed by the file system).</p>
       
       <nav class="page-relations">
         <a class="prev" href="pathlib.html">&larr; pathlib — Object-oriented filesystem paths</a>
-        <a class="next" href="stat.html">stat — Interpreting stat results &rarr;</a>
+        <a class="next" href="stat.html">stat — Interpreting stat() results &rarr;</a>
       </nav>
       
     </main>

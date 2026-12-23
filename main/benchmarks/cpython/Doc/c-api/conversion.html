@@ -282,8 +282,8 @@
 :manpage:`vsnprintf(3)`.</p>
 </dd>
 </dl>
-<p><a class="reference internal" href="conversion.html#c:function:PyOS_snprintf"><code class="xref c function docutils literal">PyOS_snprintf</code></a> and <a class="reference internal" href="conversion.html#c:function:PyOS_vsnprintf"><code class="xref c function docutils literal">PyOS_vsnprintf</code></a> wrap the Standard C library
-functions <a href="#" class="broken-link"><code class="xref c function docutils literal">snprintf</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">vsnprintf</code></a>. Their purpose is to
+<p><a class="reference internal" href="conversion.html#c:function:PyOS_snprintf"><code class="xref c function docutils literal">PyOS_snprintf()</code></a> and <a class="reference internal" href="conversion.html#c:function:PyOS_vsnprintf"><code class="xref c function docutils literal">PyOS_vsnprintf()</code></a> wrap the Standard C library
+functions <a href="#" class="broken-link"><code class="xref c function docutils literal">snprintf()</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">vsnprintf()</code></a>. Their purpose is to
 guarantee consistent behavior in corner cases, which the Standard C functions do
 not.</p>
 <p>The wrappers ensure that <code>str[size-1]</code> is always <code>'\0'</code> upon return. They
@@ -332,7 +332,7 @@ is returned.</p>
   <dd><p>Convert the initial part of the string in <code>str</code> to an :c:expr:`long` value
 according to the given <code>base</code>, which must be between <code>2</code> and <code>36</code>
 inclusive, or be the special value <code>0</code>.</p>
-<p>Same as <a class="reference internal" href="conversion.html#c:function:PyOS_strtoul"><code class="xref c function docutils literal">PyOS_strtoul</code></a>, but return a :c:expr:`long` value instead
+<p>Same as <a class="reference internal" href="conversion.html#c:function:PyOS_strtoul"><code class="xref c function docutils literal">PyOS_strtoul()</code></a>, but return a :c:expr:`long` value instead
 and <a href="#" class="broken-link"><code class="xref c macro docutils literal">LONG_MAX</code></a> on overflows.</p>
 <p>See also the Unix man page :manpage:`strtol(3)`.</p>
 <div class="versionadded">
@@ -344,7 +344,7 @@ and <a href="#" class="broken-link"><code class="xref c macro docutils literal">
   <dt id="c:function:PyOS_string_to_double"><code class="sig-name">double PyOS_string_to_double(const char *s, char **endptr, PyObject *overflow_exception)</code></dt>
   <dd><p>Convert a string <code>s</code> to a :c:expr:`double`, raising a Python
 exception on failure.  The set of accepted strings corresponds to
-the set of strings accepted by Python’s <a href="#" class="broken-link"><code class="xref py function docutils literal">float</code></a> constructor,
+the set of strings accepted by Python’s <a href="#" class="broken-link"><code class="xref py function docutils literal">float()</code></a> constructor,
 except that <code>s</code> must not have leading or trailing whitespace.
 The conversion is independent of the current locale.</p>
 <p>If <code>endptr</code> is <code>NULL</code>, convert the whole string.  Raise
@@ -378,7 +378,7 @@ return <code>-1.0</code>.</p>
 <p><em>format_code</em> must be one of <code>'e'</code>, <code>'E'</code>, <code>'f'</code>, <code>'F'</code>,
 <code>'g'</code>, <code>'G'</code> or <code>'r'</code>.  For <code>'r'</code>, the supplied <em>precision</em>
 must be 0 and is ignored.  The <code>'r'</code> format code specifies the
-standard <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> format.</p>
+standard <a class="reference internal" href="../library/functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> format.</p>
 <p><em>flags</em> can be zero or more of the following values or-ed together:</p>
 <dl class="c macro">
   <dt id="c:macro:Py_DTSF_SIGN"><code class="sig-name">Py_DTSF_SIGN</code></dt>
@@ -394,7 +394,7 @@ character, even if <em>val</em> is non-negative.</p>
 <dl class="c macro">
   <dt id="c:macro:Py_DTSF_ALT"><code class="sig-name">Py_DTSF_ALT</code></dt>
   <dd><p>Apply “alternate” formatting rules.
-See the documentation for the <a class="reference internal" href="conversion.html#c:function:PyOS_snprintf"><code class="xref c function docutils literal">PyOS_snprintf</code></a> <code>'#'</code> specifier for
+See the documentation for the <a class="reference internal" href="conversion.html#c:function:PyOS_snprintf"><code class="xref c function docutils literal">PyOS_snprintf()</code></a> <code>'#'</code> specifier for
 details.</p>
 </dd>
 </dl>
@@ -411,7 +411,7 @@ details.</p>
 <em>val</em> is a finite number, an infinite number, or not a number, respectively.</p>
 <p>The return value is a pointer to <em>buffer</em> with the converted string or
 <code>NULL</code> if the conversion failed. The caller is responsible for freeing the
-returned string by calling <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free</code></a>.</p>
+returned string by calling <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.1:</span></p>
 </div>
@@ -421,12 +421,12 @@ returned string by calling <a class="reference internal" href="memory.html#c:fun
   <dt id="c:function:PyOS_mystricmp"><code class="sig-name">int PyOS_mystricmp(const char *str1, const char *str2)</code></dt>
   <dt id="c:function:PyOS_mystrnicmp"><code class="sig-name">int PyOS_mystrnicmp(const char *str1, const char *str2, Py_ssize_t size)</code></dt>
   <dd><p>Case insensitive comparison of strings. These functions work almost
-identically to <code class="xref c function docutils literal">strcmp</code> and <code class="xref c function docutils literal">strncmp</code> (respectively),
+identically to <code class="xref c function docutils literal">strcmp()</code> and <code class="xref c function docutils literal">strncmp()</code> (respectively),
 except that they ignore the case of ASCII characters.</p>
 <p>Return <code>0</code> if the strings are equal, a negative value if <em>str1</em> sorts
 lexicographically before <em>str2</em>, or a positive value if it sorts after.</p>
 <p>In the <em>str1</em> or <em>str2</em> arguments, a NUL byte marks the end of the string.
-For <code class="xref c function docutils literal">PyOS_mystrnicmp</code>, the <em>size</em> argument gives the maximum size
+For <code class="xref c function docutils literal">PyOS_mystrnicmp()</code>, the <em>size</em> argument gives the maximum size
 of the string, as if NUL was present at the index given by <em>size</em>.</p>
 <p>These functions do not use the locale.</p>
 </dd>
@@ -435,10 +435,10 @@ of the string, as if NUL was present at the index given by <em>size</em>.</p>
   <dt id="c:function:PyOS_stricmp"><code class="sig-name">int PyOS_stricmp(const char *str1, const char *str2)</code></dt>
   <dt id="c:function:PyOS_strnicmp"><code class="sig-name">int PyOS_strnicmp(const char *str1, const char *str2, Py_ssize_t  size)</code></dt>
   <dd><p>Case insensitive comparison of strings.</p>
-<p>On Windows, these are aliases of <code class="xref c function docutils literal">stricmp</code> and <code class="xref c function docutils literal">strnicmp</code>,
+<p>On Windows, these are aliases of <code class="xref c function docutils literal">stricmp()</code> and <code class="xref c function docutils literal">strnicmp()</code>,
 respectively.</p>
-<p>On other platforms, they are aliases of <a class="reference internal" href="conversion.html#c:function:PyOS_mystricmp"><code class="xref c function docutils literal">PyOS_mystricmp</code></a> and
-<a class="reference internal" href="conversion.html#c:function:PyOS_mystrnicmp"><code class="xref c function docutils literal">PyOS_mystrnicmp</code></a>, respectively.</p>
+<p>On other platforms, they are aliases of <a class="reference internal" href="conversion.html#c:function:PyOS_mystricmp"><code class="xref c function docutils literal">PyOS_mystricmp()</code></a> and
+<a class="reference internal" href="conversion.html#c:function:PyOS_mystrnicmp"><code class="xref c function docutils literal">PyOS_mystrnicmp()</code></a>, respectively.</p>
 </dd>
 </dl>
 <h1 id="character-classification-and-conversion">Character classification and conversion</h1>

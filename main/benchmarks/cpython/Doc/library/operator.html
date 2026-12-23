@@ -395,9 +395,9 @@ truth tests, identity tests, and boolean operations:</p>
   <dt id="py:function:operator.not_"><code class="sig-name">not_(obj)</code></dt>
   <dt id="py:function:operator.__not__"><code class="sig-name">__not__(obj)</code></dt>
   <dd><p>Return the outcome of :keyword:`not` <em>obj</em>.  (Note that there is no
-<code class="xref py method docutils literal">__not__</code> method for object instances; only the interpreter core defines
-this operation.  The result is affected by the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__bool__"><code class="xref py method docutils literal">__bool__</code></a> and
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__len__"><code class="xref py method docutils literal">__len__</code></a> methods.)</p>
+<code class="xref py method docutils literal">__not__()</code> method for object instances; only the interpreter core defines
+this operation.  The result is affected by the <a class="reference internal" href="../reference/datamodel.html#py:method:object.__bool__"><code class="xref py method docutils literal">__bool__()</code></a> and
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__len__"><code class="xref py method docutils literal">__len__()</code></a> methods.)</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -596,7 +596,7 @@ could have been an instance of a subclass of <code>int</code>.</p>
 <dl class="py function">
   <dt id="py:function:operator.length_hint"><code class="sig-name">length_hint(obj, default=0)</code></dt>
   <dd><p>Return an estimated length for the object <em>obj</em>. First try to return its
-actual length, then an estimate using <a class="reference internal" href="../reference/datamodel.html#py:method:object.__length_hint__"><code class="xref py method docutils literal">object.__length_hint__</code></a>, and
+actual length, then an estimate using <a class="reference internal" href="../reference/datamodel.html#py:method:object.__length_hint__"><code class="xref py method docutils literal">object.__length_hint__()</code></a>, and
 finally return the default value.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -615,7 +615,7 @@ finally return the default value.</p>
 </dl>
 <p>The <a class="reference internal" href="operator.html#py:module:operator" title="operator: Functions corresponding to the standard operators."><code class="xref py module docutils literal">operator</code></a> module also defines tools for generalized attribute and item
 lookups.  These are useful for making fast field extractors as arguments for
-<a class="reference internal" href="functions.html#py:function:map"><code class="xref py function docutils literal">map</code></a>, <a class="reference internal" href="functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">itertools.groupby</code></a>, or other functions that
+<a class="reference internal" href="functions.html#py:function:map"><code class="xref py function docutils literal">map()</code></a>, <a class="reference internal" href="functions.html#py:function:sorted"><code class="xref py function docutils literal">sorted()</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">itertools.groupby()</code></a>, or other functions that
 expect a function argument.</p>
 <dl class="py function">
   <dt id="py:function:operator.attrgetter"><code class="sig-name">attrgetter(attr)</code></dt>
@@ -657,7 +657,7 @@ returns <code>(b.name.first, b.name.last)</code>.</p>
   <dt id="py:function:operator.itemgetter"><code class="sig-name">itemgetter(item)</code></dt>
   <dt><code class="sig-name">itemgetter(*items)</code></dt>
   <dd><p>Return a callable object that fetches <em>item</em> from its operand using the
-operand’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a> method.  If multiple items are specified,
+operand’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__()</code></a> method.  If multiple items are specified,
 returns a tuple of lookup values.  For example:</p>
 <ul>
 <li><p>After <code>f = itemgetter(2)</code>, the call <code>f(r)</code> returns <code>r[2]</code>.</p>
@@ -677,7 +677,7 @@ returns a tuple of lookup values.  For example:</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">        <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">g</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">obj</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">tuple</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">obj</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">item</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span> <span class="hl-meta hl-expression hl-generator hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-generator hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">item</span> <span class="hl-keyword hl-control hl-loop hl-for hl-in hl-python">in</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">items</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">g</span></span></span></pre></div>
-<p>The items can be any type accepted by the operand’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a>
+<p>The items can be any type accepted by the operand’s <a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__()</code></a>
 method.  Dictionaries accept any <a class="reference internal" href="../glossary.html#term-hashable"><span class="xref std std-term">hashable</span></a> value.  Lists, tuples, and
 strings accept an index or a slice:</p>
 <blockquote>
@@ -692,7 +692,7 @@ strings accept an index or a slice:</p>
 &gt;&gt;&gt; itemgetter('rank')(soldier)
 'captain'</pre></div>
 </blockquote>
-<p>Example of using <a class="reference internal" href="operator.html#py:function:operator.itemgetter"><code class="xref py function docutils literal">itemgetter</code></a> to retrieve specific fields from a
+<p>Example of using <a class="reference internal" href="operator.html#py:function:operator.itemgetter"><code class="xref py function docutils literal">itemgetter()</code></a> to retrieve specific fields from a
 tuple record:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>

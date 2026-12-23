@@ -391,8 +391,8 @@ supported for the latter conversion.</p>
 functions are the normal interface to this module, but some applications may be
 interested in the class as well.</p>
 <p>The functions described below provide the primary interface for this module.  If
-the module has not been initialized, they will call <a class="reference internal" href="mimetypes.html#py:function:mimetypes.init"><code class="xref py function docutils literal">init</code></a> if they rely on
-the information <a class="reference internal" href="mimetypes.html#py:function:mimetypes.init"><code class="xref py function docutils literal">init</code></a> sets up.</p>
+the module has not been initialized, they will call <a class="reference internal" href="mimetypes.html#py:function:mimetypes.init"><code class="xref py function docutils literal">init()</code></a> if they rely on
+the information <a class="reference internal" href="mimetypes.html#py:function:mimetypes.init"><code class="xref py function docutils literal">init()</code></a> sets up.</p>
 <dl class="py function">
   <dt id="py:function:mimetypes.guess_type"><code class="sig-name">guess_type(url, strict=True)</code></dt>
   <dd><span id="index-1"></span>
@@ -421,7 +421,7 @@ additional non-standard but commonly used MIME types are also recognized.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.13:</span></p>
 <p>Passing a file path instead of URL is <a class="reference internal" href="../glossary.html#term-soft-deprecated"><span class="xref std std-term">soft deprecated</span></a>.
-Use <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_file_type"><code class="xref py function docutils literal">guess_file_type</code></a> for this.</p>
+Use <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_file_type"><code class="xref py function docutils literal">guess_file_type()</code></a> for this.</p>
 </div>
 </dd>
 </dl>
@@ -429,7 +429,7 @@ Use <a class="reference internal" href="mimetypes.html#py:function:mimetypes.gue
   <dt id="py:function:mimetypes.guess_file_type"><code class="sig-name">guess_file_type(path, *, strict=True)</code></dt>
   <dd><span id="index-2"></span>
 <p>Guess the type of a file based on its path, given by <em>path</em>.
-Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type</code></a> function, but accepts a path instead of URL.
+Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type()</code></a> function, but accepts a path instead of URL.
 Path can be a string, a bytes object or a <a class="reference internal" href="../glossary.html#term-path-like-object"><span class="xref std std-term">path-like object</span></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -442,8 +442,8 @@ Path can be a string, a bytes object or a <a class="reference internal" href="..
 return value is a list of strings giving all possible filename extensions,
 including the leading dot (<code>'.'</code>).  The extensions are not guaranteed to have
 been associated with any particular data stream, but would be mapped to the MIME
-type <em>type</em> by <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type</code></a> and <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_file_type"><code class="xref py function docutils literal">guess_file_type</code></a>.</p>
-<p>The optional <em>strict</em> argument has the same meaning as with the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type</code></a> function.</p>
+type <em>type</em> by <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type()</code></a> and <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_file_type"><code class="xref py function docutils literal">guess_file_type()</code></a>.</p>
+<p>The optional <em>strict</em> argument has the same meaning as with the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type()</code></a> function.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -452,9 +452,9 @@ type <em>type</em> by <a class="reference internal" href="mimetypes.html#py:func
 return value is a string giving a filename extension, including the leading dot
 (<code>'.'</code>).  The extension is not guaranteed to have been associated with any
 particular data stream, but would be mapped to the MIME type <em>type</em> by
-<a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type</code></a> and <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_file_type"><code class="xref py function docutils literal">guess_file_type</code></a>.
+<a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type()</code></a> and <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_file_type"><code class="xref py function docutils literal">guess_file_type()</code></a>.
 If no extension can be guessed for <em>type</em>, <code>None</code> is returned.</p>
-<p>The optional <em>strict</em> argument has the same meaning as with the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type</code></a> function.</p>
+<p>The optional <em>strict</em> argument has the same meaning as with the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type()</code></a> function.</p>
 </dd>
 </dl>
 <p>Some additional functions and data items are available for controlling the
@@ -466,7 +466,7 @@ of file names which should be used to augment the default type map.  If omitted,
 the file names to use are taken from <a class="reference internal" href="mimetypes.html#py:data:mimetypes.knownfiles"><code class="xref py data docutils literal">knownfiles</code></a>; on Windows, the
 current registry settings are loaded.  Each file named in <em>files</em> or
 <a class="reference internal" href="mimetypes.html#py:data:mimetypes.knownfiles"><code class="xref py data docutils literal">knownfiles</code></a> takes precedence over those named before it.  Calling
-<a class="reference internal" href="mimetypes.html#py:function:mimetypes.init"><code class="xref py function docutils literal">init</code></a> repeatedly is allowed.</p>
+<a class="reference internal" href="mimetypes.html#py:function:mimetypes.init"><code class="xref py function docutils literal">init()</code></a> repeatedly is allowed.</p>
 <p>Specifying an empty list for <em>files</em> will prevent the system defaults from
 being applied: only the well-known values will be present from a built-in list.</p>
 <p>If <em>files</em> is <code>None</code> the internal data structure is completely rebuilt to its
@@ -498,7 +498,7 @@ official MIME types, otherwise to the non-standard ones.</p>
 <dl class="py data">
   <dt id="py:data:mimetypes.inited"><code class="sig-name">inited</code></dt>
   <dd><p>Flag indicating whether or not the global data structures have been initialized.
-This is set to <code>True</code> by <a class="reference internal" href="mimetypes.html#py:function:mimetypes.init"><code class="xref py function docutils literal">init</code></a>.</p>
+This is set to <code>True</code> by <a class="reference internal" href="mimetypes.html#py:function:mimetypes.init"><code class="xref py function docutils literal">init()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py data">
@@ -554,8 +554,8 @@ than one MIME-type database; it provides an interface similar to the one of the
   <dd><p>This class represents a MIME-types database.  By default, it provides access to
 the same database as the rest of this module. The initial database is a copy of
 that provided by the module, and may be extended by loading additional
-:file:`mime.types`-style files into the database using the <a class="reference internal" href="mimetypes.html#py:method:mimetypes.MimeTypes.read"><code class="xref py method docutils literal">read</code></a> or
-<a class="reference internal" href="mimetypes.html#py:method:mimetypes.MimeTypes.readfp"><code class="xref py method docutils literal">readfp</code></a> methods.  The mapping dictionaries may also be cleared before
+:file:`mime.types`-style files into the database using the <a class="reference internal" href="mimetypes.html#py:method:mimetypes.MimeTypes.read"><code class="xref py method docutils literal">read()</code></a> or
+<a class="reference internal" href="mimetypes.html#py:method:mimetypes.MimeTypes.readfp"><code class="xref py method docutils literal">readfp()</code></a> methods.  The mapping dictionaries may also be cleared before
 loading additional data if the default data is not desired.</p>
 <p>The optional <em>filenames</em> parameter can be used to cause additional files to be
 loaded “on top” of the default database.</p>
@@ -592,19 +592,19 @@ second one is for the standard types. They are initialized by
 </dl>
 <dl class="py method">
   <dt id="py:method:mimetypes.MimeTypes.guess_extension"><code class="sig-name">MimeTypes.guess_extension(type, strict=True)</code></dt>
-  <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_extension"><code class="xref py function docutils literal">guess_extension</code></a> function, using the tables stored as part
+  <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_extension"><code class="xref py function docutils literal">guess_extension()</code></a> function, using the tables stored as part
 of the object.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:mimetypes.MimeTypes.guess_type"><code class="sig-name">MimeTypes.guess_type(url, strict=True)</code></dt>
-  <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type</code></a> function, using the tables stored as part of
+  <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_type"><code class="xref py function docutils literal">guess_type()</code></a> function, using the tables stored as part of
 the object.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:mimetypes.MimeTypes.guess_file_type"><code class="sig-name">MimeTypes.guess_file_type(path, *, strict=True)</code></dt>
-  <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_file_type"><code class="xref py function docutils literal">guess_file_type</code></a> function, using the tables stored
+  <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_file_type"><code class="xref py function docutils literal">guess_file_type()</code></a> function, using the tables stored
 as part of the object.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.13:</span></p>
@@ -613,13 +613,13 @@ as part of the object.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:mimetypes.MimeTypes.guess_all_extensions"><code class="sig-name">MimeTypes.guess_all_extensions(type, strict=True)</code></dt>
-  <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_all_extensions"><code class="xref py function docutils literal">guess_all_extensions</code></a> function, using the tables stored
+  <dd><p>Similar to the <a class="reference internal" href="mimetypes.html#py:function:mimetypes.guess_all_extensions"><code class="xref py function docutils literal">guess_all_extensions()</code></a> function, using the tables stored
 as part of the object.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:mimetypes.MimeTypes.read"><code class="sig-name">MimeTypes.read(filename, strict=True)</code></dt>
-  <dd><p>Load MIME information from a file named <em>filename</em>.  This uses <a class="reference internal" href="mimetypes.html#py:method:mimetypes.MimeTypes.readfp"><code class="xref py method docutils literal">readfp</code></a> to
+  <dd><p>Load MIME information from a file named <em>filename</em>.  This uses <a class="reference internal" href="mimetypes.html#py:method:mimetypes.MimeTypes.readfp"><code class="xref py method docutils literal">readfp()</code></a> to
 parse the file.</p>
 <p>If <em>strict</em> is <code>True</code>, information will be added to list of standard types,
 else to the list of non-standard types.</p>

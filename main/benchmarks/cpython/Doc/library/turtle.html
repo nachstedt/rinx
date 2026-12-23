@@ -572,7 +572,7 @@ course).</p>
 as functions, available with <code>from turtle import *</code>. The <a href="turtle.html#turtle-tutorial">turtle
 graphics tutorial</a> covers this approach.</p>
 <p>It’s worth noting that many of the turtle commands also have even more terse
-equivalents, such as <code>fd()</code> for <a class="reference internal" href="turtle.html#py:function:turtle.forward"><code class="xref py function docutils literal">forward</code></a>. These are especially
+equivalents, such as <code>fd()</code> for <a class="reference internal" href="turtle.html#py:function:turtle.forward"><code class="xref py function docutils literal">forward()</code></a>. These are especially
 useful when working with learners for whom typing is not a skill.</p>
 <a id="note"></a>
 <blockquote>
@@ -582,8 +582,8 @@ always straightforward, so check this in advance if you’re planning to
 use turtle graphics with a learner.</p>
 </blockquote>
 <h3 id="automatically-begin-and-end-filling">Automatically begin and end filling</h3>
-<p>Starting with Python 3.14, you can use the <a class="reference internal" href="turtle.html#py:function:turtle.fill"><code class="xref py function docutils literal">fill</code></a> <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a>
-instead of <a class="reference internal" href="turtle.html#py:function:turtle.begin_fill"><code class="xref py function docutils literal">begin_fill</code></a> and <a class="reference internal" href="turtle.html#py:function:turtle.end_fill"><code class="xref py function docutils literal">end_fill</code></a> to automatically begin and
+<p>Starting with Python 3.14, you can use the <a class="reference internal" href="turtle.html#py:function:turtle.fill"><code class="xref py function docutils literal">fill()</code></a> <a class="reference internal" href="../glossary.html#term-context-manager"><span class="xref std std-term">context manager</span></a>
+instead of <a class="reference internal" href="turtle.html#py:function:turtle.begin_fill"><code class="xref py function docutils literal">begin_fill()</code></a> and <a class="reference internal" href="turtle.html#py:function:turtle.end_fill"><code class="xref py function docutils literal">end_fill()</code></a> to automatically begin and
 end fill. Here is an example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">fill</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
@@ -675,39 +675,39 @@ omitted here.</p>
 <dd><dl>
 <dt>Move and draw</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.forward"><code class="xref py function docutils literal">forward</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.fd"><code class="xref py function docutils literal">fd</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.backward"><code class="xref py function docutils literal">backward</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.bk"><code class="xref py function docutils literal">bk</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.back"><code class="xref py function docutils literal">back</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.right"><code class="xref py function docutils literal">right</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.rt"><code class="xref py function docutils literal">rt</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.left"><code class="xref py function docutils literal">left</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.lt"><code class="xref py function docutils literal">lt</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.goto"><code class="xref py function docutils literal">goto</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.setpos"><code class="xref py function docutils literal">setpos</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.setposition"><code class="xref py function docutils literal">setposition</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.teleport"><code class="xref py function docutils literal">teleport</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.setx"><code class="xref py function docutils literal">setx</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.sety"><code class="xref py function docutils literal">sety</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.setheading"><code class="xref py function docutils literal">setheading</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.seth"><code class="xref py function docutils literal">seth</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.home"><code class="xref py function docutils literal">home</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.circle"><code class="xref py function docutils literal">circle</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.dot"><code class="xref py function docutils literal">dot</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.stamp"><code class="xref py function docutils literal">stamp</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.clearstamp"><code class="xref py function docutils literal">clearstamp</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.clearstamps"><code class="xref py function docutils literal">clearstamps</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.undo"><code class="xref py function docutils literal">undo</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.speed"><code class="xref py function docutils literal">speed</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.forward"><code class="xref py function docutils literal">forward()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.fd"><code class="xref py function docutils literal">fd()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.backward"><code class="xref py function docutils literal">backward()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.bk"><code class="xref py function docutils literal">bk()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.back"><code class="xref py function docutils literal">back()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.right"><code class="xref py function docutils literal">right()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.rt"><code class="xref py function docutils literal">rt()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.left"><code class="xref py function docutils literal">left()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.lt"><code class="xref py function docutils literal">lt()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.goto"><code class="xref py function docutils literal">goto()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.setpos"><code class="xref py function docutils literal">setpos()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.setposition"><code class="xref py function docutils literal">setposition()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.teleport"><code class="xref py function docutils literal">teleport()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.setx"><code class="xref py function docutils literal">setx()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.sety"><code class="xref py function docutils literal">sety()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.setheading"><code class="xref py function docutils literal">setheading()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.seth"><code class="xref py function docutils literal">seth()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.home"><code class="xref py function docutils literal">home()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.circle"><code class="xref py function docutils literal">circle()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.dot"><code class="xref py function docutils literal">dot()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.stamp"><code class="xref py function docutils literal">stamp()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.clearstamp"><code class="xref py function docutils literal">clearstamp()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.clearstamps"><code class="xref py function docutils literal">clearstamps()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.undo"><code class="xref py function docutils literal">undo()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.speed"><code class="xref py function docutils literal">speed()</code></a></div>
 </div>
 </dd>
 <dt>Tell Turtle’s state</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.position"><code class="xref py function docutils literal">position</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.pos"><code class="xref py function docutils literal">pos</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.towards"><code class="xref py function docutils literal">towards</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.xcor"><code class="xref py function docutils literal">xcor</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.ycor"><code class="xref py function docutils literal">ycor</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.heading"><code class="xref py function docutils literal">heading</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.distance"><code class="xref py function docutils literal">distance</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.position"><code class="xref py function docutils literal">position()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.pos"><code class="xref py function docutils literal">pos()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.towards"><code class="xref py function docutils literal">towards()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.xcor"><code class="xref py function docutils literal">xcor()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.ycor"><code class="xref py function docutils literal">ycor()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.heading"><code class="xref py function docutils literal">heading()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.distance"><code class="xref py function docutils literal">distance()</code></a></div>
 </div>
 </dd>
 <dt>Setting and measurement</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.degrees"><code class="xref py function docutils literal">degrees</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.radians"><code class="xref py function docutils literal">radians</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.degrees"><code class="xref py function docutils literal">degrees()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.radians"><code class="xref py function docutils literal">radians()</code></a></div>
 </div>
 </dd>
 </dl>
@@ -716,33 +716,33 @@ omitted here.</p>
 <dd><dl>
 <dt>Drawing state</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.pendown"><code class="xref py function docutils literal">pendown</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.pd"><code class="xref py function docutils literal">pd</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.down"><code class="xref py function docutils literal">down</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.penup"><code class="xref py function docutils literal">penup</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.pu"><code class="xref py function docutils literal">pu</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.up"><code class="xref py function docutils literal">up</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.pensize"><code class="xref py function docutils literal">pensize</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.width"><code class="xref py function docutils literal">width</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.pen"><code class="xref py function docutils literal">pen</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.isdown"><code class="xref py function docutils literal">isdown</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.pendown"><code class="xref py function docutils literal">pendown()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.pd"><code class="xref py function docutils literal">pd()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.down"><code class="xref py function docutils literal">down()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.penup"><code class="xref py function docutils literal">penup()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.pu"><code class="xref py function docutils literal">pu()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.up"><code class="xref py function docutils literal">up()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.pensize"><code class="xref py function docutils literal">pensize()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.width"><code class="xref py function docutils literal">width()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.pen"><code class="xref py function docutils literal">pen()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.isdown"><code class="xref py function docutils literal">isdown()</code></a></div>
 </div>
 </dd>
 <dt>Color control</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.color"><code class="xref py function docutils literal">color</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.pencolor"><code class="xref py function docutils literal">pencolor</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.fillcolor"><code class="xref py function docutils literal">fillcolor</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.color"><code class="xref py function docutils literal">color()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.pencolor"><code class="xref py function docutils literal">pencolor()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.fillcolor"><code class="xref py function docutils literal">fillcolor()</code></a></div>
 </div>
 </dd>
 <dt>Filling</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.filling"><code class="xref py function docutils literal">filling</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.fill"><code class="xref py function docutils literal">fill</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.begin_fill"><code class="xref py function docutils literal">begin_fill</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.end_fill"><code class="xref py function docutils literal">end_fill</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.filling"><code class="xref py function docutils literal">filling()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.fill"><code class="xref py function docutils literal">fill()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.begin_fill"><code class="xref py function docutils literal">begin_fill()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.end_fill"><code class="xref py function docutils literal">end_fill()</code></a></div>
 </div>
 </dd>
 <dt>More drawing control</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.reset"><code class="xref py function docutils literal">reset</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.clear"><code class="xref py function docutils literal">clear</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.write"><code class="xref py function docutils literal">write</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.reset"><code class="xref py function docutils literal">reset()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.clear"><code class="xref py function docutils literal">clear()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.write"><code class="xref py function docutils literal">write()</code></a></div>
 </div>
 </dd>
 </dl>
@@ -751,43 +751,43 @@ omitted here.</p>
 <dd><dl>
 <dt>Visibility</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.showturtle"><code class="xref py function docutils literal">showturtle</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.st"><code class="xref py function docutils literal">st</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.hideturtle"><code class="xref py function docutils literal">hideturtle</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.ht"><code class="xref py function docutils literal">ht</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.isvisible"><code class="xref py function docutils literal">isvisible</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.showturtle"><code class="xref py function docutils literal">showturtle()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.st"><code class="xref py function docutils literal">st()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.hideturtle"><code class="xref py function docutils literal">hideturtle()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.ht"><code class="xref py function docutils literal">ht()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.isvisible"><code class="xref py function docutils literal">isvisible()</code></a></div>
 </div>
 </dd>
 <dt>Appearance</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.shape"><code class="xref py function docutils literal">shape</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.resizemode"><code class="xref py function docutils literal">resizemode</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.shapesize"><code class="xref py function docutils literal">shapesize</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.turtlesize"><code class="xref py function docutils literal">turtlesize</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.shearfactor"><code class="xref py function docutils literal">shearfactor</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.tiltangle"><code class="xref py function docutils literal">tiltangle</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.tilt"><code class="xref py function docutils literal">tilt</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.shapetransform"><code class="xref py function docutils literal">shapetransform</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.get_shapepoly"><code class="xref py function docutils literal">get_shapepoly</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.shape"><code class="xref py function docutils literal">shape()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.resizemode"><code class="xref py function docutils literal">resizemode()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.shapesize"><code class="xref py function docutils literal">shapesize()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.turtlesize"><code class="xref py function docutils literal">turtlesize()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.shearfactor"><code class="xref py function docutils literal">shearfactor()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.tiltangle"><code class="xref py function docutils literal">tiltangle()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.tilt"><code class="xref py function docutils literal">tilt()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.shapetransform"><code class="xref py function docutils literal">shapetransform()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.get_shapepoly"><code class="xref py function docutils literal">get_shapepoly()</code></a></div>
 </div>
 </dd>
 </dl>
 </dd>
 <dt>Using events</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.onclick"><code class="xref py function docutils literal">onclick</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.onrelease"><code class="xref py function docutils literal">onrelease</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.ondrag"><code class="xref py function docutils literal">ondrag</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.onclick"><code class="xref py function docutils literal">onclick()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.onrelease"><code class="xref py function docutils literal">onrelease()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.ondrag"><code class="xref py function docutils literal">ondrag()</code></a></div>
 </div>
 </dd>
 <dt>Special Turtle methods</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.poly"><code class="xref py function docutils literal">poly</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.begin_poly"><code class="xref py function docutils literal">begin_poly</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.end_poly"><code class="xref py function docutils literal">end_poly</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.get_poly"><code class="xref py function docutils literal">get_poly</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.clone"><code class="xref py function docutils literal">clone</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.getturtle"><code class="xref py function docutils literal">getturtle</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.getpen"><code class="xref py function docutils literal">getpen</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.getscreen"><code class="xref py function docutils literal">getscreen</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.setundobuffer"><code class="xref py function docutils literal">setundobuffer</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.undobufferentries"><code class="xref py function docutils literal">undobufferentries</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.poly"><code class="xref py function docutils literal">poly()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.begin_poly"><code class="xref py function docutils literal">begin_poly()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.end_poly"><code class="xref py function docutils literal">end_poly()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.get_poly"><code class="xref py function docutils literal">get_poly()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.clone"><code class="xref py function docutils literal">clone()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.getturtle"><code class="xref py function docutils literal">getturtle()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.getpen"><code class="xref py function docutils literal">getpen()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.getscreen"><code class="xref py function docutils literal">getscreen()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.setundobuffer"><code class="xref py function docutils literal">setundobuffer()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.undobufferentries"><code class="xref py function docutils literal">undobufferentries()</code></a></div>
 </div>
 </dd>
 </dl>
@@ -795,57 +795,57 @@ omitted here.</p>
 <dl>
 <dt>Window control</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.bgcolor"><code class="xref py function docutils literal">bgcolor</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.bgpic"><code class="xref py function docutils literal">bgpic</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.clearscreen"><code class="xref py function docutils literal">clearscreen</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.resetscreen"><code class="xref py function docutils literal">resetscreen</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.screensize"><code class="xref py function docutils literal">screensize</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.setworldcoordinates"><code class="xref py function docutils literal">setworldcoordinates</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.bgcolor"><code class="xref py function docutils literal">bgcolor()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.bgpic"><code class="xref py function docutils literal">bgpic()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.clearscreen"><code class="xref py function docutils literal">clearscreen()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.resetscreen"><code class="xref py function docutils literal">resetscreen()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.screensize"><code class="xref py function docutils literal">screensize()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.setworldcoordinates"><code class="xref py function docutils literal">setworldcoordinates()</code></a></div>
 </div>
 </dd>
 <dt>Animation control</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.no_animation"><code class="xref py function docutils literal">no_animation</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.delay"><code class="xref py function docutils literal">delay</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.tracer"><code class="xref py function docutils literal">tracer</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.update"><code class="xref py function docutils literal">update</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.no_animation"><code class="xref py function docutils literal">no_animation()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.delay"><code class="xref py function docutils literal">delay()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.tracer"><code class="xref py function docutils literal">tracer()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.update"><code class="xref py function docutils literal">update()</code></a></div>
 </div>
 </dd>
 <dt>Using screen events</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.listen"><code class="xref py function docutils literal">listen</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.onkey"><code class="xref py function docutils literal">onkey</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.onkeyrelease"><code class="xref py function docutils literal">onkeyrelease</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.onkeypress"><code class="xref py function docutils literal">onkeypress</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.onclick"><code class="xref py function docutils literal">onclick</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.onscreenclick"><code class="xref py function docutils literal">onscreenclick</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.ontimer"><code class="xref py function docutils literal">ontimer</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.mainloop"><code class="xref py function docutils literal">mainloop</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.done"><code class="xref py function docutils literal">done</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.listen"><code class="xref py function docutils literal">listen()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.onkey"><code class="xref py function docutils literal">onkey()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.onkeyrelease"><code class="xref py function docutils literal">onkeyrelease()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.onkeypress"><code class="xref py function docutils literal">onkeypress()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.onclick"><code class="xref py function docutils literal">onclick()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.onscreenclick"><code class="xref py function docutils literal">onscreenclick()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.ontimer"><code class="xref py function docutils literal">ontimer()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.mainloop"><code class="xref py function docutils literal">mainloop()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.done"><code class="xref py function docutils literal">done()</code></a></div>
 </div>
 </dd>
 <dt>Settings and special methods</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.mode"><code class="xref py function docutils literal">mode</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.colormode"><code class="xref py function docutils literal">colormode</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.getcanvas"><code class="xref py function docutils literal">getcanvas</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.getshapes"><code class="xref py function docutils literal">getshapes</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.register_shape"><code class="xref py function docutils literal">register_shape</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.addshape"><code class="xref py function docutils literal">addshape</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.turtles"><code class="xref py function docutils literal">turtles</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.window_height"><code class="xref py function docutils literal">window_height</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.window_width"><code class="xref py function docutils literal">window_width</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.mode"><code class="xref py function docutils literal">mode()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.colormode"><code class="xref py function docutils literal">colormode()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.getcanvas"><code class="xref py function docutils literal">getcanvas()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.getshapes"><code class="xref py function docutils literal">getshapes()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.register_shape"><code class="xref py function docutils literal">register_shape()</code></a> | <a class="reference internal" href="turtle.html#py:function:turtle.addshape"><code class="xref py function docutils literal">addshape()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.turtles"><code class="xref py function docutils literal">turtles()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.window_height"><code class="xref py function docutils literal">window_height()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.window_width"><code class="xref py function docutils literal">window_width()</code></a></div>
 </div>
 </dd>
 <dt>Input methods</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.textinput"><code class="xref py function docutils literal">textinput</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.numinput"><code class="xref py function docutils literal">numinput</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.textinput"><code class="xref py function docutils literal">textinput()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.numinput"><code class="xref py function docutils literal">numinput()</code></a></div>
 </div>
 </dd>
 <dt>Methods specific to Screen</dt>
 <dd><div class="line-block">
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.bye"><code class="xref py function docutils literal">bye</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.exitonclick"><code class="xref py function docutils literal">exitonclick</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.save"><code class="xref py function docutils literal">save</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.setup"><code class="xref py function docutils literal">setup</code></a></div>
-<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.title"><code class="xref py function docutils literal">title</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.bye"><code class="xref py function docutils literal">bye()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.exitonclick"><code class="xref py function docutils literal">exitonclick()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.save"><code class="xref py function docutils literal">save()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.setup"><code class="xref py function docutils literal">setup()</code></a></div>
+<div class="line"><a class="reference internal" href="turtle.html#py:function:turtle.title"><code class="xref py function docutils literal">title()</code></a></div>
 </div>
 </dd>
 </dl>
@@ -890,8 +890,8 @@ turtle is headed.  Do not change the turtle’s heading.</p>
   <dt id="py:function:turtle.rt"><code class="sig-name">rt(angle)</code></dt>
   <dd><p>:param angle: a number (integer or float)</p>
 <p>Turn turtle right by <em>angle</em> units.  (Units are by default degrees, but
-can be set via the <a class="reference internal" href="turtle.html#py:function:turtle.degrees"><code class="xref py function docutils literal">degrees</code></a> and <a class="reference internal" href="turtle.html#py:function:turtle.radians"><code class="xref py function docutils literal">radians</code></a> functions.)  Angle
-orientation depends on the turtle mode, see <a class="reference internal" href="turtle.html#py:function:turtle.mode"><code class="xref py function docutils literal">mode</code></a>.</p>
+can be set via the <a class="reference internal" href="turtle.html#py:function:turtle.degrees"><code class="xref py function docutils literal">degrees()</code></a> and <a class="reference internal" href="turtle.html#py:function:turtle.radians"><code class="xref py function docutils literal">radians()</code></a> functions.)  Angle
+orientation depends on the turtle mode, see <a class="reference internal" href="turtle.html#py:function:turtle.mode"><code class="xref py function docutils literal">mode()</code></a>.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.heading()
 22.0
@@ -905,8 +905,8 @@ orientation depends on the turtle mode, see <a class="reference internal" href="
   <dt id="py:function:turtle.lt"><code class="sig-name">lt(angle)</code></dt>
   <dd><p>:param angle: a number (integer or float)</p>
 <p>Turn turtle left by <em>angle</em> units.  (Units are by default degrees, but
-can be set via the <a class="reference internal" href="turtle.html#py:function:turtle.degrees"><code class="xref py function docutils literal">degrees</code></a> and <a class="reference internal" href="turtle.html#py:function:turtle.radians"><code class="xref py function docutils literal">radians</code></a> functions.)  Angle
-orientation depends on the turtle mode, see <a class="reference internal" href="turtle.html#py:function:turtle.mode"><code class="xref py function docutils literal">mode</code></a>.</p>
+can be set via the <a class="reference internal" href="turtle.html#py:function:turtle.degrees"><code class="xref py function docutils literal">degrees()</code></a> and <a class="reference internal" href="turtle.html#py:function:turtle.radians"><code class="xref py function docutils literal">radians()</code></a> functions.)  Angle
+orientation depends on the turtle mode, see <a class="reference internal" href="turtle.html#py:function:turtle.mode"><code class="xref py function docutils literal">mode()</code></a>.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.heading()
 22.0
@@ -922,7 +922,7 @@ orientation depends on the turtle mode, see <a class="reference internal" href="
   <dd><p>:param x: a number or a pair/vector of numbers
 :param y: a number or <code>None</code></p>
 <p>If <em>y</em> is <code>None</code>, <em>x</em> must be a pair of coordinates or a <a class="reference internal" href="turtle.html#py:class:turtle.Vec2D"><code class="xref py class docutils literal">Vec2D</code></a>
-(e.g. as returned by <a class="reference internal" href="turtle.html#py:function:turtle.pos"><code class="xref py function docutils literal">pos</code></a>).</p>
+(e.g. as returned by <a class="reference internal" href="turtle.html#py:function:turtle.pos"><code class="xref py function docutils literal">pos()</code></a>).</p>
 <p>Move turtle to an absolute position.  If the pen is down, draw line.  Do
 not change the turtle’s orientation.</p>
 <div class="highlight hl-code"><pre>
@@ -1045,7 +1045,7 @@ directions in degrees:</p>
 <dl class="py function">
   <dt id="py:function:turtle.home"><code class="sig-name">home()</code></dt>
   <dd><p>Move turtle to the origin – coordinates (0,0) – and set its heading to
-its start-orientation (which depends on the mode, see <a class="reference internal" href="turtle.html#py:function:turtle.mode"><code class="xref py function docutils literal">mode</code></a>).</p>
+its start-orientation (which depends on the mode, see <a class="reference internal" href="turtle.html#py:function:turtle.mode"><code class="xref py function docutils literal">mode()</code></a>).</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.heading()
 90.0
@@ -1126,7 +1126,7 @@ it by calling <code>clearstamp(stamp_id)</code>.</p>
   <dt id="py:function:turtle.clearstamp"><code class="sig-name">clearstamp(stampid)</code></dt>
   <dd><dl>
 <dt>:param stampid: an integer, must be return value of previous</dt>
-<dd><p><a class="reference internal" href="turtle.html#py:function:turtle.stamp"><code class="xref py function docutils literal">stamp</code></a> call</p>
+<dd><p><a class="reference internal" href="turtle.html#py:function:turtle.stamp"><code class="xref py function docutils literal">stamp()</code></a> call</p>
 </dd>
 </dl>
 <p>Delete stamp with given <em>stampid</em>.</p>
@@ -1257,7 +1257,7 @@ orientation which depends on the mode - “standard”/”world” or “logo”
 <dl class="py function">
   <dt id="py:function:turtle.heading"><code class="sig-name">heading()</code></dt>
   <dd><p>Return the turtle’s current heading (value depends on the turtle mode, see
-<a class="reference internal" href="turtle.html#py:function:turtle.mode"><code class="xref py function docutils literal">mode</code></a>).</p>
+<a class="reference internal" href="turtle.html#py:function:turtle.mode"><code class="xref py function docutils literal">mode()</code></a>).</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.home()
 &gt;&gt;&gt; turtle.left(67)
@@ -1376,7 +1376,7 @@ key/value pairs:</p>
 <li><p>“tilt”: number</p>
 </li>
 </ul>
-<p>This dictionary can be used as argument for a subsequent call to <a class="reference internal" href="turtle.html#py:function:turtle.pen"><code class="xref py function docutils literal">pen</code></a>
+<p>This dictionary can be used as argument for a subsequent call to <a class="reference internal" href="turtle.html#py:function:turtle.pen"><code class="xref py function docutils literal">pen()</code></a>
 to restore the former pen-state.  Moreover one or more of these attributes
 can be provided as keyword-arguments.  This can be used to set several pen
 attributes in one statement.</p>
@@ -1429,7 +1429,7 @@ such as <code>"red"</code>, <code>"yellow"</code>, or <code>"#33cc8c"</code>.</p
 <dt><code>pencolor((r, g, b))</code></dt>
 <dd><p>Set pencolor to the RGB color represented by the tuple of <em>r</em>, <em>g</em>, and
 <em>b</em>.  Each of <em>r</em>, <em>g</em>, and <em>b</em> must be in the range 0..colormode, where
-colormode is either 1.0 or 255 (see <a class="reference internal" href="turtle.html#py:function:turtle.colormode"><code class="xref py function docutils literal">colormode</code></a>).</p>
+colormode is either 1.0 or 255 (see <a class="reference internal" href="turtle.html#py:function:turtle.colormode"><code class="xref py function docutils literal">colormode()</code></a>).</p>
 </dd>
 <dt><code>pencolor(r, g, b)</code></dt>
 <dd><p>Set pencolor to the RGB color represented by <em>r</em>, <em>g</em>, and <em>b</em>.  Each of
@@ -1477,7 +1477,7 @@ such as <code>"red"</code>, <code>"yellow"</code>, or <code>"#33cc8c"</code>.</p
 <dt><code>fillcolor((r, g, b))</code></dt>
 <dd><p>Set fillcolor to the RGB color represented by the tuple of <em>r</em>, <em>g</em>, and
 <em>b</em>.  Each of <em>r</em>, <em>g</em>, and <em>b</em> must be in the range 0..colormode, where
-colormode is either 1.0 or 255 (see <a class="reference internal" href="turtle.html#py:function:turtle.colormode"><code class="xref py function docutils literal">colormode</code></a>).</p>
+colormode is either 1.0 or 255 (see <a class="reference internal" href="turtle.html#py:function:turtle.colormode"><code class="xref py function docutils literal">colormode()</code></a>).</p>
 </dd>
 <dt><code>fillcolor(r, g, b)</code></dt>
 <dd><p>Set fillcolor to the RGB color represented by <em>r</em>, <em>g</em>, and <em>b</em>.  Each of
@@ -1511,11 +1511,11 @@ follows:</p>
 <dl>
 <dt><code>color()</code></dt>
 <dd><p>Return the current pencolor and the current fillcolor as a pair of color
-specification strings or tuples as returned by <a class="reference internal" href="turtle.html#py:function:turtle.pencolor"><code class="xref py function docutils literal">pencolor</code></a> and
-<a class="reference internal" href="turtle.html#py:function:turtle.fillcolor"><code class="xref py function docutils literal">fillcolor</code></a>.</p>
+specification strings or tuples as returned by <a class="reference internal" href="turtle.html#py:function:turtle.pencolor"><code class="xref py function docutils literal">pencolor()</code></a> and
+<a class="reference internal" href="turtle.html#py:function:turtle.fillcolor"><code class="xref py function docutils literal">fillcolor()</code></a>.</p>
 </dd>
 <dt><code>color(colorstring)</code>, <code>color((r,g,b))</code>, <code>color(r,g,b)</code></dt>
-<dd><p>Inputs as in <a class="reference internal" href="turtle.html#py:function:turtle.pencolor"><code class="xref py function docutils literal">pencolor</code></a>, set both, fillcolor and pencolor, to the
+<dd><p>Inputs as in <a class="reference internal" href="turtle.html#py:function:turtle.pencolor"><code class="xref py function docutils literal">pencolor()</code></a>, set both, fillcolor and pencolor, to the
 given value.</p>
 </dd>
 <dt><code>color(colorstring1, colorstring2)</code>, <code>color((r1,g1,b1), (r2,g2,b2))</code></dt>
@@ -1534,7 +1534,7 @@ with the newly set colors.</p>
 ((40.0, 80.0, 120.0), (160.0, 200.0, 240.0))</pre></div>
 </dd>
 </dl>
-<p>See also: Screen method <a class="reference internal" href="turtle.html#py:function:turtle.colormode"><code class="xref py function docutils literal">colormode</code></a>.</p>
+<p>See also: Screen method <a class="reference internal" href="turtle.html#py:function:turtle.colormode"><code class="xref py function docutils literal">colormode()</code></a>.</p>
 <h4 id="filling">Filling</h4>
 <dl class="py function">
   <dt id="py:function:turtle.filling"><code class="sig-name">filling()</code></dt>
@@ -1554,8 +1554,8 @@ with the newly set colors.</p>
 &gt;&gt;&gt; turtle.color("black", "red")
 &gt;&gt;&gt; with turtle.fill():
 ...     turtle.circle(80)</pre></div>
-<p>Using <code class="xref py function docutils literal">fill</code> is equivalent to adding the <a class="reference internal" href="turtle.html#py:function:turtle.begin_fill"><code class="xref py function docutils literal">begin_fill</code></a> before the
-fill-block and <a class="reference internal" href="turtle.html#py:function:turtle.end_fill"><code class="xref py function docutils literal">end_fill</code></a> after the fill-block:</p>
+<p>Using <code class="xref py function docutils literal">fill()</code> is equivalent to adding the <a class="reference internal" href="turtle.html#py:function:turtle.begin_fill"><code class="xref py function docutils literal">begin_fill()</code></a> before the
+fill-block and <a class="reference internal" href="turtle.html#py:function:turtle.end_fill"><code class="xref py function docutils literal">end_fill()</code></a> after the fill-block:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.color("black", "red")
 &gt;&gt;&gt; turtle.begin_fill()
@@ -1573,7 +1573,7 @@ fill-block and <a class="reference internal" href="turtle.html#py:function:turtl
 </dl>
 <dl class="py function">
   <dt id="py:function:turtle.end_fill"><code class="sig-name">end_fill()</code></dt>
-  <dd><p>Fill the shape drawn after the last call to <a class="reference internal" href="turtle.html#py:function:turtle.begin_fill"><code class="xref py function docutils literal">begin_fill</code></a>.</p>
+  <dd><p>Fill the shape drawn after the last call to <a class="reference internal" href="turtle.html#py:function:turtle.begin_fill"><code class="xref py function docutils literal">begin_fill()</code></a>.</p>
 <p>Whether or not overlap regions for self-intersecting polygons
 or multiple shapes are filled depends on the operating system graphics,
 type of overlap, and number of overlaps.  For example, the Turtle star
@@ -1665,7 +1665,7 @@ True</pre></div>
 name of current shape.  Shape with <em>name</em> must exist in the TurtleScreen’s
 shape dictionary.  Initially there are the following polygon shapes: “arrow”,
 “turtle”, “circle”, “square”, “triangle”, “classic”.  To learn about how to
-deal with shapes see Screen method <a class="reference internal" href="turtle.html#py:function:turtle.register_shape"><code class="xref py function docutils literal">register_shape</code></a>.</p>
+deal with shapes see Screen method <a class="reference internal" href="turtle.html#py:function:turtle.register_shape"><code class="xref py function docutils literal">register_shape()</code></a>.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.shape()
 'classic'
@@ -1685,12 +1685,12 @@ following effects:</p>
 </li>
 <li><p>“user”: adapts the appearance of the turtle according to the values of
 stretchfactor and outlinewidth (outline), which are set by
-<a class="reference internal" href="turtle.html#py:function:turtle.shapesize"><code class="xref py function docutils literal">shapesize</code></a>.</p>
+<a class="reference internal" href="turtle.html#py:function:turtle.shapesize"><code class="xref py function docutils literal">shapesize()</code></a>.</p>
 </li>
 <li><p>“noresize”: no adaption of the turtle’s appearance takes place.</p>
 </li>
 </ul>
-<p><code>resizemode("user")</code> is called by <a class="reference internal" href="turtle.html#py:function:turtle.shapesize"><code class="xref py function docutils literal">shapesize</code></a> when used with arguments.</p>
+<p><code>resizemode("user")</code> is called by <a class="reference internal" href="turtle.html#py:function:turtle.shapesize"><code class="xref py function docutils literal">shapesize()</code></a> when used with arguments.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.resizemode()
 'noresize'
@@ -1955,7 +1955,7 @@ TurtleScreen methods can then be called for that object.</p>
   <dd><p>:param size: an integer or <code>None</code></p>
 <p>Set or disable undobuffer.  If <em>size</em> is an integer, an empty undobuffer of
 given size is installed.  <em>size</em> gives the maximum number of turtle actions
-that can be undone by the <a class="reference internal" href="turtle.html#py:function:turtle.undo"><code class="xref py function docutils literal">undo</code></a> method/function.  If <em>size</em> is
+that can be undone by the <a class="reference internal" href="turtle.html#py:function:turtle.undo"><code class="xref py function docutils literal">undo()</code></a> method/function.  If <em>size</em> is
 <code>None</code>, the undobuffer is disabled.</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; turtle.setundobuffer(42)</pre></div>
@@ -1978,7 +1978,7 @@ below:</p>
 <li><p>Create an empty Shape object of type “compound”.</p>
 </li>
 <li><p>Add as many components to this object as desired, using the
-<a class="reference internal" href="turtle.html#py:method:turtle.Shape.addcomponent"><code class="xref py method docutils literal">addcomponent</code></a> method.</p>
+<a class="reference internal" href="turtle.html#py:method:turtle.Shape.addcomponent"><code class="xref py method docutils literal">addcomponent()</code></a> method.</p>
 <p>For example:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; s = Shape("compound")
@@ -1995,7 +1995,7 @@ below:</p>
 </ol>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>The <a class="reference internal" href="turtle.html#py:class:turtle.Shape"><code class="xref py class docutils literal">Shape</code></a> class is used internally by the <a class="reference internal" href="turtle.html#py:function:turtle.register_shape"><code class="xref py function docutils literal">register_shape</code></a>
+<p>The <a class="reference internal" href="turtle.html#py:class:turtle.Shape"><code class="xref py class docutils literal">Shape</code></a> class is used internally by the <a class="reference internal" href="turtle.html#py:function:turtle.register_shape"><code class="xref py function docutils literal">register_shape()</code></a>
 method in different ways.  The application programmer has to deal with the
 Shape class <em>only</em> when using compound shapes like shown above!</p>
 </div>
@@ -2023,7 +2023,7 @@ specification string, such as <code>"red"</code>, <code>"yellow"</code>, or <cod
 <dd><p>Set the background color to the RGB color represented by the tuple of
 <em>r</em>, <em>g</em>, and <em>b</em>.
 Each of <em>r</em>, <em>g</em>, and <em>b</em> must be in the range 0..colormode, where
-colormode is either 1.0 or 255 (see <a class="reference internal" href="turtle.html#py:function:turtle.colormode"><code class="xref py function docutils literal">colormode</code></a>).</p>
+colormode is either 1.0 or 255 (see <a class="reference internal" href="turtle.html#py:function:turtle.colormode"><code class="xref py function docutils literal">colormode()</code></a>).</p>
 </dd>
 <dt><code>bgcolor(r, g, b)</code></dt>
 <dd><p>Set the background color to the RGB color represented by <em>r</em>, <em>g</em>, and <em>b</em>.  Each of
@@ -2172,7 +2172,7 @@ drawing delay, the slower the animation.</p>
 performed.  (Can be used to accelerate the drawing of complex
 graphics.)  When called without arguments, returns the currently
 stored value of n. Second argument sets delay value (see
-<a class="reference internal" href="turtle.html#py:function:turtle.delay"><code class="xref py function docutils literal">delay</code></a>).</p>
+<a class="reference internal" href="turtle.html#py:function:turtle.delay"><code class="xref py function docutils literal">delay()</code></a>).</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; screen.tracer(8, 25)
 &gt;&gt;&gt; dist = 2
@@ -2187,12 +2187,12 @@ stored value of n. Second argument sets delay value (see
   <dd><p>Perform a TurtleScreen update. To be used when tracer is turned off.</p>
 </dd>
 </dl>
-<p>See also the RawTurtle/Turtle method <a class="reference internal" href="turtle.html#py:function:turtle.speed"><code class="xref py function docutils literal">speed</code></a>.</p>
+<p>See also the RawTurtle/Turtle method <a class="reference internal" href="turtle.html#py:function:turtle.speed"><code class="xref py function docutils literal">speed()</code></a>.</p>
 <h3 id="using-screen-events">Using screen events</h3>
 <dl class="py function">
   <dt id="py:function:turtle.listen"><code class="sig-name">listen(xdummy=None, ydummy=None)</code></dt>
   <dd><p>Set focus on TurtleScreen (in order to collect key-events).  Dummy arguments
-are provided in order to be able to pass <a class="reference internal" href="turtle.html#py:function:turtle.listen"><code class="xref py function docutils literal">listen</code></a> to the onclick method.</p>
+are provided in order to be able to pass <a class="reference internal" href="turtle.html#py:function:turtle.listen"><code class="xref py function docutils literal">listen()</code></a> to the onclick method.</p>
 </dd>
 </dl>
 <dl class="py function">
@@ -2202,7 +2202,7 @@ are provided in order to be able to pass <a class="reference internal" href="tur
 :param key: a string: key (e.g. “a”) or key-symbol (e.g. “space”)</p>
 <p>Bind <em>fun</em> to key-release event of key.  If <em>fun</em> is <code>None</code>, event bindings
 are removed. Remark: in order to be able to register key-events, TurtleScreen
-must have the focus. (See method <a class="reference internal" href="turtle.html#py:function:turtle.listen"><code class="xref py function docutils literal">listen</code></a>.)</p>
+must have the focus. (See method <a class="reference internal" href="turtle.html#py:function:turtle.listen"><code class="xref py function docutils literal">listen()</code></a>.)</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; def f():
 ...     fd(50)
@@ -2219,7 +2219,7 @@ must have the focus. (See method <a class="reference internal" href="turtle.html
 <p>Bind <em>fun</em> to key-press event of key if key is given,
 or to any key-press-event if no key is given.
 Remark: in order to be able to register key-events, TurtleScreen
-must have focus. (See method <a class="reference internal" href="turtle.html#py:function:turtle.listen"><code class="xref py function docutils literal">listen</code></a>.)</p>
+must have focus. (See method <a class="reference internal" href="turtle.html#py:function:turtle.listen"><code class="xref py function docutils literal">listen()</code></a>.)</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; def f():
 ...     fd(50)
@@ -2559,7 +2559,7 @@ Turtle/RawTurtle”.</p>
 <dl class="py class">
   <dt id="py:class:turtle.TurtleScreen"><em class="property">class</em> <code class="sig-name">TurtleScreen(cv)</code></dt>
   <dd><p>:param cv: a <code class="xref py class docutils literal">tkinter.Canvas</code></p>
-<p>Provides screen oriented methods like <a class="reference internal" href="turtle.html#py:function:turtle.bgcolor"><code class="xref py function docutils literal">bgcolor</code></a> etc. that are described
+<p>Provides screen oriented methods like <a class="reference internal" href="turtle.html#py:function:turtle.bgcolor"><code class="xref py function docutils literal">bgcolor()</code></a> etc. that are described
 above.</p>
 </dd>
 </dl>
@@ -2610,7 +2610,7 @@ specification:</p>
 <td><p>“compound”</p>
 </td>
 <td><p><code>None</code> (a compound shape has to be constructed using the
-<a class="reference internal" href="turtle.html#py:method:turtle.Shape.addcomponent"><code class="xref py method docutils literal">addcomponent</code></a> method)</p>
+<a class="reference internal" href="turtle.html#py:method:turtle.Shape.addcomponent"><code class="xref py method docutils literal">addcomponent()</code></a> method)</p>
 </td>
 </tr>
 </tbody>
@@ -2686,7 +2686,7 @@ facilities:</p>
 <li><p>When using IDLE, tooltips show the signatures and first lines of the
 docstrings of typed in function-/method calls.</p>
 </li>
-<li><p>Calling <a class="reference internal" href="functions.html#py:function:help"><code class="xref py function docutils literal">help</code></a> on methods or functions displays the docstrings:</p>
+<li><p>Calling <a class="reference internal" href="functions.html#py:function:help"><code class="xref py function docutils literal">help()</code></a> on methods or functions displays the docstrings:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">help</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Screen</span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span><span class="hl-meta hl-generic-name hl-python">bgcolor</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Help</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">on</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">method</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">bgcolor</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">module</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">turtle</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span></span>
@@ -2785,44 +2785,25 @@ time and modify the configuration according to its settings.</p>
 <p>The built in configuration would correspond to the following <code>turtle.cfg</code>:</p>
 <div class="highlight-ini notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">width</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">0.5</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">height</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">0.75</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">leftright</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">None</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">topbottom</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">None</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">canvwidth</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">400</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">canvheight</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">300</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">mode</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">standard</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">colormode</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">1.0</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">delay</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">10</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">undobuffersize</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">1000</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">shape</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">classic</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">pencolor</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">black</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">fillcolor</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">black</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">resizemode</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">noresize</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">visible</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">True</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">language</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">english</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">exampleturtle</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">turtle</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">examplescreen</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">screen</span></span>
-</span></span>
-<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">title</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">Python Turtle Graphics</span></span>
-</span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">width</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">0.5</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">height</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">0.75</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">leftright</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">None</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">topbottom</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">None</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">canvwidth</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">400</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">canvheight</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">300</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">mode</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">standard</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">colormode</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">1.0</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">delay</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">10</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">undobuffersize</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">1000</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">shape</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">classic</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">pencolor</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">black</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">fillcolor</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">black</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">resizemode</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">noresize</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">visible</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">True</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">language</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">english</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">exampleturtle</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">turtle</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">examplescreen</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">screen</span></span></span></span>
+<span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">title</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">Python Turtle Graphics</span></span></span></span>
 <span class="hl-source hl-ini"><span class="hl-meta hl-declaration hl-ini"><span class="hl-meta hl-property hl-ini"><span class="hl-keyword hl-name hl-ini">using_IDLE</span> <span class="hl-punctuation hl-definition hl-equals hl-ini">=</span></span> <span class="hl-meta hl-value hl-ini"><span class="hl-string hl-name hl-value hl-ini">False</span></span></span></span></pre></div>
 </div>
 <p>Short explanation of selected entries:</p>
@@ -2853,7 +2834,7 @@ method-docstrings to function-docstrings will delete these names from the
 docstrings.</p>
 </li>
 <li><p><em>using_IDLE</em>: Set this to <code>True</code> if you regularly work with IDLE and its <code>-n</code>
-switch (“no subprocess”).  This will prevent <a class="reference internal" href="turtle.html#py:function:turtle.exitonclick"><code class="xref py function docutils literal">exitonclick</code></a> to enter the
+switch (“no subprocess”).  This will prevent <a class="reference internal" href="turtle.html#py:function:turtle.exitonclick"><code class="xref py function docutils literal">exitonclick()</code></a> to enter the
 mainloop.</p>
 </li>
 </ul>
@@ -2911,8 +2892,8 @@ and use such files.</p>
 <td><p>complex classical
 turtle graphics pattern</p>
 </td>
-<td><p><a class="reference internal" href="turtle.html#py:function:turtle.tracer"><code class="xref py function docutils literal">tracer</code></a>, <a class="reference internal" href="turtle.html#py:function:turtle.delay"><code class="xref py function docutils literal">delay</code></a>,
-<a class="reference internal" href="turtle.html#py:function:turtle.update"><code class="xref py function docutils literal">update</code></a></p>
+<td><p><a class="reference internal" href="turtle.html#py:function:turtle.tracer"><code class="xref py function docutils literal">tracer()</code></a>, <a class="reference internal" href="turtle.html#py:function:turtle.delay"><code class="xref py function docutils literal">delay()</code></a>,
+<a class="reference internal" href="turtle.html#py:function:turtle.update"><code class="xref py function docutils literal">update()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -2934,7 +2915,7 @@ common sense expectations</p>
 of your computer</p>
 </td>
 <td><p>turtles as clock’s
-hands, <a class="reference internal" href="turtle.html#py:function:turtle.ontimer"><code class="xref py function docutils literal">ontimer</code></a></p>
+hands, <a class="reference internal" href="turtle.html#py:function:turtle.ontimer"><code class="xref py function docutils literal">ontimer()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -2942,7 +2923,7 @@ hands, <a class="reference internal" href="turtle.html#py:function:turtle.ontime
 </td>
 <td><p>experiment with r, g, b</p>
 </td>
-<td><p><a class="reference internal" href="turtle.html#py:function:turtle.ondrag"><code class="xref py function docutils literal">ondrag</code></a></p>
+<td><p><a class="reference internal" href="turtle.html#py:function:turtle.ondrag"><code class="xref py function docutils literal">ondrag()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -2977,7 +2958,7 @@ hands, <a class="reference internal" href="turtle.html#py:function:turtle.ontime
 </td>
 <td><p>Rectangular Turtles
 as Hanoi discs
-(<a class="reference internal" href="turtle.html#py:function:turtle.shape"><code class="xref py function docutils literal">shape</code></a>, <a class="reference internal" href="turtle.html#py:function:turtle.shapesize"><code class="xref py function docutils literal">shapesize</code></a>)</p>
+(<a class="reference internal" href="turtle.html#py:function:turtle.shape"><code class="xref py function docutils literal">shape()</code></a>, <a class="reference internal" href="turtle.html#py:function:turtle.shapesize"><code class="xref py function docutils literal">shapesize()</code></a>)</p>
 </td>
 </tr>
 <tr>
@@ -2998,7 +2979,7 @@ keyboard)</p>
 <td><p>super minimalistic
 drawing program</p>
 </td>
-<td><p><a class="reference internal" href="turtle.html#py:function:turtle.onclick"><code class="xref py function docutils literal">onclick</code></a></p>
+<td><p><a class="reference internal" href="turtle.html#py:function:turtle.onclick"><code class="xref py function docutils literal">onclick()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -3016,7 +2997,7 @@ and animation</p>
 <td><p>aperiodic tiling with
 kites and darts</p>
 </td>
-<td><p><a class="reference internal" href="turtle.html#py:function:turtle.stamp"><code class="xref py function docutils literal">stamp</code></a></p>
+<td><p><a class="reference internal" href="turtle.html#py:function:turtle.stamp"><code class="xref py function docutils literal">stamp()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -3035,8 +3016,8 @@ gravitational system</p>
 <td><p>a pattern from the wikipedia
 article on turtle graphics</p>
 </td>
-<td><p><a class="reference internal" href="turtle.html#py:function:turtle.clone"><code class="xref py function docutils literal">clone</code></a>,
-<a class="reference internal" href="turtle.html#py:function:turtle.undo"><code class="xref py function docutils literal">undo</code></a></p>
+<td><p><a class="reference internal" href="turtle.html#py:function:turtle.clone"><code class="xref py function docutils literal">clone()</code></a>,
+<a class="reference internal" href="turtle.html#py:function:turtle.undo"><code class="xref py function docutils literal">undo()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -3046,9 +3027,9 @@ article on turtle graphics</p>
 pairwise in opposite
 direction</p>
 </td>
-<td><p>compound shapes, <a class="reference internal" href="turtle.html#py:function:turtle.clone"><code class="xref py function docutils literal">clone</code></a>
-<a class="reference internal" href="turtle.html#py:function:turtle.shapesize"><code class="xref py function docutils literal">shapesize</code></a>, <a class="reference internal" href="turtle.html#py:function:turtle.tilt"><code class="xref py function docutils literal">tilt</code></a>,
-<a class="reference internal" href="turtle.html#py:function:turtle.get_shapepoly"><code class="xref py function docutils literal">get_shapepoly</code></a>, <a class="reference internal" href="turtle.html#py:function:turtle.update"><code class="xref py function docutils literal">update</code></a></p>
+<td><p>compound shapes, <a class="reference internal" href="turtle.html#py:function:turtle.clone"><code class="xref py function docutils literal">clone()</code></a>
+<a class="reference internal" href="turtle.html#py:function:turtle.shapesize"><code class="xref py function docutils literal">shapesize()</code></a>, <a class="reference internal" href="turtle.html#py:function:turtle.tilt"><code class="xref py function docutils literal">tilt()</code></a>,
+<a class="reference internal" href="turtle.html#py:function:turtle.get_shapepoly"><code class="xref py function docutils literal">get_shapepoly()</code></a>, <a class="reference internal" href="turtle.html#py:function:turtle.update"><code class="xref py function docutils literal">update()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -3067,7 +3048,7 @@ randomization</p>
 <td><p>a (graphical) breadth
 first tree (using generators)</p>
 </td>
-<td><p><a class="reference internal" href="turtle.html#py:function:turtle.clone"><code class="xref py function docutils literal">clone</code></a></p>
+<td><p><a class="reference internal" href="turtle.html#py:function:turtle.clone"><code class="xref py function docutils literal">clone()</code></a></p>
 </td>
 </tr>
 <tr>
@@ -3084,7 +3065,7 @@ canvases</p>
 </td>
 <td><p>another elementary example</p>
 </td>
-<td><p><a class="reference internal" href="turtle.html#py:function:turtle.circle"><code class="xref py function docutils literal">circle</code></a></p>
+<td><p><a class="reference internal" href="turtle.html#py:function:turtle.circle"><code class="xref py function docutils literal">circle()</code></a></p>
 </td>
 </tr>
 </tbody>
@@ -3100,8 +3081,8 @@ available. (In fact already in Python 2.6 these methods were merely
 duplications of the corresponding
 <a class="reference internal" href="turtle.html#py:class:turtle.TurtleScreen"><code class="xref py class docutils literal">TurtleScreen</code></a>/<a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a> methods.)</p>
 </li>
-<li><p>The method <code class="xref py function docutils literal">Turtle.fill</code> has been eliminated.
-The behaviour of <a class="reference internal" href="turtle.html#py:function:turtle.begin_fill"><code class="xref py function docutils literal">begin_fill</code></a> and <a class="reference internal" href="turtle.html#py:function:turtle.end_fill"><code class="xref py function docutils literal">end_fill</code></a>
+<li><p>The method <code class="xref py function docutils literal">Turtle.fill()</code> has been eliminated.
+The behaviour of <a class="reference internal" href="turtle.html#py:function:turtle.begin_fill"><code class="xref py function docutils literal">begin_fill()</code></a> and <a class="reference internal" href="turtle.html#py:function:turtle.end_fill"><code class="xref py function docutils literal">end_fill()</code></a>
 have changed slightly: now every filling process must be completed with an
 <code>end_fill()</code> call.</p>
 </li>
@@ -3113,18 +3094,18 @@ Python 2.6.</p>
 </ul>
 <h2 id="changes-since-python-3-0">Changes since Python 3.0</h2>
 <ul>
-<li><p>The <a class="reference internal" href="turtle.html#py:class:turtle.Turtle"><code class="xref py class docutils literal">Turtle</code></a> methods <a class="reference internal" href="turtle.html#py:function:turtle.shearfactor"><code class="xref py function docutils literal">shearfactor</code></a>, <a class="reference internal" href="turtle.html#py:function:turtle.shapetransform"><code class="xref py function docutils literal">shapetransform</code></a> and
-<a class="reference internal" href="turtle.html#py:function:turtle.get_shapepoly"><code class="xref py function docutils literal">get_shapepoly</code></a> have been added. Thus the full range of
+<li><p>The <a class="reference internal" href="turtle.html#py:class:turtle.Turtle"><code class="xref py class docutils literal">Turtle</code></a> methods <a class="reference internal" href="turtle.html#py:function:turtle.shearfactor"><code class="xref py function docutils literal">shearfactor()</code></a>, <a class="reference internal" href="turtle.html#py:function:turtle.shapetransform"><code class="xref py function docutils literal">shapetransform()</code></a> and
+<a class="reference internal" href="turtle.html#py:function:turtle.get_shapepoly"><code class="xref py function docutils literal">get_shapepoly()</code></a> have been added. Thus the full range of
 regular linear transforms is now available for transforming turtle shapes.
-<a class="reference internal" href="turtle.html#py:function:turtle.tiltangle"><code class="xref py function docutils literal">tiltangle</code></a> has been enhanced in functionality: it now can
+<a class="reference internal" href="turtle.html#py:function:turtle.tiltangle"><code class="xref py function docutils literal">tiltangle()</code></a> has been enhanced in functionality: it now can
 be used to get or set the tilt angle.</p>
 </li>
-<li><p>The <a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a> method <a class="reference internal" href="turtle.html#py:function:turtle.onkeypress"><code class="xref py function docutils literal">onkeypress</code></a> has been added as a complement to
-<a class="reference internal" href="turtle.html#py:function:turtle.onkey"><code class="xref py function docutils literal">onkey</code></a>. As the latter binds actions to the key release event,
-an alias: <a class="reference internal" href="turtle.html#py:function:turtle.onkeyrelease"><code class="xref py function docutils literal">onkeyrelease</code></a> was also added for it.</p>
+<li><p>The <a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a> method <a class="reference internal" href="turtle.html#py:function:turtle.onkeypress"><code class="xref py function docutils literal">onkeypress()</code></a> has been added as a complement to
+<a class="reference internal" href="turtle.html#py:function:turtle.onkey"><code class="xref py function docutils literal">onkey()</code></a>. As the latter binds actions to the key release event,
+an alias: <a class="reference internal" href="turtle.html#py:function:turtle.onkeyrelease"><code class="xref py function docutils literal">onkeyrelease()</code></a> was also added for it.</p>
 </li>
 <li><p>The method <a class="reference internal" href="turtle.html#py:function:turtle.mainloop"><code class="xref py function docutils literal">Screen.mainloop</code></a> has been added,
-so there is no longer a need to use the standalone <a class="reference internal" href="turtle.html#py:function:turtle.mainloop"><code class="xref py function docutils literal">mainloop</code></a> function
+so there is no longer a need to use the standalone <a class="reference internal" href="turtle.html#py:function:turtle.mainloop"><code class="xref py function docutils literal">mainloop()</code></a> function
 when working with <a class="reference internal" href="turtle.html#py:class:turtle.Screen"><code class="xref py class docutils literal">Screen</code></a> and <a class="reference internal" href="turtle.html#py:class:turtle.Turtle"><code class="xref py class docutils literal">Turtle</code></a> objects.</p>
 </li>
 <li><p>Two input methods have been added: <a class="reference internal" href="turtle.html#py:function:turtle.textinput"><code class="xref py function docutils literal">Screen.textinput</code></a> and

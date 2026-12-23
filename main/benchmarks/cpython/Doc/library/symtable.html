@@ -415,7 +415,7 @@ tables.</p>
   <dt id="py:function:symtable.symtable"><code class="sig-name">symtable(code, filename, compile_type)</code></dt>
   <dd><p>Return the toplevel <a class="reference internal" href="symtable.html#py:class:symtable.SymbolTable"><code class="xref py class docutils literal">SymbolTable</code></a> for the Python source <em>code</em>.
 <em>filename</em> is the name of the file containing the code.  <em>compile_type</em> is
-like the <em>mode</em> argument to <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile</code></a>.</p>
+like the <em>mode</em> argument to <a class="reference internal" href="functions.html#py:function:compile"><code class="xref py function docutils literal">compile()</code></a>.</p>
 </dd>
 </dl>
 <h2 id="examining-symbol-tables">Examining Symbol Tables</h2>
@@ -498,7 +498,7 @@ instead of hard-coded strings.</p>
   <dt id="py:method:symtable.SymbolTable.get_name"><code class="sig-name">get_name()</code></dt>
   <dd><p>Return the table’s name.  This is the name of the class if the table is
 for a class, the name of the function if the table is for a function, or
-<code>'top'</code> if the table is global (<a class="reference internal" href="symtable.html#py:method:symtable.SymbolTable.get_type"><code class="xref py method docutils literal">get_type</code></a> returns <code>'module'</code>).
+<code>'top'</code> if the table is global (<a class="reference internal" href="symtable.html#py:method:symtable.SymbolTable.get_type"><code class="xref py method docutils literal">get_type()</code></a> returns <code>'module'</code>).
 For type parameter scopes (which are used for generic classes, functions,
 and type aliases), it is the name of the underlying class, function, or
 type alias. For type alias scopes, it is the name of the type alias.
@@ -523,7 +523,7 @@ For <a class="reference internal" href="typing.html#py:class:typing.TypeVar"><co
 <dl class="py method">
   <dt id="py:method:symtable.SymbolTable.has_children"><code class="sig-name">has_children()</code></dt>
   <dd><p>Return <code>True</code> if the block has nested namespaces within it.  These can
-be obtained with <a class="reference internal" href="symtable.html#py:method:symtable.SymbolTable.get_children"><code class="xref py method docutils literal">get_children</code></a>.</p>
+be obtained with <a class="reference internal" href="symtable.html#py:method:symtable.SymbolTable.get_children"><code class="xref py method docutils literal">get_children()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -591,7 +591,7 @@ in the class.</p>
 <p>Here, the term ‘method’ designates <em>any</em> function defined in the class
 body via :keyword:`def` or :keyword:`async def`.</p>
 <p>Functions defined in a deeper scope (e.g., in an inner class) are not
-picked up by <a class="reference internal" href="symtable.html#py:method:symtable.Class.get_methods"><code class="xref py method docutils literal">get_methods</code></a>.</p>
+picked up by <a class="reference internal" href="symtable.html#py:method:symtable.Class.get_methods"><code class="xref py method docutils literal">get_methods()</code></a>.</p>
 <p>For example:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; import symtable
@@ -696,11 +696,9 @@ the perspective of a method.</p>
 <p>Consider the following example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> function-scoped
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> function-scoped</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-class hl-python">    <span class="hl-storage hl-type hl-class hl-python"><span class="hl-keyword hl-declaration hl-class hl-python">class</span></span> <span class="hl-entity hl-name hl-class hl-python"><span class="hl-meta hl-generic-name hl-python">C</span></span><span class="hl-punctuation hl-section hl-class hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> class-scoped
-</span></span>
+<span class="hl-source hl-python">        <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> class-scoped</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python">        <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">method</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">self</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
 <span class="hl-source hl-python">            <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">x</span></span></span></pre></div>
 <p>In this example, the class-scoped symbol <code>x</code> is considered to

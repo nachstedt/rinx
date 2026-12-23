@@ -544,7 +544,7 @@ it is <em>input_charset</em>.</p>
 <dl class="py method">
   <dt id="py:method:email.charset.Charset.header_encode_lines"><code class="sig-name">header_encode_lines(string, maxlengths)</code></dt>
   <dd><p>Header-encode a <em>string</em> by converting it first to bytes.</p>
-<p>This is similar to <a class="reference internal" href="email.charset.html#py:method:email.charset.Charset.header_encode"><code class="xref py method docutils literal">header_encode</code></a> except that the string is fit
+<p>This is similar to <a class="reference internal" href="email.charset.html#py:method:email.charset.Charset.header_encode"><code class="xref py method docutils literal">header_encode()</code></a> except that the string is fit
 into maximum line lengths as given by the argument <em>maxlengths</em>, which
 must be an iterator: each element returned from this iterator will provide
 the next maximum line length.</p>
@@ -562,7 +562,7 @@ standard operations and built-in functions.</p>
 <dl class="py method">
   <dt id="py:method:email.charset.Charset.__str__"><code class="sig-name">__str__()</code></dt>
   <dd><p>Returns <em>input_charset</em> as a string coerced to lower
-case. <code class="xref py method docutils literal">__repr__</code> is an alias for <code class="xref py method docutils literal">__str__</code>.</p>
+case. <code class="xref py method docutils literal">__repr__()</code> is an alias for <code class="xref py method docutils literal">__str__()</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -593,10 +593,10 @@ or <code>None</code> for no encoding.  <code>SHORTEST</code> is only valid for
 <em>header_enc</em>. The default is <code>None</code> for no encoding.</p>
 <p>Optional <em>output_charset</em> is the character set that the output should be in.
 Conversions will proceed from input charset, to Unicode, to the output charset
-when the method <a href="#" class="broken-link"><code class="xref py method docutils literal">Charset.convert</code></a> is called.  The default is to output in
+when the method <a href="#" class="broken-link"><code class="xref py method docutils literal">Charset.convert()</code></a> is called.  The default is to output in
 the same character set as the input.</p>
 <p>Both <em>input_charset</em> and <em>output_charset</em> must have Unicode codec entries in the
-module’s character set-to-codec mapping; use <a class="reference internal" href="email.charset.html#py:function:email.charset.add_codec"><code class="xref py function docutils literal">add_codec</code></a> to add codecs the
+module’s character set-to-codec mapping; use <a class="reference internal" href="email.charset.html#py:function:email.charset.add_codec"><code class="xref py function docutils literal">add_codec()</code></a> to add codecs the
 module does not know about.  See the <a class="reference internal" href="codecs.html#py:module:codecs" title="codecs: Encode and decode data and streams."><code class="xref py module docutils literal">codecs</code></a> module’s documentation for
 more information.</p>
 <p>The global character set registry is kept in the module global dictionary
@@ -616,7 +616,7 @@ more information.</p>
   <dd><p>Add a codec that map characters in the given character set to and from Unicode.</p>
 <p><em>charset</em> is the canonical name of a character set. <em>codecname</em> is the name of a
 Python codec, as appropriate for the second argument to the <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>’s
-<a class="reference internal" href="stdtypes.html#py:method:str.encode"><code class="xref py method docutils literal">encode</code></a> method.</p>
+<a class="reference internal" href="stdtypes.html#py:method:str.encode"><code class="xref py method docutils literal">encode()</code></a> method.</p>
 </dd>
 </dl>
 

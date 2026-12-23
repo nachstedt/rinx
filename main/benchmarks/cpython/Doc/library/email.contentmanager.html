@@ -492,7 +492,7 @@ full MIME type.</p>
   <dt id="py:method:email.contentmanager.ContentManager.set_content"><code class="sig-name">set_content(msg, obj, *args, **kw)</code></dt>
   <dd><p>If the <code>maintype</code> is <code>multipart</code>, raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>; otherwise
 look up a handler function based on the type of <em>obj</em> (see next
-paragraph), call <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.clear_content"><code class="xref py method docutils literal">clear_content</code></a> on the
+paragraph), call <a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.clear_content"><code class="xref py method docutils literal">clear_content()</code></a> on the
 <em>msg</em>, and call the handler function, passing through all arguments.  The
 expectation is that the handler will transform and store <em>obj</em> into
 <em>msg</em>, possibly making other changes to <em>msg</em> as well, such as adding
@@ -525,14 +525,14 @@ also <a class="reference internal" href="email.message.html#py:class:email.messa
 <dl class="py method">
   <dt id="py:method:email.contentmanager.ContentManager.add_get_handler"><code class="sig-name">add_get_handler(key, handler)</code></dt>
   <dd><p>Record the function <em>handler</em> as the handler for <em>key</em>.  For the possible
-values of <em>key</em>, see <a class="reference internal" href="email.contentmanager.html#py:method:email.contentmanager.get_content"><code class="xref py method docutils literal">get_content</code></a>.</p>
+values of <em>key</em>, see <a class="reference internal" href="email.contentmanager.html#py:method:email.contentmanager.get_content"><code class="xref py method docutils literal">get_content()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:email.contentmanager.ContentManager.add_set_handler"><code class="sig-name">add_set_handler(typekey, handler)</code></dt>
   <dd><p>Record <em>handler</em> as the function to call when an object of a type
-matching <em>typekey</em> is passed to <a class="reference internal" href="email.contentmanager.html#py:method:email.contentmanager.set_content"><code class="xref py method docutils literal">set_content</code></a>.  For the possible
-values of <em>typekey</em>, see <a class="reference internal" href="email.contentmanager.html#py:method:email.contentmanager.set_content"><code class="xref py method docutils literal">set_content</code></a>.</p>
+matching <em>typekey</em> is passed to <a class="reference internal" href="email.contentmanager.html#py:method:email.contentmanager.set_content"><code class="xref py method docutils literal">set_content()</code></a>.  For the possible
+values of <em>typekey</em>, see <a class="reference internal" href="email.contentmanager.html#py:method:email.contentmanager.set_content"><code class="xref py method docutils literal">set_content()</code></a>.</p>
 </dd>
 </dl>
 </dd>
@@ -600,7 +600,7 @@ encoded in the specified encoding (for example, specifying a <em>cte</em> of
 <ul>
 <li><p>For <code>str</code> objects, if <em>cte</em> is not set use heuristics to
 determine the most compact encoding.  Prior to encoding,
-<a class="reference internal" href="stdtypes.html#py:method:str.splitlines"><code class="xref py method docutils literal">str.splitlines</code></a> is used to normalize all line boundaries,
+<a class="reference internal" href="stdtypes.html#py:method:str.splitlines"><code class="xref py method docutils literal">str.splitlines()</code></a> is used to normalize all line boundaries,
 ensuring that each line of the payload is terminated by the
 current policy’s <a href="#" class="broken-link"><code class="xref py data docutils literal">linesep</code></a> property
 (even if the original string did not end with one).</p>

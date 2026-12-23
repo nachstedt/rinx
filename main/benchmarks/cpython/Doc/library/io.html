@@ -446,9 +446,9 @@ also allow arbitrary random access (seeking forwards or backwards to any
 location), or only sequential access (for example in the case of a socket or
 pipe).</p>
 <p>All streams are careful about the type of data you give to them.  For example
-giving a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> object to the <code class="xref py method docutils literal">write</code> method of a binary stream
+giving a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> object to the <code class="xref py method docutils literal">write()</code> method of a binary stream
 will raise a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a>.  So will giving a <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object to the
-<code class="xref py method docutils literal">write</code> method of a text stream.</p>
+<code class="xref py method docutils literal">write()</code> method of a text stream.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>Operations that used to raise <a class="reference internal" href="exceptions.html#py:exception:IOError"><code class="xref py exception docutils literal">IOError</code></a> now raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>, since
@@ -459,7 +459,7 @@ will raise a <a class="reference internal" href="exceptions.html#py:exception:Ty
 the backing store is natively made of bytes (such as in the case of a file),
 encoding and decoding of data is made transparently as well as optional
 translation of platform-specific newline characters.</p>
-<p>The easiest way to create a text stream is with <a href="#" class="broken-link"><code class="xref py method docutils literal">open</code></a>, optionally
+<p>The easiest way to create a text stream is with <a href="#" class="broken-link"><code class="xref py method docutils literal">open()</code></a>, optionally
 specifying an encoding:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">myfile.txt<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">r<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">encoding</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">utf-8<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -480,7 +480,7 @@ immediately.</p>
 objects.  No encoding, decoding, or newline translation is performed.  This
 category of streams can be used for all kinds of non-text data, and also when
 manual control over the handling of text data is desired.</p>
-<p>The easiest way to create a binary stream is with <a href="#" class="broken-link"><code class="xref py method docutils literal">open</code></a> with <code>'b'</code> in
+<p>The easiest way to create a binary stream is with <a href="#" class="broken-link"><code class="xref py method docutils literal">open()</code></a> with <code>'b'</code> in
 the mode string:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">myfile.jpg<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">rb<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -490,7 +490,7 @@ the mode string:</p>
 <p>The binary stream API is described in detail in the docs of
 <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a>.</p>
 <p>Other library modules may provide additional ways to create text or binary
-streams.  See <a class="reference internal" href="socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">socket.socket.makefile</code></a> for example.</p>
+streams.  See <a class="reference internal" href="socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">socket.socket.makefile()</code></a> for example.</p>
 <h3 id="raw-i-o">Raw I/O</h3>
 <p>Raw I/O (also called <em>unbuffered I/O</em>) is generally used as a low-level
 building-block for binary and text streams; it is rarely useful to directly
@@ -501,15 +501,14 @@ stream by opening a file in binary mode with buffering disabled:</p>
 <p>The raw stream API is described in detail in the docs of <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a>.</p>
 <a id="io-text-encoding"></a>
 <h2 id="text-encoding">Text Encoding</h2>
-<p>The default encoding of <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">TextIOWrapper</code></a> and <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> is
-locale-specific (<a class="reference internal" href="locale.html#py:function:locale.getencoding"><code class="xref py function docutils literal">locale.getencoding</code></a>).</p>
+<p>The default encoding of <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">TextIOWrapper</code></a> and <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> is
+locale-specific (<a class="reference internal" href="locale.html#py:function:locale.getencoding"><code class="xref py function docutils literal">locale.getencoding()</code></a>).</p>
 <p>However, many developers forget to specify the encoding when opening text files
 encoded in UTF-8 (e.g. JSON, TOML, Markdown, etc…) since most Unix
 platforms use UTF-8 locale by default. This causes bugs because the locale
 encoding is not UTF-8 for most Windows users. For example:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> May not work on Windows when non-ASCII characters in the file.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> May not work on Windows when non-ASCII characters in the file.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">README.md<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">f</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">long_description</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>Accordingly, it is highly recommended that you specify the encoding
@@ -538,9 +537,9 @@ UTF-8 from locale-specific encoding.</p>
 the <a class="reference internal" href="../using/cmdline.html#std:cmdoption:-X"><code class="xref std cmdoption docutils literal">-X warn_default_encoding</code></a> command line option or set the
 :envvar:`PYTHONWARNDEFAULTENCODING` environment variable, which will
 emit an <a class="reference internal" href="exceptions.html#py:exception:EncodingWarning"><code class="xref py exception docutils literal">EncodingWarning</code></a> when the default encoding is used.</p>
-<p>If you are providing an API that uses <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> or
+<p>If you are providing an API that uses <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> or
 <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">TextIOWrapper</code></a> and passes <code>encoding=None</code> as a parameter, you
-can use <a class="reference internal" href="io.html#py:function:io.text_encoding"><code class="xref py function docutils literal">text_encoding</code></a> so that callers of the API will emit an
+can use <a class="reference internal" href="io.html#py:function:io.text_encoding"><code class="xref py function docutils literal">text_encoding()</code></a> so that callers of the API will emit an
 <a class="reference internal" href="exceptions.html#py:exception:EncodingWarning"><code class="xref py exception docutils literal">EncodingWarning</code></a> if they don’t pass an <code>encoding</code>. However,
 please consider using UTF-8 by default (i.e. <code>encoding="utf-8"</code>) for
 new APIs.</p>
@@ -548,13 +547,13 @@ new APIs.</p>
 <dl class="py data">
   <dt id="py:data:io.DEFAULT_BUFFER_SIZE"><code class="sig-name">DEFAULT_BUFFER_SIZE</code></dt>
   <dd><p>An int containing the default buffer size used by the module’s buffered I/O
-classes.  <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> uses the file’s blksize (as obtained by
-<a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat</code></a>) if possible.</p>
+classes.  <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> uses the file’s blksize (as obtained by
+<a class="reference internal" href="os.html#py:function:os.stat"><code class="xref py function docutils literal">os.stat()</code></a>) if possible.</p>
 </dd>
 </dl>
 <dl class="py function">
   <dt id="py:function:io.open"><code class="sig-name">open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)</code></dt>
-  <dd><p>This is an alias for the builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> function.</p>
+  <dd><p>This is an alias for the builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> function.</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'audit-event'</p>
 <pre class="directive-error-source">.. audit-event:: open path,mode,flags io.open
@@ -571,7 +570,7 @@ classes.  <a class="reference internal" href="functions.html#py:function:open"><
 when the intent is to treat the contents as executable code.</p>
 <p><em>path</em> should be a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> and an absolute path.</p>
 <p>The behavior of this function may be overridden by an earlier call to the
-<a class="reference internal" href="../c-api/file.html#c:function:PyFile_SetOpenCodeHook"><code class="xref c function docutils literal">PyFile_SetOpenCodeHook</code></a>. However, assuming that <em>path</em> is a
+<a class="reference internal" href="../c-api/file.html#c:function:PyFile_SetOpenCodeHook"><code class="xref c function docutils literal">PyFile_SetOpenCodeHook()</code></a>. However, assuming that <em>path</em> is a
 <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> and an absolute path, <code>open_code(path)</code> should always behave
 the same as <code>open(path, 'rb')</code>. Overriding the behavior is intended for
 additional validation or preprocessing of the file.</p>
@@ -582,7 +581,7 @@ additional validation or preprocessing of the file.</p>
 </dl>
 <dl class="py function">
   <dt id="py:function:io.text_encoding"><code class="sig-name">text_encoding(encoding, stacklevel=2, /)</code></dt>
-  <dd><p>This is a helper function for callables that use <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> or
+  <dd><p>This is a helper function for callables that use <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> or
 <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">TextIOWrapper</code></a> and have an <code>encoding=None</code> parameter.</p>
 <p>This function returns <em>encoding</em> if it is not <code>None</code>.
 Otherwise, it returns <code>"locale"</code> or <code>"utf-8"</code> depending on
@@ -593,8 +592,7 @@ is <code>None</code>. <em>stacklevel</em> specifies where the warning is emitted
 For example:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read_text</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">path</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">encoding</span></span><span class="hl-meta hl-function hl-parameters hl-default-value hl-python"><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">None</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">encoding</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">io</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">text_encoding</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">encoding</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> stacklevel=2
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">encoding</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">io</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">text_encoding</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">encoding</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> stacklevel=2</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-python">with</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">open</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">path</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">encoding</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span> <span class="hl-meta hl-statement hl-with hl-python"><span class="hl-keyword hl-control hl-flow hl-with hl-as hl-python">as</span></span></span><span class="hl-meta hl-statement hl-with hl-python"> <span class="hl-meta hl-generic-name hl-python">f</span><span class="hl-punctuation hl-section hl-block hl-with hl-python">:</span></span></span>
 <span class="hl-source hl-python">        <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">f</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">read</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>In this example, an <a class="reference internal" href="exceptions.html#py:exception:EncodingWarning"><code class="xref py class docutils literal">EncodingWarning</code></a> is emitted for the caller of
@@ -605,7 +603,7 @@ For example:</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.11:</span></p>
-<p><a class="reference internal" href="io.html#py:function:io.text_encoding"><code class="xref py function docutils literal">text_encoding</code></a> returns “utf-8” when UTF-8 mode is enabled and
+<p><a class="reference internal" href="io.html#py:function:io.text_encoding"><code class="xref py function docutils literal">text_encoding()</code></a> returns “utf-8” when UTF-8 mode is enabled and
 <em>encoding</em> is <code>None</code>.</p>
 </div>
 </dd>
@@ -641,7 +639,7 @@ standard stream implementations.</p>
 <p>The abstract base classes also provide default implementations of some
 methods in order to help implementation of concrete stream classes.  For
 example, <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a> provides unoptimized implementations of
-<code class="xref py method docutils literal">readinto</code> and <code class="xref py method docutils literal">readline</code>.</p>
+<code class="xref py method docutils literal">readinto()</code> and <code class="xref py method docutils literal">readline()</code>.</p>
 </div>
 <p>At the top of the I/O hierarchy is the abstract base class <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>.  It
 defines the basic interface to a stream.  Note, however, that there is no
@@ -663,7 +661,7 @@ from strings.  <a class="reference internal" href="io.html#py:class:io.TextIOWra
 interface to a buffered raw stream (<a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a>).  Finally,
 <a class="reference internal" href="io.html#py:class:io.StringIO"><code class="xref py class docutils literal">StringIO</code></a> is an in-memory stream for text.</p>
 <p>Argument names are not part of the specification, and only the arguments of
-<a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> are intended to be used as keyword arguments.</p>
+<a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> are intended to be used as keyword arguments.</p>
 <p>The following table summarizes the ABCs provided by the <a class="reference internal" href="io.html#py:module:io" title="io: Core tools for working with streams."><code class="xref py module docutils literal">io</code></a> module:</p>
 <div class="directive-error">
 <p class="directive-error-message">unknown directive type 'tabularcolumns'</p>
@@ -744,8 +742,8 @@ and <code>readinto1</code></p>
 that derived classes can override selectively; the default
 implementations represent a file that cannot be read, written or
 seeked.</p>
-<p>Even though <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a> does not declare <code class="xref py method docutils literal">read</code>
-or <code class="xref py method docutils literal">write</code> because their signatures will vary, implementations and
+<p>Even though <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a> does not declare <code class="xref py method docutils literal">read()</code>
+or <code class="xref py method docutils literal">write()</code> because their signatures will vary, implementations and
 clients should consider those methods part of the interface.  Also,
 implementations may raise a <a class="reference internal" href="exceptions.html#py:exception:ValueError"><code class="xref py exception docutils literal">ValueError</code></a> (or <a class="reference internal" href="io.html#py:exception:io.UnsupportedOperation"><code class="xref py exception docutils literal">UnsupportedOperation</code></a>)
 when operations they do not support are called.</p>
@@ -758,7 +756,7 @@ undefined.  Implementations may raise <a class="reference internal" href="except
 that an <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a> object can be iterated over yielding the lines in a
 stream.  Lines are defined slightly differently depending on whether the
 stream is a binary stream (yielding bytes), or a text stream (yielding
-character strings).  See <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline</code></a> below.</p>
+character strings).  See <a class="reference internal" href="io.html#py:method:io.IOBase.readline"><code class="xref py method docutils literal">readline()</code></a> below.</p>
 <p><a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a> is also a context manager and therefore supports the
 :keyword:`with` statement.  In this example, <em>file</em> is closed after the
 :keyword:`!with` statement’s suite is finished—even if an exception occurs:</p>
@@ -802,7 +800,7 @@ a terminal/tty device).</p>
 <dl class="py method">
   <dt id="py:method:io.IOBase.readable"><code class="sig-name">readable()</code></dt>
   <dd><p>Return <code>True</code> if the stream can be read from.
-If <code>False</code>, <code class="xref py method docutils literal">read</code> will raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+If <code>False</code>, <code class="xref py method docutils literal">read()</code> will raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -810,7 +808,7 @@ If <code>False</code>, <code class="xref py method docutils literal">read</code>
   <dd><p>Read and return one line from the stream.  If <em>size</em> is specified, at
 most <em>size</em> bytes will be read.</p>
 <p>The line terminator is always <code>b'\n'</code> for binary files; for text files,
-the <em>newline</em> argument to <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> can be used to select the line
+the <em>newline</em> argument to <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> can be used to select the line
 terminator(s) recognized.</p>
 </dd>
 </dl>
@@ -822,7 +820,7 @@ total size (in bytes/characters) of all lines so far exceeds <em>hint</em>.</p>
 <p><em>hint</em> values of <code>0</code> or less, as well as <code>None</code>, are treated as no
 hint.</p>
 <p>Note that it’s already possible to iterate on file objects using <code>for
-line in file: ...</code> without calling <code class="xref py method docutils literal">file.readlines</code>.</p>
+line in file: ...</code> without calling <code class="xref py method docutils literal">file.readlines()</code>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -857,7 +855,7 @@ for a file could depend on it being open in text or binary mode.</p>
 <dl class="py method">
   <dt id="py:method:io.IOBase.seekable"><code class="sig-name">seekable()</code></dt>
   <dd><p>Return <code>True</code> if the stream supports random access.  If <code>False</code>,
-<a class="reference internal" href="io.html#py:method:io.IOBase.seek"><code class="xref py method docutils literal">seek</code></a>, <a class="reference internal" href="io.html#py:method:io.IOBase.tell"><code class="xref py method docutils literal">tell</code></a> and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate</code></a> will raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+<a class="reference internal" href="io.html#py:method:io.IOBase.seek"><code class="xref py method docutils literal">seek()</code></a>, <a class="reference internal" href="io.html#py:method:io.IOBase.tell"><code class="xref py method docutils literal">tell()</code></a> and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate()</code></a> will raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -882,7 +880,7 @@ is returned.</p>
 <dl class="py method">
   <dt id="py:method:io.IOBase.writable"><code class="sig-name">writable()</code></dt>
   <dd><p>Return <code>True</code> if the stream supports writing.  If <code>False</code>,
-<code class="xref py method docutils literal">write</code> and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate</code></a> will raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
+<code class="xref py method docutils literal">write()</code> and <a class="reference internal" href="io.html#py:method:io.IOBase.truncate"><code class="xref py method docutils literal">truncate()</code></a> will raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -896,7 +894,7 @@ end.</p>
   <dt id="py:method:io.IOBase.__del__"><code class="sig-name">__del__()</code></dt>
   <dd><p>Prepare for object destruction. <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a> provides a default
 implementation of this method that calls the instance’s
-<a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close</code></a> method.</p>
+<a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close()</code></a> method.</p>
 </dd>
 </dl>
 </dd>
@@ -919,8 +917,8 @@ be returned if the operating system call returns fewer than <em>size</em> bytes.
 <p>If 0 bytes are returned, and <em>size</em> was not 0, this indicates end of file.
 If the object is in non-blocking mode and no bytes are available,
 <code>None</code> is returned.</p>
-<p>The default implementation defers to <a class="reference internal" href="io.html#py:method:io.RawIOBase.readall"><code class="xref py method docutils literal">readall</code></a> and
-<a class="reference internal" href="io.html#py:method:io.RawIOBase.readinto"><code class="xref py method docutils literal">readinto</code></a>.</p>
+<p>The default implementation defers to <a class="reference internal" href="io.html#py:method:io.RawIOBase.readall"><code class="xref py method docutils literal">readall()</code></a> and
+<a class="reference internal" href="io.html#py:method:io.RawIOBase.readinto"><code class="xref py method docutils literal">readinto()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -957,15 +955,15 @@ during the method call.</p>
   <dt id="py:class:io.BufferedIOBase"><em class="property">class</em> <code class="sig-name">BufferedIOBase</code></dt>
   <dd><p>Base class for binary streams that support some kind of buffering.
 It inherits from <a class="reference internal" href="io.html#py:class:io.IOBase"><code class="xref py class docutils literal">IOBase</code></a>.</p>
-<p>The main difference with <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a> is that methods <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read</code></a>,
-<a class="reference internal" href="io.html#py:method:io.BufferedIOBase.readinto"><code class="xref py method docutils literal">readinto</code></a> and <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.write"><code class="xref py method docutils literal">write</code></a> will try (respectively) to read
+<p>The main difference with <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a> is that methods <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read()</code></a>,
+<a class="reference internal" href="io.html#py:method:io.BufferedIOBase.readinto"><code class="xref py method docutils literal">readinto()</code></a> and <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.write"><code class="xref py method docutils literal">write()</code></a> will try (respectively) to read
 as much input as requested or to emit all provided data.</p>
 <p>In addition, if the underlying raw stream is in non-blocking mode, when the
-system returns would block <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.write"><code class="xref py method docutils literal">write</code></a> will raise <a class="reference internal" href="exceptions.html#py:exception:BlockingIOError"><code class="xref py exception docutils literal">BlockingIOError</code></a>
-with <a class="reference internal" href="exceptions.html#py:attribute:BlockingIOError.characters_written"><code class="xref py attribute docutils literal">BlockingIOError.characters_written</code></a> and <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read</code></a> will return
+system returns would block <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.write"><code class="xref py method docutils literal">write()</code></a> will raise <a class="reference internal" href="exceptions.html#py:exception:BlockingIOError"><code class="xref py exception docutils literal">BlockingIOError</code></a>
+with <a class="reference internal" href="exceptions.html#py:attribute:BlockingIOError.characters_written"><code class="xref py attribute docutils literal">BlockingIOError.characters_written</code></a> and <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read()</code></a> will return
 data read so far or <code>None</code> if no data is available.</p>
-<p>Besides, the <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read</code></a> method does not have a default
-implementation that defers to <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.readinto"><code class="xref py method docutils literal">readinto</code></a>.</p>
+<p>Besides, the <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read()</code></a> method does not have a default
+implementation that defers to <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.readinto"><code class="xref py method docutils literal">readinto()</code></a>.</p>
 <p>A typical <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a> implementation should not inherit from a
 <a class="reference internal" href="io.html#py:class:io.RawIOBase"><code class="xref py class docutils literal">RawIOBase</code></a> implementation, but wrap one, like
 <a class="reference internal" href="io.html#py:class:io.BufferedWriter"><code class="xref py class docutils literal">BufferedWriter</code></a> and <a class="reference internal" href="io.html#py:class:io.BufferedReader"><code class="xref py class docutils literal">BufferedReader</code></a> do.</p>
@@ -998,11 +996,11 @@ or negative read as much as possible.</p>
 <p>Fewer bytes may be returned than requested. An empty <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> object
 is returned if the stream is already at EOF. More than one read may be
 made and calls may be retried if specific errors are encountered, see
-<a href="#" class="broken-link"><code class="xref py method docutils literal">os.read</code></a> and <span class="target" id="index-5"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for more details. Less than size bytes
+<a href="#" class="broken-link"><code class="xref py method docutils literal">os.read()</code></a> and <span class="target" id="index-5"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a> for more details. Less than size bytes
 being returned does not imply that EOF is imminent.</p>
 <p>When reading as much as possible the default implementation will use
 <code>raw.readall</code> if available (which should implement
-<a class="reference internal" href="io.html#py:method:io.RawIOBase.readall"><code class="xref py method docutils literal">RawIOBase.readall</code></a>), otherwise will read in a loop until read
+<a class="reference internal" href="io.html#py:method:io.RawIOBase.readall"><code class="xref py method docutils literal">RawIOBase.readall()</code></a>), otherwise will read in a loop until read
 returns <code>None</code>, an empty <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>, or a non-retryable error. For
 most streams this is to EOF, but for non-blocking streams more data may
 become available.</p>
@@ -1016,7 +1014,7 @@ available. <a class="reference internal" href="io.html#py:module:io" title="io: 
 </dl>
 <dl class="py method">
   <dt id="py:method:io.BufferedIOBase.read1"><code class="sig-name">read1(size=-1, /)</code></dt>
-  <dd><p>Read and return up to <em>size</em> bytes, calling <a class="reference internal" href="io.html#py:method:io.RawIOBase.readinto"><code class="xref py method docutils literal">readinto</code></a>
+  <dd><p>Read and return up to <em>size</em> bytes, calling <a class="reference internal" href="io.html#py:method:io.RawIOBase.readinto"><code class="xref py method docutils literal">readinto()</code></a>
 which may retry if <a class="reference internal" href="errno.html#py:data:errno.EINTR"><code class="xref py data docutils literal">EINTR</code></a> is encountered per
 <span class="target" id="index-6"></span><a class="pep reference external" href="https://peps.python.org/pep-0475/"><strong>PEP 475</strong></a>. If <em>size</em> is <code>-1</code> or not provided, the implementation will
 choose an arbitrary value for <em>size</em>.</p>
@@ -1033,7 +1031,7 @@ available. <a class="reference internal" href="io.html#py:module:io" title="io: 
   <dd><p>Read bytes into a pre-allocated, writable
 <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>b</em> and return the number of bytes read.
 For example, <em>b</em> might be a <a class="reference internal" href="stdtypes.html#py:class:bytearray"><code class="xref py class docutils literal">bytearray</code></a>.</p>
-<p>Like <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read</code></a>, multiple reads may be issued to the underlying raw
+<p>Like <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read()</code></a>, multiple reads may be issued to the underlying raw
 stream, unless the latter is interactive.</p>
 <p>A <a class="reference internal" href="exceptions.html#py:exception:BlockingIOError"><code class="xref py exception docutils literal">BlockingIOError</code></a> is raised if the underlying raw stream is in non
 blocking-mode, and has no data available at the moment.</p>
@@ -1043,8 +1041,8 @@ blocking-mode, and has no data available at the moment.</p>
   <dt id="py:method:io.BufferedIOBase.readinto1"><code class="sig-name">readinto1(b, /)</code></dt>
   <dd><p>Read bytes into a pre-allocated, writable
 <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> <em>b</em>, using at most one call to
-the underlying raw stream’s <a class="reference internal" href="io.html#py:method:io.RawIOBase.read"><code class="xref py method docutils literal">read</code></a> (or
-<a class="reference internal" href="io.html#py:method:io.RawIOBase.readinto"><code class="xref py method docutils literal">readinto</code></a>) method. Return the number of bytes read.</p>
+the underlying raw stream’s <a class="reference internal" href="io.html#py:method:io.RawIOBase.read"><code class="xref py method docutils literal">read()</code></a> (or
+<a class="reference internal" href="io.html#py:method:io.RawIOBase.readinto"><code class="xref py method docutils literal">readinto()</code></a>) method. Return the number of bytes read.</p>
 <p>A <a class="reference internal" href="exceptions.html#py:exception:BlockingIOError"><code class="xref py exception docutils literal">BlockingIOError</code></a> is raised if the underlying raw stream is in non
 blocking-mode, and has no data available at the moment.</p>
 <div class="versionadded">
@@ -1093,8 +1091,8 @@ truncated when opened for writing. <a class="reference internal" href="exception
 it already exists when opened for creating. Opening a file for creating
 implies writing, so this mode behaves in a similar way to <code>'w'</code>. Add a
 <code>'+'</code> to the mode to allow simultaneous reading and writing.</p>
-<p>The <a class="reference internal" href="io.html#py:method:io.RawIOBase.read"><code class="xref py method docutils literal">read</code></a> (when called with a positive argument),
-<a class="reference internal" href="io.html#py:method:io.RawIOBase.readinto"><code class="xref py method docutils literal">readinto</code></a> and <a class="reference internal" href="io.html#py:method:io.RawIOBase.write"><code class="xref py method docutils literal">write</code></a> methods on this
+<p>The <a class="reference internal" href="io.html#py:method:io.RawIOBase.read"><code class="xref py method docutils literal">read()</code></a> (when called with a positive argument),
+<a class="reference internal" href="io.html#py:method:io.RawIOBase.readinto"><code class="xref py method docutils literal">readinto()</code></a> and <a class="reference internal" href="io.html#py:method:io.RawIOBase.write"><code class="xref py method docutils literal">write()</code></a> methods on this
 class will only make one system call.</p>
 <p>A custom opener can be used by passing a callable as <em>opener</em>. The underlying
 file descriptor for the file object is then obtained by calling <em>opener</em> with
@@ -1102,7 +1100,7 @@ file descriptor for the file object is then obtained by calling <em>opener</em> 
 <a href="#" class="broken-link"><code class="xref py module docutils literal">os.open</code></a> as <em>opener</em> results in functionality similar to passing
 <code>None</code>).</p>
 <p>The newly created file is <a href="os.html#fd-inheritance">non-inheritable</a>.</p>
-<p>See the <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> built-in function for examples on using the <em>opener</em>
+<p>See the <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> built-in function for examples on using the <em>opener</em>
 parameter.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
@@ -1135,7 +1133,7 @@ than raw I/O does.</p>
   <dt id="py:class:io.BytesIO"><em class="property">class</em> <code class="sig-name">BytesIO(initial_bytes=b'')</code></dt>
   <dd><p>A binary stream using an in-memory bytes buffer.  It inherits from
 <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a>.  The buffer is discarded when the
-<a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close</code></a> method is called.</p>
+<a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close()</code></a> method is called.</p>
 <p>The optional argument <em>initial_bytes</em> is a <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like object</span></a> that
 contains initial data.</p>
 <p><a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">BytesIO</code></a> provides or overrides these methods in addition to those
@@ -1168,7 +1166,7 @@ resized or closed.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:io.BytesIO.read1"><code class="sig-name">read1(size=-1, /)</code></dt>
-  <dd><p>In <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">BytesIO</code></a>, this is the same as <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read</code></a>.</p>
+  <dd><p>In <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">BytesIO</code></a>, this is the same as <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">read()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
 <p>The <em>size</em> argument is now optional.</p>
@@ -1177,7 +1175,7 @@ resized or closed.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:io.BytesIO.readinto1"><code class="sig-name">readinto1(b, /)</code></dt>
-  <dd><p>In <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">BytesIO</code></a>, this is the same as <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.readinto"><code class="xref py method docutils literal">readinto</code></a>.</p>
+  <dd><p>In <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">BytesIO</code></a>, this is the same as <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.readinto"><code class="xref py method docutils literal">readinto()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.5:</span></p>
 </div>
@@ -1207,12 +1205,12 @@ stream is non-blocking and the operation would block, returns empty bytes.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:io.BufferedReader.read"><code class="sig-name">read(size=-1, /)</code></dt>
-  <dd><p>In <a class="reference internal" href="io.html#py:class:io.BufferedReader"><code class="xref py class docutils literal">BufferedReader</code></a> this is the same as <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">io.BufferedIOBase.read</code></a></p>
+  <dd><p>In <a class="reference internal" href="io.html#py:class:io.BufferedReader"><code class="xref py class docutils literal">BufferedReader</code></a> this is the same as <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read"><code class="xref py method docutils literal">io.BufferedIOBase.read()</code></a></p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:io.BufferedReader.read1"><code class="sig-name">read1(size=-1, /)</code></dt>
-  <dd><p>In <a class="reference internal" href="io.html#py:class:io.BufferedReader"><code class="xref py class docutils literal">BufferedReader</code></a> this is the same as <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read1"><code class="xref py method docutils literal">io.BufferedIOBase.read1</code></a></p>
+  <dd><p>In <a class="reference internal" href="io.html#py:class:io.BufferedReader"><code class="xref py class docutils literal">BufferedReader</code></a> this is the same as <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.read1"><code class="xref py method docutils literal">io.BufferedIOBase.read1()</code></a></p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.7:</span></p>
 <p>The <em>size</em> argument is now optional.</p>
@@ -1232,9 +1230,9 @@ object under various conditions, including:</p>
 <ul>
 <li><p>when the buffer gets too small for all pending data;</p>
 </li>
-<li><p>when <a class="reference internal" href="io.html#py:method:io.BufferedWriter.flush"><code class="xref py method docutils literal">flush</code></a> is called;</p>
+<li><p>when <a class="reference internal" href="io.html#py:method:io.BufferedWriter.flush"><code class="xref py method docutils literal">flush()</code></a> is called;</p>
 </li>
-<li><p>when a <a class="reference internal" href="io.html#py:method:io.IOBase.seek"><code class="xref py method docutils literal">seek</code></a> is requested (for <a class="reference internal" href="io.html#py:class:io.BufferedRandom"><code class="xref py class docutils literal">BufferedRandom</code></a> objects);</p>
+<li><p>when a <a class="reference internal" href="io.html#py:method:io.IOBase.seek"><code class="xref py method docutils literal">seek()</code></a> is requested (for <a class="reference internal" href="io.html#py:class:io.BufferedRandom"><code class="xref py class docutils literal">BufferedRandom</code></a> objects);</p>
 </li>
 <li><p>when the <a class="reference internal" href="io.html#py:class:io.BufferedWriter"><code class="xref py class docutils literal">BufferedWriter</code></a> object is closed or destroyed.</p>
 </li>
@@ -1269,8 +1267,8 @@ and <a class="reference internal" href="io.html#py:class:io.BufferedWriter"><cod
 in the first argument.  If the <em>buffer_size</em> is omitted it defaults to
 <a class="reference internal" href="io.html#py:data:io.DEFAULT_BUFFER_SIZE"><code class="xref py data docutils literal">DEFAULT_BUFFER_SIZE</code></a>.</p>
 <p><a class="reference internal" href="io.html#py:class:io.BufferedRandom"><code class="xref py class docutils literal">BufferedRandom</code></a> is capable of anything <a class="reference internal" href="io.html#py:class:io.BufferedReader"><code class="xref py class docutils literal">BufferedReader</code></a> or
-<a class="reference internal" href="io.html#py:class:io.BufferedWriter"><code class="xref py class docutils literal">BufferedWriter</code></a> can do.  In addition, <a class="reference internal" href="io.html#py:method:io.IOBase.seek"><code class="xref py method docutils literal">seek</code></a> and
-<a class="reference internal" href="io.html#py:method:io.IOBase.tell"><code class="xref py method docutils literal">tell</code></a> are guaranteed to be implemented.</p>
+<a class="reference internal" href="io.html#py:class:io.BufferedWriter"><code class="xref py class docutils literal">BufferedWriter</code></a> can do.  In addition, <a class="reference internal" href="io.html#py:method:io.IOBase.seek"><code class="xref py method docutils literal">seek()</code></a> and
+<a class="reference internal" href="io.html#py:method:io.IOBase.tell"><code class="xref py method docutils literal">tell()</code></a> are guaranteed to be implemented.</p>
 </dd>
 </dl>
 <dl class="py class">
@@ -1282,7 +1280,7 @@ It inherits from <a class="reference internal" href="io.html#py:class:io.Buffere
 writeable respectively.  If the <em>buffer_size</em> is omitted it defaults to
 <a class="reference internal" href="io.html#py:data:io.DEFAULT_BUFFER_SIZE"><code class="xref py data docutils literal">DEFAULT_BUFFER_SIZE</code></a>.</p>
 <p><a class="reference internal" href="io.html#py:class:io.BufferedRWPair"><code class="xref py class docutils literal">BufferedRWPair</code></a> implements all of <a class="reference internal" href="io.html#py:class:io.BufferedIOBase"><code class="xref py class docutils literal">BufferedIOBase</code></a>'s methods
-except for <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.detach"><code class="xref py method docutils literal">detach</code></a>, which raises
+except for <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.detach"><code class="xref py method docutils literal">detach()</code></a>, which raises
 <a class="reference internal" href="io.html#py:exception:io.UnsupportedOperation"><code class="xref py exception docutils literal">UnsupportedOperation</code></a>.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
@@ -1360,7 +1358,7 @@ the <em>whence</em> parameter.  The default value for <em>whence</em> is
 <ul>
 <li><p><code class="xref py data docutils literal">SEEK_SET</code> or <code>0</code>: seek from the start of the stream
 (the default); <em>offset</em> must either be a number returned by
-<a class="reference internal" href="io.html#py:method:io.TextIOBase.tell"><code class="xref py method docutils literal">TextIOBase.tell</code></a>, or zero.  Any other <em>offset</em> value
+<a class="reference internal" href="io.html#py:method:io.TextIOBase.tell"><code class="xref py method docutils literal">TextIOBase.tell()</code></a>, or zero.  Any other <em>offset</em> value
 produces undefined behaviour.</p>
 </li>
 <li><p><code class="xref py data docutils literal">SEEK_CUR</code> or <code>1</code>: “seek” to the current position;
@@ -1400,7 +1398,7 @@ written.</p>
 <a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">TextIOBase</code></a>.</p>
 <p><em>encoding</em> gives the name of the encoding that the stream will be decoded or
 encoded with.  In <a href="os.html#utf8-mode">UTF-8 Mode</a>, this defaults to UTF-8.
-Otherwise, it defaults to <a class="reference internal" href="locale.html#py:function:locale.getencoding"><code class="xref py function docutils literal">locale.getencoding</code></a>.
+Otherwise, it defaults to <a class="reference internal" href="locale.html#py:function:locale.getencoding"><code class="xref py function docutils literal">locale.getencoding()</code></a>.
 <code>encoding="locale"</code> can be used to specify the current locale’s encoding
 explicitly. See <a href="io.html#io-text-encoding">Text Encoding</a> for more information.</p>
 <p><em>errors</em> is an optional string that specifies how encoding and decoding
@@ -1414,7 +1412,7 @@ backslashed escape sequence.  When writing, <code>'xmlcharrefreplace'</code>
 (replace with the appropriate XML character reference)  or <code>'namereplace'</code>
 (replace with <code>\N{...}</code> escape sequences) can be used.  Any other error
 handling name that has been registered with
-<a class="reference internal" href="codecs.html#py:function:codecs.register_error"><code class="xref py function docutils literal">codecs.register_error</code></a> is also valid.</p>
+<a class="reference internal" href="codecs.html#py:function:codecs.register_error"><code class="xref py function docutils literal">codecs.register_error()</code></a> is also valid.</p>
 <span id="index-1"></span>
 <p><em>newline</em> controls how line endings are handled.  It can be <code>None</code>,
 <code>''</code>, <code>'\n'</code>, <code>'\r'</code>, and <code>'\r\n'</code>.  It works as follows:</p>
@@ -1435,9 +1433,9 @@ takes place.  If <em>newline</em> is any of the other legal values, any <code>'\
 characters written are translated to the given string.</p>
 </li>
 </ul>
-<p>If <em>line_buffering</em> is <code>True</code>, <a class="reference internal" href="io.html#py:method:io.IOBase.flush"><code class="xref py method docutils literal">flush</code></a> is implied when a call to
+<p>If <em>line_buffering</em> is <code>True</code>, <a class="reference internal" href="io.html#py:method:io.IOBase.flush"><code class="xref py method docutils literal">flush()</code></a> is implied when a call to
 write contains a newline character or a carriage return.</p>
-<p>If <em>write_through</em> is <code>True</code>, calls to <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.write"><code class="xref py method docutils literal">write</code></a> are guaranteed
+<p>If <em>write_through</em> is <code>True</code>, calls to <a class="reference internal" href="io.html#py:method:io.BufferedIOBase.write"><code class="xref py method docutils literal">write()</code></a> are guaranteed
 not to be buffered: any data written on the <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">TextIOWrapper</code></a>
 object is immediately handled to its underlying binary <em>buffer</em>.</p>
 <div class="versionchanged">
@@ -1448,7 +1446,7 @@ object is immediately handled to its underlying binary <em>buffer</em>.</p>
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.3:</span></p>
 <p>The default <em>encoding</em> is now <code>locale.getpreferredencoding(False)</code>
 instead of <code>locale.getpreferredencoding()</code>. Don’t change temporary the
-locale encoding using <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">locale.setlocale</code></a>, use the current locale
+locale encoding using <a class="reference internal" href="locale.html#py:function:locale.setlocale"><code class="xref py function docutils literal">locale.setlocale()</code></a>, use the current locale
 encoding instead of the user preferred encoding.</p>
 </div>
 <div class="versionchanged">
@@ -1507,7 +1505,7 @@ given by the following argument combinations:</p>
 <li><p><code>seek(0, SEEK_SET)</code>: Rewind to the start of the stream.</p>
 </li>
 <li><p><code>seek(cookie, SEEK_SET)</code>: Restore a previous position;
-<em>cookie</em> <strong>must be</strong> a number returned by <a class="reference internal" href="io.html#py:method:io.TextIOWrapper.tell"><code class="xref py method docutils literal">tell</code></a>.</p>
+<em>cookie</em> <strong>must be</strong> a number returned by <a class="reference internal" href="io.html#py:method:io.TextIOWrapper.tell"><code class="xref py method docutils literal">tell()</code></a>.</p>
 </li>
 <li><p><code>seek(0, SEEK_END)</code>: Fast-forward to the end of the stream.</p>
 </li>
@@ -1525,7 +1523,7 @@ and may raise exceptions.</p>
 <dl class="py method">
   <dt id="py:method:io.TextIOWrapper.tell"><code class="sig-name">tell()</code></dt>
   <dd><p>Return the stream position as an opaque number.
-The return value of <code class="xref py method docutils literal">tell</code> can be given as input to <a class="reference internal" href="io.html#py:method:io.TextIOWrapper.seek"><code class="xref py method docutils literal">seek</code></a>,
+The return value of <code class="xref py method docutils literal">tell()</code> can be given as input to <a class="reference internal" href="io.html#py:method:io.TextIOWrapper.seek"><code class="xref py method docutils literal">seek()</code></a>,
 to restore a previous stream position.</p>
 </dd>
 </dl>
@@ -1535,11 +1533,11 @@ to restore a previous stream position.</p>
   <dt id="py:class:io.StringIO"><em class="property">class</em> <code class="sig-name">StringIO(initial_value='', newline='\n')</code></dt>
   <dd><p>A text stream using an in-memory text buffer.  It inherits from
 <a class="reference internal" href="io.html#py:class:io.TextIOBase"><code class="xref py class docutils literal">TextIOBase</code></a>.</p>
-<p>The text buffer is discarded when the <a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close</code></a> method is
+<p>The text buffer is discarded when the <a class="reference internal" href="io.html#py:method:io.IOBase.close"><code class="xref py method docutils literal">close()</code></a> method is
 called.</p>
 <p>The initial value of the buffer can be set by providing <em>initial_value</em>.
 If newline translation is enabled, newlines will be encoded as if by
-<a class="reference internal" href="io.html#py:method:io.TextIOBase.write"><code class="xref py method docutils literal">write</code></a>.  The stream is positioned at the start of the
+<a class="reference internal" href="io.html#py:method:io.TextIOBase.write"><code class="xref py method docutils literal">write()</code></a>.  The stream is positioned at the start of the
 buffer which emulates opening an existing file in a <code>w+</code> mode, making it
 ready for an immediate write from the beginning or for a write that
 would overwrite the initial value.  To emulate opening a file in an <code>a+</code>
@@ -1553,7 +1551,7 @@ newlines are written as <code>\n</code> on all platforms.</p>
 <dl class="py method">
   <dt id="py:method:io.StringIO.getvalue"><code class="sig-name">getvalue()</code></dt>
   <dd><p>Return a <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a> containing the entire contents of the buffer.
-Newlines are decoded as if by <a class="reference internal" href="io.html#py:method:io.TextIOBase.read"><code class="xref py method docutils literal">read</code></a>, although
+Newlines are decoded as if by <a class="reference internal" href="io.html#py:method:io.TextIOBase.read"><code class="xref py method docutils literal">read()</code></a>, although
 the stream position is not changed.</p>
 </dd>
 </dl>
@@ -1565,16 +1563,12 @@ the stream position is not changed.</p>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">output</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">write</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">First line.<span class="hl-constant hl-character hl-escape hl-python">\n</span><span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">Second line.<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">file</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">output</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Retrieve file contents -- this will be
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> &#39;First line.\nSecond line.\n&#39;
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Retrieve file contents -- this will be</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> &#39;First line.\nSecond line.\n&#39;</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">contents</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">output</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">getvalue</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Close object and discard memory buffer --
-</span></span>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> .getvalue() will now raise an exception.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Close object and discard memory buffer --</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> .getvalue() will now raise an exception.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">output</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">close</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </dd>
 </dl>
@@ -1651,7 +1645,7 @@ buffered I/O rather than unbuffered I/O for binary data.</p>
 binary I/O over the same storage, because it requires conversions between
 unicode and binary data using a character codec.  This can become noticeable
 handling huge amounts of text data like large log files.  Also,
-<a class="reference internal" href="io.html#py:method:io.TextIOBase.tell"><code class="xref py method docutils literal">tell</code></a> and <a class="reference internal" href="io.html#py:method:io.TextIOBase.seek"><code class="xref py method docutils literal">seek</code></a> are both quite slow
+<a class="reference internal" href="io.html#py:method:io.TextIOBase.tell"><code class="xref py method docutils literal">tell()</code></a> and <a class="reference internal" href="io.html#py:method:io.TextIOBase.seek"><code class="xref py method docutils literal">seek()</code></a> are both quite slow
 due to the reconstruction algorithm used.</p>
 <p><a class="reference internal" href="io.html#py:class:io.StringIO"><code class="xref py class docutils literal">StringIO</code></a>, however, is a native in-memory unicode container and will
 exhibit similar speed to <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">BytesIO</code></a>.</p>
@@ -1671,9 +1665,9 @@ they can arise from doing I/O in a <a class="reference internal" href="signal.ht
 re-enter a buffered object which it is already accessing, a <a class="reference internal" href="exceptions.html#py:exception:RuntimeError"><code class="xref py exception docutils literal">RuntimeError</code></a>
 is raised.  Note this doesn’t prohibit a different thread from entering the
 buffered object.</p>
-<p>The above implicitly extends to text files, since the <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a> function
+<p>The above implicitly extends to text files, since the <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a> function
 will wrap a buffered object inside a <a class="reference internal" href="io.html#py:class:io.TextIOWrapper"><code class="xref py class docutils literal">TextIOWrapper</code></a>.  This includes
-standard streams and therefore affects the built-in <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print</code></a> function as
+standard streams and therefore affects the built-in <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print()</code></a> function as
 well.</p>
 
       

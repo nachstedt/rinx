@@ -290,8 +290,8 @@ buffers is performed on demand by the Python memory manager through the Python/C
 API functions listed in this document.</p>
 <span id="index-0"></span>
 <p>To avoid memory corruption, extension writers should never try to operate on
-Python objects with the functions exported by the C library: <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a>,
-<a href="#" class="broken-link"><code class="xref c function docutils literal">calloc</code></a>, <a href="#" class="broken-link"><code class="xref c function docutils literal">realloc</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a>.  This will result in  mixed
+Python objects with the functions exported by the C library: <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a>,
+<a href="#" class="broken-link"><code class="xref c function docutils literal">calloc()</code></a>, <a href="#" class="broken-link"><code class="xref c function docutils literal">realloc()</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a>.  This will result in  mixed
 calls between the C allocator and the Python memory manager with fatal
 consequences, because they implement different algorithms and operate on
 different heaps.  However, one may safely allocate and release memory blocks
@@ -340,7 +340,7 @@ how every domain allocates memory or what internal functions each domain calls
 is considered an implementation detail, but for debugging purposes a simplified
 table can be found at <a href="memory.html#default-memory-allocators">Default Memory Allocators</a>.
 The APIs used to allocate and free a block of memory must be from the same domain.
-For example, <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free</code></a> must be used to free memory allocated using <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a>.</p>
+For example, <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free()</code></a> must be used to free memory allocated using <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a>.</p>
 <p>The three allocation domains are:</p>
 <ul>
 <li><p>Raw domain: intended for allocating memory for general-purpose memory
@@ -362,8 +362,8 @@ memory is taken from the Python private heap. See <a href="memory.html#objectint
 <p>The <a class="reference internal" href="../glossary.html#term-free-threading"><span class="xref std std-term">free-threaded</span></a> build requires that only Python objects are allocated using the “object” domain
 and that all Python objects are allocated using that domain. This differs from the prior Python versions,
 where this was only a best practice and not a hard requirement.</p>
-<p>For example, buffers (non-Python objects) should be allocated using <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a>,
-<a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc</code></a>, or <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a>, but not <a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a>.</p>
+<p>For example, buffers (non-Python objects) should be allocated using <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a>,
+<a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc()</code></a>, or <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a>, but not <a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc()</code></a>.</p>
 <p>See <a href="../howto/free-threading-extensions.html#free-threaded-memory-allocation">Memory Allocation APIs</a>.</p>
 </div>
 <a id="raw-memoryinterface"></a>
@@ -372,8 +372,8 @@ where this was only a best practice and not a hard requirement.</p>
 functions are thread-safe, so a <a class="reference internal" href="../glossary.html#term-thread-state"><span class="xref std std-term">thread state</span></a> does not
 need to be <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached</span></a>.</p>
 <p>The <a href="memory.html#default-memory-allocators">default raw memory allocator</a> uses
-the following functions: <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a>, <a href="#" class="broken-link"><code class="xref c function docutils literal">calloc</code></a>, <a href="#" class="broken-link"><code class="xref c function docutils literal">realloc</code></a>
-and <code class="xref c function docutils literal">free</code>; call <code>malloc(1)</code> (or <code>calloc(1, 1)</code>) when requesting
+the following functions: <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a>, <a href="#" class="broken-link"><code class="xref c function docutils literal">calloc()</code></a>, <a href="#" class="broken-link"><code class="xref c function docutils literal">realloc()</code></a>
+and <code class="xref c function docutils literal">free()</code>; call <code>malloc(1)</code> (or <code>calloc(1, 1)</code>) when requesting
 zero bytes.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
@@ -408,17 +408,17 @@ be unchanged to the minimum of the old and the new sizes.</p>
 <em>n</em> is equal to zero, the memory block is resized but is not freed, and the
 returned pointer is non-<code>NULL</code>.</p>
 <p>Unless <em>p</em> is <code>NULL</code>, it must have been returned by a previous call to
-<a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc</code></a>, <a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc</code></a> or
-<a class="reference internal" href="memory.html#c:function:PyMem_RawCalloc"><code class="xref c function docutils literal">PyMem_RawCalloc</code></a>.</p>
-<p>If the request fails, <a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc</code></a> returns <code>NULL</code> and <em>p</em>
+<a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc()</code></a>, <a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc()</code></a> or
+<a class="reference internal" href="memory.html#c:function:PyMem_RawCalloc"><code class="xref c function docutils literal">PyMem_RawCalloc()</code></a>.</p>
+<p>If the request fails, <a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc()</code></a> returns <code>NULL</code> and <em>p</em>
 remains a valid pointer to the previous memory area.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyMem_RawFree"><code class="sig-name">void PyMem_RawFree(void *p)</code></dt>
   <dd><p>Frees the memory block pointed to by <em>p</em>, which must have been returned by a
-previous call to <a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc</code></a>, <a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc</code></a> or
-<a class="reference internal" href="memory.html#c:function:PyMem_RawCalloc"><code class="xref c function docutils literal">PyMem_RawCalloc</code></a>.  Otherwise, or if <code>PyMem_RawFree(p)</code> has been
+previous call to <a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc()</code></a>, <a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc()</code></a> or
+<a class="reference internal" href="memory.html#c:function:PyMem_RawCalloc"><code class="xref c function docutils literal">PyMem_RawCalloc()</code></a>.  Otherwise, or if <code>PyMem_RawFree(p)</code> has been
 called before, undefined behavior occurs.</p>
 <p>If <em>p</em> is <code>NULL</code>, no operation is performed.</p>
 </dd>
@@ -436,7 +436,7 @@ memory from the Python heap.</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>The default allocator is now pymalloc instead of system <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a>.</p>
+<p>The default allocator is now pymalloc instead of system <a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a>.</p>
 </div>
 <dl class="c function">
   <dt id="c:function:PyMem_Malloc"><code class="sig-name">void* PyMem_Malloc(size_t n)</code></dt>
@@ -468,16 +468,16 @@ unchanged to the minimum of the old and the new sizes.</p>
 is equal to zero, the memory block is resized but is not freed, and the
 returned pointer is non-<code>NULL</code>.</p>
 <p>Unless <em>p</em> is <code>NULL</code>, it must have been returned by a previous call to
-<a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a>, <a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc</code></a> or <a class="reference internal" href="memory.html#c:function:PyMem_Calloc"><code class="xref c function docutils literal">PyMem_Calloc</code></a>.</p>
-<p>If the request fails, <a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc</code></a> returns <code>NULL</code> and <em>p</em> remains
+<a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a>, <a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc()</code></a> or <a class="reference internal" href="memory.html#c:function:PyMem_Calloc"><code class="xref c function docutils literal">PyMem_Calloc()</code></a>.</p>
+<p>If the request fails, <a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc()</code></a> returns <code>NULL</code> and <em>p</em> remains
 a valid pointer to the previous memory area.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyMem_Free"><code class="sig-name">void PyMem_Free(void *p)</code></dt>
   <dd><p>Frees the memory block pointed to by <em>p</em>, which must have been returned by a
-previous call to <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a>, <a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc</code></a> or
-<a class="reference internal" href="memory.html#c:function:PyMem_Calloc"><code class="xref c function docutils literal">PyMem_Calloc</code></a>.  Otherwise, or if <code>PyMem_Free(p)</code> has been called
+previous call to <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a>, <a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc()</code></a> or
+<a class="reference internal" href="memory.html#c:function:PyMem_Calloc"><code class="xref c function docutils literal">PyMem_Calloc()</code></a>.  Otherwise, or if <code>PyMem_Free(p)</code> has been called
 before, undefined behavior occurs.</p>
 <p>If <em>p</em> is <code>NULL</code>, no operation is performed.</p>
 </dd>
@@ -486,14 +486,14 @@ before, undefined behavior occurs.</p>
 <em>TYPE</em> refers to any C type.</p>
 <dl class="c macro">
   <dt id="c:macro:PyMem_New"><code class="sig-name">PyMem_New(TYPE, n)</code></dt>
-  <dd><p>Same as <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a>, but allocates <code>(n * sizeof(TYPE))</code> bytes of
+  <dd><p>Same as <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a>, but allocates <code>(n * sizeof(TYPE))</code> bytes of
 memory.  Returns a pointer cast to <code>TYPE*</code>.  The memory will not have
 been initialized in any way.</p>
 </dd>
 </dl>
 <dl class="c macro">
   <dt id="c:macro:PyMem_Resize"><code class="sig-name">PyMem_Resize(p, TYPE, n)</code></dt>
-  <dd><p>Same as <a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc</code></a>, but the memory block is resized to <code>(n *
+  <dd><p>Same as <a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc()</code></a>, but the memory block is resized to <code>(n *
 sizeof(TYPE))</code> bytes.  Returns a pointer cast to <code>TYPE*</code>. On return,
 <em>p</em> will be a pointer to the new memory area, or <code>NULL</code> in the event of
 failure.</p>
@@ -503,7 +503,7 @@ value of <em>p</em> to avoid losing memory when handling errors.</p>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyMem_Del"><code class="sig-name">void PyMem_Del(void *p)</code></dt>
-  <dd><p>Same as <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free</code></a>.</p>
+  <dd><p>Same as <a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free()</code></a>.</p>
 </dd>
 </dl>
 <p>In addition, the following macro sets are provided for calling the Python memory
@@ -572,39 +572,39 @@ unchanged to the minimum of the old and the new sizes.</p>
 is equal to zero, the memory block is resized but is not freed, and the
 returned pointer is non-<code>NULL</code>.</p>
 <p>Unless <em>p</em> is <code>NULL</code>, it must have been returned by a previous call to
-<a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a>, <a class="reference internal" href="memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc</code></a> or <a class="reference internal" href="memory.html#c:function:PyObject_Calloc"><code class="xref c function docutils literal">PyObject_Calloc</code></a>.</p>
-<p>If the request fails, <a class="reference internal" href="memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc</code></a> returns <code>NULL</code> and <em>p</em> remains
+<a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc()</code></a>, <a class="reference internal" href="memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc()</code></a> or <a class="reference internal" href="memory.html#c:function:PyObject_Calloc"><code class="xref c function docutils literal">PyObject_Calloc()</code></a>.</p>
+<p>If the request fails, <a class="reference internal" href="memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc()</code></a> returns <code>NULL</code> and <em>p</em> remains
 a valid pointer to the previous memory area.</p>
 </dd>
 </dl>
 <dl class="c function">
   <dt id="c:function:PyObject_Free"><code class="sig-name">void PyObject_Free(void *p)</code></dt>
   <dd><p>Frees the memory block pointed to by <em>p</em>, which must have been returned by a
-previous call to <a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a>, <a class="reference internal" href="memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc</code></a> or
-<a class="reference internal" href="memory.html#c:function:PyObject_Calloc"><code class="xref c function docutils literal">PyObject_Calloc</code></a>.  Otherwise, or if <code>PyObject_Free(p)</code> has been called
+previous call to <a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc()</code></a>, <a class="reference internal" href="memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc()</code></a> or
+<a class="reference internal" href="memory.html#c:function:PyObject_Calloc"><code class="xref c function docutils literal">PyObject_Calloc()</code></a>.  Otherwise, or if <code>PyObject_Free(p)</code> has been called
 before, undefined behavior occurs.</p>
 <p>If <em>p</em> is <code>NULL</code>, no operation is performed.</p>
 <p>Do not call this directly to free an object’s memory; call the type’s
 <a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a> slot instead.</p>
 <p>Do not use this for memory allocated by <a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_New"><code class="xref c macro docutils literal">PyObject_GC_New</code></a> or
-<a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_NewVar"><code class="xref c macro docutils literal">PyObject_GC_NewVar</code></a>; use <a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del</code></a> instead.</p>
+<a class="reference internal" href="gcsupport.html#c:macro:PyObject_GC_NewVar"><code class="xref c macro docutils literal">PyObject_GC_NewVar</code></a>; use <a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del()</code></a> instead.</p>
 <div class="admonition seealso">
   <p class="admonition-title">See also</p>
 <ul>
-<li><p><a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del</code></a> is the equivalent of this function for memory
+<li><p><a class="reference internal" href="gcsupport.html#c:function:PyObject_GC_Del"><code class="xref c function docutils literal">PyObject_GC_Del()</code></a> is the equivalent of this function for memory
 allocated by types that support garbage collection.</p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Calloc"><code class="xref c function docutils literal">PyObject_Calloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Calloc"><code class="xref c function docutils literal">PyObject_Calloc()</code></a></p>
 </li>
 <li><p><a class="reference internal" href="allocation.html#c:macro:PyObject_New"><code class="xref c macro docutils literal">PyObject_New</code></a></p>
 </li>
 <li><p><a class="reference internal" href="allocation.html#c:macro:PyObject_NewVar"><code class="xref c macro docutils literal">PyObject_NewVar</code></a></p>
 </li>
-<li><p><a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc</code></a></p>
+<li><p><a class="reference internal" href="type.html#c:function:PyType_GenericAlloc"><code class="xref c function docutils literal">PyType_GenericAlloc()</code></a></p>
 </li>
 <li><p><a class="reference internal" href="typeobj.html#c:member:PyTypeObject.tp_free"><code class="xref c member docutils literal">tp_free</code></a></p>
 </li>
@@ -685,7 +685,7 @@ allocated by types that support garbage collection.</p>
 <li><p>Name: value for :envvar:`PYTHONMALLOC` environment variable.</p>
 </li>
 <li><p><code>malloc</code>: system allocators from the standard C library, C functions:
-<a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a>, <a href="#" class="broken-link"><code class="xref c function docutils literal">calloc</code></a>, <a href="#" class="broken-link"><code class="xref c function docutils literal">realloc</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a>.</p>
+<a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a>, <a href="#" class="broken-link"><code class="xref c function docutils literal">calloc()</code></a>, <a href="#" class="broken-link"><code class="xref c function docutils literal">realloc()</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a>.</p>
 </li>
 <li><p><code>pymalloc</code>: <a href="memory.html#pymalloc">pymalloc memory allocator</a>.</p>
 </li>
@@ -762,13 +762,13 @@ with zeros</p>
   <dt id="c:macro:PYMEM_DOMAIN_RAW"><code class="sig-name">PYMEM_DOMAIN_RAW</code></dt>
   <dd><p>Functions:</p>
 <ul>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawCalloc"><code class="xref c function docutils literal">PyMem_RawCalloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawCalloc"><code class="xref c function docutils literal">PyMem_RawCalloc()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawFree"><code class="xref c function docutils literal">PyMem_RawFree</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_RawFree"><code class="xref c function docutils literal">PyMem_RawFree()</code></a></p>
 </li>
 </ul>
 </dd>
@@ -777,13 +777,13 @@ with zeros</p>
   <dt id="c:macro:PYMEM_DOMAIN_MEM"><code class="sig-name">PYMEM_DOMAIN_MEM</code></dt>
   <dd><p>Functions:</p>
 <ul>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a>,</p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a>,</p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_Realloc"><code class="xref c function docutils literal">PyMem_Realloc()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_Calloc"><code class="xref c function docutils literal">PyMem_Calloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_Calloc"><code class="xref c function docutils literal">PyMem_Calloc()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyMem_Free"><code class="xref c function docutils literal">PyMem_Free()</code></a></p>
 </li>
 </ul>
 </dd>
@@ -792,13 +792,13 @@ with zeros</p>
   <dt id="c:macro:PYMEM_DOMAIN_OBJ"><code class="sig-name">PYMEM_DOMAIN_OBJ</code></dt>
   <dd><p>Functions:</p>
 <ul>
-<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Realloc"><code class="xref c function docutils literal">PyObject_Realloc()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Calloc"><code class="xref c function docutils literal">PyObject_Calloc</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Calloc"><code class="xref c function docutils literal">PyObject_Calloc()</code></a></p>
 </li>
-<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a></p>
+<li><p><a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free()</code></a></p>
 </li>
 </ul>
 </dd>
@@ -822,16 +822,16 @@ when the allocator is called.</p>
 the allocator may be called in different interpreters that do not
 share a <a class="reference internal" href="../glossary.html#term-GIL"><span class="xref std std-term">GIL</span></a>.</p>
 <p>If the new allocator is not a hook (does not call the previous allocator),
-the <a class="reference internal" href="memory.html#c:function:PyMem_SetupDebugHooks"><code class="xref c function docutils literal">PyMem_SetupDebugHooks</code></a> function must be called to reinstall the
+the <a class="reference internal" href="memory.html#c:function:PyMem_SetupDebugHooks"><code class="xref c function docutils literal">PyMem_SetupDebugHooks()</code></a> function must be called to reinstall the
 debug hooks on top on the new allocator.</p>
 <p>See also <a class="reference internal" href="init_config.html#c:member:PyPreConfig.allocator"><code class="xref c member docutils literal">PyPreConfig.allocator</code></a> and <a href="init_config.html#c-preinit">Preinitialize Python
 with PyPreConfig</a>.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
-<p><a class="reference internal" href="memory.html#c:function:PyMem_SetAllocator"><code class="xref c function docutils literal">PyMem_SetAllocator</code></a> does have the following contract:</p>
+<p><a class="reference internal" href="memory.html#c:function:PyMem_SetAllocator"><code class="xref c function docutils literal">PyMem_SetAllocator()</code></a> does have the following contract:</p>
 <ul>
-<li><p>It can be called after <a class="reference internal" href="init_config.html#c:function:Py_PreInitialize"><code class="xref c function docutils literal">Py_PreInitialize</code></a> and before
-<a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a> to install a custom memory
+<li><p>It can be called after <a class="reference internal" href="init_config.html#c:function:Py_PreInitialize"><code class="xref c function docutils literal">Py_PreInitialize()</code></a> and before
+<a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a> to install a custom memory
 allocator. There are no restrictions over the installed allocator
 other than the ones imposed by the domain (for instance, the Raw
 Domain allows the allocator to be called without an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a>).
@@ -839,7 +839,7 @@ See <a href="memory.html#allocator-domains-1">the section on allocator domains</
 information.</p>
 </li>
 <li><p>If called after Python has finish initializing (after
-<a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig</code></a> has been called) the allocator
+<a class="reference internal" href="init.html#c:function:Py_InitializeFromConfig"><code class="xref c function docutils literal">Py_InitializeFromConfig()</code></a> has been called) the allocator
 <strong>must</strong> wrap the existing allocator. Substituting the current
 allocator for some other arbitrary one is <strong>not supported</strong>.</p>
 </li>
@@ -860,13 +860,13 @@ to detect memory errors.</p>
 <a id="pymem-debug-hooks"></a>
 <h2 id="debug-hooks-on-the-python-memory-allocators">Debug hooks on the Python memory allocators</h2>
 <p>When <a href="../using/configure.html#debug-build">Python is built in debug mode</a>, the
-<a class="reference internal" href="memory.html#c:function:PyMem_SetupDebugHooks"><code class="xref c function docutils literal">PyMem_SetupDebugHooks</code></a> function is called at the <a href="init_config.html#c-preinit">Python
+<a class="reference internal" href="memory.html#c:function:PyMem_SetupDebugHooks"><code class="xref c function docutils literal">PyMem_SetupDebugHooks()</code></a> function is called at the <a href="init_config.html#c-preinit">Python
 preinitialization</a> to setup debug hooks on Python memory allocators
 to detect memory errors.</p>
 <p>The :envvar:`PYTHONMALLOC` environment variable can be used to install debug
 hooks on a Python compiled in release mode (ex: <code>PYTHONMALLOC=debug</code>).</p>
-<p>The <a class="reference internal" href="memory.html#c:function:PyMem_SetupDebugHooks"><code class="xref c function docutils literal">PyMem_SetupDebugHooks</code></a> function can be used to set debug hooks
-after calling <a class="reference internal" href="memory.html#c:function:PyMem_SetAllocator"><code class="xref c function docutils literal">PyMem_SetAllocator</code></a>.</p>
+<p>The <a class="reference internal" href="memory.html#c:function:PyMem_SetupDebugHooks"><code class="xref c function docutils literal">PyMem_SetupDebugHooks()</code></a> function can be used to set debug hooks
+after calling <a class="reference internal" href="memory.html#c:function:PyMem_SetAllocator"><code class="xref c function docutils literal">PyMem_SetAllocator()</code></a>.</p>
 <p>These debug hooks fill dynamically allocated memory blocks with special,
 recognizable bit patterns. Newly allocated memory is filled with the byte
 <code>0xCD</code> (<code>PYMEM_CLEANBYTE</code>), freed memory is filled with the byte <code>0xDD</code>
@@ -875,8 +875,8 @@ filled with the byte <code>0xFD</code> (<code>PYMEM_FORBIDDENBYTE</code>). Strin
 are unlikely to be valid addresses, floats, or ASCII strings.</p>
 <p>Runtime checks:</p>
 <ul>
-<li><p>Detect API violations. For example, detect if <a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a> is
-called on a memory block allocated by <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a>.</p>
+<li><p>Detect API violations. For example, detect if <a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free()</code></a> is
+called on a memory block allocated by <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a>.</p>
 </li>
 <li><p>Detect write before the start of the buffer (buffer underflow).</p>
 </li>
@@ -884,8 +884,8 @@ called on a memory block allocated by <a class="reference internal" href="memory
 </li>
 <li><p>Check that there is an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> when
 allocator functions of <a class="reference internal" href="memory.html#c:macro:PYMEM_DOMAIN_OBJ"><code class="xref c macro docutils literal">PYMEM_DOMAIN_OBJ</code></a> (ex:
-<a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a>) and <a class="reference internal" href="memory.html#c:macro:PYMEM_DOMAIN_MEM"><code class="xref c macro docutils literal">PYMEM_DOMAIN_MEM</code></a> (ex:
-<a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a>) domains are called.</p>
+<a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc()</code></a>) and <a class="reference internal" href="memory.html#c:macro:PYMEM_DOMAIN_MEM"><code class="xref c macro docutils literal">PYMEM_DOMAIN_MEM</code></a> (ex:
+<a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a>) domains are called.</p>
 </li>
 </ul>
 <p>On error, the debug hooks use the <a class="reference internal" href="../library/tracemalloc.html#py:module:tracemalloc" title="tracemalloc: Trace memory allocations."><code class="xref py module docutils literal">tracemalloc</code></a> module to get the
@@ -949,7 +949,7 @@ filled with PYMEM_DEADBYTE (meaning freed memory is getting used) or
 PYMEM_CLEANBYTE (meaning uninitialized memory is getting used).</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.6:</span></p>
-<p>The <a class="reference internal" href="memory.html#c:function:PyMem_SetupDebugHooks"><code class="xref c function docutils literal">PyMem_SetupDebugHooks</code></a> function now also works on Python
+<p>The <a class="reference internal" href="memory.html#c:function:PyMem_SetupDebugHooks"><code class="xref c function docutils literal">PyMem_SetupDebugHooks()</code></a> function now also works on Python
 compiled in release mode.  On error, the debug hooks now use
 <a class="reference internal" href="../library/tracemalloc.html#py:module:tracemalloc" title="tracemalloc: Trace memory allocations."><code class="xref py module docutils literal">tracemalloc</code></a> to get the traceback where a memory block was allocated.
 The debug hooks now also check if there is an <a class="reference internal" href="../glossary.html#term-attached-thread-state"><span class="xref std std-term">attached thread state</span></a> when
@@ -968,18 +968,18 @@ and <code>0xFB</code> (<code>PYMEM_FORBIDDENBYTE</code>) have been replaced with
 <p>Python has a <em>pymalloc</em> allocator optimized for small objects (smaller or equal
 to 512 bytes) with a short lifetime. It uses memory mappings called “arenas”
 with a fixed size of either 256 KiB on 32-bit platforms or 1 MiB on 64-bit
-platforms. It falls back to <a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc</code></a> and
-<a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc</code></a> for allocations larger than 512 bytes.</p>
+platforms. It falls back to <a class="reference internal" href="memory.html#c:function:PyMem_RawMalloc"><code class="xref c function docutils literal">PyMem_RawMalloc()</code></a> and
+<a class="reference internal" href="memory.html#c:function:PyMem_RawRealloc"><code class="xref c function docutils literal">PyMem_RawRealloc()</code></a> for allocations larger than 512 bytes.</p>
 <p><em>pymalloc</em> is the <a href="memory.html#default-memory-allocators">default allocator</a> of the
-<a class="reference internal" href="memory.html#c:macro:PYMEM_DOMAIN_MEM"><code class="xref c macro docutils literal">PYMEM_DOMAIN_MEM</code></a> (ex: <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc</code></a>) and
-<a class="reference internal" href="memory.html#c:macro:PYMEM_DOMAIN_OBJ"><code class="xref c macro docutils literal">PYMEM_DOMAIN_OBJ</code></a> (ex: <a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc</code></a>) domains.</p>
+<a class="reference internal" href="memory.html#c:macro:PYMEM_DOMAIN_MEM"><code class="xref c macro docutils literal">PYMEM_DOMAIN_MEM</code></a> (ex: <a class="reference internal" href="memory.html#c:function:PyMem_Malloc"><code class="xref c function docutils literal">PyMem_Malloc()</code></a>) and
+<a class="reference internal" href="memory.html#c:macro:PYMEM_DOMAIN_OBJ"><code class="xref c macro docutils literal">PYMEM_DOMAIN_OBJ</code></a> (ex: <a class="reference internal" href="memory.html#c:function:PyObject_Malloc"><code class="xref c function docutils literal">PyObject_Malloc()</code></a>) domains.</p>
 <p>The arena allocator uses the following functions:</p>
 <ul>
-<li><p><code class="xref c function docutils literal">VirtualAlloc</code> and <code class="xref c function docutils literal">VirtualFree</code> on Windows,</p>
+<li><p><code class="xref c function docutils literal">VirtualAlloc()</code> and <code class="xref c function docutils literal">VirtualFree()</code> on Windows,</p>
 </li>
-<li><p><code class="xref c function docutils literal">mmap</code> and <code class="xref c function docutils literal">munmap</code> if available,</p>
+<li><p><code class="xref c function docutils literal">mmap()</code> and <code class="xref c function docutils literal">munmap()</code> if available,</p>
 </li>
-<li><p><a href="#" class="broken-link"><code class="xref c function docutils literal">malloc</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">free</code></a> otherwise.</p>
+<li><p><a href="#" class="broken-link"><code class="xref c function docutils literal">malloc()</code></a> and <a href="#" class="broken-link"><code class="xref c function docutils literal">free()</code></a> otherwise.</p>
 </li>
 </ul>
 <p>This allocator is disabled if Python is configured with the
@@ -1106,7 +1106,7 @@ allocators operating on different heaps.</p>
 <span class="hl-source hl-c"><span class="hl-meta hl-function-call hl-c"><span class="hl-variable hl-function hl-c">free</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-begin hl-c">(</span></span></span><span class="hl-meta hl-function-call hl-c"><span class="hl-meta hl-group hl-c">buf1</span><span class="hl-meta hl-group hl-c"><span class="hl-punctuation hl-section hl-group hl-end hl-c">)</span></span></span><span class="hl-punctuation hl-terminator hl-c">;</span>       <span class="hl-comment hl-block hl-c"><span class="hl-punctuation hl-definition hl-comment hl-c">/*</span> Fatal -- should be PyMem_Free()  <span class="hl-punctuation hl-definition hl-comment hl-c">*/</span></span></span></pre></div>
 <p>In addition to the functions aimed at handling raw memory blocks from the Python
 heap, objects in Python are allocated and released with <a class="reference internal" href="allocation.html#c:macro:PyObject_New"><code class="xref c macro docutils literal">PyObject_New</code></a>,
-<a class="reference internal" href="allocation.html#c:macro:PyObject_NewVar"><code class="xref c macro docutils literal">PyObject_NewVar</code></a> and <a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free</code></a>.</p>
+<a class="reference internal" href="allocation.html#c:macro:PyObject_NewVar"><code class="xref c macro docutils literal">PyObject_NewVar</code></a> and <a class="reference internal" href="memory.html#c:function:PyObject_Free"><code class="xref c function docutils literal">PyObject_Free()</code></a>.</p>
 <p>These will be explained in the next chapter on defining and implementing new
 object types in C.</p>
 

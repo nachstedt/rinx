@@ -488,16 +488,16 @@ attribute.</p>
   <dd><p>Return:</p>
 <ul>
 <li><p><em>obj</em> argument as is, if <em>obj</em> is a <a class="reference internal" href="asyncio-future.html#py:class:asyncio.Future"><code class="xref py class docutils literal">Future</code></a>,
-a <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a>, or a Future-like object (<a class="reference internal" href="asyncio-future.html#py:function:asyncio.isfuture"><code class="xref py function docutils literal">isfuture</code></a>
+a <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a>, or a Future-like object (<a class="reference internal" href="asyncio-future.html#py:function:asyncio.isfuture"><code class="xref py function docutils literal">isfuture()</code></a>
 is used for the test.)</p>
 </li>
 <li><p>a <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> object wrapping <em>obj</em>, if <em>obj</em> is a
-coroutine (<a class="reference internal" href="asyncio-task.html#py:function:asyncio.iscoroutine"><code class="xref py function docutils literal">iscoroutine</code></a> is used for the test);
+coroutine (<a class="reference internal" href="asyncio-task.html#py:function:asyncio.iscoroutine"><code class="xref py function docutils literal">iscoroutine()</code></a> is used for the test);
 in this case the coroutine will be scheduled by
 <code>ensure_future()</code>.</p>
 </li>
 <li><p>a <a class="reference internal" href="asyncio-task.html#py:class:asyncio.Task"><code class="xref py class docutils literal">Task</code></a> object that would await on <em>obj</em>, if <em>obj</em> is an
-awaitable (<a class="reference internal" href="inspect.html#py:function:inspect.isawaitable"><code class="xref py function docutils literal">inspect.isawaitable</code></a> is used for the test.)</p>
+awaitable (<a class="reference internal" href="inspect.html#py:function:inspect.isawaitable"><code class="xref py function docutils literal">inspect.isawaitable()</code></a> is used for the test.)</p>
 </li>
 </ul>
 <p>If <em>obj</em> is neither of the above a <a class="reference internal" href="exceptions.html#py:exception:TypeError"><code class="xref py exception docutils literal">TypeError</code></a> is raised.</p>
@@ -505,7 +505,7 @@ awaitable (<a class="reference internal" href="inspect.html#py:function:inspect.
   <p class="admonition-title">Important</p>
 <p>Save a reference to the result of this function, to avoid
 a task disappearing mid-execution.</p>
-<p>See also the <a class="reference internal" href="asyncio-task.html#py:function:asyncio.create_task"><code class="xref py function docutils literal">create_task</code></a> function which is the
+<p>See also the <a class="reference internal" href="asyncio-task.html#py:function:asyncio.create_task"><code class="xref py function docutils literal">create_task()</code></a> function which is the
 preferred way for creating new tasks or use <a class="reference internal" href="asyncio-task.html#py:class:asyncio.TaskGroup"><code class="xref py class docutils literal">asyncio.TaskGroup</code></a>
 which keeps reference to the task internally.</p>
 </div>
@@ -547,7 +547,7 @@ callback-based code (e.g. in protocols implemented using asyncio
 to interoperate with high-level async/await code.</p>
 <p>The rule of thumb is to never expose Future objects in user-facing
 APIs, and the recommended way to create a Future object is to call
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_future"><code class="xref py method docutils literal">loop.create_future</code></a>.  This way alternative event loop
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.create_future"><code class="xref py method docutils literal">loop.create_future()</code></a>.  This way alternative event loop
 implementations can inject their own optimized implementations
 of a Future object.</p>
 <div class="versionchanged">
@@ -563,9 +563,9 @@ and there is no running event loop.</p>
   <dt id="py:method:asyncio.Future.result"><code class="sig-name">result()</code></dt>
   <dd><p>Return the result of the Future.</p>
 <p>If the Future is <em>done</em> and has a result set by the
-<a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.set_result"><code class="xref py method docutils literal">set_result</code></a> method, the result value is returned.</p>
+<a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.set_result"><code class="xref py method docutils literal">set_result()</code></a> method, the result value is returned.</p>
 <p>If the Future is <em>done</em> and has an exception set by the
-<a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.set_exception"><code class="xref py method docutils literal">set_exception</code></a> method, this method raises the exception.</p>
+<a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.set_exception"><code class="xref py method docutils literal">set_exception()</code></a> method, this method raises the exception.</p>
 <p>If the Future has been <em>cancelled</em>, this method raises
 a <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.CancelledError"><code class="xref py exception docutils literal">CancelledError</code></a> exception.</p>
 <p>If the Future’s result isn’t yet available, this method raises
@@ -590,8 +590,8 @@ already <em>done</em>.</p>
   <dt id="py:method:asyncio.Future.done"><code class="sig-name">done()</code></dt>
   <dd><p>Return <code>True</code> if the Future is <em>done</em>.</p>
 <p>A Future is <em>done</em> if it was <em>cancelled</em> or if it has a result
-or an exception set with <a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.set_result"><code class="xref py method docutils literal">set_result</code></a> or
-<a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.set_exception"><code class="xref py method docutils literal">set_exception</code></a> calls.</p>
+or an exception set with <a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.set_result"><code class="xref py method docutils literal">set_result()</code></a> or
+<a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.set_exception"><code class="xref py method docutils literal">set_exception()</code></a> calls.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -610,15 +610,14 @@ or an exception set with <a class="reference internal" href="asyncio-future.html
 <p>The <em>callback</em> is called with the Future object as its only
 argument.</p>
 <p>If the Future is already <em>done</em> when this method is called,
-the callback is scheduled with <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon"><code class="xref py method docutils literal">loop.call_soon</code></a>.</p>
+the callback is scheduled with <a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon"><code class="xref py method docutils literal">loop.call_soon()</code></a>.</p>
 <p>An optional keyword-only <em>context</em> argument allows specifying a
 custom <a class="reference internal" href="contextvars.html#py:class:contextvars.Context"><code class="xref py class docutils literal">contextvars.Context</code></a> for the <em>callback</em> to run in.
 The current context is used when no <em>context</em> is provided.</p>
-<p><a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial</code></a> can be used to pass parameters
+<p><a class="reference internal" href="functools.html#py:function:functools.partial"><code class="xref py function docutils literal">functools.partial()</code></a> can be used to pass parameters
 to the callback, e.g.:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Call &#39;print(&quot;Future:&quot;, fut)&#39; when &quot;fut&quot; is done.
-</span></span>
+<span class="hl-source hl-python"><span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Call &#39;print(&quot;Future:&quot;, fut)&#39; when &quot;fut&quot; is done.</span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fut</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">add_done_callback</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">functools</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">partial</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">Future:<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="versionchanged">
@@ -674,38 +673,29 @@ asynchronous Task to set result for the Future, and waits until
 the Future has a result:</p>
 <div class="highlight hl-code"><pre>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">set_after</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">fut</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">delay</span><span class="hl-punctuation hl-separator hl-parameters hl-python">,</span> <span class="hl-variable hl-parameter hl-python">value</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Sleep for *delay* seconds.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Sleep for *delay* seconds.</span></span>
 <span class="hl-source hl-python">    <span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">sleep</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">delay</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Set *value* as a result of *fut* Future.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Set *value* as a result of *fut* Future.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fut</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">set_result</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-modifier hl-async hl-python">async</span> <span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get the current event loop.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Get the current event loop.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">get_running_loop</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create a new Future object.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Create a new Future object.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fut</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">create_future</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Run &quot;set_after()&quot; coroutine in a parallel Task.
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> We are using the low-level &quot;loop.create_task()&quot; API here because
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> we already have a reference to the event loop at hand.
-</span></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Otherwise we could have just used &quot;asyncio.create_task()&quot;.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Run &quot;set_after()&quot; coroutine in a parallel Task.</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> We are using the low-level &quot;loop.create_task()&quot; API here because</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> we already have a reference to the event loop at hand.</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Otherwise we could have just used &quot;asyncio.create_task()&quot;.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">loop</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">create_task</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">        <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">set_after</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fut</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">... world<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&#39;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-single hl-python">hello ...<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&#39;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Wait until *fut* has a result (1 second) and print it.
-</span></span>
+<span class="hl-source hl-python">    <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Wait until *fut* has a result (1 second) and print it.</span></span>
 <span class="hl-source hl-python">    <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-keyword hl-other hl-await hl-python">await</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">fut</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">asyncio</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">run</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">main</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
@@ -717,23 +707,23 @@ the Future has a result:</p>
 <li><p>unlike asyncio Futures, <a class="reference internal" href="concurrent.futures.html#py:class:concurrent.futures.Future"><code class="xref py class docutils literal">concurrent.futures.Future</code></a>
 instances cannot be awaited.</p>
 </li>
-<li><p><a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.result"><code class="xref py method docutils literal">asyncio.Future.result</code></a> and <a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.exception"><code class="xref py method docutils literal">asyncio.Future.exception</code></a>
+<li><p><a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.result"><code class="xref py method docutils literal">asyncio.Future.result()</code></a> and <a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.exception"><code class="xref py method docutils literal">asyncio.Future.exception()</code></a>
 do not accept the <em>timeout</em> argument.</p>
 </li>
-<li><p><a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.result"><code class="xref py method docutils literal">asyncio.Future.result</code></a> and <a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.exception"><code class="xref py method docutils literal">asyncio.Future.exception</code></a>
+<li><p><a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.result"><code class="xref py method docutils literal">asyncio.Future.result()</code></a> and <a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.exception"><code class="xref py method docutils literal">asyncio.Future.exception()</code></a>
 raise an <a class="reference internal" href="asyncio-exceptions.html#py:exception:asyncio.InvalidStateError"><code class="xref py exception docutils literal">InvalidStateError</code></a> exception when the Future is not
 <em>done</em>.</p>
 </li>
-<li><p>Callbacks registered with <a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.add_done_callback"><code class="xref py method docutils literal">asyncio.Future.add_done_callback</code></a>
+<li><p>Callbacks registered with <a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.add_done_callback"><code class="xref py method docutils literal">asyncio.Future.add_done_callback()</code></a>
 are not called immediately.  They are scheduled with
-<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon"><code class="xref py method docutils literal">loop.call_soon</code></a> instead.</p>
+<a class="reference internal" href="asyncio-eventloop.html#py:method:asyncio.loop.call_soon"><code class="xref py method docutils literal">loop.call_soon()</code></a> instead.</p>
 </li>
 <li><p>asyncio Future is not compatible with the
-<a class="reference internal" href="concurrent.futures.html#py:function:concurrent.futures.wait"><code class="xref py function docutils literal">concurrent.futures.wait</code></a> and
-<a class="reference internal" href="concurrent.futures.html#py:function:concurrent.futures.as_completed"><code class="xref py function docutils literal">concurrent.futures.as_completed</code></a> functions.</p>
+<a class="reference internal" href="concurrent.futures.html#py:function:concurrent.futures.wait"><code class="xref py function docutils literal">concurrent.futures.wait()</code></a> and
+<a class="reference internal" href="concurrent.futures.html#py:function:concurrent.futures.as_completed"><code class="xref py function docutils literal">concurrent.futures.as_completed()</code></a> functions.</p>
 </li>
-<li><p><a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.cancel"><code class="xref py method docutils literal">asyncio.Future.cancel</code></a> accepts an optional <code>msg</code> argument,
-but <a class="reference internal" href="concurrent.futures.html#py:method:concurrent.futures.Future.cancel"><code class="xref py method docutils literal">concurrent.futures.Future.cancel</code></a> does not.</p>
+<li><p><a class="reference internal" href="asyncio-future.html#py:method:asyncio.Future.cancel"><code class="xref py method docutils literal">asyncio.Future.cancel()</code></a> accepts an optional <code>msg</code> argument,
+but <a class="reference internal" href="concurrent.futures.html#py:method:concurrent.futures.Future.cancel"><code class="xref py method docutils literal">concurrent.futures.Future.cancel()</code></a> does not.</p>
 </li>
 </ul>
 </div>

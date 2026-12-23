@@ -663,7 +663,7 @@ to the value:</p>
 the expected behavior with t-strings is that code that <em>processes</em> the
 <code class="xref py class docutils literal">Template</code> will decide how to interpret and whether to apply
 the <code class="xref py attribute docutils literal">conversion</code>.
-For convenience, the <a class="reference internal" href="string.templatelib.html#py:function:string.templatelib.convert"><code class="xref py function docutils literal">convert</code></a> function can be used to mimic
+For convenience, the <a class="reference internal" href="string.templatelib.html#py:function:string.templatelib.convert"><code class="xref py function docutils literal">convert()</code></a> function can be used to mimic
 f-string conversion semantics.</p>
 </div>
 </dd>
@@ -679,12 +679,12 @@ used as the format specification to present the value:</p>
 <div class="admonition note">
   <p class="admonition-title">Note</p>
 <p>Unlike f-strings, where format specifications are applied automatically
-via the <a class="reference internal" href="functions.html#py:function:format"><code class="xref py function docutils literal">format</code></a> protocol, the expected behavior with
+via the <a class="reference internal" href="functions.html#py:function:format"><code class="xref py function docutils literal">format()</code></a> protocol, the expected behavior with
 t-strings is that code that <em>processes</em> the interpolation will
 decide how to interpret and whether to apply the format specification.
 As a result, <code class="xref py attribute docutils literal">format_spec</code> values in interpolations
 can be arbitrary strings,
-including those that do not conform to the <a class="reference internal" href="functions.html#py:function:format"><code class="xref py function docutils literal">format</code></a> protocol.</p>
+including those that do not conform to the <a class="reference internal" href="functions.html#py:function:format"><code class="xref py function docutils literal">format()</code></a> protocol.</p>
 </div>
 </dd>
 </dl>
@@ -714,11 +714,11 @@ semantics to the given object <em>obj</em>.
 This is frequently useful for custom template string processing logic.</p>
 <p>Three conversion flags are currently supported:</p>
 <ul>
-<li><p><code>'s'</code> which calls <a href="#" class="broken-link"><code class="xref py function docutils literal">str</code></a> on the value (like <code>!s</code>),</p>
+<li><p><code>'s'</code> which calls <a href="#" class="broken-link"><code class="xref py function docutils literal">str()</code></a> on the value (like <code>!s</code>),</p>
 </li>
-<li><p><code>'r'</code> which calls <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr</code></a> (like <code>!r</code>), and</p>
+<li><p><code>'r'</code> which calls <a class="reference internal" href="functions.html#py:function:repr"><code class="xref py function docutils literal">repr()</code></a> (like <code>!r</code>), and</p>
 </li>
-<li><p><code>'a'</code> which calls <a class="reference internal" href="functions.html#py:function:ascii"><code class="xref py function docutils literal">ascii</code></a> (like <code>!a</code>).</p>
+<li><p><code>'a'</code> which calls <a class="reference internal" href="functions.html#py:function:ascii"><code class="xref py function docutils literal">ascii()</code></a> (like <code>!a</code>).</p>
 </li>
 </ul>
 <p>If the conversion flag is <code>None</code>, <em>obj</em> is returned unchanged.</p>

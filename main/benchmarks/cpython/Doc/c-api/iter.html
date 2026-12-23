@@ -240,7 +240,7 @@
 <dl class="c function">
   <dt id="c:function:PyIter_Check"><code class="sig-name">int PyIter_Check(PyObject *o)</code></dt>
   <dd><p>Return non-zero if the object <em>o</em> can be safely passed to
-<a class="reference internal" href="iter.html#c:function:PyIter_NextItem"><code class="xref c function docutils literal">PyIter_NextItem</code></a> and <code>0</code> otherwise.
+<a class="reference internal" href="iter.html#c:function:PyIter_NextItem"><code class="xref c function docutils literal">PyIter_NextItem()</code></a> and <code>0</code> otherwise.
 This function always succeeds.</p>
 </dd>
 </dl>
@@ -266,11 +266,11 @@ Return <code>-1</code>, set <em>item</em> to <code>NULL</code> and set an except
 </dl>
 <dl class="c function">
   <dt id="c:function:PyIter_Next"><code class="sig-name">PyObject* PyIter_Next(PyObject *o)</code></dt>
-  <dd><p>This is an older version of <code class="xref c function docutils literal">PyIter_NextItem</code>,
+  <dd><p>This is an older version of <code class="xref c function docutils literal">PyIter_NextItem()</code>,
 which is retained for backwards compatibility.
-Prefer <a class="reference internal" href="iter.html#c:function:PyIter_NextItem"><code class="xref c function docutils literal">PyIter_NextItem</code></a>.</p>
+Prefer <a class="reference internal" href="iter.html#c:function:PyIter_NextItem"><code class="xref c function docutils literal">PyIter_NextItem()</code></a>.</p>
 <p>Return the next value from the iterator <em>o</em>.  The object must be an iterator
-according to <a class="reference internal" href="iter.html#c:function:PyIter_Check"><code class="xref c function docutils literal">PyIter_Check</code></a> (it is up to the caller to check this).
+according to <a class="reference internal" href="iter.html#c:function:PyIter_Check"><code class="xref c function docutils literal">PyIter_Check()</code></a> (it is up to the caller to check this).
 If there are no remaining values, returns <code>NULL</code> with no exception set.
 If an error occurs while retrieving the item, returns <code>NULL</code> and passes
 along the exception.</p>
@@ -278,7 +278,7 @@ along the exception.</p>
 </dl>
 <dl class="c type">
   <dt id="c:type:PySendResult"><code class="sig-name">PySendResult</code></dt>
-  <dd><p>The enum value used to represent different results of <a class="reference internal" href="iter.html#c:function:PyIter_Send"><code class="xref c function docutils literal">PyIter_Send</code></a>.</p>
+  <dd><p>The enum value used to represent different results of <a class="reference internal" href="iter.html#c:function:PyIter_Send"><code class="xref c function docutils literal">PyIter_Send()</code></a>.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.10:</span></p>
 </div>

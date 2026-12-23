@@ -483,14 +483,14 @@ header using the embedded ISO-8859-1 character.</p>
 sets.</p>
 <p>Optional <em>s</em> is the initial header value.  If <code>None</code> (the default), the
 initial header value is not set.  You can later append to the header with
-<a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append</code></a> method calls.  <em>s</em> may be an instance of <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or
-<a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, but see the <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append</code></a> documentation for semantics.</p>
+<a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append()</code></a> method calls.  <em>s</em> may be an instance of <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a> or
+<a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>, but see the <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append()</code></a> documentation for semantics.</p>
 <p>Optional <em>charset</em> serves two purposes: it has the same meaning as the <em>charset</em>
-argument to the <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append</code></a> method.  It also sets the default character set
-for all subsequent <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append</code></a> calls that omit the <em>charset</em> argument.  If
+argument to the <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append()</code></a> method.  It also sets the default character set
+for all subsequent <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append()</code></a> calls that omit the <em>charset</em> argument.  If
 <em>charset</em> is not provided in the constructor (the default), the <code>us-ascii</code>
 character set is used both as <em>s</em>’s initial charset and as the default for
-subsequent <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append</code></a> calls.</p>
+subsequent <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append()</code></a> calls.</p>
 <p>The maximum line length can be specified explicitly via <em>maxlinelen</em>.  For
 splitting the first line to a shorter value (to account for the field header
 which isn’t included in <em>s</em>, e.g. :mailheader:`Subject`) pass in the name of the
@@ -501,7 +501,7 @@ first line of a long, split header.</p>
 whitespace, and is usually either a space or a hard tab character.  This
 character will be prepended to continuation lines.  <em>continuation_ws</em>
 defaults to a single space character.</p>
-<p>Optional <em>errors</em> is passed straight through to the <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append</code></a> method.</p>
+<p>Optional <em>errors</em> is passed straight through to the <a class="reference internal" href="email.header.html#py:method:email.header.Header.append"><code class="xref py method docutils literal">append()</code></a> method.</p>
 <dl class="py method">
   <dt id="py:method:email.header.Header.append"><code class="sig-name">append(s, charset=None, errors='strict')</code></dt>
   <dd><p>Append the string <em>s</em> to the MIME header.</p>
@@ -625,8 +625,8 @@ new code, we recommend using <a class="reference internal" href="email.headerreg
 <dl class="py function">
   <dt id="py:function:email.header.make_header"><code class="sig-name">make_header(decoded_seq, maxlinelen=None, header_name=None, continuation_ws=' ')</code></dt>
   <dd><p>Create a <a class="reference internal" href="email.header.html#py:class:email.header.Header"><code class="xref py class docutils literal">Header</code></a> instance from a sequence of pairs as returned by
-<a class="reference internal" href="email.header.html#py:function:email.header.decode_header"><code class="xref py function docutils literal">decode_header</code></a>.</p>
-<p><a class="reference internal" href="email.header.html#py:function:email.header.decode_header"><code class="xref py function docutils literal">decode_header</code></a> takes a header value string and returns a sequence of
+<a class="reference internal" href="email.header.html#py:function:email.header.decode_header"><code class="xref py function docutils literal">decode_header()</code></a>.</p>
+<p><a class="reference internal" href="email.header.html#py:function:email.header.decode_header"><code class="xref py function docutils literal">decode_header()</code></a> takes a header value string and returns a sequence of
 pairs of the format <code>(decoded_string, charset)</code> where <em>charset</em> is the name of
 the character set.</p>
 <p>This function takes one of those sequence of pairs and returns a

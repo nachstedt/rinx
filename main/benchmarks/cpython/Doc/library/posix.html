@@ -402,7 +402,7 @@ systems the <a class="reference internal" href="posix.html#py:module:posix" titl
 available through the <a class="reference internal" href="os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> interface.  Once <a class="reference internal" href="os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> is imported, there is
 <em>no</em> performance penalty in using it instead of <a class="reference internal" href="posix.html#py:module:posix" title="posix: The most common POSIX system calls (normally used via module os). (Unix)"><code class="xref py module docutils literal">posix</code></a>.  In addition,
 <a class="reference internal" href="os.html#py:module:os" title="os: Miscellaneous operating system interfaces."><code class="xref py module docutils literal">os</code></a> provides some additional functionality, such as automatically calling
-<a class="reference internal" href="os.html#py:function:os.putenv"><code class="xref py function docutils literal">putenv</code></a> when an entry in <code>os.environ</code> is changed.</p>
+<a class="reference internal" href="os.html#py:function:os.putenv"><code class="xref py function docutils literal">putenv()</code></a> when an entry in <code>os.environ</code> is changed.</p>
 <p>Errors are reported as exceptions; the usual exceptions are given for type
 errors, while errors reported by the system calls raise <a class="reference internal" href="exceptions.html#py:exception:OSError"><code class="xref py exception docutils literal">OSError</code></a>.</p>
 <a id="posix-large-files"></a>
@@ -441,10 +441,10 @@ was started. Keys and values are bytes on Unix and str on Windows. For
 example, <code>environ[b'HOME']</code> (<code>environ['HOME']</code> on Windows) is the
 pathname of your home directory, equivalent to <code>getenv("HOME")</code> in C.</p>
 <p>Modifying this dictionary does not affect the string environment passed on by
-<a class="reference internal" href="os.html#py:function:os.execv"><code class="xref py function docutils literal">execv</code></a>, <a class="reference internal" href="os.html#py:function:os.popen"><code class="xref py function docutils literal">popen</code></a> or <a class="reference internal" href="os.html#py:function:os.system"><code class="xref py function docutils literal">system</code></a>; if you need to
-change the environment, pass <code>environ</code> to <a class="reference internal" href="os.html#py:function:os.execve"><code class="xref py function docutils literal">execve</code></a> or add
+<a class="reference internal" href="os.html#py:function:os.execv"><code class="xref py function docutils literal">execv()</code></a>, <a class="reference internal" href="os.html#py:function:os.popen"><code class="xref py function docutils literal">popen()</code></a> or <a class="reference internal" href="os.html#py:function:os.system"><code class="xref py function docutils literal">system()</code></a>; if you need to
+change the environment, pass <code>environ</code> to <a class="reference internal" href="os.html#py:function:os.execve"><code class="xref py function docutils literal">execve()</code></a> or add
 variable assignments and export statements to the command string for
-<a class="reference internal" href="os.html#py:function:os.system"><code class="xref py function docutils literal">system</code></a> or <a class="reference internal" href="os.html#py:function:os.popen"><code class="xref py function docutils literal">popen</code></a>.</p>
+<a class="reference internal" href="os.html#py:function:os.system"><code class="xref py function docutils literal">system()</code></a> or <a class="reference internal" href="os.html#py:function:os.popen"><code class="xref py function docutils literal">popen()</code></a>.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.2:</span></p>
 <p>On Unix, keys and values are bytes.</p>

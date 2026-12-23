@@ -138,20 +138,20 @@ and <code class="xref py class docutils literal">asyncio.SafeChildWatcher</code>
 will be removed in Python 3.14.
 (Contributed by Kumar Aditya in 94597.)</p>
 </li>
-<li><p><code class="xref py function docutils literal">asyncio.set_child_watcher</code>, <code class="xref py function docutils literal">asyncio.get_child_watcher</code>,
-<code class="xref py method docutils literal">asyncio.AbstractEventLoopPolicy.set_child_watcher</code> and
-<code class="xref py method docutils literal">asyncio.AbstractEventLoopPolicy.get_child_watcher</code> are deprecated
+<li><p><code class="xref py function docutils literal">asyncio.set_child_watcher()</code>, <code class="xref py function docutils literal">asyncio.get_child_watcher()</code>,
+<code class="xref py method docutils literal">asyncio.AbstractEventLoopPolicy.set_child_watcher()</code> and
+<code class="xref py method docutils literal">asyncio.AbstractEventLoopPolicy.get_child_watcher()</code> are deprecated
 and will be removed in Python 3.14.
 (Contributed by Kumar Aditya in 94597.)</p>
 </li>
-<li><p>The <a href="#" class="broken-link"><code class="xref py method docutils literal">get_event_loop</code></a> method of the
+<li><p>The <a href="#" class="broken-link"><code class="xref py method docutils literal">get_event_loop()</code></a> method of the
 default event loop policy now emits a <a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a> if there
 is no current event loop set and it decides to create one.
 (Contributed by Serhiy Storchaka and Guido van Rossum in 100160.)</p>
 </li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="../library/email.html#py:module:email" title="email: Package supporting the parsing, manipulating, and generating email messages."><code class="xref py module docutils literal">email</code></a>: Deprecated the <em>isdst</em> parameter in <a class="reference internal" href="../library/email.utils.html#py:function:email.utils.localtime"><code class="xref py function docutils literal">email.utils.localtime</code></a>.
+<li><p><a class="reference internal" href="../library/email.html#py:module:email" title="email: Package supporting the parsing, manipulating, and generating email messages."><code class="xref py module docutils literal">email</code></a>: Deprecated the <em>isdst</em> parameter in <a class="reference internal" href="../library/email.utils.html#py:function:email.utils.localtime"><code class="xref py function docutils literal">email.utils.localtime()</code></a>.
 (Contributed by Alan Williams in 72346.)</p>
 </li>
 <li><p><a class="reference internal" href="../library/importlib.html#py:module:importlib.abc" title="importlib.abc: Abstract base classes related to import"><code class="xref py module docutils literal">importlib.abc</code></a> deprecated classes:</p>
@@ -182,24 +182,24 @@ volume and maintenance burden.
 Linux, BSDs, and other non-macOS POSIX platforms where <code>'fork'</code> is currently
 the default (84559). Adding a runtime warning about this was deemed too
 disruptive as the majority of code is not expected to care. Use the
-<a class="reference internal" href="../library/multiprocessing.html#py:function:multiprocessing.get_context"><code class="xref py function docutils literal">get_context</code></a> or
-<a class="reference internal" href="../library/multiprocessing.html#py:function:multiprocessing.set_start_method"><code class="xref py function docutils literal">set_start_method</code></a> APIs to explicitly specify when
+<a class="reference internal" href="../library/multiprocessing.html#py:function:multiprocessing.get_context"><code class="xref py function docutils literal">get_context()</code></a> or
+<a class="reference internal" href="../library/multiprocessing.html#py:function:multiprocessing.set_start_method"><code class="xref py function docutils literal">set_start_method()</code></a> APIs to explicitly specify when
 your code <em>requires</em> <code>'fork'</code>.  See <a href="../library/multiprocessing.html#multiprocessing-start-methods">Contexts and start methods</a>.</p>
 </li>
-<li><p><a class="reference internal" href="../library/pathlib.html#py:module:pathlib" title="pathlib: Object-oriented filesystem paths"><code class="xref py module docutils literal">pathlib</code></a>: <a class="reference internal" href="../library/pathlib.html#py:method:pathlib.PurePath.is_relative_to"><code class="xref py method docutils literal">is_relative_to</code></a> and
-<a class="reference internal" href="../library/pathlib.html#py:method:pathlib.PurePath.relative_to"><code class="xref py method docutils literal">relative_to</code></a>: passing additional arguments is
+<li><p><a class="reference internal" href="../library/pathlib.html#py:module:pathlib" title="pathlib: Object-oriented filesystem paths"><code class="xref py module docutils literal">pathlib</code></a>: <a class="reference internal" href="../library/pathlib.html#py:method:pathlib.PurePath.is_relative_to"><code class="xref py method docutils literal">is_relative_to()</code></a> and
+<a class="reference internal" href="../library/pathlib.html#py:method:pathlib.PurePath.relative_to"><code class="xref py method docutils literal">relative_to()</code></a>: passing additional arguments is
 deprecated.</p>
 </li>
-<li><p><a class="reference internal" href="../library/pkgutil.html#py:module:pkgutil" title="pkgutil: Utilities for the import system."><code class="xref py module docutils literal">pkgutil</code></a>: <code class="xref py function docutils literal">pkgutil.find_loader</code> and <code class="xref py function docutils literal">pkgutil.get_loader</code>
+<li><p><a class="reference internal" href="../library/pkgutil.html#py:module:pkgutil" title="pkgutil: Utilities for the import system."><code class="xref py module docutils literal">pkgutil</code></a>: <code class="xref py function docutils literal">pkgutil.find_loader()</code> and <code class="xref py function docutils literal">pkgutil.get_loader()</code>
 now raise <a class="reference internal" href="../library/exceptions.html#py:exception:DeprecationWarning"><code class="xref py exception docutils literal">DeprecationWarning</code></a>;
-use <a class="reference internal" href="../library/importlib.html#py:function:importlib.util.find_spec"><code class="xref py function docutils literal">importlib.util.find_spec</code></a> instead.
+use <a class="reference internal" href="../library/importlib.html#py:function:importlib.util.find_spec"><code class="xref py function docutils literal">importlib.util.find_spec()</code></a> instead.
 (Contributed by Nikita Sobolev in 97850.)</p>
 </li>
 <li><p><a class="reference internal" href="../library/pty.html#py:module:pty" title="pty: Pseudo-Terminal Handling for Unix. (Unix)"><code class="xref py module docutils literal">pty</code></a>:</p>
 <ul>
-<li><p><code>master_open()</code>: use <a class="reference internal" href="../library/pty.html#py:function:pty.openpty"><code class="xref py function docutils literal">pty.openpty</code></a>.</p>
+<li><p><code>master_open()</code>: use <a class="reference internal" href="../library/pty.html#py:function:pty.openpty"><code class="xref py function docutils literal">pty.openpty()</code></a>.</p>
 </li>
-<li><p><code>slave_open()</code>: use <a class="reference internal" href="../library/pty.html#py:function:pty.openpty"><code class="xref py function docutils literal">pty.openpty</code></a>.</p>
+<li><p><code>slave_open()</code>: use <a class="reference internal" href="../library/pty.html#py:function:pty.openpty"><code class="xref py function docutils literal">pty.openpty()</code></a>.</p>
 </li>
 </ul>
 </li>
@@ -207,7 +207,7 @@ use <a class="reference internal" href="../library/importlib.html#py:function:im
 <ul>
 <li><p><code class="xref py data docutils literal">version</code> and <code class="xref py data docutils literal">version_info</code>.</p>
 </li>
-<li><p><a class="reference internal" href="../library/sqlite3.html#py:method:sqlite3.Cursor.execute"><code class="xref py method docutils literal">execute</code></a> and <a class="reference internal" href="../library/sqlite3.html#py:method:sqlite3.Cursor.executemany"><code class="xref py method docutils literal">executemany</code></a>
+<li><p><a class="reference internal" href="../library/sqlite3.html#py:method:sqlite3.Cursor.execute"><code class="xref py method docutils literal">execute()</code></a> and <a class="reference internal" href="../library/sqlite3.html#py:method:sqlite3.Cursor.executemany"><code class="xref py method docutils literal">executemany()</code></a>
 if <a href="../library/sqlite3.html#sqlite3-placeholders">named placeholders</a> are used and
 <em>parameters</em> is a sequence instead of a <a class="reference internal" href="../library/stdtypes.html#py:class:dict"><code class="xref py class docutils literal">dict</code></a>.</p>
 </li>

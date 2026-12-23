@@ -480,7 +480,7 @@ Encountered an end tag : html</pre></div>
   <dt id="py:method:html.parser.HTMLParser.feed"><code class="sig-name">HTMLParser.feed(data)</code></dt>
   <dd><p>Feed some text to the parser.  It is processed insofar as it consists of
 complete elements; incomplete data is buffered until more data is fed or
-<a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.close"><code class="xref py method docutils literal">close</code></a> is called.  <em>data</em> must be <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.</p>
+<a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.close"><code class="xref py method docutils literal">close()</code></a> is called.  <em>data</em> must be <a class="reference internal" href="stdtypes.html#py:class:str"><code class="xref py class docutils literal">str</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -488,7 +488,7 @@ complete elements; incomplete data is buffered until more data is fed or
   <dd><p>Force processing of all buffered data as if it were followed by an end-of-file
 mark.  This method may be redefined by a derived class to define additional
 processing at the end of the input, but the redefined version should always call
-the <a class="reference internal" href="html.parser.html#py:class:html.parser.HTMLParser"><code class="xref py class docutils literal">HTMLParser</code></a> base class method <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.close"><code class="xref py method docutils literal">close</code></a>.</p>
+the <a class="reference internal" href="html.parser.html#py:class:html.parser.HTMLParser"><code class="xref py class docutils literal">HTMLParser</code></a> base class method <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.close"><code class="xref py method docutils literal">close()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -512,7 +512,7 @@ attributes can be preserved, etc.).</p>
 </dl>
 <p>The following methods are called when data or markup elements are encountered
 and they are meant to be overridden in a subclass.  The base class
-implementations do nothing (except for <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_startendtag"><code class="xref py method docutils literal">handle_startendtag</code></a>):</p>
+implementations do nothing (except for <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_startendtag"><code class="xref py method docutils literal">handle_startendtag()</code></a>):</p>
 <dl class="py method">
   <dt id="py:method:html.parser.HTMLParser.handle_starttag"><code class="sig-name">HTMLParser.handle_starttag(tag, attrs)</code></dt>
   <dd><p>This method is called to handle the start tag of an element (e.g. <code>&lt;div id="main"&gt;</code>).</p>
@@ -535,10 +535,10 @@ values.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:html.parser.HTMLParser.handle_startendtag"><code class="sig-name">HTMLParser.handle_startendtag(tag, attrs)</code></dt>
-  <dd><p>Similar to <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_starttag"><code class="xref py method docutils literal">handle_starttag</code></a>, but called when the parser encounters an
+  <dd><p>Similar to <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_starttag"><code class="xref py method docutils literal">handle_starttag()</code></a>, but called when the parser encounters an
 XHTML-style empty tag (<code>&lt;img ... /&gt;</code>).  This method may be overridden by
 subclasses which require this particular lexical information; the default
-implementation simply calls <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_starttag"><code class="xref py method docutils literal">handle_starttag</code></a> and <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_endtag"><code class="xref py method docutils literal">handle_endtag</code></a>.</p>
+implementation simply calls <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_starttag"><code class="xref py method docutils literal">handle_starttag()</code></a> and <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_endtag"><code class="xref py method docutils literal">handle_endtag()</code></a>.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -692,8 +692,8 @@ Data     : &gt;&gt;&gt;
 Named ent: &gt;
 Num ent  : &gt;
 Num ent  : &gt;</pre></div>
-<p>Feeding incomplete chunks to <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.feed"><code class="xref py method docutils literal">feed</code></a> works, but
-<a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_data"><code class="xref py method docutils literal">handle_data</code></a> might be called more than once
+<p>Feeding incomplete chunks to <a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.feed"><code class="xref py method docutils literal">feed()</code></a> works, but
+<a class="reference internal" href="html.parser.html#py:method:html.parser.HTMLParser.handle_data"><code class="xref py method docutils literal">handle_data()</code></a> might be called more than once
 if <em>convert_charrefs</em> is false:</p>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; for chunk in ['&lt;sp', 'an&gt;buff', 'ered', ' text&lt;/s', 'pan&gt;']:

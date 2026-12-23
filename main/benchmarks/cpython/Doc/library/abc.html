@@ -452,10 +452,10 @@ keyword and using <code class="xref py class docutils literal">ABCMeta</code> di
 then acts as a mix-in class.  You can also register unrelated concrete
 classes (even built-in classes) and unrelated ABCs as “virtual subclasses” –
 these and their descendants will be considered subclasses of the registering
-ABC by the built-in <a class="reference internal" href="functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass</code></a> function, but the registering ABC
+ABC by the built-in <a class="reference internal" href="functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass()</code></a> function, but the registering ABC
 won’t show up in their MRO (Method Resolution Order) nor will method
 implementations defined by the registering ABC be callable (not even via
-<a href="#" class="broken-link"><code class="xref py function docutils literal">super</code></a>). [#]_</p>
+<a href="#" class="broken-link"><code class="xref py function docutils literal">super()</code></a>). [#]_</p>
 <p>Classes created with a metaclass of <code class="xref py class docutils literal">ABCMeta</code> have the following method:</p>
 <dl class="py method">
   <dt id="py:method:abc.ABCMeta.register"><code class="sig-name">register(subclass)</code></dt>
@@ -477,8 +477,8 @@ example:</p>
 </div>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
-<p>To detect calls to <code class="xref py method docutils literal">register</code>, you can use the
-<a class="reference internal" href="abc.html#py:function:abc.get_cache_token"><code class="xref py function docutils literal">get_cache_token</code></a> function.</p>
+<p>To detect calls to <code class="xref py method docutils literal">register()</code>, you can use the
+<a class="reference internal" href="abc.html#py:function:abc.get_cache_token"><code class="xref py function docutils literal">get_cache_token()</code></a> function.</p>
 </div>
 </dd>
 </dl>
@@ -487,10 +487,10 @@ example:</p>
   <dt id="py:method:abc.ABCMeta.__subclasshook__"><code class="sig-name">__subclasshook__(subclass)</code></dt>
   <dd><p>(Must be defined as a class method.)</p>
 <p>Check whether <em>subclass</em> is considered a subclass of this ABC.  This means
-that you can customize the behavior of <a class="reference internal" href="functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass</code></a> further without the
-need to call <a class="reference internal" href="abc.html#py:method:abc.ABCMeta.register"><code class="xref py method docutils literal">register</code></a> on every class you want to consider a
+that you can customize the behavior of <a class="reference internal" href="functions.html#py:function:issubclass"><code class="xref py function docutils literal">issubclass()</code></a> further without the
+need to call <a class="reference internal" href="abc.html#py:method:abc.ABCMeta.register"><code class="xref py method docutils literal">register()</code></a> on every class you want to consider a
 subclass of the ABC.  (This class method is called from the
-<a class="reference internal" href="../reference/datamodel.html#py:method:type.__subclasscheck__"><code class="xref py method docutils literal">__subclasscheck__</code></a> method of the ABC.)</p>
+<a class="reference internal" href="../reference/datamodel.html#py:method:type.__subclasscheck__"><code class="xref py method docutils literal">__subclasscheck__()</code></a> method of the ABC.)</p>
 <p>This method should return <code>True</code>, <code>False</code> or <a class="reference internal" href="constants.html#py:data:NotImplemented"><code class="xref py data docutils literal">NotImplemented</code></a>.  If
 it returns <code>True</code>, the <em>subclass</em> is considered a subclass of this ABC.
 If it returns <code>False</code>, the <em>subclass</em> is not considered a subclass of
@@ -528,18 +528,18 @@ mechanism.</p>
 <span class="hl-source hl-python"></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">MyIterable</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">register</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Foo</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <p>The ABC <code>MyIterable</code> defines the standard iterable method,
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__iter__"><code class="xref py method docutils literal">__iter__</code></a>, as an abstract method.  The implementation given
-here can still be called from subclasses.  The <code class="xref py method docutils literal">get_iterator</code> method
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__iter__"><code class="xref py method docutils literal">__iter__()</code></a>, as an abstract method.  The implementation given
+here can still be called from subclasses.  The <code class="xref py method docutils literal">get_iterator()</code> method
 is also part of the <code>MyIterable</code> abstract base class, but it does not have
 to be overridden in non-abstract derived classes.</p>
-<p>The <a class="reference internal" href="abc.html#py:method:abc.ABCMeta.__subclasshook__"><code class="xref py method docutils literal">__subclasshook__</code></a> class method defined here says that any class
-that has an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__iter__"><code class="xref py method docutils literal">__iter__</code></a> method in its
+<p>The <a class="reference internal" href="abc.html#py:method:abc.ABCMeta.__subclasshook__"><code class="xref py method docutils literal">__subclasshook__()</code></a> class method defined here says that any class
+that has an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__iter__"><code class="xref py method docutils literal">__iter__()</code></a> method in its
 <a class="reference internal" href="../reference/datamodel.html#py:attribute:object.__dict__"><code class="xref py attribute docutils literal">__dict__</code></a> (or in that of one of its base classes, accessed
 via the <a class="reference internal" href="../reference/datamodel.html#py:attribute:type.__mro__"><code class="xref py attribute docutils literal">__mro__</code></a> list) is considered a <code>MyIterable</code> too.</p>
 <p>Finally, the last line makes <code>Foo</code> a virtual subclass of <code>MyIterable</code>,
-even though it does not define an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__iter__"><code class="xref py method docutils literal">__iter__</code></a> method (it uses
-the old-style iterable protocol, defined in terms of <a class="reference internal" href="../reference/datamodel.html#py:method:object.__len__"><code class="xref py method docutils literal">__len__</code></a> and
-<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__</code></a>).  Note that this will not make <code>get_iterator</code>
+even though it does not define an <a class="reference internal" href="../reference/datamodel.html#py:method:object.__iter__"><code class="xref py method docutils literal">__iter__()</code></a> method (it uses
+the old-style iterable protocol, defined in terms of <a class="reference internal" href="../reference/datamodel.html#py:method:object.__len__"><code class="xref py method docutils literal">__len__()</code></a> and
+<a class="reference internal" href="../reference/datamodel.html#py:method:object.__getitem__"><code class="xref py method docutils literal">__getitem__()</code></a>).  Note that this will not make <code>get_iterator</code>
 available as a method of <code>Foo</code>, so it is provided separately.</p>
 </dd>
 </dl>
@@ -551,15 +551,15 @@ available as a method of <code>Foo</code>, so it is provided separately.</p>
 or is derived from it.  A class that has a metaclass derived from
 <code class="xref py class docutils literal">ABCMeta</code> cannot be instantiated unless all of its abstract methods
 and properties are overridden.  The abstract methods can be called using any
-of the normal ‘super’ call mechanisms.  <code class="xref py function docutils literal">abstractmethod</code> may be used
+of the normal ‘super’ call mechanisms.  <code class="xref py function docutils literal">abstractmethod()</code> may be used
 to declare abstract methods for properties and descriptors.</p>
 <p>Dynamically adding abstract methods to a class, or attempting to modify the
 abstraction status of a method or class once it is created, are only
-supported using the <a class="reference internal" href="abc.html#py:function:abc.update_abstractmethods"><code class="xref py function docutils literal">update_abstractmethods</code></a> function.  The
-<code class="xref py function docutils literal">abstractmethod</code> only affects subclasses derived using regular
+supported using the <a class="reference internal" href="abc.html#py:function:abc.update_abstractmethods"><code class="xref py function docutils literal">update_abstractmethods()</code></a> function.  The
+<code class="xref py function docutils literal">abstractmethod()</code> only affects subclasses derived using regular
 inheritance; “virtual subclasses” registered with the ABC’s
-<a class="reference internal" href="abc.html#py:method:abc.ABCMeta.register"><code class="xref py method docutils literal">register</code></a> method are not affected.</p>
-<p>When <code class="xref py function docutils literal">abstractmethod</code> is applied in combination with other method
+<a class="reference internal" href="abc.html#py:method:abc.ABCMeta.register"><code class="xref py method docutils literal">register()</code></a> method are not affected.</p>
+<p>When <code class="xref py function docutils literal">abstractmethod()</code> is applied in combination with other method
 descriptors, it should be applied as the innermost decorator, as shown in
 the following usage examples:</p>
 <div class="highlight hl-code"><pre>
@@ -608,7 +608,7 @@ example, Python’s built-in <a class="reference internal" href="functions.html#
   <p class="admonition-title">Note</p>
 <p>Unlike Java abstract methods, these abstract
 methods may have an implementation. This implementation can be
-called via the <a href="#" class="broken-link"><code class="xref py function docutils literal">super</code></a> mechanism from the class that
+called via the <a href="#" class="broken-link"><code class="xref py function docutils literal">super()</code></a> mechanism from the class that
 overrides it.  This could be useful as an end-point for a
 super-call in a framework that uses cooperative
 multiple-inheritance.</p>
@@ -624,11 +624,11 @@ multiple-inheritance.</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.3:</span></p>
 <p>It is now possible to use <a href="#" class="broken-link"><code class="xref py class docutils literal">classmethod</code></a> with
-<a class="reference internal" href="abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abstractmethod</code></a>, making this decorator redundant.</p>
+<a class="reference internal" href="abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abstractmethod()</code></a>, making this decorator redundant.</p>
 </div>
-<p>A subclass of the built-in <a class="reference internal" href="functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod</code></a>, indicating an abstract
-classmethod. Otherwise it is similar to <a class="reference internal" href="abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abstractmethod</code></a>.</p>
-<p>This special case is deprecated, as the <a class="reference internal" href="functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod</code></a> decorator
+<p>A subclass of the built-in <a class="reference internal" href="functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod()</code></a>, indicating an abstract
+classmethod. Otherwise it is similar to <a class="reference internal" href="abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abstractmethod()</code></a>.</p>
+<p>This special case is deprecated, as the <a class="reference internal" href="functions.html#py:function:classmethod"><code class="xref py function docutils literal">classmethod()</code></a> decorator
 is now correctly identified as abstract when applied to an abstract
 method:</p>
 <div class="highlight hl-code"><pre>
@@ -647,11 +647,11 @@ method:</p>
 <div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.3:</span></p>
 <p>It is now possible to use <a href="#" class="broken-link"><code class="xref py class docutils literal">staticmethod</code></a> with
-<a class="reference internal" href="abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abstractmethod</code></a>, making this decorator redundant.</p>
+<a class="reference internal" href="abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abstractmethod()</code></a>, making this decorator redundant.</p>
 </div>
-<p>A subclass of the built-in <a class="reference internal" href="functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod</code></a>, indicating an abstract
-staticmethod. Otherwise it is similar to <a class="reference internal" href="abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abstractmethod</code></a>.</p>
-<p>This special case is deprecated, as the <a class="reference internal" href="functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod</code></a> decorator
+<p>A subclass of the built-in <a class="reference internal" href="functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod()</code></a>, indicating an abstract
+staticmethod. Otherwise it is similar to <a class="reference internal" href="abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abstractmethod()</code></a>.</p>
+<p>This special case is deprecated, as the <a class="reference internal" href="functions.html#py:function:staticmethod"><code class="xref py function docutils literal">staticmethod()</code></a> decorator
 is now correctly identified as abstract when applied to an abstract
 method:</p>
 <div class="highlight hl-code"><pre>
@@ -666,13 +666,13 @@ method:</p>
   <dt id="py:function:abc.abstractproperty"><code class="sig-name">@abstractproperty</code></dt>
   <dd><div class="deprecated">
   <p class="versionmodified deprecated"><span class="versionmodified-label">Deprecated since version 3.3:</span></p>
-<p>It is now possible to use <a class="reference internal" href="functions.html#py:class:property"><code class="xref py class docutils literal">property</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">property.getter</code></a>,
-<a href="#" class="broken-link"><code class="xref py method docutils literal">property.setter</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">property.deleter</code></a> with
-<a class="reference internal" href="abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abstractmethod</code></a>, making this decorator redundant.</p>
+<p>It is now possible to use <a class="reference internal" href="functions.html#py:class:property"><code class="xref py class docutils literal">property</code></a>, <a href="#" class="broken-link"><code class="xref py method docutils literal">property.getter()</code></a>,
+<a href="#" class="broken-link"><code class="xref py method docutils literal">property.setter()</code></a> and <a href="#" class="broken-link"><code class="xref py method docutils literal">property.deleter()</code></a> with
+<a class="reference internal" href="abc.html#py:function:abc.abstractmethod"><code class="xref py function docutils literal">abstractmethod()</code></a>, making this decorator redundant.</p>
 </div>
-<p>A subclass of the built-in <a href="#" class="broken-link"><code class="xref py function docutils literal">property</code></a>, indicating an abstract
+<p>A subclass of the built-in <a href="#" class="broken-link"><code class="xref py function docutils literal">property()</code></a>, indicating an abstract
 property.</p>
-<p>This special case is deprecated, as the <a href="#" class="broken-link"><code class="xref py function docutils literal">property</code></a> decorator
+<p>This special case is deprecated, as the <a href="#" class="broken-link"><code class="xref py function docutils literal">property()</code></a> decorator
 is now correctly identified as abstract when applied to an abstract
 method:</p>
 <div class="highlight hl-code"><pre>
@@ -709,7 +709,7 @@ updated to create a concrete property in a subclass:</p>
   <dd><p>Returns the current abstract base class cache token.</p>
 <p>The token is an opaque object (that supports equality testing) identifying
 the current version of the abstract base class cache for virtual subclasses.
-The token changes with every call to <a class="reference internal" href="abc.html#py:method:abc.ABCMeta.register"><code class="xref py method docutils literal">ABCMeta.register</code></a> on any ABC.</p>
+The token changes with every call to <a class="reference internal" href="abc.html#py:method:abc.ABCMeta.register"><code class="xref py method docutils literal">ABCMeta.register()</code></a> on any ABC.</p>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.4:</span></p>
 </div>

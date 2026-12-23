@@ -440,7 +440,7 @@
 <hr />
 <p>One of the most common tasks is to generate the flat (serialized) version of
 the email message represented by a message object structure.  You will need to
-do this if you want to send your message via <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">smtplib.SMTP.sendmail</code></a>,
+do this if you want to send your message via <a class="reference internal" href="smtplib.html#py:method:smtplib.SMTP.sendmail"><code class="xref py method docutils literal">smtplib.SMTP.sendmail()</code></a>,
 or print the message on the console.  Taking a
 message object structure and producing a serialized representation is the job
 of the generator classes.</p>
@@ -469,8 +469,8 @@ over channels that are not “8 bit clean”.</p>
 <dl class="py class">
   <dt id="py:class:email.generator.BytesGenerator"><em class="property">class</em> <code class="sig-name">BytesGenerator(outfp, mangle_from_=None, maxheaderlen=None, *, policy=None)</code></dt>
   <dd><p>Return a <a class="reference internal" href="email.generator.html#py:class:email.generator.BytesGenerator"><code class="xref py class docutils literal">BytesGenerator</code></a> object that will write any message provided
-to the <a class="reference internal" href="email.generator.html#py:method:email.generator.BytesGenerator.flatten"><code class="xref py method docutils literal">flatten</code></a> method, or any surrogateescape encoded text provided
-to the <a class="reference internal" href="email.generator.html#py:method:email.generator.BytesGenerator.write"><code class="xref py method docutils literal">write</code></a> method, to the <a class="reference internal" href="../glossary.html#term-file-like-object"><span class="xref std std-term">file-like object</span></a> <em>outfp</em>.
+to the <a class="reference internal" href="email.generator.html#py:method:email.generator.BytesGenerator.flatten"><code class="xref py method docutils literal">flatten()</code></a> method, or any surrogateescape encoded text provided
+to the <a class="reference internal" href="email.generator.html#py:method:email.generator.BytesGenerator.write"><code class="xref py method docutils literal">write()</code></a> method, to the <a class="reference internal" href="../glossary.html#term-file-like-object"><span class="xref std std-term">file-like object</span></a> <em>outfp</em>.
 <em>outfp</em> must support a <code>write</code> method that accepts binary data.</p>
 <p>If optional <em>mangle_from_</em> is <code>True</code>, put a <code>&gt;</code> character in front of
 any line in the body that starts with the exact string <code>"From "</code>, that is
@@ -545,8 +545,8 @@ handler, and pass it to the <em>write</em> method of the <em>outfp</em> passed t
 </dd>
 </dl>
 <p>As a convenience, <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> provides the methods
-<a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.as_bytes"><code class="xref py method docutils literal">as_bytes</code></a> and <code>bytes(aMessage)</code> (a.k.a.
-<a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.__bytes__"><code class="xref py method docutils literal">__bytes__</code></a>), which simplify the generation of
+<a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.as_bytes"><code class="xref py method docutils literal">as_bytes()</code></a> and <code>bytes(aMessage)</code> (a.k.a.
+<a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.__bytes__"><code class="xref py method docutils literal">__bytes__()</code></a>), which simplify the generation of
 a serialized binary representation of a message object.  For more detail, see
 <a class="reference internal" href="email.message.html#py:module:email.message" title="email.message: The base class representing email messages."><code class="xref py module docutils literal">email.message</code></a>.</p>
 <p>Because strings cannot represent binary data, the <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a> class must
@@ -559,7 +559,7 @@ to be using <a class="reference internal" href="email.generator.html#py:class:em
 <dl class="py class">
   <dt id="py:class:email.generator.Generator"><em class="property">class</em> <code class="sig-name">Generator(outfp, mangle_from_=None, maxheaderlen=None, *, policy=None)</code></dt>
   <dd><p>Return a <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a> object that will write any message provided
-to the <a class="reference internal" href="email.generator.html#py:method:email.generator.Generator.flatten"><code class="xref py method docutils literal">flatten</code></a> method, or any text provided to the <a class="reference internal" href="email.generator.html#py:method:email.generator.Generator.write"><code class="xref py method docutils literal">write</code></a>
+to the <a class="reference internal" href="email.generator.html#py:method:email.generator.Generator.flatten"><code class="xref py method docutils literal">flatten()</code></a> method, or any text provided to the <a class="reference internal" href="email.generator.html#py:method:email.generator.Generator.write"><code class="xref py method docutils literal">write()</code></a>
 method, to the <a class="reference internal" href="../glossary.html#term-file-like-object"><span class="xref std std-term">file-like object</span></a> <em>outfp</em>.  <em>outfp</em> must support a
 <code>write</code> method that accepts string data.</p>
 <p>If optional <em>mangle_from_</em> is <code>True</code>, put a <code>&gt;</code> character in front of
@@ -628,15 +628,15 @@ exact same options, and <em>fp</em> as the new <em>outfp</em>.</p>
   <dt id="py:method:email.generator.Generator.write"><code class="sig-name">write(s)</code></dt>
   <dd><p>Write <em>s</em> to the <em>write</em> method of the <em>outfp</em> passed to the
 <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a>’s constructor.  This provides just enough file-like
-API for <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a> instances to be used in the <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print</code></a>
+API for <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a> instances to be used in the <a class="reference internal" href="functions.html#py:function:print"><code class="xref py function docutils literal">print()</code></a>
 function.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <p>As a convenience, <a class="reference internal" href="email.message.html#py:class:email.message.EmailMessage"><code class="xref py class docutils literal">EmailMessage</code></a> provides the methods
-<a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.as_string"><code class="xref py method docutils literal">as_string</code></a> and <code>str(aMessage)</code> (a.k.a.
-<a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.__str__"><code class="xref py method docutils literal">__str__</code></a>), which simplify the generation of
+<a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.as_string"><code class="xref py method docutils literal">as_string()</code></a> and <code>str(aMessage)</code> (a.k.a.
+<a class="reference internal" href="email.message.html#py:method:email.message.EmailMessage.__str__"><code class="xref py method docutils literal">__str__()</code></a>), which simplify the generation of
 a formatted string representation of a message object.  For more detail, see
 <a class="reference internal" href="email.message.html#py:module:email.message" title="email.message: The base class representing email messages."><code class="xref py module docutils literal">email.message</code></a>.</p>
 <p>The <a class="reference internal" href="email.generator.html#py:module:email.generator" title="email.generator: Generate flat text email messages from a message structure."><code class="xref py module docutils literal">email.generator</code></a> module also provides a derived class,
@@ -647,7 +647,7 @@ in with information about the part.</p>
 <dl class="py class">
   <dt id="py:class:email.generator.DecodedGenerator"><em class="property">class</em> <code class="sig-name">DecodedGenerator(outfp, mangle_from_=None, maxheaderlen=None, fmt=None, *, policy=None)</code></dt>
   <dd><p>Act like <a class="reference internal" href="email.generator.html#py:class:email.generator.Generator"><code class="xref py class docutils literal">Generator</code></a>, except that for any subpart of the message
-passed to <a class="reference internal" href="email.generator.html#py:method:email.generator.Generator.flatten"><code class="xref py method docutils literal">Generator.flatten</code></a>, if the subpart is of main type
+passed to <a class="reference internal" href="email.generator.html#py:method:email.generator.Generator.flatten"><code class="xref py method docutils literal">Generator.flatten()</code></a>, if the subpart is of main type
 :mimetype:`text`, print the decoded payload of the subpart, and if the main
 type is not :mimetype:`text`, instead of printing it fill in the string
 <em>fmt</em> using information from the part and print the resulting

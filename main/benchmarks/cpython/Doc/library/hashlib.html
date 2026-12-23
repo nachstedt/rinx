@@ -409,7 +409,7 @@ the <a class="reference internal" href="zlib.html#py:module:zlib" title="zlib: L
 </div>
 <h2 id="hash-algorithms">Hash algorithms</h2>
 <p>There is one constructor method named for each type of :dfn:`hash`.  All return
-a hash object with the same simple interface. For example: use <a class="reference internal" href="hashlib.html#py:function:hashlib.sha256"><code class="xref py function docutils literal">sha256</code></a>
+a hash object with the same simple interface. For example: use <a class="reference internal" href="hashlib.html#py:function:hashlib.sha256"><code class="xref py function docutils literal">sha256()</code></a>
 to create a SHA-256 hash object. You can now feed this object with
 <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like objects</span></a> (normally <a class="reference internal" href="stdtypes.html#py:class:bytes"><code class="xref py class docutils literal">bytes</code></a>) using
 the <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.update"><code class="xref py method docutils literal">update</code></a> method.  At any point you can ask it for the
@@ -420,16 +420,16 @@ hash supplied more than 2047 bytes of data at once in its constructor or
 <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.update"><code class="xref py method docutils literal">.update</code></a> method.</p>
 <span id="index-1"></span>
 <p>Constructors for hash algorithms that are always present in this module are
-<a class="reference internal" href="hashlib.html#py:function:hashlib.sha1"><code class="xref py function docutils literal">sha1</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha224"><code class="xref py function docutils literal">sha224</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha256"><code class="xref py function docutils literal">sha256</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha384"><code class="xref py function docutils literal">sha384</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha512"><code class="xref py function docutils literal">sha512</code></a>,
-<a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_224"><code class="xref py function docutils literal">sha3_224</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_256"><code class="xref py function docutils literal">sha3_256</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_384"><code class="xref py function docutils literal">sha3_384</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_512"><code class="xref py function docutils literal">sha3_512</code></a>,
-<a class="reference internal" href="hashlib.html#py:function:hashlib.shake_128"><code class="xref py function docutils literal">shake_128</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.shake_256"><code class="xref py function docutils literal">shake_256</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.blake2b"><code class="xref py function docutils literal">blake2b</code></a>, and <a class="reference internal" href="hashlib.html#py:function:hashlib.blake2s"><code class="xref py function docutils literal">blake2s</code></a>.
-<a class="reference internal" href="hashlib.html#py:function:hashlib.md5"><code class="xref py function docutils literal">md5</code></a> is normally available as well, though it may be missing or blocked
+<a class="reference internal" href="hashlib.html#py:function:hashlib.sha1"><code class="xref py function docutils literal">sha1()</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha224"><code class="xref py function docutils literal">sha224()</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha256"><code class="xref py function docutils literal">sha256()</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha384"><code class="xref py function docutils literal">sha384()</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha512"><code class="xref py function docutils literal">sha512()</code></a>,
+<a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_224"><code class="xref py function docutils literal">sha3_224()</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_256"><code class="xref py function docutils literal">sha3_256()</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_384"><code class="xref py function docutils literal">sha3_384()</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_512"><code class="xref py function docutils literal">sha3_512()</code></a>,
+<a class="reference internal" href="hashlib.html#py:function:hashlib.shake_128"><code class="xref py function docutils literal">shake_128()</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.shake_256"><code class="xref py function docutils literal">shake_256()</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.blake2b"><code class="xref py function docutils literal">blake2b()</code></a>, and <a class="reference internal" href="hashlib.html#py:function:hashlib.blake2s"><code class="xref py function docutils literal">blake2s()</code></a>.
+<a class="reference internal" href="hashlib.html#py:function:hashlib.md5"><code class="xref py function docutils literal">md5()</code></a> is normally available as well, though it may be missing or blocked
 if you are using a rare “FIPS compliant” build of Python.
 These correspond to <a class="reference internal" href="hashlib.html#py:data:hashlib.algorithms_guaranteed"><code class="xref py data docutils literal">algorithms_guaranteed</code></a>.</p>
 <p>Additional algorithms may also be available if your Python distribution’s
 <a class="reference internal" href="hashlib.html#py:module:hashlib" title="hashlib: Secure hash and message digest algorithms."><code class="xref py module docutils literal">hashlib</code></a> was linked against a build of OpenSSL that provides others.
 Others <em>are not guaranteed available</em> on all installations and will only be
-accessible by name via <a class="reference internal" href="hashlib.html#py:function:hashlib.new"><code class="xref py function docutils literal">new</code></a>.  See <a class="reference internal" href="hashlib.html#py:data:hashlib.algorithms_available"><code class="xref py data docutils literal">algorithms_available</code></a>.</p>
+accessible by name via <a class="reference internal" href="hashlib.html#py:function:hashlib.new"><code class="xref py function docutils literal">new()</code></a>.  See <a class="reference internal" href="hashlib.html#py:data:hashlib.algorithms_available"><code class="xref py data docutils literal">algorithms_available</code></a>.</p>
 <div class="admonition warning">
   <p class="admonition-title">Warning</p>
 <p>Some algorithms have known hash collision weaknesses (including MD5 and
@@ -438,10 +438,10 @@ SHA1). Refer to <a href="https://en.wikipedia.org/wiki/Cryptographic_hash_functi
 </div>
 <div class="versionadded">
   <p class="versionmodified added"><span class="versionmodified-label">New in version 3.6:</span></p>
-<p>SHA3 (Keccak) and SHAKE constructors <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_224"><code class="xref py function docutils literal">sha3_224</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_256"><code class="xref py function docutils literal">sha3_256</code></a>,
-<a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_384"><code class="xref py function docutils literal">sha3_384</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_512"><code class="xref py function docutils literal">sha3_512</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.shake_128"><code class="xref py function docutils literal">shake_128</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.shake_256"><code class="xref py function docutils literal">shake_256</code></a>
+<p>SHA3 (Keccak) and SHAKE constructors <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_224"><code class="xref py function docutils literal">sha3_224()</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_256"><code class="xref py function docutils literal">sha3_256()</code></a>,
+<a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_384"><code class="xref py function docutils literal">sha3_384()</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.sha3_512"><code class="xref py function docutils literal">sha3_512()</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.shake_128"><code class="xref py function docutils literal">shake_128()</code></a>, <a class="reference internal" href="hashlib.html#py:function:hashlib.shake_256"><code class="xref py function docutils literal">shake_256()</code></a>
 were added.
-<a class="reference internal" href="hashlib.html#py:function:hashlib.blake2b"><code class="xref py function docutils literal">blake2b</code></a> and <a class="reference internal" href="hashlib.html#py:function:hashlib.blake2s"><code class="xref py function docutils literal">blake2s</code></a> were added.</p>
+<a class="reference internal" href="hashlib.html#py:function:hashlib.blake2b"><code class="xref py function docutils literal">blake2b()</code></a> and <a class="reference internal" href="hashlib.html#py:function:hashlib.blake2s"><code class="xref py function docutils literal">blake2s()</code></a> were added.</p>
 </div>
 <a id="hashlib-usedforsecurity"></a>
 <div class="versionchanged">
@@ -489,7 +489,7 @@ above listed hashes as well as any other algorithms that your OpenSSL
 library may offer.</p>
 </dd>
 </dl>
-<p>Using <a class="reference internal" href="hashlib.html#py:function:hashlib.new"><code class="xref py function docutils literal">new</code></a> with an algorithm name:</p>
+<p>Using <a class="reference internal" href="hashlib.html#py:function:hashlib.new"><code class="xref py function docutils literal">new()</code></a> with an algorithm name:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; h = hashlib.new('sha256')
@@ -538,7 +538,7 @@ library may offer.</p>
   <dd></dd>
 </dl>
 <p>Named constructors such as these are faster than passing an algorithm name to
-<a class="reference internal" href="hashlib.html#py:function:hashlib.new"><code class="xref py function docutils literal">new</code></a>.</p>
+<a class="reference internal" href="hashlib.html#py:function:hashlib.new"><code class="xref py function docutils literal">new()</code></a>.</p>
 <h2 id="attributes">Attributes</h2>
 <p>Hashlib provides the following constant module attributes:</p>
 <dl class="py data">
@@ -556,7 +556,7 @@ excludes it.</p>
   <dt id="py:data:hashlib.algorithms_available"><code class="sig-name">algorithms_available</code></dt>
   <dd><p>A set containing the names of the hash algorithms that are available in the
 running Python interpreter.  These names will be recognized when passed to
-<a class="reference internal" href="hashlib.html#py:function:hashlib.new"><code class="xref py function docutils literal">new</code></a>.  <a href="#" class="broken-link"><code class="xref py attribute docutils literal">algorithms_guaranteed</code></a> will always be a subset.  The
+<a class="reference internal" href="hashlib.html#py:function:hashlib.new"><code class="xref py function docutils literal">new()</code></a>.  <a href="#" class="broken-link"><code class="xref py attribute docutils literal">algorithms_guaranteed</code></a> will always be a subset.  The
 same algorithm may appear multiple times in this set under different names
 (thanks to OpenSSL).</p>
 <div class="versionadded">
@@ -581,7 +581,7 @@ returned by the constructors:</p>
 <dl class="py attribute">
   <dt id="py:attribute:hashlib.hash.name"><code class="sig-name">hash.name</code></dt>
   <dd><p>The canonical name of this hash, always lowercase and always suitable as a
-parameter to <a class="reference internal" href="hashlib.html#py:function:hashlib.new"><code class="xref py function docutils literal">new</code></a> to create another hash of this type.</p>
+parameter to <a class="reference internal" href="hashlib.html#py:function:hashlib.new"><code class="xref py function docutils literal">new()</code></a> to create another hash of this type.</p>
 <div class="versionchanged">
   <p class="versionmodified changed"><span class="versionmodified-label">Changed in version 3.4:</span></p>
 <p>The name attribute has been present in CPython since its inception, but
@@ -601,14 +601,14 @@ equivalent to <code>m.update(a+b)</code>.</p>
 </dl>
 <dl class="py method">
   <dt id="py:method:hashlib.hash.digest"><code class="sig-name">hash.digest()</code></dt>
-  <dd><p>Return the digest of the data passed to the <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.update"><code class="xref py method docutils literal">update</code></a> method so far.
+  <dd><p>Return the digest of the data passed to the <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.update"><code class="xref py method docutils literal">update()</code></a> method so far.
 This is a bytes object of size <a href="#" class="broken-link"><code class="xref py attribute docutils literal">digest_size</code></a> which may contain bytes in
 the whole range from 0 to 255.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:hashlib.hash.hexdigest"><code class="sig-name">hash.hexdigest()</code></dt>
-  <dd><p>Like <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.digest"><code class="xref py method docutils literal">digest</code></a> except the digest is returned as a string object of
+  <dd><p>Like <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.digest"><code class="xref py method docutils literal">digest()</code></a> except the digest is returned as a string object of
 double length, containing only hexadecimal digits.  This may be used to
 exchange the value safely in email or other non-binary environments.</p>
 </dd>
@@ -628,20 +628,20 @@ compute the digests of data sharing a common initial substring.</p>
   <dt id="py:function:hashlib.shake_256"><code class="sig-name">shake_256([, data], *, usedforsecurity=True)</code></dt>
   <dd></dd>
 </dl>
-<p>The <a class="reference internal" href="hashlib.html#py:function:hashlib.shake_128"><code class="xref py function docutils literal">shake_128</code></a> and <a class="reference internal" href="hashlib.html#py:function:hashlib.shake_256"><code class="xref py function docutils literal">shake_256</code></a> algorithms provide variable
+<p>The <a class="reference internal" href="hashlib.html#py:function:hashlib.shake_128"><code class="xref py function docutils literal">shake_128()</code></a> and <a class="reference internal" href="hashlib.html#py:function:hashlib.shake_256"><code class="xref py function docutils literal">shake_256()</code></a> algorithms provide variable
 length digests with length_in_bits//2 up to 128 or 256 bits of security.
 As such, their digest methods require a length. Maximum length is not limited
 by the SHAKE algorithm.</p>
 <dl class="py method">
   <dt id="py:method:hashlib.shake.digest"><code class="sig-name">shake.digest(length)</code></dt>
-  <dd><p>Return the digest of the data passed to the <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.update"><code class="xref py method docutils literal">update</code></a> method so far.
+  <dd><p>Return the digest of the data passed to the <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.update"><code class="xref py method docutils literal">update()</code></a> method so far.
 This is a bytes object of size <em>length</em> which may contain bytes in
 the whole range from 0 to 255.</p>
 </dd>
 </dl>
 <dl class="py method">
   <dt id="py:method:hashlib.shake.hexdigest"><code class="sig-name">shake.hexdigest(length)</code></dt>
-  <dd><p>Like <a class="reference internal" href="hashlib.html#py:method:hashlib.shake.digest"><code class="xref py method docutils literal">digest</code></a> except the digest is returned as a string object of
+  <dd><p>Like <a class="reference internal" href="hashlib.html#py:method:hashlib.shake.digest"><code class="xref py method docutils literal">digest()</code></a> except the digest is returned as a string object of
 double length, containing only hexadecimal digits.  This may be used to
 exchange the value in email or other non-binary environments.</p>
 </dd>
@@ -660,12 +660,12 @@ a file or file-like object.</p>
   <dt id="py:function:hashlib.file_digest"><code class="sig-name">file_digest(fileobj, digest, /)</code></dt>
   <dd><p>Return a digest object that has been updated with contents of file object.</p>
 <p><em>fileobj</em> must be a file-like object opened for reading in binary mode.
-It accepts file objects from  builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open</code></a>, <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">BytesIO</code></a>
-instances, SocketIO objects from <a class="reference internal" href="socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">socket.socket.makefile</code></a>, and
+It accepts file objects from  builtin <a class="reference internal" href="functions.html#py:function:open"><code class="xref py function docutils literal">open()</code></a>, <a class="reference internal" href="io.html#py:class:io.BytesIO"><code class="xref py class docutils literal">BytesIO</code></a>
+instances, SocketIO objects from <a class="reference internal" href="socket.html#py:method:socket.socket.makefile"><code class="xref py method docutils literal">socket.socket.makefile()</code></a>, and
 similar. <em>fileobj</em> must be opened in blocking mode, otherwise a
 <a class="reference internal" href="exceptions.html#py:exception:BlockingIOError"><code class="xref py exception docutils literal">BlockingIOError</code></a> may be raised.</p>
 <p>The function may bypass Python’s I/O and use the file descriptor
-from <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno</code></a> directly. <em>fileobj</em> must be assumed to be
+from <a class="reference internal" href="io.html#py:method:io.IOBase.fileno"><code class="xref py method docutils literal">fileno()</code></a> directly. <em>fileobj</em> must be assumed to be
 in an unknown state after this function returns or raises. It is up to
 the caller to close <em>fileobj</em>.</p>
 <p><em>digest</em> must either be a hash algorithm name as a <em>str</em>, a hash
@@ -713,7 +713,7 @@ uses HMAC as pseudorandom function.</p>
 HMAC, e.g. ‘sha1’ or ‘sha256’. <em>password</em> and <em>salt</em> are interpreted as
 buffers of bytes. Applications and libraries should limit <em>password</em> to
 a sensible length (e.g. 1024). <em>salt</em> should be about 16 or more bytes from
-a proper source, e.g. <a class="reference internal" href="os.html#py:function:os.urandom"><code class="xref py function docutils literal">os.urandom</code></a>.</p>
+a proper source, e.g. <a class="reference internal" href="os.html#py:function:os.urandom"><code class="xref py function docutils literal">os.urandom()</code></a>.</p>
 <p>The number of <em>iterations</em> should be chosen based on the hash algorithm and
 computing power. As of 2022, hundreds of thousands of iterations of SHA-256
 are suggested. For rationale as to why and how to choose what is best for
@@ -744,7 +744,7 @@ pure Python implementation has been removed.</p>
 defined in <span class="target" id="index-4"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7914.html"><strong>RFC 7914</strong></a>.</p>
 <p><em>password</em> and <em>salt</em> must be <a class="reference internal" href="../glossary.html#term-bytes-like-object"><span class="xref std std-term">bytes-like objects</span></a>.  Applications and libraries should limit <em>password</em>
 to a sensible length (e.g. 1024).  <em>salt</em> should be about 16 or more
-bytes from a proper source, e.g. <a class="reference internal" href="os.html#py:function:os.urandom"><code class="xref py function docutils literal">os.urandom</code></a>.</p>
+bytes from a proper source, e.g. <a class="reference internal" href="os.html#py:function:os.urandom"><code class="xref py function docutils literal">os.urandom()</code></a>.</p>
 <p><em>n</em> is the CPU/Memory cost factor, <em>r</em> the block size, <em>p</em> parallelization
 factor and <em>maxmem</em> limits memory (OpenSSL 1.1.0 defaults to 32 MiB).
 <em>dklen</em> is the length of the derived key in bytes.</p>
@@ -922,10 +922,10 @@ hashing.</p>
 <h3 id="examples">Examples</h3>
 <h4 id="simple-hashing">Simple hashing</h4>
 <p>To calculate hash of some data, you should first construct a hash object by
-calling the appropriate constructor function (<a class="reference internal" href="hashlib.html#py:function:hashlib.blake2b"><code class="xref py function docutils literal">blake2b</code></a> or
-<a class="reference internal" href="hashlib.html#py:function:hashlib.blake2s"><code class="xref py function docutils literal">blake2s</code></a>), then update it with the data by calling <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.update"><code class="xref py method docutils literal">update</code></a> on the
+calling the appropriate constructor function (<a class="reference internal" href="hashlib.html#py:function:hashlib.blake2b"><code class="xref py function docutils literal">blake2b()</code></a> or
+<a class="reference internal" href="hashlib.html#py:function:hashlib.blake2s"><code class="xref py function docutils literal">blake2s()</code></a>), then update it with the data by calling <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.update"><code class="xref py method docutils literal">update()</code></a> on the
 object, and, finally, get the digest out of the object by calling
-<a class="reference internal" href="hashlib.html#py:method:hashlib.hash.digest"><code class="xref py method docutils literal">digest</code></a> (or <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.hexdigest"><code class="xref py method docutils literal">hexdigest</code></a> for hex-encoded string).</p>
+<a class="reference internal" href="hashlib.html#py:method:hashlib.hash.digest"><code class="xref py method docutils literal">digest()</code></a> (or <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.hexdigest"><code class="xref py method docutils literal">hexdigest()</code></a> for hex-encoded string).</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; from hashlib import blake2b
@@ -942,7 +942,7 @@ constructor as the positional argument:</p>
 &gt;&gt;&gt; blake2b(b'Hello world').hexdigest()
 '6ff843ba685842aa82031d3f53c48b66326df7639a63d128974c5c14f31a0f33343a8c65551134ed1ae0f2b0dd2bb495dc81039e3eeb0aa1bb0388bbeac29183'</pre></div>
 </blockquote>
-<p>You can call <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.update"><code class="xref py method docutils literal">hash.update</code></a> as many times as you need to iteratively
+<p>You can call <a class="reference internal" href="hashlib.html#py:method:hashlib.hash.update"><code class="xref py method docutils literal">hash.update()</code></a> as many times as you need to iteratively
 update the hash:</p>
 <blockquote>
 <div class="highlight hl-code"><pre>
@@ -1145,18 +1145,15 @@ digest:</p>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">buf</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-python">bytearray</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">6000</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Left leaf
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Left leaf</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">h00</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">blake2b</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">buf</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-separator hl-slice hl-python">:</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">LEAF_SIZE</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">fanout</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">FANOUT</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">depth</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">DEPTH</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-constant hl-language hl-python">...</span>               <span class="hl-variable hl-parameter hl-python">leaf_size</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">LEAF_SIZE</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">inner_size</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">INNER_SIZE</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-constant hl-language hl-python">...</span>               <span class="hl-variable hl-parameter hl-python">node_offset</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">node_depth</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">last_node</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">False</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Right leaf
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Right leaf</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">h01</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">blake2b</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-item-access hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">buf</span></span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-begin hl-python">[</span></span><span class="hl-meta hl-item-access hl-arguments hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">LEAF_SIZE</span></span><span class="hl-punctuation hl-separator hl-slice hl-python">:</span></span><span class="hl-meta hl-item-access hl-python"><span class="hl-punctuation hl-section hl-brackets hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">fanout</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">FANOUT</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">depth</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">DEPTH</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-constant hl-language hl-python">...</span>               <span class="hl-variable hl-parameter hl-python">leaf_size</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">LEAF_SIZE</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">inner_size</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">INNER_SIZE</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-constant hl-language hl-python">...</span>               <span class="hl-variable hl-parameter hl-python">node_offset</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">node_depth</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">last_node</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Root node
-</span></span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> Root node</span></span>
 <span class="hl-source hl-python"><span class="hl-constant hl-language hl-python">...</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">h10</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">blake2b</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-variable hl-parameter hl-python">digest_size</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">32</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">fanout</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">FANOUT</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">depth</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">DEPTH</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-constant hl-language hl-python">...</span>               <span class="hl-variable hl-parameter hl-python">leaf_size</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">LEAF_SIZE</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">inner_size</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-other hl-constant hl-python">INNER_SIZE</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
 <span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-constant hl-language hl-python">...</span>               <span class="hl-variable hl-parameter hl-python">node_offset</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">0</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">node_depth</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">1</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-variable hl-parameter hl-python">last_node</span><span class="hl-keyword hl-operator hl-assignment hl-python">=</span><span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
