@@ -54,6 +54,7 @@ Welcome to the Rinx example.
    contents/index
    default_role/index
    ignored_roles/index
+   smartquotes_off/index
    rst_prolog/index
    sectnum/index
    dropdown/index

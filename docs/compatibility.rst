@@ -129,9 +129,12 @@ Inline markup
      - ✅ ℹ️
      - - ``:ref:`` and ``:any:`` without a title show the target's name; Sphinx
          warns, as an inline target has no title.
-   * - Smart typography (``---``, ``--``, ``...``)
-     - ✅
-     -
+   * - Smart typography (``"``, ``'``, ``---``, ``--``, ``...``)
+     - 🔶
+     - - The quotes are always English; there is no ``language`` setting.
+       - ``smartquotes`` is set per library, in its ``rinx_parser.toml``.
+         ``smartquotes_action`` and ``smartquotes_excludes`` are missing.
+       - A link showing nothing but its URL shows it unchanged.
    * - Inline-markup recognition rules (start/end-string context)
      - ✅
      -

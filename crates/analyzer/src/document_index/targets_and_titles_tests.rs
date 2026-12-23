@@ -23,6 +23,7 @@ fn test_analyze_returns_default_index_for_populated_document() {
     let doc = Document::new(
         "test.rst".to_string(),
         vec![Node::Heading {
+            name: None,
             level: 1,
             text: vec![InlineNode::Text("Title".to_string())],
             block: None,
@@ -71,11 +72,13 @@ fn test_analyze_extracts_h1_title() {
         vec![
             Node::paragraph(vec![InlineNode::Text("some text".to_string())]),
             Node::Heading {
+                name: None,
                 level: 1,
                 text: vec![InlineNode::Text("My Title".to_string())],
                 block: None,
             },
             Node::Heading {
+                name: None,
                 level: 1,
                 text: vec![InlineNode::Text("Ignored Second H1".to_string())],
                 block: None,
@@ -118,6 +121,7 @@ fn test_analyze_extracts_h1_title_as_plain_text_when_heading_has_domain_object_r
     let doc = Document::new(
         "docs/greetings.rst".to_string(),
         vec![Node::Heading {
+            name: None,
             level: 1,
             text: vec![
                 InlineNode::Text("The ".to_string()),
@@ -664,6 +668,7 @@ fn contents_named(name: Option<&str>) -> Node {
         ..rinx_ast::ContentsOptions::default()
     };
     Node::directive(Directive::Contents(rinx_ast::Contents {
+        title_name: None,
         title: None,
         options,
     }))
@@ -857,6 +862,7 @@ fn label(name: &str) -> Node {
 
 fn heading(title: &str) -> Node {
     Node::Heading {
+        name: None,
         level: 2,
         text: vec![InlineNode::Text(title.to_string())],
         block: None,
@@ -1192,6 +1198,7 @@ fn test_analyze_records_the_anchor_of_a_label_a_section_has_the_id_of() {
         "page.rst".to_string(),
         vec![
             Node::Heading {
+                name: None,
                 level: 1,
                 text: vec![InlineNode::Text("Setup".to_string())],
                 block: None,

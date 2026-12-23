@@ -121,6 +121,7 @@ mod tests {
         // Given
         let nodes = vec![
             Node::Heading {
+                name: None,
                 level: 1,
                 text: vec![InlineNode::Text("Title".to_string())],
                 block: None,

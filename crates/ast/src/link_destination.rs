@@ -26,7 +26,25 @@ pub enum HyperlinkTarget {
     /// `` `text <destination>`_ ``: the destination written in the reference.
     /// Its text also becomes a target of the document, as in docutils, so a
     /// later `` `text`_ `` reaches the same destination.
-    Embedded(LinkDestination),
+    Embedded {
+        /// The name of that target, where the text shown does not say it:
+        /// smart typography changed it.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        name: Option<TargetName>,
+        destination: LinkDestination,
+    },
+}
+
+impl HyperlinkTarget {
+    /// The `destination` embedded in a reference whose text is the name of
+    /// the target it makes.
+    #[must_use]
+    pub const fn embedded(destination: LinkDestination) -> Self {
+        Self::Embedded {
+            name: None,
+            destination,
+        }
+    }
 }
 
 #[cfg(test)]
@@ -38,8 +56,8 @@ mod tests {
         // Given
         let targets = [
             HyperlinkTarget::Reference(TargetName::new("Python")),
-            HyperlinkTarget::Embedded(LinkDestination::Uri("#usage".to_string())),
-            HyperlinkTarget::Embedded(LinkDestination::Name(TargetName::new("Python"))),
+            HyperlinkTarget::embedded(LinkDestination::Uri("#usage".to_string())),
+            HyperlinkTarget::embedded(LinkDestination::Name(TargetName::new("Python"))),
         ];
 
         // When / Then

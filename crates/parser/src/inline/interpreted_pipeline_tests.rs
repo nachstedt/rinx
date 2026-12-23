@@ -504,6 +504,7 @@ fn paragraph_ignoring(input: &str, ignored: &[&str]) -> Vec<InlineNode> {
             ignored.iter().map(|name| (*name).to_string()).collect(),
         )
         .unwrap(),
+        ..crate::ParserConfig::default()
     };
     let ctx = crate::ParseCtx::with_domain(rinx_ast::Domain::Py).with_parser_config(&config);
     let doc = crate::parse("test.rst", input, &ctx).document;
@@ -590,6 +591,7 @@ fn reported(input: &str, ignored: &[&str]) -> Vec<(DiagnosticCode, String, Optio
             ignored.iter().map(|name| (*name).to_string()).collect(),
         )
         .unwrap(),
+        ..crate::ParserConfig::default()
     };
     let ctx = crate::ParseCtx::with_domain(rinx_ast::Domain::Py).with_parser_config(&config);
     crate::parse("test.rst", input, &ctx)

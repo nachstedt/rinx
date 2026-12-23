@@ -10,6 +10,7 @@ fn tally_ignoring(ignored: &[&str], text: &str) -> ConstructTally {
     let config = ParserConfig {
         ignored_roles: IgnoredRoles::new(ignored.iter().map(ToString::to_string).collect())
             .expect("valid names"),
+        ..ParserConfig::default()
     };
     let ctx = ParseCtx::default().with_parser_config(&config);
     let parsed = parse("index.rst", text, &ctx);

@@ -84,7 +84,8 @@ pub struct ParseSettings {
     /// The text parsed at the end of every document — `rst_epilog`.
     pub epilog: Option<Splice>,
     /// What the project's `rinx_parser.toml` tells the parser: a Bazel
-    /// library's `parse_config`, else the file beside `conf.py`.
+    /// library's `parse_config`, else the file beside `conf.py`, else what
+    /// `conf.py` itself sets of it.
     pub config: ParserConfig,
     /// The entity vocabulary documents are parsed against — converted from
     /// the project's sphinx-needs configuration. Shared, since every parse

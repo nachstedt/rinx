@@ -162,6 +162,14 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
         .epilog
         .as_ref()
         .and_then(|splice| create(EPILOG_FILE, with_final_newline(&splice.text)));
+    let parse_config = if root.join(PARSER_CONFIG_FILE).is_file() {
+        Some(PARSER_CONFIG_FILE.to_string())
+    } else {
+        // Of a parse configuration, `conf.py` itself sets this only.
+        (!settings.parse.config.smartquotes)
+            .then(|| create(PARSER_CONFIG_FILE, "smartquotes = false\n".to_string()))
+            .flatten()
+    };
     let entity_schema = match &facts.needs {
         Some(ConvertedNeeds::Schema { toml, unconverted }) => {
             planner.findings.extend(unconverted.iter().map(|entry| {
@@ -202,10 +210,7 @@ pub fn plan_migration(project: &mut Project, options: &MigrationOptions) -> Opti
         diagrams,
         jinja: options.jinja || settings.parse.jinja.is_some(),
         entity_schema,
-        parse_config: root
-            .join(PARSER_CONFIG_FILE)
-            .is_file()
-            .then(|| PARSER_CONFIG_FILE.to_string()),
+        parse_config,
         config: SITE_CONFIG_FILE.to_string(),
         py_modindex: facts.py_modindex && py_modules,
     };

@@ -109,7 +109,10 @@ pub(crate) fn placed_heading(
     node: &Node,
     source_map: &rinx_ast::SourceMap,
 ) -> (u8, Vec<rinx_ast::InlineNode>, Option<Span>) {
-    let Node::Heading { level, text, block } = node else {
+    let Node::Heading {
+        level, text, block, ..
+    } = node
+    else {
         panic!("expected a heading, found {node:?}");
     };
     (

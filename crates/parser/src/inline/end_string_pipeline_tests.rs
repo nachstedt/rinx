@@ -18,7 +18,7 @@ fn links(input: &str) -> Vec<(String, HyperlinkTarget)> {
 }
 
 fn embedded_uri(uri: &str) -> HyperlinkTarget {
-    HyperlinkTarget::Embedded(LinkDestination::Uri(uri.to_string()))
+    HyperlinkTarget::embedded(LinkDestination::Uri(uri.to_string()))
 }
 
 #[test]
@@ -150,7 +150,7 @@ fn test_parse_leaves_a_quoted_backquote_before_a_reference_suffix_as_text() {
 fn test_parse_reads_an_embedded_uri_ending_in_an_underscore_as_a_uri() {
     // Given — absolute URIs and an email address, which docutils' URI
     // pattern matches, and a relative one, which names a target
-    let alias = HyperlinkTarget::Embedded(LinkDestination::Name(TargetName::new("foo")));
+    let alias = HyperlinkTarget::embedded(LinkDestination::Name(TargetName::new("foo")));
     for (input, shown, target) in [
         (
             "`x <https://example.org/foo_>`_",

@@ -27,7 +27,7 @@ use crate::directive::Directive;
 use crate::explicit_target::{ExplicitTargetKind, explicit_targets_among};
 use crate::glossary_entry::term_id;
 use crate::inline_lists::for_each_inline_list;
-use crate::inline_node::{InlineNode, inline_plain_text};
+use crate::inline_node::{InlineNode, written_name};
 use crate::node::Node;
 use crate::section_id::{AnchorIdAllocator, SectionId, section_slug};
 use crate::target_name::TargetName;
@@ -73,8 +73,9 @@ impl DocumentAnchors {
             // Before the section itself: docutils names the inline targets
             // of a title while it reads it.
             let named = anchors.name_targets(node, &chained);
-            if let Node::Heading { text, .. } = node {
-                let id = anchors.name_section(&inline_plain_text(text), &labels_above);
+            if let Node::Heading { name, text, .. } = node {
+                let title = written_name(name.as_deref(), text);
+                let id = anchors.name_section(&title, &labels_above);
                 anchors.sections.insert(index, id);
             }
             if node.hands_targets_on() {
@@ -101,9 +102,9 @@ impl DocumentAnchors {
     pub fn sections_by_title(&self, nodes: &[Node]) -> BTreeMap<TargetName, Vec<SectionId>> {
         let mut by_title: BTreeMap<TargetName, Vec<SectionId>> = BTreeMap::new();
         for (index, id) in &self.sections {
-            if let Some(Node::Heading { text, .. }) = nodes.get(*index) {
+            if let Some(Node::Heading { name, text, .. }) = nodes.get(*index) {
                 by_title
-                    .entry(TargetName::new(&inline_plain_text(text)))
+                    .entry(TargetName::new(&written_name(name.as_deref(), text)))
                     .or_default()
                     .push(id.clone());
             }
@@ -236,6 +237,7 @@ mod tests {
 
     fn heading(title: &str) -> Node {
         Node::Heading {
+            name: None,
             level: 2,
             text: vec![InlineNode::Text(title.to_string())],
             block: None,
@@ -299,6 +301,28 @@ mod tests {
 
         // When / Then
         assert_eq!(section_ids(&nodes), ["overview", "overview-1"]);
+    }
+
+    #[test]
+    fn test_a_section_is_identified_by_its_written_name() {
+        // Given
+        let nodes = vec![Node::Heading {
+            level: 2,
+            name: Some("What's new".to_string()),
+            text: vec![InlineNode::Text("What\u{2019}s new".to_string())],
+            block: None,
+        }];
+
+        // When
+        let anchors = DocumentAnchors::of(&nodes);
+
+        // Then
+        assert_eq!(anchors.sections()[&0].as_str(), "what-s-new");
+        assert!(
+            anchors
+                .sections_by_title(&nodes)
+                .contains_key(&TargetName::new("what's new"))
+        );
     }
 
     #[test]
@@ -574,6 +598,7 @@ mod tests {
         };
         let nodes = vec![
             Node::Heading {
+                name: None,
                 level: 2,
                 text: vec![inline("The Setup")],
                 block: None,

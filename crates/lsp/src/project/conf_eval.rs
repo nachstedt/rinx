@@ -50,6 +50,7 @@ const READ_SETTINGS: &[&str] = &[
     "default_role",
     "rst_prolog",
     "rst_epilog",
+    "smartquotes",
     "numfig",
     "numfig_secnum_depth",
     "highlight_language",

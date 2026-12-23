@@ -119,7 +119,7 @@ mod tests {
             alias("docs", "install"),
             Node::paragraph(vec![InlineNode::Hyperlink {
                 text: "Guide".to_string(),
-                target: HyperlinkTarget::Embedded(LinkDestination::Name(TargetName::new(
+                target: HyperlinkTarget::embedded(LinkDestination::Name(TargetName::new(
                     "install",
                 ))),
                 span: None,

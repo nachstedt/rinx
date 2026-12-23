@@ -441,6 +441,7 @@ mod tests {
             path.to_string(),
             vec![
                 Node::Heading {
+                    name: None,
                     level: 1,
                     text: vec![InlineNode::Text(path.to_string())],
                     block: None,

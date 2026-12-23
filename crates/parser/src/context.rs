@@ -238,7 +238,8 @@ pub struct ParseCtx<'a> {
     /// schema file, and only the worker knows where that is. This crate reads
     /// a map it can hand straight to [`ParseFileLoader::load`] with no anchor.
     pub import_keys: &'a BTreeMap<String, String>,
-    /// The library's `rinx_parser.toml`: the roles it ignores.
+    /// The library's `rinx_parser.toml`: the roles it ignores, and whether
+    /// its prose is set in smart typography.
     config: &'a ParserConfig,
     /// The role a bare `` `text` `` is read as until a `.. default-role::`
     /// says otherwise: the library's `default_role`, Sphinx's `conf.py`
@@ -506,6 +507,12 @@ impl<'a> ParseCtx<'a> {
     #[must_use]
     pub(crate) fn ignores_role(&self, name: &str) -> bool {
         self.config.ignored_roles.contains(name)
+    }
+
+    /// Whether prose is set in smart typography.
+    #[must_use]
+    pub(crate) const fn smartquotes(&self) -> bool {
+        self.config.smartquotes
     }
 
     /// The same context, reading a bare `` `text` `` as `role` until a

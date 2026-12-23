@@ -108,13 +108,17 @@ document that a ``rinx_site`` renders, not HTML.
 Parse configuration
 ~~~~~~~~~~~~~~~~~~~
 
-A ``rinx_parser.toml`` holds one setting today:
+A ``rinx_parser.toml`` holds two settings, each of them optional:
 
 .. code-block:: toml
 
    # The roles this library's documents write that rinx does not implement —
    # a Sphinx extension of the project's own would provide them.
    ignored_roles = ["issue", "cite:p"]
+
+   # Whether quotes, dashes and dots in prose become typographic ones.
+   # The default is true.
+   smartquotes = false
 
 An ignored role is shown as its text, as docutils shows a role it has no
 meaning for: ``:issue:`4321``` reads ``4321``, and it is not reported. A role
@@ -123,6 +127,11 @@ reported as ``interpreted.unknown-role`` (``interpreted.unsupported-role`` for
 one Sphinx defines). A role a ``.. role::`` defines
 or the entity schema declares is never ignored, and listing a role rinx
 implements whatever the default domain, an unknown key or a name no role is written with fails the build.
+
+``smartquotes`` is Sphinx's setting of the same name (see :ref:`syntax`). The
+quotes are English ones, so turn it off for documents in a language quoting
+differently.
+
 The language server reads the same file beside a Sphinx project's ``conf.py``
 (see :ref:`vscode`).
 

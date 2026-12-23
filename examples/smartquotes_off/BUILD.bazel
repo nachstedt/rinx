@@ -1,0 +1,15 @@
+"""Documents whose punctuation is shown as it is typed.
+
+A library's `parse_config` names its `rinx_parser.toml`, whose
+`smartquotes = false` turns smart typography off, as Sphinx's `conf.py` setting
+of the same name does.
+"""
+
+load("@rinx//:defs.bzl", "rinx_library")
+
+rinx_library(
+    name = "docs",
+    srcs = ["index.rst"],
+    parse_config = "rinx_parser.toml",
+    visibility = ["//visibility:public"],
+)

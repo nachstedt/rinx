@@ -136,10 +136,10 @@ impl BodyLinks<'_> {
             InlineNode::Hyperlink { target, .. } => {
                 let written = match &*target {
                     HyperlinkTarget::Reference(name) => LinkDestination::Name(name.clone()),
-                    HyperlinkTarget::Embedded(destination) => destination.clone(),
+                    HyperlinkTarget::Embedded { destination, .. } => destination.clone(),
                 };
                 if let Some(uri) = self.targets.destination_href(&written) {
-                    *target = HyperlinkTarget::Embedded(LinkDestination::Uri(uri.to_string()));
+                    *target = HyperlinkTarget::embedded(LinkDestination::Uri(uri.to_string()));
                 }
             }
             InlineNode::AnonymousHyperlink { target, .. } => {
@@ -196,7 +196,11 @@ mod tests {
         rinx_ast::for_each_inline_list(nodes, &mut |inlines| {
             for inline in inlines {
                 if let InlineNode::Hyperlink {
-                    target: HyperlinkTarget::Embedded(LinkDestination::Uri(uri)),
+                    target:
+                        HyperlinkTarget::Embedded {
+                            destination: LinkDestination::Uri(uri),
+                            ..
+                        },
                     ..
                 }
                 | InlineNode::AnonymousHyperlink {

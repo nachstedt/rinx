@@ -192,6 +192,36 @@ mod tests {
     }
 
     #[test]
+    fn test_init_from_sphinx_carries_smartquotes_over_without_a_parse_config() {
+        // Given
+        let index = ("index.rst", "Home\n====\n");
+        let off = ("conf.py", "smartquotes = False\n");
+        let bare = temp_tree("smartquotes", &[off, index]);
+        let configured = temp_tree(
+            "smartquotes_configured",
+            &[off, index, ("rinx_parser.toml", "ignored_roles = []\n")],
+        );
+
+        // When
+        let plan = |root: &Path| init_from_sphinx(root, &InitOptions::default()).expect("a plan");
+
+        // Then — a file of the project's own is never written over
+        assert_eq!(
+            created(&plan(&bare), &bare, "rinx_parser.toml"),
+            "smartquotes = false\n"
+        );
+        assert!(
+            !written(&plan(&configured), &configured).contains(&"rinx_parser.toml".to_string())
+        );
+        for root in [&bare, &configured] {
+            assert!(
+                created(&plan(root), root, "BUILD.bazel")
+                    .contains("parse_config = \"rinx_parser.toml\"")
+            );
+        }
+    }
+
+    #[test]
     fn test_init_from_sphinx_extends_an_enclosing_module_and_names_documents_from_its_root() {
         // Given — CPython's shape: the workspace above, conf.py in `Doc/`
         let workspace = temp_tree(

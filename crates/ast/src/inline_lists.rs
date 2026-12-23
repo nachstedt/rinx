@@ -276,6 +276,7 @@ mod tests {
         outer.legend = vec![Node::directive(Directive::Figure(Box::new(inner)))];
         vec![
             Node::Heading {
+                name: None,
                 level: 1,
                 text: text("title"),
                 block: None,

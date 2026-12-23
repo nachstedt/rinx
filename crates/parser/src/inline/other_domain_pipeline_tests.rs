@@ -150,6 +150,7 @@ fn test_an_ignored_role_of_another_domain_shows_its_text() {
     // Given
     let config = ParserConfig {
         ignored_roles: IgnoredRoles::new(vec!["macro".to_string()]).expect("`c` alone has it"),
+        ..ParserConfig::default()
     };
     let ctx = ParseCtx::with_domain(Domain::Py).with_parser_config(&config);
 

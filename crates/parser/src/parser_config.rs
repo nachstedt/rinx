@@ -1,7 +1,8 @@
 //! A library's parse configuration — its `rinx_parser.toml`.
 //!
 //! What a project tells the parser that is neither a document nor a single
-//! setting a build rule can spell: today, the roles it ignores. Kept apart
+//! setting a build rule can spell: the roles it ignores, and whether its prose
+//! is set in smart typography. Kept apart
 //! from the site's `rinx.toml`, which only the renderer reads, so that each
 //! is a cache firewall for the other: editing renderer metadata re-parses
 //! nothing, and editing this re-parses only the libraries naming it.
@@ -23,11 +24,23 @@ use crate::ParseCtx;
 use crate::inline::{is_fixed_role_in, is_simple_reference_name};
 
 /// A library's parse configuration.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ParserConfig {
     /// The roles the library's documents may write that this build shows as
     /// their text, rather than as the source they were written as.
     pub ignored_roles: IgnoredRoles,
+    /// Whether prose is set in smart typography: Sphinx's `conf.py` setting
+    /// of the same name, which covers dashes and ellipses too.
+    pub smartquotes: bool,
+}
+
+impl Default for ParserConfig {
+    fn default() -> Self {
+        Self {
+            ignored_roles: IgnoredRoles::default(),
+            smartquotes: true,
+        }
+    }
 }
 
 impl ParserConfig {
@@ -158,7 +171,12 @@ pub fn load_parser_config(text: &str) -> Result<ParserConfig, Vec<String>> {
     let raw: RawParserConfig = toml::from_str(text).map_err(|error| vec![error.to_string()])?;
     let ignored_roles = IgnoredRoles::new(raw.ignored_roles)
         .map_err(|errors| errors.iter().map(ToString::to_string).collect::<Vec<_>>())?;
-    Ok(ParserConfig { ignored_roles })
+    Ok(ParserConfig {
+        ignored_roles,
+        smartquotes: raw
+            .smartquotes
+            .unwrap_or(ParserConfig::empty_ref().smartquotes),
+    })
 }
 
 #[derive(Deserialize)]
@@ -166,6 +184,7 @@ pub fn load_parser_config(text: &str) -> Result<ParserConfig, Vec<String>> {
 struct RawParserConfig {
     #[serde(default)]
     ignored_roles: Vec<String>,
+    smartquotes: Option<bool>,
 }
 
 #[cfg(test)]
@@ -241,6 +260,16 @@ mod tests {
                 "ignored role 'gh' is listed twice",
             ]
         );
+    }
+
+    #[test]
+    fn test_load_parser_config_reads_smartquotes() {
+        // Given / When / Then
+        let smartquotes = |text| load_parser_config(text).map(|config| config.smartquotes);
+        assert_eq!(smartquotes(""), Ok(true));
+        assert_eq!(smartquotes("smartquotes = true\n"), Ok(true));
+        assert_eq!(smartquotes("smartquotes = false\n"), Ok(false));
+        assert!(smartquotes("smartquotes = \"qDe\"\n").is_err());
     }
 
     #[test]

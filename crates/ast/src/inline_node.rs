@@ -613,6 +613,17 @@ impl InlineNode {
     }
 }
 
+/// What the title shown as `text` is called: the text it was written with,
+/// which its section's id and a reference to it by name are made of.
+///
+/// `name` is that text where `text` does not say it, since docutils names a
+/// section before substitutions and smart typography: `What's |new|` is
+/// called just that, whatever it shows.
+#[must_use]
+pub fn written_name<'a>(name: Option<&'a str>, text: &[InlineNode]) -> Cow<'a, str> {
+    name.map_or_else(|| Cow::Owned(inline_plain_text(text)), Cow::Borrowed)
+}
+
 /// Flattens a sequence of inline nodes down to the plain text a reader would
 /// see, discarding all markup/links. Used where a data field requires a
 /// plain `String` — e.g. a nav-sidebar label or an HTML `<title>` — rather
@@ -1584,5 +1595,15 @@ mod tests {
     #[test]
     fn test_inline_plain_text_returns_empty_string_for_empty_input() {
         assert_eq!(inline_plain_text(&[]), "");
+    }
+
+    #[test]
+    fn test_written_name_is_the_text_unless_a_name_is_given() {
+        // Given
+        let text = [InlineNode::Text("It\u{2019}s".to_string())];
+
+        // When / Then
+        assert_eq!(written_name(None, &text), "It\u{2019}s");
+        assert_eq!(written_name(Some("It's"), &text), "It's");
     }
 }

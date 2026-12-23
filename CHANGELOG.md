@@ -61,6 +61,12 @@ incompatible ways.
 
 ### Changed
 
+- Straight quotes and apostrophes in prose become curly ones (`“Quoted” text,
+  it’s here`), as Sphinx shows them by default. Hyperlinks and the titles of
+  `:ref:`, `:doc:`, `:term:`, `:index:` and `:pep:` take part in smart
+  typography too, dashes and ellipses included. The new `smartquotes = false`
+  in a library's `rinx_parser.toml` turns all of it off, as in Sphinx; the
+  language server and `rinx init` take it over from `conf.py`.
 - Domain-object and `:option:` references match the name's case exactly, as in
   Sphinx, so `` :c:func:`pyobject_malloc` `` no longer links to
   `PyObject_Malloc`.
@@ -75,6 +81,10 @@ incompatible ways.
 
 ### Fixed
 
+- A section title's `id` and name, and the `id` of a `.. contents::`, are made
+  of the title as it is written, as in Sphinx, not of what smart typography or a
+  substitution shows: `` `a -- b`_ `` links to its section, `a--b` has the id
+  `a-b` instead of `ab`, and `|x| guide` the id `x-guide`.
 - The title of an `.. admonition::`, `.. table::`, `.. list-table::`,
   `.. csv-table::` or `.. contents::` and the `:caption:` of a code block or a
   `.. uml::` are inline markup, as in docutils and Sphinx, instead of being

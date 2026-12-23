@@ -15,7 +15,10 @@ fn test_parser_step() {
         source_map,
     } = parser::parse("test.rst", input, &parser::ParseCtx::default());
     assert_eq!(ast.nodes.len(), 2);
-    let ast::Node::Heading { level, text, block } = &ast.nodes[0] else {
+    let ast::Node::Heading {
+        level, text, block, ..
+    } = &ast.nodes[0]
+    else {
         panic!("expected a heading, found {:?}", ast.nodes[0]);
     };
     assert_eq!(*level, 1);
@@ -51,6 +54,7 @@ fn test_renderer_step() {
         "test.rst".to_string(),
         vec![
             ast::Node::Heading {
+                name: None,
                 level: 1,
                 text: vec![ast::InlineNode::Text("Section".to_string())],
                 block: None,

@@ -295,7 +295,7 @@ mod tests {
         // Given
         let link = Node::paragraph(vec![InlineNode::Hyperlink {
             text: "label".to_string(),
-            target: HyperlinkTarget::Embedded(LinkDestination::Uri("#label".to_string())),
+            target: HyperlinkTarget::embedded(LinkDestination::Uri("#label".to_string())),
             span: None,
         }]);
 

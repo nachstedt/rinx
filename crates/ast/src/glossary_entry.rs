@@ -22,9 +22,9 @@ impl GlossaryEntry {
     /// What `:sorted:` orders the entries by: the first term as shown,
     /// lowercased and decomposed, so an accented letter follows its base.
     ///
-    /// Sphinx sorts before smart typography, so its dashes and ellipses are
-    /// spelled out again: `a -- b` precedes `a b`, though a dash follows
-    /// every letter.
+    /// Sphinx sorts before smart typography, so its dashes, ellipses and
+    /// quotes are spelled out again: `a -- b` precedes `a b`, though a dash
+    /// follows every letter.
     #[must_use]
     pub fn sort_key(&self) -> String {
         let shown = self
@@ -36,6 +36,8 @@ impl GlossaryEntry {
             .replace('\u{2014}', "---")
             .replace('\u{2013}', "--")
             .replace('\u{2026}', "...")
+            .replace(['\u{2018}', '\u{2019}'], "'")
+            .replace(['\u{201C}', '\u{201D}'], "\"")
             .to_lowercase()
             .nfd()
             .collect()
@@ -112,7 +114,9 @@ mod tests {
                     name: "x".to_string(),
                     text: vec![
                         InlineNode::Emphasis("É".to_string()),
-                        InlineNode::Text(" \u{2013} B\u{2026}".to_string()),
+                        InlineNode::Text(
+                            " \u{2013} B\u{2026} \u{201C}it\u{2019}s\u{201D}".to_string(),
+                        ),
                     ],
                     index_key: None,
                     block: None,
@@ -123,7 +127,7 @@ mod tests {
         };
 
         // When / Then
-        assert_eq!(entry.sort_key(), "e\u{301} -- b...");
+        assert_eq!(entry.sort_key(), "e\u{301} -- b... \"it's\"");
     }
 
     #[test]
