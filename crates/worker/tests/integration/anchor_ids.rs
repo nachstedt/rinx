@@ -154,6 +154,103 @@ fn test_e2e_every_construct_with_a_name_keeps_clear_of_the_sections() {
 }
 
 #[test]
+fn test_e2e_every_name_is_spelled_as_docutils_spells_an_id() {
+    // Given — each construct with a name, called `My na_me`
+    let constructs = [
+        ".. _My na_me:\n\nText.\n",
+        "_`My na_me`\n",
+        ".. figure:: x.png\n   :name: My na_me\n\n   Caption\n",
+        ".. image:: x.png\n   :name: My na_me\n",
+        ".. code-block:: python\n   :name: My na_me\n\n   x\n",
+        ".. table::\n   :name: My na_me\n\n   = =\n   a b\n   = =\n",
+        ".. list-table::\n   :name: My na_me\n\n   * - a\n",
+        ".. csv-table::\n   :name: My na_me\n\n   a\n",
+        ".. dropdown:: More\n   :name: My na_me\n\n   Text.\n",
+        ".. uml::\n   :name: My na_me\n\n   a -> b\n",
+        ".. contents::\n   :name: My na_me\n",
+        ".. toctree::\n   :name: My na_me\n   :hidden:\n",
+    ];
+    for construct in constructs {
+        let source = format!(
+            "Title\n=====\n\n:ref:`x <My na_me>` `my na_me`_ alias_\n\n\
+             .. _alias: `my na_me`_\n\n{construct}\nEnd\n---\n"
+        );
+
+        // When
+        let (page, index_page) = build(&source);
+
+        // Then — where every kind of reference leads
+        assert_ids_are_unique_and_linked(&page, &index_page);
+        assert_eq!(page.matches(" id=\"my-na-me\"").count(), 1, "{page}");
+        assert_eq!(page.matches("#my-na-me\"").count(), 3, "{page}");
+    }
+}
+
+#[test]
+fn test_e2e_names_spelled_as_one_id_are_told_apart() {
+    // Given — two labels and a section whose ids docutils spells alike
+    let source = "\
+Title
+=====
+
+:ref:`x <foo_bar>` :ref:`y <foo.bar>` `Foo bar`_
+
+.. _foo_bar:
+
+One.
+
+.. _foo.bar:
+
+Two.
+
+Foo bar
+-------
+";
+
+    // When
+    let (page, index_page) = build(source);
+
+    // Then
+    assert_ids_are_unique_and_linked(&page, &index_page);
+    assert_eq!(
+        attributes(&page, "href=\"page.html#"),
+        ["foo-bar", "foo-bar-1"]
+    );
+    assert_eq!(attributes(&page, "href=\"#"), ["foo-bar-2"]);
+    assert!(
+        index_page.contains("href=\"page.html#foo-bar-2\""),
+        "{index_page}"
+    );
+}
+
+#[test]
+fn test_e2e_an_equation_is_linked_by_the_id_it_carries() {
+    // Given — a label no id can be spelled like
+    let source = "\
+Title
+=====
+
+.. math::
+   :label: eq:my_sum 1
+
+   a
+
+See :eq:`eq:my_sum 1`.
+";
+
+    // When
+    let (page, index_page) = build(source);
+
+    // Then
+    assert_ids_are_unique_and_linked(&page, &index_page);
+    assert_eq!(
+        attributes(&page, "href=\"page.html#"),
+        ["equation-eq-my-sum-1"]
+    );
+    assert_eq!(page.matches(" id=\"equation-eq-my-sum-1\"").count(), 1);
+}
+
+#[test]
 fn test_e2e_sections_keep_clear_of_definitions_with_ids_of_their_own() {
     // Given
     let source = "\

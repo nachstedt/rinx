@@ -416,7 +416,7 @@ mod tests {
         let html = dropdown_html(dropdown);
 
         // Then — the anchor a `:ref:` lands on
-        assert!(html.contains("id=\"my dropdown\""));
+        assert!(html.contains("id=\"my-dropdown\""));
     }
 
     #[test]

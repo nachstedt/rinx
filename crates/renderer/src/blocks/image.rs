@@ -541,7 +541,7 @@ mod tests {
 
         // Then
         assert!(
-            html.contains("<span id=\"the logo\"></span>"),
+            html.contains("<span id=\"the-logo\"></span>"),
             "unexpected: {html}"
         );
     }
