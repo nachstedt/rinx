@@ -1,192 +1,140 @@
+.. _images:
+
 Images
 ======
 
-The ``.. image::`` directive puts a picture on the page with no caption. Its
-argument is a path relative to this document, a path from the source root
-(with a leading ``/``), or an external URL.
+``.. image::`` shows a picture.
 
-A bare image
-------------
+.. rst-example::
 
-.. image:: ../data/logo.svg
+   .. image:: ../data/apple.svg
+      :alt: A red apple
 
-Alternative text
-----------------
+The path is relative to the page. One that starts with ``/`` is relative to the
+root of the workspace. A web address works too, and is linked as it is.
 
-``:alt:`` is what a screen reader announces. Writing ``:alt:`` with no value is
-the deliberate spelling for a picture that carries no information of its own.
+**Bazel setup:** name the file in the library's ``images``. The build fails if
+a page shows a file that is not declared:
 
-.. image:: ../data/logo.svg
-   :alt: The rinx logo
+.. code-block:: python
 
-Sizing
-------
+   rinx_library(
+       name = "docs",
+       srcs = glob(["*.rst"]),
+       images = glob(["img/*"]),
+   )
 
-``:width:`` takes a length or a percentage; ``:height:`` takes a length only.
-
-.. image:: ../data/logo.svg
-   :alt: The logo at a fixed width
-   :width: 60px
-
-.. image:: ../data/logo.svg
-   :alt: The logo at half the available width
-   :width: 50%
-
-``:scale:`` multiplies whatever ``:width:`` and ``:height:`` were given.
-
-.. image:: ../data/logo.svg
-   :alt: The logo scaled to half of 120px
-   :width: 120px
-   :scale: 50
-
-Alignment
----------
-
-``:align: left`` and ``:align: right`` *float* the picture, which means the
-text that follows flows around it rather than starting below it. That is what
-alignment is for, so each example below is followed by enough prose to show
-the wrapping.
-
-.. image:: ../data/logo.svg
-   :alt: A left-aligned logo
-   :align: left
-
-Floated to the left, so this paragraph wraps around its right-hand side. A
-floated image is taken out of the normal flow of the page: the text does not
-begin below it, it begins beside it, and only returns to the full width of the
-page once it has passed the bottom of the picture. Notice that the heading
-below still starts on a clean line — headings clear any float still standing,
-so one section's picture can never intrude into the next.
-
-Centre alignment
-~~~~~~~~~~~~~~~~
-
-``:align: center`` does not float. The image stays in the normal flow as a
-block of its own, centred between the margins, and the text resumes below it.
-
-.. image:: ../data/logo.svg
-   :alt: A centred logo
-   :align: center
-
-This paragraph starts below the centred picture rather than beside it, which
-is the whole difference between centring and floating.
-
-Right alignment
-~~~~~~~~~~~~~~~
-
-.. image:: ../data/logo.svg
-   :alt: A right-aligned logo
-   :align: right
-
-Floated to the right, so this paragraph wraps around its left-hand side. Two
-images aligned to the same side stack one below the other rather than sitting
-side by side, and a centred image between them starts below the float rather
-than riding up alongside it — both of which depend on the ``clear`` rules in
-the stylesheet.
-
-Making the image a link
------------------------
-
-``:target:`` accepts a URL, or the name of a target on this page written
-with a trailing underscore — resolved as a named hyperlink reference is.
-
-.. image:: ../data/logo.svg
-   :alt: The logo, linking to a website
-   :target: https://www.sphinx-doc.org/
-
-.. _the-image-target:
-
-This paragraph is a link target, and the next image points at it.
-
-.. image:: ../data/logo.svg
-   :alt: The logo, linking to a target in this document
-   :target: the-image-target_
-
-The name may also be an external target of this page, as in a hyperlink:
-
-.. _sphinx-home: https://www.sphinx-doc.org/
-
-.. image:: ../data/logo.svg
-   :alt: The logo, linking through an external target
-   :target: sphinx-home_
-
-Referring to an image
----------------------
-
-``:name:`` makes the image itself a target, so :ref:`the-logo` reaches it.
-
-.. image:: ../data/logo.svg
-   :alt: A named logo
-   :name: the-logo
-
-Classes
+Options
 -------
 
-``:class:`` puts extra class names on the ``<img>`` element.
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
 
-.. image:: ../data/logo.svg
-   :alt: A logo with a custom class
-   :class: bordered
+   * - Option
+     - Effect
+   * - ``:alt:``
+     - Describes the picture for those who cannot see it. Leave the value empty
+       if the picture is mere decoration.
+   * - ``:width:``
+     - A length such as ``60px`` or ``5em``, or a percentage of the line.
+   * - ``:height:``
+     - A length.
+   * - ``:scale:``
+     - A percentage, which ``:width:`` and ``:height:`` are multiplied by.
+   * - ``:align:``
+     - ``left``, ``center`` or ``right``.
+   * - ``:target:``
+     - Makes the picture a link.
+   * - ``:name:``
+     - A label, to link to the picture.
+   * - ``:class:``
+     - CSS classes for the picture.
+   * - ``:loading:``
+     - ``link``, ``lazy`` or ``embed``: how the page gets the picture.
 
-How the bytes reach the page
-----------------------------
+Size
+----
 
-``:loading:`` chooses between three answers. ``link`` is the default: the page
-points at the bundled file.
+.. rst-example::
 
-.. image:: ../data/logo.svg
-   :alt: A linked logo
-   :loading: link
+   .. image:: ../data/apple.svg
+      :alt: A small apple
+      :width: 40px
 
-``lazy`` links the same way, and additionally sets HTML's own ``loading="lazy"``
-attribute so the browser can defer fetching the picture until it is nearly on
-screen.
+   .. image:: ../data/apple.svg
+      :alt: Half of a big apple
+      :width: 160px
+      :scale: 50
 
-.. image:: ../data/logo.svg
-   :alt: A lazily loaded logo
-   :loading: lazy
+Beside the text
+---------------
 
-``embed`` puts the file's bytes into the page itself as a ``data:`` URI, so the
-page needs no second request — and no second file — to show it.
+With ``left`` or ``right``, the text flows around the picture until the next
+heading. With ``center``, it goes on below:
 
-.. image:: ../data/logo.svg
-   :alt: An embedded logo
-   :loading: embed
+.. rst-example::
 
-An external image
------------------
+   .. image:: ../data/apple.svg
+      :alt: An apple on the left
+      :align: left
+      :width: 80px
 
-An absolute URL is passed through untouched. Nothing is bundled for it and
-nothing is validated, since the file is not part of this project.
+   This apple grew on the oldest tree of the orchard, which stands
+   by the gate and leans a little more every year. Nobody remembers
+   who planted it, or what the variety is called. It is sour until
+   October and best in December.
 
-.. image:: https://www.sphinx-doc.org/en/master/_static/sphinx-logo.svg
-   :alt: The Sphinx logo, loaded from the Sphinx website
-   :width: 80px
+   .. image:: ../data/apple.svg
+      :alt: An apple in the middle
+      :align: center
+      :width: 80px
 
-A source-root-relative path
----------------------------
+A picture that is a link
+------------------------
 
-A leading ``/`` resolves from the top of the documentation source tree rather
-than from this document's own directory, which is what lets a deeply nested
-page name a shared asset without counting ``../`` segments.
+``:target:`` is a web address, or the name of a target on the page followed by
+an underscore. In the other direction, ``:name:`` lets you link to the picture:
 
-.. image:: /docs/features/data/logo.svg
-   :alt: The logo, named from the source root
-   :width: 60px
+.. rst-example::
 
-A generated image
------------------
+   .. image:: ../data/apple.svg
+      :alt: An apple that leads to its options
+      :target: Options_
+      :name: linked-apple
+      :width: 60px
 
-An image a build rule writes is declared in ``images`` like an authored one and
-named by its path in the workspace, as if it lay beside its source.
+   Click :ref:`the apple <linked-apple>`.
 
-.. image:: ../data/generated_logo.svg
-   :alt: The logo, copied by a genrule
-   :width: 60px
+How the page gets the picture
+-----------------------------
 
-It can be embedded like any other, too.
+``link`` is the default: the page names the file, and the browser loads it.
+With ``lazy``, the browser waits until the reader has nearly scrolled there. With
+``embed``, the picture is part of the page, which needs no other file then:
 
-.. image:: ../data/generated_logo.svg
-   :alt: The logo, copied by a genrule and embedded
-   :width: 60px
-   :loading: embed
+.. rst-example::
+
+   .. image:: ../data/generated_apple.svg
+      :alt: A generated apple, embedded
+      :loading: embed
+      :width: 60px
+
+This picture is written by another rule, a ``genrule``. Declare its target in
+``images``, and write its path as if it lay in the source tree.
+
+Differences from Sphinx
+-----------------------
+
+- ``:scale:`` needs a ``:width:`` or a ``:height:``. rinx does not look into the
+  file for its size.
+- ``:loading: embed`` does not fetch a picture from the web. It links to it.
+- ``logo.*``, to choose among several formats, is not supported.
+- Pictures keep their path below ``_images/``. Sphinx puts them all into one
+  directory.
+
+See also
+--------
+
+- :doc:`figures`, for a picture with a caption.
+- :doc:`../text/substitutions`, for a small picture in a line of text.

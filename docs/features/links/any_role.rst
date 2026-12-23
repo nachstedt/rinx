@@ -22,7 +22,7 @@ One role for every kind of target
   a dotted suffix, with the call parentheses an author may add:
   :any:`shout()`.
 * A C macro: :any:`PY_SSIZE_T_MAX`.
-* A labeled equation, showing its number: :any:`euler-identity`.
+* A labeled equation, showing its number: :any:`baskets`.
 * An entity, which is a label like any other: :any:`REQ_001`.
 
 The forms every cross-reference role has work here too: an explicit title,

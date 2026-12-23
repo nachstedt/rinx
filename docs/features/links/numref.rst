@@ -12,13 +12,13 @@ again under each chapter of a ``:numbered:`` toctree.
 Numbered elements
 -----------------
 
-.. _numref-logo:
+.. _numref-apple:
 
-.. figure:: ../data/logo.svg
-   :alt: The rinx logo
+.. figure:: ../data/apple.svg
+   :alt: An apple
    :width: 100px
 
-   The logo, numbered.
+   An apple, numbered.
 
 .. list-table:: The default formats
    :name: numref-formats
@@ -51,10 +51,10 @@ Referring to them
 -----------------
 
 * A bare ``:numref:`` shows the site's format for the kind of thing it names:
-  :numref:`numref-logo`, :numref:`numref-formats` and
+  :numref:`numref-apple`, :numref:`numref-formats` and
   :numref:`numref-listing`.
 * An explicit title is the format. ``{number}`` is the number and ``{name}``
-  is the caption: :numref:`Figure {number}: {name} <numref-logo>`. The older
+  is the caption: :numref:`Figure {number}: {name} <numref-apple>`. The older
   ``%s`` spelling works too: :numref:`Table %s <numref-formats>`.
 * Spelled with its domain, as Sphinx also accepts it:
   :std:numref:`numref-listing`.
@@ -64,7 +64,7 @@ Referring to them
 * That chapter's own listing is numbered under the chapter:
   :numref:`numbered-listing`.
 * A leading ``!`` shows the text without looking it up:
-  :numref:`!numref-logo`.
+  :numref:`!numref-apple`.
 
 Problems
 --------
@@ -74,7 +74,7 @@ A title with nowhere for the number to go is reported while parsing, as
 
 .. noqa: numref.invalid-format
 
-:numref:`see the logo <numref-logo>`
+:numref:`see the apple <numref-apple>`
 
 A label on something that is never numbered, such as an uncaptioned code
 block, is reported as ``link.broken-numref``. Both are suppressed here, since

@@ -12,25 +12,26 @@ rinx_library(
     srcs = ["index.rst"] + glob(
         ["*/*.rst"],
         exclude = [
-            # In a library of its own, below.
+            # In libraries of their own, below.
             "code/doctests.rst",
+            "media/diagrams.rst",
             # Spliced into `structure/includes.rst`; a source would be
             # published as a page of its own as well.
             "shared/parameters.rst",
         ],
     ),
-    # Files `.. image::` and `.. figure::` show. `data/generated_logo.svg` is
+    # Files `.. image::` and `.. figure::` show. `data/generated_apple.svg` is
     # written by the genrule below: an image a rule generates is declared like
     # any other.
     images = [
-        "data/generated_logo.svg",
-        "data/logo.svg",
+        "data/generated_apple.svg",
+        "data/apple.svg",
     ],
     # Files `:download:` links, copied into the site's `_downloads/`. Two are
     # declared in another attribute as well: each answers its own question.
     downloads = [
         "data/fruits.csv",
-        "data/logo.svg",
+        "data/apple.svg",
         "shared/press.py",
     ],
     # Files the *parser* reads, for `.. csv-table:: :file:`, `.. include::` and
@@ -48,6 +49,7 @@ rinx_library(
     visibility = ["//docs:__pkg__"],
     # The libraries whose documents the toctrees of these pages name.
     deps = [
+        ":diagrams",
         ":doctests",
         "//docs/features/domains/function_parentheses_off:docs",
         "//docs/features/links/intersphinx:docs",
@@ -69,6 +71,14 @@ rinx_library(
     srcs = ["code/doctests.rst"],
 )
 
+# The page that draws diagrams, apart because only a library with `diagrams`
+# pays for compiling them.
+rinx_library(
+    name = "diagrams",
+    srcs = ["media/diagrams.rst"],
+    diagrams = True,
+)
+
 # Building the site never reaches this target, so no Python toolchain is needed
 # to produce HTML.
 rinx_doctest_tests(
@@ -78,9 +88,9 @@ rinx_doctest_tests(
 
 # The image `media/images.rst` shows as one a rule generated.
 genrule(
-    name = "generated_logo",
-    srcs = ["data/logo.svg"],
-    outs = ["data/generated_logo.svg"],
+    name = "generated_apple",
+    srcs = ["data/apple.svg"],
+    outs = ["data/generated_apple.svg"],
     cmd = "cp $< $@",
 )
 

@@ -1,159 +1,117 @@
+.. _math:
+
 Math
 ====
 
-Mathematics is written in LaTeX, in two places: the ``:math:`` role for a
-formula sitting inside a sentence, and the ``.. math::`` directive for a
-display equation on its own line.
+Write formulas in LaTeX, in a sentence with ``:math:`` or on a line of their own
+with ``.. math::``.
 
-Both are converted to `MathML <https://www.w3.org/TR/mathml-core/>`_ while the
-site is built. Nothing is rendered in the reader's browser by a script, so a
-page carries its own equations and needs no network to display them — and
-LaTeX the converter cannot read becomes a build warning rather than a silent
-failure on the page.
+.. rst-example::
 
-The ``:math:`` Role
--------------------
+   An apple of radius :math:`r` has this volume:
 
-Inline math flows with the surrounding text: the identity
-:math:`a^2 + b^2 = c^2` is Pythagoras' theorem, and Euler's
-:math:`e^{i\pi} + 1 = 0` relates five constants at once. Greek letters
-(:math:`\alpha`, :math:`\beta`, :math:`\Omega`), subscripts
-(:math:`x_{n+1}`) and fractions (:math:`\tfrac{1}{2}`) all work.
+   .. math::
 
-Because the content is LaTeX, an angle bracket is an inequality and not the
-explicit-title syntax other roles use — :math:`a < b` means what it says.
+      V = \frac{4}{3} \pi r^3
 
-The ``.. math::`` Directive
----------------------------
+The build turns them into `MathML <https://www.w3.org/TR/mathml-core/>`__, which
+browsers show without a script. LaTeX that it cannot read is a warning.
 
-The equation can be written as the directive's argument, for a short one:
+Options
+-------
 
-.. math:: (a + b)^2 = a^2 + 2ab + b^2
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
 
-Or as the directive's body, which is the usual form:
+   * - Option
+     - Effect
+   * - ``:label:``, ``:name:``
+     - Numbers the equation, and lets you refer to it.
+   * - ``:nowrap:``, ``:no-wrap:``
+     - You write the environment around the equation yourself.
+   * - ``:class:``
+     - CSS classes for the equation.
 
-.. math::
+Numbered equations
+------------------
 
-   \int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+``:eq:`` links to an equation by its number, also from other pages. The numbers
+start anew on each page:
 
-Several Equations at Once
--------------------------
+.. rst-example::
 
-A blank line separates two equations inside one directive. They are aligned
-with each other rather than rendered as separate blocks:
+   .. math::
+      :label: baskets
 
-.. math::
+      b = t \cdot \sum_{k=1}^{n} a_k
 
-   a = b + c
+   With more trees :math:`t`, :eq:`baskets` gives more baskets.
 
-   d = e + f
+Several lines
+-------------
 
-Multi-Line Equations
---------------------
+``\\`` starts a new line, and ``&`` marks what stands below each other. A blank
+line starts another equation, aligned with the first:
 
-Within a single equation, ``\\`` starts a new aligned line and ``&`` marks the
-alignment point:
+.. rst-example::
 
-.. math::
+   .. math::
 
-   (a + b)^2 &= (a + b)(a + b) \\
-             &= a^2 + 2ab + b^2
+      (a + p)^2 &= (a + p)(a + p) \\
+                &= a^2 + 2ap + p^2
 
-``:label:`` and the ``:eq:`` Role
----------------------------------
+   .. math::
 
-A ``:label:`` gives an equation a number and makes it referenceable. Only
-labeled equations are numbered, and the numbering restarts in every document:
+      c = 6b
 
-.. math::
-   :label: euler-identity
+      g = 4c
 
-   e^{i\pi} + 1 = 0
+A short equation fits behind the directive:
 
-.. math::
-   :label: gauss-sum
+.. rst-example::
 
-   \sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+   .. math:: 6 \cdot 12 = 72
 
-The ``:eq:`` role links to a labeled equation, showing its number as the link
-text: the identity above is :eq:`euler-identity`, and the summation is
-:eq:`gauss-sum`. A reference resolves across documents too, so another page
-can point at :eq:`euler-identity` just as this one does.
+Cases, matrices and other environments
+--------------------------------------
 
-``:name:``
-----------
+.. rst-example::
 
-``:name:`` is accepted as a spelling of ``:label:``, and behaves identically:
+   .. math::
 
-.. math::
-   :name: binomial-square
+      \operatorname{taste}(m) = \begin{cases}
+        \text{sour}  & m < 10 \\
+        \text{sweet} & m \geq 10
+      \end{cases}
 
-   (a + b)^2 = a^2 + 2ab + b^2
+   .. math::
 
-That equation is :eq:`binomial-square`.
+      \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}
 
-``:class:``
------------
+An equation with several lines gets the environment ``aligned`` around it.
+``:nowrap:`` leaves that out, so that you can write another:
 
-Adds CSS class names to the rendered equation's wrapper, for a theme to style:
+.. rst-example::
 
-.. math::
-   :class: highlighted
+   .. math::
+      :nowrap:
 
-   E = mc^2
+      \begin{align}
+      x + y &= 10 \\
+      x - y &= 2
+      \end{align}
 
-``:nowrap:``
-------------
+``align`` numbers its lines itself, starting at 1 in each directive.
 
-Normally the directive wraps its body in an alignment environment as needed.
-``:nowrap:`` turns that off, so the author supplies the environment
-themselves. An equation written this way is never numbered by rinx —
-the numbering is the author's to write too, and an environment like ``align``
-numbers its own rows. That count restarts in every ``:nowrap:`` directive,
-because each one is converted on its own:
+Differences from Sphinx
+-----------------------
 
-.. math::
-   :nowrap:
-
-   \begin{align}
-   f(x) &= x^2 + 2x + 1 \\
-        &= (x + 1)^2
-   \end{align}
-
-Environments
-------------
-
-Any environment the converter implements can be used, either through
-``:nowrap:`` or directly in the body.
-
-Cases:
-
-.. math::
-
-   \operatorname{sgn}(x) = \begin{cases}
-     1  & x > 0 \\
-     0  & x = 0 \\
-     -1 & x < 0
-   \end{cases}
-
-Matrices:
-
-.. math::
-
-   A = \begin{pmatrix}
-     1 & 2 \\
-     3 & 4
-   \end{pmatrix}
-
-Stacked equations with ``gathered``:
-
-.. math::
-
-   \begin{gathered}
-   x + y = 10 \\
-   x - y = 2
-   \end{gathered}
-
-One deviation from Sphinx is worth knowing: Sphinx wraps a multi-line equation
-in ``split``, which the MathML converter does not implement, so ``aligned`` is
-used instead. It produces the same alignment.
+- No script is loaded, neither MathJax nor another one. For brackets that grow
+  with their content, the reader's computer needs a font for math.
+- Several lines are wrapped in ``aligned``, not in ``split``. They look the
+  same.
+- ``math_number_all`` and ``math_numfig`` are not supported.
+- ``:math:numref:`` is not supported. ``:eq:`` does the same.
+- Two labels that differ only in punctuation, such as ``a_b`` and ``a b``, get
+  different anchors.

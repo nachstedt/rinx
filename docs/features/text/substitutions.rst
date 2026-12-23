@@ -59,10 +59,10 @@ Images
 
 .. rst-example::
 
-   Look for the |logo| on the bottle.
+   Look for the |apple| on the bottle.
 
-   .. |logo| image:: ../data/logo.svg
-      :alt: rinx logo
+   .. |apple| image:: ../data/apple.svg
+      :alt: apple
       :align: middle
       :width: 24px
 
