@@ -14,18 +14,14 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Reference a Python exception.",
 };
 
-/// Builds the `InlineNode` for a matched `:exc:`/`:py:exc:` role, falling
-/// back to plain text if the role doesn't resolve for the given domain
+/// Builds the `InlineNode` for a matched `:exc:`/`:py:exc:` role, or
+/// `None` if the role doesn't resolve for the given domain
 /// (`exc` is Python-only, like `mod`/`data`/`meth`/`class`/`attr`).
-pub(crate) fn handle_exc_match(m_str: &str, default_domain: Domain) -> InlineNode {
+pub(crate) fn handle_exc_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
     let caps = EXC_ROLE_REGEX.captures(m_str).unwrap();
     let domain = written_domain(&caps, default_domain);
-    match ObjectType::from_role_name(domain, "exc") {
-        Some(object_type) => {
-            parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type)
-        }
-        None => InlineNode::Text(m_str.to_string()),
-    }
+    let object_type = ObjectType::from_role_name(domain, "exc")?;
+    Some(parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type))
 }
 
 #[cfg(test)]
@@ -37,7 +33,7 @@ mod tests {
 
     #[test]
     fn test_handle_exc_match_resolves_exc_role() {
-        let result = handle_exc_match(":exc:`GreeterError`", Domain::Py);
+        let result = handle_exc_match(":exc:`GreeterError`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -52,13 +48,13 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_exc_match_falls_back_to_text_when_domain_lacks_exc_role() {
+    fn test_handle_exc_match_answers_none_when_domain_lacks_exc_role() {
         let result = handle_exc_match(":exc:`GreeterError`", Domain::C);
-        assert_eq!(result, InlineNode::Text(":exc:`GreeterError`".to_string()));
+        assert_eq!(result, None);
     }
     #[test]
     fn test_handle_exc_match_bang_prefix_suppresses_link() {
-        let result = handle_exc_match(":exc:`!GreeterError`", Domain::Py);
+        let result = handle_exc_match(":exc:`!GreeterError`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -74,7 +70,7 @@ mod tests {
     }
     #[test]
     fn test_handle_exc_match_tilde_prefix_shortens_display() {
-        let result = handle_exc_match(":exc:`~greetings.GreeterError`", Domain::Py);
+        let result = handle_exc_match(":exc:`~greetings.GreeterError`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -133,7 +129,7 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_exc_variant_falls_back_to_text_when_unresolvable() {
+    fn test_handle_inline_match_exc_variant_is_refused_when_unresolvable() {
         let result = handle_inline_match(
             "exc",
             ":exc:`GreeterError`",
@@ -141,6 +137,9 @@ mod tests {
             Domain::C,
             &ParseCtx::with_domain(Domain::Py),
         );
-        assert_eq!(result, InlineNode::Text(":exc:`GreeterError`".to_string()));
+        assert!(
+            matches!(&result, InlineNode::RefusedRole { text, .. } if text == ":exc:`GreeterError`"),
+            "{result:?}"
+        );
     }
 }

@@ -14,12 +14,12 @@
 
 use rinx_ast::{Domain, InlineNode, RoleRefusal};
 
-use super::dispatch::handle_inline_match;
+use super::dispatch::{handle_inline_match, is_of_another_domain};
 use super::escapes::{MARKER, is_escaped_at};
 use super::markup::{InlineMarkup, opening_search_start};
 use super::phrase_reference::{ReferenceSuffix, phrase_reference};
 use super::punctuation::{can_follow_end_string, may_open_markup_at};
-use super::regexes::scan_patterns;
+use super::regexes::{ROLES, scan_patterns};
 use super::roles::custom::handle_custom_role_match;
 use super::roles::entity::handle_entity_role_match;
 use super::roles::title_reference::title_reference_node;
@@ -254,7 +254,7 @@ pub(super) fn handle_interpreted_text(
             ctx.ignores_role(role)
                 .then(|| InlineNode::Text(body.to_string()))
         })
-        .unwrap_or_else(|| refused_unknown_role(source, role))
+        .unwrap_or_else(|| refused_unknown_role(source, role, default_domain))
 }
 
 /// The node ``:role:`body` `` would be, or `None` when no role answers to
@@ -293,6 +293,21 @@ pub(crate) fn find_role_kind(name: &str, ctx: &ParseCtx<'_>) -> Option<&'static 
     matching_role_kind(name, "x", ctx)
 }
 
+/// Whether `name` is a role with a fixed name in the document `ctx` parses:
+/// one no `.. role::` can take over. Unlike [`is_fixed_role_name`], it is not for
+/// the bare name of another domain's role, which means nothing there.
+///
+/// [`is_fixed_role_name`]: super::regexes::is_fixed_role_name
+pub(crate) fn is_fixed_role_in(name: &str, ctx: &ParseCtx<'_>) -> bool {
+    let spelled = spell_role(name, "x");
+    ROLES.iter().any(|role| {
+        role.pattern
+            .find(&spelled)
+            .is_some_and(|found| found.start() == 0)
+            && !is_of_another_domain(role.kind, &spelled, ctx.default_domain)
+    })
+}
+
 /// ``:role:`body` ``, the spelling the role table reads.
 fn spell_role(role: &str, body: &str) -> String {
     format!(":{role}:`{body}`")
@@ -302,7 +317,8 @@ fn spell_role(role: &str, body: &str) -> String {
 /// scan picks among equally-placed matches, or `None` when `body` is empty. A
 /// name only the catch-all shape matched counts only if the schema declares it
 /// or the document has defined it by now: otherwise it would stay text, which
-/// is not a role.
+/// is not a role. The same goes for the bare name of a role the default domain
+/// lacks.
 fn matching_role_kind(role: &str, body: &str, ctx: &ParseCtx<'_>) -> Option<&'static str> {
     if body.is_empty() {
         return None;
@@ -311,7 +327,9 @@ fn matching_role_kind(role: &str, body: &str, ctx: &ParseCtx<'_>) -> Option<&'st
     let body_start = spelled.len() - body.len() - 1;
     let kind = scan_patterns()
         .find_map(|pattern| pattern.opens(&spelled, body_start).then_some(pattern.kind))?;
-    let known = kind != "named_role"
+    let is_fixed =
+        kind != "named_role" && !is_of_another_domain(kind, &spelled, ctx.default_domain);
+    let known = is_fixed
         || handle_entity_role_match(&spelled, ctx.schema).is_some()
         || handle_custom_role_match(&spelled, ctx.document_roles()).is_some();
     known.then_some(kind)
@@ -701,6 +719,33 @@ mod tests {
     fn test_find_role_kind_refuses_a_name_only_the_catch_all_matched() {
         // Given / When / Then
         assert_eq!(find_role_kind("nonsense", &ctx()), None);
+    }
+
+    #[test]
+    fn test_find_role_kind_refuses_a_bare_role_of_another_domain() {
+        // Given / When / Then
+        assert_eq!(find_role_kind("macro", &ctx()), None);
+        assert_eq!(find_role_kind("c:macro", &ctx()), Some("macro"));
+        assert_eq!(
+            find_role_kind("macro", &ParseCtx::with_domain(Domain::C)),
+            Some("macro")
+        );
+    }
+
+    #[test]
+    fn test_is_fixed_role_in_asks_the_default_domain_about_a_bare_name() {
+        // Given
+        let c = ParseCtx::with_domain(Domain::C);
+
+        // When / Then
+        for name in ["ref", "Func", "data", "c:macro", "py:class"] {
+            assert!(is_fixed_role_in(name, &ctx()), "{name}");
+            assert!(is_fixed_role_in(name, &c), "{name}");
+        }
+        assert!(!is_fixed_role_in("macro", &ctx()));
+        assert!(is_fixed_role_in("macro", &c));
+        assert!(!is_fixed_role_in("class", &c));
+        assert!(!is_fixed_role_in("nope", &c));
     }
 
     #[test]

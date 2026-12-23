@@ -364,6 +364,11 @@ incompatible ways.
 - `.. std:option::`, `.. std:cmdoption::`, `.. std:program::` and
   `.. std:glossary::` are read as the directives they name, and completed.
   Before, they were reported as unknown.
+- The bare name of another domain's role, such as `:macro:` where `py` is the
+  default domain, is reported as `interpreted.unknown-role`, as in Sphinx,
+  suggesting `c:macro`. It was shown as written, without a warning. A
+  `.. role::` may now define such a name, and `ignored_roles` may list it;
+  `.. default-role::` refuses it.
 - `:std:download:` is reported as an unknown role, as in Sphinx, whose
   `download` belongs to no domain. Write `:download:`.
 - A lone carriage return (classic Mac line endings) ends a line, as in

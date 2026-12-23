@@ -19,6 +19,7 @@ use rinx_ast::{
 };
 
 use crate::diagnostics::Diagnostics;
+use crate::inline::meant_role_question;
 
 /// Reports every refused role in `nodes` and replaces it, in place, with the
 /// node its refusal says it is shown as.
@@ -120,7 +121,10 @@ fn refusal_diagnostic(text: &str, refusal: &RoleRefusal, span: Option<Span>) -> 
         // the subject lets a front end tell which extension the role is from.
         RoleRefusal::UnknownRole { name } => Diagnostic::at(
             DiagnosticCode::InterpretedUnknownRole,
-            format!("unknown interpreted text role '{name}'"),
+            format!(
+                "unknown interpreted text role '{name}'{}",
+                meant_role_question(name)
+            ),
             span,
         )
         .about(DiagnosticSubject::Role(name.to_lowercase())),

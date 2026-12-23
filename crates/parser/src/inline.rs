@@ -59,6 +59,8 @@ mod index_pipeline_tests;
 #[cfg(test)]
 mod interpreted_pipeline_tests;
 #[cfg(test)]
+mod other_domain_pipeline_tests;
+#[cfg(test)]
 mod pipeline_tests;
 #[cfg(test)]
 mod registry_pipeline_tests;
@@ -70,8 +72,8 @@ mod start_string_pipeline_tests;
 mod test_support;
 
 pub(crate) use escapes::{EscapedText, is_escaped_at, unescape};
-pub(crate) use interpreted::find_role_kind;
 pub use interpreted::read_role;
+pub(crate) use interpreted::{find_role_kind, is_fixed_role_in};
 pub(crate) use link_destination::read_target_destination;
 pub use punctuation::can_precede_start_string as can_precede_inline_markup;
 pub use regexes::is_fixed_role_name;
@@ -80,4 +82,5 @@ pub use roles::spec::{ExternalPrefix, RoleSpec};
 pub use simple_name::is_simple_reference_name;
 pub(super) use source_map::SourceMap;
 pub(super) use text::{parse_inline_text_mapped, parse_named_inline_text};
+pub(crate) use unknown_role::meant_role_question;
 pub use unknown_role::unsupported_role_names;

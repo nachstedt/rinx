@@ -29,7 +29,7 @@ pub(crate) const C_SPEC: RoleSpec = RoleSpec {
 /// plain text if the role doesn't resolve for the given domain (`const` is
 /// Python-only). `data`/`const` resolve to the same
 /// [`rinx_ast::PyObjectType::Data`] in the `py` domain.
-pub(crate) fn handle_data_match(m_str: &str, default_domain: Domain) -> InlineNode {
+pub(crate) fn handle_data_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
     data_reference(
         &PY_DATA_ROLE_REGEX.captures(m_str).unwrap(),
         m_str,
@@ -38,14 +38,14 @@ pub(crate) fn handle_data_match(m_str: &str, default_domain: Domain) -> InlineNo
 }
 
 /// Builds the `InlineNode` for a matched `:member:`/`:c:member:`/
-/// `:c:data:`/`:var:`/`:c:var:` role, falling back to plain text if the
+/// `:c:data:`/`:var:`/`:c:var:` role, or `None` if the
 /// role doesn't resolve for the given domain (`var`/`member` are C-only).
 /// `data`/`var`/`member` all resolve to the same
 /// [`rinx_ast::CObjectType::Member`] in the `c` domain — matching real
 /// Sphinx's C domain docs, which describe `:c:member:`/`:c:data:`/`:c:var:`
 /// as equivalent role spellings — so e.g. `:c:data:` and `:c:var:` targeting
 /// the same name link to the same `.. c:member::`/`.. c:var::` definition.
-pub(crate) fn handle_member_match(m_str: &str, default_domain: Domain) -> InlineNode {
+pub(crate) fn handle_member_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
     data_reference(
         &C_MEMBER_ROLE_REGEX.captures(m_str).unwrap(),
         m_str,
@@ -54,15 +54,11 @@ pub(crate) fn handle_member_match(m_str: &str, default_domain: Domain) -> Inline
 }
 
 /// The reference the role `caps` matched in `m_str` makes: of the object type
-/// its name means in its domain, or text when that domain has no such role.
-fn data_reference(caps: &Captures<'_>, m_str: &str, default_domain: Domain) -> InlineNode {
+/// its name means in its domain, or `None` when that domain has no such role.
+fn data_reference(caps: &Captures<'_>, m_str: &str, default_domain: Domain) -> Option<InlineNode> {
     let domain = written_domain(caps, default_domain);
-    match ObjectType::from_role_name(domain, &caps["role"].to_ascii_lowercase()) {
-        Some(object_type) => {
-            parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type)
-        }
-        None => InlineNode::Text(m_str.to_string()),
-    }
+    let object_type = ObjectType::from_role_name(domain, &caps["role"].to_ascii_lowercase())?;
+    Some(parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type))
 }
 
 #[cfg(test)]
@@ -74,7 +70,7 @@ mod tests {
 
     #[test]
     fn test_handle_data_match_resolves_data_role() {
-        let result = handle_data_match(":data:`DEFAULT_TIMEOUT`", Domain::Py);
+        let result = handle_data_match(":data:`DEFAULT_TIMEOUT`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -92,15 +88,15 @@ mod tests {
     fn test_handle_data_match_resolves_const_role_to_same_object_type_as_data() {
         // Given — real Sphinx has no separate `py:const` directive; `:const:`
         // is just an alternate role spelling for a `py:data` object.
-        let data_result = handle_data_match(":data:`DEFAULT_TIMEOUT`", Domain::Py);
-        let const_result = handle_data_match(":const:`DEFAULT_TIMEOUT`", Domain::Py);
+        let data_result = handle_data_match(":data:`DEFAULT_TIMEOUT`", Domain::Py).unwrap();
+        let const_result = handle_data_match(":const:`DEFAULT_TIMEOUT`", Domain::Py).unwrap();
 
         // Then
         assert_eq!(data_result, const_result);
     }
     #[test]
     fn test_handle_data_match_resolves_data_role_for_c_domain() {
-        let result = handle_data_match(":data:`Py_mod_exec`", Domain::C);
+        let result = handle_data_match(":data:`Py_mod_exec`", Domain::C).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -118,8 +114,8 @@ mod tests {
     fn test_handle_data_match_resolves_var_role_to_same_object_type_as_data_for_c_domain() {
         // Given — real Sphinx documents `:c:member:`/`:c:data:`/`:c:var:` as
         // equivalent role spellings for the same object.
-        let data_result = handle_data_match(":data:`errno`", Domain::C);
-        let var_result = handle_member_match(":var:`errno`", Domain::C);
+        let data_result = handle_data_match(":data:`errno`", Domain::C).unwrap();
+        let var_result = handle_member_match(":var:`errno`", Domain::C).unwrap();
 
         // Then
         assert_eq!(data_result, var_result);
@@ -128,32 +124,29 @@ mod tests {
     fn test_handle_data_match_resolves_member_role_to_same_object_type_as_data_for_c_domain() {
         // Given — `:c:member:` is the canonical spelling; `:c:data:`/`:c:var:`
         // are equivalent alternates.
-        let data_result = handle_data_match(":data:`count`", Domain::C);
-        let member_result = handle_member_match(":member:`count`", Domain::C);
+        let data_result = handle_data_match(":data:`count`", Domain::C).unwrap();
+        let member_result = handle_member_match(":member:`count`", Domain::C).unwrap();
 
         // Then
         assert_eq!(data_result, member_result);
     }
     #[test]
-    fn test_handle_data_match_falls_back_to_text_when_domain_lacks_member_role() {
+    fn test_handle_data_match_answers_none_when_domain_lacks_member_role() {
         // Given — `member` is C-only, so it doesn't resolve for `py`.
         let result = handle_member_match(":member:`count`", Domain::Py);
-        assert_eq!(result, InlineNode::Text(":member:`count`".to_string()));
+        assert_eq!(result, None);
     }
     #[test]
-    fn test_handle_data_match_falls_back_to_text_when_domain_lacks_const_role() {
+    fn test_handle_data_match_answers_none_when_domain_lacks_const_role() {
         // Given — `const` is Python-only, so it doesn't resolve for `c`.
         let result = handle_data_match(":const:`DEFAULT_TIMEOUT`", Domain::C);
-        assert_eq!(
-            result,
-            InlineNode::Text(":const:`DEFAULT_TIMEOUT`".to_string())
-        );
+        assert_eq!(result, None);
     }
     #[test]
-    fn test_handle_data_match_falls_back_to_text_when_domain_lacks_var_role() {
+    fn test_handle_data_match_answers_none_when_domain_lacks_var_role() {
         // Given — `var` is C-only, so it doesn't resolve for `py`.
         let result = handle_member_match(":var:`errno`", Domain::Py);
-        assert_eq!(result, InlineNode::Text(":var:`errno`".to_string()));
+        assert_eq!(result, None);
     }
     #[test]
     fn test_handle_inline_match_data_variant_bare_uses_default_domain() {
@@ -244,7 +237,7 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_data_variant_falls_back_to_text_when_unresolvable() {
+    fn test_handle_inline_match_data_variant_is_refused_when_unresolvable() {
         // Given — `data`/`const` roles are Python-only, so a bare `:const:`
         // role in a library whose default domain is `c` doesn't resolve.
         let result = handle_inline_match(
@@ -254,9 +247,9 @@ mod tests {
             Domain::C,
             &ParseCtx::with_domain(Domain::Py),
         );
-        assert_eq!(
-            result,
-            InlineNode::Text(":const:`DEFAULT_TIMEOUT`".to_string())
+        assert!(
+            matches!(&result, InlineNode::RefusedRole { text, .. } if text == ":const:`DEFAULT_TIMEOUT`"),
+            "{result:?}"
         );
     }
     #[test]
@@ -329,7 +322,7 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_inline_match_data_variant_bare_var_falls_back_to_text_under_py_domain() {
+    fn test_handle_inline_match_data_variant_bare_var_is_refused_under_py_domain() {
         // Given — `var` is C-only, so a bare `:var:` role in a library whose
         // default domain is `py` doesn't resolve.
         let result = handle_inline_match(
@@ -339,6 +332,9 @@ mod tests {
             Domain::Py,
             &ParseCtx::with_domain(Domain::Py),
         );
-        assert_eq!(result, InlineNode::Text(":var:`errno`".to_string()));
+        assert!(
+            matches!(&result, InlineNode::RefusedRole { text, .. } if text == ":var:`errno`"),
+            "{result:?}"
+        );
     }
 }

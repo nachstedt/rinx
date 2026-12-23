@@ -14,15 +14,13 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Reference a function.",
 };
 
-/// Builds the `InlineNode` for a matched `:func:`/`:py:func:`/`:c:func:` role.
-pub(crate) fn handle_func_match(m_str: &str, default_domain: Domain) -> InlineNode {
+/// Builds the `InlineNode` for a matched `:func:`/`:py:func:`/`:c:func:` role,
+/// or `None` if the given domain had no such role, as every domain does.
+pub(crate) fn handle_func_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
     let caps = FUNC_ROLE_REGEX.captures(m_str).unwrap();
     let domain = written_domain(&caps, default_domain);
-    let target = parse_domain_object_target(backquoted_text(m_str), domain);
-    // Both domains currently define "func", so this always resolves.
-    let object_type =
-        ObjectType::from_role_name(domain, "func").expect("every domain defines a 'func' role");
-    target.into_inline_node(object_type)
+    let object_type = ObjectType::from_role_name(domain, "func")?;
+    Some(parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type))
 }
 
 #[cfg(test)]
@@ -43,7 +41,7 @@ mod tests {
 
     #[test]
     fn test_handle_func_match_resolves_via_given_domain() {
-        let result = handle_func_match(":func:`foo`", Domain::C);
+        let result = handle_func_match(":func:`foo`", Domain::C).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -196,7 +194,7 @@ mod tests {
     #[test]
     fn test_handle_func_match_strips_call_parens_from_a_c_domain_target() {
         // Given / When — `Doc/c-api/object.rst`'s own spelling.
-        let result = handle_func_match(":c:func:`Py_TYPE()`", Domain::C);
+        let result = handle_func_match(":c:func:`Py_TYPE()`", Domain::C).unwrap();
 
         // Then
         assert_eq!(
@@ -215,7 +213,7 @@ mod tests {
     #[test]
     fn test_handle_func_match_strips_call_parens_from_a_py_domain_target() {
         // Given / When — `Doc/library/compileall.rst`'s own spelling.
-        let result = handle_func_match(":py:func:`sys.getrecursionlimit()`", Domain::Py);
+        let result = handle_func_match(":py:func:`sys.getrecursionlimit()`", Domain::Py).unwrap();
 
         // Then
         assert_eq!(

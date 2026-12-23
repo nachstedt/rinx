@@ -461,7 +461,7 @@ fn test_parse_prefixed_attr_role_ignores_default_domain() {
     }
 }
 #[test]
-fn test_parse_bare_attr_role_under_c_default_domain_falls_back_to_text() {
+fn test_parse_bare_attr_role_under_c_default_domain_is_shown_as_written() {
     // Given — `attr` is Python-only, like `mod`/`data`, so a bare role
     // under a `c` default domain doesn't resolve to a cross-reference.
     let input = "See :attr:`Greeter.name` for details.";

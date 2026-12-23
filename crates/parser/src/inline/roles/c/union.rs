@@ -14,18 +14,14 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Reference a C union.",
 };
 
-/// Builds the `InlineNode` for a matched `:union:`/`:c:union:` role, falling
-/// back to plain text if the role doesn't resolve for the given domain
+/// Builds the `InlineNode` for a matched `:union:`/`:c:union:` role, or
+/// `None` if the role doesn't resolve for the given domain
 /// (`union` is C-only, like `macro`/`struct`).
-pub(crate) fn handle_union_match(m_str: &str, default_domain: Domain) -> InlineNode {
+pub(crate) fn handle_union_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
     let caps = UNION_ROLE_REGEX.captures(m_str).unwrap();
     let domain = written_domain(&caps, default_domain);
-    match ObjectType::from_role_name(domain, "union") {
-        Some(object_type) => {
-            parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type)
-        }
-        None => InlineNode::Text(m_str.to_string()),
-    }
+    let object_type = ObjectType::from_role_name(domain, "union")?;
+    Some(parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type))
 }
 
 #[cfg(test)]
@@ -37,7 +33,7 @@ mod tests {
 
     #[test]
     fn test_handle_union_match_resolves_via_explicit_c_domain() {
-        let result = handle_union_match(":c:union:`Number`", Domain::Py);
+        let result = handle_union_match(":c:union:`Number`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -53,7 +49,7 @@ mod tests {
     }
     #[test]
     fn test_handle_union_match_resolves_bare_role_via_default_domain() {
-        let result = handle_union_match(":union:`Number`", Domain::C);
+        let result = handle_union_match(":union:`Number`", Domain::C).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -68,9 +64,9 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_union_match_falls_back_to_text_when_domain_lacks_union_role() {
+    fn test_handle_union_match_answers_none_when_domain_lacks_union_role() {
         let result = handle_union_match(":union:`Number`", Domain::Py);
-        assert_eq!(result, InlineNode::Text(":union:`Number`".to_string()));
+        assert_eq!(result, None);
     }
     #[test]
     fn test_handle_inline_match_union_variant_dispatches_through_handle_inline_match() {

@@ -44,9 +44,14 @@ pub(super) fn find_named_role(text: &str, from: usize) -> Option<(usize, usize)>
     })
 }
 
-/// The name of the role `matched`, a whole ``:name:`text` ``, is written with.
+/// The name of the role `matched`, a whole ``:name:`text` ``, is written with,
+/// its domain and `external:` prefix included — whose inventory's name may hold
+/// what no role's can.
 pub(super) fn written_role_name(matched: &str) -> &str {
-    named_role_at(matched).map_or("", |opened| &matched[":".len()..opened - ":`".len()])
+    matched
+        .strip_prefix(':')
+        .and_then(|name| name.split_once(":`"))
+        .map_or("", |(name, _)| name)
 }
 
 #[cfg(test)]
@@ -111,6 +116,7 @@ mod tests {
         // Given / When / Then
         assert_eq!(written_role_name(":cpp:class:`x`"), "cpp:class");
         assert_eq!(written_role_name(":é:`:r:`"), "é");
+        assert_eq!(written_role_name(":external+a*b:r:`x`"), "external+a*b:r");
         assert_eq!(written_role_name("`x`"), "");
     }
 }

@@ -41,7 +41,13 @@ the order the scan always used. `role_specs()` is public, for completion.
 ### A bare name depends on the default domain
 
 A pattern matches a role's bare name whatever the default domain, because the
-handler decides: a bare `:macro:` in a `py` document is text.
+handler decides: a bare `:macro:` in a `py` document is no role of that
+document, as in Sphinx, which looks a bare name up in the default domain, in
+`std` and among docutils' roles. The handler answers `None`, and the name is
+read like any other without a fixed meaning: as an entity role, a role the
+document defined under it, an ignored one, or else refused and reported as
+`interpreted.unknown-role`, naming the qualified spelling. (It first stayed
+text without a report, which hid the mistake.)
 `RoleSpec::accepts_bare_name` states that rule — always for a role of no
 domain or of `std`, otherwise only in a domain the role takes — so a list of
 spellings for a document holds only names that are roles there, and a test

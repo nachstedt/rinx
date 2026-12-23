@@ -14,18 +14,14 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Reference an attribute of a Python class.",
 };
 
-/// Builds the `InlineNode` for a matched `:attr:`/`:py:attr:` role, falling
-/// back to plain text if the role doesn't resolve for the given domain
+/// Builds the `InlineNode` for a matched `:attr:`/`:py:attr:` role, or
+/// `None` if the role doesn't resolve for the given domain
 /// (`attr` is Python-only, like `mod`/`data`).
-pub(crate) fn handle_attr_match(m_str: &str, default_domain: Domain) -> InlineNode {
+pub(crate) fn handle_attr_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
     let caps = ATTR_ROLE_REGEX.captures(m_str).unwrap();
     let domain = written_domain(&caps, default_domain);
-    match ObjectType::from_role_name(domain, "attr") {
-        Some(object_type) => {
-            parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type)
-        }
-        None => InlineNode::Text(m_str.to_string()),
-    }
+    let object_type = ObjectType::from_role_name(domain, "attr")?;
+    Some(parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type))
 }
 
 #[cfg(test)]
@@ -37,7 +33,7 @@ mod tests {
 
     #[test]
     fn test_handle_attr_match_resolves_when_domain_defines_attr_role() {
-        let result = handle_attr_match(":attr:`Greeter.name`", Domain::Py);
+        let result = handle_attr_match(":attr:`Greeter.name`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -53,7 +49,7 @@ mod tests {
     }
     #[test]
     fn test_handle_attr_match_explicit_title_splits_display_from_target() {
-        let result = handle_attr_match(":attr:`the name <Greeter.name>`", Domain::Py);
+        let result = handle_attr_match(":attr:`the name <Greeter.name>`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -68,9 +64,9 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_attr_match_falls_back_to_text_when_domain_lacks_attr_role() {
+    fn test_handle_attr_match_answers_none_when_domain_lacks_attr_role() {
         let result = handle_attr_match(":attr:`Greeter.name`", Domain::C);
-        assert_eq!(result, InlineNode::Text(":attr:`Greeter.name`".to_string()));
+        assert_eq!(result, None);
     }
     #[test]
     fn test_handle_inline_match_attr_variant() {

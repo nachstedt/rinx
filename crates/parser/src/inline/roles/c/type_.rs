@@ -14,18 +14,14 @@ pub(crate) const SPEC: RoleSpec = RoleSpec {
     doc: "Reference a C type.",
 };
 
-/// Builds the `InlineNode` for a matched `:type:`/`:c:type:` role, falling
-/// back to plain text if the role doesn't resolve for the given domain
+/// Builds the `InlineNode` for a matched `:type:`/`:c:type:` role, or
+/// `None` if the role doesn't resolve for the given domain
 /// (`type` is C-only, like `macro`/`struct`/`union`).
-pub(crate) fn handle_type_match(m_str: &str, default_domain: Domain) -> InlineNode {
+pub(crate) fn handle_type_match(m_str: &str, default_domain: Domain) -> Option<InlineNode> {
     let caps = TYPE_ROLE_REGEX.captures(m_str).unwrap();
     let domain = written_domain(&caps, default_domain);
-    match ObjectType::from_role_name(domain, "type") {
-        Some(object_type) => {
-            parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type)
-        }
-        None => InlineNode::Text(m_str.to_string()),
-    }
+    let object_type = ObjectType::from_role_name(domain, "type")?;
+    Some(parse_domain_object_target(backquoted_text(m_str), domain).into_inline_node(object_type))
 }
 
 #[cfg(test)]
@@ -37,7 +33,7 @@ mod tests {
 
     #[test]
     fn test_handle_type_match_resolves_via_explicit_c_domain() {
-        let result = handle_type_match(":c:type:`PyMemAllocatorDomain`", Domain::Py);
+        let result = handle_type_match(":c:type:`PyMemAllocatorDomain`", Domain::Py).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -53,7 +49,7 @@ mod tests {
     }
     #[test]
     fn test_handle_type_match_resolves_bare_role_via_default_domain() {
-        let result = handle_type_match(":type:`PyMemAllocatorDomain`", Domain::C);
+        let result = handle_type_match(":type:`PyMemAllocatorDomain`", Domain::C).unwrap();
         assert_eq!(
             result,
             InlineNode::DomainObjectReference {
@@ -68,12 +64,9 @@ mod tests {
         );
     }
     #[test]
-    fn test_handle_type_match_falls_back_to_text_when_domain_lacks_type_role() {
+    fn test_handle_type_match_answers_none_when_domain_lacks_type_role() {
         let result = handle_type_match(":type:`PyMemAllocatorDomain`", Domain::Py);
-        assert_eq!(
-            result,
-            InlineNode::Text(":type:`PyMemAllocatorDomain`".to_string())
-        );
+        assert_eq!(result, None);
     }
     #[test]
     fn test_handle_inline_match_type_variant_dispatches_through_handle_inline_match() {
@@ -101,7 +94,7 @@ mod tests {
     fn test_handle_type_match_strips_call_parens() {
         // Given / When — the rule lives in the shared target parser, so it is
         // not confined to the call-shaped roles.
-        let result = handle_type_match(":c:type:`Py_tracefunc()`", Domain::C);
+        let result = handle_type_match(":c:type:`Py_tracefunc()`", Domain::C).unwrap();
 
         // Then
         assert_eq!(
