@@ -54,6 +54,7 @@ mod chart_options;
 mod classes;
 mod code_block;
 pub(crate) use code_block::Clip;
+mod conflicting_options;
 mod contents;
 mod data_table;
 mod default_role;

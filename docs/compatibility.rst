@@ -448,7 +448,8 @@ Directives
      - ✅ ℹ️
      - - ``:parser:`` is not supported.
        - ``:encoding:`` is UTF-8 only.
-       - Options that select nothing are reported.
+       - Options that select nothing are reported, as is ``:code:`` beside
+         ``:literal:``.
        - Includes nest at most 16 deep, and files included repeatedly add up to
          at most 16 MiB.
        - The file must be declared in ``parse_data``, and not in ``srcs``.
@@ -456,8 +457,9 @@ Directives
      - ✅ ℹ️
      - - ``:pyobject:`` is refused; use ``:start-after:``/``:end-before:``.
        - ``:dedent:`` removes only whitespace, never text.
-       - ``:lineno-match:`` is refused with ``:diff:`` or a discontinuous
-         ``:lines:``.
+       - ``:lineno-match:`` is refused with a discontinuous ``:lines:``.
+       - Of two options that contradict each other, one is reported and
+         ignored, where Sphinx shows nothing.
        - ``:encoding:`` is UTF-8 only.
        - The file must be declared in ``parse_data``.
    * - ``sphinx.ext.doctest`` directives (``.. doctest::``,

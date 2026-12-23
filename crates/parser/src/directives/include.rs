@@ -19,7 +19,7 @@
 //! re-render every page that includes it. That is correct rather than a gap.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
-use crate::directives::option_value::{Classes, MultilineText};
+use crate::directives::option_value::{Classes, NonEmptyMultilineText};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use rinx_ast::{
     CodeBlock, CodeBlockSource, CodeLanguage, DiagnosticCode, Directive, IncludeSite, Named, Node,
@@ -29,6 +29,7 @@ use rinx_ast::{
 use crate::blocks::parse_blocks;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
+use crate::directives::conflicting_options::{ConflictingPair, drop_conflicting_options};
 use crate::directives::error_node::{malformed_directive, malformed_node};
 use crate::directives::options::{
     DirectiveOptions, OptionLine, classify_options, directive_options,
@@ -52,6 +53,13 @@ const DIRECTIVE: &str = "include";
 /// unbounded recursion because the parser must not be able to overflow its
 /// stack on an input it was handed.
 const MAX_DEPTH: usize = 16;
+
+/// The options that contradict each other. docutils shows a file given both
+/// as a plain literal block, without a word on the `:code:`.
+const CONFLICTING_OPTIONS: &[ConflictingPair] = &[ConflictingPair {
+    kept: "literal",
+    ignored: "code",
+}];
 
 /// The options `.. include::` accepts, as written.
 #[derive(Default)]
@@ -294,9 +302,9 @@ directive_options! {
         /// `:name:`.
         Name(Named<TargetName>) => (["name"], "A label to reference a literal or code block by."),
         /// `:start-after:`.
-        StartAfter(MultilineText) => (["start-after"], "Includes the file from right after the first place holding this text."),
+        StartAfter(NonEmptyMultilineText) => (["start-after"], "Includes the file from right after the first place holding this text."),
         /// `:end-before:`.
-        EndBefore(MultilineText) => (["end-before"], "Includes the file up to the next place holding this text."),
+        EndBefore(NonEmptyMultilineText) => (["end-before"], "Includes the file up to the next place holding this text."),
         /// `:start-line:`.
         StartLine(i32) => (["start-line"], IncludeInvalidLineRange, "The first line included, counted from zero, or from the end if negative."),
         /// `:end-line:`.
@@ -315,8 +323,9 @@ fn parse_options(
     ctx: &ParseCtx<'_>,
 ) -> IncludeOptions {
     let mut options = IncludeOptions::default();
-
-    for (option, _) in classify_options::<IncludeOption>(option_lines, DIRECTIVE, diagnostics, ctx)
+    let written = classify_options::<IncludeOption>(option_lines, DIRECTIVE, diagnostics, ctx);
+    for (option, _) in
+        drop_conflicting_options(written, CONFLICTING_OPTIONS, DIRECTIVE, diagnostics, ctx)
     {
         match option {
             IncludeOption::Encoding(encoding) => options.encoding = Some(encoding),
@@ -1416,6 +1425,42 @@ mod tests {
                 // Then
                 assert_eq!(code_block_content(&document), expected);
             }
+        }
+    }
+
+    #[test]
+    fn test_literal_wins_over_code_which_is_reported() {
+        // Given / When
+        let document = parse_document(
+            &[("f.py", "\nx = 1\n")],
+            ".. include:: f.py\n   :code: python\n   :literal:\n",
+        );
+
+        // Then as in docutils, which keeps the blank line and highlights nothing
+        let block = first_code_block(&document);
+        assert_eq!(block.language, CodeLanguage::Inherit);
+        assert_eq!(block.content, "\nx = 1");
+        assert_eq!(
+            codes(&document),
+            vec![DiagnosticCode::IncludeConflictingOptions]
+        );
+    }
+
+    #[test]
+    fn test_a_marker_without_its_text_is_reported_and_ignored() {
+        for option in ["start-after", "end-before"] {
+            // Given / When
+            let document = parse_document(
+                &[("f.txt", "Text.\n")],
+                &format!(".. include:: f.txt\n   :literal:\n   :{option}:\n"),
+            );
+
+            // Then
+            assert_eq!(first_code_block(&document).content, "Text.");
+            assert_eq!(
+                codes(&document),
+                vec![DiagnosticCode::DirectiveEmptyOptionValue]
+            );
         }
     }
 
