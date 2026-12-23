@@ -63,8 +63,14 @@ rinx_library(
     # `shared/parameters.rst` is deliberately absent from `srcs` above: it is
     # spliced into `includes.rst`, and listing it as a source would publish it
     # as a page of its own as well.
+    #
+    # `data/generated_harvest.csv` is written by the genrule below, and
+    # `//examples/team_a:generated_note.rst` by one of another package: a file
+    # a rule generates is declared like any other.
     parse_data = [
         "data/fruits.csv",
+        "data/generated_harvest.csv",
+        "//examples/team_a:generated_note.rst",
         "shared/parameters.rst",
         "shared/greeter.py",
         "shared/greeter_before.py",
@@ -158,4 +164,12 @@ genrule(
     srcs = ["data/logo.svg"],
     outs = ["data/generated_logo.svg"],
     cmd = "cp $< $@",
+)
+
+# The table `csv_table.rst` reads as one a rule generated.
+genrule(
+    name = "generated_harvest",
+    srcs = ["data/fruits.csv"],
+    outs = ["data/generated_harvest.csv"],
+    cmd = "(cat $< && echo 'Quince, Golden') > $@",
 )

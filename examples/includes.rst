@@ -38,6 +38,17 @@ counts from zero. A negative index counts from the end of the file:
 .. include:: shared/parameters.rst
    :start-line: -2
 
+Including a generated file
+--------------------------
+
+A file a Bazel rule generates is declared in ``parse_data`` and named like any
+other, by its path in the workspace, whichever package generates it:
+
+.. include:: team_a/generated_note.rst
+
+.. literalinclude:: data/generated_harvest.csv
+   :diff: data/fruits.csv
+
 Including a file verbatim
 -------------------------
 

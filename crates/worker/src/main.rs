@@ -6,7 +6,7 @@
 //! # Subcommands (Bazel phases)
 //!
 //! ```text
-//! rinx parse  --input <file.rst>  --output <file.ast>  [--default-domain <py|c>]
+//! rinx parse  --input <file.rst>  --output <file.ast>  [--default-domain <py|c>] [--parse-file <project_path> <file>]...
 //! rinx validate_toctree --input <file.ast>  [--allowed <path>...]
 //! rinx index  [--domain-index <name>]... --inputs <a.ast> [<b.ast> ...]  --output <project.index>
 //! rinx render --input <file.ast>  --index <project.index> --doc-path <rel_path> --output <file.html> [--strict-links] [--warnings-output <file.warnings.json>]
@@ -84,7 +84,7 @@ fn run(args: &[String]) -> Result<()> {
             let msg = format!(
                 "Usage:\n\
                    {program} <file.rst>                                   (legacy preview)\n\
-                   {program} parse  --input <file.rst> --output <file.ast> [--default-domain <py|c>] [--diagrams]\n\
+                   {program} parse  --input <file.rst> --output <file.ast> [--default-domain <py|c>] [--diagrams] [--parse-file <project_path> <file>]...\n\
                    {program} extract_doctests --input <file.ast> --output <file.doctests.json>\n\
                    {program} embed_assets --input <file.ast> --output <file.embeds.json> [--image <project_path> <file>]...\n\
                    {program} validate_toctree --input <file.ast.raw> --output <file.ast> [--allowed <path>...]\n\

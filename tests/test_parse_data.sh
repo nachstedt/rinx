@@ -14,6 +14,10 @@
 # The last one lives in a different package, which is why the BUILD file to
 # edit is a parameter rather than a constant: `entities.toml` is a parse-time
 # input too, so the entity documents have a library of their own.
+#
+# A file a rule generates is declared alike and read through each of them,
+# although it lies below `bazel-out/` rather than at the path the document
+# names.
 
 set -euo pipefail
 
@@ -87,9 +91,29 @@ else
     exit 1
 fi
 
+expect_on_page() {
+    local page="$1" text="$2"
+    if ! grep -qF "$text" "$SITE_OUT/$page"; then
+        echo "ERROR: $page does not show '$text'."
+        exit 1
+    fi
+}
+
+echo "=== Testing generated parse_data is read ==="
+SITE_OUT=$(dirname "$($BAZEL cquery --output=files //examples:site 2>/dev/null | grep '/examples/includes\.html$')")
+expect_on_page csv_table.html "Quince"
+expect_on_page includes.html "This note was <em>generated</em> in the package of team A."
+expect_on_page includes.html "Quince, Golden"
+if grep -l "bazel-out" "$SITE_OUT/csv_table.html" "$SITE_OUT/includes.html"; then
+    echo "ERROR: the pages above name the output directory."
+    exit 1
+fi
+echo "SUCCESS: The generated files' text is in the pages."
+
 expect_failure_without "$ROOT_BUILD"   "data/fruits.csv"       "$CSV_DOC"     "csv-table :file:"
 expect_failure_without "$ROOT_BUILD"   "shared/parameters.rst" "$INCLUDE_DOC" "include source"
 expect_failure_without "$ROOT_BUILD"   "shared/greeter.py"     "$INCLUDE_DOC" "literalinclude source"
+expect_failure_without "$ROOT_BUILD"   "//examples/team_a:generated_note.rst" "$INCLUDE_DOC" "generated include source"
 expect_failure_without "$ENTITY_BUILD" "needs.json"            "$IMPORT_DOC"  "needimport source"
 
 echo "=== All parse_data cases behaved correctly ==="

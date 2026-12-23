@@ -8,7 +8,10 @@
 //!
 //! Under Bazel that directory is inside the action's sandbox, so the file is
 //! only there if it was declared — `rinx_library`'s `parse_data`
-//! attribute is what puts it in the parse action's inputs.
+//! attribute is what puts it in the parse action's inputs. One a Bazel rule
+//! generated lies below `bazel-out/` instead, where [`RelocatedFiles`] finds
+//! it; it is named by its project path all the same, in the `.ast` and in what
+//! it includes itself.
 //!
 //! An unreadable file is recorded as well as diagnosed, because the parser
 //! itself is deliberately error-resilient: it degrades the directive and
@@ -19,7 +22,10 @@
 
 use rinx_parser::{self as parser, LoadedFile, ParseFileLoader};
 use std::cell::RefCell;
+use std::io::ErrorKind;
 use std::path::Path;
+
+use super::relocated_files::RelocatedFiles;
 
 /// Reads paths relative to the file the directive was written in, remembering
 /// the ones it could not read.
@@ -29,16 +35,20 @@ pub(super) struct DocumentRelativeFiles {
     /// out source-root-relative too — the same key `AssetUri::resolve` and the
     /// asset embedder produce.
     doc_path: String,
+    /// The files a rule generated.
+    relocated: RelocatedFiles,
     /// `RefCell` because [`ParseFileLoader::load`] takes `&self` — the parser
     /// only ever borrows the loader immutably, and a parse is single-threaded.
     failures: RefCell<Vec<String>>,
 }
 
 impl DocumentRelativeFiles {
-    /// Builds a loader for the document at `doc_path`.
-    pub(super) fn for_document(doc_path: &str) -> Self {
+    /// Builds a loader for the document at `doc_path`, reading what a rule
+    /// generated where `relocated` finds it.
+    pub(super) fn for_document(doc_path: &str, relocated: RelocatedFiles) -> Self {
         Self {
             doc_path: doc_path.to_string(),
+            relocated,
             failures: RefCell::new(Vec::new()),
         }
     }
@@ -58,13 +68,17 @@ impl ParseFileLoader for DocumentRelativeFiles {
         let anchor = relative_to.unwrap_or(&self.doc_path);
         let resolved = rinx_ast::resolve_from_document(path, anchor);
         let id = resolved.to_string_lossy().into_owned();
-        match std::fs::read_to_string(&resolved) {
+        match std::fs::read_to_string(self.relocated.locate(&resolved)) {
             Ok(text) => Ok(LoadedFile { id, text }),
             Err(error) => {
-                let message = format!(
-                    "cannot read '{id}': {error} — if this is a Bazel build, add the file to \
-                     the library's parse_data attribute so it reaches the parse action"
-                );
+                let mut message = format!("cannot read '{id}': {error}");
+                // A file that is there but unreadable was declared.
+                if error.kind() == ErrorKind::NotFound {
+                    message.push_str(
+                        " — if this is a Bazel build, add the file to the library's parse_data \
+                         attribute so it reaches the parse action",
+                    );
+                }
                 self.failures.borrow_mut().push(message.clone());
                 Err(message)
             }
@@ -112,7 +126,10 @@ mod tests {
         // Given a document path written with a detour
         let dir = temp_document("document_id", &[("guide/index.rst", "Text.\n")]);
         let doc_path = dir.join("guide/../guide/index.rst");
-        let loader = DocumentRelativeFiles::for_document(doc_path.to_str().expect("utf-8 path"));
+        let loader = DocumentRelativeFiles::for_document(
+            doc_path.to_str().expect("utf-8 path"),
+            RelocatedFiles::default(),
+        );
 
         // When
         let file = loader.load("index.rst", None).expect("read the file");
@@ -126,7 +143,10 @@ mod tests {
         // Given
         let dir = temp_document("read", &[("fruits.csv", "Apple, Red\n")]);
         let doc_path = dir.join("index.rst");
-        let loader = DocumentRelativeFiles::for_document(doc_path.to_str().expect("utf-8 path"));
+        let loader = DocumentRelativeFiles::for_document(
+            doc_path.to_str().expect("utf-8 path"),
+            RelocatedFiles::default(),
+        );
 
         // When
         let fragment = loader.load("fruits.csv", None).expect("read the file");
@@ -140,7 +160,10 @@ mod tests {
         // Given
         let dir = temp_document("id", &[("shared/params.rst", "text\n")]);
         let doc_path = dir.join("guide/index.rst");
-        let loader = DocumentRelativeFiles::for_document(doc_path.to_str().expect("utf-8 path"));
+        let loader = DocumentRelativeFiles::for_document(
+            doc_path.to_str().expect("utf-8 path"),
+            RelocatedFiles::default(),
+        );
 
         // When — written relative to the document's own directory
         let fragment = loader
@@ -165,7 +188,10 @@ mod tests {
             ],
         );
         let doc_path = dir.join("guide/index.rst");
-        let loader = DocumentRelativeFiles::for_document(doc_path.to_str().expect("utf-8 path"));
+        let loader = DocumentRelativeFiles::for_document(
+            doc_path.to_str().expect("utf-8 path"),
+            RelocatedFiles::default(),
+        );
         let outer = loader
             .load("../shared/params.rst", None)
             .expect("read the outer fragment");
@@ -184,7 +210,10 @@ mod tests {
         // Given — docutils' rule: `/` is the source root, not the filesystem's
         let dir = temp_document("rooted", &[("shared/params.rst", "text\n")]);
         let doc_path = dir.join("guide/index.rst");
-        let loader = DocumentRelativeFiles::for_document(doc_path.to_str().expect("utf-8 path"));
+        let loader = DocumentRelativeFiles::for_document(
+            doc_path.to_str().expect("utf-8 path"),
+            RelocatedFiles::default(),
+        );
 
         // When — the "source root" here is the temp dir's own root prefix
         let written = format!("/{}", dir.join("shared/params.rst").display());
@@ -197,7 +226,8 @@ mod tests {
     #[test]
     fn test_load_reports_a_missing_file_with_the_bazel_hint() {
         // Given
-        let loader = DocumentRelativeFiles::for_document("docs/index.rst");
+        let loader =
+            DocumentRelativeFiles::for_document("docs/index.rst", RelocatedFiles::default());
 
         // When
         let result = loader.load("nowhere.csv", None);
@@ -209,9 +239,67 @@ mod tests {
     }
 
     #[test]
+    fn test_load_gives_no_bazel_hint_for_a_file_that_is_there() {
+        // Given — a declared file that is no UTF-8
+        let dir = temp_document("not_utf8", &[]);
+        std::fs::write(dir.join("latin1.csv"), b"Caf\xe9\n").expect("write temp file");
+        let doc_path = dir.join("index.rst");
+        let loader = DocumentRelativeFiles::for_document(
+            doc_path.to_str().expect("utf-8 path"),
+            RelocatedFiles::default(),
+        );
+
+        // When
+        let message = loader.load("latin1.csv", None).err().expect("an error");
+
+        // Then
+        assert!(message.contains("latin1.csv"), "{message}");
+        assert!(!message.contains("parse_data"), "{message}");
+    }
+
+    #[test]
+    fn test_load_names_a_generated_file_by_its_project_path() {
+        // Given a generated fragment naming a generated neighbour, both below
+        // the output directory only
+        let dir = temp_document(
+            "generated",
+            &[("out/part.rst", "Part.\n"), ("out/rows.csv", "a\n")],
+        );
+        let args: Vec<String> = ["part.rst", "rows.csv"]
+            .iter()
+            .flat_map(|name| {
+                [
+                    "--parse-file".to_string(),
+                    format!("gen/{name}"),
+                    dir.join("out").join(name).to_string_lossy().into_owned(),
+                ]
+            })
+            .collect();
+        let relocated = RelocatedFiles::from_args(&args, "--parse-file").expect("should read");
+        let loader = DocumentRelativeFiles::for_document("docs/index.rst", relocated);
+
+        // When
+        let part = loader.load("../gen/part.rst", None).expect("the fragment");
+        let rows = loader
+            .load("rows.csv", Some(&part.id))
+            .expect("its neighbour");
+
+        // Then
+        assert_eq!(
+            (part.id.as_str(), part.text.as_str()),
+            ("gen/part.rst", "Part.\n")
+        );
+        assert_eq!(
+            (rows.id.as_str(), rows.text.as_str()),
+            ("gen/rows.csv", "a\n")
+        );
+    }
+
+    #[test]
     fn test_failures_is_empty_before_any_read() {
         // Given / When
-        let loader = DocumentRelativeFiles::for_document("docs/index.rst");
+        let loader =
+            DocumentRelativeFiles::for_document("docs/index.rst", RelocatedFiles::default());
 
         // Then
         assert!(loader.failures().is_empty());
@@ -220,7 +308,8 @@ mod tests {
     #[test]
     fn test_failures_records_every_unreadable_path() {
         // Given
-        let loader = DocumentRelativeFiles::for_document("docs/index.rst");
+        let loader =
+            DocumentRelativeFiles::for_document("docs/index.rst", RelocatedFiles::default());
 
         // When
         let _ = loader.load("first.csv", None);
@@ -238,7 +327,10 @@ mod tests {
         // Given
         let dir = temp_document("success", &[("fruits.csv", "Apple, Red\n")]);
         let doc_path = dir.join("index.rst");
-        let loader = DocumentRelativeFiles::for_document(doc_path.to_str().expect("utf-8 path"));
+        let loader = DocumentRelativeFiles::for_document(
+            doc_path.to_str().expect("utf-8 path"),
+            RelocatedFiles::default(),
+        );
 
         // When
         let _ = loader.load("fruits.csv", None);
@@ -250,7 +342,8 @@ mod tests {
     #[test]
     fn test_parse_ctx_carries_both_the_domain_and_the_loader() {
         // Given
-        let loader = DocumentRelativeFiles::for_document("docs/index.rst");
+        let loader =
+            DocumentRelativeFiles::for_document("docs/index.rst", RelocatedFiles::default());
 
         // When
         let ctx = parse_ctx(Domain::C, &loader);
