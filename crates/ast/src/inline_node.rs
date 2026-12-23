@@ -383,7 +383,7 @@ pub enum InlineNode {
         span: Option<Span>,
     },
     /// A link to a file the site serves for download, produced by the
-    /// `:download:` (or `:std:download:`) role.
+    /// `:download:` role.
     ///
     /// Unlike every other reference role, `target` names a *file*, not
     /// something the project index knows: it is an [`AssetUri`], split into

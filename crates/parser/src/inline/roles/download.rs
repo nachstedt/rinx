@@ -1,29 +1,29 @@
 //! The `:download:` role, which links a file the site serves for download.
 //!
-//! Flat under `roles/` for the reason `doc.rs` is: it belongs to the `std`
-//! domain alone and takes no `default_domain`. It names a file rather than
+//! Of no domain, though it links like the `std` ones: Sphinx registers it
+//! beside `:abbr:` and `:pep:`, not in its `StandardDomain`, so
+//! `:std:download:` is an unknown role. It names a file rather than
 //! anything the project index knows, so nothing about it is resolved against
 //! the index: whether the file was declared is checked by the site's
 //! validation action, and where it is served from is computed while
 //! rendering. This handler only reads the markup.
 
-use rinx_ast::{AssetUri, Domain, InlineNode};
+use rinx_ast::{AssetUri, InlineNode};
 
 use crate::explicit_title::split_optional_title;
 use crate::inline::regexes::DOWNLOAD_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
 
-/// `:download:`, also spelled `:std:download:`. No `:external:` prefix: it
-/// names a file this site serves, which no inventory lists.
+/// `:download:`. No `:external:` prefix: it names a file this site serves,
+/// which no inventory lists.
 pub(crate) const SPEC: RoleSpec = RoleSpec {
     names: &["download"],
-    domains: &[Domain::Std],
+    domains: &[],
     external: ExternalPrefix::Unread,
     doc: "Link a file of the project for download.",
 };
 
-/// Builds the `InlineNode` for a matched `:download:` (or `:std:download:`)
-/// role.
+/// Builds the `InlineNode` for a matched `:download:` role.
 ///
 /// A leading `!` turns the role into text that is neither linked nor copied,
 /// and — as Sphinx's `XRefRole` does it — that text is everything after the
@@ -116,15 +116,6 @@ mod tests {
         assert_eq!(titled, download(None, "Data <sample.csv>", false));
     }
 
-    #[test]
-    fn test_handle_download_match_accepts_the_std_domain_spelling() {
-        // Given / When
-        let node = handle_download_match(":std:download:`sample.csv`");
-
-        // Then
-        assert_eq!(node, download(None, "sample.csv", true));
-    }
-
     /// The single inline node `input` parses to, through the whole pipeline.
     fn only_inline(input: &str) -> InlineNode {
         let doc = crate::parse_document("test.rst", input);
@@ -157,6 +148,28 @@ mod tests {
                 rinx_ast::Position::new(1, 21)
             ))
         );
+    }
+
+    #[test]
+    fn test_parse_refuses_a_domain_qualified_download_role_as_unknown() {
+        // Given — Sphinx registers `download` outside every domain
+        for name in ["std:download", "py:download"] {
+            // When
+            let doc = crate::parse_document("test.rst", &format!(":{name}:`script.py`"));
+
+            // Then
+            let codes: Vec<_> = doc.diagnostics.iter().map(|d| d.code).collect();
+            assert_eq!(
+                codes,
+                [rinx_ast::DiagnosticCode::InterpretedUnknownRole],
+                "{name}"
+            );
+            assert!(
+                !format!("{:?}", doc.nodes).contains("DownloadReference"),
+                "{name}: {:?}",
+                doc.nodes
+            );
+        }
     }
 
     #[test]

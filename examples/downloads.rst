@@ -15,8 +15,6 @@ Naming a file
   workspace root, so this site's files are under ``/examples``:
   :download:`/examples/shared/greeter.py`.
 * Climbing out with ``..`` works too: :download:`../examples/data/logo.svg`.
-* Spelled with its domain, as Sphinx also accepts it:
-  :std:download:`data/fruits.csv`.
 
 The same file may be both shown and offered: ``logo.svg`` is declared in
 ``images`` for the :doc:`images` page and in ``downloads`` for this one, and

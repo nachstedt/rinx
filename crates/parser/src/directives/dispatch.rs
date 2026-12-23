@@ -546,6 +546,26 @@ mod tests {
     }
 
     #[test]
+    fn test_a_std_directive_reads_the_same_bare_and_qualified_with_its_domain() {
+        for (name, rest) in [
+            ("program", ":: greet\n"),
+            ("option", ":: -v\n\n   Greets verbosely.\n"),
+            ("cmdoption", ":: -v\n\n   Greets verbosely.\n"),
+            ("glossary", "::\n   :sorted:\n\n   term\n      Its text.\n"),
+        ] {
+            // Given
+            let bare = crate::parse_document("test.rst", &format!(".. {name}{rest}"));
+
+            // When
+            let qualified = crate::parse_document("test.rst", &format!(".. std:{name}{rest}"));
+
+            // Then
+            assert!(qualified.diagnostics.is_empty(), "{name}: {qualified:?}");
+            assert_eq!(qualified.nodes, bare.nodes, "{name}");
+        }
+    }
+
+    #[test]
     fn test_try_parse_directive_reads_no_option_after_the_blank_line_below_the_directive() {
         // Given — a code block *showing* roles: its content starts after the
         // blank line, so docutils reads no option there

@@ -220,12 +220,10 @@ fn name_items(
     }
     for (spec_domain, spec) in domain_directive_specs() {
         for name in spec.names {
-            if spec_domain.is_none_or(|spec_domain| spec_domain == domain) {
+            if spec_domain == domain || spec_domain == Domain::Std {
                 named.push((name.to_string(), *spec));
             }
-            if let Some(spec_domain) = spec_domain {
-                named.push((format!("{}:{name}", spec_domain.as_str()), *spec));
-            }
+            named.push((format!("{spec_domain}:{name}"), *spec));
         }
     }
     for entity_spec in entity_specs {

@@ -113,6 +113,10 @@ directives = ["c:enum", "c:enumerator"]
 roles = ["c:enum", "c:enumerator"]
 
 [[row]]
+anchor = "compatibility-math-numref"
+roles = ["math:numref"]
+
+[[row]]
 anchor = "compatibility-envvar"
 directives = ["envvar", "std:envvar"]
 roles = ["std:envvar"]

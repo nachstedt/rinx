@@ -37,3 +37,14 @@ of the order they appear in the source.
    reStructuredText
       The markup language used as input by Sphinx and Rinx,
       commonly abbreviated as RST.
+
+The ``std`` Spelling
+--------------------
+
+The glossary belongs to the ``std`` domain, so ``.. std:glossary::`` is the
+same directive, as ``:std:term:`` is the same role: :std:term:`toolchain`.
+
+.. std:glossary::
+
+   toolchain
+      The compiler and tools a build runs.

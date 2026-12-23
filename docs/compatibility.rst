@@ -133,6 +133,11 @@ Inline markup
    * - ``:eq:`` role
      - ✅
      -
+   * - .. _compatibility-math-numref:
+
+       ``:math:numref:`` role
+     - ❌
+     - ``:eq:`` does the same.
    * - ``:any:`` role
      - ✅ ℹ️
      - - A target naming several things is reported as

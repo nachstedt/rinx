@@ -80,8 +80,8 @@ caller.
 `<code class="xref download docutils literal notranslate">` whose words are
 each a `<span class="pre">`. The link text is the explicit title, else the
 target *as written*. `!` shows everything after it as the literal alone,
-linking and copying nothing, as `XRefRole` does. `:std:download:` is the same
-role. There is no `:external:` form: no inventory lists a download.
+linking and copying nothing, as `XRefRole` does. `:std:download:` is no role:
+Sphinx registers `download` outside its domains. There is no `:external:` form: no inventory lists a download.
 
 ## Consequences
 
