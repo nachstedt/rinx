@@ -64,7 +64,7 @@ numbered chapter count within the chapter:
 
 .. rst-example::
 
-   :numref:`numbered-installing` contains :numref:`numbered-listing`.
+   :numref:`pruning` contains :numref:`weather-listing`.
 
 Differences from Sphinx
 -----------------------

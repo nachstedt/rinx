@@ -163,6 +163,30 @@ fn test_analyze_records_the_title_of_a_figure_labelled_inside_a_block_quote() {
 }
 
 #[test]
+fn test_analyze_records_a_toctree_inside_a_block_quote() {
+    // Given
+    let toctree = rinx_ast::Toctree::default();
+    let doc = Document::new(
+        "index.rst".to_string(),
+        vec![block_quote(vec![Node::directive(Directive::Toctree(
+            toctree.clone(),
+        ))])],
+    );
+
+    // When
+    let index = analyze(&doc);
+
+    // Then
+    assert_eq!(
+        index.toctrees["index.rst"],
+        vec![rinx_index::DocumentToctree {
+            toctree,
+            section: None
+        }]
+    );
+}
+
+#[test]
 fn test_index_node_records_what_a_node_itself_defines() {
     // Given
     let nodes = vec![py_data("OWN")];

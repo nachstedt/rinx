@@ -1,67 +1,88 @@
-{% set page="jinja/index.rst" %}
-{% include "docs/features/structure/jinja/_templates/page_header.rst" with context %}
+{% set topic = "harvest" %}
+{% include "docs/features/structure/jinja/_templates/box.rst" with context %}
 
 .. _jinja-index:
 
-🧩 Templated Sources
-====================
+Jinja templates
+===============
 
-Real Sphinx projects template their ``.rst`` files by connecting the
-``source-read`` event in ``conf.py`` and running each file through Jinja2.
-There is no Sphinx feature for it and rinx cannot run a ``conf.py``, so
-the same transform is a declared step of the build instead: set ``jinja = True``
-on the ``rinx_library``, and every source in it is rendered as a Jinja
-template before it is parsed.
+The pages of a library can be `Jinja <https://jinja.palletsprojects.com>`_
+templates. They are filled in before the reStructuredText is read. Sphinx projects
+do this with a ``source-read`` hook in ``conf.py``.
 
-It is off by default. A document is free to contain ``{% raw %}{{{% endraw %}`` and
-``{% raw %}{%{% endraw %}`` as text, and most projects mean nothing by them.
-
-.. toctree::
-   :maxdepth: 1
-
-   loops
-   literal
-
-Including a shared fragment
----------------------------
-
-The note at the top of this page is the whole reason the feature exists. This
-document opens with
+A loop writes what repeats itself:
 
 .. code-block:: jinja
 
-   {% raw %}{% set page="jinja/index.rst" %}
-   {% include "docs/features/structure/jinja/_templates/page_header.rst" with context %}{% endraw %}
+   {% raw %}{% for month, fruit in [("August", "Plums"), ("September", "Pears"),
+                           ("October", "Quinces")] %}
+   {{ month }}
+      {{ fruit }}
+   {% endfor %}{% endraw %}
 
-A template name resolves against the **source root**, not against the document
-that includes it — which is why the path is spelled in full here, and why the
-same spelling works from every page however deep. That is Jinja's own rule: the
-``FileSystemLoader`` a ``conf.py`` builds is rooted at the Sphinx source
-directory. A ``.. include::`` is the other way round, resolving against the
-file it is written in, as docutils does.
+{% for month, fruit in [("August", "Plums"), ("September", "Pears"),
+                        ("October", "Quinces")] %}
+{{ month }}
+   {{ fruit }}
+{% endfor %}
 
-The template is declared in the library's ``parse_data``, like every other file
-the parser reads, and deliberately **not** in ``srcs`` — listing it there would
-publish it as a page of its own as well as rendering it into this one.
+**Bazel setup:** set ``jinja`` for the library. ``jinja_context`` holds values for
+all of its pages. Files that the templates include go into ``parse_data``.
 
-Where a diagnostic points
--------------------------
+.. code-block:: python
 
-An ``{% raw %}{% include %}{% endraw %}`` splices a whole file in, so everything below it moves.
-The build tracks that: a warning raised on this line names *this* document and
-this line, and one raised inside the header names the header. The same holds
-for a ``.. noqa:`` comment, which only silences diagnostics from the file it
-was written in.
+   rinx_library(
+       name = "harvest",
+       srcs = ["index.rst"],
+       jinja = True,
+       jinja_context = {"year": "2031"},
+       parse_data = ["_templates/box.rst"],
+   )
 
-What is refused
----------------
+Without ``jinja = True``, braces are ordinary text.
 
-Three constructs are refused by name rather than rendered into something
-subtly wrong:
+Shared templates
+----------------
 
-* **Whitespace-control modifiers** (``{% raw %}{%-{% endraw %}``,
-  ``{% raw %}-%}{% endraw %}``), because in reStructuredText a silently
-  changed indent changes what a block contains.
-* **A computed template name**, because the build declares every file an
-  action reads before it runs.
-* **An undefined value**, which Jinja2 would substitute with the empty string.
+The box at the top of this page comes from a template that any page can include:
+
+.. code-block:: jinja
+
+   {% raw %}.. note::
+
+      This page is about the {{ topic }} of {{ year }}.{% endraw %}
+
+The page sets ``topic`` itself. ``year`` comes from ``jinja_context``.
+
+.. code-block:: jinja
+
+   {% raw %}{% set topic = "harvest" %}
+   {% include "docs/features/structure/jinja/_templates/box.rst" with context %}{% endraw %}
+
+The path of a template starts at the root of the workspace, on every page.
+
+Braces as text
+--------------
+
+To show braces on a page that is a template, put them between these two:
+
+.. code-block:: jinja
+
+   {{ "{% raw %}" }}{% raw %}{{ this is not filled in }}{% endraw %}{{ "{% endraw %}" }}
+
+Differences from Sphinx
+-----------------------
+
+- ``jinja_context`` takes the place of ``html_context``.
+- A value that is not defined is reported. Jinja leaves it out silently.
+- The variants that remove spaces, ``{% raw %}{%-{% endraw %}`` and
+  ``{% raw %}-%}{% endraw %}``, are not supported.
+- The name of an included template must be written out. It cannot be computed.
+- A warning names the line that you wrote, also in a loop or an included template.
+
+See also
+--------
+
+- :doc:`../generated/index`, for pages that need more than a template.
+- ``jinja.undefined-value`` and ``jinja.template-not-found`` in
+  :ref:`diagnostics`.

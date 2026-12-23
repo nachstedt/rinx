@@ -5,7 +5,8 @@
 //! [`TocEntry`], one interpreted body line; [`options`] holds
 //! [`ToctreeOptions`], the four valued option lines; [`flag`] holds
 //! [`ToctreeFlag`], the five valueless ones; and [`numbering`] holds
-//! [`NumberedDepth`], which is `:numbered:`'s two spellings.
+//! [`NumberedDepth`], which is `:numbered:`'s two spellings. [`collect`] holds
+//! [`collect_toctrees`], which finds the toctrees of a document.
 //!
 //! The split matters because a toctree is read by every later phase and each
 //! reads a different half: the analyzer resolves `entries` against the source
@@ -13,12 +14,14 @@
 //! numbering pass needs both. Interpreting the entry kinds once, here, is what
 //! lets all three agree on what an entry line meant.
 
+mod collect;
 mod content;
 mod entry;
 mod flag;
 mod numbering;
 mod options;
 
+pub use collect::collect_toctrees;
 pub use content::Toctree;
 pub use entry::TocEntry;
 pub use flag::ToctreeFlag;

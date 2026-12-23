@@ -273,7 +273,8 @@ Directives
          ``directive.duplicate-option`` and a flag written with a value as
          ``directive.flag-with-value``; both are read, where docutils
          discards the directive.
-   * - ``.. toctree::``
+   * - :doc:`Table of contents <features/structure/toctree/index>`
+       (``.. toctree::``)
      - 🔶
      - - ``:class:`` is not supported.
    * - :doc:`Code blocks <features/code/code_blocks>` (``.. code-block::``)
@@ -313,16 +314,9 @@ Directives
    * - :doc:`features/media/figures` (``.. figure::``)
      - ✅ ℹ️
      - - As ``.. image::``.
-   * - ``.. include::``
+   * - :doc:`features/structure/includes` (``.. include::``)
      - ✅ ℹ️
-     - - ``:parser:`` is not supported.
-       - ``:encoding:`` is UTF-8 only.
-       - Options that select nothing are reported, as is ``:code:`` beside
-         ``:literal:``.
-       - ``:number-lines:`` must be positive; zero or a negative number is
-         reported.
-       - Includes nest at most 16 deep, and files included repeatedly add up to
-         at most 16 MiB.
+     - - ``:parser:`` is not supported, and ``:encoding:`` is UTF-8 only.
        - The file must be declared in ``parse_data``, and not in ``srcs``.
    * - :doc:`Code from a file <features/code/literalinclude>`
        (``.. literalinclude::``)
@@ -338,15 +332,13 @@ Directives
        directive)
      - ✅
      -
-   * - ``.. contents::``
+   * - :doc:`features/structure/contents` (``.. contents::``)
      - ✅ ℹ️
-     - - Cannot backlink sections that come before it.
-   * - ``.. sectnum::`` / ``.. section-numbering::``
+     - - Titles above the list do not lead back to it.
+   * - :doc:`features/structure/sectnum` (``.. sectnum::``,
+       ``.. section-numbering::``)
      - ✅ ℹ️
-     - - ``:depth: 0`` means unlimited.
-       - ``:start: 0`` is refused.
-       - An unset ``:suffix:`` is empty, not a non-breaking space.
-       - ``:prefix:`` and ``:suffix:`` are trimmed of whitespace.
+     - - ``:prefix:`` and ``:suffix:`` are trimmed of whitespace.
    * - :doc:`Equations <features/media/math>` (``.. math::``)
      - 🔶
      - - ``math_number_all`` and ``math_numfig`` are not supported.
@@ -445,7 +437,8 @@ Directives
 
        ``.. only::``
      - ❌
-     - - ``.. if-builder::`` covers the builder case.
+     - - :doc:`if-builder <features/structure/if_builder>` covers the builder
+         case.
    * - .. _compatibility-authors:
 
        ``.. sectionauthor::``, ``.. moduleauthor::``, ``.. codeauthor::``
@@ -577,12 +570,10 @@ always available, and its name cannot be used by an entity schema.
      - ✅ ℹ️
      - - As ``.. uml::``. ``:save:`` is not supported.
        - ``imports()`` takes an explicit id.
-   * - ``.. if-builder::`` (sphinx-simplepdf)
+   * - :doc:`features/structure/if_builder` (``.. if-builder::`` of
+       sphinx-simplepdf)
      - ✅ ℹ️
-     - - No ``<div class="docutils container">`` wrapper, so headings inside
-         stay sections.
-       - An unknown builder name warns.
-       - An empty selected body warns.
+     - - An unknown builder name warns, and so does an empty block.
    * - .. _compatibility-rst-example:
 
        :doc:`features/code/rst_example` (``.. rst-example::`` of
@@ -929,20 +920,15 @@ Document structure
    * - Footnotes and citations
      - ❌
      -
-   * - Jinja-templated sources (a ``source-read`` hook in ``conf.py``)
+   * - :doc:`features/structure/jinja/index` (a ``source-read`` hook in
+       ``conf.py``)
      - ✅ ℹ️
-     - - Opt-in with ``jinja = True``; ``jinja_context`` replaces
-         ``html_context``.
-       - Whitespace control, computed template names and undefined values
+     - - Whitespace control, computed template names and undefined values
          are refused.
-       - Template names resolve from the source root.
-   * - ``rst_prolog`` and ``rst_epilog``
+   * - :doc:`features/structure/rst_prolog/index` (``rst_prolog``,
+       ``rst_epilog``)
      - ✅ ℹ️
-     - - Files set per library (``rst_prolog``/``rst_epilog`` attributes),
-         not strings in ``conf.py``.
-       - A mistake in one is reported at its line in that file.
-       - The language server reads them from ``conf.py`` when they are
-         literal strings.
+     - - Files set per library, not strings in ``conf.py``.
    * - Site-wide general index (``genindex.html``)
      - ✅ ℹ️
      - - Own markup, not Sphinx's.

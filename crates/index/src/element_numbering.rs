@@ -33,8 +33,8 @@ pub enum NumberingStep {
         /// The sections it is written inside, outermost first.
         sections: Vec<SectionId>,
     },
-    /// The document's toctree at this position among its top-level
-    /// toctrees — an index into `ProjectIndex::toctrees`.
+    /// The document's toctree at this position among its toctrees, in document
+    /// order — an index into `ProjectIndex::toctrees`.
     Toctree {
         position: usize,
         /// The sections it is written inside, outermost first.

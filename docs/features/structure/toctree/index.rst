@@ -1,88 +1,149 @@
 .. _toctree-index:
 
-##################
-Toctree Directives
-##################
+Table of contents
+=================
 
-Every ``.. toctree::`` option and entry form, so the rendered site exercises
-each of them.
+``.. toctree::`` lists the pages below the one you write on. All these lists
+together make the site: its sidebar, its order, and the links to the next and
+the previous page.
 
-The toctree below uses an explicit ``:caption:``, an ``Explicit Title <target>``
-entry, a ``self`` entry pointing back at this page, and an external link — none
-of which name a document the way a plain entry does.
+.. rst-example::
 
-.. toctree::
-   :caption: Entry forms
-   :maxdepth: 2
+   .. toctree::
 
-   Overview of this page <self>
-   entry_forms
-   Renamed in the sidebar <titles_only>
-   https://www.sphinx-doc.org/
+      tools
 
-This page sits in a subdirectory, so the page :doc:`../../links/references` is
-``../../links/references`` from here.
+An entry is the path of a page without ``.rst``, relative to the page you write
+on. One that starts with ``/`` is relative to the root of the workspace.
 
-Numbering
-=========
+Options
+-------
 
-``:numbered:`` numbers everything it reaches, across document boundaries, and
-the numbers appear both here and as prefixes on the target pages' headings.
-The third chapter also writes its own ``.. sectnum::``, which this toctree's
-numbering overrides entirely — see that page for why.
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
 
-.. toctree::
-   :caption: Numbered chapters
-   :numbered:
+   * - Option
+     - Effect
+   * - ``:maxdepth: 1``
+     - How many levels are shown: ``1`` for the pages alone, ``2`` with the
+       pages or sections below them, and so on.
+   * - ``:titlesonly:``
+     - Pages only, at any depth, without their sections.
+   * - ``:caption: Tools``
+     - A title above the list, here and in the sidebar.
+   * - ``:hidden:``
+     - The list is in the sidebar only.
+   * - ``:includehidden:``
+     - Shows what the pages in the list have in hidden lists, too.
+   * - ``:numbered:``
+     - Numbers the pages and their sections. ``:numbered: 2`` stops at the
+       second level.
+   * - ``:glob:``
+     - ``*`` in an entry stands for any part of a name.
+   * - ``:reversed:``
+     - Turns the order around.
+   * - ``:name: seasons``
+     - A label for links with ``:ref:``.
 
-   numbered_one
-   numbered_two
-   sectnum_ignored
+Other entries
+-------------
 
-Depth limits
-============
+An entry can have a title of its own. It can also be a web address, or ``self``
+for the page you write on:
 
-The same two documents again, at ``:maxdepth: 1`` — proving two toctrees in one
-document render differently, which they could not before.
+.. rst-example::
 
-.. toctree::
-   :maxdepth: 1
+   .. toctree::
+      :caption: Around the orchard
+      :maxdepth: 1
 
-   titles_only
-   entry_forms
+      You are here <self>
+      Those with stings <wasps>
+      Pomology <https://en.wikipedia.org/wiki/Pomology>
 
-``:titlesonly:`` drops the section entries instead of limiting their depth.
+Many pages at once
+------------------
 
-.. toctree::
-   :titlesonly:
+With ``:glob:``, an entry stands for every page that fits, in alphabetical
+order. A ``*`` does not reach into directories below.
 
-   titles_only
+.. rst-example::
 
-Globs and ordering
-==================
+   .. toctree::
+      :glob:
 
-``:glob:`` expands a pattern against the project's documents, sorted; a ``*``
-does not cross a ``/``. ``:reversed:`` flips the order after expansion.
+      variety_*
 
-.. toctree::
-   :glob:
-   :reversed:
+Numbered chapters
+-----------------
 
-   globbed_*
+``:numbered:`` counts through all the pages it reaches, and puts the numbers in
+front of their titles as well:
 
-Hidden
-======
+.. rst-example::
 
-A ``:hidden:`` toctree renders nothing here but still contributes to the
-sidebar, the reading order and the section numbering. Its ``:name:`` makes it a
-reference target: :ref:`hidden-toc`.
+   .. toctree::
+      :caption: The year
+      :numbered:
 
-.. toctree::
-   :hidden:
-   :name: hidden-toc
+      spring
+      summer
+      autumn
 
-   hidden_page
+:doc:`Links by number <../../links/numref>` show these numbers. If only one page
+needs numbers, see :doc:`../sectnum`.
 
-``orphan.rst`` is deliberately listed by *no* toctree, and says so with an
-``:orphan:`` field of its own — removing that field is what makes the build
-warn about it.
+Hidden lists
+------------
+
+A page often introduces the pages below it in its own words. Its list is then
+only needed for the sidebar:
+
+.. rst-example::
+
+   Somewhere there is :doc:`a secret page <secret>`.
+
+   .. toctree::
+      :hidden:
+
+      secret
+
+Pages in no list
+----------------
+
+A page that no list names is reported, since nobody would find it. If that is
+what you want, write ``:orphan:`` at the very top of the page, as :doc:`this one
+<unlisted>` does:
+
+.. code-block:: rst
+
+   :orphan:
+
+   A page of its own
+   =================
+
+**Bazel setup:** a page in a list must be in the same ``rinx_library`` or in one
+of its ``deps``. Other links need no ``deps``.
+
+.. code-block:: python
+
+   rinx_library(
+       name = "orchard",
+       srcs = ["index.rst"],
+       deps = ["//orchard/trees:docs"],
+   )
+
+Differences from Sphinx
+-----------------------
+
+- An entry without a page fails the build, and so does a pattern that fits
+  nothing.
+- ``:class:`` is not supported.
+- Of the fields at the top of a page, only ``:orphan:`` has a meaning.
+
+See also
+--------
+
+``toctree.undeclared-dependency``, ``toctree.missing-document`` and
+``toctree.orphan-document`` in :ref:`diagnostics`.

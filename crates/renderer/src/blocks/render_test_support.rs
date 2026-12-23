@@ -113,6 +113,7 @@ fn with_ctx_over<R>(
         highlight_force: false,
         anchors: &anchors,
         at_top_level: true,
+        current_section: None,
         contents_backlinks: &mut std::collections::HashMap::new(),
         id_allocator: &mut id_allocator,
         target_ids: &mut std::collections::BTreeSet::new(),

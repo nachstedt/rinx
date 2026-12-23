@@ -23,9 +23,8 @@ Supported:
   substitutions and comments: :ref:`features-text`.
 - Links to the web and to targets on the page: :ref:`features-links`.
 - Drawn tables, list tables and CSV tables: :ref:`features-tables`.
-- ``.. include::``, ``.. contents::`` and ``.. sectnum::``. Substitutions and
-  roles every page shares can live in a library's ``rst_prolog`` or
-  ``rst_epilog`` file, which is parsed with each document (see :ref:`rules`).
+- Text from other files, the contents of a page and numbered sections:
+  :ref:`features-structure`.
 
 Not yet supported: footnotes and citations, field lists beyond a document's
 leading ``:orphan:``, ``.. raw::``, ``.. class::``, ``.. role::`` with a base
@@ -37,8 +36,8 @@ Sphinx
 
 Supported:
 
-- ``.. toctree::`` (including ``:glob:``, ``:numbered:``, ``:maxdepth:`` and
-  ``:hidden:``), with navigation, previous/next links and the general index.
+- ``.. toctree::``, with navigation and previous/next links:
+  :ref:`features-structure`.
 - Links to pages, sections, numbers, terms, PEPs and other sites, the glossary
   and the general index: :ref:`features-links`.
 - Images, figures, diagrams, math and downloads: :ref:`features-media`.

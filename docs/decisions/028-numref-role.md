@@ -76,7 +76,7 @@ this: an element's labels are the `.. _x:` targets directly before it.
 
 The index splits this the way it splits toctrees from section numbers:
 
-- `numbering_steps` is each document's elements and top-level toctrees in
+- `numbering_steps` is each document's elements and toctrees in
   order. It is per document and merges.
 - `numref_targets` maps each label to an element's position or a section id.
   It is per document and merges.

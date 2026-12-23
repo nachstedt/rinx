@@ -212,6 +212,9 @@ pub(crate) struct RenderCtx<'a> {
     /// directive body is not one. `render_nodes` clears this for the duration
     /// of any nested list and restores it afterwards.
     pub at_top_level: bool,
+    /// The section being rendered, whatever box of it is — what the
+    /// `:local:` of a `.. contents::` lists. `None` before the first heading.
+    pub current_section: Option<rinx_ast::SectionId>,
     /// Where a heading should link back to, for a `.. contents::` covering it
     /// with `:backlinks:` other than `none`, keyed by the heading's own id.
     ///
@@ -472,6 +475,7 @@ pub fn render_with_page_assets(
         highlight_force: false,
         anchors: &anchors,
         at_top_level: true,
+        current_section: None,
         contents_backlinks: &mut contents_backlinks,
         id_allocator: &mut id_allocator,
         target_ids: &mut std::collections::BTreeSet::new(),

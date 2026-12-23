@@ -17,7 +17,7 @@ rinx_library(
             "media/diagrams.rst",
             # Spliced into `structure/includes.rst`; a source would be
             # published as a page of its own as well.
-            "shared/parameters.rst",
+            "shared/picking_rules.rst",
         ],
     ),
     # Files `.. image::` and `.. figure::` show. `data/generated_apple.svg` is
@@ -44,7 +44,7 @@ rinx_library(
         "//docs/features/structure/generated:generated_note.rst",
         "shared/press.py",
         "shared/press_before.py",
-        "shared/parameters.rst",
+        "shared/picking_rules.rst",
     ],
     visibility = ["//docs:__pkg__"],
     # The libraries whose documents the toctrees of these pages name.
@@ -54,11 +54,9 @@ rinx_library(
         "//docs/features/domains/function_parentheses_off:docs",
         "//docs/features/links/intersphinx:docs",
         "//docs/features/problems/ignored_roles:docs",
-        "//docs/features/structure/contents:docs",
         "//docs/features/structure/generated:docs",
         "//docs/features/structure/jinja:docs",
         "//docs/features/structure/rst_prolog:docs",
-        "//docs/features/structure/sectnum:docs",
         "//docs/features/structure/toctree:docs",
         "//docs/features/text/default_role:docs",
     ],

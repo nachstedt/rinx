@@ -10,6 +10,11 @@ load("//:defs.bzl", "rinx_library")
 rinx_library(
     name = "docs",
     srcs = ["index.rst"],
+    # Shown on the page as well.
+    parse_data = [
+        "epilog.rst",
+        "prolog.rst",
+    ],
     rst_epilog = "epilog.rst",
     rst_prolog = "prolog.rst",
     visibility = ["//visibility:public"],

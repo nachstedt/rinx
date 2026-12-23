@@ -14,7 +14,7 @@
 use std::collections::BTreeMap;
 
 use rinx_ast::{
-    Directive, Document, DocumentAnchors, Node, SectionId, TargetName, enumerable_elements,
+    Document, DocumentAnchors, Node, SectionId, TargetName, collect_toctrees, enumerable_elements,
     preceding_labels,
 };
 use rinx_index::{NumberingStep, NumrefSubject, NumrefTarget};
@@ -58,8 +58,8 @@ pub(super) fn collect_numbering(doc: &Document, anchors: &DocumentAnchors) -> Do
         }
     }
 
-    // Toctrees are only ever top-level (see `analyze`), so one pass over the
-    // top-level nodes interleaves them with the elements by position.
+    // One pass over the top-level nodes interleaves the toctrees with the
+    // elements. Of the two inside one node, the elements come first.
     let mut steps = Vec::new();
     let mut pending = elements.iter().peekable();
     let mut toctree_position = 0;
@@ -70,11 +70,7 @@ pub(super) fn collect_numbering(doc: &Document, anchors: &DocumentAnchors) -> Do
                 sections: sections[index].clone(),
             });
         }
-        if let Node::Directive {
-            directive: Directive::Toctree(_),
-            ..
-        } = node
-        {
+        for _ in collect_toctrees(std::slice::from_ref(node)) {
             steps.push(NumberingStep::Toctree {
                 position: toctree_position,
                 sections: sections[index].clone(),
@@ -115,7 +111,9 @@ fn enclosing_sections(nodes: &[Node], anchors: &DocumentAnchors) -> Vec<Vec<Sect
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rinx_ast::{AssetUri, EnumerableKind, Figure, ImageOptions, InlineNode, Toctree};
+    use rinx_ast::{
+        AssetUri, Directive, EnumerableKind, Figure, ImageOptions, InlineNode, Toctree,
+    };
 
     fn heading(level: u8, title: &str) -> Node {
         Node::Heading {
@@ -209,6 +207,33 @@ mod tests {
                 kind: EnumerableKind::Figure,
                 sections: vec![id("Guide"), id("Usage")],
             }]
+        );
+    }
+
+    #[test]
+    fn test_a_toctree_nested_in_a_container_is_a_step_with_the_next_position() {
+        // Given a toctree, and one inside an admonition
+        let doc = Document::new(
+            "index.rst".to_string(),
+            vec![
+                heading(1, "Root"),
+                toctree(),
+                Node::directive(Directive::SeeAlso {
+                    body: vec![toctree()],
+                }),
+            ],
+        );
+
+        // When
+        let numbering = collect_numbering(&doc, &DocumentAnchors::of(&doc.nodes));
+
+        // Then
+        assert_eq!(
+            numbering.steps,
+            [0, 1].map(|position| NumberingStep::Toctree {
+                position,
+                sections: vec![id("Root")],
+            })
         );
     }
 

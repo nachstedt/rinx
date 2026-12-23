@@ -2,7 +2,8 @@ use std::collections::BTreeSet;
 
 use rinx_ast::{
     Child, Directive, Document, DocumentAnchors, IndexEntry, InlineNode, Named, Node, SourceMap,
-    TargetName, duplicate_explicit_targets, explicit_targets, for_each_child, for_each_inline_list,
+    TargetName, collect_toctrees, duplicate_explicit_targets, explicit_targets, for_each_child,
+    for_each_inline_list,
 };
 use rinx_index::{
     DefinitionKey, DefinitionSites, EquationLocation, GenIndexEntry, GenIndexRedirect,
@@ -76,16 +77,9 @@ pub(crate) fn analyze_with_definitions<'m>(
     // Each toctree is paired with the section it was written inside, which the
     // outline pass computed in the same walk — the renderer needs both to put
     // a toctree's entries where the author wrote the directive.
-    let toctrees: Vec<rinx_index::DocumentToctree> = doc
-        .nodes
-        .iter()
-        .filter_map(|node| match node {
-            Node::Directive {
-                directive: Directive::Toctree(toctree),
-                ..
-            } => Some(toctree.clone()),
-            _ => None,
-        })
+    let toctrees: Vec<rinx_index::DocumentToctree> = collect_toctrees(&doc.nodes)
+        .into_iter()
+        .cloned()
         .zip(
             analysis
                 .toctree_sections
