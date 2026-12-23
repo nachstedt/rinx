@@ -71,9 +71,8 @@ fn inventory_selector(m_str: &str) -> InventorySelector {
     }
 }
 
-/// Records `selector` on a cross-reference node. Any other node — a role
-/// that fell back to plain text, say — is returned unchanged, since it has
-/// nothing to resolve.
+/// Records `selector` on a cross-reference node. Any other node — a refused
+/// role, say — is returned unchanged, since it has nothing to resolve.
 fn apply_inventory_selector(node: InlineNode, selector: InventorySelector) -> InlineNode {
     match node {
         InlineNode::Reference {
@@ -164,10 +163,46 @@ fn ignored_role_text(m_str: &str, ctx: &ParseCtx<'_>) -> Option<InlineNode> {
         .then(|| InlineNode::Text(backquoted_text(m_str).to_string()))
 }
 
-/// A ``:name:`target` `` whose name no role answers to, refused so the
-/// whole-document pass reports it, by its name, and shows `m_str` as written.
-fn unknown_role(m_str: &str) -> InlineNode {
-    refused_unknown_role(m_str, written_role_name(m_str))
+/// The node of a role whose name no fixed role of the document answers to.
+///
+/// The schema is asked first, so a custom role can never take over an entity
+/// role, a name `.. role::` refuses. A role neither knows shows its text when
+/// the library ignores it, and is refused otherwise: the whole-document pass
+/// reports it, by its name, and it is shown as written.
+fn named_role_node(m_str: &str, default_domain: Domain, ctx: &ParseCtx<'_>) -> InlineNode {
+    handle_entity_role_match(m_str, ctx.schema)
+        .or_else(|| handle_custom_role_match(m_str, ctx.document_roles()))
+        .or_else(|| ignored_role_text(m_str, ctx))
+        .unwrap_or_else(|| refused_unknown_role(m_str, written_role_name(m_str), default_domain))
+}
+
+/// The handler of the domain-object role `kind`, or `None` for any other kind.
+///
+/// It answers `None` for a role the domain it is written in lacks: a pattern
+/// matches the bare name whatever the default domain, so a bare `:macro:` in
+/// a `py` document gets here though only `c` has it.
+fn domain_role_handler(kind: &str) -> Option<fn(&str, Domain) -> Option<InlineNode>> {
+    match kind {
+        "func" => Some(handle_func_match),
+        "mod" => Some(handle_mod_match),
+        "data" => Some(handle_data_match),
+        "member" => Some(handle_member_match),
+        "meth" => Some(handle_meth_match),
+        "class" => Some(handle_class_match),
+        "attr" => Some(handle_attr_match),
+        "exc" => Some(handle_exc_match),
+        "macro" => Some(handle_macro_match),
+        "struct" => Some(handle_struct_match),
+        "union" => Some(handle_union_match),
+        "type" => Some(handle_type_match),
+        _ => None,
+    }
+}
+
+/// Whether `m_str`, matched by the pattern of `kind`, is written bare though
+/// the default domain has no such role, so that it is none of the fixed ones.
+pub(super) fn is_of_another_domain(kind: &str, m_str: &str, default_domain: Domain) -> bool {
+    domain_role_handler(kind).is_some_and(|handler| handler(m_str, default_domain).is_none())
 }
 
 /// The reference of an entity role the schema declares with capitals, written
@@ -193,15 +228,12 @@ fn build_inline_node(
     if let Some(node) = capitalized_entity_role(m_str, ctx) {
         return node;
     }
+    if let Some(handler) = domain_role_handler(kind) {
+        return handler(m_str, default_domain)
+            .unwrap_or_else(|| named_role_node(m_str, default_domain, ctx));
+    }
     match kind {
-        // The schema is asked first, so a custom role can never take over an
-        // entity role, a name `.. role::` refuses. A role neither knows shows
-        // its text when the library ignores it, and is refused — shown as the
-        // text it was written as — otherwise.
-        "named_role" => handle_entity_role_match(m_str, ctx.schema)
-            .or_else(|| handle_custom_role_match(m_str, ctx.document_roles()))
-            .or_else(|| ignored_role_text(m_str, ctx))
-            .unwrap_or_else(|| unknown_role(m_str)),
+        "named_role" => named_role_node(m_str, default_domain, ctx),
         "inline" => node_opt.expect("inline node should be present"),
         "ref" => handle_ref_match(m_str),
         "any" => handle_any_match(m_str),
@@ -213,18 +245,6 @@ fn build_inline_node(
         "rfc-reference" => handle_rfc_reference_match(m_str),
         "index" => handle_index_match(m_str),
         "program" => handle_program_match(m_str),
-        "func" => handle_func_match(m_str, default_domain),
-        "mod" => handle_mod_match(m_str, default_domain),
-        "data" => handle_data_match(m_str, default_domain),
-        "member" => handle_member_match(m_str, default_domain),
-        "meth" => handle_meth_match(m_str, default_domain),
-        "class" => handle_class_match(m_str, default_domain),
-        "attr" => handle_attr_match(m_str, default_domain),
-        "exc" => handle_exc_match(m_str, default_domain),
-        "macro" => handle_macro_match(m_str, default_domain),
-        "struct" => handle_struct_match(m_str, default_domain),
-        "union" => handle_union_match(m_str, default_domain),
-        "type" => handle_type_match(m_str, default_domain),
         "term" => handle_term_match(m_str),
         "option" => handle_option_match(m_str),
         "math" => handle_math_match(m_str),
@@ -239,6 +259,35 @@ fn build_inline_node(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_domain_role_handler_answers_for_domain_object_roles_only() {
+        // Given / When / Then
+        assert!(domain_role_handler("macro").is_some());
+        assert!(domain_role_handler("ref").is_none());
+        assert!(domain_role_handler("named_role").is_none());
+    }
+
+    #[test]
+    fn test_is_of_another_domain_only_for_a_bare_role_the_default_domain_lacks() {
+        // Given / When / Then
+        assert!(is_of_another_domain("macro", ":macro:`x`", Domain::Py));
+        assert!(!is_of_another_domain("macro", ":macro:`x`", Domain::C));
+        assert!(!is_of_another_domain("macro", ":c:macro:`x`", Domain::Py));
+        assert!(!is_of_another_domain("ref", ":ref:`x`", Domain::Py));
+    }
+
+    #[test]
+    fn test_named_role_node_refuses_a_name_nothing_defines() {
+        // Given
+        let ctx = ParseCtx::with_domain(Domain::Py);
+
+        // When
+        let node = named_role_node(":nope:`x`", Domain::Py, &ctx);
+
+        // Then
+        assert!(matches!(node, InlineNode::RefusedRole { .. }), "{node:?}");
+    }
 
     #[test]
     fn test_inventory_selector_is_any_without_a_prefix() {

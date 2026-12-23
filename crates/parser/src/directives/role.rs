@@ -22,7 +22,7 @@ use regex::Regex;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::document_roles::{CodeRole, CustomRole};
-use crate::inline::{is_fixed_role_name, is_simple_reference_name};
+use crate::inline::{is_fixed_role_in, is_simple_reference_name};
 
 use super::classes::normalize_class_name;
 use super::options::{
@@ -160,7 +160,7 @@ fn read_role_argument<'a>(
         return None;
     }
     // Both checks ignore case, as every role's name does.
-    if is_fixed_role_name(name) || ctx.schema.has_role_ignoring_case(name) {
+    if is_fixed_role_in(name, ctx) || ctx.schema.has_role_ignoring_case(name) {
         refuse(
             DiagnosticCode::RoleBuiltinName,
             format!(

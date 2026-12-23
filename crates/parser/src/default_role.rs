@@ -9,7 +9,7 @@
 use std::fmt;
 
 use crate::context::ParseCtx;
-use crate::inline::find_role_kind;
+use crate::inline::{find_role_kind, meant_role_question};
 
 /// A role a bare `` `text` `` is read as, already known to this build.
 ///
@@ -36,7 +36,12 @@ pub struct UnknownRole {
 
 impl fmt::Display for UnknownRole {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "':{}:' is not a role this build knows", self.name)
+        write!(
+            f,
+            "':{}:' is not a role this build knows{}",
+            self.name,
+            meant_role_question(&self.name)
+        )
     }
 }
 

@@ -17,7 +17,10 @@ use std::sync::LazyLock;
 
 use serde::Deserialize;
 
-use crate::inline::{is_fixed_role_name, is_simple_reference_name};
+use rinx_ast::Domain;
+
+use crate::ParseCtx;
+use crate::inline::{is_fixed_role_in, is_simple_reference_name};
 
 /// A library's parse configuration.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -41,8 +44,9 @@ impl ParserConfig {
 /// extension of its own, say, whose links this build cannot make.
 ///
 /// Every name is one a document can write and no role of this build answers
-/// to: a role it implements is matched before an ignored one could be, so
-/// listing it would say nothing.
+/// to whatever the default domain: a role it implements is matched before an
+/// ignored one could be, so listing it would say nothing. A bare `macro` may be
+/// listed, being a role only where `c` is the default domain.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct IgnoredRoles(BTreeSet<String>);
 
@@ -59,7 +63,7 @@ impl IgnoredRoles {
         for name in names {
             let reason = if !is_simple_reference_name(&name) {
                 Some(IgnoredRoleFault::NotARoleName)
-            } else if is_fixed_role_name(&name) {
+            } else if is_role_whatever_the_domain(&name) {
                 Some(IgnoredRoleFault::Implemented)
             } else if set.contains(&name) {
                 Some(IgnoredRoleFault::Repeated)
@@ -96,6 +100,14 @@ impl IgnoredRoles {
     pub fn iter(&self) -> impl Iterator<Item = &str> {
         self.0.iter().map(String::as_str)
     }
+}
+
+/// Whether this build implements a role called `name` in documents of every
+/// default domain.
+fn is_role_whatever_the_domain(name: &str) -> bool {
+    [Domain::Py, Domain::C]
+        .into_iter()
+        .all(|domain| is_fixed_role_in(name, &ParseCtx::with_domain(domain)))
 }
 
 /// A name [`IgnoredRoles::new`] refused, and why.
@@ -162,6 +174,17 @@ mod tests {
 
     fn names(names: &[&str]) -> Vec<String> {
         names.iter().map(|name| (*name).to_string()).collect()
+    }
+
+    #[test]
+    fn test_is_role_whatever_the_domain_is_not_one_domains_bare_name() {
+        // Given / When / Then
+        for name in ["ref", "func", "data", "c:macro"] {
+            assert!(is_role_whatever_the_domain(name), "{name}");
+        }
+        for name in ["macro", "class", "issue"] {
+            assert!(!is_role_whatever_the_domain(name), "{name}");
+        }
     }
 
     #[test]

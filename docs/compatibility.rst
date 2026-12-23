@@ -270,9 +270,7 @@ Inline markup
    * - Default role (single-backquoted text without a role), and a role
        written after the text (```text`:role:``)
      - ✅ ℹ️
-     - - A role written after the text that rinx does not know is left as
-         written; docutils reports it.
-       - An unknown library ``default_role`` fails the build; Sphinx warns.
+     - - An unknown library ``default_role`` fails the build; Sphinx warns.
    * - ``:title-reference:``/``:title:``/``:t:`` role
      - ✅ ℹ️
      - - A section title holding one shows it as plain text in the
@@ -547,7 +545,9 @@ Directives
      - ✅ ℹ️
      - - Shown as the source they were written as, and reported: a role
          docutils or Sphinx defines as ``interpreted.unsupported-role``, any
-         other as ``interpreted.unknown-role``, as docutils reports it.
+         other as ``interpreted.unknown-role``, as docutils reports it. The
+         latter includes the bare name of a role of another domain than the
+         default, such as ``:macro:`` where ``py`` is the default domain.
        - A library's ``rinx_parser.toml`` may list them as ``ignored_roles``,
          which are then shown as their text, as docutils' generic role shows
          it, and not reported.

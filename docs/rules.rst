@@ -122,7 +122,7 @@ rinx neither implements nor ignores keeps the source it was written as, and is
 reported as ``interpreted.unknown-role`` (``interpreted.unsupported-role`` for
 one Sphinx defines). A role a ``.. role::`` defines
 or the entity schema declares is never ignored, and listing a role rinx
-implements, an unknown key or a name no role is written with fails the build.
+implements whatever the default domain, an unknown key or a name no role is written with fails the build.
 The language server reads the same file beside a Sphinx project's ``conf.py``
 (see :ref:`vscode`).
 

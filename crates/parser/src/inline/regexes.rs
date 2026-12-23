@@ -43,7 +43,7 @@ pub(super) static EXTERNAL_PREFIX_REGEX: LazyLock<Regex> =
 ///
 /// The bare name always matches, whatever the default domain: a bare role its
 /// default domain lacks (`:macro:` in a `py` document) is the handler's to
-/// turn back into text, which needs the domain the pattern cannot know.
+/// refuse, which needs the domain the pattern cannot know.
 ///
 /// The text is no part of the pattern: which backquote closes it is
 /// [`super::interpreted::read_role_text`]'s to say.
@@ -259,7 +259,7 @@ pub fn is_fixed_role_name(name: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use rinx_ast::InlineNode;
+    use rinx_ast::{InlineNode, RoleRefusal};
 
     use super::*;
     use crate::context::ParseCtx;
@@ -281,6 +281,16 @@ mod tests {
         ))
     }
 
+    fn is_refused_as_unknown(node: &InlineNode) -> bool {
+        matches!(
+            node,
+            InlineNode::RefusedRole {
+                refusal: RoleRefusal::UnknownRole { .. } | RoleRefusal::UnsupportedRole { .. },
+                ..
+            }
+        )
+    }
+
     /// Whether some spec takes `name` bare in a document of `default_domain`.
     fn accepted_bare(name: &str, default_domain: Domain) -> bool {
         ROLES.iter().any(|role| {
@@ -298,7 +308,7 @@ mod tests {
 
                     // Then
                     assert!(
-                        node.is_some_and(|node| !matches!(node, InlineNode::Text(_))),
+                        node.is_some_and(|node| !is_refused_as_unknown(&node)),
                         "{spelling} in {default_domain}"
                     );
                 }
@@ -322,7 +332,7 @@ mod tests {
     }
 
     #[test]
-    fn test_a_bare_name_no_spec_takes_stays_text() {
+    fn test_a_bare_name_no_spec_takes_is_no_role() {
         for default_domain in [Domain::Py, Domain::C] {
             for name in ROLES
                 .iter()
@@ -330,8 +340,9 @@ mod tests {
                 .filter(|name| !accepted_bare(name, default_domain))
             {
                 // When / Then
-                assert!(
-                    matches!(node(name, default_domain), Some(InlineNode::Text(_))),
+                assert_eq!(
+                    node(name, default_domain),
+                    None,
                     "{name} in {default_domain}"
                 );
             }

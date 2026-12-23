@@ -501,7 +501,9 @@ diagnostic_codes! {
     InterpretedRoleAndReference => "interpreted.role-and-reference",
     /// A role name this build does not know — not one of its own, not one the
     /// entity schema declares, not one a `.. role::` defined above — so the
-    /// text is shown as written. A role a declared Sphinx extension provides
+    /// text is shown as written. The bare name of another domain's role is one
+    /// too: where `py` is the default domain, `:macro:` must be written
+    /// `:c:macro:`. A role a declared Sphinx extension provides
     /// is lowered to *Information* by the language server.
     InterpretedUnknownRole => "interpreted.unknown-role",
     /// A role docutils or Sphinx defines that this build does not implement
