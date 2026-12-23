@@ -64,11 +64,8 @@ pub(super) fn normalize_cell_lines(mut cell_lines: Vec<String>) -> NormalizedCel
         }
     }
 
-    let mut first_line_offset = 0;
-    while cell_lines.first().is_some_and(String::is_empty) {
-        cell_lines.remove(0);
-        first_line_offset += 1;
-    }
+    let first_line_offset = cell_lines.iter().take_while(|line| line.is_empty()).count();
+    cell_lines.drain(..first_line_offset);
     while cell_lines.last().is_some_and(String::is_empty) {
         cell_lines.pop();
     }

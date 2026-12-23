@@ -42,17 +42,15 @@ pub(super) struct UnclosedCell {
 impl TracedCells {
     /// The cells of each table row, left to right. A row is empty when every
     /// position in it is covered by a cell spanning down from above.
-    pub(super) fn rows(&self) -> impl Iterator<Item = Vec<CellBorders>> + '_ {
+    pub(super) fn rows(&self) -> impl Iterator<Item = &[CellBorders]> {
         let last = self.row_bounds.last().copied();
         self.row_bounds
             .iter()
             .filter(move |&&top| Some(top) != last)
             .map(|&top| {
-                self.cells
-                    .iter()
-                    .filter(|cell| cell.top == top)
-                    .copied()
-                    .collect()
+                let start = self.cells.partition_point(|cell| cell.top < top);
+                let end = self.cells.partition_point(|cell| cell.top <= top);
+                &self.cells[start..end]
             })
     }
 
@@ -160,39 +158,22 @@ fn trace_cell(grid: &[Vec<char>], top: usize, left: usize) -> Option<CellBorders
     None
 }
 
-/// Follows a cell's right side down from its top-right corner to the first
-/// row at which its bottom and left sides are drawn too.
+/// Follows a cell's left and right sides down from its top corners to the
+/// first row at which its bottom side is drawn too.
 fn trace_bottom(grid: &[Vec<char>], top: usize, left: usize, right: usize) -> Option<usize> {
-    for bottom in top + 1..grid.len() {
-        match grid[bottom][right] {
-            '+' => {
-                if is_closed_below(grid, top, left, bottom, right) {
-                    return Some(bottom);
-                }
-            }
-            '|' => {}
+    for (bottom, row) in grid.iter().enumerate().skip(top + 1) {
+        match (row[left], row[right]) {
+            ('+', '+') if is_bottom_side(&row[left..=right]) => return Some(bottom),
+            ('+' | '|', '+' | '|') => {}
             _ => return None,
         }
     }
     None
 }
 
-/// Whether a cell's bottom side runs from `right` back to a corner at `left`,
-/// and its left side from there up to `top`.
-fn is_closed_below(
-    grid: &[Vec<char>],
-    top: usize,
-    left: usize,
-    bottom: usize,
-    right: usize,
-) -> bool {
-    grid[bottom][left] == '+'
-        && grid[bottom][left + 1..right]
-            .iter()
-            .all(|c| matches!(c, '+' | '-'))
-        && grid[top + 1..bottom]
-            .iter()
-            .all(|row| matches!(row[left], '+' | '|'))
+/// Whether a cell's bottom side runs all along `side`, corners included.
+fn is_bottom_side(side: &[char]) -> bool {
+    side.iter().all(|c| matches!(c, '+' | '-'))
 }
 
 #[cfg(test)]
@@ -217,8 +198,8 @@ mod tests {
         traced
             .rows()
             .map(|row| {
-                row.into_iter()
-                    .map(|c| (c.left, traced.colspan(c), traced.rowspan(c)))
+                row.iter()
+                    .map(|&c| (c.left, traced.colspan(c), traced.rowspan(c)))
                     .collect()
             })
             .collect()
@@ -317,6 +298,30 @@ mod tests {
         assert_eq!(result.unwrap_err(), UnclosedCell { top: 0, left: 3 });
     }
 
+    // --- rows ---
+
+    #[test]
+    fn test_rows_holds_the_cells_starting_in_each_row_left_to_right() {
+        // Given a middle row boundary at which only the left column has a cell
+        let grid = grid(&[
+            "+--+--+", "|a |b |", "+--+  |", "|c |  |", "+--+--+", "|d |e |", "+--+--+",
+        ]);
+        let traced = trace_cells(&grid).expect("closed cells");
+
+        // When
+        let rows: Vec<&[CellBorders]> = traced.rows().collect();
+
+        // Then
+        assert_eq!(
+            rows,
+            [
+                &[cell(0, 0, 2, 3), cell(0, 3, 4, 6)][..],
+                &[cell(2, 0, 4, 3)],
+                &[cell(4, 0, 6, 3), cell(4, 3, 6, 6)],
+            ]
+        );
+    }
+
     // --- rows_above ---
 
     #[test]
@@ -384,21 +389,29 @@ mod tests {
         assert_eq!(bottom, None);
     }
 
-    // --- is_closed_below ---
-
     #[test]
-    fn test_is_closed_below_wants_a_corner_a_bottom_and_a_left_side() {
-        // Given a closed cell, then one lacking each in turn
-        let closed = grid(&["+--+", "|a |", "+--+"]);
-        let no_corner = grid(&["+--+", "|a |", "|--+"]);
-        let no_bottom = grid(&["+--+", "|a |", "+- +"]);
-        let no_left = grid(&["+--+", " a |", "+--+"]);
+    fn test_trace_bottom_finds_none_below_a_break_in_the_left_side() {
+        // Given a left side that breaks off and starts again further down
+        let grid = grid(&["+--+", "|a |", "   |", "|b |", "+--+"]);
 
         // When
-        let results = [&closed, &no_corner, &no_bottom, &no_left]
-            .map(|grid| is_closed_below(grid, 0, 0, 2, 3));
+        let bottom = trace_bottom(&grid, 0, 0, 3);
 
         // Then
-        assert_eq!(results, [true, false, false, false]);
+        assert_eq!(bottom, None);
+    }
+
+    // --- is_bottom_side ---
+
+    #[test]
+    fn test_is_bottom_side_accepts_rules_and_corners_only() {
+        // Given a side, one with a neighbour's corner, and one breaking off
+        let sides = ["+----+", "+-+--+", "+- --+"];
+
+        // When
+        let results = sides.map(|side| is_bottom_side(&side.chars().collect::<Vec<_>>()));
+
+        // Then
+        assert_eq!(results, [true, true, false]);
     }
 }

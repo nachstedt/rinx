@@ -124,7 +124,7 @@ fn apply_smart_typography(text: &str, before: char) -> String {
         ("...", '\u{2026}'),
         (". . .", '\u{2026}'),
     ] {
-        replace_run(&mut glyphs, written, set);
+        glyphs = replace_runs(&glyphs, written, set);
     }
     educate_quotes(&mut glyphs, before);
     glyphs.into_iter().map(|glyph| glyph.char).collect()
@@ -143,17 +143,22 @@ fn read_glyphs(text: &str) -> Vec<Glyph> {
         .collect()
 }
 
-/// Replaces every run of `glyphs` spelling `written`, none of it escaped, by
+/// `glyphs` with every run spelling `written`, none of it escaped, replaced by
 /// `set`.
-fn replace_run(glyphs: &mut Vec<Glyph>, written: &str, set: char) {
+fn replace_runs(glyphs: &[Glyph], written: &str, set: char) -> Vec<Glyph> {
     let run: Vec<Glyph> = written.chars().map(Glyph::plain).collect();
-    let mut at = 0;
-    while at + run.len() <= glyphs.len() {
-        if glyphs[at..].starts_with(&run) {
-            glyphs.splice(at..at + run.len(), [Glyph::plain(set)]);
+    let mut replaced = Vec::with_capacity(glyphs.len());
+    let mut rest = glyphs;
+    while let Some((&first, after)) = rest.split_first() {
+        if let Some(after_run) = rest.strip_prefix(run.as_slice()) {
+            replaced.push(Glyph::plain(set));
+            rest = after_run;
+        } else {
+            replaced.push(first);
+            rest = after;
         }
-        at += 1;
     }
+    replaced
 }
 
 /// The two curly forms of a straight quote.
@@ -461,15 +466,15 @@ mod tests {
     }
 
     #[test]
-    fn test_replace_run_replaces_from_the_left() {
+    fn test_replace_runs_replaces_from_the_left() {
         // Given
-        let mut glyphs = read_glyphs("-----");
+        let glyphs = read_glyphs("-----a---");
 
         // When
-        replace_run(&mut glyphs, "---", '=');
+        let replaced = replace_runs(&glyphs, "---", '=');
 
         // Then
-        assert_eq!(glyphs, read_glyphs("=--"));
+        assert_eq!(replaced, read_glyphs("=--a="));
     }
 
     #[test]
