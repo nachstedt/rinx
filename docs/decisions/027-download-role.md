@@ -33,7 +33,7 @@ and re-renders no page. That is the cache firewall `images` has to build with a
 sidecar for `:loading: embed`; downloads never embed, so they get it for free.
 
 A file may be declared in several attributes at once — `examples/BUILD.bazel`
-declares `logo.svg` in `images` and `downloads`, and `greeter.py` in
+declares `logo.svg` in `images` and `downloads`, and `press.py` in
 `parse_data` and `downloads` — because each attribute answers its own question.
 
 ### 2. `_downloads/` keeps the source-root-relative path

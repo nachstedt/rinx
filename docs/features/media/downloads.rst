@@ -13,13 +13,13 @@ Naming a file
 * Relative to this page: :download:`../data/fruits.csv`.
 * From the source root, with a leading ``/`` — which for a Bazel build is the
   workspace root, so this site's files are under ``/docs``:
-  :download:`/docs/features/shared/greeter.py`.
+  :download:`/docs/features/shared/press.py`.
 * Climbing out with ``..`` works too: :download:`../data/logo.svg`.
 
 The same file may be both shown and offered: ``logo.svg`` is declared in
 ``images`` for the :doc:`images` page and in ``downloads`` for this one, and
-``greeter.py`` in ``parse_data`` for the :doc:`../structure/includes` page's
-``.. literalinclude::``. The three attributes answer different questions, so
+``press.py`` in ``parse_data`` for the page on :doc:`code from a file
+<../code/literalinclude>`. The three attributes answer different questions, so
 declaring a file in one says nothing about the others.
 
 The link text

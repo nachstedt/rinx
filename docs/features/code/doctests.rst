@@ -1,168 +1,190 @@
 .. _doctests:
 
-Doctest Directives
-==================
+Tested examples
+===============
 
-This page demonstrates the ``sphinx.ext.doctest`` directive family. Every block
-here is *rendered* by the normal site build; *executing* them is the job of a
-separate, opt-in test target, so building this page never needs a Python
-interpreter.
+A doctest is a Python example with the output it should have. The page shows
+it, and ``bazel test`` runs it and compares.
 
-Interactive examples
---------------------
+.. rst-example::
 
-A ``.. doctest::`` block holds an interactive session — ``>>>`` prompts with
-their expected output inline:
+   .. doctest::
 
-.. doctest::
+      >>> 12 + 5
+      17
+      >>> "quince".upper()
+      'QUINCE'
 
-   >>> 1 + 1
-   2
-   >>> "rusty".upper()
-   'RUSTY'
+An example without a directive is tested as well. It starts with ``>>>`` and
+ends at the first blank line, so write ``<BLANKLINE>`` where the output has
+one:
 
-Separate code and output
-------------------------
+.. rst-example::
 
-``.. testcode::`` holds plain Python, and the ``.. testoutput::`` that follows
-it in the same group states what it should print:
+   >>> print("apples\n\npears")
+   apples
+   <BLANKLINE>
+   pears
 
-.. testcode::
+What stands in a :doc:`literal block <literal_blocks>` or a
+:doc:`code block <code_blocks>` is only shown, never run.
 
-   def double(value):
-       return value * 2
-
-   print(double(21))
-
-.. testoutput::
-
-   42
-
-Named groups
-------------
-
-A group is an independent namespace. Blocks join one by naming it as the
-directive argument; the argument is a comma-separated list, so a block can join
-several at once.
-
-.. testcode:: greetings
-
-   greeting = "hello"
-   print(greeting)
-
-.. testoutput:: greetings
-
-   hello
-
-Setup and cleanup
+Running the tests
 -----------------
 
-``.. testsetup::`` runs before a group's tests and ``.. testcleanup::`` after
-it. Neither is ever rendered — that is a property of the directive, not an
-option — so the two blocks below produce no output on this page. ``*`` selects
-every group in the document.
+**Bazel setup:** add a test for the library whose pages hold the examples:
 
-.. testsetup:: *
+.. code-block:: python
 
-   import math
+   load("@rinx//:defs.bzl", "rinx_doctest_tests", "rinx_library")
 
-.. testcleanup:: *
+   rinx_library(
+       name = "docs",
+       srcs = glob(["*.rst"]),
+   )
 
-   del math
+   rinx_doctest_tests(
+       name = "doctests",
+       lib = ":docs",
+       py_deps = ["//cider"],  # what the examples import
+   )
 
-Hidden blocks
--------------
+Then ``bazel test //docs:doctests`` runs them. It runs them again only when the
+code in them changes, not when the text around them does. Building the site
+never runs them and needs no Python. :ref:`rules` lists the other arguments.
 
-``:hide:`` suppresses a block that still runs. The next block is executed but
-not shown:
+Code and output apart
+---------------------
 
-.. testcode:: greetings
-   :hide:
+``.. testcode::`` holds code without prompts. The ``.. testoutput::`` below it
+holds what the code prints:
 
-   assert greeting == "hello"
+.. rst-example::
 
-Comparison options
+   .. testcode::
+
+      def press(baskets):
+          return baskets * 6
+
+      print(press(2), "litres")
+
+   .. testoutput::
+
+      12 litres
+
+Groups
+------
+
+The examples of a page share their variables. To keep some apart, put them in a
+group of their own, named after the directive:
+
+.. rst-example::
+
+   .. testcode:: cellar
+
+      bottles = 40
+      print(bottles)
+
+   .. testoutput:: cellar
+
+      40
+
+Several names, separated by commas, put a block in each of these groups, and
+``*`` in every group of the page. Blocks without a name, and examples without a
+directive, are in the group ``default``.
+
+Setup and hidden blocks
+-----------------------
+
+``.. testsetup::`` runs before the other blocks of its group, and
+``.. testcleanup::`` after them. The page shows neither. ``:hide:`` hides any
+other block that should run:
+
+.. rst-example::
+
+   .. testsetup:: *
+
+      import math
+
+   .. testcleanup:: *
+
+      del math
+
+   .. doctest::
+
+      >>> math.ceil(17 / 6)
+      3
+
+   .. testcode:: cellar
+      :hide:
+
+      assert bottles == 40
+
+Of the four blocks, the page shows only the ``.. doctest::``.
+
+Output that varies
 ------------------
 
-``:options:`` passes flags to the comparison, each carrying a ``+`` or ``-``
-sign. ``+ELLIPSIS`` lets ``...`` stand in for any text:
+``:options:`` takes Python's doctest flags, each with ``+`` or ``-``. With
+``ELLIPSIS``, three dots stand for any text:
 
-.. doctest::
-   :options: +ELLIPSIS
+.. rst-example::
 
-   >>> list(range(20))
-   [0, 1, 2, ...]
+   .. doctest::
+      :options: +ELLIPSIS
 
-Doctest flag comments
----------------------
+      >>> list(range(20))
+      [0, 1, 2, ...]
 
-Flags can also be written as a trailing ``# doctest:`` comment. These direct the
-runner and are noise to a reader, so they are stripped from the rendered page by
-default — the block below displays without its comment:
+A flag may also stand in a comment beside the code. The page leaves the comment
+out, unless ``:no-trim-doctest-flags:`` keeps it:
 
-.. doctest::
+.. rst-example::
 
-   >>> print("some long value")  # doctest: +NORMALIZE_WHITESPACE
-   some long value
+   .. doctest::
 
-``:no-trim-doctest-flags:`` keeps them visible, which is useful when the
-documentation is *about* doctest itself:
+      >>> print("apples   pears")  # doctest: +NORMALIZE_WHITESPACE
+      apples pears
 
-.. doctest::
-   :no-trim-doctest-flags:
+   .. doctest::
+      :no-trim-doctest-flags:
 
-   >>> print("some long value")  # doctest: +NORMALIZE_WHITESPACE
-   some long value
+      >>> print("apples   pears")  # doctest: +NORMALIZE_WHITESPACE
+      apples pears
 
-Blocks without a directive
---------------------------
+Skipping a block
+----------------
 
-A text block that simply begins with ``>>>`` is a *doctest block* — a docutils
-construct needing no directive at all. It is tested like a ``.. doctest::``
-block and shares the ``default`` group's namespace, so a name bound here is
-visible to the directives above and below:
+``:pyversion:`` runs a block only with the Python versions it names, and
+``:skipif:`` skips it when a Python expression is true:
 
->>> shared_by_bare_block = "visible to the default group"
+.. rst-example::
 
-Far more often such a block is indented, because the paragraph introducing it
-ends in a single colon and so opens a block quote:
+   .. testcode::
+      :pyversion: >= 3.5
 
-   >>> len(shared_by_bare_block)
-   28
+      print("recent enough")
 
-A block ends at the first blank line, which is why an expected blank line has
-to be written ``<BLANKLINE>``. Blocks also work inside other directives:
+   .. testoutput::
+      :pyversion: >= 3.5
 
-.. note::
+      recent enough
 
-   >>> shared_by_bare_block.split()[0]
-   'visible'
+   .. testcode::
+      :skipif: True
 
-Note the contrast with a literal block. Ending a paragraph with two colons
-makes the indented text that follows *illustrative only* — it is displayed but
-never executed, so the deliberately wrong result below breaks nothing::
+      raise AssertionError("never reached")
 
-    >>> 2 + 2
-    5
+Differences from Sphinx
+-----------------------
 
-Conditional execution
----------------------
+- A Bazel test of its own runs the examples, in place of Sphinx's ``doctest``
+  builder.
+- ``doctest_global_setup`` and ``doctest_global_cleanup`` are files, given to
+  ``rinx_doctest_tests`` as ``global_setup`` and ``global_cleanup``.
 
-``:pyversion:`` restricts a block to matching interpreters, and ``:skipif:``
-skips it when a Python expression is true. Both are evaluated when the tests
-run, never while parsing:
+See also
+--------
 
-.. testcode::
-   :pyversion: >= 3.5
-
-   print("modern enough")
-
-.. testoutput::
-   :pyversion: >= 3.5
-
-   modern enough
-
-.. testcode::
-   :skipif: True
-
-   raise AssertionError("never reached — this block is always skipped")
+- :doc:`literalinclude`, to show code that is tested elsewhere.
+- :ref:`rules`, for the arguments of ``rinx_doctest_tests``.

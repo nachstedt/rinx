@@ -25,7 +25,7 @@ pub(super) fn render_code_block_directive(
     ctx: &mut RenderCtx,
 ) {
     let language = block.language.resolve(&ctx.highlight_language);
-    let linenos = block.linenos || exceeds_threshold(block, ctx.linenothreshold);
+    let linenos = block.linenos || exceeds_threshold(block.line_count(), ctx.linenothreshold);
 
     let mut classes = vec![language_class(&language)];
     classes.push("notranslate".to_string());
@@ -72,13 +72,22 @@ pub(crate) struct CodeLayout<'a> {
 }
 
 impl CodeLayout<'_> {
-    /// The layout a block with no options of its own gets: no numbers, no
-    /// emphasis. What a `::` literal block and a doctest block both use.
+    /// The layout of a block nothing numbers or emphasizes, such as a bare
+    /// `>>>` one.
     pub(crate) const fn plain() -> Self {
         Self {
             linenos: false,
             lineno_start: None,
             emphasize_lines: &[],
+        }
+    }
+
+    /// The layout of a block showing `content` that takes no options of its
+    /// own, but is numbered when it reaches the `:linenothreshold:` in force.
+    pub(crate) fn numbered_from(content: &str, linenothreshold: Option<NonZeroU32>) -> Self {
+        Self {
+            linenos: exceeds_threshold(content.split('\n').count(), linenothreshold),
+            ..Self::plain()
         }
     }
 }
@@ -161,8 +170,6 @@ pub(crate) fn render_code(
     let _ = writeln!(html, "</pre></div>");
 }
 
-/// Whether a `.. highlight::`'s `:linenothreshold:` makes this block long
-/// enough to number without being asked.
 /// Applies a `.. highlight::`, which renders nothing and exists only to change
 /// what the code blocks below it inherit.
 ///
@@ -182,11 +189,13 @@ pub(super) fn apply_highlight_directive(
     ctx.highlight_force = force;
 }
 
-fn exceeds_threshold(block: &CodeBlock, threshold: Option<NonZeroU32>) -> bool {
+/// Whether a `.. highlight::`'s `:linenothreshold:` makes a block of this many
+/// lines long enough to number without being asked.
+fn exceeds_threshold(line_count: usize, threshold: Option<NonZeroU32>) -> bool {
     let Some(threshold) = threshold else {
         return false;
     };
-    u32::try_from(block.line_count()).unwrap_or(u32::MAX) >= threshold.get()
+    u32::try_from(line_count).unwrap_or(u32::MAX) >= threshold.get()
 }
 
 /// Emits a block's `:caption:`, if it has one, starting with its `numfig`
@@ -210,7 +219,9 @@ fn render_caption(
 mod tests {
     use super::*;
     use crate::blocks::render_test_support::{with_ctx, with_highlight_language};
-    use rinx_ast::{CodeBlockSource, CodeLanguage, Document, LanguageName, Node, TargetName};
+    use rinx_ast::{
+        CodeBlockSource, CodeLanguage, Directive, Document, LanguageName, Node, TargetName,
+    };
     use rinx_index::ProjectIndex;
 
     fn block(language: &str, content: &str) -> CodeBlock {
@@ -628,6 +639,56 @@ mod tests {
         assert!(!html.contains("linenos"), "{html}");
     }
 
+    /// The HTML of `node` below a `.. highlight::` numbering three lines.
+    fn render_numbering_three_lines(node: Node) -> String {
+        render_doc(&Document::new(
+            "test.rst".to_string(),
+            vec![
+                Node::Directive {
+                    directive: Directive::Highlight {
+                        language: ResolvedLanguage::None,
+                        linenothreshold: NonZeroU32::new(3),
+                        force: false,
+                    },
+                    block: None,
+                },
+                node,
+            ],
+        ))
+    }
+
+    fn literal_block(content: &str) -> Node {
+        Node::LiteralBlock {
+            language: CodeLanguage::Inherit,
+            content: content.to_string(),
+            block: None,
+        }
+    }
+
+    #[test]
+    fn test_render_literal_block_numbers_lines_past_the_linenothreshold() {
+        // Given
+        let literal = literal_block("a\nb\nc");
+
+        // When
+        let html = render_numbering_three_lines(literal);
+
+        // Then
+        assert!(html.contains("<span class=\"linenos\">3</span>c"), "{html}");
+    }
+
+    #[test]
+    fn test_render_literal_block_leaves_a_block_below_the_linenothreshold_alone() {
+        // Given
+        let literal = literal_block("a\nb");
+
+        // When
+        let html = render_numbering_three_lines(literal);
+
+        // Then
+        assert!(!html.contains("linenos"), "{html}");
+    }
+
     #[test]
     fn test_render_code_block_balances_spans_on_every_line() {
         // Given — a string whose scope stays open across three lines, which
@@ -713,20 +774,14 @@ mod tests {
 
     #[test]
     fn test_exceeds_threshold_is_false_without_one() {
-        // Given
-        let code = block("none", "a\nb\nc");
-
         // When / Then — no `.. highlight::` set one, so nothing is numbered
-        assert!(!exceeds_threshold(&code, None));
+        assert!(!exceeds_threshold(3, None));
     }
 
     #[test]
     fn test_exceeds_threshold_compares_inclusively() {
-        // Given — a three-line block
-        let code = block("none", "a\nb\nc");
-
         // When / Then — "at least this many", matching Sphinx
-        assert!(exceeds_threshold(&code, NonZeroU32::new(3)));
-        assert!(!exceeds_threshold(&code, NonZeroU32::new(4)));
+        assert!(exceeds_threshold(3, NonZeroU32::new(3)));
+        assert!(!exceeds_threshold(3, NonZeroU32::new(4)));
     }
 }

@@ -1,76 +1,74 @@
 .. _literal-blocks:
 
-##############
-Literal Blocks
-##############
+Literal blocks
+==============
 
-Literal blocks render content verbatim inside a ``<pre>`` element. There are
-two ways to introduce them in reStructuredText.
+Two colons at the end of a paragraph start a literal block. Its text is shown
+exactly as typed, with every space, and no markup in it is read.
 
-Like Sphinx, a ``::`` block is still syntax-highlighted: it names no language
-of its own, so it takes whichever one ``.. highlight::`` last set.
+.. rst-example::
 
-Plain ``::`` Introduction
--------------------------
+   This is how the baskets are stacked::
 
-A paragraph ending with ``::`` introduces the following indented block as a
-literal block. The ``::`` is either removed entirely (standalone, or after a
-space) or reduced to a single ``:`` (when it follows text directly)::
+      apples   apples   apples
+          pears    pears
+              *wasps*
 
-    This is verbatim text.
-    It preserves all spacing and    gaps.
+A blank line does not end the block. The first line that is indented no further
+than the paragraph does.
 
-    Blank lines inside the block are also preserved.
+What becomes of the colons
+--------------------------
 
-A ``::`` after a space, or on a line of its own, is removed entirely — the
-"partially minimized" form, which ends this paragraph without a colon ::
+Directly after a word, one colon is left. After a space, or on a line of their
+own, both are gone:
 
-    The paragraph above ends in "form", not "form:".
+.. rst-example::
 
-A backslash escapes the marker: this paragraph ends in two colons, and the
-indented line below it is a block quote, not a literal block\::
+   The label says::
 
-    This line is quoted text, rendered with *inline markup*.
+      Keep cool.
 
-A standalone ``::`` (with no preceding text) silently introduces the block
-without rendering any paragraph at all:
+   The label says it all ::
 
-::
+      Keep cool.
 
-    No paragraph is emitted for a standalone "::".
-    Only this literal block appears.
+   ::
 
-``.. code-block::`` Directive
-------------------------------
+      Keep cool.
 
-The ``.. code-block::`` directive takes a language and every presentation
-option Sphinx defines. Highlighting happens during the build, into HTML
-carrying one CSS class per token — see :ref:`code-blocks` for the full set of
-options.
+A backslash keeps both and starts no block. What is indented below is then an
+ordinary quote:
 
-Python example:
+.. rst-example::
 
-.. code-block:: python
+   Note the two colons\::
 
-    def greet(name: str) -> str:
-        return f"Hello, {name}!"
+      Keep *cool*.
 
-    print(greet("World"))
+Quoting without indentation
+---------------------------
 
-Bash example:
+The block need not be indented if each of its lines starts with the same
+punctuation character. That suits a quoted mail:
 
-.. code-block:: bash
+.. rst-example::
 
-    #!/usr/bin/env bash
-    set -euo pipefail
+   The cellar wrote::
 
-    for file in *.rst; do
-        echo "Processing $file"
-    done
+   > The cider is ready.
+   > Bring glasses.
 
-No-language code block (``.. code-block::`` without an argument):
+Highlighting
+------------
 
-.. code-block::
+A literal block names no language, so it is highlighted in the one the page or
+the site has set: see :ref:`highlight-directive`. To name one for a single
+block, use a :doc:`code block <code_blocks>`.
 
-    plain verbatim content
-    no language class is emitted
+See also
+--------
+
+- :doc:`code_blocks`, for captions, line numbers and emphasis.
+- ``literal-block.expected`` in :ref:`diagnostics`: two colons with no block
+  below them.

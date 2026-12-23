@@ -101,6 +101,8 @@ incompatible ways.
 
 ### Fixed
 
+- The `:linenothreshold:` of `.. highlight::` also numbers the lines of `::`
+  literal blocks and of the doctest directives, as in Sphinx.
 - A quoted `.. csv-table::` cell after a space, as in `Quince, "one, two"`, is
   read as one cell, also across lines. CSV tables and the captions of drawn
   tables look like those of list tables, and `:align:` moves a drawn table.

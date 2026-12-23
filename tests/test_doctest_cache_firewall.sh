@@ -59,8 +59,8 @@ fi
 echo "=== Testing that editing the test code DOES re-run the doctests ==="
 restore
 cp "$DOC" "$DOC.bak"
-# `1 + 1` appears in the first doctest block; changing it changes the plan.
-sed -i 's/>>> 1 + 1$/>>> 1 + 1 + 0/' "$DOC"
+# `12 + 5` appears in the first doctest block; changing it changes the plan.
+sed -i 's/>>> 12 + 5$/>>> 12 + 5 + 0/' "$DOC"
 
 if doctests_ran; then
     echo "SUCCESS: Test re-ran after a code edit."

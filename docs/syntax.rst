@@ -36,8 +36,8 @@ Supported:
 
      A changed `cache key`_ runs the action again; see
      :ref:`what it covers <cache key>`.
-- Bullet, enumerated, definition and option lists, line blocks, block quotes,
-  literal blocks and doctest blocks.
+- Bullet, enumerated, definition and option lists, line blocks and block
+  quotes.
 - Drawn tables, list tables and CSV tables: :ref:`features-tables`.
 - Substitutions, ``.. include::``, ``.. image::``, ``.. figure::``,
   ``.. contents::`` and ``.. sectnum::``. Substitutions and roles every page
@@ -155,8 +155,8 @@ Supported:
   section; anything else is reported as ``rfc-reference.invalid-number``.
 - Admonitions, ``.. seealso::`` and version changes: :ref:`features-boxes`.
 - ``.. rubric::``, a heading that is no section: :ref:`rubric`.
-- ``.. code-block::``, ``.. highlight::`` and ``.. literalinclude::``, all
-  highlighted at build time.
+- Literal blocks, code blocks, code from a file and tested examples:
+  :ref:`features-code`.
 - ``.. math::``, rendered to MathML at build time.
 - ``.. glossary::`` and ``.. index::``, whose ``see:`` and ``seealso:``
   entries the general index lists as an unlinked "see …" or "see also …"
@@ -169,8 +169,6 @@ Supported:
   ``.. index::`` line, as in ``:index:`loops <pair: loop; statement>```. An
   entry its type cannot split is reported under the role's own codes, such as
   ``index-role.invalid-pair``, and its text is still shown.
-- The doctest directives of ``sphinx.ext.doctest``, executed by
-  ``bazel test`` (see :ref:`rules`).
 - The Python domain (``py:function``, ``py:class``, ``py:method``,
   ``py:module``, … and their roles), the C domain (``c:function``,
   ``c:struct``, ``c:macro``, …) and the standard domain's ``.. program::`` and
@@ -205,14 +203,8 @@ available. rinx has no ``extensions =`` setting.
 - **sphinxcontrib-plantuml:** ``.. uml::`` and ``.. plantuml::``, with
   ``diagrams = True`` on the library.
 - **sphinx-simplepdf:** ``.. if-builder::``.
-- **sphinx-immaterial:** ``.. rst-example::``, which shows reStructuredText as
-  its source and as what it renders to, also under sphinx-toolbox's name
-  ``.. rest-example::``:
-
-  .. rst-example::
-
-     .. tip:: Written once, shown twice.
-
+- **sphinx-immaterial** and **sphinx-toolbox:** ``.. rst-example::``, which shows
+  :doc:`reStructuredText and its result <features/code/rst_example>`.
 - Jinja-templated sources, which a Sphinx project gets from a ``source-read``
   hook, with ``jinja = True`` on the library.
 

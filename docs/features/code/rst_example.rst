@@ -1,66 +1,90 @@
 .. _rst-example-page:
 
-Source and Result
+Source and result
 =================
 
-``.. rst-example::`` shows a piece of reStructuredText twice: as it is written,
-and as what it renders to. The content is written once, so the two always
-agree.
+``.. rst-example::`` shows reStructuredText twice: as it is written, and as
+what it renders to. You write it once, so the two always agree. The examples in
+this documentation are made with it.
 
 .. rst-example::
 
-   .. tip::
+   .. rst-example::
 
-      Water the plants **before** noon.
+      .. tip::
 
-A caption, a label and text in between
+         Water the trees **before** noon.
+
+Options
+-------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Option
+     - Effect
+   * - ``:output-prefix:``
+     - Text between the source and the result. Without a value it is a default
+       text.
+   * - ``:name:``
+     - A label, to link to the example.
+   * - ``:class:``
+     - CSS classes for the whole example.
+   * - ``:emphasize-lines:``, ``:dedent:``, ``:force:``
+     - Act on the source, as for a :doc:`code block <code_blocks>`.
+
+Caption, label and text in between
+----------------------------------
+
+The caption of the source follows the name of the directive:
+
+.. rst-example::
+
+   .. rst-example:: A list of *fruits*
+      :name: example-fruits
+      :output-prefix: This becomes:
+
+      - Apples
+      - Pears
+
+        - Conference
+        - Williams
+
+   See :ref:`the list of fruits <example-fruits>`.
+
+Emphasis
+--------
+
+.. rst-example::
+
+   .. rst-example::
+      :emphasize-lines: 2
+      :output-prefix:
+
+      .. dropdown:: A closed basket
+         :color: success
+
+         Quinces.
+
+What does not fit in an example
+-------------------------------
+
+Section titles cannot be written in an example, nor in any other directive. And
+what changes the rest of a page, such as ``.. highlight::``, changes it from
+within an example too.
+
+Differences from the Sphinx extensions
 --------------------------------------
 
-The argument is a caption for the source, ``:name:`` a label for the whole
-example, and ``:output-prefix:`` puts text between the source and the result:
+The directive comes from sphinx-immaterial. sphinx-toolbox has the same one as
+``.. rest-example::``, and that name works too.
 
-.. rst-example:: A list of *fruits*
-   :name: example-fruits
-   :output-prefix: This becomes:
+- Either name takes the options of both extensions, except ``:tab-width:``.
+- ``.. myst-example::`` is not supported.
+- Neither are the other directives and roles of the two extensions.
 
-   - Apples
-   - Pears
+See also
+--------
 
-     - Conference
-     - Williams
-
-``:output-prefix:`` without a value uses a default text:
-
-.. rst-example::
-   :output-prefix:
-
-   Term
-      Its definition.
-
-:ref:`The list of fruits <example-fruits>` is linked to like anything else with
-a label.
-
-Shaping the source
-------------------
-
-``:emphasize-lines:``, ``:dedent:`` and ``:force:`` act on the source as they
-do on a ``.. code-block::``, and ``:class:`` adds classes to the whole example:
-
-.. rst-example::
-   :emphasize-lines: 2
-   :class: wide-example
-
-   .. dropdown:: A closed box
-      :color: success
-
-      Its content.
-
-sphinx-toolbox's name
----------------------
-
-``.. rest-example::`` is the same directive under the name sphinx-toolbox gives
-it:
-
-.. rest-example::
-
-   H\ :sub:`2`\ O is water.
+- :doc:`code_blocks`, to show markup without its result.

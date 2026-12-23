@@ -31,7 +31,7 @@ rinx_library(
     downloads = [
         "data/fruits.csv",
         "data/logo.svg",
-        "shared/greeter.py",
+        "shared/press.py",
     ],
     # Files the *parser* reads, for `.. csv-table:: :file:`, `.. include::` and
     # `.. literalinclude::`. Declaring them is what puts them in the parse
@@ -41,8 +41,8 @@ rinx_library(
         "data/fruits.csv",
         "data/generated_harvest.csv",
         "//docs/features/structure/generated:generated_note.rst",
-        "shared/greeter.py",
-        "shared/greeter_before.py",
+        "shared/press.py",
+        "shared/press_before.py",
         "shared/parameters.rst",
     ],
     visibility = ["//docs:__pkg__"],

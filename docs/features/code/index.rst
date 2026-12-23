@@ -3,12 +3,29 @@
 Code
 ====
 
-Highlighted blocks, tested examples, and markup shown beside its result.
+Show code as it is written, highlighted while the site is built. A page loads
+no script for it.
+
+:doc:`literal_blocks`
+   Text shown exactly as typed, started by two colons.
+
+:doc:`code_blocks`
+   Code in a named language, with line numbers, emphasis and captions.
+
+:doc:`literalinclude`
+   Code read from a file, whole or in part, so that it is never out of date.
+
+:doc:`doctests`
+   Examples that ``bazel test`` runs, so that they keep working.
+
+:doc:`rst_example`
+   reStructuredText beside what it renders to.
 
 .. toctree::
-   :maxdepth: 1
+   :hidden:
 
    literal_blocks
    code_blocks
+   literalinclude
    doctests
    rst_example
