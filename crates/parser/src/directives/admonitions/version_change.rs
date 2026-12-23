@@ -2,10 +2,10 @@
 
 use crate::diagnostics::Diagnostics;
 use crate::directives::body::MarkerText;
+use crate::directives::inline_text::parse_inline_lines;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unknown};
 use crate::directives::spec::{Arguments, DirectiveSpec, OptionSet};
 use crate::headings::Adornment;
-use crate::inline::{SourceMap, parse_inline_text_mapped};
 use rinx_ast::{Directive, Node, VersionChangeKind};
 
 /// This directive's entry in the table of directives this build implements.
@@ -73,9 +73,7 @@ pub(super) fn parse_version_change(
 /// than the others, or start like a list item, without ending the paragraph.
 fn parse_explanation(invocation: &DirectiveInvocation<'_, '_>) -> Option<Node> {
     let ctx = &invocation.ctx;
-    let mut text = String::new();
-    let mut map = SourceMap::none();
-    let mut first_line = None;
+    let mut lines = Vec::new();
     for index in invocation.argument_lines.clone() {
         let line = MarkerText {
             text: invocation.lines[index].trim_end(),
@@ -86,17 +84,11 @@ fn parse_explanation(invocation: &DirectiveInvocation<'_, '_>) -> Option<Node> {
         } else {
             line.trim_start()
         };
-        if written.text.is_empty() {
-            continue;
+        if !written.text.is_empty() {
+            lines.push((index, written));
         }
-        first_line.get_or_insert((index, written.column));
-        if !text.is_empty() {
-            text.push('\n');
-        }
-        map.push(text.len(), written.text, index, written.column);
-        text.push_str(written.text);
     }
-    let (first, column) = first_line?;
+    let &(first, MarkerText { column, .. }) = lines.first()?;
     let last = invocation.argument_lines.end - 1;
     let width = invocation.lines[last].trim_end().chars().count();
     let extent = ctx
@@ -104,7 +96,7 @@ fn parse_explanation(invocation: &DirectiveInvocation<'_, '_>) -> Option<Node> {
         .zip(ctx.position(last, width))
         .map(|(start, end)| start.to(end));
     Some(Node::Paragraph {
-        content: parse_inline_text_mapped(&text, ctx.default_domain, &map, ctx),
+        content: parse_inline_lines(lines, ctx)?,
         block: ctx.record_block_lines(extent),
     })
 }

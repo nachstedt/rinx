@@ -113,8 +113,13 @@ macro_rules! inline_list_walker {
             visit: &mut impl FnMut(& $($m)? Vec<InlineNode>),
         ) {
             match directive {
-                Directive::Admonition { body, .. }
-                | Directive::VersionChange { body, .. }
+                Directive::Admonition { title, body, .. } => {
+                    if let Some(title) = title {
+                        visit(title);
+                    }
+                    $walk(body, visit);
+                }
+                Directive::VersionChange { body, .. }
                 | Directive::SeeAlso { body } => $walk(body, visit),
                 // Every section of an entity is ordinary body content.
                 // Attribute values are deliberately *not* visited: they are
@@ -132,7 +137,10 @@ macro_rules! inline_list_walker {
                         $walk(& $($m)? entry.definition, visit);
                     }
                 }
-                Directive::DataTable { rows, .. } => {
+                Directive::DataTable { title, rows, .. } => {
+                    if let Some(title) = title {
+                        visit(title);
+                    }
                     for row in rows {
                         for cell in & $($m)? row.cells {
                             $walk(& $($m)? cell.content, visit);
@@ -140,19 +148,22 @@ macro_rules! inline_list_walker {
                     }
                 }
                 Directive::Table {
+                    title,
                     header_rows,
                     body_rows,
                     ..
                 } => {
+                    if let Some(title) = title {
+                        visit(title);
+                    }
                     for row in header_rows.$iter().chain(body_rows.$iter()) {
                         for cell in & $($m)? row.cells {
                             $walk(& $($m)? cell.content, visit);
                         }
                     }
                 }
-                // Both halves carry markup: the title is inline-parsed, unlike
-                // every other directive caption in this build, and the body is
-                // ordinary block content.
+                // Both halves carry markup: the title is inline-parsed, and the
+                // body is ordinary block content.
                 Directive::Dropdown(dropdown) => {
                     visit(& $($m)? dropdown.title);
                     $walk(& $($m)? dropdown.body, visit);
@@ -160,6 +171,23 @@ macro_rules! inline_list_walker {
                 // Its body is ordinary block content, with no inline-markup
                 // title of its own.
                 Directive::EntityUpdate(update) => $walk(& $($m)? update.body, visit),
+                // Verbatim text or generated content below a caption or title
+                // that is inline markup.
+                Directive::CodeBlock(block) => {
+                    if let Some(caption) = & $($m)? block.caption {
+                        visit(caption);
+                    }
+                }
+                Directive::Uml(uml) => {
+                    if let Some(caption) = & $($m)? uml.caption {
+                        visit(caption);
+                    }
+                }
+                Directive::Contents(contents) => {
+                    if let Some(title) = & $($m)? contents.title {
+                        visit(title);
+                    }
+                }
                 // Inline markup only: a button's content is its label, not a
                 // body.
                 Directive::ButtonLink(button) => visit(& $($m)? button.label),
@@ -171,9 +199,9 @@ macro_rules! inline_list_walker {
                     $walk(& $($m)? figure.legend, visit);
                 }
                 // No `InlineNode`/`Node` content: an image's `:alt:` and a
-                // toctree entry's title are plain strings, not inline-parsed,
-                // matching every other caption in this codebase; the rest
-                // carry no text at all. An entity table's cells are not text
+                // toctree's caption and entry titles are plain strings, not
+                // inline-parsed, as in Sphinx; the rest carry no text at all.
+                // An entity table's cells are not text
                 // of this document either — they are resolved from the project
                 // index while rendering — and neither is a flowchart's or a
                 // chart's: their labels come from the same index, or from an
@@ -185,13 +213,10 @@ macro_rules! inline_list_walker {
                 | Directive::EntityBar(_)
                 | Directive::Image(_)
                 | Directive::DocTest(_)
-                | Directive::CodeBlock(_)
                 | Directive::Highlight { .. }
                 | Directive::Math { .. }
                 | Directive::Toctree { .. }
-                | Directive::Contents { .. }
                 | Directive::Sectnum(_)
-                | Directive::Uml(_)
                 | Directive::Index { .. }
                 | Directive::PyCurrentModule { .. }
                 | Directive::CNamespace { .. }

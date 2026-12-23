@@ -211,7 +211,7 @@ mod tests {
         // numbered 1 by the index
         let table = Node::directive(Directive::DataTable {
             source: rinx_ast::TableSource::List,
-            title: Some("A table".to_string()),
+            title: Some(vec![rinx_ast::InlineNode::Text("A table".to_string())]),
             header_rows: 0,
             stub_columns: 0,
             widths: None,
@@ -225,7 +225,7 @@ mod tests {
             source: rinx_ast::CodeBlockSource::CodeBlock,
             language: rinx_ast::CodeLanguage::Inherit,
             content: "x".to_string(),
-            caption: Some("A listing".to_string()),
+            caption: Some(vec![rinx_ast::InlineNode::Text("A listing".to_string())]),
             name: None,
             classes: Vec::new(),
             linenos: false,

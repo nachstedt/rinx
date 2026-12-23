@@ -22,10 +22,11 @@
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 
-use rinx_ast::{Contents, ContentsBacklinks, Node, SectionId};
+use rinx_ast::{Contents, ContentsBacklinks, InlineNode, Node, SectionId, inline_plain_text};
 use rinx_index::OutlineSection;
 
 use crate::RenderCtx;
+use crate::inline::render_inlines;
 
 /// Whether an entry at `depth` (root entries are depth 1) may still be shown,
 /// under a `:depth:` of `limit`. `None` is unlimited, mirroring
@@ -221,11 +222,10 @@ pub(crate) fn render_contents_directive(
         return;
     }
 
-    let title = contents
-        .title
-        .clone()
-        .unwrap_or_else(|| "Contents".to_string());
-    let anchor_id = resolve_anchor_id(contents, &title, ctx);
+    let default_title = [InlineNode::Text("Contents".to_string())];
+    // Borrowed, never copied: an anonymous reference is known by its address.
+    let title = contents.title.as_deref().unwrap_or(&default_title);
+    let anchor_id = resolve_anchor_id(contents, &inline_plain_text(title), ctx);
 
     let mut classes = String::from("contents topic");
     for class in &contents.options.classes {
@@ -236,8 +236,9 @@ pub(crate) fn render_contents_directive(
     let id_attr = html_escape::encode_double_quoted_attribute(&anchor_id);
     let _ = writeln!(html, "<div class=\"{classes_attr}\" id=\"{id_attr}\">");
     if show_title {
-        let escaped_title = html_escape::encode_text(&title);
-        let _ = writeln!(html, "<p class=\"topic-title\">{escaped_title}</p>");
+        html.push_str("<p class=\"topic-title\">");
+        render_inlines(html, title, ctx);
+        let _ = writeln!(html, "</p>");
     }
 
     let mut walk = ContentsWalk {
@@ -351,7 +352,9 @@ mod tests {
         // Given
         let nodes = vec![
             Node::directive(Directive::Contents(Contents {
-                title: Some("Table of Contents".to_string()),
+                title: Some(vec![rinx_ast::InlineNode::Text(
+                    "Table of Contents".to_string(),
+                )]),
                 options: ContentsOptions::default(),
             })),
             heading(1, "Overview"),
@@ -487,7 +490,9 @@ mod tests {
         let nodes = vec![
             heading(1, "Advanced"),
             Node::directive(Directive::Contents(Contents {
-                title: Some("In this section".to_string()),
+                title: Some(vec![rinx_ast::InlineNode::Text(
+                    "In this section".to_string(),
+                )]),
                 options: ContentsOptions {
                     local: true,
                     ..ContentsOptions::default()

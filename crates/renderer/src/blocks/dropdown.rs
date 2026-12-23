@@ -26,7 +26,7 @@ use std::fmt::Write as _;
 use rinx_ast::{Dropdown, SpacingKind};
 
 use crate::RenderCtx;
-use crate::inline::render_inline;
+use crate::inline::render_inlines;
 use crate::octicon::{ICON_HEIGHT_EM, MARKER_HEIGHT_EM, render_octicon};
 
 use super::dispatch::render_nodes_with_paragraph_class;
@@ -74,9 +74,7 @@ fn render_summary(html: &mut String, dropdown: &Dropdown, ctx: &mut RenderCtx<'_
 
     let _ = write!(html, "<span class=\"sd-summary-text\">");
     if dropdown.has_title() {
-        for inline in &dropdown.title {
-            render_inline(html, inline, ctx);
-        }
+        render_inlines(html, &dropdown.title, ctx);
     } else if let Some(svg) = render_octicon("kebab-horizontal", MARKER_HEIGHT_EM, &["no-title"]) {
         // No argument was written. sphinx-design draws a placeholder rather
         // than an empty bar, so the dropdown still reads as something to open.

@@ -20,11 +20,12 @@
 
 use std::fmt::Write as _;
 
-use rinx_ast::{HashedContent, ImageAlign, LengthOrPercentage};
+use rinx_ast::{HashedContent, ImageAlign, InlineNode, LengthOrPercentage};
 
 use crate::{DiagramPictures, RenderCtx};
 
 use crate::asset_href::{AssetDir, relative_asset_href};
+use crate::inline::render_inlines;
 
 /// The alt text every diagram gets.
 ///
@@ -33,6 +34,15 @@ use crate::asset_href::{AssetDir, relative_asset_href};
 /// prose — is rendered as visible text below it, where a screen reader reaches
 /// it anyway.
 const DIAGRAM_ALT: &str = "PlantUML Diagram";
+
+/// The caption under a diagram.
+#[derive(Debug, Clone, Copy)]
+pub(super) enum DiagramCaption<'a> {
+    /// A generated diagram's: text, as sphinx-needs shows it.
+    Text(&'a str),
+    /// A written diagram's: inline markup.
+    Inline(&'a [InlineNode]),
+}
 
 /// One compiled diagram and the options deciding how it sits on the page.
 ///
@@ -49,7 +59,7 @@ pub(super) struct DiagramFigure<'a> {
     /// `:width:`, with any `:scale:` already applied by the node.
     pub width: Option<LengthOrPercentage>,
     /// `:caption:` — shown under the picture.
-    pub caption: Option<&'a str>,
+    pub caption: Option<DiagramCaption<'a>>,
     /// `:name:` — becomes the wrapper's `id`, so a `:ref:` lands on it.
     pub id: Option<&'a str>,
     /// `:debug:` — also show the `PlantUML` that was compiled.
@@ -78,7 +88,7 @@ pub(super) fn record_diagram_source(ctx: &mut RenderCtx, content: &HashedContent
 pub(super) fn render_diagram_figure(
     html: &mut String,
     figure: &DiagramFigure<'_>,
-    ctx: &RenderCtx<'_>,
+    ctx: &mut RenderCtx<'_>,
 ) {
     let classes = wrapper_classes(figure);
     let classes = html_escape::encode_double_quoted_attribute(&classes);
@@ -102,8 +112,12 @@ pub(super) fn render_diagram_figure(
     }
 
     if let Some(caption) = figure.caption {
-        let text = html_escape::encode_text(caption);
-        let _ = writeln!(html, "  <p class=\"caption\">{text}</p>");
+        html.push_str("  <p class=\"caption\">");
+        match caption {
+            DiagramCaption::Text(text) => html.push_str(&html_escape::encode_text(text)),
+            DiagramCaption::Inline(inlines) => render_inlines(html, inlines, ctx),
+        }
+        let _ = writeln!(html, "</p>");
     }
 
     let _ = writeln!(html, "</div>");

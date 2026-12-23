@@ -194,6 +194,27 @@ fn test_rename_of_a_label_rewrites_its_definition_and_every_use() {
 }
 
 #[test]
+fn test_rename_rewrites_the_uses_in_titles_and_captions() {
+    // Given
+    let text = ".. admonition:: Read :ref:`install`\n\n   Body.\n\n\
+                .. list-table:: After install_\n\n   * - :ref:`install`\n\n\
+                .. code-block:: sh\n   :caption: From :ref:`install`\n\n   make\n\n\
+                .. dropdown:: See\n   :ref:`install`\n\n   Body.\n\n\
+                .. uml::\n   :caption: As in\n      :ref:`install`\n\n   A -> B\n\n\
+                .. _install:\n\nText.\n";
+    let (workspace, mut state) = server_over("rename_titles", &[], text);
+
+    // When — the cursor inside the admonition's title
+    let after = renamed(&workspace, &mut state, 0, 24, "setup");
+
+    // Then
+    assert_eq!(
+        after,
+        texts(&[("notes.rst", &text.replace("install", "setup"))])
+    );
+}
+
+#[test]
 fn test_rename_rewrites_named_references_and_leaves_one_through_an_alias() {
     // Given — `docs_` reaches the label through `.. _docs: install_`
     let text = ".. _install:\n\nSee install_, `Install`_ and `the guide <install_>`_.\n\n\

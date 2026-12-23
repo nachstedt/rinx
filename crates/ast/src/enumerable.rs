@@ -138,7 +138,7 @@ fn captioned(directive: &Directive) -> Option<(EnumerableKind, Option<&TargetNam
                 (
                     EnumerableKind::Table,
                     name.as_ref().map(Named::value),
-                    title.clone(),
+                    inline_plain_text(title),
                 )
             })
         }
@@ -146,7 +146,7 @@ fn captioned(directive: &Directive) -> Option<(EnumerableKind, Option<&TargetNam
             (
                 EnumerableKind::CodeBlock,
                 block.name.as_ref().map(Named::value),
-                caption.clone(),
+                inline_plain_text(caption),
             )
         }),
         _ => None,
@@ -170,7 +170,7 @@ mod tests {
     fn table(title: Option<&str>, name: Option<&str>) -> Node {
         Node::directive(Directive::DataTable {
             source: TableSource::List,
-            title: title.map(str::to_string),
+            title: title.map(|title| vec![InlineNode::Text(title.to_string())]),
             header_rows: 0,
             stub_columns: 0,
             widths: None,
@@ -187,7 +187,7 @@ mod tests {
             source: CodeBlockSource::CodeBlock,
             language: CodeLanguage::Inherit,
             content: "x".to_string(),
-            caption: caption.map(str::to_string),
+            caption: caption.map(|caption| vec![InlineNode::Text(caption.to_string())]),
             name: None,
             classes: Vec::new(),
             linenos: false,

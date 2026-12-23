@@ -429,11 +429,17 @@ fn element_title(node: &Node) -> (Option<&TargetName>, Option<String>) {
             directive:
                 Directive::Table { title, name, .. } | Directive::DataTable { title, name, .. },
             ..
-        } => (name.as_ref().map(Named::value), title.clone()),
+        } => (
+            name.as_ref().map(Named::value),
+            title.as_deref().map(rinx_ast::inline_plain_text),
+        ),
         Node::Directive {
             directive: Directive::CodeBlock(block),
             ..
-        } => (block.name.as_ref().map(Named::value), block.caption.clone()),
+        } => (
+            block.name.as_ref().map(Named::value),
+            block.caption.as_deref().map(rinx_ast::inline_plain_text),
+        ),
         _ => (None, None),
     }
 }

@@ -32,6 +32,17 @@ use crate::RenderCtx;
 use crate::blocks::render_linked_image;
 use crate::resolution::AnyResolver;
 
+/// Renders `inlines`, one text with inline markup, in order.
+pub(crate) fn render_inlines(
+    html: &mut String,
+    inlines: &[rinx_ast::InlineNode],
+    ctx: &mut RenderCtx<'_>,
+) {
+    for inline in inlines {
+        render_inline(html, inline, ctx);
+    }
+}
+
 /// Renders a single inline node into `html`.
 ///
 /// The plain-markup variants render here; everything that resolves against

@@ -3,6 +3,7 @@ use std::num::NonZeroUsize;
 use serde::{Deserialize, Serialize};
 
 use crate::TargetName;
+use crate::inline_node::InlineNode;
 use crate::named::Named;
 
 /// How a heading covered by a `.. contents::` links back to it, from
@@ -85,12 +86,12 @@ pub struct ContentsOptions {
 /// structure (see `rinx_renderer`'s contents block).
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Contents {
-    /// The directive's argument line, if given. `None` means the default
+    /// The directive's argument, as inline markup, if given. `None` means the default
     /// title ("Contents") applies — kept as `None` rather than the default
     /// string itself so a future locale/config-driven default stays
     /// possible without touching every parsed document.
     #[serde(default)]
-    pub title: Option<String>,
+    pub title: Option<Vec<InlineNode>>,
     #[serde(default)]
     pub options: ContentsOptions,
 }
@@ -148,7 +149,7 @@ mod tests {
     fn test_contents_round_trips_through_json() {
         // Given
         let contents = Contents {
-            title: Some("Overview".to_string()),
+            title: Some(vec![crate::InlineNode::Text("Overview".to_string())]),
             options: ContentsOptions {
                 depth: NonZeroUsize::new(2),
                 local: true,

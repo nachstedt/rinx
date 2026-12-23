@@ -1,10 +1,11 @@
 //! `.. csv-table::` — a table whose rows are CSV data.
 
 use crate::diagnostics::Diagnostics;
+use crate::directives::inline_text::parse_title_argument;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, Directive, Node, Span, TableCell, TableRow, TableSource,
+    Diagnostic, DiagnosticCode, Directive, InlineNode, Node, Span, TableCell, TableRow, TableSource,
 };
 
 use super::csv_dialect::{CsvDialect, CsvDialectOption, parse_csv_rows};
@@ -111,11 +112,7 @@ pub(in crate::directives) fn parse_csv_table(
     let argument = invocation.argument(0);
     let body_lines = invocation.source_body;
     let ctx = &invocation.ctx;
-    let title = if argument.is_empty() {
-        None
-    } else {
-        Some(argument.to_string())
-    };
+    let title = parse_title_argument(invocation);
 
     let directive = TableSource::Csv.as_str();
     let mut reader = SharedTableReader::new();
@@ -375,7 +372,7 @@ fn collect_csv_rows(
 /// adds to `options.header_rows`, and both are checked against the row count
 /// below.
 struct CsvTableSpec {
-    title: Option<String>,
+    title: Option<Vec<InlineNode>>,
     options: SharedTableOptions,
     /// Rows contributed by the `:header:` option, over and above
     /// `options.header_rows`.
@@ -644,7 +641,12 @@ mod tests {
         let Directive::DataTable { title, .. } = directive else {
             panic!("Expected DataTable directive");
         };
-        assert_eq!(title, Some("Popular Fruits".to_string()));
+        assert_eq!(
+            title,
+            Some(vec![rinx_ast::InlineNode::Text(
+                "Popular Fruits".to_string()
+            )])
+        );
     }
 
     #[test]
@@ -1146,7 +1148,7 @@ mod tests {
             &doc.nodes[0],
             Node::Directive { directive: Directive::DataTable { source, title, header_rows, rows, .. }, .. }
                 if *source == TableSource::Csv
-                    && title.as_deref() == Some("Fruit")
+                    && title.as_deref().map(rinx_ast::inline_plain_text).as_deref() == Some("Fruit")
                     && *header_rows == 1
                     && rows.len() == 2
         ));

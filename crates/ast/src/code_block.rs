@@ -17,6 +17,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::code_language::CodeLanguage;
+use crate::inline_node::InlineNode;
 use crate::named::Named;
 use crate::span::Span;
 use crate::target_name::TargetName;
@@ -73,9 +74,9 @@ pub struct CodeBlock {
     /// transform, not a presentation option, so applying it while parsing
     /// keeps the AST holding exactly what the reader will see.
     pub content: String,
-    /// `:caption:` — plain text, not parsed inline markup, matching what
-    /// `DataTable`'s `title` already does for table captions.
-    pub caption: Option<String>,
+    /// `:caption:` — inline markup, like a figure's caption and a table's
+    /// title.
+    pub caption: Option<Vec<InlineNode>>,
     /// `:name:` — makes the block a `:ref:` target.
     pub name: Option<Named<TargetName>>,
     /// `:class:` — space-separated class names, already split.
@@ -187,7 +188,7 @@ mod tests {
             source: CodeBlockSource::Code,
             language: CodeLanguage::parse("python"),
             content: "print(1)".to_string(),
-            caption: Some("A caption".to_string()),
+            caption: Some(vec![crate::InlineNode::Text("A caption".to_string())]),
             name: Some(TargetName::new("my-block").into()),
             classes: vec!["boxed".to_string()],
             linenos: true,

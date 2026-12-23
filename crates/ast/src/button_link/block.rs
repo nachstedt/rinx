@@ -15,8 +15,7 @@ use crate::span::Span;
 /// A button-shaped link — sphinx-design's `.. button-link::`.
 ///
 /// The label is inline markup rather than a plain string, like a
-/// [`crate::Dropdown`]'s title and unlike every other caption in this build:
-/// sphinx-design runs the directive's *content* through `inline_text`, so a
+/// [`crate::Dropdown`]'s title: sphinx-design runs the directive's *content* through `inline_text`, so a
 /// role or a literal in the label really is one. An empty `label` means no
 /// content was written, which renders the target itself rather than an empty
 /// button — see [`Self::has_label`].

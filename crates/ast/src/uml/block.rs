@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::entity::EntityId;
 use crate::image::{ImageAlign, LengthOrPercentage, scaled_width};
+use crate::inline_node::InlineNode;
 use crate::named::Named;
 use crate::span::Span;
 use crate::target_name::TargetName;
@@ -60,9 +61,11 @@ pub struct Uml {
     /// `:save:` — a project-relative path to write the expanded source to.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub save: Option<String>,
-    /// `:caption:` — shown under the picture.
+    /// `:caption:` — shown under the picture. Inline markup on a plain
+    /// `.. plantuml::`, as sphinxcontrib-plantuml parses it; a templated
+    /// spelling holds the text as written, which is what sphinx-needs shows.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub caption: Option<String>,
+    pub caption: Option<Vec<InlineNode>>,
     /// `:align:` — horizontal placement, reusing the image directives' own
     /// vocabulary so a diagram and a picture align by the same rules.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -238,7 +241,7 @@ mod tests {
             config: Some("monochrome".to_string()),
             debug: true,
             save: Some("out/arch.puml".to_string()),
-            caption: Some("Architecture".to_string()),
+            caption: Some(vec![crate::InlineNode::Text("Architecture".to_string())]),
             align: Some(ImageAlign::Center),
             scale: Some(80),
             width: None,

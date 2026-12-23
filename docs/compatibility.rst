@@ -399,8 +399,7 @@ Directives
      - - ``:class:`` is not supported.
    * - ``.. code-block::``
      - ✅ ℹ️
-     - - ``:caption:`` is plain text, not inline markup.
-       - Session and traceback languages (``pycon``, ``console``, ``pytb``,
+     - - Session and traceback languages (``pycon``, ``console``, ``pytb``,
          …) render unhighlighted.
        - A few grammars (e.g. ``powershell``) fall back to plain text with
          ``code-block.highlight-failed``.
@@ -460,6 +459,8 @@ Directives
        - ``:lineno-match:`` is refused with a discontinuous ``:lines:``.
        - Of two options that contradict each other, one is reported and
          ignored, where Sphinx shows nothing.
+       - The path a ``:caption:`` without a value shows is never read as
+         markup.
        - ``:encoding:`` is UTF-8 only.
        - The file must be declared in ``parse_data``.
    * - ``sphinx.ext.doctest`` directives (``.. doctest::``,

@@ -80,6 +80,7 @@ mod if_builder;
 mod image;
 mod include;
 pub(crate) mod index_directive;
+mod inline_text;
 mod invocation;
 mod marker;
 mod marker_syntax;

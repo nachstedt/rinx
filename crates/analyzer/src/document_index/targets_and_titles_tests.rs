@@ -1105,7 +1105,7 @@ fn test_analyze_records_a_table_title_for_its_label_and_name() {
         vec![
             label("sizes"),
             Node::directive(Directive::Table {
-                title: Some("Sizes".to_string()),
+                title: Some(vec![rinx_ast::InlineNode::Text("Sizes".to_string())]),
                 widths: None,
                 width: None,
                 align: None,
@@ -1140,7 +1140,7 @@ fn test_analyze_records_a_code_block_caption_for_its_name() {
         ..
     } = &mut node
     {
-        block.caption = Some("example.py".to_string());
+        block.caption = Some(vec![rinx_ast::InlineNode::Text("example.py".to_string())]);
     }
     let doc = Document::new("test.rst".to_string(), vec![node]);
 

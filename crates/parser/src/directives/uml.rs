@@ -21,13 +21,14 @@ use crate::directives::invocation::{DirectiveInvocation, ParseState, single, unk
 use crate::directives::option_value::{Classes, NonEmptyText, Percentage};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, Directive, ImageAlign, LengthOrPercentage, Named, Span, TargetName,
-    Uml, UmlSource,
+    Diagnostic, DiagnosticCode, Directive, ImageAlign, InlineNode, LengthOrPercentage, Named, Span,
+    TargetName, Uml, UmlSource,
 };
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 
+use super::inline_text::parse_option_text;
 use super::options::{DirectiveOptions, OptionLine, classify_options, directive_options};
 
 /// The plain `PlantUML` directives' entry in the table of directives this
@@ -58,7 +59,7 @@ directive_options! {
     /// The options every diagram takes, whatever its spelling.
     enum UmlCommonOption {
         /// `:caption:`.
-        Caption(String) => (["caption"], "A caption shown below the diagram."),
+        Caption => (["caption"], Text, "A caption shown below the diagram."),
         /// `:align:`.
         Align(ImageAlign) => (["align"], UmlInvalidAlign, "Where the diagram sits."),
         /// `:scale:`.
@@ -182,12 +183,12 @@ fn read_options(
 ) {
     let directive = uml.source.as_str();
     if !uml.source.is_templated() {
-        for (option, _line) in
+        for (option, line) in
             classify_options::<PlantUmlOption>(option_lines, directive, diagnostics, ctx)
         {
             match option {
                 PlantUmlOption::Common(common) => {
-                    read_common_option(uml, common);
+                    read_common_option(uml, common, line, ctx);
                 }
             }
         }
@@ -200,24 +201,40 @@ fn read_options(
             TemplatedUmlOption::Key(key) => uml.key = Some(key.0),
             TemplatedUmlOption::Extra => read_extra(uml, line, diagnostics, ctx),
             TemplatedUmlOption::Common(common) => {
-                read_common_option(uml, common);
+                read_common_option(uml, common, line, ctx);
             }
         }
     }
 }
 
 /// Records one of the options every diagram takes.
-fn read_common_option(uml: &mut Uml, option: UmlCommonOption) {
+fn read_common_option(
+    uml: &mut Uml,
+    option: UmlCommonOption,
+    line: &OptionLine,
+    ctx: &ParseCtx<'_>,
+) {
     match option {
         UmlCommonOption::Config(config) => uml.config = Some(config.0),
         // A flag: what matters is only that the option was written.
         UmlCommonOption::Debug => uml.debug = true,
-        UmlCommonOption::Caption(caption) => uml.caption = Some(caption),
+        UmlCommonOption::Caption => uml.caption = Some(read_caption(uml.source, line, ctx)),
         UmlCommonOption::Align(align) => uml.align = Some(align),
         UmlCommonOption::Scale(scale) => uml.scale = Some(scale.0),
         UmlCommonOption::Width(width) => uml.width = Some(width),
         UmlCommonOption::Class(classes) => uml.classes = classes.0,
         UmlCommonOption::Name(name) => uml.name = Some(name),
+    }
+}
+
+/// Reads a `:caption:`: inline markup on a plain diagram, as
+/// sphinxcontrib-plantuml parses it, and the text as written on a templated
+/// one, which is what sphinx-needs shows.
+fn read_caption(source: UmlSource, line: &OptionLine, ctx: &ParseCtx<'_>) -> Vec<InlineNode> {
+    if source.is_templated() {
+        vec![InlineNode::Text(line.value.clone())]
+    } else {
+        parse_option_text(line, ctx).unwrap_or_default()
     }
 }
 
@@ -353,7 +370,13 @@ mod tests {
 
         // Then
         assert_eq!(uml.template, "A -> B");
-        assert_eq!(uml.caption.as_deref(), Some("How A talks to B"));
+        assert_eq!(
+            uml.caption
+                .as_deref()
+                .map(rinx_ast::inline_plain_text)
+                .as_deref(),
+            Some("How A talks to B")
+        );
         assert_eq!(codes(&diagnostics), []);
     }
 

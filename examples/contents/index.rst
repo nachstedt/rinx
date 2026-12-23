@@ -15,9 +15,9 @@ page's table of contents over and over.
 Explicit title
 ==============
 
-An argument overrides the default title.
+An argument, which may hold inline markup, overrides the default title.
 
-.. contents:: Table of Contents
+.. contents:: *Table* of Contents
    :local:
 
 Explicit Title Target

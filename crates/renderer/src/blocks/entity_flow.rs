@@ -19,7 +19,8 @@ use crate::RenderCtx;
 use crate::uml_error::DiagramError;
 
 use super::diagram_figure::{
-    DiagramFigure, record_diagram_source, render_diagram_failure, render_diagram_figure,
+    DiagramCaption, DiagramFigure, record_diagram_source, render_diagram_failure,
+    render_diagram_figure,
 };
 
 /// Draws the flowchart, recording a failure against the directive.
@@ -69,7 +70,7 @@ pub(super) fn render_entity_flow(html: &mut String, flow: &EntityFlow, ctx: &mut
             classes: &flow.classes,
             align: flow.align,
             width: flow.rendered_width(),
-            caption: flow.caption.as_deref(),
+            caption: flow.caption.as_deref().map(DiagramCaption::Text),
             id: ctx.claim_target_id(flow.name.as_ref().map(Named::value)),
             debug: flow.debug,
         },

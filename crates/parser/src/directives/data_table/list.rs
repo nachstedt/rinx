@@ -2,11 +2,12 @@
 
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
+use crate::directives::inline_text::parse_title_argument;
 use crate::directives::invocation::{DirectiveInvocation, ParseState, single};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use rinx_ast::{
-    Diagnostic, DiagnosticCode, Directive, ListItem, Node, Span, TableCell, TableRow, TableSource,
-    TableWidths,
+    Diagnostic, DiagnosticCode, Directive, InlineNode, ListItem, Node, Span, TableCell, TableRow,
+    TableSource, TableWidths,
 };
 
 use super::options::{ListTableOption, SharedTableOptions, parse_list_table_options};
@@ -51,11 +52,7 @@ pub(in crate::directives) fn parse_list_table(
     let argument = invocation.argument(0);
     let body_lines = invocation.source_body;
     let ctx = &invocation.ctx;
-    let title = if argument.is_empty() {
-        None
-    } else {
-        Some(argument.to_string())
-    };
+    let title = parse_title_argument(invocation);
 
     let options = parse_list_table_options(&invocation.options, diagnostics, ctx);
 
@@ -86,7 +83,7 @@ pub(in crate::directives) fn parse_list_table(
 /// `:header-rows:` is a harmless over-count rather than the dimension
 /// mismatch docutils diagnoses for CSV data.
 fn build_list_table(
-    title: Option<String>,
+    title: Option<Vec<InlineNode>>,
     options: SharedTableOptions,
     rows: Vec<TableRow>,
     ncols: usize,
@@ -286,7 +283,10 @@ mod tests {
 
         // Then
         if let Directive::DataTable { title, .. } = directive {
-            assert_eq!(title, Some("My Title".to_string()));
+            assert_eq!(
+                title,
+                Some(vec![rinx_ast::InlineNode::Text("My Title".to_string())])
+            );
         } else {
             panic!("Expected DataTable directive");
         }
@@ -655,7 +655,7 @@ mod tests {
             &doc.nodes[0],
             Node::Directive { directive: Directive::DataTable { source, title, header_rows, rows, .. }, .. }
                 if *source == TableSource::List
-                    && title.as_deref() == Some("Fruit")
+                    && title.as_deref().map(rinx_ast::inline_plain_text).as_deref() == Some("Fruit")
                     && *header_rows == 1
                     && rows.len() == 2
         ));

@@ -15,9 +15,8 @@ use crate::target_name::TargetName;
 
 /// A collapsible container — sphinx-design's `.. dropdown::`.
 ///
-/// The title is inline markup rather than a plain string, unlike the title an
-/// admonition carries: sphinx-design runs the directive's argument through
-/// `inline_text`, so `` .. dropdown:: See ``config.toml`` `` really does hold
+/// The title is inline markup, like the title an admonition carries:
+/// sphinx-design runs the directive's argument through `inline_text`, so `` .. dropdown:: See ``config.toml`` `` really does hold
 /// a literal. An empty `title` means no argument was written at all, which is
 /// a rendered difference rather than an empty heading — see the renderer.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
