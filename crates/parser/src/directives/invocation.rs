@@ -10,6 +10,7 @@ use std::ops::Range;
 
 use crate::context::{ParseCtx, SectionTitles};
 use crate::diagnostics::Diagnostics;
+use crate::document_head::DocumentHead;
 use crate::headings::Adornment;
 use rinx_ast::{Directive, Node, Span};
 
@@ -49,6 +50,8 @@ pub(in crate::directives) struct DirectiveInvocation<'a, 'c> {
     pub(in crate::directives) content_start: usize,
     /// Whether section titles are allowed where the directive stands.
     pub(in crate::directives) enclosing_titles: SectionTitles,
+    /// The head of the document, when the directive stands at it.
+    pub(in crate::directives) enclosing_head: Option<&'c DocumentHead>,
     /// The body as written below the marker, for a node that quotes its
     /// source back.
     pub(in crate::directives) source_body: &'a [&'a str],
@@ -104,6 +107,17 @@ impl<'c> DirectiveInvocation<'_, 'c> {
         let content = self.content();
         DirectiveContent {
             ctx: content.ctx.with_section_titles(self.enclosing_titles),
+            ..content
+        }
+    }
+
+    /// [`Self::content_with_enclosing_titles`], still at the head of the
+    /// document where the directive stands at it — for a directive whose text
+    /// is the document's own once spliced in.
+    pub(in crate::directives) fn spliced_content(&self) -> DirectiveContent<'c> {
+        let content = self.content_with_enclosing_titles();
+        DirectiveContent {
+            ctx: content.ctx.with_document_head(self.enclosing_head),
             ..content
         }
     }

@@ -65,7 +65,10 @@ incompatible ways.
 - The field list a document opens with is read whole, as in Sphinx: a field's
   body may stand below its marker, and blank lines may separate the fields, so
   neither appears on the page any more and an `:orphan:` after them counts. A
-  leading `:abstract:` or `:dedication:` is no longer dropped but shown.
+  leading `:abstract:` or `:dedication:` is no longer dropped but shown. It may
+  stand below a comment, such as a licence header, a target, a substitution
+  definition or another block that shows nothing, and in or below an
+  `.. include::`.
 - A field directly above a run of punctuation (`:a: b` over `=====`) is no
   longer read as a section title, as in docutils, and a field list ends at the
   first unindented line that is no field, instead of being joined to it.

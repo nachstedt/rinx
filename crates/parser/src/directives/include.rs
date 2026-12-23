@@ -98,7 +98,7 @@ pub(in crate::directives) fn parse_include(
     let argument = invocation.argument(0);
     let body_lines = invocation.source_body;
     // A splice: its titles are allowed where the directive stands.
-    let content = invocation.content_with_enclosing_titles();
+    let content = invocation.spliced_content();
     let ctx = &content.ctx;
     // The marker line: every problem with the directive as a whole is
     // reported there, and it is the line an editor points at when the

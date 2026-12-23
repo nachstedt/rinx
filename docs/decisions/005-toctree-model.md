@@ -153,10 +153,11 @@ suppressing `toctree.missing-document`.
 ### 7. `:orphan:` gets the minimum field-list support, not a general one
 
 Field lists are unimplemented (`docs/compatibility.rst`), and `:orphan:` is a file-wide
-metadata field. Rather than build half a field-list implementation, only a
-contiguous run of `:name: value` lines at the very top of a document is read,
-into `Document.metadata`, as raw strings, rendering nothing. That is exactly
-where Sphinx requires `:orphan:`.
+metadata field. Rather than build half a field-list implementation, only the
+field list at the head of a document is read, into `Document.metadata`, as raw
+strings, rendering nothing. That is exactly where Sphinx requires `:orphan:`:
+above the title, and below at most comments, targets, substitution definitions
+and other blocks that show nothing (docutils' `PreBibliographic`).
 
 The one subtlety: docutils' field marker requires whitespace or end-of-line
 after the closing colon. Without that rule a document opening with an inline

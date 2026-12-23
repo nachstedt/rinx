@@ -87,6 +87,7 @@ pub(in crate::directives) fn read_directive_block<'a, 'c>(
         content_start: split.content_start,
         option_lines: split.option_lines,
         enclosing_titles: ctx.section_titles(),
+        enclosing_head: ctx.document_head(),
         source_body,
     }
 }
