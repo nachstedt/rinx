@@ -24,11 +24,55 @@
 use anyhow::{Context, Result};
 use rinx_ast as ast;
 use rinx_renderer::{EmbeddedAssets, IMAGE_MEDIA_TYPES, image_data_uri, image_media_type};
+use std::collections::BTreeMap;
 use std::fs;
 use std::io::ErrorKind;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
-use super::cli_args::flag_value;
+use super::cli_args::{flag_groups, flag_value};
+
+/// Where the images a document may embed lie on disk.
+///
+/// A document names an image by its project path. An authored one lies there,
+/// but one a Bazel rule generates lies below `bazel-out/`, so the build says
+/// where. Only the project path becomes a sidecar key: the output directory's
+/// name must not reach a file other actions are keyed on.
+#[derive(Debug, Clone, Default)]
+pub(super) struct ImageLocations {
+    /// The directory project paths resolve against — the build action's
+    /// working directory, which under Bazel is the sandbox root.
+    base_dir: PathBuf,
+    /// The images lying elsewhere than at their project path, by that path.
+    relocated: BTreeMap<PathBuf, PathBuf>,
+}
+
+impl ImageLocations {
+    /// Reads every `--image <project path> <file>` the build passed — once
+    /// per image not lying at its project path.
+    ///
+    /// # Errors
+    ///
+    /// When a flag is followed by fewer than two values.
+    fn from_args(args: &[String]) -> Result<Self> {
+        let relocated = flag_groups(args, "--image", 2)?
+            .into_iter()
+            .map(|group| (PathBuf::from(&group[0]), PathBuf::from(&group[1])))
+            .collect();
+        Ok(Self {
+            base_dir: PathBuf::from("."),
+            relocated,
+        })
+    }
+
+    /// The file holding the image at `project_path`.
+    fn locate(&self, project_path: &Path) -> PathBuf {
+        let file = self
+            .relocated
+            .get(project_path)
+            .map_or(project_path, PathBuf::as_path);
+        self.base_dir.join(file)
+    }
+}
 
 /// Reads `path` and returns it as a `data:` URI, or `None` when there is no
 /// file at `path`.
@@ -69,22 +113,23 @@ pub(crate) fn embed_image(path: &Path) -> Result<Option<String>> {
 
 /// Builds the embedded-asset table for one document.
 ///
-/// `base_dir` is the directory project paths resolve against — the build
-/// action's working directory, which under Bazel is the sandbox root. An
-/// image whose file is not there is left out of the table: the render then
-/// reports it as `image.embed-unavailable` and links it, and the site's
-/// `validate_assets` fails the build with `image.undeclared`.
+/// An image with no file where `images` locates it is left out of the table:
+/// the render then reports it as `image.embed-unavailable` and links it, and
+/// the site's `validate_assets` fails the build with `image.undeclared`.
 ///
 /// # Errors
 ///
 /// Returns an error when an image asked to be embedded cannot be for a reason
 /// of its own: an unknown media type, or a file that exists but is unreadable.
-pub(super) fn process_embed_assets(ast_json: &str, base_dir: &Path) -> Result<EmbeddedAssets> {
+pub(super) fn process_embed_assets(
+    ast_json: &str,
+    images: &ImageLocations,
+) -> Result<EmbeddedAssets> {
     let doc: ast::Document = serde_json::from_str(ast_json).context("Failed to deserialize AST")?;
 
     let mut assets = EmbeddedAssets::new();
     for path in rinx_analyzer::embedded_image_paths(&doc) {
-        if let Some(data_uri) = embed_image(&base_dir.join(&path))? {
+        if let Some(data_uri) = embed_image(&images.locate(&path))? {
             assets.insert(&path, data_uri);
         }
     }
@@ -94,10 +139,11 @@ pub(super) fn process_embed_assets(ast_json: &str, base_dir: &Path) -> Result<Em
 pub(crate) fn cmd_embed_assets(args: &[String]) -> Result<()> {
     let input = flag_value(args, "--input")?;
     let output = flag_value(args, "--output")?;
+    let images = ImageLocations::from_args(args)?;
 
     let ast_json =
         fs::read_to_string(&input).with_context(|| format!("Error reading '{input}'"))?;
-    let assets = process_embed_assets(&ast_json, Path::new("."))?;
+    let assets = process_embed_assets(&ast_json, &images)?;
 
     let json = serde_json::to_string(&assets).context("Failed to serialize embedded assets")?;
     fs::write(&output, json).with_context(|| format!("Error writing '{output}'"))?;
@@ -131,6 +177,65 @@ mod tests {
         fs::create_dir_all(path.parent().expect("has a parent")).expect("should create dir");
         fs::write(&path, bytes).expect("should write fixture");
         dir
+    }
+
+    /// Every image at its project path below `base_dir`.
+    fn images_in(base_dir: PathBuf) -> ImageLocations {
+        ImageLocations {
+            base_dir,
+            relocated: BTreeMap::new(),
+        }
+    }
+
+    fn strings(values: &[&str]) -> Vec<String> {
+        values.iter().map(|value| (*value).to_string()).collect()
+    }
+
+    #[test]
+    fn test_image_locations_from_args_reads_every_image() {
+        // Given
+        let args = strings(&[
+            "--input",
+            "docs/index.ast",
+            "--image",
+            "docs/a.svg",
+            "bazel-out/bin/docs/a.svg",
+            "--image",
+            "docs/b.svg",
+            "bazel-out/bin/docs/b.svg",
+        ]);
+
+        // When
+        let images = ImageLocations::from_args(&args).expect("should read");
+
+        // Then
+        for name in ["docs/a.svg", "docs/b.svg"] {
+            assert_eq!(
+                images.locate(Path::new(name)),
+                Path::new("./bazel-out/bin").join(name)
+            );
+        }
+    }
+
+    #[test]
+    fn test_image_locations_from_args_refuses_an_image_without_its_file() {
+        // Given
+        let args = strings(&["--image", "docs/a.svg"]);
+
+        // When / Then
+        assert!(ImageLocations::from_args(&args).is_err());
+    }
+
+    #[test]
+    fn test_image_locations_locate_an_unlisted_image_at_its_project_path() {
+        // Given
+        let images = images_in(PathBuf::from("sandbox"));
+
+        // When
+        let file = images.locate(Path::new("docs/logo.svg"));
+
+        // Then
+        assert_eq!(file, Path::new("sandbox/docs/logo.svg"));
     }
 
     #[test]
@@ -205,12 +310,36 @@ mod tests {
         let json = serde_json::to_string(&doc).expect("should serialize");
 
         // When
-        let assets = process_embed_assets(&json, &dir).expect("should embed");
+        let assets = process_embed_assets(&json, &images_in(dir)).expect("should embed");
 
         // Then
         assert_eq!(
             assets.get(Path::new("process.svg")),
             Some("data:image/svg+xml;base64,PHN2Zy8+")
+        );
+    }
+
+    #[test]
+    fn test_process_embed_assets_files_a_generated_image_under_its_project_path() {
+        // Given — the image lies in the build's output tree only
+        let dir = temp_dir_with("bazel-out/bin/docs/chart.svg", b"<svg/>");
+        let doc = document_with("docs/index.rst", embedding("chart.svg"));
+        let json = serde_json::to_string(&doc).expect("should serialize");
+        let images = ImageLocations {
+            base_dir: dir,
+            relocated: BTreeMap::from([(
+                PathBuf::from("docs/chart.svg"),
+                PathBuf::from("bazel-out/bin/docs/chart.svg"),
+            )]),
+        };
+
+        // When
+        let assets = process_embed_assets(&json, &images).expect("should embed");
+
+        // Then — and where it lay is nowhere in the sidecar
+        assert_eq!(
+            serde_json::to_string(&assets).expect("should serialize"),
+            r#"{"docs/chart.svg":"data:image/svg+xml;base64,PHN2Zy8+"}"#
         );
     }
 
@@ -221,7 +350,8 @@ mod tests {
         let json = serde_json::to_string(&doc).expect("should serialize");
 
         // When
-        let assets = process_embed_assets(&json, Path::new(".")).expect("should succeed");
+        let assets =
+            process_embed_assets(&json, &ImageLocations::default()).expect("should succeed");
 
         // Then
         assert!(assets.is_empty());
@@ -241,7 +371,7 @@ mod tests {
         let json = serde_json::to_string(&doc).expect("should serialize");
 
         // When
-        let assets = process_embed_assets(&json, &dir).expect("should succeed");
+        let assets = process_embed_assets(&json, &images_in(dir)).expect("should succeed");
 
         // Then — only the present one is embedded; the render reports the
         // other as `image.embed-unavailable` and `validate_assets` fails the

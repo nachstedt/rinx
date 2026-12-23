@@ -14,7 +14,7 @@
 //! rinx modindex --index <project.index> --output <py-modindex.html> --config <config.toml> --template <template.html>
 //! rinx inventory --index <project.index> --output <objects.inv> --config <config.toml>
 //! rinx extract_doctests --input <file.ast> --output <file.doctests.json>
-//! rinx embed_assets --input <file.ast> --output <file.embeds.json>
+//! rinx embed_assets --input <file.ast> --output <file.embeds.json> [--image <project_path> <file>]...
 //! rinx lsp [--stdio | --check <folder> [--python <exe>] [--manifest <file>]... [--preview <document>]... [--references <document>:<line>:<column>]... [--rename <document>:<line>:<column>=<name>]... [--symbols <query>]... [--semantic-tokens <document>]...]
 //! rinx init --from-sphinx <dir> [--python <exe>] [--jinja] [--parse-data <file>]... [--dry-run]
 //! rinx needs_schema --ubproject <ubproject.toml> [--schemas <schemas.json>] --output <entities.toml>
@@ -86,7 +86,7 @@ fn run(args: &[String]) -> Result<()> {
                    {program} <file.rst>                                   (legacy preview)\n\
                    {program} parse  --input <file.rst> --output <file.ast> [--default-domain <py|c>] [--diagrams]\n\
                    {program} extract_doctests --input <file.ast> --output <file.doctests.json>\n\
-                   {program} embed_assets --input <file.ast> --output <file.embeds.json>\n\
+                   {program} embed_assets --input <file.ast> --output <file.embeds.json> [--image <project_path> <file>]...\n\
                    {program} validate_toctree --input <file.ast.raw> --output <file.ast> [--allowed <path>...]\n\
                    {program} index  [--domain-index <name>]... --inputs <a.ast> [<b.ast> ...] --output <project.index>\n\
                    {program} render --input <file.ast> --index <project.index> --doc-path <rel_path> --output <file.html> --config <config.toml> --template <template.html> [--embeds <file.embeds.json>] [--diagram-outdir <puml_dir>] [--strict-links] [--warnings-output <file.warnings.json>]\n\
