@@ -512,7 +512,7 @@ fn render_directive(
         }
         // Misplaced (see the variant's own doc); its body still renders.
         Directive::EntitySection { body, .. } => render_nodes(html, body, ctx),
-        Directive::Glossary { entries, .. } => render_glossary(html, entries, ctx),
+        Directive::Glossary { entries, sorted } => render_glossary(html, entries, *sorted, ctx),
         Directive::Index { id, .. } => {
             if let Some(id) = ctx.index_anchor(id) {
                 render_index_anchor(html, id);

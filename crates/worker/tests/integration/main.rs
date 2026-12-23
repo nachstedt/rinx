@@ -18,6 +18,7 @@ mod entity_import;
 mod entity_update;
 mod entity_update_justification;
 mod generated_files;
+mod glossary_term_markup;
 mod lsp;
 mod lsp_client;
 mod lsp_parity;

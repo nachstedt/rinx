@@ -16,7 +16,6 @@ use super::interpreted::{
     Trailer, find_interpreted_closes, follows_prefix_role, refused, try_match_interpreted,
 };
 use super::punctuation::{can_follow_end_string, match_chars, may_open_markup_at};
-use super::typography::apply_smart_typography;
 
 /// Returns every byte position in `text` where `marker` occurs and could
 /// validly serve as a *closing* marker for some inline-markup span: not
@@ -238,18 +237,10 @@ pub(super) fn inline_markup_at(
     let found = match start_string {
         StartString::Literal => try_match_inline(text, from, i, 2, &closes.literal)
             .map(|(end, content)| (end, InlineMarkup::Node(InlineNode::Literal(content)))),
-        StartString::Strong => {
-            try_match_inline(text, from, i, 2, &closes.strong).map(|(end, content)| {
-                let node = InlineNode::Strong(apply_smart_typography(&content));
-                (end, InlineMarkup::Node(node))
-            })
-        }
-        StartString::Emphasis => {
-            try_match_inline(text, from, i, 1, &closes.emphasis).map(|(end, content)| {
-                let node = InlineNode::Emphasis(apply_smart_typography(&content));
-                (end, InlineMarkup::Node(node))
-            })
-        }
+        StartString::Strong => try_match_inline(text, from, i, 2, &closes.strong)
+            .map(|(end, content)| (end, InlineMarkup::Node(InlineNode::Strong(content)))),
+        StartString::Emphasis => try_match_inline(text, from, i, 1, &closes.emphasis)
+            .map(|(end, content)| (end, InlineMarkup::Node(InlineNode::Emphasis(content)))),
         StartString::Substitution => match_substitution(text, from, i, &closes.substitution),
         StartString::Interpreted => match try_match_interpreted(text, from, i, &closes.interpreted)
         {
@@ -270,8 +261,8 @@ pub(super) fn inline_markup_at(
 /// The substitution reference opening with the `|` at `start_pos`, as its
 /// end byte offset and what it is, or `None` when no `|` closes it.
 ///
-/// The captured name is kept verbatim rather than run through
-/// `apply_smart_typography`: it is a lookup key, not prose. A close followed
+/// The captured name is a lookup key, not prose, so smart typography leaves it
+/// alone. A close followed
 /// by `_` or `__` makes it a hyperlink reference as well, which this build
 /// does not read: that stays text, rather than its start-string being
 /// refused as unclosed.

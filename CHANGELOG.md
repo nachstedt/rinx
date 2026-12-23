@@ -74,6 +74,11 @@ incompatible ways.
   shown as written. A reference there is a link, is checked and renamed, and an
   anonymous one takes its target, so later ones no longer link to the wrong
   place. A broken reference in a `.. dropdown::` title is reported at its line.
+- A term of a `.. glossary::` is inline markup, as in Sphinx, instead of being
+  shown as written, and is named by its text without the markup:
+  `` :term:`big term` `` finds `*big* term`, whose anchor is `term-big-term`. An
+  index key (`term : key`) is no longer shown as part of the term. An anonymous
+  reference in a `:sorted:` glossary takes its own target.
 - Blocks nested several hundred levels deep no longer crash `rinx parse` or the
   language server, nor does a long chain of substitutions. Blocks past 32
   levels are reported as `block.depth-exceeded` and shown as written, and

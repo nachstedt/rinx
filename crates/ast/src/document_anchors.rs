@@ -192,7 +192,7 @@ fn reserve_fixed_ids(nodes: &[Node], allocator: &mut AnchorIdAllocator) {
         match directive {
             Directive::Glossary { entries, .. } => {
                 for term in entries.iter().flat_map(|entry| &entry.terms) {
-                    allocator.reserve(term_id(&term.text));
+                    allocator.reserve(term_id(&term.name));
                 }
             }
             // A `:nowrap:` equation is written without an id.

@@ -3,15 +3,14 @@
 //! one gets unless a `.. default-role::` says otherwise.
 //!
 //! Flat under `roles/` for the reason `:sub:` is: it belongs to no domain. Its
-//! content is plain text, as docutils gives a generic role, with smart
-//! typography applied since it is prose. Escape markers are still present
-//! here; `unescape_node` drops them later.
+//! content is plain text, as docutils gives a generic role, and prose, so
+//! `typeset_node` applies smart typography to it later. Escape markers are
+//! still present here, too; `unescape_node` drops them.
 
 use rinx_ast::InlineNode;
 
 use crate::inline::backquotes::backquoted_text;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
-use crate::inline::typography::apply_smart_typography;
 
 /// `:title-reference:`, also spelled `:title:` and `:t:`. No `:external:`
 /// prefix and no domain: it is markup, not a reference.
@@ -31,7 +30,7 @@ pub(crate) fn handle_title_reference_match(m_str: &str) -> InlineNode {
 /// The node a title — written with its role or as bare interpreted text —
 /// shows `text` as.
 pub(crate) fn title_reference_node(text: &str) -> InlineNode {
-    InlineNode::TitleReference(apply_smart_typography(text))
+    InlineNode::TitleReference(text.to_string())
 }
 
 #[cfg(test)]
@@ -48,17 +47,5 @@ mod tests {
                 "{role}"
             );
         }
-    }
-
-    #[test]
-    fn test_title_reference_node_applies_smart_typography() {
-        // Given / When
-        let node = title_reference_node("Pride -- Prejudice");
-
-        // Then
-        assert_eq!(
-            node,
-            InlineNode::TitleReference("Pride \u{2013} Prejudice".to_string())
-        );
     }
 }

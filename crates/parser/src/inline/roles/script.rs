@@ -4,16 +4,15 @@
 //! Flat under `roles/` for the reason `:math:` is: they belong to no domain.
 //! Their content is plain text, as docutils gives a generic role — no nested
 //! markup and no explicit-title split, so `` :sup:`a <b>` `` is that text.
-//! Unlike `:code:` it is prose, though, so smart typography applies to it as
-//! it does to emphasis. Escape markers are still present here;
-//! `unescape_node` drops them later.
+//! Unlike `:code:` it is prose, though, so `typeset_node` applies smart
+//! typography to it later, as it does to emphasis. Escape markers are still
+//! present here, too; `unescape_node` drops them.
 
 use rinx_ast::{InlineNode, ScriptPosition};
 
 use crate::inline::backquotes::backquoted_text;
 use crate::inline::regexes::SCRIPT_ROLE_REGEX;
 use crate::inline::roles::spec::{ExternalPrefix, RoleSpec};
-use crate::inline::typography::apply_smart_typography;
 
 /// `:sub:`/`:subscript:` and `:sup:`/`:superscript:`: one spec, since they
 /// are one construct whose name says which side of the line. No
@@ -43,7 +42,7 @@ pub(crate) fn script_node(
 ) -> InlineNode {
     InlineNode::Script {
         position,
-        text: apply_smart_typography(text),
+        text: text.to_string(),
         classes,
     }
 }
@@ -97,15 +96,6 @@ mod tests {
 
         // Then the whole thing is the text
         assert_eq!(result, script(ScriptPosition::Subscript, "a <b>"));
-    }
-
-    #[test]
-    fn test_script_node_applies_smart_typography() {
-        // Given / When
-        let result = script_node(ScriptPosition::Superscript, "1--2", Vec::new());
-
-        // Then
-        assert_eq!(result, script(ScriptPosition::Superscript, "1\u{2013}2"));
     }
 
     #[test]
