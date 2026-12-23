@@ -1,85 +1,84 @@
-.. _numref-example:
+.. _numref:
 
-The ``:numref:`` Role
-=====================
+Links by number
+===============
 
-``:numref:`` links a figure, table, code block or section and shows its
-number. This site sets ``numfig = true`` in its ``rinx.toml``, so every
-captioned figure, table and code block carries a number in front of its
-caption. The numbers count across the whole site in toctree order, and start
-again under each chapter of a ``:numbered:`` toctree.
+``:numref:`` shows the number of a figure, a table, a code block or a section.
 
-Numbered elements
------------------
+.. rst-example::
 
-.. _numref-apple:
+   .. figure:: ../data/apple.svg
+      :alt: A red apple
+      :name: numref-apple
+      :width: 60px
 
-.. figure:: ../data/apple.svg
-   :alt: An apple
-   :width: 100px
+      The apple in question
 
-   An apple, numbered.
+   .. table:: What became of it
+      :name: numref-table
 
-.. list-table:: The default formats
-   :name: numref-formats
-   :header-rows: 1
+      =======  =====
+      Eaten    Half
+      Pressed  Half
+      =======  =====
 
-   * - Kind
-     - Default ``numfig_format``
-   * - ``figure``
-     - ``Fig. %s``
-   * - ``table``
-     - ``Table %s``
-   * - ``code-block``
-     - ``Listing %s``
-   * - ``section``
-     - ``Section %s``
+   :numref:`numref-apple` shows it, :numref:`numref-table` its end.
 
-.. code-block:: python
-   :caption: A numbered listing
-   :name: numref-listing
+Numbers in captions are off unless the site turns them on, in its
+``rinx.toml``:
 
-   print("numbered")
+.. code-block:: toml
 
-.. _numref-uncaptioned:
+   numfig = true
 
-.. code-block:: text
+Then everything with a caption gets a number, in the order of the pages in the
+sidebar. What has no caption has no number.
 
-   A code block without a caption gets no number, even with a label.
+Another text
+------------
 
-Referring to them
------------------
+``{number}`` stands for the number and ``{name}`` for the caption. ``%s`` is
+the number too:
 
-* A bare ``:numref:`` shows the site's format for the kind of thing it names:
-  :numref:`numref-apple`, :numref:`numref-formats` and
-  :numref:`numref-listing`.
-* An explicit title is the format. ``{number}`` is the number and ``{name}``
-  is the caption: :numref:`Figure {number}: {name} <numref-apple>`. The older
-  ``%s`` spelling works too: :numref:`Table %s <numref-formats>`.
-* Spelled with its domain, as Sphinx also accepts it:
-  :std:numref:`numref-listing`.
-* A section numbered by a ``:numbered:`` toctree shows its section number:
-  :numref:`numbered-installing`. A label on a numbered page's title shows the
-  page's number: :numref:`numbered-one`. Neither needs ``numfig``.
-* That chapter's own listing is numbered under the chapter:
-  :numref:`numbered-listing`.
-* A leading ``!`` shows the text without looking it up:
-  :numref:`!numref-apple`.
+.. rst-example::
 
-Problems
+   :numref:`Picture {number} ({name}) <numref-apple>` and
+   :numref:`table %s <numref-table>`
+
+To change it for the whole site, set ``numfig_format``:
+
+.. code-block:: toml
+
+   [numfig_format]
+   figure = "Picture %s"
+   table = "Table %s"
+   code-block = "Example %s"
+   section = "Chapter %s"
+
+Sections
 --------
 
-A title with nowhere for the number to go is reported while parsing, as
-``numref.invalid-format``. It is shown as text, as in Sphinx:
+A section has a number if a ``.. toctree::`` with ``:numbered:`` or a
+``.. sectnum::`` gives it one. ``numfig`` is not needed for that. Figures in a
+numbered chapter count within the chapter:
 
-.. noqa: numref.invalid-format
+.. rst-example::
 
-:numref:`see the apple <numref-apple>`
+   :numref:`numbered-installing` contains :numref:`numbered-listing`.
 
-A label on something that is never numbered, such as an uncaptioned code
-block, is reported as ``link.broken-numref``. Both are suppressed here, since
-this site is built with ``strict_links = True``:
+Differences from Sphinx
+-----------------------
 
-.. noqa: link.broken-numref
+- A text without a place for the number is reported on the page that has it, as
+  ``numref.invalid-format``.
+- A link to an unknown label is marked on the page. Sphinx shows plain text.
+- Sections that ``.. sectnum::`` numbers can be linked to by number as well.
+- ``numfig_format`` also takes ``{number}``, but not ``{name}``.
+- ``:external:numref:`` is not possible, because other sites do not publish
+  their numbers.
 
-:numref:`numref-uncaptioned`
+See also
+--------
+
+- :ref:`site-config`, for all settings of the site.
+- :doc:`../media/math`, for numbered equations.

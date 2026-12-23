@@ -1,169 +1,129 @@
-########################
-Hyperlinks and Targets
-########################
+.. _hyperlinks:
 
-This page demonstrates the various hyperlink and target features now supported
-by Rinx.
+Web links and targets
+=====================
 
-External Targets
-================
+Write the text of a link and its address in backquotes, with an underscore
+behind them:
 
-You can define explicit external targets using the ``.. _name: URL`` syntax.
-These can be on a single line or indented on the next line.
+.. rst-example::
 
-.. _Google: https://www.google.com
-.. _Rust Language:
-   https://www.rust-lang.org
+   Read about `growing apples <https://en.wikipedia.org/wiki/Apple>`_.
 
-Now we can link to Google_ or the `Rust Language`_ easily.
+The address may also be relative to the page, or a mere ``#`` with an anchor. To
+show the address itself, leave out the text:
 
-Embedded URIs
-=============
+.. rst-example::
 
-You can also embed URIs directly within a phrased link using the 
-``` `Text <URL>`_ ``` syntax.
+   Python lives at `<https://www.python.org>`_.
 
-Check out the `Sphinx Documentation <https://www.sphinx-doc.org>`_ for more 
-details on reStructuredText.
+Links with a name
+-----------------
 
-Relative and Wrapped Embedded URIs
-----------------------------------
+To keep addresses out of the text, give them a name. An underscore after the
+name makes the link. A name of several words needs backquotes:
 
-An embedded URI may be relative, such as a fragment of this page:
-`back to the top <#hyperlinks-and-targets>`_. The link text may also wrap
-over a line break before its `embedded
-URI <https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html#embedded-uris-and-aliases>`_,
-and a URI that is all there is shows itself: `<https://www.python.org>`_.
+.. rst-example::
 
-The text of an embedded reference names a target of its own, so
-`Sphinx Documentation`_ links to the URI embedded above.
+   Quinces_ are related to pears. `Apple trees`_ need company.
 
-Aliases and Indirect Targets
-----------------------------
+   .. _Quinces: https://en.wikipedia.org/wiki/Quince
+   .. _apple trees: https://en.wikipedia.org/wiki/Apple
 
-Text ending in an underscore inside ``<…>`` names another target instead of
-a URI: `the language <Rust Language_>`_ links where ``Rust Language`` does.
-A target can point at another target in the same way:
+Upper and lower case make no difference. The names belong to the page, so each
+page can have a link of its own called ``Quinces``.
 
-.. _Rust: `Rust Language`_
+A name can also stand for another name:
 
-so Rust_ leads to the Rust site as well.
+.. rst-example::
 
-A target without a destination, directly above another target, leads where that
-one does:
+   Kwee_ is Dutch, and `membrillo <quinces_>`_ is Spanish.
 
-.. _Cargo's home:
-.. _Cargo: https://doc.rust-lang.org/cargo/
+   .. _Kwee: Quinces_
 
-so `Cargo's home`_ and Cargo_ are the same link. Above an alias of a label or a
-section, it is a name for that place, which ``:ref:`` reaches too:
+Links to the same page
+----------------------
 
-.. _hyperlinks-aliases-top:
-.. _hyperlinks-aliases-start: `External Targets`_
+Every title is a name on its page. An underscore and backquotes make any other
+piece of text one:
 
-:ref:`hyperlinks-aliases-top` and :ref:`the same section
-<hyperlinks-aliases-start>`.
+.. rst-example::
 
-Phrased and Simple Links
-========================
+   See `Links with a name`_.
 
-Phrased links use backticks and an underscore: `Python Website`_.
-Simple links are just a word followed by an underscore: Sphinx_. The word
-may be in any script, and may join its parts with single hyphens, periods,
-underscores, plus signs or colons: Größe_ or C+1_.
+   Beware of _`the wasps` in autumn.
 
-.. _Python Website: https://www.python.org
-.. _Sphinx: https://www.sphinx-doc.org
-.. _Größe: https://de.wikipedia.org/wiki/Gr%C3%B6%C3%9Fe
-.. _C+1: https://en.cppreference.com/w/c
+   Did I mention `the wasps`_?
 
-Ordinary identifiers that merely contain underscores, such as
-``my_variable_name`` or ``foo_bar_baz``, are left as plain text and are not
-treated as references, since they don't end in a trailing underscore. Nor is
-a word set inside other text, as in x=foo_=y: a reference starts and ends
-only where inline markup may.
+A name without an address stands for what follows it:
 
-.. _hyperlinks-own-targets:
+.. rst-example::
 
-Targets Belong to Their Page
-============================
+   Skip to `the end of the story`_.
 
-An external target is local to the page that writes it, as in docutils:
-the :doc:`../boxes/seealso` page defines its own ``Sphinx`` target with a different
-URL, and each page's ``Sphinx_`` links use that page's definition. A named
-reference never reaches another page — that is what ``:ref:`` is for, as in
-:ref:`home`.
+   A long story about an apple.
 
-Section titles are targets of their own page too: `Embedded URIs`_ links to
-the section above.
+   .. _the end of the story:
 
-Wrapped Targets
-===============
+   It was eaten.
 
-A long name or URI may continue on indented lines, up to a blank one. The
-whitespace a URI is wrapped with is dropped: `a target with a rather long name`_
-and `long URI`_.
+If several names stand above each other, they all lead to the same place. To link
+there from other pages, use :doc:`:ref: <references>`.
 
-.. _a target with a
-   rather long name: https://example.com/name
+Links without a name
+--------------------
 
-.. _long URI: https://example.com/a/very/
-   long/path
+Two underscores make a link that needs no name. The first such link goes to the
+first address that is given this way, the second to the second:
 
-Case Insensitivity and Normalization
-====================================
+.. rst-example::
 
-Target names are normalized. This means `GOOGLE`_, `google`_, and `Google`_ 
-all point to the same target defined above. 
+   Both `cider`__ and `perry`__ are made in autumn.
 
-Internal References
-===================
+   __ https://en.wikipedia.org/wiki/Cider
+   __ https://en.wikipedia.org/wiki/Perry
 
-Of course, standard internal references still work: :ref:`home`.
+Without an address, ``__`` on a line of its own leads to what follows it.
 
-Inline Targets
---------------
+Two underscores are also useful with an address in the text. The words are not a
+name on the page then, and can be used again:
+```here <https://example.com>`__``.
 
-A target can also be a phrase of a sentence: _`this very phrase` is one, written
-as its text in backquotes with an underscore before them. `This very phrase`_
-links it, as does an embedded alias, `the phrase above <this very phrase_>`_,
-and ``:ref:`` reaches it from any page when given a title:
-:ref:`the same phrase <this very phrase>`.
+What is a link and what is not
+------------------------------
 
-Another target may lead to it, as phrase_ does:
+A link starts and ends at the edge of a word. ``Größe_`` and ``C+1_`` are links,
+while names of variables, such as my_variable_name, are not. A long name or
+address may go on in the next line, if that is indented:
 
-.. _phrase: `this very phrase`_
+.. code-block:: rst
 
-- An inline target works wherever inline markup does, such as _`in a list`.
+   .. _a very long name
+      for a very long address: https://example.com/a/very/
+      long/address
 
-`In a list`_ links that one. A quoted start-string, (_`), stays text.
+If the name itself contains a colon and a space, or starts with an underscore,
+put it in backquotes:
 
-Anonymous Hyperlinks
-====================
+.. code-block:: rst
 
-Anonymous hyperlinks use a double underscore (``__``). They are resolved 
-based on their order of appearance.
+   .. _`Apples: a guide`: https://example.com/apples
 
-The first anonymous link points to the first anonymous target: `Example 1`__.
-The second anonymous link points to the second anonymous target: link2__.
+Differences from Sphinx
+-----------------------
 
-.. __: https://example.com/one
-.. __: https://example.com/two
+- A bare web or e-mail address in the text is not turned into a link.
+- A name that a page gives to two different things is reported, and links to
+  neither. Only the first of them gets the anchor.
+- A line that starts with ``.. _`` and is no target is reported and shown. A
+  space after the underscore is allowed. docutils hides both as comments.
+- If a page has more links without a name than addresses for them, those that
+  have one still work.
+- If a title would get the same anchor as a term, an equation or an entity, the
+  title's anchor gets a number.
 
-The dots and the colon may be left out: this is `Example 3`__.
+See also
+--------
 
-__ https://example.com/three
-
-Without a destination, an anonymous target leads to what follows it, as a label
-does: `the next paragraph`__ and `the one after it`__.
-
-.. __:
-
-This paragraph is where the first of these links leads.
-
-__
-
-And this one is where the second does.
-
-You can also use embedded URIs anonymously: `Google Search <https://google.com>`__.
-These do not consume targets from the list above.
+``link.broken-hyperlink``, ``link.broken-anonymous`` and
+``target.duplicate-name`` in :ref:`diagnostics`.

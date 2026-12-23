@@ -9,8 +9,8 @@ Regenerate with:
 
 ```bash
 curl -sSfL -o python-3.13.inv https://docs.python.org/3.13/objects.inv
-# then keep the lines listed in docs/features/links/intersphinx/index.rst, recompressing
-# the body with zlib behind the unchanged four-line header
+# then keep the entries python.inv has now, and those that index.rst links to,
+# recompressing the body with zlib behind the unchanged four-line header
 ```
 
 The `base_url` in `BUILD.bazel` names the same version, so every anchor the

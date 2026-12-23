@@ -1,72 +1,72 @@
 .. _intersphinx-example:
 
-Linking into other sites
-========================
+Links into other sites
+======================
 
-This site declares one other site's inventory, Python's, in its
-``inventories`` (see ``docs/features/links/intersphinx/BUILD.bazel``). A reference no
-document here defines is then looked up in it — Sphinx's intersphinx, with
-the ``objects.inv`` a pinned build input rather than something fetched while
-building. Every link below leaves this site.
+The roles you know also link into the documentation of other projects, if you
+tell the site about them. This is Sphinx's intersphinx. All of these links lead
+to Python's documentation:
 
-Ordinary roles fall back to the inventory
------------------------------------------
+.. rst-example::
 
-Nothing has to be spelled differently: a role first searches this site and
-then every declared inventory, in the order the site lists them.
+   - A class: :py:class:`dict`
+   - A function: :func:`len`
+   - A C function: :c:func:`PyObject_GetAttr`
+   - A term: :term:`bytecode`
+   - An option: :option:`-O`
+   - A section: :ref:`tut-intro`
+   - Whatever it is: :any:`ValueError`
 
-* Python objects: :py:class:`dict`, :func:`len`, :exc:`ValueError`,
-  :meth:`dict.get`, :mod:`os.path` and :attr:`object.__dict__`. The role's type
-  still matters — :exc:`ValueError` finds an exception, as it would locally.
-* A C function: :c:func:`PyObject_GetAttr`.
-* A glossary term: :term:`bytecode`.
-* A command-line option: :option:`-O`.
-* A label, which shows the title *that* site gives it: :ref:`tut-intro`. An
-  explicit title still wins: :ref:`the chapter on functions <tut-functions>`.
+Your own site always comes first, then the others in the order in which the site
+lists them.
 
-Naming the inventory in the target
-----------------------------------
+**Bazel setup:** name the inventory of the other site, a file that every Sphinx
+and rinx site publishes as ``objects.inv``, and list it in ``inventories``:
 
-A ``name:`` prefix picks one inventory out, as in Sphinx — but only when the
-target is not found as written, so a label that merely contains a colon still
-works: :ref:`python:typesmapping`.
+.. code-block:: python
 
-The ``:external:`` roles
-------------------------
+   rinx_inventory(
+       name = "python",
+       src = "python.inv",
+       base_url = "https://docs.python.org/3.13/",
+   )
 
-``:external:`` skips this site entirely, and ``:external+name:`` searches one
-inventory alone. This site defines a label of its own named ``typesmapping``,
-just below; the two roles here reach it and Python's respectively:
+   rinx_site(
+       name = "site",
+       deps = [":docs"],
+       inventories = [":python"],
+   )
 
-* :ref:`typesmapping` — this site's label wins, as any local target does.
-* :external:ref:`typesmapping` — Python's, since this site is not searched.
+:ref:`intersphinx` explains where to get the file, and how other sites link to
+yours.
 
-The other roles take the prefix too: :external:py:class:`list`,
-:external+python:py:func:`open`, :external:term:`iterable` and
-:external+python:option:`-X`.
+Choosing the site
+-----------------
 
-``:any:`` falls back to the inventories as well, accepting whatever kind of
-entry they list under the name — :any:`dict` finds a class, and
-:any:`tut-intro` a label, which shows the title Python gives it. It takes the
-prefixes too: :external+python:any:`len`.
+``:external:`` in front of a role skips your own site. ``:external+python:``
+looks only at the site with that name:
 
-.. _typesmapping:
+.. rst-example::
 
-A local label that shadows Python's
------------------------------------
+   .. _typesmapping:
 
-This section exists so the two references above have something local to
-disagree about.
+   This paragraph has a label that Python's documentation has too.
 
-An inventory that was never declared
-------------------------------------
+   - :ref:`Here <typesmapping>`
+   - :external:ref:`typesmapping`
+   - :external+python:py:func:`open`
 
-Naming an inventory the site does not declare is reported as
-``link.unknown-inventory`` — the target is not the problem, so it is not
-reported as a broken link. It is suppressed here, since ``//docs:site`` is
-built with ``strict_links = True``:
+A name in front of the target does the same, if nothing is called that:
 
-.. noqa: link.unknown-inventory
+.. rst-example::
 
-:external+numpy:py:class:`ndarray` names ``numpy``, which this site never
-declared.
+   :ref:`python:typesmapping`
+
+``:doc:`` finds pages of other sites only with ``:external:``.
+
+Differences from Sphinx
+-----------------------
+
+- The build never downloads an inventory. It is a file that you declare.
+- Inventories of version 1 are not supported.
+- A name that no inventory has is reported as ``link.unknown-inventory``.
