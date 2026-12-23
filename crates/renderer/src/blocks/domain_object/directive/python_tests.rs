@@ -443,8 +443,7 @@ fn test_render_formats_py_attribute_type_value_and_canonical() {
 }
 #[test]
 fn test_render_domain_object_resolves_nested_anonymous_hyperlink_in_body() {
-    // Given — regression test for the collect_anonymous_targets catch-all:
-    // an anonymous reference nested inside a DomainObject body must still resolve.
+    // Given — an anonymous reference nested inside a DomainObject body.
     let doc = Document::new(
         "test.rst".to_string(),
         vec![

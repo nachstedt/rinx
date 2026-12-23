@@ -4,8 +4,7 @@
 
 use rinx_ast::Named;
 use rinx_ast::{
-    DefinitionListItem, Directive, Enumerator, InlineNode, LinkDestination, ListItem, Node,
-    TableRow, Toctree, ToctreeFlag,
+    DefinitionListItem, Directive, Enumerator, InlineNode, ListItem, Node, Toctree, ToctreeFlag,
 };
 use std::fmt::Write as _;
 
@@ -106,103 +105,8 @@ fn open_enumerated_list_tag(start: Enumerator) -> String {
     tag
 }
 
-/// Collects the destinations of anonymous hyperlink targets, in document
-/// order.
-///
-/// The match is deliberately exhaustive: every block-level container has to be
-/// descended into, or an anonymous target written inside one silently fails to
-/// pair with its reference. Leaving a `_` arm here is what let list, table and
-/// definition-list bodies go unvisited for as long as they did.
-pub(crate) fn collect_anonymous_targets(nodes: &[Node], targets: &mut Vec<LinkDestination>) {
-    for node in nodes {
-        match node {
-            Node::AnonymousTarget { destination } => targets.push(destination.clone()),
-            Node::Directive { directive, .. } => {
-                collect_directive_anonymous_targets(directive, targets);
-            }
-            Node::BulletList { items, .. } | Node::EnumeratedList { items, .. } => {
-                for item in items {
-                    collect_anonymous_targets(&item.nodes, targets);
-                }
-            }
-            Node::DefinitionList { items } => {
-                for item in items {
-                    collect_anonymous_targets(&item.definition, targets);
-                }
-            }
-            Node::OptionList { items } => {
-                for item in items {
-                    collect_anonymous_targets(&item.description, targets);
-                }
-            }
-            Node::Table {
-                header_rows,
-                body_rows,
-                ..
-            } => collect_row_anonymous_targets(header_rows.iter().chain(body_rows), targets),
-            Node::BlockQuote { content, .. } => {
-                collect_anonymous_targets(content, targets);
-            }
-            // The remaining node kinds have no block-level children at all. A
-            // line block's content is `InlineNode` only, so it joins this
-            // group too.
-            Node::Heading { .. }
-            | Node::Paragraph { .. }
-            | Node::Target { .. }
-            | Node::LiteralBlock { .. }
-            | Node::DoctestBlock { .. }
-            | Node::Comment
-            | Node::Transition { .. }
-            | Node::LineBlock { .. } => {}
-        }
-    }
-}
-
-/// What [`collect_anonymous_targets`] collects from the bodies `directive`
-/// holds.
-fn collect_directive_anonymous_targets(directive: &Directive, targets: &mut Vec<LinkDestination>) {
-    match directive {
-        Directive::Admonition { body, .. }
-        | Directive::VersionChange { body, .. }
-        | Directive::SeeAlso { body } => collect_anonymous_targets(body, targets),
-        // The three sphinx-design containers, for the reason the doc comment
-        // on `collect_anonymous_targets` gives: an anonymous target written
-        // inside one would otherwise never pair with its reference.
-        Directive::Dropdown(dropdown) => collect_anonymous_targets(&dropdown.body, targets),
-        Directive::Grid(grid) => collect_anonymous_targets(&grid.body, targets),
-        Directive::GridItem(item) => collect_anonymous_targets(&item.body, targets),
-        Directive::DomainObject { object } => collect_anonymous_targets(object.body(), targets),
-        Directive::Glossary { entries, .. } => {
-            for entry in entries {
-                collect_anonymous_targets(&entry.definition, targets);
-            }
-        }
-        Directive::DataTable { rows, .. } => collect_row_anonymous_targets(rows, targets),
-        // A `.. table::`-wrapped table has a bare one's header/body rows.
-        Directive::Table {
-            header_rows,
-            body_rows,
-            ..
-        } => collect_row_anonymous_targets(header_rows.iter().chain(body_rows), targets),
-        // Every other directive's payload is inline or verbatim.
-        _ => {}
-    }
-}
-
-/// What [`collect_anonymous_targets`] collects from the cells of `rows`.
-fn collect_row_anonymous_targets<'a>(
-    rows: impl IntoIterator<Item = &'a TableRow>,
-    targets: &mut Vec<LinkDestination>,
-) {
-    for row in rows {
-        for cell in &row.cells {
-            collect_anonymous_targets(&cell.content, targets);
-        }
-    }
-}
-
-/// Renders a sequence of inline nodes in order, sharing the same `ctx`
-/// (index/anon-target state) across calls. Used for both heading text and
+/// Renders a sequence of inline nodes in order, sharing the same `ctx` across
+/// calls. Used for both heading text and
 /// paragraph content, which are both just a `Vec<InlineNode>`.
 fn render_inlines(html: &mut String, inlines: &[InlineNode], ctx: &mut RenderCtx<'_>) {
     for inline in inlines {
@@ -1105,76 +1009,5 @@ mod tests {
         assert!(result.starts_with("<dl>\n<dt>Module "));
         assert!(result.contains("curses.ascii"));
         assert!(result.contains("<dd><p>Utilities for ASCII characters.</p>\n</dd>"));
-    }
-
-    /// An anonymous target to `uri`.
-    fn anonymous(uri: &str) -> Node {
-        Node::AnonymousTarget {
-            destination: LinkDestination::Uri(uri.to_string()),
-        }
-    }
-
-    /// A row of one cell holding `content`.
-    fn row_of(content: Vec<Node>) -> TableRow {
-        TableRow {
-            cells: vec![rinx_ast::TableCell {
-                colspan: 1,
-                rowspan: 1,
-                content,
-            }],
-        }
-    }
-
-    #[test]
-    fn test_collect_directive_anonymous_targets_reads_a_container_body() {
-        // Given
-        let directive = Directive::SeeAlso {
-            body: vec![anonymous("https://a.example")],
-        };
-        let mut targets = Vec::new();
-
-        // When
-        collect_directive_anonymous_targets(&directive, &mut targets);
-
-        // Then
-        assert_eq!(
-            targets,
-            vec![LinkDestination::Uri("https://a.example".to_string())]
-        );
-    }
-
-    #[test]
-    fn test_collect_directive_anonymous_targets_ignores_a_directive_without_a_body() {
-        // Given
-        let directive = Directive::CNamespace { namespace: None };
-        let mut targets = Vec::new();
-
-        // When
-        collect_directive_anonymous_targets(&directive, &mut targets);
-
-        // Then
-        assert!(targets.is_empty());
-    }
-
-    #[test]
-    fn test_collect_row_anonymous_targets_reads_every_cell_in_order() {
-        // Given
-        let rows = [
-            row_of(vec![anonymous("first")]),
-            row_of(vec![anonymous("second")]),
-        ];
-        let mut targets = Vec::new();
-
-        // When
-        collect_row_anonymous_targets(&rows, &mut targets);
-
-        // Then
-        assert_eq!(
-            targets,
-            vec![
-                LinkDestination::Uri("first".to_string()),
-                LinkDestination::Uri("second".to_string()),
-            ]
-        );
     }
 }

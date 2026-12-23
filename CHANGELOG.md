@@ -78,6 +78,12 @@ incompatible ways.
   in docutils, and an anonymous target may be written `__ https://…`. Before,
   the rest of a wrapped URI became a block quote, and the short form was shown
   as text.
+- An anonymous reference pairs with its target by the order both are written,
+  as in docutils. A target in a figure's legend, an entity's section or an
+  `.. entity-update::` was not counted. A reference the page shows out of
+  order, twice or not at all (an entity's reordered or templated sections, a
+  hidden `.. entity-update::`, a button's label) made later ones link to the
+  wrong target.
 - A hyperlink target's URI ending in an underscore (`.. _a: https://x.org/b_`)
   is no longer read as the name of another target, and an escaped blank in a
   URI is kept as a space, as in docutils.

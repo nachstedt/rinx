@@ -6,19 +6,18 @@ use std::fmt::Write as _;
 use crate::hyperlink_target::DocumentHyperlinkTargets;
 use crate::{BrokenLink, BrokenLinkKind};
 
-/// Renders an anonymous `__` reference by consuming the next anonymous
-/// target from `anon_targets`. Emits a broken-link fallback if the anonymous
-/// target list is exhausted.
+/// Renders an anonymous `__` reference to `destination`, the one of the
+/// anonymous target it is paired with. Without one, the document has fewer
+/// targets than references, and the text is written as a broken link.
 pub(super) fn render_inline_anonymous_reference(
     html: &mut String,
     text: &str,
     span: Option<Span>,
-    anon_targets: &[LinkDestination],
-    anon_index: &mut usize,
+    destination: Option<&LinkDestination>,
     document_targets: &DocumentHyperlinkTargets,
     broken_links: &mut Vec<BrokenLink>,
 ) {
-    let Some(destination) = anon_targets.get(*anon_index) else {
+    let Some(destination) = destination else {
         write_broken_link(html, text);
         broken_links.push(BrokenLink {
             kind: BrokenLinkKind::AnonymousReference,
@@ -27,7 +26,6 @@ pub(super) fn render_inline_anonymous_reference(
         });
         return;
     };
-    *anon_index += 1;
     render_destination(
         html,
         text,
@@ -128,10 +126,9 @@ mod tests {
     }
 
     #[test]
-    fn test_render_inline_anonymous_reference_resolved() {
+    fn test_render_inline_anonymous_reference_links_its_destination() {
         // Given
-        let anon_targets = vec![LinkDestination::Uri("https://example.com".to_string())];
-        let mut anon_index = 0;
+        let destination = LinkDestination::Uri("https://example.com".to_string());
         let mut html = String::new();
         let mut broken_links = Vec::new();
 
@@ -140,22 +137,19 @@ mod tests {
             &mut html,
             "link text",
             None,
-            &anon_targets,
-            &mut anon_index,
+            Some(&destination),
             &DocumentHyperlinkTargets::default(),
             &mut broken_links,
         );
 
         // Then
         assert_eq!(html, "<a href=\"https://example.com\">link text</a>");
-        assert_eq!(anon_index, 1);
+        assert!(broken_links.is_empty(), "{broken_links:?}");
     }
 
     #[test]
-    fn test_render_inline_anonymous_reference_broken_when_index_exhausted() {
-        // Given — no anonymous targets available
-        let anon_targets: Vec<LinkDestination> = vec![];
-        let mut anon_index = 0;
+    fn test_render_inline_anonymous_reference_is_broken_without_a_destination() {
+        // Given
         let mut html = String::new();
         let mut broken_links = Vec::new();
 
@@ -164,15 +158,13 @@ mod tests {
             &mut html,
             "broken",
             None,
-            &anon_targets,
-            &mut anon_index,
+            None,
             &DocumentHyperlinkTargets::default(),
             &mut broken_links,
         );
 
         // Then
         assert_eq!(html, "<a href=\"#\" class=\"broken-link\">broken</a>");
-        assert_eq!(anon_index, 0);
         assert_eq!(
             broken_links,
             vec![BrokenLink {
@@ -181,44 +173,5 @@ mod tests {
                 span: None,
             }]
         );
-    }
-
-    #[test]
-    fn test_render_inline_anonymous_reference_advances_index_per_call() {
-        // Given — two sequential calls consume targets in order
-        let anon_targets = vec![
-            LinkDestination::Uri("https://first.com".to_string()),
-            LinkDestination::Uri("https://second.com".to_string()),
-        ];
-        let mut anon_index = 0;
-        let mut html = String::new();
-        let mut broken_links = Vec::new();
-
-        // When
-        render_inline_anonymous_reference(
-            &mut html,
-            "first",
-            None,
-            &anon_targets,
-            &mut anon_index,
-            &DocumentHyperlinkTargets::default(),
-            &mut broken_links,
-        );
-        render_inline_anonymous_reference(
-            &mut html,
-            "second",
-            None,
-            &anon_targets,
-            &mut anon_index,
-            &DocumentHyperlinkTargets::default(),
-            &mut broken_links,
-        );
-
-        // Then
-        assert_eq!(
-            html,
-            "<a href=\"https://first.com\">first</a><a href=\"https://second.com\">second</a>"
-        );
-        assert_eq!(anon_index, 2);
     }
 }

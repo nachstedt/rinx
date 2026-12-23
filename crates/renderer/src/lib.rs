@@ -13,6 +13,7 @@
 //! rendering a page — the language server's question — through the same
 //! role modules `inline` writes links with.
 
+mod anonymous_links;
 mod asset_href;
 mod blocks;
 mod broken_link;
@@ -60,7 +61,8 @@ pub use written_reference::{UseResolver, WrittenUse, written_uses};
 
 use rinx_ast::HashedContent;
 
-use blocks::{EntityUpdateVisibility, collect_anonymous_targets, render_nodes};
+use anonymous_links::AnonymousLinks;
+use blocks::{EntityUpdateVisibility, render_nodes};
 use highlight::Highlighter;
 use math::MathRenderer;
 use resolution::{DomainObjectResolver, OptionResolver};
@@ -126,8 +128,8 @@ pub(crate) struct RenderCtx<'a> {
     /// and reported by the caller, not turned into a broken link.
     pub entity_template_errors: &'a mut Vec<String>,
     pub doc_path: &'a str,
-    pub anon_targets: &'a [rinx_ast::LinkDestination],
-    pub anon_index: &'a mut usize,
+    /// Where each anonymous reference among the nodes being rendered leads.
+    pub anonymous_links: AnonymousLinks,
     /// The targets a `` `name`_ `` written in this document may reach, which
     /// docutils keeps local to it — see [`hyperlink_target`].
     pub hyperlink_targets: &'a hyperlink_target::DocumentHyperlinkTargets,
@@ -339,10 +341,6 @@ pub fn render_with_page_assets(
 ) -> RenderOutput {
     let mut html = String::new();
 
-    // Collect anonymous targets for local resolution recursively
-    let mut anon_targets = Vec::new();
-    collect_anonymous_targets(&doc.nodes, &mut anon_targets);
-    let mut anon_index = 0;
     let mut broken_links = Vec::new();
     let mut object_type_mismatches = Vec::new();
     let mut math_errors = Vec::new();
@@ -375,8 +373,7 @@ pub fn render_with_page_assets(
         entity_templates,
         entity_template_errors: &mut entity_template_errors,
         doc_path,
-        anon_targets: &anon_targets,
-        anon_index: &mut anon_index,
+        anonymous_links: AnonymousLinks::of(&doc.nodes),
         hyperlink_targets: &hyperlink_targets,
         original_doc_path: &doc.path,
         broken_links: &mut broken_links,

@@ -17,6 +17,7 @@ use rinx_ast::{EntityBody, EntityId, FieldMutationMode};
 use rinx_index::{AppliedFieldUpdate, AppliedRelationUpdate};
 
 use crate::RenderCtx;
+use crate::anonymous_links::AnonymousLinks;
 
 /// Template sources the site supplied, keyed by the name a type refers to.
 pub type EntityTemplates = BTreeMap<String, String>;
@@ -305,6 +306,10 @@ fn mode_label(mode: &FieldMutationMode) -> &'static str {
 /// The body is cloned out of the index before rendering, rather than
 /// borrowed: rendering needs `&mut RenderCtx`, which cannot coexist with a
 /// borrow of `ctx.index` itself.
+///
+/// Its anonymous references are paired within the body alone. The body may be
+/// another document's, whose other anonymous targets are not at hand, and
+/// this document's belong to its own references.
 fn justification_html(update_index: usize, ctx: &mut RenderCtx<'_>) -> String {
     let Some(body) = ctx
         .index
@@ -314,7 +319,10 @@ fn justification_html(update_index: usize, ctx: &mut RenderCtx<'_>) -> String {
     else {
         return String::new();
     };
-    render_nodes_to_html(&body, ctx)
+    let document_links = std::mem::replace(&mut ctx.anonymous_links, AnonymousLinks::of(&body));
+    let html = render_nodes_to_html(&body, ctx);
+    ctx.anonymous_links = document_links;
+    html
 }
 
 /// The labels the type declares, so a template renders an attribute, a section
