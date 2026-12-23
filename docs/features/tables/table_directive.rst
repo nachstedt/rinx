@@ -1,144 +1,77 @@
-The ``table`` Directive
-========================
+.. _table-directive:
 
-``.. table::`` wraps an existing grid or simple table (given as the
-directive's own content) with a title/caption and the presentation options
-neither ASCII-art syntax has notation of its own for.
+A title for a drawn table
+=========================
 
-Wrapping a Grid Table
-----------------------
+``.. table::`` goes around a :doc:`grid <tables>` or :doc:`simple table
+<simple_tables>` and adds what the drawing has no room for: a title, a width,
+a place on the page, a label. The title is inline markup:
 
-.. table::
+.. rst-example::
 
-   +-------+--------+
-   | Fruit | Colour |
-   +=======+========+
-   | Apple | Red    |
-   +-------+--------+
-   | Lemon | Yellow |
-   +-------+--------+
+   .. table:: Baskets picked by *noon*
 
-Wrapping a Simple Table
--------------------------
+      ======  ===
+      Apples  12
+      Pears   5
+      ======  ===
 
-.. table::
+Options
+-------
 
-   =====  =====
-     A    not A
-   =====  =====
-   False  True
-   True   False
-   =====  =====
+.. list-table::
+   :header-rows: 1
+   :widths: 22 78
 
-Table with a Title
---------------------
+   * - Option
+     - Effect
+   * - ``:widths:``
+     - The columns' relative widths, such as ``20 80``. ``auto`` and ``grid``
+       leave them to the browser.
+   * - ``:width:``
+     - The table's own width, such as ``60%``.
+   * - ``:align:``
+     - ``left``, ``center`` or ``right``.
+   * - ``:name:``
+     - A label to link to.
+   * - ``:class:``
+     - Classes for your own stylesheet.
 
-The directive's argument, if given, becomes the table's caption:
+Width and place
+---------------
 
-.. table:: Truth Table for "not"
+.. rst-example::
 
-   =====  =====
-     A    not A
-   =====  =====
-   False  True
-   True   False
-   =====  =====
+   .. table::
+      :width: 60%
+      :widths: 20 80
+      :align: center
 
-``:widths:``
-------------
+      +--------+----------------------------+
+      | Fruit  | Notes                      |
+      +========+============================+
+      | Quince | Hard, sour, and worth it.  |
+      +--------+----------------------------+
 
-Sets relative column widths — ``auto`` and ``grid`` both let the renderer
-decide, while an explicit list of integers (matching the wrapped table's own
-column count) is normalized into percentages:
+Linking to a table
+------------------
 
-.. table::
-   :widths: 20 80
+.. rst-example::
 
-   +------+-------------------------------------+
-   | Key  | Description                         |
-   +======+=====================================+
-   | name | A short, human-readable identifier. |
-   +------+-------------------------------------+
+   .. table:: Opening hours
+      :name: orchard-hours
 
-``:width:``
------------
+      ======  =====
+      Summer  8–20
+      Winter  10–16
+      ======  =====
 
-Sets the overall table width:
+   We are open all year, see :ref:`orchard-hours`.
 
-.. table::
-   :width: 60%
+With ``numfig = true`` a table that has a title is numbered, and
+:doc:`:numref: <../links/numref>` shows the number.
 
-   +-------+--------+
-   | Fruit | Colour |
-   +-------+--------+
+See also
+--------
 
-``:align:``
------------
-
-Aligns the table on the page — ``left``, ``center``, or ``right``:
-
-.. table::
-   :width: 50%
-   :align: center
-
-   +-------+--------+
-   | Fruit | Colour |
-   +-------+--------+
-
-``:class:``
------------
-
-Adds extra CSS classes to the rendered ``<table>``:
-
-.. table::
-   :class: compact
-
-   +-------+--------+
-   | Fruit | Colour |
-   +-------+--------+
-
-``:name:`` and Cross-Referencing
-----------------------------------
-
-Gives the table a hyperlink target, referenceable via ``:ref:``. As with any
-other internal target in rinx today, the link resolves to this
-*document*, not precisely to the table itself.
-
-.. table::
-   :name: wrapped-fruit-table
-
-   +-------+--------+
-   | Fruit | Colour |
-   +-------+--------+
-
-See :ref:`wrapped-fruit-table` for the wrapped table above.
-
-Domain Objects Nested Inside a Cell
---------------------------------------
-
-A wrapped table's cells are ordinary grid/simple table cells, so they parse
-as full block-level RST exactly like an unwrapped one — a cell can nest a
-domain-object definition:
-
-.. table::
-
-   +----------------------------------+-----------------------------------------+
-   | Attribute                        | Meaning                                 |
-   +==================================+=========================================+
-   | .. py:attribute:: Circle.radius  | The circle's radius, in pixels.         |
-   +----------------------------------+-----------------------------------------+
-
-:attr:`Circle.radius` resolves correctly because the definition above was
-fully parsed rather than swallowed as opaque directive body text.
-
-Markup in the Title
--------------------
-
-A title is inline markup:
-
-.. table:: Sizes in ``px``, *rounded*
-
-   =====  =====
-   Small      8
-   Large     32
-   =====  =====
+:doc:`list_table` and :doc:`csv_table` take the same options directly.

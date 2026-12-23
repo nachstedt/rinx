@@ -3,13 +3,28 @@
 Tables
 ======
 
-Five ways to write a table, from drawn borders to a CSV file.
+Five ways to write a table.
+
+:doc:`tables`
+   Drawn with ``+``, ``-`` and ``|``. Cells may span rows and columns.
+
+:doc:`simple_tables`
+   Columns marked by lines of ``=``. The quickest to type.
+
+:doc:`list_table`
+   Rows and cells as nested lists. The best choice for long texts.
+
+:doc:`csv_table`
+   Comma-separated values, written on the page or read from a file.
+
+:doc:`table_directive`
+   A title, a width and a label for a drawn table.
 
 .. toctree::
-   :maxdepth: 1
+   :hidden:
 
    tables
    simple_tables
-   table_directive
    list_table
    csv_table
+   table_directive

@@ -1,97 +1,82 @@
-Simple Tables
+.. _simple-tables:
+
+Simple tables
 =============
 
-Simple tables trade the grid table's ``+---+`` scaffolding for whitespace:
-runs of ``=`` on the top and bottom borders mark out the columns, and text
-lines up underneath them. They are less capable than grid tables — a cell
-cannot span rows — but far easier to type and to edit.
+Lines of ``=`` mark the columns, and the text lines up below them. A second
+line of ``=`` ends the header:
 
-Because a simple table's border always has *two or more* ``=`` runs, it can
-never be confused with a section underline, which is a single unbroken run.
+.. rst-example::
 
-Table with a Header
+   ======  =========================
+   Fruit   Notes
+   ======  =========================
+   Apple   Crisp, keeps well.
+   Pear    Best eaten on the day it
+           is picked.
+   ======  =========================
+
+A line whose first column is blank continues the row above it.
+
+Without a header
+----------------
+
+.. rst-example::
+
+   ======  ======
+   Apple   Red
+   Quince  Yellow
+   ======  ======
+
+Cells across columns
+--------------------
+
+A line of ``-`` below a row joins the columns it runs under:
+
+.. rst-example::
+
+   ======  =======  =======
+   Baskets by time of day
+   ------------------------
+   Fruit   Morning  Evening
+   ======  =======  =======
+   Apple   12       8
+   Pear    5        6
+   ======  =======  =======
+
+A cell cannot span rows; for that, draw a :doc:`grid table <tables>`.
+
+What fits in a cell
 -------------------
 
-An interior ``=`` rule separates the header rows from the body:
+A cell holds whatever a page does. A blank line starts a new paragraph or list
+item in it:
 
-=====  =====================
-Fruit  Notes
-=====  =====================
-Apple  Crisp, keeps well.
-Pear   Best eaten the day it
-       is picked.
-=====  =====================
+.. rst-example::
 
-The "Pear" row shows a cell continued onto a second line: a line whose
-first column is blank belongs to the row above it.
+   ======  ==========================
+   Season  Work
+   ======  ==========================
+   Spring  Watch the *blossoms*.
+   Autumn  - Pick the apples.
 
-Table Without a Header Row
---------------------------
+           - Then the ``pears``, see
+             :ref:`list-tables`.
+   ======  ==========================
 
-Leave out the interior rule and every row is a body row:
+The last column has no end: text may run past its border.
 
-=======  =======
-verbose  false
-retries  3
-timeout  30s
-=======  =======
+.. rst-example::
 
-Cells as Miniature Documents
-----------------------------
+   ======  =====
+   Fruit   Notes
+   ======  =====
+   Quince  Hard and sour until it is cooked, and then nothing beats it.
+   ======  =====
 
-A cell holds block content, not just a phrase — lists, literal blocks and
-inline markup all work, and a blank line inside a cell separates blocks the
-same way it does anywhere else:
+As in a grid table, a wide East Asian character takes two columns.
 
-=====  ============================
-Row    Contents
-=====  ============================
-1      A cell with *emphasis*, a
-       ``literal``, and a link to
-       :ref:`home`.
-2      - A bullet list inside a
-         cell.
+See also
+--------
 
-       - Its second item.
-=====  ============================
-
-Cells Spanning Columns
-----------------------
-
-A line of ``-`` underneath a row merges the columns it covers, so the row
-above the underline becomes a single wide cell:
-
-=====  =====  ======
-  A      B    A or B
-=====  =====  ======
-False  False  False
-True   False  True
-A span across all three columns
---------------------
-False  True   True
-=====  =====  ======
-
-The Rightmost Column Is Unbounded
----------------------------------
-
-Text in the last column may run past the border — only the columns to its
-left have to stay inside their margins:
-
-=====  ====
-Short  Wide
-=====  ====
-1      This sentence is considerably longer than the border above it.
-2      So is this one.
-=====  ====
-
-Wide Characters
----------------
-
-As in a grid table, a wide East Asian character takes two columns:
-
-====  =======
-Word  Meaning
-====  =======
-漢字  Kanji
-仮名  Kana
-====  =======
+:doc:`table_directive`, to give a simple table a title, a width or a label.
