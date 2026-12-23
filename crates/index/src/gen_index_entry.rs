@@ -3,17 +3,23 @@ use serde::{Deserialize, Serialize};
 /// One entry in the site-wide general index (`genindex.html`), sourced
 /// from a `.. index::` directive or an `:index:` role, or automatically from
 /// a domain object, a glossary term or a registry role.
+///
+/// An index holds thousands of these and every page's render reads them all,
+/// so a field most entries have no value for is written only by those that do.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GenIndexEntry {
     /// The main, alphabetized term (e.g. `"execution"`, `"Greeter.greet (method)"`).
     pub primary: String,
     /// An optional nested sub-term (e.g. `"context"` in `single: execution; context`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub subentry: Option<String>,
     /// The heading `primary` is filed under, instead of its first letter: a
     /// glossary term's index key (`term : key`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub index_key: Option<String>,
     /// Whether this occurrence should be emphasized as the entry's primary
     /// definition (a glossary term, or a leading `!` in a `.. index::` entry).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub main: bool,
     /// The document this entry's anchor lives on.
     pub doc_path: String,
@@ -62,6 +68,49 @@ impl GenIndexRedirect {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn entry(subentry: Option<&str>, index_key: Option<&str>, main: bool) -> GenIndexEntry {
+        GenIndexEntry {
+            primary: "execution".to_string(),
+            subentry: subentry.map(str::to_string),
+            index_key: index_key.map(str::to_string),
+            main,
+            doc_path: "guide.rst".to_string(),
+            anchor: "index-0".to_string(),
+        }
+    }
+
+    #[test]
+    fn test_gen_index_entry_leaves_out_what_most_entries_lack() {
+        // Given
+        let plain = entry(None, None, false);
+
+        // When
+        let json = serde_json::to_string(&plain).unwrap();
+
+        // Then
+        assert_eq!(
+            json,
+            r#"{"primary":"execution","doc_path":"guide.rst","anchor":"index-0"}"#
+        );
+    }
+
+    #[test]
+    fn test_gen_index_entry_serialization_roundtrip() {
+        // Given
+        for original in [
+            entry(None, None, false),
+            entry(Some("context"), None, true),
+            entry(None, Some("E"), true),
+        ] {
+            // When
+            let json = serde_json::to_string(&original).unwrap();
+            let loaded: GenIndexEntry = serde_json::from_str(&json).unwrap();
+
+            // Then
+            assert_eq!(loaded, original);
+        }
+    }
 
     fn redirect(kind: GenIndexRedirectKind) -> GenIndexRedirect {
         GenIndexRedirect {

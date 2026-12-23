@@ -17,20 +17,20 @@ pub struct EntityUpdateRecord {
     pub update: rinx_ast::EntityUpdate,
     /// The scope the body is written in, which its domain-object, `:any:` and
     /// `:option:` references are resolved in.
-    #[serde(default, skip_serializing_if = "is_empty_scope")]
+    #[serde(default, skip_serializing_if = "is_default")]
     pub scope: Scope,
     /// How many of the document's captioned elements
     /// ([`rinx_ast::enumerable_elements`]) are written before the body — what
     /// finds the numbers of those in it among
     /// [`crate::ProjectIndex::element_numbers`].
-    #[serde(default)]
+    #[serde(default, skip_serializing_if = "is_default")]
     pub captions_before: usize,
 }
 
-/// Whether `scope` is the one every document starts in, which most updates
-/// are written in and is left out of the index.
-fn is_empty_scope(scope: &Scope) -> bool {
-    *scope == Scope::default()
+/// Whether `value` is what most updates have, which is left out of the index:
+/// the scope every document starts in, or no caption before the body.
+fn is_default<T: Default + PartialEq>(value: &T) -> bool {
+    *value == T::default()
 }
 
 #[cfg(test)]
@@ -76,6 +76,29 @@ mod tests {
 
         // Then
         assert!(!json.contains("scope"), "{json}");
+    }
+
+    #[test]
+    fn test_a_record_leaves_out_that_no_caption_comes_before_it() {
+        // Given / When
+        let json = serde_json::to_string(&record()).unwrap();
+
+        // Then
+        assert!(!json.contains("captions_before"), "{json}");
+    }
+
+    #[test]
+    fn test_a_record_keeps_how_many_captions_come_before_it() {
+        // Given
+        let mut original = record();
+        original.captions_before = 3;
+
+        // When
+        let json = serde_json::to_string(&original).unwrap();
+        let restored: EntityUpdateRecord = serde_json::from_str(&json).unwrap();
+
+        // Then
+        assert_eq!(original, restored);
     }
 
     #[test]
