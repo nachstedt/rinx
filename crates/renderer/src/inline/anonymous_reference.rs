@@ -42,6 +42,7 @@ pub(super) fn render_inline_anonymous_hyperlink(
     html: &mut String,
     text: &str,
     destination: &LinkDestination,
+    span: Option<Span>,
     document_targets: &DocumentHyperlinkTargets,
     broken_links: &mut Vec<BrokenLink>,
 ) {
@@ -49,7 +50,7 @@ pub(super) fn render_inline_anonymous_hyperlink(
         html,
         text,
         destination,
-        None,
+        span,
         document_targets,
         broken_links,
     );
@@ -106,6 +107,7 @@ mod tests {
             &rinx_index::ProjectIndex::default(),
             &rinx_ast::DocumentAnchors::default(),
         );
+        let span = Span::new(rinx_ast::Position::new(3, 1), rinx_ast::Position::new(3, 9));
         let mut html = String::new();
         let mut broken_links = Vec::new();
 
@@ -114,11 +116,13 @@ mod tests {
             &mut html,
             "the docs",
             &LinkDestination::Name(rinx_ast::TargetName::new("docs")),
+            Some(span),
             &targets,
             &mut broken_links,
         );
 
         // Then
+        assert_eq!(broken_links[0].span, Some(span));
         assert!(matches!(
             broken_links[0].kind,
             BrokenLinkKind::AmbiguousTarget { .. }

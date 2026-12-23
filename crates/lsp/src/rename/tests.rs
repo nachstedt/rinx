@@ -122,6 +122,18 @@ fn test_use_name_place_finds_a_named_reference_s_name() {
         name_in(&named, ".. _docs: `the guide`_"),
         Some("the guide".to_string())
     );
+    assert_eq!(
+        name_in(&named, "`the guide <install_>`__"),
+        Some("install".to_string())
+    );
+    assert_eq!(
+        name_in(&named, ".. __: install_"),
+        Some("install".to_string())
+    );
+    assert_eq!(
+        name_in(&named, "__ `the guide`_"),
+        Some("the guide".to_string())
+    );
     assert_eq!(name_in(&named, "`site <https://example.org>`_"), None);
 }
 
@@ -176,8 +188,9 @@ fn test_use_name_place_finds_an_id_on_a_relation_line_and_an_exact_name() {
 }
 
 #[test]
-fn test_use_name_place_is_none_for_a_toctree_entry() {
+fn test_use_name_place_is_none_for_a_toctree_entry_or_an_anonymous_reference() {
     // When / Then
+    assert_eq!(name_in(&UseForm::Anonymous, "`the guide`__"), None);
     assert_eq!(name_in(&UseForm::TocEntry, "setup"), None);
 }
 

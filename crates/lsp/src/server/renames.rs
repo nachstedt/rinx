@@ -216,16 +216,12 @@ impl ServerState {
                     name: renamed.name().to_string(),
                 });
             };
-            // A reference reaching the definition through an alias writes the
-            // alias's name, which stays: the alias's own line is the use.
-            if let UseForm::Named(written) = &use_site.form
-                && !renamed.is_named_by(written.as_str())
-            {
+            if goes_through_an_alias(&use_site.form, &renamed) {
                 continue;
             }
             let text = text_of(&path)?;
             let place = use_name_place(&use_site.form, &text, use_site.start, use_site.end);
-            // So does a role naming the alias.
+            // A role naming an alias keeps that name too.
             if use_site.form == UseForm::Role
                 && let Some(written) = place.as_ref().map(|place| place.written.as_str())
                 && !renamed.is_named_by(written)
@@ -330,6 +326,17 @@ fn checked(
     }
 }
 
+/// Whether a named or anonymous reference written as `form` reaches `renamed`
+/// through an alias, so that it stays as it is: it writes the alias's name, or
+/// none, and the alias's own line is the use that is rewritten.
+fn goes_through_an_alias(form: &UseForm, renamed: &Renamed) -> bool {
+    match form {
+        UseForm::Named(written) => !renamed.is_named_by(written.as_str()),
+        UseForm::Anonymous => true,
+        UseForm::Role | UseForm::TocEntry | UseForm::RelationId(_) | UseForm::Name => false,
+    }
+}
+
 /// Whether two documents define `renamed`, which therefore leads nowhere.
 fn is_contested(ambiguous: &rinx_index::AmbiguousDefinitions, renamed: &Renamed) -> bool {
     match renamed {
@@ -380,4 +387,22 @@ fn check_free(
         });
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_goes_through_an_alias_tells_a_reference_writing_another_name_or_none() {
+        // Given
+        let install = Renamed::Label(TargetName::new("install"));
+        let named = |name: &str| UseForm::Named(TargetName::new(name));
+
+        // When / Then
+        assert!(goes_through_an_alias(&named("docs"), &install));
+        assert!(goes_through_an_alias(&UseForm::Anonymous, &install));
+        assert!(!goes_through_an_alias(&named("Install"), &install));
+        assert!(!goes_through_an_alias(&UseForm::Role, &install));
+    }
 }

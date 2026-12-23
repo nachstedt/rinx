@@ -277,6 +277,48 @@ fn test_rename_rewrites_targets_after_several_spaces() {
 }
 
 #[test]
+fn test_rename_rewrites_the_alias_of_an_anonymous_target() {
+    // Given — both forms, bare
+    let text = ".. _install:\n\nSee `one`__ and two__.\n\n.. __: install_\n\n__ install_\n";
+    let (workspace, mut state) = server_over("rename_anonymous", &[], text);
+
+    // When — on the label's name
+    let after = renamed(&workspace, &mut state, 0, 6, "setup guide");
+
+    // Then — the references write no name to change
+    assert_eq!(
+        after,
+        texts(&[(
+            "notes.rst",
+            ".. _setup guide:\n\nSee `one`__ and two__.\n\n\
+             .. __: `setup guide`_\n\n__ `setup guide`_\n"
+        )])
+    );
+}
+
+#[test]
+fn test_rename_rewrites_quoted_wrapped_and_embedded_anonymous_aliases() {
+    // Given — destinations in backquotes, wrapped inside or before the name,
+    // and an anonymous reference embedding its own
+    let text = ".. _a long name:\n\nSee `one`__, `two`__, `three`__ and `four <a long\nname_>`__.\n\n\
+                .. __: `A long name`_\n\n..  __: `a long\n   name`_\n\n__\n   `a long name`_\n";
+    let (workspace, mut state) = server_over("rename_anonymous_wrapped", &[], text);
+
+    // When — on the label's name
+    let after = renamed(&workspace, &mut state, 0, 6, "install");
+
+    // Then
+    assert_eq!(
+        after,
+        texts(&[(
+            "notes.rst",
+            ".. _install:\n\nSee `one`__, `two`__, `three`__ and `four <install_>`__.\n\n\
+             .. __: `install`_\n\n..  __: `install`_\n\n__\n   `install`_\n"
+        )])
+    );
+}
+
+#[test]
 fn test_rename_of_an_equation_rewrites_its_label_and_its_references() {
     // Given
     let text = ".. math::\n   :label: euler\n\n   e^{i\\pi} = -1\n\nBy :eq:`euler`.\n";

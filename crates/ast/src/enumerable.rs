@@ -329,7 +329,10 @@ mod tests {
         // Given
         let nodes = vec![
             target("first"),
-            Node::AnonymousTarget { destination: None },
+            Node::AnonymousTarget {
+                destination: None,
+                block: None,
+            },
             target("near"),
             Node::Transition { block: None },
         ];

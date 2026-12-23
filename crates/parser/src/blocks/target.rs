@@ -47,6 +47,7 @@ pub(super) fn try_parse_target(
             consumed,
             Node::AnonymousTarget {
                 destination: read_destination(&text[start..]),
+                block: None,
             },
         ));
     }
@@ -224,17 +225,18 @@ fn is_blank_or_end(rest: &str) -> bool {
     rest.chars().next().is_none_or(char::is_whitespace)
 }
 
-/// Where the destination of the named target `text` opens with begins, as a
-/// character index into it: just past the colon ending the target's name.
-/// `None` when `text` holds no named target.
+/// Where the destination of the target `text` opens with begins, as a
+/// character index into it: just past the colon ending the target's name, or
+/// past an anonymous target's marker. `None` when `text` opens with no target.
 ///
 /// `text` is the target as its file holds it, every line it wraps over
 /// included. The same split the parser reads a target with, so an editor
 /// rewriting an alias target's destination rewrites what the parser read.
 #[must_use]
 pub fn target_destination_start(text: &str) -> Option<usize> {
-    let parts = split_named_target(text)?;
-    Some(text[..parts.destination].chars().count())
+    let start = anonymous_destination_start(text)
+        .or_else(|| Some(split_named_target(text)?.destination))?;
+    Some(text[..start].chars().count())
 }
 
 #[cfg(test)]
@@ -716,6 +718,15 @@ mod tests {
             Some(11)
         );
         assert_eq!(super::target_destination_start(".. _foo"), None);
+    }
+
+    #[test]
+    fn test_target_destination_start_is_past_an_anonymous_targets_marker() {
+        // When / Then — the text after it, blanks included, is the destination
+        assert_eq!(super::target_destination_start("..  __: other_"), Some(7));
+        assert_eq!(super::target_destination_start("__ other_"), Some(2));
+        assert_eq!(super::target_destination_start("__\n   other_"), Some(2));
+        assert_eq!(super::target_destination_start("other__"), None);
     }
 
     // --- target_block ---

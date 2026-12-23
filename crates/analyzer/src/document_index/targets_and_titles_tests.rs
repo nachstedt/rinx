@@ -910,7 +910,10 @@ fn test_analyze_records_a_title_across_an_internal_anonymous_target() {
         "guide.rst".to_string(),
         vec![
             label("install"),
-            Node::AnonymousTarget { destination: None },
+            Node::AnonymousTarget {
+                destination: None,
+                block: None,
+            },
             heading("Installing"),
         ],
     );

@@ -117,6 +117,8 @@ pub enum InlineNode {
     AnonymousHyperlink {
         text: String,
         target: LinkDestination,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        span: Option<Span>,
     },
     Emphasis(String),
     Strong(String),
@@ -506,6 +508,7 @@ impl InlineNode {
             Self::Reference { span, .. }
             | Self::Hyperlink { span, .. }
             | Self::AnonymousReference { span, .. }
+            | Self::AnonymousHyperlink { span, .. }
             | Self::TermReference { span, .. }
             | Self::DomainObjectReference { span, .. }
             | Self::OptionReference { span, .. }
@@ -539,6 +542,7 @@ impl InlineNode {
             Self::Reference { span, .. }
             | Self::Hyperlink { span, .. }
             | Self::AnonymousReference { span, .. }
+            | Self::AnonymousHyperlink { span, .. }
             | Self::TermReference { span, .. }
             | Self::DomainObjectReference { span, .. }
             | Self::OptionReference { span, .. }
@@ -704,6 +708,7 @@ mod tests {
             InlineNode::AnonymousHyperlink {
                 text: "t".to_string(),
                 target: LinkDestination::Uri("u".to_string()),
+                span: None,
             },
             InlineNode::TermReference {
                 display: "d".to_string(),

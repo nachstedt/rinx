@@ -47,9 +47,11 @@ pub(super) fn phrase_reference(phrase: &str, suffix: ReferenceSuffix) -> InlineN
             target: HyperlinkTarget::Reference(TargetName::new(&unescape(phrase))),
             span: None,
         },
-        (ReferenceSuffix::Anonymous, Some((text, target))) => {
-            InlineNode::AnonymousHyperlink { text, target }
-        }
+        (ReferenceSuffix::Anonymous, Some((text, target))) => InlineNode::AnonymousHyperlink {
+            text,
+            target,
+            span: None,
+        },
         (ReferenceSuffix::Anonymous, None) => InlineNode::AnonymousReference {
             text: phrase.to_string(),
             span: None,
@@ -106,6 +108,7 @@ mod tests {
             InlineNode::AnonymousHyperlink {
                 text: "Rust".to_string(),
                 target: uri("https://rust-lang.org"),
+                span: None,
             }
         );
     }

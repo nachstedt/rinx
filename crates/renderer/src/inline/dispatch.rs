@@ -271,11 +271,12 @@ fn render_hyperlink_reference(
                 ctx.broken_links,
             );
         }
-        rinx_ast::InlineNode::AnonymousHyperlink { text, target } => {
+        rinx_ast::InlineNode::AnonymousHyperlink { text, target, span } => {
             render_inline_anonymous_hyperlink(
                 html,
                 text,
                 target,
+                *span,
                 ctx.hyperlink_targets,
                 ctx.broken_links,
             );

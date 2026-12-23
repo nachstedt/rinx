@@ -52,7 +52,7 @@ impl<'a> ChainedTargets<'a> {
                         self.destinations.insert(address(node), destination);
                     }
                 }
-                Node::Target { destination, .. } | Node::AnonymousTarget { destination } => {
+                Node::Target { destination, .. } | Node::AnonymousTarget { destination, .. } => {
                     next = destination.as_ref();
                 }
                 _ if node.hands_targets_on() => {}
@@ -133,7 +133,10 @@ mod tests {
         // Given
         let nodes = [
             label("a"),
-            Node::AnonymousTarget { destination: None },
+            Node::AnonymousTarget {
+                destination: None,
+                block: None,
+            },
             label("b"),
             external("https://one.example"),
             external("https://two.example"),
@@ -172,6 +175,7 @@ mod tests {
             label("a"),
             Node::AnonymousTarget {
                 destination: Some(LinkDestination::Name(TargetName::new("install"))),
+                block: None,
             },
         ];
 

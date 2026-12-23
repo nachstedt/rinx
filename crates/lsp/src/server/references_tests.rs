@@ -448,3 +448,47 @@ fn test_references_of_a_label_include_roles_and_names_chained_to_it() {
         ])
     );
 }
+
+/// A label, and every way an anonymous alias leads to it: two anonymous
+/// references, an embedded one, and a target in each form, one backquoted
+/// and one wrapped.
+const ANONYMOUS: &str = ".. _the guide:\n\nSee `one`__, two__ and `three <the guide_>`__.\n\n\
+                         .. __: `the guide`_\n\n.. note::\n\n   __ `the\n      guide`_\n";
+
+#[test]
+fn test_references_of_a_label_include_its_page_s_anonymous_aliases() {
+    // Given
+    let (workspace, mut state) = server_over("references_anonymous", &[], ANONYMOUS);
+
+    // When — on the label's line
+    let found = references_at(&mut state, workspace.uri("notes.rst"), 0, 6, false);
+
+    // Then — each reference, then each target's lines
+    let notes = workspace.uri("notes.rst");
+    let wrapped = Range::new(Position::new(8, 3), Position::new(9, 13));
+    assert_eq!(
+        found,
+        Some(vec![
+            Location::new(notes.clone(), on_line(2, 4, 11)),
+            Location::new(notes.clone(), on_line(2, 13, 18)),
+            Location::new(notes.clone(), on_line(2, 23, 45)),
+            Location::new(notes.clone(), on_line(4, 0, 19)),
+            Location::new(notes, wrapped),
+        ])
+    );
+}
+
+#[test]
+fn test_references_of_a_label_leave_anonymous_references_leading_elsewhere() {
+    // Given — one to a URL, one to the place `.. __:` marks, one to a page's
+    // other label
+    let text = ".. _install:\n\nSee `one`__, `two`__ and `three`__.\n\n\
+                __ https://a.example\n\n.. __:\n\nText.\n\n.. _other:\n\nText.\n\n__ other_\n";
+    let (workspace, mut state) = server_over("references_anonymous_elsewhere", &[], text);
+
+    // When — on the label's line
+    let found = references_at(&mut state, workspace.uri("notes.rst"), 0, 6, false);
+
+    // Then
+    assert_eq!(found, Some(Vec::new()));
+}

@@ -164,6 +164,10 @@ incompatible ways.
   `.. code-block::` line rather than its first line of code: go to
   definition lands there, find references lists it as the declaration, and
   finding references from that line works, as for every named directive.
+- Find references lists, and a rename rewrites, a label's name in an anonymous
+  target (`.. __: name_`, `__ name_`) and in an anonymous reference embedding it
+  (`` `text <name_>`__ ``). A rename left the old name there, breaking the link.
+  A broken embedded one is now reported at its line, where `.. noqa:` reaches it.
 - Completing the `:align:` of a figure, a block-level image or a chart no
   longer offers `top`, `middle` and `bottom`, which only an image inside a
   substitution definition takes; there completion offers all six, and no
