@@ -1,12 +1,11 @@
 //! The enumerated-list item loop: recognizing each item, collecting its
 //! body, and deciding when the list ends.
 
-use crate::blocks::{parse_blocks, written_extent};
+use crate::blocks::indented_block::{IndentedBlock, report_missing_blank_line};
+use crate::blocks::written_extent;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::headings::Adornment;
-use crate::indent::indent_width;
-use crate::indent::strip_indent;
 use rinx_ast::{
     Diagnostic, DiagnosticCode, Enumerator, EnumeratorFormat, EnumeratorSequence, ListItem, Node,
 };
@@ -56,10 +55,6 @@ pub(crate) fn try_parse_enumerated_list(
     let mut items: Vec<ListItem> = Vec::new();
     let mut state: Option<ListState> = None;
     let mut i = start_i;
-    // docutils' `blank_finish`: whether the *last item consumed* ended at a
-    // blank line or at end of input. A list interrupted by an unindented line
-    // instead is what earns the unindent warning.
-    let mut blank_finish = true;
 
     while i < lines.len() {
         let line = lines[i].trim_end();
@@ -88,24 +83,15 @@ pub(crate) fn try_parse_enumerated_list(
             break;
         }
 
-        let body_indent = candidate
-            .body_indent
-            .unwrap_or_else(|| following_body_indent(lines, i, candidate.item_indent));
-
-        // Where this item's body begins, recorded before `i` advances: the
-        // body is dedented by `body_indent`, so mapping a position inside it
-        // back to the document needs both offsets.
-        let item_start = i;
-        let (consumed, body_lines, item_blank_finish) =
-            collect_item_body(lines, i, candidate, body_indent);
-        i += consumed;
-        blank_finish = item_blank_finish;
-
-        let body_refs: Vec<&str> = body_lines.iter().map(String::as_str).collect();
-        let item_ctx = ctx.nested(item_start, body_indent).without_section_titles();
-        let nodes = parse_blocks(&body_refs, adornment_order, diagnostics, &item_ctx);
-        let block = ctx.record_block_lines(written_extent(lines, item_start, consumed, ctx));
-        items.push(ListItem { nodes, block });
+        let body = match candidate.body_indent {
+            Some(column) => IndentedBlock::aligned_with(lines, i, column),
+            None => IndentedBlock::after_marker(lines, i, candidate.item_indent, None),
+        };
+        items.push(ListItem {
+            nodes: body.parse(adornment_order, diagnostics, ctx),
+            block: ctx.record_block_lines(written_extent(lines, i, body.end - i, ctx)),
+        });
+        i = body.end;
 
         state = Some(match state {
             None => ListState {
@@ -137,14 +123,14 @@ pub(crate) fn try_parse_enumerated_list(
             ctx.line_span(start_i, lines[start_i]),
         ));
     }
-    if !blank_finish {
-        diagnostics.push(Diagnostic::at(
-            DiagnosticCode::ListEnumeratedNoBlankLine,
-            "Enumerated list ends without a blank line; unexpected unindent.",
-            // The last line the list consumed: the unindent is what follows it.
-            ctx.line_span(i - 1, lines[i - 1]),
-        ));
-    }
+    report_missing_blank_line(
+        DiagnosticCode::ListEnumeratedNoBlankLine,
+        "Enumerated list",
+        lines,
+        i,
+        diagnostics,
+        ctx,
+    );
 
     Some((
         i - start_i,
@@ -155,141 +141,9 @@ pub(crate) fn try_parse_enumerated_list(
     ))
 }
 
-/// The body indent for an item whose marker is alone on its line.
-///
-/// docutils reads it from the first following indented line rather than
-/// assuming a fixed offset, so `1.` followed by a body indented four columns
-/// works. Falls back to one column past the marker when nothing follows.
-fn following_body_indent(lines: &[&str], i: usize, item_indent: usize) -> usize {
-    lines
-        .iter()
-        .skip(i + 1)
-        .find(|l| !l.trim().is_empty())
-        .map(|l| indent_width(l))
-        .filter(|indent| *indent > item_indent)
-        .unwrap_or(item_indent + 1)
-}
-
-/// Collects one item's body lines, dedented to `body_indent`.
-///
-/// Blank lines are kept so a multi-paragraph item splits correctly, then
-/// trimmed off the end — the same shape as [`crate::blocks::bullet_list`]'s loop.
-///
-/// The third return value is docutils' `blank_finish`: whether the body was
-/// terminated by a blank line or by the end of input, rather than by a line
-/// dedented back out of the item.
-fn collect_item_body(
-    lines: &[&str],
-    start_i: usize,
-    candidate: EnumeratorMatch,
-    body_indent: usize,
-) -> (usize, Vec<String>, bool) {
-    let first_line = lines[start_i].trim_end();
-    let mut body_lines = vec![if candidate.body_indent.is_some() {
-        strip_indent(first_line, body_indent).to_string()
-    } else {
-        String::new()
-    }];
-
-    let mut i = start_i + 1;
-    let mut blank_finish = false;
-    while i < lines.len() {
-        let next_line = lines[i].trim_end();
-        if next_line.trim().is_empty() {
-            body_lines.push(String::new());
-            blank_finish = true;
-            i += 1;
-            continue;
-        }
-        if indent_width(next_line) < body_indent {
-            break;
-        }
-        body_lines.push(strip_indent(next_line, body_indent).to_string());
-        blank_finish = false;
-        i += 1;
-    }
-    // Running out of input ends the item as cleanly as a blank line does.
-    if i >= lines.len() {
-        blank_finish = true;
-    }
-
-    while body_lines.last().is_some_and(String::is_empty) {
-        body_lines.pop();
-    }
-    (i - start_i, body_lines, blank_finish)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn test_following_body_indent_reads_the_next_indented_line() {
-        // Given a bare marker followed by an indented body
-        let lines = ["1.", "     body", "2. next"];
-
-        // When deriving the body indent
-        let indent = following_body_indent(&lines, 0, 0);
-
-        // Then it comes from the body line rather than a fixed marker offset
-        assert_eq!(indent, 5);
-    }
-
-    #[test]
-    fn test_following_body_indent_falls_back_when_nothing_is_indented() {
-        // Given a bare marker with no indented line after it
-        let lines = ["1.", "not indented"];
-
-        // When deriving the body indent
-        let indent = following_body_indent(&lines, 0, 0);
-
-        // Then it falls back to just past the item indent, so the unindented
-        // line is not swallowed
-        assert_eq!(indent, 1);
-    }
-
-    #[test]
-    fn test_collect_item_body_reports_a_blank_terminated_body_as_finished() {
-        // Given an item body ended by a blank line
-        let lines = ["1. a", "", "Paragraph."];
-        let candidate = detect_enumerator(lines[0], None).expect("should detect");
-
-        // When collecting the body
-        let (consumed, body, blank_finish) = collect_item_body(&lines, 0, candidate, 3);
-
-        // Then the blank line is consumed, trimmed, and reported as a clean end
-        assert_eq!(consumed, 2);
-        assert_eq!(body, vec!["a"]);
-        assert!(blank_finish);
-    }
-
-    #[test]
-    fn test_collect_item_body_reports_a_dedented_body_as_unfinished() {
-        // Given an item body cut short by an unindented line
-        let lines = ["1. a", "Paragraph."];
-        let candidate = detect_enumerator(lines[0], None).expect("should detect");
-
-        // When collecting the body
-        let (consumed, body, blank_finish) = collect_item_body(&lines, 0, candidate, 3);
-
-        // Then the dedent is reported so the caller can warn
-        assert_eq!(consumed, 1);
-        assert_eq!(body, vec!["a"]);
-        assert!(!blank_finish);
-    }
-
-    #[test]
-    fn test_collect_item_body_treats_end_of_input_as_a_clean_end() {
-        // Given an item that runs to the end of the input
-        let lines = ["1. a"];
-        let candidate = detect_enumerator(lines[0], None).expect("should detect");
-
-        // When collecting the body
-        let (_, _, blank_finish) = collect_item_body(&lines, 0, candidate, 3);
-
-        // Then it counts as finished, so no unindent warning is emitted
-        assert!(blank_finish);
-    }
 
     #[test]
     fn test_list_state_accepts_only_a_consecutive_enumerator() {

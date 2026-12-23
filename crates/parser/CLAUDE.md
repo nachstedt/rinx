@@ -5,6 +5,7 @@
 ## Positions
 
 - **Any code that dedents or re-slices lines before calling `parse_blocks` must rebase with `ctx.nested(line_offset, column_offset)`**, or every position inside that block is wrong by the amount trimmed. That is why helpers that trim return how much they trimmed.
+- A construct's indented body is read through `blocks/indented_block.rs` (docutils' `get_indented` family), which dedents by the least indented line, never by the first, and rebases the context.
 - Content with no source line (generated rows, imported needs) parses under `ctx.synthetic()` and reports positionless.
 - Tabs are expanded (8 columns, or an include's `:tab-width:`) before a line is read, so parsers measure expanded columns and never see a tab, except in `rst_prolog`/`rst_epilog`. `ParseCtx::position` tells a column back in the file's characters: never compute a file column by adding to a `Span`'s. Editor code reading raw lines measures indentation with `indent_columns`.
 - A Jinja-rendered source (`jinja = True`) moves lines and columns, so `ParseCtx::position` resolves every position through the `TemplateMap` last; it is not an offset and does not compose.

@@ -398,6 +398,12 @@ list.option-no-blank-line
 An option list ended by a less-indented line directly after it, with no blank
 line in between, such as ``-a  Description`` directly over a paragraph.
 
+list.definition-no-blank-line
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A definition list ended by a line directly after it that is no further term,
+with no blank line in between, such as a paragraph directly below a definition.
+
 literal-block
 -------------
 

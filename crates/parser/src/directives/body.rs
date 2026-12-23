@@ -106,20 +106,6 @@ pub(crate) fn collect_directive_body<'a>(
     }
 }
 
-/// The indentation every directive-body parser strips before parsing, so a
-/// `ParseCtx` can be shifted by the same amount.
-///
-/// Mirrors [`crate::indent::unindent_body_lines`]'s rule exactly — the first
-/// non-blank line's indent — because that is the function whose effect this
-/// compensates for. Without it every position inside a directive body would
-/// be short by the body's indent.
-pub(in crate::directives) fn body_indent(body_lines: &[&str]) -> usize {
-    body_lines
-        .iter()
-        .find(|line| !line.trim().is_empty())
-        .map_or(0, |line| indent_width(line))
-}
-
 /// Text written on a directive's marker line, after its `::`, and the column
 /// it starts at.
 ///
@@ -440,12 +426,5 @@ mod tests {
         // Then
         assert_eq!(word, "3.1");
         assert_eq!(rest.text, "");
-    }
-
-    #[test]
-    fn test_body_indent_is_the_first_non_blank_lines_indent() {
-        // Given / When / Then
-        assert_eq!(body_indent(&["", "    x", "  y"]), 4);
-        assert_eq!(body_indent(&[]), 0);
     }
 }

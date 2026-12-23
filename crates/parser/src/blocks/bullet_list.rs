@@ -1,40 +1,27 @@
-use crate::blocks::{parse_blocks, written_extent};
+use crate::blocks::written_extent;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::headings::Adornment;
-use crate::indent::strip_indent;
+use crate::indent::{indent_width, strip_indent};
 use rinx_ast::{Diagnostic, DiagnosticCode, Node};
 
-pub(super) fn detect_bullet_item(line: &str) -> Option<(char, usize, usize)> {
-    let mut chars = line.chars();
-    let mut indent = 0;
-    while let Some(c) = chars.next() {
-        if c.is_whitespace() {
-            indent += 1;
-        } else {
-            let bullet = c;
-            if matches!(bullet, '*' | '+' | '-' | '•' | '‣' | '⁃') {
-                if let Some(next_c) = chars.next() {
-                    if next_c.is_whitespace() {
-                        let mut body_indent = indent + 1 + 1;
-                        for ws_c in chars.by_ref() {
-                            if ws_c.is_whitespace() {
-                                body_indent += 1;
-                            } else {
-                                break;
-                            }
-                        }
-                        return Some((bullet, indent, body_indent));
-                    }
-                } else {
-                    // bullet is the last character on the line
-                    return Some((bullet, indent, indent + 2)); // Default +2 body indent
-                }
-            }
-            break;
-        }
+use super::indented_block::{IndentedBlock, report_missing_blank_line};
+
+/// Detects whether `line` opens a bullet-list item, returning the bullet, the
+/// item's indent, and the column its text starts at — `None` when the bullet
+/// stands alone on its line.
+pub(super) fn detect_bullet_item(line: &str) -> Option<(char, usize, Option<usize>)> {
+    let item_indent = indent_width(line);
+    let mut rest = strip_indent(line, item_indent).chars();
+    let bullet = rest
+        .next()
+        .filter(|c| matches!(c, '*' | '+' | '-' | '•' | '‣' | '⁃'))?;
+    let after_bullet = rest.as_str();
+    if after_bullet.trim().is_empty() {
+        return Some((bullet, item_indent, None));
     }
-    None
+    let gap = indent_width(after_bullet);
+    (gap > 0).then_some((bullet, item_indent, Some(item_indent + 1 + gap)))
 }
 
 pub(super) fn try_parse_bullet_list(
@@ -59,7 +46,7 @@ pub(super) fn try_parse_bullet_list(
             break;
         }
 
-        if let Some((bullet, item_indent, body_indent)) = detect_bullet_item(line) {
+        if let Some((bullet, item_indent, text_column)) = detect_bullet_item(line) {
             match current_bullet {
                 None => {
                     current_bullet = Some(bullet);
@@ -84,57 +71,15 @@ pub(super) fn try_parse_bullet_list(
                 }
             }
 
-            // Where this item's body begins in the document. Recorded before
-            // `i` advances past it, since every body line is dedented by
-            // `body_indent` and so needs both offsets to map back.
-            let item_start = i;
-            let mut body_lines = Vec::new();
-            let first_line_body = if line.len() > body_indent {
-                strip_indent(line, body_indent)
-            } else {
-                ""
+            let body = match text_column {
+                Some(column) => IndentedBlock::aligned_with(lines, i, column),
+                None => IndentedBlock::after_marker(lines, i, item_indent, None),
             };
-
-            body_lines.push(first_line_body.to_string());
-
-            i += 1;
-
-            while i < lines.len() {
-                let next_line = lines[i].trim_end();
-                if next_line.trim().is_empty() {
-                    body_lines.push(String::new());
-                    i += 1;
-                    continue;
-                }
-
-                let next_line_indent = next_line.chars().take_while(|c| c.is_whitespace()).count();
-
-                if next_line_indent >= body_indent {
-                    body_lines.push(strip_indent(next_line, body_indent).to_string());
-                    i += 1;
-                } else {
-                    break;
-                }
-            }
-
-            // Remove trailing empty lines to keep block clean
-            while body_lines.last().is_some_and(String::is_empty) {
-                body_lines.pop();
-            }
-
-            let body_refs: Vec<&str> = body_lines.iter().map(String::as_str).collect();
-            let item_ctx = ctx.nested(item_start, body_indent).without_section_titles();
-            let body_nodes = parse_blocks(&body_refs, adornment_order, diagnostics, &item_ctx);
-
             items.push(rinx_ast::ListItem {
-                nodes: body_nodes,
-                block: ctx.record_block_lines(written_extent(
-                    lines,
-                    item_start,
-                    i - item_start,
-                    ctx,
-                )),
+                nodes: body.parse(adornment_order, diagnostics, ctx),
+                block: ctx.record_block_lines(written_extent(lines, i, body.end - i, ctx)),
             });
+            i = body.end;
         } else {
             break;
         }
@@ -143,14 +88,15 @@ pub(super) fn try_parse_bullet_list(
     if items.is_empty() {
         return None;
     }
-    let ended_on_text = i < lines.len() && !lines[i - 1].trim().is_empty();
-    if ended_on_text && !ended_by_bullet_change {
-        diagnostics.push(Diagnostic::at(
+    if !ended_by_bullet_change {
+        report_missing_blank_line(
             DiagnosticCode::ListBulletNoBlankLine,
-            "Bullet list ends without a blank line; unexpected unindent.",
-            // The last line the list consumed: the unindent is what follows it.
-            ctx.line_span(i - 1, lines[i - 1]),
-        ));
+            "Bullet list",
+            lines,
+            i,
+            diagnostics,
+            ctx,
+        );
     }
     Some((
         i - start_i,

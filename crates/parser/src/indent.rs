@@ -37,54 +37,38 @@ pub(crate) fn strip_indent(s: &str, indent_chars: usize) -> &str {
     }
 }
 
-/// Strips the common leading indentation off a directive's body lines, taking
-/// the indent from the first non-blank line. Returns an empty vec if the body
-/// has no non-blank line.
-///
-/// The line-wise counterpart to [`strip_common_indent`], which returns one
-/// joined string instead: this is what directive body parsers want, since they
-/// hand the result back to the block parser as lines.
-pub(crate) fn unindent_body_lines(body_lines: &[&str]) -> Vec<String> {
-    let Some(first) = body_lines.iter().find(|l| !l.trim().is_empty()) else {
-        return Vec::new();
-    };
-    let indent = indent_width(first);
+/// The indentation every non-blank line of `lines` shares: the least any of
+/// them has, or `0` when all are blank. docutils strips exactly this off a
+/// block whose indentation it does not know, whichever line has it.
+pub(crate) fn common_indent(lines: &[&str]) -> usize {
+    lines
+        .iter()
+        .filter(|line| !line.trim().is_empty())
+        .map(|line| indent_width(line))
+        .min()
+        .unwrap_or(0)
+}
+
+/// Strips the indentation `body_lines` share off each of them, preserving the
+/// relative indentation within the block (so nested Python source, for
+/// instance, survives intact). A blank line becomes empty.
+pub(crate) fn unindent_body_lines<'a>(body_lines: &[&'a str]) -> Vec<&'a str> {
+    let indent = common_indent(body_lines);
     body_lines
         .iter()
-        .map(|l| {
-            if l.chars().count() >= indent {
-                strip_indent(l, indent).to_string()
+        .map(|line| {
+            if line.trim().is_empty() {
+                ""
             } else {
-                l.trim().to_string()
+                strip_indent(line, indent)
             }
         })
         .collect()
 }
 
-/// Removes the deepest indentation shared by every non-blank line, preserving
-/// relative indentation within the block (so nested Python source, for
-/// instance, survives intact). Blank lines are normalized to empty strings
-/// rather than being left as runs of stray spaces, and never contribute to
-/// the computed minimum.
+/// [`unindent_body_lines`], joined into one string.
 pub(crate) fn strip_common_indent(body_lines: &[&str]) -> String {
-    let min_indent = body_lines
-        .iter()
-        .filter(|l| !l.trim().is_empty())
-        .map(|l| l.chars().take_while(|c| c.is_whitespace()).count())
-        .min()
-        .unwrap_or(0);
-
-    body_lines
-        .iter()
-        .map(|l| {
-            if l.trim().is_empty() {
-                String::new()
-            } else {
-                l.chars().skip(min_indent).collect()
-            }
-        })
-        .collect::<Vec<_>>()
-        .join("\n")
+    unindent_body_lines(body_lines).join("\n")
 }
 
 #[cfg(test)]
@@ -220,43 +204,32 @@ mod tests {
     }
 
     #[test]
-    fn test_unindent_body_lines_trims_a_line_shorter_than_the_indent() {
-        // Given a body whose first line sets a 4-char indent but a later line
-        // has fewer characters in total than that
-        let body_lines = ["    First line.", "  "];
-
-        // When unindenting the body
-        let result = unindent_body_lines(&body_lines);
-
-        // Then the short line is fully trimmed instead of indent-stripped
-        assert_eq!(result, vec!["First line.", ""]);
+    fn test_unindent_body_lines_empties_blank_lines() {
+        // Given / When / Then
+        assert_eq!(
+            unindent_body_lines(&["    First line.", "  ", "      "]),
+            ["First line.", "", ""]
+        );
     }
 
     #[test]
-    fn test_unindent_body_lines_returns_empty_vec_when_no_non_blank_line() {
-        // Given a body containing only blank lines
-        let body_lines = ["", "   ", ""];
+    fn test_unindent_body_lines_keeps_the_text_of_a_line_left_of_the_first() {
+        // Given — a multi-byte character where the first line's indentation
+        // would reach into the second line's text
+        let body_lines = ["   Deeper.", "  éfoo"];
 
-        // When unindenting the body
+        // When
         let result = unindent_body_lines(&body_lines);
 
-        // Then no lines are returned
-        assert!(result.is_empty());
+        // Then
+        assert_eq!(result, [" Deeper.", "éfoo"]);
     }
 
     #[test]
-    fn test_unindent_body_lines_does_not_panic_on_multi_byte_char_within_the_indent() {
-        // Given a first line with a 3-char indent and a second line long
-        // enough to be indent-stripped whose 3rd character is a multi-byte
-        // character straddling the byte offset the old byte-index slicing
-        // (using a char count as a byte index) would have panicked on
-        let body_lines = ["   First line normal indent.", "  éfoo"];
-
-        // When unindenting the body
-        let result = unindent_body_lines(&body_lines);
-
-        // Then it does not panic, and strips the first 3 characters same as
-        // any other line long enough to reach the common indent
-        assert_eq!(result, vec!["First line normal indent.", "foo"]);
+    fn test_common_indent_is_the_least_of_the_non_blank_lines() {
+        // Given / When / Then
+        assert_eq!(common_indent(&["", "    x", " ", "  y"]), 2);
+        assert_eq!(common_indent(&[" "]), 0);
+        assert_eq!(common_indent(&[]), 0);
     }
 }

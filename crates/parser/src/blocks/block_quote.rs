@@ -11,9 +11,11 @@ use crate::blocks::parse_blocks;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::headings::Adornment;
-use crate::indent::{indent_width, strip_indent, unindent_body_lines};
+use crate::indent::{indent_width, strip_indent};
 use crate::inline::{SourceMap, parse_inline_text_mapped};
-use rinx_ast::{Diagnostic, DiagnosticCode, InlineNode, Node};
+use rinx_ast::{DiagnosticCode, InlineNode, Node};
+
+use super::indented_block::{IndentedBlock, report_missing_blank_line};
 
 /// Where an attribution paragraph sits within one indented run, and how much
 /// of each of its lines is markup rather than display text.
@@ -41,73 +43,26 @@ pub(super) fn try_parse_block_quote(
     diagnostics: &mut Diagnostics,
     ctx: &ParseCtx<'_>,
 ) -> Option<(usize, Vec<Node>)> {
-    let (reference, consumed, dedented, blank_finish) = collect_indented_block(lines, i)?;
-
-    if !blank_finish {
-        let last = i + consumed - 1;
-        diagnostics.push(Diagnostic::at(
-            DiagnosticCode::BlockQuoteUnindentNoBlankLine,
-            "Block quote ends without a blank line; unexpected unindent.",
-            ctx.line_span(last, lines[last]),
-        ));
-    }
-
-    let block_ctx = ctx.nested(i, reference).without_section_titles();
-    let dedented_refs: Vec<&str> = dedented.iter().map(String::as_str).collect();
-    let nodes = split_into_block_quotes(&dedented_refs, adornment_order, diagnostics, &block_ctx);
-    Some((consumed, nodes))
-}
-
-/// Collects the run of lines starting at `lines[start_i]` that make up one
-/// indented block: the trigger line's own indentation is the *reference*
-/// indent, and every following blank line or line indented at least that
-/// much extends the run.
-///
-/// Returns `None` when `lines[start_i]` has no indentation to speak of.
-/// Otherwise returns the reference indent, the number of source lines
-/// consumed (including trailing blank lines), the dedented content, and
-/// whether the run ended on a blank line/end of input rather than an abrupt
-/// dedent (docutils' `blank_finish`).
-fn collect_indented_block(
-    lines: &[&str],
-    start_i: usize,
-) -> Option<(usize, usize, Vec<String>, bool)> {
-    let first = lines[start_i].trim_end();
-    let reference = indent_width(first);
-    if reference == 0 {
+    if indent_width(lines[i].trim_end()) == 0 {
         return None;
     }
+    let block = IndentedBlock::starting_at(lines, i, 0);
+    report_missing_blank_line(
+        DiagnosticCode::BlockQuoteUnindentNoBlankLine,
+        "Block quote",
+        lines,
+        block.end,
+        diagnostics,
+        ctx,
+    );
 
-    let mut raw_lines = vec![first];
-    let mut i = start_i + 1;
-    let mut blank_finish = false;
-    while i < lines.len() {
-        let next_line = lines[i].trim_end();
-        if next_line.trim().is_empty() {
-            raw_lines.push("");
-            blank_finish = true;
-            i += 1;
-            continue;
-        }
-        if indent_width(next_line) < reference {
-            break;
-        }
-        raw_lines.push(next_line);
-        blank_finish = false;
-        i += 1;
-    }
-    // Running out of input ends the block as cleanly as a blank line does.
-    if i >= lines.len() {
-        blank_finish = true;
-    }
-
-    while raw_lines.last().is_some_and(|l| l.trim().is_empty()) {
-        raw_lines.pop();
-    }
-
-    let consumed = i - start_i;
-    let content = unindent_body_lines(&raw_lines);
-    Some((reference, consumed, content, blank_finish))
+    let nodes = split_into_block_quotes(
+        &block.lines,
+        adornment_order,
+        diagnostics,
+        &block.context(ctx),
+    );
+    Some((block.end - i, nodes))
 }
 
 /// Splits one collected, already-dedented indented run into one or more
@@ -581,28 +536,6 @@ mod tests {
 
         // Then
         assert!(diagnostics.is_empty());
-    }
-
-    #[test]
-    fn test_collect_indented_block_declines_zero_indent() {
-        // Given / When / Then
-        assert!(collect_indented_block(&["no indent"], 0).is_none());
-    }
-
-    #[test]
-    fn test_collect_indented_block_stops_at_a_less_indented_line() {
-        // Given
-        let lines = ["    one", "    two", "back"];
-
-        // When
-        let (reference, consumed, content, blank_finish) =
-            collect_indented_block(&lines, 0).expect("expected an indented block");
-
-        // Then
-        assert_eq!(reference, 4);
-        assert_eq!(consumed, 2);
-        assert_eq!(content, vec!["one".to_string(), "two".to_string()]);
-        assert!(!blank_finish);
     }
 
     #[test]

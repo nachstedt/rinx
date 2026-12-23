@@ -35,8 +35,8 @@ pub(super) fn paragraph_before_literal_marker(text: &str) -> Option<&str> {
 /// Collects the literal block body following a `::`, starting at `start_index`.
 ///
 /// - Skips every blank line before the body, as docutils' `get_indented` does.
-/// - An indented body runs until indentation drops below its first line's,
-///   and keeps its relative indentation once the common indent is stripped.
+/// - An indented body runs until a line that is not indented, and keeps its
+///   relative indentation once the common indent is stripped.
 /// - An unindented body is a quoted literal block when its first line starts
 ///   with a [quote character](is_quote_character); see
 ///   [`collect_quoted_body`].
@@ -60,40 +60,39 @@ pub(super) fn collect_literal_block_body(
     let Some(first_line) = lines.get(first) else {
         return (first - start_index, None);
     };
-    let base_indent = first_line.chars().take_while(|c| c.is_whitespace()).count();
+    let is_indented = first_line.starts_with(char::is_whitespace);
 
-    let end = if base_indent == 0 {
+    let end = if is_indented {
+        indented_body_end(lines, first)
+    } else {
         match collect_quoted_body(lines, first, diagnostics, ctx) {
             Some(end) => end,
             None => return (first - start_index, None),
         }
-    } else {
-        indented_body_end(lines, first, base_indent)
     };
 
     let body_lines = &lines[first..end];
-    let content = if base_indent == 0 {
+    let content = if is_indented {
+        strip_common_indent(body_lines)
+    } else {
         body_lines
             .iter()
             .map(|line| line.trim_end())
             .collect::<Vec<_>>()
             .join("\n")
-    } else {
-        strip_common_indent(body_lines)
     };
     (end - start_index, Some(content))
 }
 
-/// The index past the last non-blank line indented at least `base_indent`
-/// from `first` on; blank lines inside the run belong to it, trailing ones
-/// do not.
-fn indented_body_end(lines: &[&str], first: usize, base_indent: usize) -> usize {
+/// The index past the last indented line from `first` on; blank lines inside
+/// the run belong to it, trailing ones do not.
+fn indented_body_end(lines: &[&str], first: usize) -> usize {
     let mut end = first;
     for (at, line) in lines.iter().enumerate().skip(first) {
         if line.trim().is_empty() {
             continue;
         }
-        if line.chars().take_while(|c| c.is_whitespace()).count() < base_indent {
+        if !line.starts_with(char::is_whitespace) {
             break;
         }
         end = at + 1;
@@ -354,7 +353,7 @@ mod tests {
         let lines = ["    a", "", "      b", "", "c"];
 
         // When / Then
-        assert_eq!(indented_body_end(&lines, 0, 4), 3);
+        assert_eq!(indented_body_end(&lines, 0), 3);
     }
 
     #[test]

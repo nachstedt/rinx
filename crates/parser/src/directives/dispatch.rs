@@ -7,9 +7,9 @@
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
 use crate::headings::Adornment;
-use crate::indent::indent_width;
+use crate::indent::{common_indent, indent_width};
 
-use super::body::{DirectiveBody, MarkerLine, MarkerText, body_indent, collect_directive_body};
+use super::body::{DirectiveBody, MarkerLine, MarkerText, collect_directive_body};
 use super::domains::object_type::{object_spec, resolve_domain_object_type};
 use super::domains::parse_domain_object;
 use super::entity::{EntityDirective, parse_entity};
@@ -152,7 +152,7 @@ fn read_directive(
         // column, taking no section titles — docutils' default for a nested
         // parse.
         let body_ctx = ctx
-            .nested(i + 1 + first_line_offset, body_indent(&body.lines))
+            .nested(i + 1 + first_line_offset, common_indent(&body.lines))
             .without_section_titles();
         vec![parse_vocabulary_directive(
             &VocabularyDirective {

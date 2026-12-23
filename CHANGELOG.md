@@ -11,8 +11,9 @@ incompatible ways.
 
 ### Added
 
-- `list.bullet-no-blank-line` and `list.option-no-blank-line` warn when a
-  bullet or option list ends without a blank line, as docutils does.
+- `list.bullet-no-blank-line`, `list.option-no-blank-line` and
+  `list.definition-no-blank-line` warn when a bullet, option or definition
+  list ends without a blank line, as docutils does.
 - Quoted literal blocks: unindented lines after a `::` that all start with
   the same punctuation character, such as `>`, are a literal block, as in
   docutils.
@@ -53,6 +54,12 @@ incompatible ways.
 
 ### Fixed
 
+- An indented block whose first line is indented further than a later one is
+  read whole, dedented by its least indented line, as in docutils: a literal
+  block, definition, block quote, glossary definition, entity section, or the
+  body below a bullet or enumerator alone on its line. It used to end at the
+  later line, or lose text there. A line-block line continues at any
+  indentation.
 - Directive, role and option names are matched in any letter case, as in
   docutils and Sphinx: `.. Note::`, ``` :PEP:`8` ```, `:Alt:`. So are the values
   `:collapsible: Open` and `:backlinks: None`. An `ignored_roles` entry differing
