@@ -18,9 +18,11 @@ use super::block_quote::try_parse_block_quote;
 use super::bullet_list::try_parse_bullet_list;
 use super::comment::{parse_noqa_comment, try_parse_comment};
 use super::definition_list::try_parse_definition_list;
+use super::docinfo::read_document_metadata;
 use super::doctest_block::try_parse_doctest_block;
 use super::enumerated_list::try_parse_enumerated_list;
 use super::explicit_markup::report_explicit_markup_end;
+use super::indented_block::report_missing_blank_line;
 use super::line_block::try_parse_line_block;
 use super::option_list::try_parse_option_list;
 use super::paragraph::parse_paragraph;
@@ -198,26 +200,53 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     let all_lines: Vec<&str> = input.lines().collect();
     // The document's leading field list is metadata, not content: consuming it
     // here keeps it out of the block parser, where it would otherwise render as
-    // a stray paragraph.
-    let (metadata, metadata_lines) = super::docinfo::split_document_metadata(&all_lines);
-    let lines = &all_lines[metadata_lines..];
-    let document_ctx = ctx.nested(metadata_lines, 0).for_document(path);
+    // stray text.
+    let metadata = read_document_metadata(&all_lines);
+    let document_ctx = ctx.for_document(path);
     // One table per document: Sphinx forgets a `.. role::` when the document
     // ends, and it applies only from its definition onwards, which the
     // sequential block parse below gives for free.
     let document_roles = DocumentRoles::default();
     let syntax = SyntaxRecorder::default();
     let roles_ctx = document_ctx.with_document_roles(&document_roles);
-    let ctx = &roles_ctx.with_syntax_recorder(&syntax);
+    let whole_ctx = roles_ctx.with_syntax_recorder(&syntax);
+    let ctx = &whole_ctx.nested(metadata.end, 0);
 
     let mut adornment_order: Vec<Adornment> = Vec::new();
+
+    let mut nodes = Vec::new();
+    if metadata.end > 0 {
+        report_missing_blank_line(
+            DiagnosticCode::ListFieldNoBlankLine,
+            "Field list",
+            &all_lines,
+            metadata.end,
+            &mut diagnostics,
+            &whole_ctx,
+        );
+    }
+    // Shown as any other field list is while none is supported, and above the
+    // prolog, which Sphinx inserts below the metadata.
+    for field in &metadata.displayed {
+        nodes.extend(parse_blocks(
+            &all_lines[field.clone()],
+            &mut adornment_order,
+            &mut diagnostics,
+            &whole_ctx.nested(field.start, 0),
+        ));
+    }
 
     // `rst_prolog` and `rst_epilog`, each a segment of its own around the
     // document's lines, sharing its adornment order and role table — see
     // `splice`.
-    let mut nodes = parse_spliced(ctx.prolog(), &mut adornment_order, &mut diagnostics, ctx);
+    nodes.extend(parse_spliced(
+        ctx.prolog(),
+        &mut adornment_order,
+        &mut diagnostics,
+        ctx,
+    ));
     nodes.extend(parse_blocks(
-        lines,
+        &all_lines[metadata.end..],
         &mut adornment_order,
         &mut diagnostics,
         ctx,
@@ -250,7 +279,7 @@ fn read_document(path: &str, input: &str, ctx: &ParseCtx<'_>, epilog: Epilog) ->
     let mut doc = Document::new(path.to_string(), nodes);
     doc.diagnostics = entries;
     doc.suppressions = suppressions;
-    doc.metadata = metadata;
+    doc.metadata = metadata.fields;
     doc.source_files = source_files;
     let mut source_map = syntax.into_source_map();
     source_map.include_sites = include_sites;

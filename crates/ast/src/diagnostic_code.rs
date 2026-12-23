@@ -283,6 +283,10 @@ diagnostic_codes! {
     /// term, with no blank line in between, such as a paragraph directly below
     /// a definition.
     ListDefinitionNoBlankLine => "list.definition-no-blank-line",
+    /// A field list ended by an unindented line directly after it that is no
+    /// further field, with no blank line in between, such as `:orphan:`
+    /// directly over a section title.
+    ListFieldNoBlankLine => "list.field-no-blank-line",
 
     // --- Literal blocks ------------------------------------------------------
     /// A paragraph ending in `::` followed by neither an indented nor a quoted

@@ -39,8 +39,8 @@ pub(super) fn detect_definition_term(lines: &[&str], i: usize) -> Option<usize> 
 ///
 /// Field lists are not supported, so consecutive fields with an indented body
 /// are shown as a definition list, which keeps each body apart. It never
-/// shares a list with real terms: docutils ends either kind at the other. Nor
-/// is its end reported, since the field below it may have no body to show.
+/// shares a list with real terms: docutils ends either kind at the other. A
+/// field below it with no body to show is no end of the field list, though.
 pub(super) fn try_parse_definition_list(
     lines: &[&str],
     start_i: usize,
@@ -94,15 +94,13 @@ pub(super) fn try_parse_definition_list(
     if items.is_empty() {
         return None;
     }
-    if !holds_fields {
-        report_missing_blank_line(
-            DiagnosticCode::ListDefinitionNoBlankLine,
-            "Definition list",
-            lines,
-            i,
-            diagnostics,
-            ctx,
-        );
+    if !(holds_fields && lines.get(i).is_some_and(|line| is_field(line))) {
+        let (code, construct) = if holds_fields {
+            (DiagnosticCode::ListFieldNoBlankLine, "Field list")
+        } else {
+            (DiagnosticCode::ListDefinitionNoBlankLine, "Definition list")
+        };
+        report_missing_blank_line(code, construct, lines, i, diagnostics, ctx);
     }
     Some((i - start_i, Node::DefinitionList { items }))
 }

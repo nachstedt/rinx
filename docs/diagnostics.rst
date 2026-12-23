@@ -423,6 +423,13 @@ list.definition-no-blank-line
 A definition list ended by a line directly after it that is no further term,
 with no blank line in between, such as a paragraph directly below a definition.
 
+list.field-no-blank-line
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+A field list ended by an unindented line directly after it that is no further
+field, with no blank line in between, such as ``:orphan:`` directly over a
+section title.
+
 literal-block
 -------------
 

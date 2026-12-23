@@ -11,9 +11,10 @@ incompatible ways.
 
 ### Added
 
-- `list.bullet-no-blank-line`, `list.option-no-blank-line` and
-  `list.definition-no-blank-line` warn when a bullet, option or definition
-  list ends without a blank line, as docutils does, and
+- `list.bullet-no-blank-line`, `list.option-no-blank-line`,
+  `list.definition-no-blank-line` and `list.field-no-blank-line` warn when a
+  bullet, option, definition or field list ends without a blank line, as
+  docutils does, and
   `table.grid.no-blank-line` and `table.simple.no-blank-line` when a table does;
   `explicit-markup.no-blank-line` and `literal-block.no-blank-line` do so for
   a directive, comment or target and for a literal block.
@@ -61,6 +62,13 @@ incompatible ways.
 
 ### Fixed
 
+- The field list a document opens with is read whole, as in Sphinx: a field's
+  body may stand below its marker, and blank lines may separate the fields, so
+  neither appears on the page any more and an `:orphan:` after them counts. A
+  leading `:abstract:` or `:dedication:` is no longer dropped but shown.
+- A field directly above a run of punctuation (`:a: b` over `=====`) is no
+  longer read as a section title, as in docutils, and a field list ends at the
+  first unindented line that is no field, instead of being joined to it.
 - A grid table directly followed by text or an indented line ends at its bottom
   border and is kept, as in docutils. It used to be refused as a whole and shown
   as a paragraph.
