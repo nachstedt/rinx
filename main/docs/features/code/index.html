@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,19 +29,14 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../rules.html">Bazel rules</a>
+            <a href="../../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 ancestor has-children">
             <a href="../index.html">Features</a>
@@ -66,22 +63,27 @@
               <ul>
                 
           <li class="toctree-l3">
-            <a href="literal_blocks.html">Literal Blocks</a>
+            <a href="literal_blocks.html">Literal blocks</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="code_blocks.html">Code Blocks</a>
+            <a href="code_blocks.html">Code blocks</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="doctests.html">Doctest Directives</a>
+            <a href="literalinclude.html">Code from a file</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="rst_example.html">Source and Result</a>
+            <a href="doctests.html">Tested examples</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="rst_example.html">Source and result</a>
             
           </li>
         
@@ -91,7 +93,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="../media/index.html">Images, math and downloads</a>
+            <a href="../media/index.html">Images, diagrams and formulas</a>
             
           </li>
         
@@ -126,12 +128,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../entities.html">Entities</a>
+            <a href="../../entities/index.html">Entities</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../entities/index.html">Entities</a>
+            <a href="../../rules.html">Bazel rules</a>
             
           </li>
         
@@ -139,6 +146,11 @@
             <a href="../../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../../vscode.html">VS Code Extension</a>
@@ -150,8 +162,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            <a href="../../compatibility.html">Supported features</a>
             
           </li>
         
@@ -162,29 +179,42 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="../tables/csv_table.html">&larr; CSV Tables</a>
-        <a class="next" href="literal_blocks.html">Literal Blocks &rarr;</a>
+        <a class="prev" href="../tables/table_directive.html">&larr; A title for a drawn table</a>
+        <a class="next" href="literal_blocks.html">Literal blocks &rarr;</a>
       </nav>
       
       <a id="features-code"></a>
 <h1 id="code">Code</h1>
-<p>Highlighted blocks, tested examples, and markup shown beside its result.</p>
-<ul>
-  <li><a href="literal_blocks.html">Literal Blocks</a></li>
-  <li><a href="code_blocks.html">Code Blocks</a></li>
-  <li><a href="doctests.html">Doctest Directives</a></li>
-  <li><a href="rst_example.html">Source and Result</a></li>
-</ul>
+<p>Show code as it is written, highlighted while the site is built. A page loads
+no script for it.</p>
+<dl>
+<dt><a class="reference internal" href="literal_blocks.html"><span class="doc">Literal blocks</span></a></dt>
+<dd><p>Text shown exactly as typed, started by two colons.</p>
+</dd>
+<dt><a class="reference internal" href="code_blocks.html"><span class="doc">Code blocks</span></a></dt>
+<dd><p>Code in a named language, with line numbers, emphasis and captions.</p>
+</dd>
+<dt><a class="reference internal" href="literalinclude.html"><span class="doc">Code from a file</span></a></dt>
+<dd><p>Code read from a file, whole or in part, so that it is never out of date.</p>
+</dd>
+<dt><a class="reference internal" href="doctests.html"><span class="doc">Tested examples</span></a></dt>
+<dd><p>Examples that <code>bazel test</code> runs, so that they keep working.</p>
+</dd>
+<dt><a class="reference internal" href="rst_example.html"><span class="doc">Source and result</span></a></dt>
+<dd><p>reStructuredText beside what it renders to.</p>
+</dd>
+</dl>
 
       
       <nav class="page-relations">
-        <a class="prev" href="../tables/csv_table.html">&larr; CSV Tables</a>
-        <a class="next" href="literal_blocks.html">Literal Blocks &rarr;</a>
+        <a class="prev" href="../tables/table_directive.html">&larr; A title for a drawn table</a>
+        <a class="next" href="literal_blocks.html">Literal blocks &rarr;</a>
       </nav>
       
     </main>

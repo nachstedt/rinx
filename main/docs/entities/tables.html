@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Listing entities — rinx</title>
+  <title>Tables and filters — rinx</title>
   <link rel="stylesheet" href="../../default.css">
   <script defer src="../../version_switcher.js"></script>
 </head>
@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,27 +29,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../rules.html">Bazel rules</a>
+            <a href="../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../features/index.html">Features</a>
-            
-          </li>
-        
-          <li class="toctree-l1">
-            <a href="../entities.html">Entities</a>
             
           </li>
         
@@ -59,39 +51,54 @@
               <ul>
                 
           <li class="toctree-l2">
-            <a href="requirements.html">Requirements</a>
+            <a href="writing.html">Writing entities</a>
             
           </li>
         
           <li class="toctree-l2">
-            <a href="audit_events.html">Audit events</a>
+            <a href="schema.html">Declaring entity types</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="updates.html">Updating entities</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="appearance.html">How entities look</a>
             
           </li>
         
           <li class="toctree-l2 current has-children">
-            <a href="tables.html">Listing entities</a>
+            <a href="tables.html">Tables and filters</a>
             
             <details open>
-              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Listing entities"></span></summary>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Tables and filters"></span></summary>
               <ul>
                 
           <li class="toctree-l3">
-            <a href="tables.html#every-entity-in-the-project">Every entity in the project</a>
+            <a href="tables.html#options">Options</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="tables.html#choosing-columns">Choosing columns</a>
+            <a href="tables.html#fields">Fields</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="tables.html#filtering">Filtering</a>
+            <a href="tables.html#filters">Filters</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="tables.html#sorting-and-layout">Sorting and layout</a>
+            <a href="tables.html#differences-from-sphinx-needs">Differences from sphinx-needs</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="tables.html#see-also">See also</a>
             
           </li>
         
@@ -101,27 +108,47 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="charts.html">Charting the graph</a>
+            <a href="charts.html">Charts</a>
             
           </li>
         
           <li class="toctree-l2">
-            <a href="imported.html">Importing from sphinx-needs</a>
+            <a href="flowcharts.html">Flowcharts</a>
             
           </li>
         
           <li class="toctree-l2">
-            <a href="entity_update.html">Updating entities after the fact</a>
+            <a href="sequence_diagrams.html">Sequence diagrams</a>
             
           </li>
         
           <li class="toctree-l2">
-            <a href="diagrams.html">Diagrams over the entity graph</a>
+            <a href="architecture.html">Architecture diagrams</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="sphinx_needs.html">Migrating from sphinx-needs</a>
+            
+          </li>
+        
+          <li class="toctree-l2">
+            <a href="importing.html">Importing a needs.json</a>
             
           </li>
         
               </ul>
             </details>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="../rules.html">Bazel rules</a>
             
           </li>
         
@@ -129,6 +156,11 @@
             <a href="../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../vscode.html">VS Code Extension</a>
@@ -140,8 +172,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../benchmark.html">Benchmarking Rinx</a>
+            <a href="../compatibility.html">Supported features</a>
             
           </li>
         
@@ -152,443 +189,454 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="audit_events.html">&larr; Audit events</a>
-        <a class="next" href="charts.html">Charting the graph &rarr;</a>
+        <a class="prev" href="appearance.html">&larr; How entities look</a>
+        <a class="next" href="charts.html">Charts &rarr;</a>
       </nav>
       
-      <h1 id="listing-entities">Listing entities</h1>
-<p>A <code>.. entity-table::</code> asks the entity graph a question and renders the
-answer. Its rows come from the project index rather than from this document,
-so a table lists entities declared anywhere in the site — including the
-requirements and audit events on the neighbouring pages.</p>
-<p><code>.. needtable::</code> is accepted as a second spelling of the same directive, so
-a project migrating from sphinx-needs keeps its documents unchanged.</p>
-<h2 id="every-entity-in-the-project">Every entity in the project</h2>
-<p>With no <code>:filter:</code>, a table lists everything. The default columns are the
-three fields every entity has, whatever its type declares.</p>
-<table class="entity-table">
-<thead>
-<tr>
-<th class="head">ID</th>
-<th class="head">Type</th>
-<th class="head">Title</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-BYFILTER_PLAT_REQ_2">BYFILTER_PLAT_REQ_2</a></td>
-<td>req</td>
-<td><a class="reference internal" href="imported.html#entity-BYFILTER_PLAT_REQ_2">The platform survives a power cut</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-BYID_PLAT_REQ_2">BYID_PLAT_REQ_2</a></td>
-<td>req</td>
-<td><a class="reference internal" href="imported.html#entity-BYID_PLAT_REQ_2">The platform survives a power cut</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-BYKEY_PLAT_SPEC_1">BYKEY_PLAT_SPEC_1</a></td>
-<td>spec</td>
-<td><a class="reference internal" href="imported.html#entity-BYKEY_PLAT_SPEC_1">Boot sequence</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-COMP_HAL">COMP_HAL</a></td>
-<td>component</td>
-<td><a class="reference internal" href="diagrams.html#entity-COMP_HAL">Hardware abstraction layer</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-COMP_HEATER">COMP_HEATER</a></td>
-<td>component</td>
-<td><a class="reference internal" href="diagrams.html#entity-COMP_HEATER">Heater</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-COMP_SAFETY">COMP_SAFETY</a></td>
-<td>component</td>
-<td><a class="reference internal" href="diagrams.html#entity-COMP_SAFETY">Safety monitor</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-COMP_UI">COMP_UI</a></td>
-<td>component</td>
-<td><a class="reference internal" href="diagrams.html#entity-COMP_UI">User interface</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="requirements.html#entity-IMPL_001">IMPL_001</a></td>
-<td>impl</td>
-<td><a class="reference internal" href="requirements.html#entity-IMPL_001">Staged boot loader</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="entity_update.html#entity-IMPL_002">IMPL_002</a></td>
-<td>impl</td>
-<td><a class="reference internal" href="entity_update.html#entity-IMPL_002">Boot-timing self-check</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_ARM">MSG_ARM</a></td>
-<td>message</td>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_ARM">arm()</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_HALT">MSG_HALT</a></td>
-<td>message</td>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_HALT">emergency_stop</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_HEATER_UP">MSG_HEATER_UP</a></td>
-<td>message</td>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_HEATER_UP">heating</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_INIT">MSG_INIT</a></td>
-<td>message</td>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_INIT">init()</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_INIT_OK">MSG_INIT_OK</a></td>
-<td>message</td>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_INIT_OK">init_ok</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_POLL">MSG_POLL</a></td>
-<td>message</td>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_POLL">poll_sensors()</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_READING">MSG_READING</a></td>
-<td>message</td>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_READING">temp=22°C</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_READY">MSG_READY</a></td>
-<td>message</td>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_READY">ready</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_START_HEATER">MSG_START_HEATER</a></td>
-<td>message</td>
-<td><a class="reference internal" href="diagrams.html#entity-MSG_START_HEATER">start()</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-OLD_PLAT_REQ_1">OLD_PLAT_REQ_1</a></td>
-<td>req</td>
-<td><a class="reference internal" href="imported.html#entity-OLD_PLAT_REQ_1">Retired: the platform boots</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_1">PLAT_REQ_1</a></td>
-<td>req</td>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_1">The platform boots within one second</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_2">PLAT_REQ_2</a></td>
-<td>req</td>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_2">The platform survives a power cut</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-PLAT_SPEC_1">PLAT_SPEC_1</a></td>
-<td>spec</td>
-<td><a class="reference internal" href="imported.html#entity-PLAT_SPEC_1">Boot sequence</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="requirements.html#entity-REQ_001">REQ_001</a></td>
-<td>req</td>
-<td><a class="reference internal" href="requirements.html#entity-REQ_001">The system shall boot within two seconds</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-REQ_BOOT">REQ_BOOT</a></td>
-<td>req</td>
-<td><a class="reference internal" href="diagrams.html#entity-REQ_BOOT">The bootloader shall verify the kernel signature</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="requirements.html#entity-REQ_req-446d5338">REQ_req-446d5338</a></td>
-<td>req</td>
-<td><a class="reference internal" href="requirements.html#entity-REQ_req-446d5338">Shut down cleanly on power loss</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="requirements.html#entity-SPEC_001">SPEC_001</a></td>
-<td>spec</td>
-<td><a class="reference internal" href="requirements.html#entity-SPEC_001">Boot sequence</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="entity_update.html#entity-SPEC_002">SPEC_002</a></td>
-<td>spec</td>
-<td><a class="reference internal" href="entity_update.html#entity-SPEC_002">Structured logging format</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-TAGGED_PLAT_REQ_2">TAGGED_PLAT_REQ_2</a></td>
-<td>req</td>
-<td><a class="reference internal" href="imported.html#entity-TAGGED_PLAT_REQ_2">The platform survives a power cut</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="requirements.html#entity-TEST_001">TEST_001</a></td>
-<td>test</td>
-<td><a class="reference internal" href="requirements.html#entity-TEST_001">Boot timing regression test</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="audit_events.html#entity-open">open</a></td>
-<td>audit-event</td>
-<td><a class="reference internal" href="audit_events.html#entity-open">open</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="audit_events.html#entity-os.system">os.system</a></td>
-<td>audit-event</td>
-<td><a class="reference internal" href="audit_events.html#entity-os.system">os.system</a></td>
-</tr>
-</tbody>
-</table>
-<h2 id="choosing-columns">Choosing columns</h2>
-<p><code>:columns:</code> names the fields to show, in the order to show them. A column
-may name a built-in field, an attribute, an outgoing relation, or a back-link
-derived from one — <code>verified_by</code> is declared nowhere, and falls out of
-<code>test.verifies</code> pointing at a requirement.</p>
+      <a id="entity-tables"></a>
+<h1 id="tables-and-filters">Tables and filters</h1>
+<p><code>.. entity-table::</code> lists entities from the whole site, wherever they are
+written. <code>.. needtable::</code> is the name of sphinx-needs for it.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> entity-table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>filter<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> type == &quot;req&quot; and status != &quot;closed&quot;</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>columns<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> id, title, status, verified_by</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>sort<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> title</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <table class="entity-table">
 <thead>
 <tr>
 <th class="head">ID</th>
 <th class="head">Title</th>
 <th class="head">Status</th>
-<th class="head">Owner</th>
 <th class="head">Verified by</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a class="reference internal" href="imported.html#entity-BYFILTER_PLAT_REQ_2">BYFILTER_PLAT_REQ_2</a></td>
-<td><a class="reference internal" href="imported.html#entity-BYFILTER_PLAT_REQ_2">The platform survives a power cut</a></td>
+<td><a class="reference internal" href="appearance.html#entity-REQ_COLD">REQ_COLD</a></td>
+<td><a class="reference internal" href="appearance.html#entity-REQ_COLD">Cider is served cold</a></td>
 <td>open</td>
-<td>platform-team</td>
 <td></td>
 </tr>
 <tr>
-<td><a class="reference internal" href="imported.html#entity-BYID_PLAT_REQ_2">BYID_PLAT_REQ_2</a></td>
-<td><a class="reference internal" href="imported.html#entity-BYID_PLAT_REQ_2">The platform survives a power cut</a></td>
+<td><a class="reference internal" href="writing.html#entity-REQ_BASKET">REQ_BASKET</a></td>
+<td><a class="reference internal" href="writing.html#entity-REQ_BASKET">The basket never spills</a></td>
 <td>open</td>
-<td>platform-team</td>
 <td></td>
 </tr>
 <tr>
-<td><a class="reference internal" href="imported.html#entity-OLD_PLAT_REQ_1">OLD_PLAT_REQ_1</a></td>
-<td><a class="reference internal" href="imported.html#entity-OLD_PLAT_REQ_1">Retired: the platform boots</a></td>
-<td>closed</td>
-<td>platform-team</td>
-<td></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_1">PLAT_REQ_1</a></td>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_1">The platform boots within one second</a></td>
-<td>closed</td>
-<td>platform-team</td>
-<td></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_2">PLAT_REQ_2</a></td>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_2">The platform survives a power cut</a></td>
+<td><a class="reference internal" href="importing.html#entity-PM_REQ_2">PM_REQ_2</a></td>
+<td><a class="reference internal" href="importing.html#entity-PM_REQ_2">The motor survives a blocked basket</a></td>
 <td>open</td>
-<td>platform-team</td>
 <td></td>
 </tr>
 <tr>
-<td><a class="reference internal" href="requirements.html#entity-REQ_001">REQ_001</a></td>
-<td><a class="reference internal" href="requirements.html#entity-REQ_001">The system shall boot within two seconds</a></td>
+<td><a class="reference internal" href="architecture.html#entity-REQ_DOOR">REQ_DOOR</a></td>
+<td><a class="reference internal" href="architecture.html#entity-REQ_DOOR">The press fits through the cellar door</a></td>
+<td>open</td>
+<td></td>
+</tr>
+<tr>
+<td><a class="reference internal" href="index.html#entity-REQ_STOP">REQ_STOP</a></td>
+<td><a class="reference internal" href="index.html#entity-REQ_STOP">The press has an emergency stop</a></td>
 <td>in_progress</td>
-<td>platform</td>
-<td><a class="reference internal" href="requirements.html#entity-TEST_001">Boot timing regression test</a></td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-REQ_BOOT">REQ_BOOT</a></td>
-<td><a class="reference internal" href="diagrams.html#entity-REQ_BOOT">The bootloader shall verify the kernel signature</a></td>
-<td>open</td>
-<td>platform</td>
 <td></td>
 </tr>
 <tr>
-<td><a class="reference internal" href="requirements.html#entity-REQ_req-446d5338">REQ_req-446d5338</a></td>
-<td><a class="reference internal" href="requirements.html#entity-REQ_req-446d5338">Shut down cleanly on power loss</a></td>
+<td><a class="reference internal" href="writing.html#entity-REQ_req-8826cd9c">REQ_req-8826cd9c</a></td>
+<td><a class="reference internal" href="writing.html#entity-REQ_req-8826cd9c">The press is easy to clean</a></td>
 <td>open</td>
-<td>platform</td>
 <td></td>
 </tr>
 <tr>
-<td><a class="reference internal" href="imported.html#entity-TAGGED_PLAT_REQ_2">TAGGED_PLAT_REQ_2</a></td>
-<td><a class="reference internal" href="imported.html#entity-TAGGED_PLAT_REQ_2">The platform survives a power cut</a></td>
-<td>open</td>
-<td>platform-team</td>
-<td></td>
+<td><a class="reference internal" href="writing.html#entity-REQ_LID">REQ_LID</a></td>
+<td><a class="reference internal" href="writing.html#entity-REQ_LID">The press stops when its lid is opened</a></td>
+<td>in_progress</td>
+<td><a class="reference internal" href="writing.html#entity-TEST_LID">Open the lid while pressing</a></td>
 </tr>
 </tbody>
 </table>
-<p>Headings come from the schema’s own labels, so a column is never a second copy
-of a name that can drift from it.</p>
-<h2 id="filtering">Filtering</h2>
-<p>A filter is a small typed expression language with Python’s spelling. It
-supports <code>==</code>, <code>!=</code>, <code>in</code>, <code>not in</code>, <code>is None</code>, <code>is not None</code>,
-<code>and</code>, <code>or</code>, <code>not</code> and parentheses, over field names, strings, whole
-numbers and <code>True</code>/<code>False</code>.</p>
-<p><code>in</code> means what it means in Python: a substring test over text, and a
-membership test over a list.</p>
-<table class="entity-table">
+</div>
+</div>
+<h2 id="options">Options</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 30.00%" />
+<col style="width: 70.00%" />
+</colgroup>
 <thead>
 <tr>
-<th class="head">ID</th>
+<th><p>Option</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>:filter:</code></p>
+</td>
+<td><p>Which entities to list. Without it, all of them.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:columns:</code></p>
+</td>
+<td><p>The fields to show. Without it, <code>id</code>, <code>type</code> and <code>title</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:sort:</code></p>
+</td>
+<td><p>The field to sort by. Without it, the id.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:widths:</code>, <code>:colwidths:</code></p>
+</td>
+<td><p>The widths of the columns, relative to each other. The two are the same.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:width:</code>, <code>:align:</code>, <code>:class:</code>, <code>:name:</code></p>
+</td>
+<td><p>As on every <a class="reference internal" href="../features/tables/index.html"><span class="doc">table</span></a>.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> entity-table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>filter<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> &quot;safety&quot; in tags</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>columns<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> title, owner, tags</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>sort<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> owner</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>colwidths<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 60, 20, 20</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>name<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> safety-first</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">See <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>safety-first<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<a id="safety-first"></a>
+<table class="entity-table">
+<colgroup>
+<col style="width: 60.00%" />
+<col style="width: 20.00%" />
+<col style="width: 20.00%" />
+</colgroup>
+<thead>
+<tr>
 <th class="head">Title</th>
+<th class="head">Owner</th>
 <th class="head">Tags</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a class="reference internal" href="requirements.html#entity-REQ_001">REQ_001</a></td>
-<td><a class="reference internal" href="requirements.html#entity-REQ_001">The system shall boot within two seconds</a></td>
-<td>boot, safety-critical</td>
+<td><a class="reference internal" href="importing.html#entity-PM_REQ_2">The motor survives a blocked basket</a></td>
+<td>press maker</td>
+<td>motor, safety</td>
+</tr>
+<tr>
+<td><a class="reference internal" href="writing.html#entity-REQ_LID">The press stops when its lid is opened</a></td>
+<td>workshop</td>
+<td>safety, motor</td>
 </tr>
 </tbody>
 </table>
-<p>Conditions combine, and parentheses group them:</p>
-<table class="entity-table">
-<thead>
-<tr>
-<th class="head">ID</th>
-<th class="head">Title</th>
-<th class="head">Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-BYFILTER_PLAT_REQ_2">BYFILTER_PLAT_REQ_2</a></td>
-<td><a class="reference internal" href="imported.html#entity-BYFILTER_PLAT_REQ_2">The platform survives a power cut</a></td>
-<td>open</td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-BYID_PLAT_REQ_2">BYID_PLAT_REQ_2</a></td>
-<td><a class="reference internal" href="imported.html#entity-BYID_PLAT_REQ_2">The platform survives a power cut</a></td>
-<td>open</td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_2">PLAT_REQ_2</a></td>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_2">The platform survives a power cut</a></td>
-<td>open</td>
-</tr>
-<tr>
-<td><a class="reference internal" href="requirements.html#entity-REQ_001">REQ_001</a></td>
-<td><a class="reference internal" href="requirements.html#entity-REQ_001">The system shall boot within two seconds</a></td>
-<td>in_progress</td>
-</tr>
-<tr>
-<td><a class="reference internal" href="diagrams.html#entity-REQ_BOOT">REQ_BOOT</a></td>
-<td><a class="reference internal" href="diagrams.html#entity-REQ_BOOT">The bootloader shall verify the kernel signature</a></td>
-<td>open</td>
-</tr>
-<tr>
-<td><a class="reference internal" href="requirements.html#entity-REQ_req-446d5338">REQ_req-446d5338</a></td>
-<td><a class="reference internal" href="requirements.html#entity-REQ_req-446d5338">Shut down cleanly on power loss</a></td>
-<td>open</td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-TAGGED_PLAT_REQ_2">TAGGED_PLAT_REQ_2</a></td>
-<td><a class="reference internal" href="imported.html#entity-TAGGED_PLAT_REQ_2">The platform survives a power cut</a></td>
-<td>open</td>
-</tr>
-</tbody>
-</table>
-<p>A filter may also test whether a field was written at all:</p>
-<table class="entity-table">
-<thead>
-<tr>
-<th class="head">ID</th>
-<th class="head">Event</th>
-<th class="head">Added in</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a class="reference internal" href="audit_events.html#entity-open">open</a></td>
-<td>open</td>
-<td>3.8</td>
-</tr>
-<tr>
-<td><a class="reference internal" href="audit_events.html#entity-os.system">os.system</a></td>
-<td>os.system</td>
-<td>3.8</td>
-</tr>
-</tbody>
-</table>
-<p>Anything outside this language is reported by name — <code>len(tags) &gt; 0</code> is
-refused as “function calls are not supported here”, pointing at <code>len</code>,
-rather than silently matching nothing.</p>
-<h2 id="sorting-and-layout">Sorting and layout</h2>
-<p><code>:sort:</code> orders rows by one field; without it, rows are in id order, which
-keeps a rendered page byte-identical between builds. The presentation options
-every other table directive takes work here too, and sphinx-needs’
-<code>:colwidths:</code> is accepted as a spelling of <code>:widths:</code>.</p>
-<a id="requirements-by-title"></a>
-<table class="entity-table">
+<p>See <a href="tables.html#safety-first">safety-first</a>.</p>
+</div>
+</div>
+<p>Ids and titles link to the entity, and connections link to the entities they
+lead to. A table without a single entity shows its headings and gets a warning.</p>
+<a id="entity-fields"></a>
+<h2 id="fields">Fields</h2>
+<p>Columns, filters and <code>:sort:</code> use the same names: those of the attributes,
+relations and back-links that the <a class="reference internal" href="schema.html"><span class="doc">schema</span></a> declares, and five that every
+entity has.</p>
+<table class="list-table">
 <colgroup>
-<col style="width: 20.00%" />
-<col style="width: 50.00%" />
-<col style="width: 30.00%" />
+<col style="width: 25.00%" />
+<col style="width: 75.00%" />
 </colgroup>
 <thead>
 <tr>
-<th class="head">ID</th>
-<th class="head">Title</th>
-<th class="head">Status</th>
+<th><p>Field</p>
+</th>
+<th><p>Value</p>
+</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a class="reference internal" href="imported.html#entity-OLD_PLAT_REQ_1">OLD_PLAT_REQ_1</a></td>
-<td><a class="reference internal" href="imported.html#entity-OLD_PLAT_REQ_1">Retired: the platform boots</a></td>
-<td>closed</td>
+<td><p><code>id</code></p>
+</td>
+<td><p>The id.</p>
+</td>
 </tr>
 <tr>
-<td><a class="reference internal" href="requirements.html#entity-REQ_req-446d5338">REQ_req-446d5338</a></td>
-<td><a class="reference internal" href="requirements.html#entity-REQ_req-446d5338">Shut down cleanly on power loss</a></td>
-<td>open</td>
+<td><p><code>type</code></p>
+</td>
+<td><p>The name of the directive, such as <code>req</code>.</p>
+</td>
 </tr>
 <tr>
-<td><a class="reference internal" href="diagrams.html#entity-REQ_BOOT">REQ_BOOT</a></td>
-<td><a class="reference internal" href="diagrams.html#entity-REQ_BOOT">The bootloader shall verify the kernel signature</a></td>
-<td>open</td>
+<td><p><code>type_name</code></p>
+</td>
+<td><p>The label of the type, such as <code>Requirement</code>.</p>
+</td>
 </tr>
 <tr>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_1">PLAT_REQ_1</a></td>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_1">The platform boots within one second</a></td>
-<td>closed</td>
+<td><p><code>title</code></p>
+</td>
+<td><p>The title, if the type has one.</p>
+</td>
 </tr>
 <tr>
-<td><a class="reference internal" href="imported.html#entity-BYFILTER_PLAT_REQ_2">BYFILTER_PLAT_REQ_2</a></td>
-<td><a class="reference internal" href="imported.html#entity-BYFILTER_PLAT_REQ_2">The platform survives a power cut</a></td>
-<td>open</td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-BYID_PLAT_REQ_2">BYID_PLAT_REQ_2</a></td>
-<td><a class="reference internal" href="imported.html#entity-BYID_PLAT_REQ_2">The platform survives a power cut</a></td>
-<td>open</td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_2">PLAT_REQ_2</a></td>
-<td><a class="reference internal" href="imported.html#entity-PLAT_REQ_2">The platform survives a power cut</a></td>
-<td>open</td>
-</tr>
-<tr>
-<td><a class="reference internal" href="imported.html#entity-TAGGED_PLAT_REQ_2">TAGGED_PLAT_REQ_2</a></td>
-<td><a class="reference internal" href="imported.html#entity-TAGGED_PLAT_REQ_2">The platform survives a power cut</a></td>
-<td>open</td>
-</tr>
-<tr>
-<td><a class="reference internal" href="requirements.html#entity-REQ_001">REQ_001</a></td>
-<td><a class="reference internal" href="requirements.html#entity-REQ_001">The system shall boot within two seconds</a></td>
-<td>in_progress</td>
+<td><p><code>docname</code></p>
+</td>
+<td><p>The document that holds the entity.</p>
+</td>
 </tr>
 </tbody>
 </table>
-<p>That table registers an ordinary target, so <a href="tables.html#requirements-by-title">requirements-by-title</a>
-links to it.</p>
+<p>An entity whose type does not have a field simply has no value there. A field
+that no type has gets a warning.</p>
+<a id="entity-filters"></a>
+<h2 id="filters">Filters</h2>
+<p>Filters are written like conditions in Python. They mean the same in tables,
+charts, diagrams, updates and imports.</p>
+<table class="list-table">
+<colgroup>
+<col style="width: 55.00%" />
+<col style="width: 45.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Filter</p>
+</th>
+<th><p>Selects</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>status == "open"</code></p>
+</td>
+<td><p>Entities with this status.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>status != "open"</code></p>
+</td>
+<td><p>All others, also those without a status.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>"motor" in tags</code></p>
+</td>
+<td><p>Entities with this tag. In a text, <code>in</code> looks for a part of it.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>"motor" not in tags</code></p>
+</td>
+<td><p>All others.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>owner is None</code></p>
+</td>
+<td><p>Entities without an owner. The opposite is <code>is not None</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>verified_by</code></p>
+</td>
+<td><p>Entities that have a value there.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>id.startswith("REQ_")</code></p>
+</td>
+<td><p>Entities whose id starts like this. There is <code>endswith</code>, too.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>type == "req" and not (tags or owner)</code></p>
+</td>
+<td><p>Conditions combined with <code>and</code>, <code>or</code>, <code>not</code> and brackets.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Values are texts in double or single quotes, whole numbers, <code>True</code> and
+<code>False</code>.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> entity-table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>filter<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> type == &quot;req&quot; and not verified_by</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>columns<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> id, title, owner</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="entity-table">
+<thead>
+<tr>
+<th class="head">ID</th>
+<th class="head">Title</th>
+<th class="head">Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="reference internal" href="importing.html#entity-OLD_PM_REQ_1">OLD_PM_REQ_1</a></td>
+<td><a class="reference internal" href="importing.html#entity-OLD_PM_REQ_1">The motor starts</a></td>
+<td>press maker</td>
+</tr>
+<tr>
+<td><a class="reference internal" href="importing.html#entity-PM_REQ_1">PM_REQ_1</a></td>
+<td><a class="reference internal" href="importing.html#entity-PM_REQ_1">The motor starts within one second</a></td>
+<td>press maker</td>
+</tr>
+<tr>
+<td><a class="reference internal" href="importing.html#entity-PM_REQ_2">PM_REQ_2</a></td>
+<td><a class="reference internal" href="importing.html#entity-PM_REQ_2">The motor survives a blocked basket</a></td>
+<td>press maker</td>
+</tr>
+<tr>
+<td><a class="reference internal" href="writing.html#entity-REQ_BASKET">REQ_BASKET</a></td>
+<td><a class="reference internal" href="writing.html#entity-REQ_BASKET">The basket never spills</a></td>
+<td>cellar</td>
+</tr>
+<tr>
+<td><a class="reference internal" href="appearance.html#entity-REQ_COLD">REQ_COLD</a></td>
+<td><a class="reference internal" href="appearance.html#entity-REQ_COLD">Cider is served cold</a></td>
+<td>cellar</td>
+</tr>
+<tr>
+<td><a class="reference internal" href="architecture.html#entity-REQ_DOOR">REQ_DOOR</a></td>
+<td><a class="reference internal" href="architecture.html#entity-REQ_DOOR">The press fits through the cellar door</a></td>
+<td>cellar</td>
+</tr>
+<tr>
+<td><a class="reference internal" href="index.html#entity-REQ_STOP">REQ_STOP</a></td>
+<td><a class="reference internal" href="index.html#entity-REQ_STOP">The press has an emergency stop</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a class="reference internal" href="updates.html#entity-REQ_WHEELS">REQ_WHEELS</a></td>
+<td><a class="reference internal" href="updates.html#entity-REQ_WHEELS">The press can be moved by one person</a></td>
+<td>workshop</td>
+</tr>
+<tr>
+<td><a class="reference internal" href="writing.html#entity-REQ_req-8826cd9c">REQ_req-8826cd9c</a></td>
+<td><a class="reference internal" href="writing.html#entity-REQ_req-8826cd9c">The press is easy to clean</a></td>
+<td>cellar</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>A filter that rinx cannot read gets a warning that names the problem, and the
+table then lists everything. These are not supported:</p>
+<table class="list-table">
+<colgroup>
+<col style="width: 45.00%" />
+<col style="width: 55.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Not supported</p>
+</th>
+<th><p>Instead</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>status != None</code></p>
+</td>
+<td><p><code>status is not None</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>need.id == "REQ_1"</code></p>
+</td>
+<td><p><code>id == "REQ_1"</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>a &amp;&amp; b</code></p>
+</td>
+<td><p><code>a and b</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>len(tags) &gt; 0</code></p>
+</td>
+<td><p><code>tags</code></p>
+</td>
+</tr>
+<tr>
+<td><p><code>title.lower() == "press"</code></p>
+</td>
+<td><p>Only <code>startswith</code> and <code>endswith</code> can be called.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>priority &gt; 2</code></p>
+</td>
+<td><p>Values cannot be compared by size.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>[n for n in needs]</code>, <code>[[copy('id')]]</code></p>
+</td>
+<td><p>Neither comprehensions nor dynamic functions exist.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="differences-from-sphinx-needs">Differences from sphinx-needs</h2>
+<ul>
+<li><p>Filters are not Python but the language above.</p>
+</li>
+<li><p>Rows are sorted by id unless you write <code>:sort:</code>.</p>
+</li>
+<li><p><code>:style:</code> can only be <code>table</code>; <code>datatables</code> is refused.</p>
+</li>
+<li><p><code>:show_filters:</code>, <code>:show_parts:</code>, <code>:filter-func:</code>,
+<code>:filter_warning:</code>, <code>:cypher:</code>, <code>:export_id:</code>, <code>:max_items:</code>,
+<code>:page_size:</code>, <code>:sort_by:</code>, <code>:style_row:</code>, <code>:style_col:</code>, <code>:tags:</code>,
+<code>:status:</code> and <code>:types:</code> are not supported.</p>
+</li>
+<li><p>There is no <code>.. needlist::</code>.</p>
+</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a class="reference internal" href="charts.html"><span class="doc">Charts</span></a> and <a class="reference internal" href="flowcharts.html"><span class="doc">Flowcharts</span></a>, for other answers to the same question.</p>
+</li>
+<li><p><a href="../diagnostics.html#diagnostics">Diagnostic codes</a>: the codes that start with <code>entity-table.</code>.</p>
+</li>
+</ul>
 
       
       <nav class="page-relations">
-        <a class="prev" href="audit_events.html">&larr; Audit events</a>
-        <a class="next" href="charts.html">Charting the graph &rarr;</a>
+        <a class="prev" href="appearance.html">&larr; How entities look</a>
+        <a class="next" href="charts.html">Charts &rarr;</a>
       </nav>
       
     </main>

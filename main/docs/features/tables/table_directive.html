@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The table Directive — rinx</title>
+  <title>A title for a drawn table — rinx</title>
   <link rel="stylesheet" href="../../../default.css">
   <script defer src="../../../version_switcher.js"></script>
 </head>
@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,19 +29,14 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../rules.html">Bazel rules</a>
+            <a href="../../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 ancestor has-children">
             <a href="../index.html">Features</a>
@@ -61,27 +58,54 @@
               <ul>
                 
           <li class="toctree-l3">
-            <a href="tables.html">Grid Tables</a>
+            <a href="tables.html">Grid tables</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="simple_tables.html">Simple Tables</a>
-            
-          </li>
-        
-          <li class="toctree-l3 current">
-            <a href="table_directive.html">The table Directive</a>
+            <a href="simple_tables.html">Simple tables</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="list_table.html">List Tables</a>
+            <a href="list_table.html">List tables</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="csv_table.html">CSV Tables</a>
+            <a href="csv_table.html">CSV tables</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="table_directive.html">A title for a drawn table</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle A title for a drawn table"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="table_directive.html#options">Options</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="table_directive.html#width-and-place">Width and place</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="table_directive.html#linking-to-a-table">Linking to a table</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="table_directive.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
             
           </li>
         
@@ -96,7 +120,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="../media/index.html">Images, math and downloads</a>
+            <a href="../media/index.html">Images, diagrams and formulas</a>
             
           </li>
         
@@ -131,12 +155,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../entities.html">Entities</a>
+            <a href="../../entities/index.html">Entities</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../entities/index.html">Entities</a>
+            <a href="../../rules.html">Bazel rules</a>
             
           </li>
         
@@ -144,6 +173,11 @@
             <a href="../../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../../vscode.html">VS Code Extension</a>
@@ -155,8 +189,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            <a href="../../compatibility.html">Supported features</a>
             
           </li>
         
@@ -167,225 +206,183 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="simple_tables.html">&larr; Simple Tables</a>
-        <a class="next" href="list_table.html">List Tables &rarr;</a>
+        <a class="prev" href="csv_table.html">&larr; CSV tables</a>
+        <a class="next" href="../code/index.html">Code &rarr;</a>
       </nav>
       
-      <h1 id="the-table-directive">The <code>table</code> Directive</h1>
-<p><code>.. table::</code> wraps an existing grid or simple table (given as the
-directive’s own content) with a title/caption and the presentation options
-neither ASCII-art syntax has notation of its own for.</p>
-<h2 id="wrapping-a-grid-table">Wrapping a Grid Table</h2>
+      <a id="table-directive"></a>
+<h1 id="a-title-for-a-drawn-table">A title for a drawn table</h1>
+<p><code>.. table::</code> goes around a <a class="reference internal" href="tables.html"><span class="doc">grid</span></a> or <a class="reference internal" href="simple_tables.html"><span class="doc">simple table</span></a> and adds what the drawing has no room for: a title, a width,
+a place on the page, a label. The title is inline markup:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Baskets picked by <span class="hl-markup hl-italic hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span>noon<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   ======  ===</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Apples  12</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Pears   5</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   ======  ===</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <table>
+<caption><span class="caption-number">Table 5 </span>Baskets picked by <em>noon</em></caption>
+<tbody>
+<tr>
+<td><p>Apples</p>
+</td>
+<td><p>12</p>
+</td>
+</tr>
+<tr>
+<td><p>Pears</p>
+</td>
+<td><p>5</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h2 id="options">Options</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 22.00%" />
+<col style="width: 78.00%" />
+</colgroup>
 <thead>
 <tr>
-<th><p>Fruit</p>
+<th><p>Option</p>
 </th>
-<th><p>Colour</p>
+<th><p>Effect</p>
 </th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><p>Apple</p>
+<td><p><code>:widths:</code></p>
 </td>
-<td><p>Red</p>
+<td><p>The columns’ relative widths, such as <code>20 80</code>. <code>auto</code> and <code>grid</code>
+leave them to the browser.</p>
 </td>
 </tr>
 <tr>
-<td><p>Lemon</p>
+<td><p><code>:width:</code></p>
 </td>
-<td><p>Yellow</p>
+<td><p>The table’s own width, such as <code>60%</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:align:</code></p>
+</td>
+<td><p><code>left</code>, <code>center</code> or <code>right</code>.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:name:</code></p>
+</td>
+<td><p>A label to link to.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:class:</code></p>
+</td>
+<td><p>Classes for your own stylesheet.</p>
 </td>
 </tr>
 </tbody>
 </table>
-<h2 id="wrapping-a-simple-table">Wrapping a Simple Table</h2>
-<table>
-<thead>
-<tr>
-<th><p>A</p>
-</th>
-<th><p>not A</p>
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><p>False</p>
-</td>
-<td><p>True</p>
-</td>
-</tr>
-<tr>
-<td><p>True</p>
-</td>
-<td><p>False</p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="table-with-a-title">Table with a Title</h2>
-<p>The directive’s argument, if given, becomes the table’s caption:</p>
-<table>
-<caption><span class="caption-number">Table 1 </span>Truth Table for “not”</caption>
-<thead>
-<tr>
-<th><p>A</p>
-</th>
-<th><p>not A</p>
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><p>False</p>
-</td>
-<td><p>True</p>
-</td>
-</tr>
-<tr>
-<td><p>True</p>
-</td>
-<td><p>False</p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="widths"><code>:widths:</code></h2>
-<p>Sets relative column widths — <code>auto</code> and <code>grid</code> both let the renderer
-decide, while an explicit list of integers (matching the wrapped table’s own
-column count) is normalized into percentages:</p>
-<table>
+<h2 id="width-and-place">Width and place</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>width<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 60%</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>widths<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 20 80</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>align<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> center</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------+----------------------------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Fruit  |</span> Notes                      |</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+========+============================+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Quince |</span> Hard, sour, and worth it.  |</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------+----------------------------+</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<table class="align-center" style="width: 60%">
 <colgroup>
 <col style="width: 20.00%" />
 <col style="width: 80.00%" />
 </colgroup>
 <thead>
 <tr>
-<th><p>Key</p>
+<th><p>Fruit</p>
 </th>
-<th><p>Description</p>
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><p>name</p>
-</td>
-<td><p>A short, human-readable identifier.</p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="width"><code>:width:</code></h2>
-<p>Sets the overall table width:</p>
-<table style="width: 60%">
-<tbody>
-<tr>
-<td><p>Fruit</p>
-</td>
-<td><p>Colour</p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="align"><code>:align:</code></h2>
-<p>Aligns the table on the page — <code>left</code>, <code>center</code>, or <code>right</code>:</p>
-<table class="align-center" style="width: 50%">
-<tbody>
-<tr>
-<td><p>Fruit</p>
-</td>
-<td><p>Colour</p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="class"><code>:class:</code></h2>
-<p>Adds extra CSS classes to the rendered <code>&lt;table&gt;</code>:</p>
-<table class="compact">
-<tbody>
-<tr>
-<td><p>Fruit</p>
-</td>
-<td><p>Colour</p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="name-and-cross-referencing"><code>:name:</code> and Cross-Referencing</h2>
-<p>Gives the table a hyperlink target, referenceable via <code>:ref:</code>. As with any
-other internal target in rinx today, the link resolves to this
-<em>document</em>, not precisely to the table itself.</p>
-<a id="wrapped-fruit-table"></a>
-<table>
-<tbody>
-<tr>
-<td><p>Fruit</p>
-</td>
-<td><p>Colour</p>
-</td>
-</tr>
-</tbody>
-</table>
-<p>See <a href="table_directive.html#wrapped-fruit-table">wrapped-fruit-table</a> for the wrapped table above.</p>
-<h2 id="domain-objects-nested-inside-a-cell">Domain Objects Nested Inside a Cell</h2>
-<p>A wrapped table’s cells are ordinary grid/simple table cells, so they parse
-as full block-level RST exactly like an unwrapped one — a cell can nest a
-domain-object definition:</p>
-<table>
-<thead>
-<tr>
-<th><p>Attribute</p>
-</th>
-<th><p>Meaning</p>
+<th><p>Notes</p>
 </th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><dl class="py attribute">
-  <dt id="py:attribute:Circle.radius"><code class="sig-name">Circle.radius</code></dt>
-  <dd></dd>
-</dl>
+<td><p>Quince</p>
 </td>
-<td><p>The circle’s radius, in pixels.</p>
+<td><p>Hard, sour, and worth it.</p>
 </td>
 </tr>
 </tbody>
 </table>
-<p><a class="reference internal" href="table_directive.html#py:attribute:Circle.radius"><code class="xref py attribute docutils literal">Circle.radius</code></a> resolves correctly because the definition above was
-fully parsed rather than swallowed as opaque directive body text.</p>
-<h2 id="markup-in-the-title">Markup in the Title</h2>
-<p>A title is inline markup:</p>
+</div>
+</div>
+<h2 id="linking-to-a-table">Linking to a table</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> Opening hours</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>name<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> orchard-hours</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   ======  =====</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Summer  8–20</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Winter  10–16</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   ======  =====</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">We are open all year, see <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>orchard-hours<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<a id="orchard-hours"></a>
 <table>
-<caption><span class="caption-number">Table 2 </span>Sizes in <code>px</code>, <em>rounded</em></caption>
+<caption><span class="caption-number">Table 6 </span>Opening hours</caption>
 <tbody>
 <tr>
-<td><p>Small</p>
+<td><p>Summer</p>
 </td>
-<td><p>8</p>
+<td><p>8–20</p>
 </td>
 </tr>
 <tr>
-<td><p>Large</p>
+<td><p>Winter</p>
 </td>
-<td><p>32</p>
+<td><p>10–16</p>
 </td>
 </tr>
 </tbody>
 </table>
+<p>We are open all year, see <a href="table_directive.html#orchard-hours">Opening hours</a>.</p>
+</div>
+</div>
+<p>With <code>numfig = true</code> a table that has a title is numbered, and
+<a class="reference internal" href="../links/numref.html"><span class="doc">:numref:</span></a> shows the number.</p>
+<h2 id="see-also">See also</h2>
+<p><a class="reference internal" href="list_table.html"><span class="doc">List tables</span></a> and <a class="reference internal" href="csv_table.html"><span class="doc">CSV tables</span></a> take the same options directly.</p>
 
       
       <nav class="page-relations">
-        <a class="prev" href="simple_tables.html">&larr; Simple Tables</a>
-        <a class="next" href="list_table.html">List Tables &rarr;</a>
+        <a class="prev" href="csv_table.html">&larr; CSV tables</a>
+        <a class="next" href="../code/index.html">Code &rarr;</a>
       </nav>
       
     </main>

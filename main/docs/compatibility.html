@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compatibility status — rinx</title>
+  <title>Supported features — rinx</title>
   <link rel="stylesheet" href="../default.css">
   <script defer src="../version_switcher.js"></script>
 </head>
@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,20 +29,65 @@
           </li>
         
           <li class="toctree-l1">
+            <a href="showcase.html">Real projects</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="features/index.html">Features</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="entities/index.html">Entities</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
             <a href="rules.html">Bazel rules</a>
             
           </li>
         
           <li class="toctree-l1">
-            <a href="syntax.html">Supported syntax</a>
+            <a href="intersphinx.html">Linking between documentation sites</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="vscode.html">VS Code Extension</a>
+            
+          </li>
+        
+          <li class="toctree-l1">
+            <a href="editors.html">Other editors</a>
+            
+          </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1 current has-children">
-            <a href="compatibility.html">Compatibility status</a>
+            <a href="compatibility.html">Supported features</a>
             
             <details open>
-              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Compatibility status"></span></summary>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Supported features"></span></summary>
               <ul>
                 
           <li class="toctree-l2">
@@ -104,61 +151,30 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="features/index.html">Features</a>
-            
-          </li>
-        
-          <li class="toctree-l1">
-            <a href="entities.html">Entities</a>
-            
-          </li>
-        
-          <li class="toctree-l1">
-            <a href="entities/index.html">Entities</a>
-            
-          </li>
-        
-          <li class="toctree-l1">
-            <a href="intersphinx.html">Linking between documentation sites</a>
-            
-          </li>
-        
-          <li class="toctree-l1">
-            <a href="vscode.html">VS Code Extension</a>
-            
-          </li>
-        
-          <li class="toctree-l1">
-            <a href="editors.html">Other editors</a>
-            
-          </li>
-        
-          <li class="toctree-l1">
-            <a href="benchmark.html">Benchmarking Rinx</a>
-            
-          </li>
-        
-          <li class="toctree-l1">
             <a href="diagnostics.html">Diagnostic codes</a>
             
           </li>
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="syntax.html">&larr; Supported syntax</a>
-        <a class="next" href="features/index.html">Features &rarr;</a>
+        <a class="prev" href="editors.html">&larr; Other editors</a>
+        <a class="next" href="diagnostics.html">Diagnostic codes &rarr;</a>
       </nav>
       
       <a id="compatibility"></a>
-<h1 id="compatibility-status">Compatibility status</h1>
-<p>How rinx relates to <a href="https://docutils.sourceforge.io/rst.html">reStructuredText</a>, <a href="https://www.sphinx-doc.org/">Sphinx</a> and the Sphinx extensions it supports,
-construct by construct. <a href="syntax.html#syntax">Supported syntax</a> is the overview; this page is the full
-list. Notes only name what is missing or behaves differently.</p>
+<h1 id="supported-features">Supported features</h1>
+<p>Everything in <a href="https://docutils.sourceforge.io/rst.html">reStructuredText</a>,
+<a href="https://www.sphinx-doc.org/">Sphinx</a> and popular Sphinx extensions, and how
+much of it rinx supports. Each feature links to its page, which shows how to use
+it and what is different. The notes here are the short version.</p>
+<p>If you use something that rinx does not know, you get a warning, and your page
+shows <a class="reference internal" href="features/problems/unknown_directives.html"><span class="doc">what you wrote</span></a>.</p>
 <table class="list-table">
 <thead>
 <tr>
@@ -214,31 +230,23 @@ list. Notes only name what is missing or behaves differently.</p>
 </thead>
 <tbody>
 <tr>
-<td><p>Underline-only headings</p>
+<td><p><a class="reference internal" href="features/text/headings.html"><span class="doc">Headings</span></a>, underlined</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>An underline shorter than four characters silently degrades to
-text; docutils reports it at info level.</p>
-</li>
-<li><p>A title directly below paragraph text is text, as in docutils, but
-reported.</p>
+<li><p>A line shorter than four characters below a longer title is text.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p>Overlined headings (<code>===</code> above <strong>and</strong> below the text)</p>
+<td><p><a class="reference internal" href="features/text/headings.html"><span class="doc">Headings</span></a>, with a line above <strong>and</strong> below</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>An underline that differs from its overline is reported and still
-makes a heading; docutils drops the block with an error.</p>
-</li>
-<li><p>An overline with no underline, or two adornments with no title
-between them, are reported and stay text; docutils drops the block.</p>
+<li><p>A title whose lines differ is reported, and still a heading.</p>
 </li>
 </ul>
 </td>
@@ -250,11 +258,7 @@ directive content)</p>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Reported, as docutils does, but kept as a heading that sets no level
-for the document; docutils drops it.</p>
-</li>
-<li><p>Allowed in Python and C object descriptions, as in Sphinx, and in
-<code>.. include::</code> and <code>.. if-builder::</code> content.</p>
+<li><p>Reported, as in docutils, but kept as headings.</p>
 </li>
 </ul>
 </td>
@@ -299,127 +303,79 @@ for the document; docutils drops it.</p>
 </thead>
 <tbody>
 <tr>
-<td><p>Bold (<code>**text**</code>) and italic (<code>*text*</code>)</p>
+<td><p><a class="reference internal" href="features/text/inline_markup.html"><span class="doc">Emphasis</span></a> (<code>*text*</code>) and strong
+emphasis (<code>**text**</code>)</p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p>Inline literals (double-backquoted text)</p>
+<td><p><a class="reference internal" href="features/text/inline_markup.html"><span class="doc">Inline literals</span></a> (double-backquoted
+text)</p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p><code>:ref:</code> role</p>
+<td><p><a href="features/links/references.html#ref-role">Links to sections</a> (<code>:ref:</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>A label on a figure, table or code block without a caption shows
-the label; Sphinx warns.</p>
+<li><p>A label without a title shows its name; Sphinx warns.</p>
+</li>
+<li><p>A leading <code>!</code> has no special meaning.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>:term:</code> role</p>
+<td><p><a class="reference internal" href="features/text/roles.html"><span class="doc">Roles</span></a>: <code>:program:</code></p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p><code>:program:</code> role</p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p>Domain-object role target modifiers: <code>!target</code>, <code>~target</code>,
-<code>.target</code>, trailing <code>target()</code></p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p>Named and anonymous hyperlink references</p>
-</td>
-<td><p>✅ ℹ️</p>
-</td>
-<td><ul>
-<li><p>A named reference resolves within its own document, as in docutils:
-against its external targets, labels and section titles.</p>
-</li>
-<li><p>Embedded URIs may be relative (<code>&lt;#anchor&gt;</code>, <code>&lt;page.html&gt;</code>) or
-aliases (<code>&lt;name_&gt;</code>), targets may be indirect (<code>.. _a: b_</code>), and
-the text of `` <a href="uri">text</a> `` names a target, all as in docutils.</p>
-</li>
-<li><p>A target’s name ends at a colon followed by a blank or the end of
-the line, so <code>.. _py:mod: url</code> names <code>py:mod</code>, as do the escaped
-<code>.. _py\:mod: url</code> and the backquoted <code>.. _`py: mod`: url</code>. A
-<code>.. _</code> line that is no target is reported as <code>target.malformed</code>
-and kept as a paragraph. The name and the destination may wrap onto
-indented lines. Blanks after the <code>_</code> are allowed, where
-docutils silently reads the line as a comment.</p>
-</li>
-<li><p>A name one document gives two meanings — two labels, a label and a
-<code>:name:</code>, or two different URLs — is reported as
-<code>target.duplicate-name</code> at the later definition, as docutils’
-“Duplicate explicit target name”. Neither definition is a target:
-<code>name_</code> and <code>:ref:</code> report <code>link.ambiguous-target</code> rather than
-link the last one, as Sphinx does for a duplicate label. Only the
-first definition writes its anchor <code>id</code>.</p>
-</li>
-<li><p>A name starting with an underscore is written escaped or in
-backquotes (<code>.. _`_a`: url</code>): <code>.. __a: url</code> is malformed.</p>
-</li>
-<li><p>An anonymous target without a destination (<code>.. __:</code>, or <code>__</code> on
-a line of its own) leads to what follows it.</p>
-</li>
-<li><p>A target without a destination directly above another target leads
-where that one does (chaining). <code>:ref:</code> reaches an indirect target
-of a label or section, but none leading to a URL, as in Sphinx.</p>
-</li>
-<li><p>A document with more or fewer anonymous references than anonymous
-targets links as many as pair up, in order; docutils links none.</p>
-</li>
-<li><p>A label or section whose <code>id</code> would be a glossary term’s, an
-equation’s, an entity’s or an index entry’s gets a number after
-it, wherever it is written. Sphinx numbers a term written later
-instead.</p>
-</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td><p>Inline internal targets (<code>_`text`</code>)</p>
-</td>
-<td><p>✅ ℹ️</p>
-</td>
-<td><ul>
-<li><p><code>:ref:</code> and <code>:any:</code> without a title show the target’s name; Sphinx
-warns, as an inline target has no title.</p>
-</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td><p>Smart typography (<code>"</code>, <code>'</code>, <code>---</code>, <code>--</code>, <code>...</code>)</p>
+<td><p><a class="reference internal" href="features/links/hyperlinks.html"><span class="doc">Web links and targets</span></a>, named and
+anonymous</p>
 </td>
 <td><p>🔶</p>
 </td>
 <td><ul>
-<li><p>The quotes are always English; there is no <code>language</code> setting.</p>
+<li><p>A bare web or e-mail address is not turned into a link.</p>
 </li>
-<li><p><code>smartquotes</code> is set per library, in its <code>rinx_parser.toml</code>.
-<code>smartquotes_action</code> and <code>smartquotes_excludes</code> are missing.</p>
+<li><p>A name given to two things is reported and links to neither.</p>
 </li>
-<li><p>A link showing nothing but its URL shows it unchanged.</p>
+<li><p>A line that starts with <code>.. _</code> and is no target is reported, not
+hidden as a comment.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/links/hyperlinks.html"><span class="doc">Targets in a sentence</span></a> (<code>_`text`</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>:ref:</code> without a title shows the target’s name; Sphinx warns.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/typography.html"><span class="doc">Smart typography</span></a> (<code>"</code>, <code>'</code>,
+<code>---</code>, <code>--</code>, <code>...</code>)</p>
+</td>
+<td><p>🔶</p>
+</td>
+<td><ul>
+<li><p>The quotes are always English.</p>
+</li>
+<li><p><code>smartquotes_action</code> and <code>smartquotes_excludes</code> are missing.</p>
 </li>
 </ul>
 </td>
@@ -432,27 +388,25 @@ warns, as an inline target has no title.</p>
 <td></td>
 </tr>
 <tr>
-<td><p>Backslash escapes</p>
+<td><p><a href="features/text/inline_markup.html#backslash-escapes">Backslash escapes</a></p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p><code>:math:</code> role</p>
+<td><p><a class="reference internal" href="features/media/math.html"><span class="doc">Formulas</span></a> in a sentence (<code>:math:</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Rendered to MathML at build time, not by MathJax in the browser.</p>
-</li>
-<li><p>Stretchy brackets need a locally installed math font.</p>
+<li><p>MathML made by the build, not MathJax in the browser.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>:eq:</code> role</p>
+<td><p><a class="reference internal" href="features/media/math.html"><span class="doc">Links to equations</span></a> (<code>:eq:</code>)</p>
 </td>
 <td><p>✅</p>
 </td>
@@ -468,271 +422,134 @@ warns, as an inline target has no title.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>:any:</code> role</p>
+<td><p><a href="features/links/references.html#any-role">Links to anything</a> (<code>:any:</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>A target naming several things is reported as
-<code>link.ambiguous-any</code> and not linked; Sphinx warns and links the
-first.</p>
+<li><p>A name of several things is reported, not linked to the first.</p>
 </li>
-<li><p>Glossary terms are found; Sphinx 9’s <code>:any:</code> misses them.</p>
-</li>
-<li><p>A label above no heading is found, showing the label, as <code>:ref:</code>
-does here; Sphinx’s <code>:any:</code> does not find it.</p>
-</li>
-<li><p>Entities are found, since each is a label.</p>
+<li><p>Terms and labels without a title are found; Sphinx misses them.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>:doc:</code> role</p>
+<td><p><a href="features/links/references.html#doc-role">Links to pages</a> (<code>:doc:</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>A leading <code>/</code> resolves from the Bazel workspace root, where every
-document’s path starts, not from the directory holding the site’s
-sources — as a toctree entry’s does.</p>
+<li><p>A leading <code>/</code> stands for the root of the workspace.</p>
 </li>
-<li><p>A target ending in <code>.rst</code> is found; Sphinx looks for a document
-named <code>….rst</code> and finds nothing.</p>
-</li>
-<li><p>An unknown document is drawn as a broken link and reported as
-<code>link.broken-doc</code>; Sphinx shows the target as plain text.</p>
+<li><p>The path may end in <code>.rst</code>.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>:download:</code> role</p>
+<td><p><a class="reference internal" href="features/media/downloads.html"><span class="doc">Downloads</span></a> (<code>:download:</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>A file keeps its path from the Bazel workspace root under
-<code>_downloads/</code>; Sphinx copies it to <code>_downloads/&lt;hash&gt;/&lt;name&gt;</code>.</p>
+<li><p>The file must be declared in <code>downloads</code>.</p>
 </li>
-<li><p>A leading <code>/</code> resolves from the Bazel workspace root, as
-<code>:doc:</code>’s does.</p>
-</li>
-<li><p>A file not declared in the library’s <code>downloads</code> fails the build
-as <code>download.undeclared</code>; Sphinx warns and shows the text unlinked.</p>
+<li><p>It keeps its path under <code>_downloads/</code>.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>:numref:</code> role</p>
+<td><p><a class="reference internal" href="features/links/numref.html"><span class="doc">Links by number</span></a> (<code>:numref:</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>A title Sphinx could not apply, such as one with no <code>%s</code> or
-<code>{number}</code>, is reported while parsing as
-<code>numref.invalid-format</code>; Sphinx warns while resolving it, and
-crashes on an unbalanced brace.</p>
+<li><p>Sections that <code>.. sectnum::</code> numbers have a number, too.</p>
 </li>
-<li><p>An unknown label is drawn as a broken link and reported as
-<code>link.broken-numref</code>; Sphinx shows the text.</p>
-</li>
-<li><p>A section numbered by <code>.. sectnum::</code> shows its number; Sphinx
-numbers only sections a <code>:numbered:</code> toctree reaches.</p>
-</li>
-<li><p><code>numfig_format</code> accepts <code>{number}</code>, which Sphinx cannot write
-in front of a caption, and refuses <code>{name}</code> when the site config
-loads.</p>
-</li>
-<li><p><code>:external:numref:</code> is refused as <code>numref.external</code>, since an
-<code>objects.inv</code> holds no numbers.</p>
+<li><p><code>numfig_format</code> takes <code>{number}</code>, but not <code>{name}</code>.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>:code:</code> role</p>
+<td><p><a class="reference internal" href="features/text/roles.html"><span class="doc">Roles</span></a>: <code>:code:</code></p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Rendered as <code>&lt;code class="code"&gt;</code>, without docutils’
-<code>docutils literal notranslate</code> classes or the
-<code>&lt;span class="pre"&gt;</code> around each word, as an inline literal is.</p>
-</li>
-<li><p>Highlighted by syntect’s grammars rather than Pygments, as a code
-block is. A language no grammar highlights is reported as
-<code>code-role.unknown-language</code>; Sphinx warns as
-<code>misc.highlighting_failure</code>.</p>
+<li><p>Simpler HTML, and other grammars than Pygments’.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>:pep:</code> role</p>
+<td><p><a class="reference internal" href="features/links/registry_roles.html"><span class="doc">PEP, RFC, CVE and CWE</span></a>
+(<code>:pep:</code>, <code>:rfc:</code>, <code>:cve:</code>, <code>:cwe:</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Only ASCII digits are a number: <code>+8</code>, <code>8_0</code> and non-ASCII
-digits, which Python’s <code>int()</code> accepts, are refused.</p>
+<li><p><code>:cve:</code> checks its target.</p>
 </li>
-<li><p>A target that is not a number is reported as <code>pep.invalid-number</code>
-and shown as its source text; Sphinx reports an error and shows a
-<code>problematic</code> node.</p>
-</li>
-<li><p>The PEP index is <code>rinx.toml</code>’s <code>pep_base_url</code>, not a
-<code>docutils.conf</code> setting.</p>
-</li>
-<li><p>Its index anchor is numbered after the document’s <code>.. index::</code>
-anchors rather than in document order among them.</p>
+<li><p>The addresses are set in <code>rinx.toml</code>, not in <code>docutils.conf</code>.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p>docutils’ <code>:pep-reference:</code> role</p>
+<td><p><a class="reference internal" href="features/links/registry_roles.html"><span class="doc">Plain links to PEPs and RFCs</span></a>
+(<code>:pep-reference:</code>, <code>:rfc-reference:</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Only ASCII digits are a number, as for <code>:pep:</code>.</p>
-</li>
-<li><p>A target that is not a number from 0 to 9999 is reported as
-<code>pep-reference.invalid-number</code> and shown as its source text;
-docutils reports an error and shows a <code>problematic</code> node.</p>
-</li>
-<li><p>The PEP index is <code>rinx.toml</code>’s <code>pep_base_url</code>, and the page is
-always <code>pep-%04d</code>: docutils’ <code>pep_file_url_template</code> cannot be
-changed.</p>
+<li><p><code>pep_file_url_template</code> is not supported.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>:rfc:</code> role</p>
+<td><p><a class="reference internal" href="features/links/index_entries.html"><span class="doc">Index entries in a sentence</span></a>
+(<code>:index:</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="features/text/roles.html"><span class="doc">Roles</span></a>: <code>:sub:</code>/<code>:subscript:</code> and
+<code>:sup:</code>/<code>:superscript:</code></p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Only ASCII digits are a number, as for <code>:pep:</code>.</p>
-</li>
-<li><p>A target that is not a number is reported as <code>rfc.invalid-number</code>
-and shown as its source text; Sphinx reports an error and shows a
-<code>problematic</code> node.</p>
-</li>
-<li><p>The RFC index is <code>rinx.toml</code>’s <code>rfc_base_url</code>, not a
-<code>docutils.conf</code> setting.</p>
-</li>
-<li><p>Its index anchor is numbered after the document’s <code>.. index::</code>
-anchors, as for <code>:pep:</code>.</p>
+<li><p>Plain text in the navigation and the page title.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>:cve:</code> role</p>
+<td><p><a class="reference internal" href="features/text/default_role/index.html"><span class="doc">Default role</span></a> (single-backquoted
+text without a role), and a role written after the text
+(<code>`text`:role:</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>A target must be a year and a sequence number (<code>2024-3094</code>),
-optionally followed by <code>#</code> and an anchor; anything else is
-reported as <code>cve.invalid-id</code> and shown as its source text.
-Sphinx accepts any target, so a full <code>CVE-2024-3094</code> links
-<code>id=CVE-CVE-2024-3094</code> there without a warning; here it is
-refused with a hint to drop the prefix.</p>
-</li>
-<li><p>Its index anchor is numbered as for <code>:pep:</code>.</p>
+<li><p>An unknown library <code>default_role</code> fails the build.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>:cwe:</code> role</p>
+<td><p><a class="reference internal" href="features/text/roles.html"><span class="doc">Roles</span></a>: <code>:title-reference:</code>/<code>:title:</code>/<code>:t:</code></p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Only ASCII digits are a number, as for <code>:pep:</code>; anything else is
-reported as <code>cwe.invalid-number</code> and shown as its source text.</p>
-</li>
-<li><p>Its index anchor is numbered as for <code>:pep:</code>.</p>
-</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td><p>docutils’ <code>:rfc-reference:</code> role</p>
-</td>
-<td><p>✅ ℹ️</p>
-</td>
-<td><ul>
-<li><p>Only ASCII digits are a number, as for <code>:pep:</code>.</p>
-</li>
-<li><p>A target that is not a number of at least 1 is reported as
-<code>rfc-reference.invalid-number</code> and shown as its source text;
-docutils reports an error and shows a <code>problematic</code> node.</p>
-</li>
-<li><p>The RFC index is <code>rinx.toml</code>’s <code>rfc_base_url</code>.</p>
-</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td><p><code>:index:</code> role</p>
-</td>
-<td><p>✅ ℹ️</p>
-</td>
-<td><ul>
-<li><p>Its index anchor is numbered after the document’s <code>.. index::</code>
-anchors, in document order among the registry roles’ anchors, as
-for <code>:pep:</code>.</p>
-</li>
-<li><p>An entry its type cannot split is reported as
-<code>index-role.invalid-single</code>, <code>index-role.invalid-pair</code>,
-<code>index-role.invalid-triple</code>, <code>index-role.invalid-see</code> or
-<code>index-role.invalid-seealso</code> while parsing, and makes no entry;
-Sphinx warns only while building the index. The text is shown in
-both.</p>
-</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td><p><code>:sub:</code>/<code>:subscript:</code> and <code>:sup:</code>/<code>:superscript:</code> roles</p>
-</td>
-<td><p>✅ ℹ️</p>
-</td>
-<td><ul>
-<li><p>A section title holding one shows it as plain text in the
-navigation and the page title, as for emphasis; Sphinx keeps the
-markup in its toctree.</p>
-</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td><p>Default role (single-backquoted text without a role), and a role
-written after the text (<code>`text`:role:</code>)</p>
-</td>
-<td><p>✅ ℹ️</p>
-</td>
-<td><ul>
-<li><p>An unknown library <code>default_role</code> fails the build; Sphinx warns.</p>
-</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td><p><code>:title-reference:</code>/<code>:title:</code>/<code>:t:</code> role</p>
-</td>
-<td><p>✅ ℹ️</p>
-</td>
-<td><ul>
-<li><p>A section title holding one shows it as plain text in the
-navigation and the page title, as for emphasis.</p>
+<li><p>Plain text in the navigation and the page title.</p>
 </li>
 </ul>
 </td>
@@ -789,26 +606,25 @@ which the language server shows as information in a Sphinx project.</p>
 </thead>
 <tbody>
 <tr>
-<td><p>Bullet lists</p>
+<td><p><a class="reference internal" href="features/text/lists.html"><span class="doc">Bullet lists</span></a></p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p>Enumerated lists</p>
+<td><p><a class="reference internal" href="features/text/lists.html"><span class="doc">Enumerated lists</span></a></p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>The prefix and suffix are rendered, so <code>(a)</code> and <code>a.</code> differ in
-the HTML; Sphinx drops them.</p>
+<li><p>Shown with the punctuation as written: <code>(a)</code> or <code>a.</code>.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p>Definition lists</p>
+<td><p><a class="reference internal" href="features/text/lists.html"><span class="doc">Definition lists</span></a></p>
 </td>
 <td><p>🔶</p>
 </td>
@@ -834,14 +650,14 @@ and targets, is read, and only <code>:orphan:</code> is interpreted.</p>
 </td>
 </tr>
 <tr>
-<td><p>Option lists</p>
+<td><p><a href="features/text/lists.html#option-lists">Option lists</a></p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p>Literal blocks</p>
+<td><p><a class="reference internal" href="features/code/literal_blocks.html"><span class="doc">Literal blocks</span></a></p>
 </td>
 <td><p>✅</p>
 </td>
@@ -860,18 +676,18 @@ blocks are reported and shown as written.</p>
 </td>
 </tr>
 <tr>
-<td><p>Block quotes and attributions</p>
+<td><p><a href="features/text/quotes_and_lines.html#block-quotes">Block quotes and attributions</a></p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>An indented comment does not nest into a block quote.</p>
+<li><p>An indented comment does not start one.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p>Line blocks</p>
+<td><p><a href="features/text/quotes_and_lines.html#line-blocks">Line blocks</a></p>
 </td>
 <td><p>✅</p>
 </td>
@@ -898,51 +714,40 @@ blocks are reported and shown as written.</p>
 </thead>
 <tbody>
 <tr>
-<td><p>Grid tables</p>
+<td><p><a class="reference internal" href="features/tables/tables.html"><span class="doc">Grid tables</span></a></p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p>Simple tables</p>
+<td><p><a class="reference internal" href="features/tables/simple_tables.html"><span class="doc">Simple tables</span></a></p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p><code>.. table::</code></p>
+<td><p><a class="reference internal" href="features/tables/table_directive.html"><span class="doc">A title for a drawn table</span></a>
+(<code>.. table::</code>)</p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p><code>.. list-table::</code></p>
+<td><p><a class="reference internal" href="features/tables/list_table.html"><span class="doc">List tables</span></a> (<code>.. list-table::</code>)</p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p><code>.. csv-table::</code></p>
+<td><p><a class="reference internal" href="features/tables/csv_table.html"><span class="doc">CSV tables</span></a> (<code>.. csv-table::</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
-<td><ul>
-<li><p><code>:url:</code> is not supported: the build never fetches.</p>
-</li>
-<li><p><code>:encoding:</code> is UTF-8 only.</p>
-</li>
-<li><p><code>:delim:</code>, <code>:quote:</code> and <code>:escape:</code> must be ASCII.</p>
-</li>
-<li><p><code>:delim: tab</code> also splits content written in the document; docutils
-expands its tabs to spaces first and makes one column of it.</p>
-</li>
-<li><p>A <code>:file:</code> must be declared in <code>parse_data</code>.</p>
-</li>
-</ul>
+<td><p>No <code>:url:</code>; files in UTF-8 only.</p>
 </td>
 </tr>
 </tbody>
@@ -994,7 +799,8 @@ discards the directive.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>.. toctree::</code></p>
+<td><p><a class="reference internal" href="features/structure/toctree/index.html"><span class="doc">Table of contents</span></a>
+(<code>.. toctree::</code>)</p>
 </td>
 <td><p>🔶</p>
 </td>
@@ -1005,29 +811,26 @@ discards the directive.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>.. code-block::</code></p>
+<td><p><a class="reference internal" href="features/code/code_blocks.html"><span class="doc">Code blocks</span></a> (<code>.. code-block::</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Session and traceback languages (<code>pycon</code>, <code>console</code>, <code>pytb</code>,
-…) render unhighlighted.</p>
-</li>
-<li><p>A few grammars (e.g. <code>powershell</code>) fall back to plain text with
-<code>code-block.highlight-failed</code>.</p>
+<li><p>Other grammars than Pygments’; sessions and tracebacks are not
+highlighted.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. code::</code></p>
+<td><p><a class="reference internal" href="features/code/code_blocks.html"><span class="doc">Code blocks</span></a> (<code>.. code::</code>)</p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p><code>.. highlight::</code></p>
+<td><p><a href="features/code/code_blocks.html#highlight-directive">One language for the whole page</a> (<code>.. highlight::</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
@@ -1038,7 +841,7 @@ discards the directive.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>.. index::</code></p>
+<td><p><a class="reference internal" href="features/links/index_entries.html"><span class="doc">Index entries</span></a> (<code>.. index::</code>)</p>
 </td>
 <td><p>🔶</p>
 </td>
@@ -1049,15 +852,10 @@ discards the directive.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>.. index::</code> <code>see</code>/<code>seealso</code> entries</p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
 <td><p><a class="reference internal" href="features/boxes/admonitions.html"><span class="doc">Admonitions</span></a> (<code>.. note::</code>,
-<code>.. warning::</code>, …, <code>.. admonition::</code>)</p>
+<code>.. attention::</code>, <code>.. caution::</code>, <code>.. danger::</code>, <code>.. error::</code>,
+<code>.. hint::</code>, <code>.. important::</code>, <code>.. tip::</code>, <code>.. warning::</code>,
+<code>.. admonition::</code>)</p>
 </td>
 <td><p>🔶</p>
 </td>
@@ -1095,55 +893,38 @@ discards the directive.</p>
 <td></td>
 </tr>
 <tr>
-<td><p><code>.. image::</code></p>
+<td><p><a class="reference internal" href="features/media/images.html"><span class="doc">Images</span></a> (<code>.. image::</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>A <code>:scale:</code> without <code>:width:</code> or <code>:height:</code> is dropped with
-<code>image.scale-no-dimensions</code>.</p>
+<li><p>The file must be declared in <code>images</code>.</p>
 </li>
-<li><p><code>:loading: embed</code> on an external URL links it instead.</p>
+<li><p><code>:scale:</code> needs a <code>:width:</code> or <code>:height:</code>.</p>
 </li>
 <li><p>The <code>logo.*</code> wildcard is not supported.</p>
-</li>
-<li><p>Images keep their source path under <code>_images/</code> instead of being
-flattened.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. figure::</code></p>
+<td><p><a class="reference internal" href="features/media/figures.html"><span class="doc">Figures</span></a> (<code>.. figure::</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
 <li><p>As <code>.. image::</code>.</p>
 </li>
-<li><p><code>:figwidth: image</code> becomes CSS <code>width: fit-content</code>.</p>
-</li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. include::</code></p>
+<td><p><a class="reference internal" href="features/structure/includes.html"><span class="doc">Text from another file</span></a> (<code>.. include::</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p><code>:parser:</code> is not supported.</p>
-</li>
-<li><p><code>:encoding:</code> is UTF-8 only.</p>
-</li>
-<li><p>Options that select nothing are reported, as is <code>:code:</code> beside
-<code>:literal:</code>.</p>
-</li>
-<li><p><code>:number-lines:</code> must be positive; zero or a negative number is
-reported.</p>
-</li>
-<li><p>Includes nest at most 16 deep, and files included repeatedly add up to
-at most 16 MiB.</p>
+<li><p><code>:parser:</code> is not supported, and <code>:encoding:</code> is UTF-8 only.</p>
 </li>
 <li><p>The file must be declared in <code>parse_data</code>, and not in <code>srcs</code>.</p>
 </li>
@@ -1151,24 +932,13 @@ at most 16 MiB.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>.. literalinclude::</code></p>
+<td><p><a class="reference internal" href="features/code/literalinclude.html"><span class="doc">Code from a file</span></a>
+(<code>.. literalinclude::</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p><code>:pyobject:</code> is refused; use <code>:start-after:</code>/<code>:end-before:</code>.</p>
-</li>
-<li><p><code>:dedent:</code> removes only whitespace, never text.</p>
-</li>
-<li><p><code>:lineno-match:</code> is refused with a discontinuous <code>:lines:</code>.</p>
-</li>
-<li><p>Of two options that contradict each other, one is reported and
-ignored, where Sphinx shows nothing.</p>
-</li>
-<li><p>The path a <code>:caption:</code> without a value shows is never read as
-markup.</p>
-</li>
-<li><p><code>:encoding:</code> is UTF-8 only.</p>
+<li><p><code>:pyobject:</code> is not supported.</p>
 </li>
 <li><p>The file must be declared in <code>parse_data</code>.</p>
 </li>
@@ -1176,71 +946,56 @@ markup.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>sphinx.ext.doctest</code> directives (<code>.. doctest::</code>,
-<code>.. testcode::</code>, …)</p>
+<td><p><a class="reference internal" href="features/code/doctests.html"><span class="doc">Tested examples</span></a>
+(<code>sphinx.ext.doctest</code>: <code>.. doctest::</code>, <code>.. testcode::</code>,
+<code>.. testoutput::</code>, <code>.. testsetup::</code>, <code>.. testcleanup::</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Executed by the opt-in <code>rinx_doctest_tests</code> target, not by the
-site build (see <a href="rules.html#rules">Bazel rules</a>).</p>
+<li><p>Run by a Bazel test, not by the site build.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p>Doctest blocks (<code>&gt;&gt;&gt;</code> without a directive)</p>
+<td><p><a class="reference internal" href="features/code/doctests.html"><span class="doc">Doctest blocks</span></a> (<code>&gt;&gt;&gt;</code> without a
+directive)</p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p><code>.. contents::</code></p>
+<td><p><a class="reference internal" href="features/structure/contents.html"><span class="doc">Contents of a page</span></a> (<code>.. contents::</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Cannot backlink sections that come before it.</p>
+<li><p>Titles above the list do not lead back to it.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. sectnum::</code> / <code>.. section-numbering::</code></p>
+<td><p><a class="reference internal" href="features/structure/sectnum.html"><span class="doc">Numbered sections</span></a> (<code>.. sectnum::</code>,
+<code>.. section-numbering::</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p><code>:depth: 0</code> means unlimited.</p>
-</li>
-<li><p><code>:start: 0</code> is refused.</p>
-</li>
-<li><p>An unset <code>:suffix:</code> is empty, not a non-breaking space.</p>
-</li>
 <li><p><code>:prefix:</code> and <code>:suffix:</code> are trimmed of whitespace.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. math::</code></p>
+<td><p><a class="reference internal" href="features/media/math.html"><span class="doc">Equations</span></a> (<code>.. math::</code>)</p>
 </td>
 <td><p>🔶</p>
 </td>
 <td><ul>
-<li><p>Multi-line equations use <code>aligned</code> instead of <code>split</code> (same
-layout).</p>
-</li>
-<li><p><code>math_number_all</code> and <code>math_numfig</code> are not supported: only
-labelled equations are numbered, per document.</p>
-</li>
-<li><p>Under <code>:nowrap:</code>, environments such as <code>align</code> restart their
-count in every directive.</p>
-</li>
-<li><p>An equation whose <code>id</code> another equation of the page has (<code>a_b</code>
-and <code>a b</code>), or whose label leaves nothing for one, is numbered
-<code>equation-0</code>, <code>equation-1</code>, …; Sphinx writes one <code>id</code> twice.</p>
+<li><p><code>math_number_all</code> and <code>math_numfig</code> are not supported.</p>
 </li>
 </ul>
 </td>
@@ -1364,32 +1119,20 @@ it, and not reported.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>.. role::</code></p>
+<td><p><a class="reference internal" href="features/text/roles.html"><span class="doc">Roles of your own</span></a> (<code>.. role::</code>)</p>
 </td>
 <td><p>🔶</p>
 </td>
 <td><ul>
-<li><p>Only a role derived from <code>code</code> (<code>.. role:: python(code)</code>), with
-<code>:language:</code> and <code>:class:</code>, or from <code>sub</code>, <code>subscript</code>,
-<code>sup</code> or <code>superscript</code> (<code>.. role:: chem(sub)</code>), with
-<code>:class:</code>. Any other base, or none, is reported as
-<code>role.unsupported-base</code> and the role is not defined.</p>
+<li><p>Only based on <code>code</code>, <code>sub</code> or <code>sup</code>.</p>
 </li>
-<li><p>A name rinx already gives a role (<code>:ref:</code>, <code>:code:</code>, an entity
-role, …) is refused as <code>role.builtin-name</code>; docutils lets a
-document replace it.</p>
-</li>
-<li><p><code>:class:</code> names are normalized as docutils does, except that a
-non-ASCII letter is not reduced to its ASCII base first.</p>
-</li>
-<li><p><code>:language: none</code> highlights nothing and adds no <code>highlight</code>
-class; Sphinx adds <code>highlight none</code>.</p>
+<li><p>Cannot replace a role that rinx has.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. default-role::</code></p>
+<td><p><a class="reference internal" href="features/text/default_role/index.html"><span class="doc">Single backquotes</span></a> (<code>.. default-role::</code>)</p>
 </td>
 <td><p>✅</p>
 </td>
@@ -1434,7 +1177,8 @@ class; Sphinx adds <code>highlight none</code>.</p>
 <td><p>❌</p>
 </td>
 <td><ul>
-<li><p><code>.. if-builder::</code> covers the builder case.</p>
+<li><p><a class="reference internal" href="features/structure/if_builder.html"><span class="doc">if-builder</span></a> covers the builder
+case.</p>
 </li>
 </ul>
 </td>
@@ -1516,102 +1260,64 @@ sphinx-design)</p>
 <td></td>
 </tr>
 <tr>
-<td><p><code>.. needtable::</code> (sphinx-needs), as <code>.. entity-table::</code></p>
+<td><p><a class="reference internal" href="entities/tables.html"><span class="doc">Tables of entities</span></a> (<code>.. entity-table::</code>, <code>..
+needtable::</code> of sphinx-needs)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p><code>:style: datatables</code> is refused.</p>
-</li>
-<li><p><code>:show_filters:</code>, <code>:show_parts:</code>, <code>:filter-func:</code>,
-<code>:filter_warning:</code>, <code>:cypher:</code>, <code>:export_id:</code>,
-<code>:max_items:</code>, <code>:page_size:</code>, <code>:sort_by:</code>, <code>:style_row:</code>,
-<code>:style_col:</code> and <code>:tags:</code>/<code>:status:</code>/<code>:types:</code> are not
+<li><p><code>:style: datatables</code> and the options that call Python are not
 supported.</p>
 </li>
-<li><p>Rows are ordered by id unless <code>:sort:</code> is given.</p>
-</li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. needflow::</code> (sphinx-needs), as <code>.. entity-flow::</code></p>
+<td><p><a class="reference internal" href="entities/flowcharts.html"><span class="doc">Flowcharts of entities</span></a> (<code>..
+entity-flow::</code>, <code>.. needflow::</code> of sphinx-needs)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Without <code>:relations:</code>, every declared relation is drawn, not just
-<code>links</code>.</p>
+<li><p>Draws every relation, not just <code>links</code>.</p>
 </li>
-<li><p>Edges to entities outside the filter are not drawn.</p>
-</li>
-<li><p><code>:direction:</code> is <code>TB</code> or <code>LR</code> only.</p>
-</li>
-<li><p><code>:show_filters:</code>, <code>:show_legend:</code>, <code>:highlight:</code>,
-<code>:border_color:</code>, <code>:filter-func:</code>, <code>:cypher:</code>,
-<code>:filter_warning:</code>, <code>:export_id:</code>, <code>:max_items:</code>,
-<code>:sort_by:</code>, <code>:engine:</code>, <code>:alt:</code>, <code>:height:</code>, the
-<code>:root_id:</code> family and <code>:tags:</code>/<code>:status:</code>/<code>:types:</code> are
-refused.</p>
-</li>
-<li><p>Needs <code>diagrams = True</code> on the library.</p>
+<li><p><code>:highlight:</code>, <code>:root_id:</code> and others are not supported.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. needsequence::</code> (sphinx-needs), as <code>.. entity-sequence::</code></p>
+<td><p><a class="reference internal" href="entities/sequence_diagrams.html"><span class="doc">Sequence diagrams of entities</span></a> (<code>..
+entity-sequence::</code>, <code>.. needsequence::</code> of sphinx-needs)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
 <li><p><code>:relations:</code> is mandatory.</p>
 </li>
-<li><p>Several starts share one visited set: nothing is drawn twice.</p>
-</li>
-<li><p>Every lifeline is declared with its title.</p>
-</li>
-<li><p>An unknown start warns; the other starts are still drawn.</p>
-</li>
-<li><p><code>:show_filters:</code>, <code>:show_legend:</code>, <code>:show_link_names:</code>,
-<code>:highlight:</code>, <code>:filter-func:</code>, <code>:sort_by:</code>, <code>:export_id:</code>,
-<code>:filter_warning:</code>, <code>:height:</code>, <code>:engine:</code> and
-<code>:tags:</code>/<code>:status:</code>/<code>:types:</code> are refused.</p>
-</li>
-<li><p>Needs <code>diagrams = True</code> on the library.</p>
+</ul>
+</td>
+</tr>
+<tr>
+<td><p><a class="reference internal" href="entities/charts.html"><span class="doc">Pie charts</span></a> (<code>.. entity-pie::</code>, <code>..
+needpie::</code> of sphinx-needs)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p><code>:explode:</code>, <code>:shadow:</code> and <code>:style:</code> are not supported.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. needpie::</code> (sphinx-needs), as <code>.. entity-pie::</code></p>
+<td><p><a class="reference internal" href="entities/charts.html"><span class="doc">Bar charts</span></a> (<code>.. entity-bar::</code>, <code>..
+needbar::</code> of sphinx-needs)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p><code>:labels:</code> of the wrong length warns; the wedges are still drawn.</p>
-</li>
-<li><p><code>:explode:</code>, <code>:shadow:</code>, <code>:style:</code>, <code>:filter-func:</code>,
-<code>:filter_warning:</code>, <code>:cypher:</code> and
-<code>:tags:</code>/<code>:status:</code>/<code>:types:</code> are refused.</p>
-</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td><p><code>.. needbar::</code> (sphinx-needs), as <code>.. entity-bar::</code></p>
-</td>
-<td><p>✅ ℹ️</p>
-</td>
-<td><ul>
-<li><p>A ragged row is padded with zeros and warns.</p>
-</li>
-<li><p>A label list of the wrong length keeps the data and warns.</p>
-</li>
-<li><p>A rotation that is not whole degrees is refused.</p>
-</li>
-<li><p><code>:style:</code> and <code>:status:</code>/<code>:tags:</code>/<code>:types:</code>/<code>:cypher:</code>
-are refused.</p>
+<li><p><code>:style:</code> is not supported.</p>
 </li>
 </ul>
 </td>
@@ -1625,41 +1331,27 @@ are refused.</p>
 <td></td>
 </tr>
 <tr>
-<td><p><code>.. needimport::</code> (sphinx-needs)</p>
+<td><p><a class="reference internal" href="entities/importing.html"><span class="doc">Importing needs</span></a> (<code>.. needimport::</code> of
+sphinx-needs)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>The file must be declared in <code>parse_data</code>; a URL is refused.</p>
+<li><p>Nothing is downloaded.</p>
 </li>
-<li><p><code>needs_import_keys</code> is the <code>[import_keys]</code> table of the entity
-schema; an undeclared key is refused.</p>
-</li>
-<li><p><code>:hide:</code>, <code>:collapse:</code>, <code>:layout:</code>, <code>:style:</code>,
-<code>:template:</code>, <code>:pre_template:</code>, <code>:post_template:</code>,
-<code>:allow_type_coercion:</code> and <code>:parse_by_doctype:</code> are refused.</p>
-</li>
-<li><p>Named sections cannot be imported.</p>
-</li>
-<li><p>Warnings from imported prose carry no position.</p>
+<li><p>The options for layouts and templates are not supported.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. needextend::</code> (sphinx-needs), as <code>.. entity-update::</code></p>
+<td><p><a class="reference internal" href="entities/updates.html"><span class="doc">Updating entities</span></a> (<code>.. entity-update::</code>,
+<code>.. needextend::</code> of sphinx-needs)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Renders a box by default; set <code>show_entity_updates</code> to hide it.</p>
-</li>
-<li><p>The original value and every change stay traceable.</p>
-</li>
-<li><p>Conflicting updates warn.</p>
-</li>
-<li><p><code>id</code>, <code>type</code>, <code>type_name</code>, <code>docname</code>, <code>title</code> and
-sections cannot be changed.</p>
+<li><p>Contradicting updates warn, and the title cannot be changed.</p>
 </li>
 </ul>
 </td>
@@ -1670,8 +1362,7 @@ sections cannot be changed.</p>
 <td><p>❌</p>
 </td>
 <td><ul>
-<li><p>Refused: the build never queries external services. Import a
-<code>needs.json</code> with <code>.. needimport::</code> instead.</p>
+<li><p>Refused, since a build asks no services. <a class="reference internal" href="entities/importing.html"><span class="doc">Import a needs.json</span></a> instead.</p>
 </li>
 </ul>
 </td>
@@ -1684,73 +1375,55 @@ sections cannot be changed.</p>
 <td></td>
 </tr>
 <tr>
-<td><p><code>.. uml::</code> / <code>.. plantuml::</code> (sphinxcontrib-plantuml)</p>
+<td><p><a class="reference internal" href="features/media/diagrams.html"><span class="doc">Diagrams</span></a> (<code>.. uml::</code> / <code>.. plantuml::</code> of
+sphinxcontrib-plantuml)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
 <li><p>Needs <code>diagrams = True</code> on the library.</p>
 </li>
-<li><p>Laid out by the ELK engine bundled in PlantUML, never a Graphviz
-<code>dot</code> on the host, so layouts differ from a Sphinx build’s.</p>
-</li>
-<li><p>Text is measured with the DejaVu fonts the build brings, never the
-host’s, whatever font a diagram names, so a Linux host needs no fonts
-installed.</p>
-</li>
-<li><p><code>:scale:</code> without <code>:width:</code> warns.</p>
-</li>
-<li><p><code>:save:</code>, <code>:alt:</code>, <code>:height:</code>, <code>:max-width:</code>,
-<code>:html_format:</code> and <code>:latex_format:</code> are refused.</p>
-</li>
-<li><p><code>:config:</code> names a preamble in <code>rinx.toml</code>’s <code>[uml_configs]</code>.</p>
+<li><p><code>:alt:</code>, <code>:height:</code>, <code>:max-width:</code>, <code>:html_format:</code> and
+<code>:latex_format:</code> are not supported.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. needuml::</code> / <code>.. needarch::</code> (sphinx-needs), as
-<code>.. entity-diagram::</code> / <code>.. entity-arch::</code></p>
+<td><p><a class="reference internal" href="entities/architecture.html"><span class="doc">Architecture diagrams</span></a> (<code>..
+entity-diagram::</code>, <code>.. entity-arch::</code>, <code>.. needuml::</code> and <code>..
+needarch::</code> of sphinx-needs)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>As <code>.. uml::</code>.</p>
-</li>
-<li><p><code>imports()</code> takes an explicit id.</p>
+<li><p><code>:save:</code> is not supported, and <code>imports()</code> takes an id.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. if-builder::</code> (sphinx-simplepdf)</p>
+<td><p><a class="reference internal" href="features/structure/if_builder.html"><span class="doc">Text for one format</span></a> (<code>.. if-builder::</code> of
+sphinx-simplepdf)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>No <code>&lt;div class="docutils container"&gt;</code> wrapper, so headings inside
-stay sections.</p>
-</li>
-<li><p>An unknown builder name warns.</p>
-</li>
-<li><p>An empty selected body warns.</p>
+<li><p>An unknown builder name warns, and so does an empty block.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
 <td><a id="compatibility-rst-example"></a>
-<p><code>.. rst-example::</code> (sphinx-immaterial), also as
-<code>.. rest-example::</code> (sphinx-toolbox)</p>
+<p><a class="reference internal" href="features/code/rst_example.html"><span class="doc">Source and result</span></a> (<code>.. rst-example::</code> of
+sphinx-immaterial, <code>.. rest-example::</code> of sphinx-toolbox)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Either name takes the options of both, except <code>:tab-width:</code>.</p>
-</li>
-<li><p><code>.. myst-example::</code> is not supported.</p>
-</li>
-<li><p>The other directives and roles of both extensions are not supported.</p>
+<li><p><code>:tab-width:</code>, <code>.. myst-example::</code>, and the other directives and
+roles of both extensions, are not supported.</p>
 </li>
 </ul>
 </td>
@@ -1876,14 +1549,20 @@ stay sections.</p>
 </thead>
 <tbody>
 <tr>
-<td><p><code>:no-index:</code>, <code>:no-index-entry:</code> and <code>:no-contents-entry:</code>
-(and <code>:noindex:</code>, <code>:noindexentry:</code>, <code>:nocontentsentry:</code>)</p>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Objects left out of the index</span></a>
+(<code>:no-index:</code>, <code>:no-index-entry:</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><code>:no-contents-entry:</code></p>
 </td>
 <td><p>🔶</p>
 </td>
 <td><ul>
-<li><p><code>:no-contents-entry:</code> has no effect, since rinx lists no objects
-in a local table of contents.</p>
+<li><p>Has no effect, since rinx lists no objects in the contents of a page.</p>
 </li>
 </ul>
 </td>
@@ -1902,7 +1581,7 @@ where Sphinx accepts it and does nothing, it does nothing.</p>
 </td>
 </tr>
 <tr>
-<td><p>Signatures wrapped with a trailing backslash</p>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Several signatures, and long ones</span></a></p>
 </td>
 <td><p>✅</p>
 </td>
@@ -1920,23 +1599,16 @@ where Sphinx accepts it and does nothing, it does nothing.</p>
 </td>
 </tr>
 <tr>
-<td><p>A label, term, equation, object or entity defined in two documents,
-or twice in one</p>
+<td><p>The same label, term, equation, object or entity defined twice</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Defines nothing, and every document defining it is warned; Sphinx
-warns and links to the definition it read last, which depends on
-the order documents are read in.</p>
+<li><p>Every definition after the first of a page, and every page, gets a
+warning. Sphinx links to the definition it read last.</p>
 </li>
-<li><p>Defined twice in one document, it is warned at each later
-definition, under the same code; only the first writes its anchor
-<code>id</code>. Several signatures of one name in one directive are one
-description, as in Sphinx.</p>
-</li>
-<li><p>A reference to it is reported as <code>link.ambiguous-target</code>, and a
-labelled equation is not numbered.</p>
+<li><p>A link to it is reported as <code>link.ambiguous-target</code>, and an equation
+is not numbered.</p>
 </li>
 </ul>
 </td>
@@ -1962,7 +1634,8 @@ labelled equation is not numbered.</p>
 </thead>
 <tbody>
 <tr>
-<td><p><code>.. py:function::</code> and <code>:func:</code></p>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Functions</span></a> (<code>.. py:function::</code>,
+<code>.. py:decorator::</code>, <code>:py:func:</code>)</p>
 </td>
 <td><p>🔶</p>
 </td>
@@ -1975,52 +1648,9 @@ and every Python object below.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>.. py:module::</code> and <code>:mod:</code></p>
-</td>
-<td><p>✅ ℹ️</p>
-</td>
-<td><ul>
-<li><p><code>:synopsis:</code>, <code>:platform:</code> and <code>:deprecated:</code> are shown only
-in the Python Module Index and a <code>:mod:</code> link’s tooltip, as in
-Sphinx; a synopsis wrapped over several lines is joined with a
-space, where Sphinx keeps the line break in the tooltip.</p>
-</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td><p>Python Module Index (<code>py-modindex.html</code>)</p>
-</td>
-<td><p>✅ ℹ️</p>
-</td>
-<td><ul>
-<li><p>Opt-in with <code>domain_indices = ["py-modindex"]</code> on <code>rinx_site</code>,
-where Sphinx writes it whenever a module is documented.</p>
-</li>
-<li><p>Submodules fold without JavaScript, behind a checkbox toggle.</p>
-</li>
-<li><p><code>:ref:`modindex`</code> and <code>:ref:`py-modindex`</code> are broken links on
-a site without the index, where Sphinx links a page it never wrote.</p>
-</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td><p><code>.. py:currentmodule::</code> and the <code>:module:</code> option</p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p><code>.. py:data::</code> and <code>:data:</code>/<code>:const:</code></p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p><code>.. py:method::</code> and <code>:meth:</code></p>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Methods</span></a> (<code>.. py:method::</code>,
+<code>.. py:classmethod::</code>, <code>.. py:staticmethod::</code>,
+<code>.. py:decoratormethod::</code>, <code>:py:meth:</code>)</p>
 </td>
 <td><p>🔶</p>
 </td>
@@ -2031,14 +1661,9 @@ a site without the index, where Sphinx links a page it never wrote.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>.. classmethod::</code> / <code>.. staticmethod::</code></p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p><code>.. py:class::</code> and <code>:class:</code></p>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Classes and exceptions</span></a>
+(<code>.. py:class::</code>, <code>.. py:exception::</code>, <code>:py:class:</code>,
+<code>:py:exc:</code>)</p>
 </td>
 <td><p>🔶</p>
 </td>
@@ -2049,7 +1674,8 @@ a site without the index, where Sphinx links a page it never wrote.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>.. py:attribute::</code> and <code>:attr:</code></p>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Attributes</span></a> (<code>.. py:attribute::</code>,
+<code>:py:attr:</code>)</p>
 </td>
 <td><p>🔶</p>
 </td>
@@ -2060,39 +1686,47 @@ a site without the index, where Sphinx links a page it never wrote.</p>
 </td>
 </tr>
 <tr>
-<td><a id="compatibility-py-roles"></a>
-<p><code>:py:obj:</code>, <code>:py:deco:</code>, <code>:py:type:</code> roles</p>
+<td><p><a class="reference internal" href="features/domains/python.html"><span class="doc">Variables and constants</span></a>
+(<code>.. py:data::</code>, <code>:py:data:</code>, <code>:py:const:</code>)</p>
+</td>
+<td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><a id="compatibility-py-property"></a>
+<p><code>.. py:property::</code></p>
 </td>
 <td><p>❌</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p><code>.. py:exception::</code> and <code>:exc:</code></p>
-</td>
-<td><p>🔶</p>
-</td>
-<td><ul>
-<li><p><code>:abstract:</code> is not supported.</p>
-</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td><p><code>:exc:</code>/<code>:class:</code> resolving to either kind</p>
-</td>
-<td><p>🔶</p>
-</td>
-<td><ul>
-<li><p><code>:obj:</code> is not supported.</p>
-</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td><p>Qualification by nesting and by <code>.. py:module::</code></p>
+<td><p><a class="reference internal" href="features/domains/python_modules.html"><span class="doc">Modules</span></a> (<code>.. py:module::</code>,
+<code>.. py:currentmodule::</code>, <code>:module:</code>, <code>:py:mod:</code>)</p>
 </td>
 <td><p>✅</p>
+</td>
+<td></td>
+</tr>
+<tr>
+<td><p><a href="../py-modindex.html">Python module index</a> (<code>py-modindex.html</code>)</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Opt-in with <code>domain_indices = ["py-modindex"]</code> on <code>rinx_site</code>.</p>
+</li>
+<li><p>Submodules fold without JavaScript.</p>
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td><a id="compatibility-py-roles"></a>
+<p><code>:py:obj:</code>, <code>:py:deco:</code>, <code>:py:type:</code> roles</p>
+</td>
+<td><p>❌</p>
 </td>
 <td></td>
 </tr>
@@ -2117,7 +1751,8 @@ a site without the index, where Sphinx links a page it never wrote.</p>
 </thead>
 <tbody>
 <tr>
-<td><p><code>.. c:function::</code> and <code>:func:</code></p>
+<td><p><a class="reference internal" href="features/domains/c.html"><span class="doc">Functions</span></a> (<code>.. c:function::</code>,
+<code>:c:func:</code>)</p>
 </td>
 <td><p>🔶</p>
 </td>
@@ -2125,35 +1760,28 @@ a site without the index, where Sphinx links a page it never wrote.</p>
 <li><p><code>:single-line-parameter-list:</code> is not supported, on this and
 every C object below.</p>
 </li>
-<li><p><code>:no-index:</code> is accepted, which Sphinx’s C domain refuses.</p>
-</li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. c:macro::</code> and <code>:macro:</code></p>
+<td><p><a class="reference internal" href="features/domains/c.html"><span class="doc">Macros</span></a> (<code>.. c:macro::</code>, <code>:c:macro:</code>)</p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p><code>.. c:struct::</code>, <code>.. c:union::</code>, <code>.. c:member::</code>,
-<code>.. c:var::</code> and their roles</p>
+<td><p><a class="reference internal" href="features/domains/c.html"><span class="doc">Structures and variables</span></a>
+(<code>.. c:struct::</code>, <code>.. c:union::</code>, <code>.. c:member::</code>,
+<code>.. c:var::</code>, <code>:c:struct:</code>, <code>:c:union:</code>, <code>:c:member:</code>,
+<code>:c:var:</code>, <code>:c:data:</code>)</p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p><code>:data:</code> role</p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p><code>.. c:type::</code> and <code>:type:</code></p>
+<td><p><a class="reference internal" href="features/domains/c.html"><span class="doc">Types</span></a> (<code>.. c:type::</code>, <code>:c:type:</code>)</p>
 </td>
 <td><p>✅</p>
 </td>
@@ -2176,26 +1804,25 @@ every C object below.</p>
 <td></td>
 </tr>
 <tr>
-<td><p><code>.. c:namespace::</code>, <code>.. c:namespace-push::</code>,
-<code>.. c:namespace-pop::</code></p>
+<td><p><a class="reference internal" href="features/domains/c.html"><span class="doc">Namespaces</span></a> (<code>.. c:namespace::</code>,
+<code>.. c:namespace-push::</code>, <code>.. c:namespace-pop::</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>An unmatched push inside a body ends with that body.</p>
+<li><p>A push inside an object ends with that object.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p>Name extraction from C declarations</p>
+<td><p>Every C declaration</p>
 </td>
 <td><p>🔶</p>
 </td>
 <td><ul>
-<li><p>Multiple declarators, K&amp;R definitions, expressions in array sizes
-and macro wrappers such as <code>PyAPI_FUNC(...)</code> fall back to a
-heuristic with a warning.</p>
+<li><p>Some, such as those with several names or a macro around them, get a
+warning and a guessed name.</p>
 </li>
 </ul>
 </td>
@@ -2221,32 +1848,23 @@ heuristic with a warning.</p>
 </thead>
 <tbody>
 <tr>
-<td><p><code>.. option::</code> / <code>.. cmdoption::</code> and <code>:option:</code></p>
+<td><p><a class="reference internal" href="features/domains/command_options.html"><span class="doc">Options of a program</span></a> (<code>.. program::</code>,
+<code>.. option::</code>, <code>.. cmdoption::</code>, <code>:option:</code>)</p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p><code>.. program::</code></p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p><code>.. glossary::</code> and <code>:term:</code></p>
+<td><p><a class="reference internal" href="features/links/glossary.html"><span class="doc">Glossary</span></a> (<code>.. glossary::</code>, <code>:term:</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>A directive or target between the entries is reported
-(<code>glossary.dropped-markup</code>), which Sphinx drops without a word, and
-text above the first term is shown.</p>
+<li><p>A directive between the terms is left out with a warning.</p>
 </li>
-<li><p>A <code>:term:</code> that several terms match only in another case is reported
-as <code>link.ambiguous-target</code> and not linked; Sphinx links the last
-one it read.</p>
+<li><p>A link that fits several terms only in another case is reported, not
+linked.</p>
 </li>
 </ul>
 </td>
@@ -2312,53 +1930,42 @@ one it read.</p>
 </thead>
 <tbody>
 <tr>
-<td><p>Several signatures per directive</p>
+<td><p><a href="features/domains/code_references.html#default-domain">Default domain</a> for directives and roles without
+one</p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p>Default domain for unprefixed directives and roles</p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p>Target resolution order</p>
+<td><p><a class="reference internal" href="features/domains/code_references.html"><span class="doc">Finding the target of a link</span></a></p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>The requested object type is checked in every search tier.</p>
+<li><p>A name that fits several objects does not link. Sphinx links to the
+first.</p>
 </li>
-<li><p>An ambiguous suffix match does not resolve; Sphinx links the first.</p>
+<li><p>A role links only to objects of its kind.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p>Explicit <code>title &lt;target&gt;</code> in domain roles</p>
+<td><p><a class="reference internal" href="features/domains/code_references.html"><span class="doc">Text of a link</span></a>:
+<code>title &lt;target&gt;</code>, <code>!target</code>, <code>~target</code>, <code>.target</code>, <code>target()</code></p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p>Targets nested in tables, lists and directive bodies</p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p>General-index entries for domain objects</p>
+<td><p>Index entries for objects</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Simplified entry text, e.g. <code>Greeter.greet (method)</code>.</p>
+<li><p>Simplified text, e.g. <code>Greeter.greet (method)</code>.</p>
 </li>
 </ul>
 </td>
@@ -2411,7 +2018,8 @@ one it read.</p>
 </td>
 </tr>
 <tr>
-<td><p><code>:external:</code> / <code>:external+name:</code></p>
+<td><p><a class="reference internal" href="features/links/intersphinx/index.html"><span class="doc">Links into other sites</span></a>
+(<code>:external:</code>, <code>:external+name:</code>)</p>
 </td>
 <td><p>✅</p>
 </td>
@@ -2449,7 +2057,7 @@ one it read.</p>
 </td>
 </tr>
 <tr>
-<td><p>Transitions</p>
+<td><p><a class="reference internal" href="features/text/headings.html"><span class="doc">Transitions</span></a></p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
@@ -2460,50 +2068,25 @@ one it read.</p>
 </td>
 </tr>
 <tr>
-<td><p>Comments</p>
+<td><p><a class="reference internal" href="features/text/comments.html"><span class="doc">Comments</span></a></p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p><code>.. image::logo.png</code> and <code>.. note  ::</code>, a directive rinx knows
-without the blank after its <code>::</code> or with too many before it, are
-read as that directive; docutils silently reads them as comments.</p>
-</li>
-<li><p>A name that differs from a directive’s only in blanks or punctuation,
-as in <code>.. code block:: python</code>, is reported as
-<code>directive.unknown</code> and shown rather than read as a comment.</p>
+<li><p>A mistyped directive is reported, not hidden as a comment.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p>Substitutions</p>
+<td><p><a class="reference internal" href="features/text/substitutions.html"><span class="doc">Substitutions</span></a></p>
 </td>
 <td><p>🔶</p>
 </td>
 <td><ul>
-<li><p><code>raw</code> substitutions are not supported.</p>
+<li><p><code>raw</code> and <code>date</code> are not supported.</p>
 </li>
-<li><p><code>replace</code> definitions refer to each other at most 32 deep, and the
-content put in place of references adds up to at most 16 MiB a
-document, where docutils limits the text of one definition.</p>
-</li>
-<li><p><code>date</code> is refused: it would make the build depend on the clock.</p>
-</li>
-<li><p>A definition with only a blank out of place (<code>.. |a|replace:: x</code>) or
-with several paragraphs is reported as <code>substitution.malformed</code>, as
-in docutils, but still defines the name.</p>
-</li>
-<li><p>An inline target in a <code>replace</code> definition is reported as
-<code>substitution.malformed</code> and shown as its text; docutils refuses
-the whole definition.</p>
-</li>
-<li><p>A <code>unicode</code> code naming no character and an image’s horizontal
-<code>:align:</code> are reported, as in docutils, but the name is still
-defined.</p>
-</li>
-<li><p>A substitution reference that is also a hyperlink reference
-(<code>|name|_</code>, <code>|name|__</code>) is shown as text.</p>
+<li><p>A substitution that is also a link (<code>|name|_</code>) is shown as text.</p>
 </li>
 </ul>
 </td>
@@ -2516,35 +2099,26 @@ defined.</p>
 <td></td>
 </tr>
 <tr>
-<td><p>Jinja-templated sources (a <code>source-read</code> hook in <code>conf.py</code>)</p>
+<td><p><a class="reference internal" href="features/structure/jinja/index.html"><span class="doc">Jinja templates</span></a> (a <code>source-read</code> hook in
+<code>conf.py</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Opt-in with <code>jinja = True</code>; <code>jinja_context</code> replaces
-<code>html_context</code>.</p>
-</li>
 <li><p>Whitespace control, computed template names and undefined values
 are refused.</p>
-</li>
-<li><p>Template names resolve from the source root.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>rst_prolog</code> and <code>rst_epilog</code></p>
+<td><p><a class="reference internal" href="features/structure/rst_prolog/index.html"><span class="doc">Text for all pages</span></a> (<code>rst_prolog</code>,
+<code>rst_epilog</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Files set per library (<code>rst_prolog</code>/<code>rst_epilog</code> attributes),
-not strings in <code>conf.py</code>.</p>
-</li>
-<li><p>A mistake in one is reported at its line in that file.</p>
-</li>
-<li><p>The language server reads them from <code>conf.py</code> when they are
-literal strings.</p>
+<li><p>Files set per library, not strings in <code>conf.py</code>.</p>
 </li>
 </ul>
 </td>
@@ -2581,11 +2155,16 @@ literal strings.</p>
 </thead>
 <tbody>
 <tr>
-<td><p><code>path:line:column</code> on every warning</p>
+<td><p><a class="reference internal" href="features/problems/unknown_directives.html"><span class="doc">Warnings</span></a> with file, line,
+column and a code</p>
 </td>
-<td><p>✅</p>
+<td><p>✅ ℹ️</p>
 </td>
-<td></td>
+<td><ul>
+<li><p>The codes are an addition of rinx.</p>
+</li>
+</ul>
+</td>
 </tr>
 <tr>
 <td><p>Positions for <code>.. math::</code> LaTeX errors</p>
@@ -2610,35 +2189,34 @@ literal strings.</p>
 </td>
 </tr>
 <tr>
-<td><p>Stable diagnostic codes</p>
+<td><p><a class="reference internal" href="features/problems/noqa.html"><span class="doc">Silencing a warning</span></a> (<code>.. noqa:</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>rinx extension.</p>
+<li><p>An addition of rinx.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p><code>.. noqa:</code> suppression comments</p>
+<td><p><a class="reference internal" href="features/problems/unknown_directives.html"><span class="doc">Unknown directives</span></a></p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>rinx extension; <code>noqa.unknown-code</code> reports a mistyped code.</p>
+<li><p>A warning, and a box with the source on the page; Sphinx errors.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p>Unknown directives</p>
+<td><p><a class="reference internal" href="features/problems/ignored_roles/index.html"><span class="doc">Roles of your own extensions</span></a> (<code>ignored_roles</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>A warning and a visible error block quoting the source; Sphinx
-errors.</p>
+<li><p>An addition of rinx.</p>
 </li>
 </ul>
 </td>
@@ -2653,7 +2231,7 @@ errors.</p>
 </tbody>
 </table>
 <h2 id="entities-rinx-extension">Entities (rinx extension)</h2>
-<p>A project-declared construct vocabulary covering the ground of <a href="https://sphinx-needs.com/">sphinx-needs</a>; see <a href="entities.html#entities">Entities</a>.</p>
+<p>A project-declared construct vocabulary covering the ground of <a href="https://sphinx-needs.com/">sphinx-needs</a>; see <a href="entities/index.html#entities">Entities</a>.</p>
 <table class="list-table">
 <colgroup>
 <col style="width: 40.00%" />
@@ -2672,118 +2250,74 @@ errors.</p>
 </thead>
 <tbody>
 <tr>
-<td><p>User-declared entity types (<code>.. req::</code>, …)</p>
+<td><p><a class="reference internal" href="entities/schema.html"><span class="doc">Entity types of your own</span></a> (<code>.. req::</code>, …), with
+attributes, sections, relations, back-links, roles and ids</p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
 </tr>
 <tr>
-<td><p>Typed attributes</p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p>Named prose sections</p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p>Typed relations and derived back-links</p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p>Entity roles</p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p>Explicit, derived and generated ids</p>
-</td>
-<td><p>✅</p>
-</td>
-<td></td>
-</tr>
-<tr>
-<td><p>Value patterns (sphinx-needs’ <code>schemas.json</code> <code>pattern</code>)</p>
+<td><p><a href="entities/schema.html#entity-patterns">Patterns for values and ids</a></p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Rust <code>regex</code> dialect: no lookaround or backreferences.</p>
-</li>
-<li><p>Conditional and network rules are not converted.</p>
+<li><p>No look-around and no backreferences.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p>sphinx-needs configuration (<code>needs_*</code>, <code>ubproject.toml</code>,
-<code>schemas.json</code>) as an entity schema</p>
+<td><p><a href="entities/tables.html#entity-filters">Filters</a></p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Converted by <code>rinx needs_schema</code> for the build, and read by the
-language server from <code>conf.py</code> and its <code>needs_from_toml</code>.</p>
-</li>
-<li><p>Need types, fields, links, statuses, <code>needs_id_required</code>,
-<code>needs_import_keys</code> and type-scoped <code>schemas.json</code> rules carry
-over; constraints, variants, global options, computed links and
-conditional or network rules are reported, not converted.</p>
-</li>
-<li><p>Every field and link is declared on every type, as sphinx-needs
-scopes none.</p>
+<li><p>A language of rinx’s own, close to Python’s. Values cannot be compared
+by size.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p>Filter strings</p>
+<td><p><a class="reference internal" href="entities/sphinx_needs.html"><span class="doc">Converting the settings of sphinx-needs</span></a>
+(<code>needs_*</code>, <code>ubproject.toml</code>, <code>schemas.json</code>)</p>
 </td>
 <td><p>✅ ℹ️</p>
 </td>
 <td><ul>
-<li><p>Arithmetic, ordering comparisons, attribute access, calls other
-than <code>startswith</code>/<code>endswith</code> and <code>filter_func</code> are refused.</p>
+<li><p>Constraints, variants, global options, computed links and conditional
+rules are reported, not converted.</p>
 </li>
 </ul>
 </td>
 </tr>
 <tr>
-<td><p>JSON Schema for the entity schema file</p>
-</td>
-<td><p>✅ ℹ️</p>
-</td>
-<td><ul>
-<li><p>Checks structure only; the build checks references.</p>
-</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td><p>Per-type presentation templates</p>
+<td><p><a class="reference internal" href="entities/appearance.html"><span class="doc">Templates for entity types</span></a></p>
 </td>
 <td><p>✅</p>
 </td>
 <td></td>
+</tr>
+<tr>
+<td><p>A JSON schema that checks the entity schema in an editor</p>
+</td>
+<td><p>✅ ℹ️</p>
+</td>
+<td><ul>
+<li><p>Checks the keys. Only the build checks what they refer to.</p>
+</li>
+</ul>
+</td>
 </tr>
 </tbody>
 </table>
 
       
       <nav class="page-relations">
-        <a class="prev" href="syntax.html">&larr; Supported syntax</a>
-        <a class="next" href="features/index.html">Features &rarr;</a>
+        <a class="prev" href="editors.html">&larr; Other editors</a>
+        <a class="next" href="diagnostics.html">Diagnostic codes &rarr;</a>
       </nav>
       
     </main>

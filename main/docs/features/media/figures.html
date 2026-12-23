@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,19 +29,14 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../rules.html">Bazel rules</a>
+            <a href="../../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 ancestor has-children">
             <a href="../index.html">Features</a>
@@ -64,10 +61,10 @@
           </li>
         
           <li class="toctree-l2 ancestor has-children">
-            <a href="index.html">Images, math and downloads</a>
+            <a href="index.html">Images, diagrams and formulas</a>
             
             <details open>
-              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Images, math and downloads"></span></summary>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Images, diagrams and formulas"></span></summary>
               <ul>
                 
           <li class="toctree-l3">
@@ -75,8 +72,45 @@
             
           </li>
         
-          <li class="toctree-l3 current">
+          <li class="toctree-l3 current has-children">
             <a href="figures.html">Figures</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Figures"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="figures.html#options">Options</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="figures.html#width">Width</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="figures.html#beside-the-text">Beside the text</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="figures.html#linking-to-a-figure">Linking to a figure</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="figures.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="diagrams.html">Diagrams</a>
             
           </li>
         
@@ -86,7 +120,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="downloads.html">The :download: Role</a>
+            <a href="downloads.html">Downloads</a>
             
           </li>
         
@@ -126,12 +160,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../entities.html">Entities</a>
+            <a href="../../entities/index.html">Entities</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../entities/index.html">Entities</a>
+            <a href="../../rules.html">Bazel rules</a>
             
           </li>
         
@@ -139,6 +178,11 @@
             <a href="../../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../../vscode.html">VS Code Extension</a>
@@ -150,8 +194,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            <a href="../../compatibility.html">Supported features</a>
             
           </li>
         
@@ -162,152 +211,220 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
         <a class="prev" href="images.html">&larr; Images</a>
-        <a class="next" href="math.html">Math &rarr;</a>
+        <a class="next" href="diagrams.html">Diagrams &rarr;</a>
       </nav>
       
       <h1 id="figures">Figures</h1>
-<p>A <code>.. figure::</code> is an image with a caption naming it and, optionally, a
-legend explaining it. It takes every option <code>.. image::</code> takes, plus two of
-its own.</p>
-<h2 id="a-figure-with-a-caption">A figure with a caption</h2>
-<p>The body’s first paragraph becomes the caption.</p>
+<p><code>.. figure::</code> shows a picture with a caption. The first paragraph is the
+caption, and all that follows it is the legend.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> figure<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> ../data/apple.svg</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>alt<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> A red apple</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   The <span class="hl-markup hl-italic hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span>Braeburn<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span></span>, picked in October</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   It keeps until March if you</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   - store it cool, and</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   - keep the wasps out.</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <figure>
-<img src="../../../_images/docs/features/data/logo.svg" alt="The rinx logo" />
+<img src="../../../_images/docs/features/data/apple.svg" alt="A red apple" />
 <figcaption>
-<p><span class="caption-number">Fig. 1 </span>The rinx logo, drawn in <strong>four</strong> shapes.</p>
-</figcaption>
-</figure>
-<h2 id="a-caption-and-a-legend">A caption and a legend</h2>
-<p>Everything after the caption is the legend, and it may hold any body content
-at all — paragraphs, lists, even another directive.</p>
-<figure>
-<img src="../../../_images/docs/features/data/logo.svg" alt="The rinx logo" style="width: 100px" />
-<figcaption>
-<p><span class="caption-number">Fig. 2 </span>The logo at 100 pixels wide.</p>
+<p><span class="caption-number">Fig. 1 </span>The <em>Braeburn</em>, picked in October</p>
 <div class="legend">
-<p>The legend can explain the picture at length:</p>
+<p>It keeps until March if you</p>
 <ul>
-<li><p>the circle is the sun</p>
+<li><p>store it cool, and</p>
 </li>
-<li><p>the triangle is a pyramid</p>
-</li>
-<li><p>the bar is an obelisk</p>
+<li><p>keep the wasps out.</p>
 </li>
 </ul>
 </div>
 </figcaption>
 </figure>
-<h2 id="a-legend-with-no-caption">A legend with no caption</h2>
-<p>An empty comment as the first body element tells docutils that the paragraph
-following it is legend rather than caption.</p>
+</div>
+</div>
+<p>Both are optional. For a legend without a caption, write two dots in place of
+the caption:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> figure<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> ../data/apple.svg</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>alt<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> A red apple</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>width<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 60px</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext">   <span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span>   A legend alone.</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <figure>
-<img src="../../../_images/docs/features/data/logo.svg" alt="The rinx logo" />
+<img src="../../../_images/docs/features/data/apple.svg" alt="A red apple" style="width: 60px" />
 <figcaption>
 <div class="legend">
-<p>This paragraph is legend, not a caption — note that it is not rendered as
-the figure’s title.</p>
+<p>A legend alone.</p>
 </div>
 </figcaption>
 </figure>
-<h2 id="sizing-the-figure-box">Sizing the figure box</h2>
-<p><code>:width:</code> sizes the picture; <code>:figwidth:</code> sizes the box around it, which is
-what the caption wraps inside.</p>
+</div>
+</div>
+<h2 id="options">Options</h2>
+<p>A figure takes all the options of an <a class="reference internal" href="images.html"><span class="doc">image</span></a>, and two more. The
+picture has to be declared in <code>images</code> as well.</p>
+<table class="list-table">
+<colgroup>
+<col style="width: 25.00%" />
+<col style="width: 75.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Option</p>
+</th>
+<th><p>Effect</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>:figwidth:</code></p>
+</td>
+<td><p>The width of the whole figure: a length, a percentage, or <code>image</code> for
+the width of the picture.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:figclass:</code></p>
+</td>
+<td><p>CSS classes for the whole figure. <code>:class:</code> is for the picture.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:align:</code></p>
+</td>
+<td><p>Moves the figure, with its caption.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>:name:</code></p>
+</td>
+<td><p>A label, to link to the figure.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h2 id="width">Width</h2>
+<p><code>:width:</code> is the size of the picture. <code>:figwidth:</code> is the size of the figure
+around it, in which the caption wraps:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> figure<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> ../data/apple.svg</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>alt<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> A red apple</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>width<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 60px</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>figwidth<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 200px</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   An apple in a box of 200 pixels</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> figure<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> ../data/apple.svg</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>alt<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> A red apple</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>figwidth<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> image</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   No wider than its apple</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <figure style="width: 200px">
-<img src="../../../_images/docs/features/data/logo.svg" alt="A figure in a narrow box" style="width: 100%" />
+<img src="../../../_images/docs/features/data/apple.svg" alt="A red apple" style="width: 60px" />
 <figcaption>
-<p><span class="caption-number">Fig. 3 </span>A caption in a 200-pixel box, so it wraps rather than running the full
-width of the page.</p>
+<p><span class="caption-number">Fig. 2 </span>An apple in a box of 200 pixels</p>
 </figcaption>
 </figure>
-<p><code>:figwidth: image</code> makes the box exactly as wide as the picture it holds.</p>
 <figure style="width: fit-content">
-<img src="../../../_images/docs/features/data/logo.svg" alt="A figure sized to its image" />
+<img src="../../../_images/docs/features/data/apple.svg" alt="A red apple" />
 <figcaption>
-<p><span class="caption-number">Fig. 4 </span>A caption no wider than the logo above it.</p>
+<p><span class="caption-number">Fig. 3 </span>No wider than its apple</p>
 </figcaption>
 </figure>
-<h2 id="alignment">Alignment</h2>
-<p>On a figure the alignment moves the whole box, caption included. As with
-<code>.. image::</code>, left and right <em>float</em> the box so the text wraps beside it,
-while centre leaves it in the normal flow.</p>
-<figure class="align-left" style="width: 200px">
-<img src="../../../_images/docs/features/data/logo.svg" alt="A left-aligned figure" />
+</div>
+</div>
+<h2 id="beside-the-text">Beside the text</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> figure<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> ../data/apple.svg</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>alt<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> A red apple</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>align<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> right</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>figwidth<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 160px</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>width<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 80px</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   From the oldest tree</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">This apple grew on the oldest tree of the orchard, which stands</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">by the gate and leans a little more every year. Nobody remembers</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">who planted it, or what the variety is called. It is sour until</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">October and best in December.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<figure class="align-right" style="width: 160px">
+<img src="../../../_images/docs/features/data/apple.svg" alt="A red apple" style="width: 80px" />
 <figcaption>
-<p><span class="caption-number">Fig. 5 </span>Aligned left.</p>
+<p><span class="caption-number">Fig. 4 </span>From the oldest tree</p>
 </figcaption>
 </figure>
-<p>This paragraph wraps around the right-hand side of the figure above, caption
-and all — the caption is part of the floated box, not a separate block left
-behind in the flow.</p>
-<h3 id="centre-alignment">Centre alignment</h3>
-<figure class="align-center" style="width: 200px">
-<img src="../../../_images/docs/features/data/logo.svg" alt="A centred figure" />
+<p>This apple grew on the oldest tree of the orchard, which stands
+by the gate and leans a little more every year. Nobody remembers
+who planted it, or what the variety is called. It is sour until
+October and best in December.</p>
+</div>
+</div>
+<h2 id="linking-to-a-figure">Linking to a figure</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> figure<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> ../data/apple.svg</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>alt<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> A red apple</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>width<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 60px</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>name<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> apple-figure</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   An apple worth a link</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>ref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>apple-figure<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> is <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>numref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>apple-figure<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<figure id="apple-figure">
+<img src="../../../_images/docs/features/data/apple.svg" alt="A red apple" style="width: 60px" />
 <figcaption>
-<p><span class="caption-number">Fig. 6 </span>Aligned centre, and so is this caption.</p>
+<p><span class="caption-number">Fig. 5 </span>An apple worth a link</p>
 </figcaption>
 </figure>
-<p>A centred figure does not float, so this paragraph begins below it. The
-caption is centred with the picture, which is why the alignment belongs on the
-<code>&lt;figure&gt;</code> rather than on the <code>&lt;img&gt;</code> inside it.</p>
-<h3 id="right-alignment">Right alignment</h3>
-<figure class="align-right" style="width: 200px">
-<img src="../../../_images/docs/features/data/logo.svg" alt="A right-aligned figure" />
-<figcaption>
-<p><span class="caption-number">Fig. 7 </span>Aligned right.</p>
-</figcaption>
-</figure>
-<p>This paragraph wraps around the left-hand side of the figure above.</p>
-<h2 id="classes">Classes</h2>
-<p><code>:class:</code> puts class names on the <code>&lt;img&gt;</code>; <code>:figclass:</code> puts them on the
-<code>&lt;figure&gt;</code> around it.</p>
-<figure class="framed">
-<img src="../../../_images/docs/features/data/logo.svg" alt="A figure with classes on both elements" class="bordered" />
-<figcaption>
-<p><span class="caption-number">Fig. 8 </span>The image is bordered and the figure is framed.</p>
-</figcaption>
-</figure>
-<h2 id="referring-to-a-figure">Referring to a figure</h2>
-<p><code>:name:</code> makes the figure a target, so <a href="figures.html#the-logo-figure">A figure that can be linked to by name.</a> reaches it.</p>
-<figure id="the-logo-figure">
-<img src="../../../_images/docs/features/data/logo.svg" alt="A named figure" />
-<figcaption>
-<p><span class="caption-number">Fig. 9 </span>A figure that can be linked to by name.</p>
-</figcaption>
-</figure>
-<h2 id="a-figure-that-is-also-a-link">A figure that is also a link</h2>
-<p><code>:target:</code> works here exactly as it does on an image: the picture becomes a
-link, and the caption does not.</p>
-<figure>
-<a href="https://www.sphinx-doc.org/"><img src="../../../_images/docs/features/data/logo.svg" alt="A figure linking to a website" /></a>
-<figcaption>
-<p><span class="caption-number">Fig. 10 </span>Clicking the picture opens the Sphinx website.</p>
-</figcaption>
-</figure>
-<h2 id="an-embedded-figure">An embedded figure</h2>
-<p><code>:loading: embed</code> inlines the picture’s bytes into the page, so the rendered
-HTML needs no separate file to display it.</p>
-<figure>
-<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgNjAiIHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iUmlueCI+CiAgPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSI2MCIgcng9IjYiIGZpbGw9IiNiNzQxMGUiLz4KICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIxNCIgZmlsbD0iI2Y1ZGViMyIvPgogIDxwYXRoIGQ9Ik01MiA0NCBMNjggMTYgTDg0IDQ0IFoiIGZpbGw9IiNmNWRlYjMiLz4KICA8cmVjdCB4PSI5MiIgeT0iMTYiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyOCIgcng9IjMiIGZpbGw9IiNmNWRlYjMiLz4KPC9zdmc+Cg==" alt="An embedded figure" style="width: 80px" />
-<figcaption>
-<p><span class="caption-number">Fig. 11 </span>This picture is carried by the page itself.</p>
-</figcaption>
-</figure>
-<h2 id="a-figure-with-no-body">A figure with no body</h2>
-<p>Both the caption and the legend are optional.</p>
-<figure>
-<img src="../../../_images/docs/features/data/logo.svg" alt="A figure with neither caption nor legend" style="width: 60px" />
-</figure>
+<p><a href="figures.html#apple-figure">An apple worth a link</a> is <a class="reference internal" href="figures.html#apple-figure"><span class="std std-numref">Fig. 5</span></a>.</p>
+</div>
+</div>
+<p>The number needs <code>numfig</code> in the site’s <a href="../../rules.html#rules">configuration</a>: see
+<a class="reference internal" href="../links/numref.html"><span class="doc">Links by number</span></a>.</p>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<ul>
+<li><p>Those of <a class="reference internal" href="images.html"><span class="doc">images</span></a>.</p>
+</li>
+<li><p><code>:figwidth: image</code> leaves it to the browser to measure the picture
+(<code>width: fit-content</code>).</p>
+</li>
+</ul>
 
       
       <nav class="page-relations">
         <a class="prev" href="images.html">&larr; Images</a>
-        <a class="next" href="math.html">Math &rarr;</a>
+        <a class="next" href="diagrams.html">Diagrams &rarr;</a>
       </nav>
       
     </main>

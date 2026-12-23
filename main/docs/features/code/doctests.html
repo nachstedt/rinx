@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Doctest Directives — rinx</title>
+  <title>Tested examples — rinx</title>
   <link rel="stylesheet" href="../../../default.css">
   <script defer src="../../../version_switcher.js"></script>
 </head>
@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,19 +29,14 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../rules.html">Bazel rules</a>
+            <a href="../../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 ancestor has-children">
             <a href="../index.html">Features</a>
@@ -66,22 +63,74 @@
               <ul>
                 
           <li class="toctree-l3">
-            <a href="literal_blocks.html">Literal Blocks</a>
+            <a href="literal_blocks.html">Literal blocks</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="code_blocks.html">Code Blocks</a>
-            
-          </li>
-        
-          <li class="toctree-l3 current">
-            <a href="doctests.html">Doctest Directives</a>
+            <a href="code_blocks.html">Code blocks</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="rst_example.html">Source and Result</a>
+            <a href="literalinclude.html">Code from a file</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="doctests.html">Tested examples</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Tested examples"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="doctests.html#running-the-tests">Running the tests</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="doctests.html#code-and-output-apart">Code and output apart</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="doctests.html#groups">Groups</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="doctests.html#setup-and-hidden-blocks">Setup and hidden blocks</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="doctests.html#output-that-varies">Output that varies</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="doctests.html#skipping-a-block">Skipping a block</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="doctests.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="doctests.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="rst_example.html">Source and result</a>
             
           </li>
         
@@ -91,7 +140,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="../media/index.html">Images, math and downloads</a>
+            <a href="../media/index.html">Images, diagrams and formulas</a>
             
           </li>
         
@@ -126,12 +175,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../entities.html">Entities</a>
+            <a href="../../entities/index.html">Entities</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../entities/index.html">Entities</a>
+            <a href="../../rules.html">Bazel rules</a>
             
           </li>
         
@@ -139,6 +193,11 @@
             <a href="../../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../../vscode.html">VS Code Extension</a>
@@ -150,8 +209,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            <a href="../../compatibility.html">Supported features</a>
             
           </li>
         
@@ -162,117 +226,258 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="code_blocks.html">&larr; Code Blocks</a>
-        <a class="next" href="rst_example.html">Source and Result &rarr;</a>
+        <a class="prev" href="literalinclude.html">&larr; Code from a file</a>
+        <a class="next" href="rst_example.html">Source and result &rarr;</a>
       </nav>
       
       <a id="doctests"></a>
-<h1 id="doctest-directives">Doctest Directives</h1>
-<p>This page demonstrates the <code>sphinx.ext.doctest</code> directive family. Every block
-here is <em>rendered</em> by the normal site build; <em>executing</em> them is the job of a
-separate, opt-in test target, so building this page never needs a Python
-interpreter.</p>
-<h2 id="interactive-examples">Interactive examples</h2>
-<p>A <code>.. doctest::</code> block holds an interactive session — <code>&gt;&gt;&gt;</code> prompts with
-their expected output inline:</p>
+<h1 id="tested-examples">Tested examples</h1>
+<p>A doctest is a Python example with the output it should have. The page shows
+it, and <code>bazel test</code> runs it and compares.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
 <div class="highlight hl-code"><pre>
-&gt;&gt;&gt; 1 + 1
-2
-&gt;&gt;&gt; "rusty".upper()
-'RUSTY'</pre></div>
-<h2 id="separate-code-and-output">Separate code and output</h2>
-<p><code>.. testcode::</code> holds plain Python, and the <code>.. testoutput::</code> that follows
-it in the same group states what it should print:</p>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> doctest<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   &gt;&gt;&gt; 12 + 5</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   17</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   &gt;&gt;&gt; &quot;quince&quot;.upper()</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   &#39;QUINCE&#39;</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">double</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">value</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">value</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span>
+&gt;&gt;&gt; 12 + 5
+17
+&gt;&gt;&gt; "quince".upper()
+'QUINCE'</pre></div>
+</div>
+</div>
+<p>An example without a directive is tested as well. It starts with <code>&gt;&gt;&gt;</code> and
+ends at the first blank line, so write <code>&lt;BLANKLINE&gt;</code> where the output has
+one:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">&gt;&gt;&gt; print(&quot;apples\n\npears&quot;)</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">apples</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">&lt;BLANKLINE&gt;</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">pears</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight hl-code"><pre>
+&gt;&gt;&gt; print("apples\n\npears")
+apples
+
+pears</pre></div>
+</div>
+</div>
+<p>What stands in a <a class="reference internal" href="literal_blocks.html"><span class="doc">literal block</span></a> or a
+<a class="reference internal" href="code_blocks.html"><span class="doc">code block</span></a> is only shown, never run.</p>
+<h2 id="running-the-tests">Running the tests</h2>
+<p><strong>Bazel setup:</strong> add a test for the library whose pages hold the examples:</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">load</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">@rinx//:defs.bzl<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">rinx_doctest_tests<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">rinx_library<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
 <span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">double</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">21</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_library</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">name</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">docs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">srcs</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">glob</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">*.rst<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span>
+<span class="hl-source hl-python"></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_doctest_tests</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">name</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">doctests<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">lib</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">:docs<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">py_deps</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">//cider<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span>  <span class="hl-comment hl-line hl-number-sign hl-python"><span class="hl-punctuation hl-definition hl-comment hl-python">#</span> what the examples import</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<p>Then <code>bazel test //docs:doctests</code> runs them. It runs them again only when the
+code in them changes, not when the text around them does. Building the site
+never runs them and needs no Python. <a href="../../rules.html#rules">Bazel rules</a> lists the other arguments.</p>
+<h2 id="code-and-output-apart">Code and output apart</h2>
+<p><code>.. testcode::</code> holds code without prompts. The <code>.. testoutput::</code> below it
+holds what the code prints:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
 <div class="highlight hl-code"><pre>
-42</pre></div>
-<h2 id="named-groups">Named groups</h2>
-<p>A group is an independent namespace. Blocks join one by naming it as the
-directive argument; the argument is a comma-separated list, so a block can join
-several at once.</p>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> testcode<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   def press(baskets):</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">       return baskets * 6</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   print(press(2), &quot;litres&quot;)</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> testoutput<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   12 litres</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">greeting</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">hello<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">greeting</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+<span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">press</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">baskets</span><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
+<span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">baskets</span></span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">6</span></span>
+<span class="hl-source hl-python"></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">press</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">litres<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 <div class="highlight hl-code"><pre>
-hello</pre></div>
-<h2 id="setup-and-cleanup">Setup and cleanup</h2>
-<p><code>.. testsetup::</code> runs before a group’s tests and <code>.. testcleanup::</code> after
-it. Neither is ever rendered — that is a property of the directive, not an
-option — so the two blocks below produce no output on this page. <code>*</code> selects
-every group in the document.</p>
-<h2 id="hidden-blocks">Hidden blocks</h2>
-<p><code>:hide:</code> suppresses a block that still runs. The next block is executed but
-not shown:</p>
-<h2 id="comparison-options">Comparison options</h2>
-<p><code>:options:</code> passes flags to the comparison, each carrying a <code>+</code> or <code>-</code>
-sign. <code>+ELLIPSIS</code> lets <code>...</code> stand in for any text:</p>
+12 litres</pre></div>
+</div>
+</div>
+<h2 id="groups">Groups</h2>
+<p>The examples of a page share their variables. To keep some apart, put them in a
+group of their own, named after the directive:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> testcode<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> cellar</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   bottles = 40</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   print(bottles)</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> testoutput<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> cellar</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   40</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">bottles</span></span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">40</span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">bottles</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+<div class="highlight hl-code"><pre>
+40</pre></div>
+</div>
+</div>
+<p>Several names, separated by commas, put a block in each of these groups, and
+<code>*</code> in every group of the page. Blocks without a name, and examples without a
+directive, are in the group <code>default</code>.</p>
+<h2 id="setup-and-hidden-blocks">Setup and hidden blocks</h2>
+<p><code>.. testsetup::</code> runs before the other blocks of its group, and
+<code>.. testcleanup::</code> after them. The page shows neither. <code>:hide:</code> hides any
+other block that should run:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> testsetup<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> *</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   import math</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> testcleanup<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> *</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   del math</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> doctest<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   &gt;&gt;&gt; math.ceil(17 / 6)</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   3</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> testcode<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> cellar</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>hide<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   assert bottles == 40</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight hl-code"><pre>
+&gt;&gt;&gt; math.ceil(17 / 6)
+3</pre></div>
+</div>
+</div>
+<p>Of the four blocks, the page shows only the <code>.. doctest::</code>.</p>
+<h2 id="output-that-varies">Output that varies</h2>
+<p><code>:options:</code> takes Python’s doctest flags, each with <code>+</code> or <code>-</code>. With
+<code>ELLIPSIS</code>, three dots stand for any text:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> doctest<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>options<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> +ELLIPSIS</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   &gt;&gt;&gt; list(range(20))</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   [0, 1, 2, ...]</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <div class="highlight hl-code"><pre>
 &gt;&gt;&gt; list(range(20))
 [0, 1, 2, ...]</pre></div>
-<h2 id="doctest-flag-comments">Doctest flag comments</h2>
-<p>Flags can also be written as a trailing <code># doctest:</code> comment. These direct the
-runner and are noise to a reader, so they are stripped from the rendered page by
-default — the block below displays without its comment:</p>
-<div class="highlight hl-code"><pre>
-&gt;&gt;&gt; print("some long value")
-some long value</pre></div>
-<p><code>:no-trim-doctest-flags:</code> keeps them visible, which is useful when the
-documentation is <em>about</em> doctest itself:</p>
-<div class="highlight hl-code"><pre>
-&gt;&gt;&gt; print("some long value")  # doctest: +NORMALIZE_WHITESPACE
-some long value</pre></div>
-<h2 id="blocks-without-a-directive">Blocks without a directive</h2>
-<p>A text block that simply begins with <code>&gt;&gt;&gt;</code> is a <em>doctest block</em> — a docutils
-construct needing no directive at all. It is tested like a <code>.. doctest::</code>
-block and shares the <code>default</code> group’s namespace, so a name bound here is
-visible to the directives above and below:</p>
-<div class="highlight hl-code"><pre>
-&gt;&gt;&gt; shared_by_bare_block = "visible to the default group"</pre></div>
-<p>Far more often such a block is indented, because the paragraph introducing it
-ends in a single colon and so opens a block quote:</p>
-<blockquote>
-<div class="highlight hl-code"><pre>
-&gt;&gt;&gt; len(shared_by_bare_block)
-28</pre></div>
-</blockquote>
-<p>A block ends at the first blank line, which is why an expected blank line has
-to be written <code>&lt;BLANKLINE&gt;</code>. Blocks also work inside other directives:</p>
-<div class="admonition note">
-  <p class="admonition-title">Note</p>
-<div class="highlight hl-code"><pre>
-&gt;&gt;&gt; shared_by_bare_block.split()[0]
-'visible'</pre></div>
 </div>
-<p>Note the contrast with a literal block. Ending a paragraph with two colons
-makes the indented text that follows <em>illustrative only</em> — it is displayed but
-never executed, so the deliberately wrong result below breaks nothing:</p>
+</div>
+<p>A flag may also stand in a comment beside the code. The page leaves the comment
+out, unless <code>:no-trim-doctest-flags:</code> keeps it:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span> <span class="hl-keyword hl-operator hl-arithmetic hl-python">+</span> <span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">2</span></span>
-<span class="hl-source hl-python"><span class="hl-constant hl-numeric hl-integer hl-decimal hl-python">5</span></span></pre></div>
-<h2 id="conditional-execution">Conditional execution</h2>
-<p><code>:pyversion:</code> restricts a block to matching interpreters, and <code>:skipif:</code>
-skips it when a Python expression is true. Both are evaluated when the tests
-run, never while parsing:</p>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> doctest<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   &gt;&gt;&gt; print(&quot;apples   pears&quot;)  # doctest: +NORMALIZE_WHITESPACE</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   apples pears</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> doctest<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   :no-trim-doctest-flags:</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   &gt;&gt;&gt; print(&quot;apples   pears&quot;)  # doctest: +NORMALIZE_WHITESPACE</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   apples pears</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">modern enough<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+&gt;&gt;&gt; print("apples   pears")
+apples pears</pre></div>
 <div class="highlight hl-code"><pre>
-modern enough</pre></div>
+&gt;&gt;&gt; print("apples   pears")  # doctest: +NORMALIZE_WHITESPACE
+apples pears</pre></div>
+</div>
+</div>
+<h2 id="skipping-a-block">Skipping a block</h2>
+<p><code>:pyversion:</code> runs a block only with the Python versions it names, and
+<code>:skipif:</code> skips it when a Python expression is true:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-keyword hl-control hl-flow hl-raise hl-python">raise</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-exception hl-python">AssertionError</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">never reached — this block is always skipped<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span></pre></div>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> testcode<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>pyversion<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> &gt;= 3.5</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   print(&quot;recent enough&quot;)</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> testoutput<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>pyversion<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> &gt;= 3.5</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   recent enough</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> testcode<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>skipif<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> True</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   raise AssertionError(&quot;never reached&quot;)</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">recent enough<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+<div class="highlight hl-code"><pre>
+recent enough</pre></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-statement hl-raise hl-python"><span class="hl-keyword hl-control hl-flow hl-raise hl-python">raise</span> <span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-type hl-exception hl-python">AssertionError</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">never reached<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></span></pre></div>
+</div>
+</div>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<ul>
+<li><p>A Bazel test of its own runs the examples, in place of Sphinx’s <code>doctest</code>
+builder.</p>
+</li>
+<li><p><code>doctest_global_setup</code> and <code>doctest_global_cleanup</code> are files, given to
+<code>rinx_doctest_tests</code> as <code>global_setup</code> and <code>global_cleanup</code>.</p>
+</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a class="reference internal" href="literalinclude.html"><span class="doc">Code from a file</span></a>, to show code that is tested elsewhere.</p>
+</li>
+<li><p><a href="../../rules.html#rules">Bazel rules</a>, for the arguments of <code>rinx_doctest_tests</code>.</p>
+</li>
+</ul>
 
       
       <nav class="page-relations">
-        <a class="prev" href="code_blocks.html">&larr; Code Blocks</a>
-        <a class="next" href="rst_example.html">Source and Result &rarr;</a>
+        <a class="prev" href="literalinclude.html">&larr; Code from a file</a>
+        <a class="next" href="rst_example.html">Source and result &rarr;</a>
       </nav>
       
     </main>

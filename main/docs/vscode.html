@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,27 +29,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="rules.html">Bazel rules</a>
+            <a href="showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="features/index.html">Features</a>
-            
-          </li>
-        
-          <li class="toctree-l1">
-            <a href="entities.html">Entities</a>
             
           </li>
         
@@ -56,10 +48,25 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="rules.html">Bazel rules</a>
+            
+          </li>
+        
           <li class="toctree-l1">
             <a href="intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 current has-children">
             <a href="vscode.html">VS Code Extension</a>
@@ -123,8 +130,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="benchmark.html">Benchmarking Rinx</a>
+            <a href="compatibility.html">Supported features</a>
             
           </li>
         
@@ -134,6 +146,7 @@
           </li>
         
         </ul>
+        
         
       </nav>
     </aside>
@@ -253,7 +266,7 @@
 </ul>
 <p>A <code>rinx_parser.toml</code> beside <code>conf.py</code> is read too: the parse configuration a Bazel library names as its <code>parse_config</code> (see <a href="rules.html#parser-config">Parse configuration</a>), such as the roles of the project’s own extensions to show as their text. A mistake in it is reported on <code>conf.py</code> as <code>conf.parser-config-invalid</code>, and the project is read without it. Saving, creating or deleting it reads the project again.</p>
 <p>Every other setting is ignored, and not reported. Nor is <code>setup()</code> run, so a project rendering its documents as Jinja templates from a <code>source-read</code> handler has them read as written. Saving <code>conf.py</code>, or creating or deleting one, reads the folder’s projects again.</p>
-<p>A project declaring <code>sphinx_needs</code> gets its need types as directives: <code>.. req::</code> is recognised and checked, its id is a target, and <code>:need:</code> and each type’s own role resolve, hover and go to the need, and complete the ids of the needs the project defines. The server converts the project’s sphinx-needs configuration into an entity schema (see <a href="entities.html#entities">Entities</a>), the conversion <code>rinx needs_schema</code> writes an <code>entities.toml</code> with:</p>
+<p>A project declaring <code>sphinx_needs</code> gets its need types as directives: <code>.. req::</code> is recognised and checked, its id is a target, and <code>:need:</code> and each type’s own role resolve, hover and go to the need, and complete the ids of the needs the project defines. The server converts the project’s sphinx-needs configuration into an entity schema (see <a href="entities/index.html#entities">Entities</a>), the conversion <code>rinx needs_schema</code> writes an <code>entities.toml</code> with:</p>
 <ul>
 <li><p>The literal <code>needs_*</code> settings of <code>conf.py</code>: <code>needs_types</code>, <code>needs_fields</code> or <code>needs_extra_options</code>, <code>needs_links</code> or <code>needs_extra_links</code>, <code>needs_statuses</code>, <code>needs_id_required</code>, <code>needs_import_keys</code>, and those sphinx-needs offers that the entity model cannot express, so they can be reported.</p>
 </li>
@@ -295,7 +308,7 @@
 <p>Until an entry’s inventory is loaded — not downloaded yet, declined, or unreadable — a domain reference that resolves nowhere may well be in it, so it is a <em>Hint</em> naming the inventory and why it is missing, as is an <code>:external+python:</code> reference to that inventory. Once every inventory is loaded, a reference still resolving nowhere is the warning the build reports. <code>:ref:</code>, <code>:doc:</code> and <code>:term:</code> stay warnings either way. Editors other than VS Code download nothing, so there only file inventories load (see <a href="editors.html#editors">Other editors</a>).</p>
 <a id="vscode-analyse-project"></a>
 <h3 id="analysing-a-project">Analysing a project</h3>
-<p><em>Rinx: Analyse Project</em>, from the command palette, opens a panel saying what the workspace’s projects write that rinx does not support, before you move a project to it. For each project it lists the extensions <code>conf.py</code> declares and how far each is supported, then every unknown directive, unsupported option, unsupported or unknown role, and malformed directive, most used first, each with its count, the extension providing it, a link to its row on <a href="compatibility.html#compatibility">Compatibility status</a> (or “not listed”, when the page has no row for it), and the first places it is written, which open the source when clicked.</p>
+<p><em>Rinx: Analyse Project</em>, from the command palette, opens a panel saying what the workspace’s projects write that rinx does not support, before you move a project to it. For each project it lists the extensions <code>conf.py</code> declares and how far each is supported, then every unknown directive, unsupported option, unsupported or unknown role, and malformed directive, most used first, each with its count, the extension providing it, a link to its row on <a href="compatibility.html#compatibility">Supported features</a> (or “not listed”, when the page has no row for it), and the first places it is written, which open the source when clicked.</p>
 <p>The counts come from the parse, not from what the editor shows, so a construct silenced by a <code>.. noqa:</code> or shown only as information still counts. The roles the project’s <a href="rules.html#parser-config">rinx_parser.toml</a> ignores are listed apart. The panel refreshes when the scan finishes, and from its <em>Refresh</em> button; before the scan finishes it says the counts may grow.</p>
 <p>Once the scan finishes, each Sphinx project also says what migrating it writes and what that leaves out, with a <em>Migrate to rinx</em> button — or the files it would overwrite, if any exist already.</p>
 <a id="vscode-migrate"></a>

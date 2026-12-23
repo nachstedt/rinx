@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Section headings — rinx</title>
+  <title>Headings — rinx</title>
   <link rel="stylesheet" href="../../../default.css">
   <script defer src="../../../version_switcher.js"></script>
 </head>
@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,19 +29,14 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../rules.html">Bazel rules</a>
+            <a href="../../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 ancestor has-children">
             <a href="../index.html">Features</a>
@@ -55,8 +52,45 @@
               <summary><span class="toctree-toggle" role="img" aria-label="Toggle Text"></span></summary>
               <ul>
                 
-          <li class="toctree-l3 current">
-            <a href="headings.html">Section headings</a>
+          <li class="toctree-l3 current has-children">
+            <a href="headings.html">Headings</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Headings"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="headings.html#how-long-the-line-is">How long the line is</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="headings.html#where-a-heading-may-stand">Where a heading may stand</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="headings.html#a-line-between-sections">A line between sections</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="headings.html#when-a-heading-goes-wrong">When a heading goes wrong</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="headings.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="headings.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
             
           </li>
         
@@ -66,62 +100,32 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="transitions.html">Transitions</a>
+            <a href="inline_markup.html">Emphasis and inline code</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="inline_markup.html">Inline Markup</a>
+            <a href="typography.html">Quotes, dashes and dots</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="inline_roles.html">Inline Roles</a>
+            <a href="lists.html">Lists</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="escapes.html">Backslash Escapes</a>
+            <a href="quotes_and_lines.html">Quotations and line blocks</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="bullet_lists.html">Bullet Lists</a>
+            <a href="roles.html">Roles</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="typography.html">Smart Typography</a>
-            
-          </li>
-        
-          <li class="toctree-l3">
-            <a href="definition_lists.html">Definition Lists</a>
-            
-          </li>
-        
-          <li class="toctree-l3">
-            <a href="enumerated_lists.html">Enumerated Lists</a>
-            
-          </li>
-        
-          <li class="toctree-l3">
-            <a href="option_lists.html">Option Lists</a>
-            
-          </li>
-        
-          <li class="toctree-l3">
-            <a href="block_quotes.html">Block Quotes</a>
-            
-          </li>
-        
-          <li class="toctree-l3">
-            <a href="line_blocks.html">Line Blocks</a>
-            
-          </li>
-        
-          <li class="toctree-l3">
-            <a href="comments.html">Comments</a>
+            <a href="default_role/index.html">Single backquotes</a>
             
           </li>
         
@@ -131,17 +135,7 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="code_role.html">The :code: Role</a>
-            
-          </li>
-        
-          <li class="toctree-l3">
-            <a href="default_role/index.html">Interpreted Text</a>
-            
-          </li>
-        
-          <li class="toctree-l3">
-            <a href="smartquotes_off/index.html">Punctuation as Typed</a>
+            <a href="comments.html">Comments</a>
             
           </li>
         
@@ -161,7 +155,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="../media/index.html">Images, math and downloads</a>
+            <a href="../media/index.html">Images, diagrams and formulas</a>
             
           </li>
         
@@ -196,12 +190,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../entities.html">Entities</a>
+            <a href="../../entities/index.html">Entities</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../entities/index.html">Entities</a>
+            <a href="../../rules.html">Bazel rules</a>
             
           </li>
         
@@ -209,6 +208,11 @@
             <a href="../../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../../vscode.html">VS Code Extension</a>
@@ -220,8 +224,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            <a href="../../compatibility.html">Supported features</a>
             
           </li>
         
@@ -232,6 +241,7 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
@@ -241,78 +251,150 @@
         <a class="next" href="rubric.html">Rubrics &rarr;</a>
       </nav>
       
-      <a id="headings-example"></a>
-<h1 id="section-headings">Section headings</h1>
-<p>A section heading is a line of text with a run of one repeated punctuation
-character under it, and optionally an identical run above it. The character
-picks the level: the first adornment style a document uses is level 1, the
-next new one level 2, and so on.</p>
-<h2 id="overlined-headings">Overlined headings</h2>
-<p>The three-line form is a style of its own, distinct from an underline of the
-same character, so the two get different levels even where the character
-matches.</p>
-<h3 id="overlined-and-deep">Overlined and deep</h3>
-<p>An overline and its underline must be the same length; the title is measured
-against them the same way.</p>
-<h2 id="titles-wider-than-they-look">Titles wider than they look</h2>
-<p>The adornment is measured against the title’s <strong>display width</strong>, not against
-the bytes it takes to encode. That is what lets an author draw the underline
-under what they actually see, whatever the title is written in:</p>
-<h4 id="an-emoji-prefixed-title">🔍 An emoji-prefixed title</h4>
-<h4 id="in-a-title">漢字 in a title</h4>
-<h2 id="inline-markup-in-a-title">Inline markup in a title</h2>
-<p>Markup delimiters are part of the source line, so they count toward the width
-the underline has to cover, even though the reader never sees them.</p>
-<h4 id="a-bold-word-in-a-title">A <strong>bold</strong> word in a title</h4>
-<h2 id="underlines-that-are-too-short">Underlines that are too short</h2>
-<p>An underline narrower than its title still makes a heading, and the build
-reports <code>heading.underline-too-short</code> rather than silently turning the pair
-into a paragraph. The comment below silences that warning for the heading
-after it, so this page stays clean:</p>
-<h4 id="a-deliberately-under-drawn-heading">A deliberately under-drawn heading</h4>
-<p>Below four characters, though, the run is too short to be read as an
-adornment at all, and the two lines stay ordinary text:</p>
-<p>Not a heading
-~~~</p>
+      <h1 id="headings">Headings</h1>
+<p>A heading is a line of text with a line of punctuation under it. It starts a
+section, which the sidebar, the table of contents and links can lead to.</p>
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Growing apples</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-heading hl-restructuredtext"><span class="hl-punctuation hl-definition hl-heading hl-restructuredtext">==============</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Pruning</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-heading hl-restructuredtext"><span class="hl-punctuation hl-definition hl-heading hl-restructuredtext">-------</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">In winter</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-heading hl-restructuredtext"><span class="hl-punctuation hl-definition hl-heading hl-restructuredtext">~~~~~~~~~</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">In summer</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-heading hl-restructuredtext"><span class="hl-punctuation hl-definition hl-heading hl-restructuredtext">~~~~~~~~~</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Picking</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-heading hl-restructuredtext"><span class="hl-punctuation hl-definition hl-heading hl-restructuredtext">-------</span></span></span></span></pre></div>
+</div>
+<p>The first character that a page uses is its highest level, the next new one is
+the level below, and so on. Any punctuation character will do. The first
+heading is also the title of the page.</p>
+<p>A line above the title as well makes another style, with a level of its own:</p>
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-heading hl-restructuredtext"><span class="hl-punctuation hl-definition hl-heading hl-restructuredtext">==============</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Growing apples</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-heading hl-restructuredtext"><span class="hl-punctuation hl-definition hl-heading hl-restructuredtext">==============</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Pruning</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-heading hl-restructuredtext"><span class="hl-punctuation hl-definition hl-heading hl-restructuredtext">=======</span></span></span></span></pre></div>
+</div>
+<h2 id="how-long-the-line-is">How long the line is</h2>
+<p>It must be at least as long as the title looks. Count a wide character, such as
+🍎 or 漢, as two columns, and include markup such as the asterisks:</p>
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">🍎 Eating <span class="hl-markup hl-italic hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span>fresh<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span></span> fruit</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-heading hl-restructuredtext"><span class="hl-punctuation hl-definition hl-heading hl-restructuredtext">-----------------------</span></span></span></span></pre></div>
+</div>
+<p>With a shorter line it is still a heading, and the build warns. A line of fewer
+than four characters makes no heading if the title is longer than that.</p>
+<h2 id="where-a-heading-may-stand">Where a heading may stand</h2>
+<p>A section belongs to the page, so its title cannot stand in a note, a list, a
+table or a quote. Use a <a class="reference internal" href="rubric.html"><span class="doc">rubric</span></a> there. The exceptions are
+descriptions of Python and C objects, <a class="reference internal" href="../structure/includes.html"><span class="doc">included files</span></a> and <code>.. if-builder::</code>.</p>
+<h2 id="a-line-between-sections">A line between sections</h2>
+<p>A line of at least four punctuation characters, with a blank line above and
+below, is a <em>transition</em>. It draws a rule across the page:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">The harvest is in.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-heading hl-restructuredtext"><span class="hl-punctuation hl-definition hl-heading hl-restructuredtext">----</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Half a year later, the trees are in bloom.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>The harvest is in.</p>
+<hr />
+<p>Half a year later, the trees are in bloom.</p>
+</div>
+</div>
+<p>It separates two pieces of text, so it cannot be the first or the last thing on
+a page.</p>
 <a id="headings-misplaced"></a>
-<h2 id="malformed-and-misplaced-titles">Malformed and misplaced titles</h2>
-<p>docutils rejects four more ways of drawing a title, and the build reports each
-of them. Each case below is preceded by a comment silencing its warning, so this
-page stays clean.</p>
-<p>An overline and an underline that differ, in length or in character, still make
-a heading, styled by the overline. The build reports
-<code>heading.overline-mismatch</code>:</p>
-<h5 id="unevenly-adorned">Unevenly adorned</h5>
-<p>An overline with no underline below its title stays text. It is reported as
-<code>heading.missing-underline</code>, because a rule written directly above prose is
-as likely a transition missing its blank line:</p>
-<p>++++++++++++++++++
-Never closed</p>
-<p>Two adornments with no title between them stay text too, reported as
-<code>heading.adornment-without-title</code>:</p>
-<p>##################
-——————</p>
-<p>A line that opens a bullet list, an option list, a line block or a doctest
-block is never a section title, as in docutils. The block ends at the
-underline, which becomes a transition. A bullet list that ends without a blank
-line is reported as <code>list.bullet-no-blank-line</code>:</p>
+<h2 id="when-a-heading-goes-wrong">When a heading goes wrong</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 45.00%" />
+<col style="width: 55.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>Warning</p>
+</th>
+<th><p>What happened</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>heading.underline-too-short</code></p>
+</td>
+<td><p>The line is shorter than the title.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>heading.overline-mismatch</code></p>
+</td>
+<td><p>The lines above and below differ. The one above decides the level.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>heading.missing-underline</code></p>
+</td>
+<td><p>There is a line above the text, but none below. It stays text.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>heading.adornment-without-title</code></p>
+</td>
+<td><p>Two lines have no title between them. They stay text.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>heading.no-blank-line</code></p>
+</td>
+<td><p>The title directly follows a paragraph, and is read as part of it.</p>
+</td>
+</tr>
+<tr>
+<td><p><code>heading.unexpected</code></p>
+</td>
+<td><p>The title stands in a note, a list, a table or a quote.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>What starts like a list, such as <code>- Apples</code>, is never a title.</p>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
 <ul>
-<li><p>Not a title</p>
+<li><p>A title whose two lines differ, and one in a place where none may stand, is
+still shown as a heading. docutils leaves it out.</p>
+</li>
+<li><p>An underline of fewer than four characters below a longer title is text,
+without a warning.</p>
+</li>
+<li><p>Each page has levels of its own. Sphinx continues those of the page whose
+<code>.. toctree::</code> lists it.</p>
+</li>
+<li><p>A transition at an odd place, such as directly before a heading, is not
+reported.</p>
 </li>
 </ul>
-<hr />
-<p>A section title may only stand at the top level of a document, not inside a
-block quote, a list, a table or a directive’s content. One written there is
-reported as <code>heading.unexpected</code>. It still renders, but takes no level from
-the document’s own headings. Python and C object descriptions allow titles in
-their content, as Sphinx does, and so do <code>.. include::</code> and
-<code>.. if-builder::</code>, whose content belongs to the enclosing document.</p>
-<div class="admonition note">
-  <p class="admonition-title">Note</p>
-<h4>Inside a note</h4>
-<p>The title above is reported.</p>
-</div>
-<p>Use a <a href="rubric.html#rubric">rubric</a> there instead: a heading that is no section.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a class="reference internal" href="../structure/contents.html"><span class="doc">Contents of a page</span></a>, to list the headings on the page.</p>
+</li>
+<li><p><a class="reference internal" href="../structure/sectnum.html"><span class="doc">Numbered sections</span></a>, to number them.</p>
+</li>
+</ul>
 
       
       <nav class="page-relations">

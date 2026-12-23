@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grid Tables — rinx</title>
+  <title>Grid tables — rinx</title>
   <link rel="stylesheet" href="../../../default.css">
   <script defer src="../../../version_switcher.js"></script>
 </head>
@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,19 +29,14 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../rules.html">Bazel rules</a>
+            <a href="../../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 ancestor has-children">
             <a href="../index.html">Features</a>
@@ -60,28 +57,55 @@
               <summary><span class="toctree-toggle" role="img" aria-label="Toggle Tables"></span></summary>
               <ul>
                 
-          <li class="toctree-l3 current">
-            <a href="tables.html">Grid Tables</a>
+          <li class="toctree-l3 current has-children">
+            <a href="tables.html">Grid tables</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Grid tables"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="tables.html#cells-across-columns-and-rows">Cells across columns and rows</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="tables.html#what-fits-in-a-cell">What fits in a cell</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="tables.html#wide-characters">Wide characters</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="tables.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="simple_tables.html">Simple Tables</a>
+            <a href="simple_tables.html">Simple tables</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="table_directive.html">The table Directive</a>
+            <a href="list_table.html">List tables</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="list_table.html">List Tables</a>
+            <a href="csv_table.html">CSV tables</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="csv_table.html">CSV Tables</a>
+            <a href="table_directive.html">A title for a drawn table</a>
             
           </li>
         
@@ -96,7 +120,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="../media/index.html">Images, math and downloads</a>
+            <a href="../media/index.html">Images, diagrams and formulas</a>
             
           </li>
         
@@ -131,12 +155,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../entities.html">Entities</a>
+            <a href="../../entities/index.html">Entities</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../entities/index.html">Entities</a>
+            <a href="../../rules.html">Bazel rules</a>
             
           </li>
         
@@ -144,6 +173,11 @@
             <a href="../../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../../vscode.html">VS Code Extension</a>
@@ -155,8 +189,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            <a href="../../compatibility.html">Supported features</a>
             
           </li>
         
@@ -167,22 +206,32 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
         <a class="prev" href="index.html">&larr; Tables</a>
-        <a class="next" href="simple_tables.html">Simple Tables &rarr;</a>
+        <a class="next" href="simple_tables.html">Simple tables &rarr;</a>
       </nav>
       
-      <h1 id="grid-tables">Grid Tables</h1>
-<p>Grid tables use “ASCII art” made of <code>+</code>, <code>-</code>, <code>=</code>, and <code>|</code> to lay out
-rows and columns. Every <code>+</code>/<code>|</code> column boundary must line up in the same
-column across all rows — a table whose boundaries are misaligned
-is rejected as malformed.</p>
-<h2 id="simple-table-with-a-header">Simple Table with a Header</h2>
-<p>The <code>=</code> divider line marks the boundary between the header row and the body:</p>
+      <h1 id="grid-tables">Grid tables</h1>
+<p>A grid table is drawn with <code>+</code>, <code>-</code>, <code>=</code> and <code>|</code>. It takes the most
+typing, and in return its cells may span rows and columns. The line of <code>=</code>
+ends the header:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------+--------+---------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Fruit  |</span> Colour <span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Baskets |</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+========+========+=========+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Apple  |</span> Red    <span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> 12      |</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------+--------+---------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Quince |</span> Yellow <span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> 3       |</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------+--------+---------+</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
 <table>
 <thead>
 <tr>
@@ -190,7 +239,7 @@ is rejected as malformed.</p>
 </th>
 <th><p>Colour</p>
 </th>
-<th><p>Quantity</p>
+<th><p>Baskets</p>
 </th>
 </tr>
 </thead>
@@ -204,206 +253,219 @@ is rejected as malformed.</p>
 </td>
 </tr>
 <tr>
-<td><p>Banana</p>
+<td><p>Quince</p>
 </td>
 <td><p>Yellow</p>
-</td>
-<td><p>7</p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="table-without-a-header-row">Table Without a Header Row</h2>
-<p>Header rows are optional; omit the <code>=</code> divider and every row is a body row:</p>
-<table>
-<tbody>
-<tr>
-<td><p>Setting</p>
-</td>
-<td><p>Default</p>
-</td>
-</tr>
-<tr>
-<td><p>verbose</p>
-</td>
-<td><p>false</p>
-</td>
-</tr>
-<tr>
-<td><p>retries</p>
 </td>
 <td><p>3</p>
 </td>
 </tr>
 </tbody>
 </table>
-<h2 id="cells-spanning-columns">Cells Spanning Columns</h2>
-<p>Dropping the <code>|</code> (and the <code>+</code> above/below it) merges a cell across
-columns:</p>
+</div>
+</div>
+<p>Without a line of <code>=</code>, every row is an ordinary one:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------+--------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Apple  |</span> Red    |</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------+--------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Quince |</span> Yellow |</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------+--------+</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
 <table>
-<thead>
-<tr>
-<th><p>Region</p>
-</th>
-<th><p>Q1</p>
-</th>
-<th><p>Q2</p>
-</th>
-</tr>
-</thead>
 <tbody>
 <tr>
-<td><p>North</p>
+<td><p>Apple</p>
 </td>
-<td colspan="2"><p>Sales grew steadily.</p>
+<td><p>Red</p>
 </td>
 </tr>
 <tr>
-<td><p>South</p>
+<td><p>Quince</p>
 </td>
-<td><p>40</p>
-</td>
-<td><p>55</p>
+<td><p>Yellow</p>
 </td>
 </tr>
 </tbody>
 </table>
-<h2 id="cells-spanning-rows">Cells Spanning Rows</h2>
-<p>Dropping the <code>-</code> divider between two rows in one column merges that cell
-downward, so it spans multiple rows while its neighbours do not:</p>
+</div>
+</div>
+<p>The borders have to line up in every row. A table whose borders do not is
+reported and shown as its source.</p>
+<h2 id="cells-across-columns-and-rows">Cells across columns and rows</h2>
+<p>Leave out a border to join the cells on both sides of it:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+---------+-----------+-----------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Tree    |</span> Spring    <span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Autumn    |</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+=========+===========+===========+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Apple   |</span> Blossoms  <span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Harvest   |</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+---------+</span></span>           <span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+-----------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Pear    |</span> in April  <span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Harvest   |</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+---------+-----------+-----------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Walnut  |</span> Leave it alone.       |</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+---------+-----------------------+</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
 <table>
 <thead>
 <tr>
-<th><p>Component</p>
+<th><p>Tree</p>
 </th>
-<th><p>Status</p>
+<th><p>Spring</p>
+</th>
+<th><p>Autumn</p>
 </th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><p>Parser</p>
+<td><p>Apple</p>
 </td>
-<td rowspan="2"><p>Stable and
-well covered
-by tests.</p>
+<td rowspan="2"><p>Blossoms</p>
+<p>in April</p>
+</td>
+<td><p>Harvest</p>
 </td>
 </tr>
 <tr>
-<td><p>Renderer</p>
+<td><p>Pear</p>
+</td>
+<td><p>Harvest</p>
+</td>
+</tr>
+<tr>
+<td><p>Walnut</p>
+</td>
+<td colspan="2"><p>Leave it alone.</p>
 </td>
 </tr>
 </tbody>
 </table>
-<h2 id="hierarchical-nested-headers">Hierarchical (Nested) Headers</h2>
-<p>A header row can span multiple lines and introduce a new column split partway
-through — the <code>+</code> on the second header line divides “Example values” into
-two sub-columns, even though the top border only shows one wide column there:</p>
+</div>
+</div>
+<p>This works in the header as well, for columns under a shared title:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------+-------------------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span>        |</span> Baskets           |</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">| Fruit  <span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+---------+---------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span>        |</span> Morning <span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Evening |</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+========+=========+=========+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Apple  |</span> 12      <span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> 8       |</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------+---------+---------+</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
 <table>
 <thead>
 <tr>
-<th rowspan="2"><p>Field</p>
+<th rowspan="2"><p>Fruit</p>
 </th>
-<th rowspan="2"><p>Bits</p>
-<p>(n)</p>
-</th>
-<th colspan="2"><p>Example values</p>
+<th colspan="2"><p>Baskets</p>
 </th>
 </tr>
 <tr>
-<th><p>Little-end</p>
+<th><p>Morning</p>
 </th>
-<th><p>Big-end</p>
+<th><p>Evening</p>
 </th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><p>Major version</p>
+<td><p>Apple</p>
+</td>
+<td><p>12</p>
 </td>
 <td><p>8</p>
 </td>
-<td><p>0x03</p>
-</td>
-<td><p>0x03</p>
-</td>
-</tr>
-<tr>
-<td><p>Minor version</p>
-</td>
-<td><p>8</p>
-</td>
-<td><p>0x0A</p>
-</td>
-<td><p>0x04</p>
-</td>
 </tr>
 </tbody>
 </table>
-<h2 id="border-characters-in-text">Border Characters in Text</h2>
-<p>Only the drawn borders divide a table, so a <code>|</code>, <code>+</code> or <code>-</code> in a cell’s
-text is plain text, even right below or above a column boundary:</p>
+</div>
+</div>
+<h2 id="what-fits-in-a-cell">What fits in a cell</h2>
+<p>A cell holds whatever a page does: paragraphs, lists, literals, notes. Only
+the drawn borders divide the table, so a <code>|</code> or <code>+</code> in the text is just
+text:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------------+------------------------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Before       |</span> - Sharpen the shears.  |</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> winter       |</span> - Empty the <span class="hl-markup hl-italic hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span>barrels<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span></span>. |</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------------+------------------------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Mixing ratio |</span> 3 + 1, or <span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">``</span>3 | 1<span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">``</span></span>    |</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------------+------------------------+</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
 <table>
-<thead>
-<tr>
-<th><p>Operation</p>
-</th>
-<th colspan="2"><p>Syntax</p>
-</th>
-</tr>
-</thead>
 <tbody>
 <tr>
-<td><p>Bitwise or</p>
-</td>
-<td colspan="2"><p><code>a | b</code></p>
-</td>
-</tr>
-<tr>
-<td><p>Addition</p>
+<td><p>Before
+winter</p>
 </td>
 <td><ul>
-<li></li>
+<li><p>Sharpen the shears.</p>
+</li>
+<li><p>Empty the <em>barrels</em>.</p>
+</li>
 </ul>
 </td>
-<td><p>a + b</p>
+</tr>
+<tr>
+<td><p>Mixing ratio</p>
+</td>
+<td><p>3 + 1, or <code>3 | 1</code></p>
 </td>
 </tr>
 </tbody>
 </table>
-<h2 id="wide-and-combining-characters">Wide and Combining Characters</h2>
-<p>Borders line up by display column: a wide East Asian character takes two
-columns, and a combining character, such as the accent in “Café” below,
-takes none:</p>
+</div>
+</div>
+<h2 id="wide-characters">Wide characters</h2>
+<p>Borders line up by the width of what is shown: a wide East Asian character
+takes two columns, and a combining accent none.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------+--------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> 林檎   |</span> Apple  |</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------+--------+</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-underline hl-substitution hl-restructuredtext"><span class="hl-punctuation hl-definition hl-substitution hl-restructuredtext">|</span> Café   |</span> Coffee |</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-markup hl-other hl-table hl-restructuredtext"><span class="hl-punctuation hl-definition hl-table hl-restructuredtext">+--------+--------+</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
 <table>
-<thead>
-<tr>
-<th><p>Word</p>
-</th>
-<th><p>Meaning</p>
-</th>
-</tr>
-</thead>
 <tbody>
 <tr>
-<td><p>漢字</p>
+<td><p>林檎</p>
 </td>
-<td><p>Kanji</p>
+<td><p>Apple</p>
 </td>
 </tr>
 <tr>
 <td><p>Café</p>
 </td>
-<td><p>Coffee house</p>
+<td><p>Coffee</p>
 </td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+<h2 id="see-also">See also</h2>
+<p><a class="reference internal" href="table_directive.html"><span class="doc">A title for a drawn table</span></a>, to give a grid table a title, a width or a label.</p>
 
       
       <nav class="page-relations">
         <a class="prev" href="index.html">&larr; Tables</a>
-        <a class="next" href="simple_tables.html">Simple Tables &rarr;</a>
+        <a class="next" href="simple_tables.html">Simple tables &rarr;</a>
       </nav>
       
     </main>

@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,19 +29,14 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../rules.html">Bazel rules</a>
+            <a href="../../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 ancestor has-children">
             <a href="../index.html">Features</a>
@@ -64,7 +61,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="../media/index.html">Images, math and downloads</a>
+            <a href="../media/index.html">Images, diagrams and formulas</a>
             
           </li>
         
@@ -76,42 +73,64 @@
               <ul>
                 
           <li class="toctree-l3">
-            <a href="hyperlinks.html">Hyperlinks and Targets</a>
+            <a href="hyperlinks.html">Web links and targets</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="any_role.html">The :any: Role</a>
+            <a href="references.html">Links to pages and sections</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="doc_role.html">The :doc: Role</a>
+            <a href="numref.html">Links by number</a>
             
           </li>
         
-          <li class="toctree-l3">
-            <a href="numref.html">The :numref: Role</a>
-            
-          </li>
-        
-          <li class="toctree-l3 current">
+          <li class="toctree-l3 current has-children">
             <a href="glossary.html">Glossary</a>
             
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Glossary"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="glossary.html#several-terms-one-explanation">Several terms, one explanation</a>
+            
           </li>
         
-          <li class="toctree-l3">
-            <a href="index_entries.html">Index Entries</a>
+          <li class="toctree-l4">
+            <a href="glossary.html#alphabetical-order">Alphabetical order</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="glossary.html#terms-and-links">Terms and links</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="glossary.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+              </ul>
+            </details>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="registry_roles.html">Registry Roles: :pep:, :rfc:, :cve: and :cwe:</a>
+            <a href="index_entries.html">Index entries</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="intersphinx/index.html">Linking into other sites</a>
+            <a href="registry_roles.html">PEP, RFC, CVE and CWE</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="intersphinx/index.html">Links into other sites</a>
             
           </li>
         
@@ -146,12 +165,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../entities.html">Entities</a>
+            <a href="../../entities/index.html">Entities</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../entities/index.html">Entities</a>
+            <a href="../../rules.html">Bazel rules</a>
             
           </li>
         
@@ -159,6 +183,11 @@
             <a href="../../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../../vscode.html">VS Code Extension</a>
@@ -170,8 +199,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            <a href="../../compatibility.html">Supported features</a>
             
           </li>
         
@@ -182,80 +216,139 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="numref.html">&larr; The :numref: Role</a>
-        <a class="next" href="index_entries.html">Index Entries &rarr;</a>
+        <a class="prev" href="numref.html">&larr; Links by number</a>
+        <a class="next" href="index_entries.html">Index entries &rarr;</a>
       </nav>
       
-      <h1 id="glossary">Glossary</h1>
-<p>This page demonstrates the <code>.. glossary::</code> directive and the <code>:term:</code> role.</p>
+      <a id="glossary-page"></a>
+<h1 id="glossary">Glossary</h1>
+<p><code>.. glossary::</code> explains terms, and <code>:term:</code> links to the explanation.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> glossary<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   pomace</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      What is left of the fruit in the press.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   must</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      The juice of freshly pressed fruit. The rest is <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>term<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>pomace<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Do not throw away the <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>term<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>pomace<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>. Feed <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>term<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>the rest &lt;pomace&gt;<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">to the pigs.</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <dl class="glossary">
-  <dt id="term-environment">environment</dt>
-  <dd><p>A structure where information about all documents under the root is
-saved, used for cross-referencing.</p>
+  <dt id="term-pomace">pomace</dt>
+  <dd><p>What is left of the fruit in the press.</p>
 </dd>
-  <dt id="term-builder">builder</dt>
-  <dd><p>A class (or function) that takes parsed documents and performs an
-output action, such as rendering HTML.</p>
-</dd>
-  <dt id="term-configuration-directory">configuration directory</dt>
-  <dt id="term-configuration-folder">configuration folder</dt>
-  <dd><p>The directory containing the <code>conf.py</code> (or <code>rinx.toml</code>)
-file. Multiple terms can share the same definition.</p>
-</dd>
-  <dt id="term-conf.py-file"><code>conf.py</code> <em>file</em></dt>
-  <dd><p>A term may hold inline markup. It is named by its text alone, so
-<a class="reference internal" href="glossary.html#term-conf.py-file"><span class="xref std std-term">conf.py file</span></a> links here.</p>
-</dd>
-  <dt id="term-7-bit-clean">7-bit clean</dt>
-  <dd><p>Every term is listed in the general index. This one is found under
-<em>S</em>, its index key, instead of among the symbols.</p>
-</dd>
-  <dt id="term-CSS">CSS</dt>
-  <dd><p>A term keeps its case, on the page and in <code>objects.inv</code>. A reference
-finds it in any case: <a class="reference internal" href="glossary.html#term-CSS"><span class="xref std std-term">css</span></a>.</p>
-</dd>
-  <dt id="term-Make">Make</dt>
-  <dd><p>The build tool. It is another term than <a class="reference internal" href="glossary.html#term-make"><span class="xref std std-term">make</span></a>, since a reference
-looks for the exact spelling first.</p>
-</dd>
-  <dt id="term-make">make</dt>
-  <dd><p>To build a target with <a class="reference internal" href="glossary.html#term-Make"><span class="xref std std-term">Make</span></a>.</p>
+  <dt id="term-must">must</dt>
+  <dd><p>The juice of freshly pressed fruit. The rest is <a class="reference internal" href="glossary.html#term-pomace"><span class="xref std std-term">pomace</span></a>.</p>
 </dd>
 </dl>
-<h2 id="sorted-glossary">Sorted Glossary</h2>
-<p>Using the <code>:sorted:</code> option, terms are displayed alphabetically regardless
-of the order they appear in the source.</p>
+<p>Do not throw away the <a class="reference internal" href="glossary.html#term-pomace"><span class="xref std std-term">pomace</span></a>. Feed <a class="reference internal" href="glossary.html#term-pomace"><span class="xref std std-term">the rest</span></a>
+to the pigs.</p>
+</div>
+</div>
+<p>A term can be linked to from every page of the site, and is listed in the
+<a class="reference internal" href="index_entries.html"><span class="doc">general index</span></a>.</p>
+<h2 id="several-terms-one-explanation">Several terms, one explanation</h2>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> glossary<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   windfall</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   fallen fruit</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      Good for cider, if you are faster than the wasps.</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <dl class="glossary">
-  <dt id="term-Python">Python</dt>
-  <dd><p>The programming language in which Sphinx is originally implemented.</p>
-</dd>
-  <dt id="term-reStructuredText">reStructuredText</dt>
-  <dd><p>The markup language used as input by Sphinx and Rinx,
-commonly abbreviated as RST.</p>
-</dd>
-  <dt id="term-Rust">Rust</dt>
-  <dd><p>A systems programming language focused on safety, speed, and
-concurrency. Rinx is implemented in Rust.</p>
+  <dt id="term-windfall">windfall</dt>
+  <dt id="term-fallen-fruit">fallen fruit</dt>
+  <dd><p>Good for cider, if you are faster than the wasps.</p>
 </dd>
 </dl>
-<h2 id="the-std-spelling">The <code>std</code> Spelling</h2>
-<p>The glossary belongs to the <code>std</code> domain, so <code>.. std:glossary::</code> is the
-same directive, as <code>:std:term:</code> is the same role: <a class="reference internal" href="glossary.html#term-toolchain"><span class="xref std std-term">toolchain</span></a>.</p>
+</div>
+</div>
+<h2 id="alphabetical-order">Alphabetical order</h2>
+<p><code>:sorted:</code> puts the terms in order:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> glossary<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>sorted<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   quince</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      Hard, sour, and wonderful once cooked.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   medlar</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      Eaten when it looks as if it were too late.</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <dl class="glossary">
-  <dt id="term-toolchain">toolchain</dt>
-  <dd><p>The compiler and tools a build runs.</p>
+  <dt id="term-medlar">medlar</dt>
+  <dd><p>Eaten when it looks as if it were too late.</p>
+</dd>
+  <dt id="term-quince">quince</dt>
+  <dd><p>Hard, sour, and wonderful once cooked.</p>
 </dd>
 </dl>
+</div>
+</div>
+<h2 id="terms-and-links">Terms and links</h2>
+<p>A term may contain markup. You link to it by its text alone. The first letter
+decides where the index lists it, unless you write another key after a colon:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> glossary<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-markup hl-italic hl-restructuredtext"><span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span>Malus<span class="hl-punctuation hl-definition hl-italic hl-restructuredtext">*</span></span> tree</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      An apple tree, for botanists.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   1st pressing : F</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      The best juice. In the index, it stands under *F*.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">A <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>term<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>malus tree<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> gives us the <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>term<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>1st pressing<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<dl class="glossary">
+  <dt id="term-Malus-tree"><em>Malus</em> tree</dt>
+  <dd><p>An apple tree, for botanists.</p>
+</dd>
+  <dt id="term-1st-pressing">1st pressing</dt>
+  <dd><p>The best juice. In the index, it stands under <em>F</em>.</p>
+</dd>
+</dl>
+<p>A <a class="reference internal" href="glossary.html#term-Malus-tree"><span class="xref std std-term">malus tree</span></a> gives us the <a class="reference internal" href="glossary.html#term-1st-pressing"><span class="xref std std-term">1st pressing</span></a>.</p>
+</div>
+</div>
+<p>As here, a link finds a term in another case. If two terms differ only in case,
+such as <code>Make</code> and <code>make</code>, write the one you mean exactly.</p>
+<p><code>.. std:glossary::</code> and <code>:std:term:</code> are other names for the two.</p>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<ul>
+<li><p>A directive or a target between the terms is left out with a warning. Sphinx
+leaves it out silently. A comment is fine.</p>
+</li>
+<li><p>Text above the first term is shown.</p>
+</li>
+<li><p>If only case tells two terms apart, and your link matches neither exactly, the
+build warns. Sphinx links to one of them.</p>
+</li>
+</ul>
 
       
       <nav class="page-relations">
-        <a class="prev" href="numref.html">&larr; The :numref: Role</a>
-        <a class="next" href="index_entries.html">Index Entries &rarr;</a>
+        <a class="prev" href="numref.html">&larr; Links by number</a>
+        <a class="next" href="index_entries.html">Index entries &rarr;</a>
       </nav>
       
     </main>

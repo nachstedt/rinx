@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,19 +29,14 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../rules.html">Bazel rules</a>
+            <a href="../../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 ancestor has-children">
             <a href="../index.html">Features</a>
@@ -64,7 +61,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="../media/index.html">Images, math and downloads</a>
+            <a href="../media/index.html">Images, diagrams and formulas</a>
             
           </li>
         
@@ -76,22 +73,17 @@
               <ul>
                 
           <li class="toctree-l3">
-            <a href="hyperlinks.html">Hyperlinks and Targets</a>
+            <a href="hyperlinks.html">Web links and targets</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="any_role.html">The :any: Role</a>
+            <a href="references.html">Links to pages and sections</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="doc_role.html">The :doc: Role</a>
-            
-          </li>
-        
-          <li class="toctree-l3">
-            <a href="numref.html">The :numref: Role</a>
+            <a href="numref.html">Links by number</a>
             
           </li>
         
@@ -101,17 +93,17 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="index_entries.html">Index Entries</a>
+            <a href="index_entries.html">Index entries</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="registry_roles.html">Registry Roles: :pep:, :rfc:, :cve: and :cwe:</a>
+            <a href="registry_roles.html">PEP, RFC, CVE and CWE</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="intersphinx/index.html">Linking into other sites</a>
+            <a href="intersphinx/index.html">Links into other sites</a>
             
           </li>
         
@@ -146,12 +138,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../entities.html">Entities</a>
+            <a href="../../entities/index.html">Entities</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../entities/index.html">Entities</a>
+            <a href="../../rules.html">Bazel rules</a>
             
           </li>
         
@@ -159,6 +156,11 @@
             <a href="../../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../../vscode.html">VS Code Extension</a>
@@ -170,8 +172,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            <a href="../../compatibility.html">Supported features</a>
             
           </li>
         
@@ -182,33 +189,48 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="../media/downloads.html">&larr; The :download: Role</a>
-        <a class="next" href="hyperlinks.html">Hyperlinks and Targets &rarr;</a>
+        <a class="prev" href="../media/downloads.html">&larr; Downloads</a>
+        <a class="next" href="hyperlinks.html">Web links and targets &rarr;</a>
       </nav>
       
       <a id="features-links"></a>
 <h1 id="links-and-references">Links and references</h1>
-<p>From one page to another, to a term or a figure, and to other sites.</p>
-<ul>
-  <li><a href="hyperlinks.html">Hyperlinks and Targets</a></li>
-  <li><a href="any_role.html">The :any: Role</a></li>
-  <li><a href="doc_role.html">The :doc: Role</a></li>
-  <li><a href="numref.html">The :numref: Role</a></li>
-  <li><a href="glossary.html">Glossary</a></li>
-  <li><a href="index_entries.html">Index Entries</a></li>
-  <li><a href="registry_roles.html">Registry Roles: :pep:, :rfc:, :cve: and :cwe:</a></li>
-  <li><a href="intersphinx/index.html">Linking into other sites</a></li>
-</ul>
+<p>A link names what it leads to, not where that is. The build finds the place, and
+warns if there is none.</p>
+<dl>
+<dt><a class="reference internal" href="hyperlinks.html"><span class="doc">Web links and targets</span></a></dt>
+<dd><p>To the web, and to a place on the same page.</p>
+</dd>
+<dt><a class="reference internal" href="references.html"><span class="doc">Links to pages and sections</span></a></dt>
+<dd><p>To another page, a section or whatever else has a name.</p>
+</dd>
+<dt><a class="reference internal" href="numref.html"><span class="doc">Links by number</span></a></dt>
+<dd><p>To a figure or a table by its number.</p>
+</dd>
+<dt><a class="reference internal" href="glossary.html"><span class="doc">Glossary</span></a></dt>
+<dd><p>To the explanation of a term.</p>
+</dd>
+<dt><a class="reference internal" href="index_entries.html"><span class="doc">Index entries</span></a></dt>
+<dd><p>What the general index lists.</p>
+</dd>
+<dt><a class="reference internal" href="registry_roles.html"><span class="doc">PEP, RFC, CVE and CWE</span></a></dt>
+<dd><p>To PEPs, RFCs, CVEs and CWEs, by their number.</p>
+</dd>
+<dt><a class="reference internal" href="intersphinx/index.html"><span class="doc">Links into other sites</span></a></dt>
+<dd><p>Into the documentation of other projects.</p>
+</dd>
+</dl>
 
       
       <nav class="page-relations">
-        <a class="prev" href="../media/downloads.html">&larr; The :download: Role</a>
-        <a class="next" href="hyperlinks.html">Hyperlinks and Targets &rarr;</a>
+        <a class="prev" href="../media/downloads.html">&larr; Downloads</a>
+        <a class="next" href="hyperlinks.html">Web links and targets &rarr;</a>
       </nav>
       
     </main>

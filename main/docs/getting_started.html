@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1 current has-children">
@@ -59,27 +61,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="rules.html">Bazel rules</a>
+            <a href="showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="features/index.html">Features</a>
-            
-          </li>
-        
-          <li class="toctree-l1">
-            <a href="entities.html">Entities</a>
             
           </li>
         
@@ -88,10 +80,25 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
+          <li class="toctree-l1">
+            <a href="rules.html">Bazel rules</a>
+            
+          </li>
+        
           <li class="toctree-l1">
             <a href="intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="vscode.html">VS Code Extension</a>
@@ -103,8 +110,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="benchmark.html">Benchmarking Rinx</a>
+            <a href="compatibility.html">Supported features</a>
             
           </li>
         
@@ -115,13 +127,14 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
         <a class="prev" href="index.html">&larr; rinx</a>
-        <a class="next" href="rules.html">Bazel rules &rarr;</a>
+        <a class="next" href="showcase.html">Real projects &rarr;</a>
       </nav>
       
       <h1 id="getting-started">Getting started</h1>
@@ -251,12 +264,10 @@ as a Jinja template first (what a <code>source-read</code> hook does, which read
 <code>parse_data</code> for the files <code>.. include::</code> reads, <code>images</code>,
 <code>diagrams = True</code> for PlantUML, and doctests.</p>
 </li>
-<li><p><a href="syntax.html#syntax">Supported syntax</a> lists which reStructuredText and Sphinx constructs rinx
-understands.</p>
+<li><p><a href="features/index.html#features">Features</a> shows everything you can write, and <a href="compatibility.html#compatibility">Supported features</a> lists
+it all in one table.</p>
 </li>
-<li><p>To split documentation between teams, give each team a <code>rinx_library</code> and
-list it in the <code>deps</code> of the library whose toctree includes it. The
-<a href="../example-site/examples/index.html">example site</a> is built exactly that way.</p>
+<li><p><a href="rules.html#several-teams">Several teams, one site</a> splits a project between teams.</p>
 </li>
 <li><p>To give the site its own name and look, use the site’s <code>config</code>,
 <code>template</code> and <code>css</code> attributes.</p>
@@ -266,7 +277,7 @@ list it in the <code>deps</code> of the library whose toctree includes it. The
       
       <nav class="page-relations">
         <a class="prev" href="index.html">&larr; rinx</a>
-        <a class="next" href="rules.html">Bazel rules &rarr;</a>
+        <a class="next" href="showcase.html">Real projects &rarr;</a>
       </nav>
       
     </main>

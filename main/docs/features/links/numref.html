@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The :numref: Role — rinx</title>
+  <title>Links by number — rinx</title>
   <link rel="stylesheet" href="../../../default.css">
   <script defer src="../../../version_switcher.js"></script>
 </head>
@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,19 +29,14 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../rules.html">Bazel rules</a>
+            <a href="../../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 ancestor has-children">
             <a href="../index.html">Features</a>
@@ -64,7 +61,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="../media/index.html">Images, math and downloads</a>
+            <a href="../media/index.html">Images, diagrams and formulas</a>
             
           </li>
         
@@ -76,22 +73,44 @@
               <ul>
                 
           <li class="toctree-l3">
-            <a href="hyperlinks.html">Hyperlinks and Targets</a>
+            <a href="hyperlinks.html">Web links and targets</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="any_role.html">The :any: Role</a>
+            <a href="references.html">Links to pages and sections</a>
             
           </li>
         
-          <li class="toctree-l3">
-            <a href="doc_role.html">The :doc: Role</a>
+          <li class="toctree-l3 current has-children">
+            <a href="numref.html">Links by number</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Links by number"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="numref.html#another-text">Another text</a>
             
           </li>
         
-          <li class="toctree-l3 current">
-            <a href="numref.html">The :numref: Role</a>
+          <li class="toctree-l4">
+            <a href="numref.html#sections">Sections</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="numref.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="numref.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
             
           </li>
         
@@ -101,17 +120,17 @@
           </li>
         
           <li class="toctree-l3">
-            <a href="index_entries.html">Index Entries</a>
+            <a href="index_entries.html">Index entries</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="registry_roles.html">Registry Roles: :pep:, :rfc:, :cve: and :cwe:</a>
+            <a href="registry_roles.html">PEP, RFC, CVE and CWE</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="intersphinx/index.html">Linking into other sites</a>
+            <a href="intersphinx/index.html">Links into other sites</a>
             
           </li>
         
@@ -146,12 +165,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../entities.html">Entities</a>
+            <a href="../../entities/index.html">Entities</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../entities/index.html">Entities</a>
+            <a href="../../rules.html">Bazel rules</a>
             
           </li>
         
@@ -159,6 +183,11 @@
             <a href="../../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../../vscode.html">VS Code Extension</a>
@@ -170,8 +199,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            <a href="../../compatibility.html">Supported features</a>
             
           </li>
         
@@ -182,114 +216,137 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="doc_role.html">&larr; The :doc: Role</a>
+        <a class="prev" href="references.html">&larr; Links to pages and sections</a>
         <a class="next" href="glossary.html">Glossary &rarr;</a>
       </nav>
       
-      <a id="numref-example"></a>
-<h1 id="the-numref-role">The <code>:numref:</code> Role</h1>
-<p><code>:numref:</code> links a figure, table, code block or section and shows its
-number. This site sets <code>numfig = true</code> in its <code>rinx.toml</code>, so every
-captioned figure, table and code block carries a number in front of its
-caption. The numbers count across the whole site in toctree order, and start
-again under each chapter of a <code>:numbered:</code> toctree.</p>
-<h2 id="numbered-elements">Numbered elements</h2>
-<a id="numref-logo"></a>
-<figure>
-<img src="../../../_images/docs/features/data/logo.svg" alt="The rinx logo" style="width: 100px" />
+      <a id="numref"></a>
+<h1 id="links-by-number">Links by number</h1>
+<p><code>:numref:</code> shows the number of a figure, a table, a code block or a section.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> figure<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> ../data/apple.svg</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>alt<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> A red apple</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>name<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> numref-apple</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>width<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> 60px</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   The apple in question</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> table<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> What became of it</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>name<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span> numref-table</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   =======  =====</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Eaten    Half</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Pressed  Half</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   =======  =====</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>numref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>numref-apple<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> shows it, <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>numref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>numref-table<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> its end.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<figure id="numref-apple">
+<img src="../../../_images/docs/features/data/apple.svg" alt="A red apple" style="width: 60px" />
 <figcaption>
-<p><span class="caption-number">Fig. 12 </span>The logo, numbered.</p>
+<p><span class="caption-number">Fig. 6 </span>The apple in question</p>
 </figcaption>
 </figure>
-<a id="numref-formats"></a>
-<table class="list-table">
-<caption><span class="caption-number">Table 9 </span>The default formats</caption>
-<thead>
-<tr>
-<th><p>Kind</p>
-</th>
-<th><p>Default <code>numfig_format</code></p>
-</th>
-</tr>
-</thead>
+<a id="numref-table"></a>
+<table>
+<caption><span class="caption-number">Table 7 </span>What became of it</caption>
 <tbody>
 <tr>
-<td><p><code>figure</code></p>
+<td><p>Eaten</p>
 </td>
-<td><p><code>Fig. %s</code></p>
-</td>
-</tr>
-<tr>
-<td><p><code>table</code></p>
-</td>
-<td><p><code>Table %s</code></p>
+<td><p>Half</p>
 </td>
 </tr>
 <tr>
-<td><p><code>code-block</code></p>
+<td><p>Pressed</p>
 </td>
-<td><p><code>Listing %s</code></p>
-</td>
-</tr>
-<tr>
-<td><p><code>section</code></p>
-</td>
-<td><p><code>Section %s</code></p>
+<td><p>Half</p>
 </td>
 </tr>
 </tbody>
 </table>
-<div class="highlight-python notranslate" id="numref-listing">
-<div class="code-block-caption"><span class="caption-number">Listing 4 </span><span class="caption-text">A numbered listing</span></div>
-<div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">numbered<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+<p><a class="reference internal" href="numref.html#numref-apple"><span class="std std-numref">Fig. 6</span></a> shows it, <a class="reference internal" href="numref.html#numref-table"><span class="std std-numref">Table 7</span></a> its end.</p>
 </div>
-<a id="numref-uncaptioned"></a>
-<div class="highlight-none notranslate">
-<div class="highlight hl-code"><pre>
-A code block without a caption gets no number, even with a label.</pre></div>
 </div>
-<h2 id="referring-to-them">Referring to them</h2>
+<p>Numbers in captions are off unless the site turns them on, in its
+<code>rinx.toml</code>:</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">numfig</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-constant hl-language hl-toml">true</span></span></pre></div>
+</div>
+<p>Then everything with a caption gets a number, in the order of the pages in the
+sidebar. What has no caption has no number.</p>
+<h2 id="another-text">Another text</h2>
+<p><code>{number}</code> stands for the number and <code>{name}</code> for the caption. <code>%s</code> is
+the number too:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>numref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>Picture {number} ({name}) &lt;numref-apple&gt;<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> and</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>numref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>table %s &lt;numref-table&gt;<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p><a class="reference internal" href="numref.html#numref-apple"><span class="std std-numref">Picture 6 (The apple in question)</span></a> and
+<a class="reference internal" href="numref.html#numref-table"><span class="std std-numref">table 7</span></a></p>
+</div>
+</div>
+<p>To change it for the whole site, set <code>numfig_format</code>:</p>
+<div class="highlight-toml notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-toml"><span class="hl-punctuation hl-definition hl-table hl-begin hl-toml">[</span><span class="hl-meta hl-tag hl-table hl-toml"><span class="hl-entity hl-name hl-table hl-toml">numfig_format</span></span><span class="hl-punctuation hl-definition hl-table hl-end hl-toml">]</span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">figure</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Picture %s<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">table</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Table %s<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">code-block</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Example %s<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span>
+<span class="hl-source hl-toml"><span class="hl-meta hl-tag hl-key hl-toml"><span class="hl-entity hl-name hl-tag hl-toml">section</span></span> <span class="hl-punctuation hl-definition hl-key-value hl-toml">=</span> <span class="hl-string hl-quoted hl-double hl-basic hl-toml"><span class="hl-punctuation hl-definition hl-string hl-begin hl-toml">&quot;</span>Chapter %s<span class="hl-punctuation hl-definition hl-string hl-end hl-toml">&quot;</span></span></span></pre></div>
+</div>
+<h2 id="sections">Sections</h2>
+<p>A section has a number if a <code>.. toctree::</code> with <code>:numbered:</code> or a
+<code>.. sectnum::</code> gives it one. <code>numfig</code> is not needed for that. Figures in a
+numbered chapter count within the chapter:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>numref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>pruning<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> contains <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>numref<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>weather-listing<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span>.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p><a class="reference internal" href="../structure/toctree/spring.html#pruning"><span class="std std-numref">Section 1.1</span></a> contains <a class="reference internal" href="../structure/toctree/spring.html#weather-listing"><span class="std std-numref">Listing 1.1</span></a>.</p>
+</div>
+</div>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
 <ul>
-<li><p>A bare <code>:numref:</code> shows the site’s format for the kind of thing it names:
-<a class="reference internal" href="numref.html#numref-logo"><span class="std std-numref">Fig. 12</span></a>, <a class="reference internal" href="numref.html#numref-formats"><span class="std std-numref">Table 9</span></a> and
-<a class="reference internal" href="numref.html#numref-listing"><span class="std std-numref">Listing 4</span></a>.</p>
+<li><p>A text without a place for the number is reported on the page that has it, as
+<code>numref.invalid-format</code>.</p>
 </li>
-<li><p>An explicit title is the format. <code>{number}</code> is the number and <code>{name}</code>
-is the caption: <a class="reference internal" href="numref.html#numref-logo"><span class="std std-numref">Figure 12: The logo, numbered.</span></a>. The older
-<code>%s</code> spelling works too: <a class="reference internal" href="numref.html#numref-formats"><span class="std std-numref">Table 9</span></a>.</p>
+<li><p>A link to an unknown label is marked on the page. Sphinx shows plain text.</p>
 </li>
-<li><p>Spelled with its domain, as Sphinx also accepts it:
-<a class="reference internal" href="numref.html#numref-listing"><span class="std std-numref">Listing 4</span></a>.</p>
+<li><p>Sections that <code>.. sectnum::</code> numbers can be linked to by number as well.</p>
 </li>
-<li><p>A section numbered by a <code>:numbered:</code> toctree shows its section number:
-<a class="reference internal" href="../structure/toctree/numbered_one.html#numbered-installing"><span class="std std-numref">Section 1.1</span></a>. A label on a numbered page’s title shows the
-page’s number: <a class="reference internal" href="../structure/toctree/numbered_one.html#numbered-one"><span class="std std-numref">Section 1</span></a>. Neither needs <code>numfig</code>.</p>
+<li><p><code>numfig_format</code> also takes <code>{number}</code>, but not <code>{name}</code>.</p>
 </li>
-<li><p>That chapter’s own listing is numbered under the chapter:
-<a class="reference internal" href="../structure/toctree/numbered_one.html#numbered-listing"><span class="std std-numref">Listing 1.1</span></a>.</p>
-</li>
-<li><p>A leading <code>!</code> shows the text without looking it up:
-<span class="xref std std-numref">numref-logo</span>.</p>
+<li><p><code>:external:numref:</code> is not possible, because other sites do not publish
+their numbers.</p>
 </li>
 </ul>
-<h2 id="problems">Problems</h2>
-<p>A title with nowhere for the number to go is reported while parsing, as
-<code>numref.invalid-format</code>. It is shown as text, as in Sphinx:</p>
-<p><span class="xref std std-numref">see the logo</span></p>
-<p>A label on something that is never numbered, such as an uncaptioned code
-block, is reported as <code>link.broken-numref</code>. Both are suppressed here, since
-this site is built with <code>strict_links = True</code>:</p>
-<p><a href="#" class="broken-link">numref-uncaptioned</a></p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a href="../../rules.html#site-config">The configuration file</a>, for all settings of the site.</p>
+</li>
+<li><p><a class="reference internal" href="../media/math.html"><span class="doc">Math</span></a>, for numbered equations.</p>
+</li>
+</ul>
 
       
       <nav class="page-relations">
-        <a class="prev" href="doc_role.html">&larr; The :doc: Role</a>
+        <a class="prev" href="references.html">&larr; Links to pages and sections</a>
         <a class="next" href="glossary.html">Glossary &rarr;</a>
       </nav>
       

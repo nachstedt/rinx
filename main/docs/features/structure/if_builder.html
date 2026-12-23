@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Conditional content by builder — rinx</title>
+  <title>Text for one format — rinx</title>
   <link rel="stylesheet" href="../../../default.css">
   <script defer src="../../../version_switcher.js"></script>
 </head>
@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,19 +29,14 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../rules.html">Bazel rules</a>
+            <a href="../../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 ancestor has-children">
             <a href="../index.html">Features</a>
@@ -64,7 +61,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="../media/index.html">Images, math and downloads</a>
+            <a href="../media/index.html">Images, diagrams and formulas</a>
             
           </li>
         
@@ -86,42 +83,64 @@
               <ul>
                 
           <li class="toctree-l3">
-            <a href="includes.html">Includes</a>
-            
-          </li>
-        
-          <li class="toctree-l3 current">
-            <a href="if_builder.html">Conditional content by builder</a>
+            <a href="toctree/index.html">Table of contents</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="toctree/index.html">Toctree Directives</a>
+            <a href="contents.html">Contents of a page</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="contents/index.html">Contents Directives</a>
+            <a href="sectnum.html">Numbered sections</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="sectnum/index.html">Sectnum Directives</a>
+            <a href="includes.html">Text from another file</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="rst_prolog/index.html">Prolog and Epilog</a>
+            <a href="rst_prolog/index.html">Text for all pages</a>
+            
+          </li>
+        
+          <li class="toctree-l3 current has-children">
+            <a href="if_builder.html">Text for one format</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Text for one format"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="if_builder.html#what-is-left-out">What is left out</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="if_builder.html#what-is-kept">What is kept</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="if_builder.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+              </ul>
+            </details>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="jinja/index.html">🧩 Templated Sources</a>
+            <a href="jinja/index.html">Jinja templates</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="generated/index.html">Generated documents</a>
+            <a href="generated/index.html">Generated pages</a>
             
           </li>
         
@@ -146,12 +165,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../entities.html">Entities</a>
+            <a href="../../entities/index.html">Entities</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../entities/index.html">Entities</a>
+            <a href="../../rules.html">Bazel rules</a>
             
           </li>
         
@@ -159,6 +183,11 @@
             <a href="../../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../../vscode.html">VS Code Extension</a>
@@ -170,8 +199,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            <a href="../../compatibility.html">Supported features</a>
             
           </li>
         
@@ -182,70 +216,89 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="includes.html">&larr; Includes</a>
-        <a class="next" href="toctree/index.html">Toctree Directives &rarr;</a>
+        <a class="prev" href="rst_prolog/index.html">&larr; Text for all pages</a>
+        <a class="next" href="jinja/index.html">Jinja templates &rarr;</a>
       </nav>
       
       <a id="if-builder-example"></a>
-<h1 id="conditional-content-by-builder">Conditional content by builder</h1>
-<p><code>.. if-builder::</code> comes from <a href="https://sphinx-simplepdf.readthedocs.io/en/latest/directives.html">sphinx-simplepdf</a>. Its body
-is contributed only when the argument names the builder that is running.
-rinx has exactly one builder, <code>html</code>, so a block naming any other
-builder is left out.</p>
-<p>The directive takes one argument and no options. The name is matched
-case-insensitively, as it is upstream.</p>
-<h2 id="a-block-for-this-builder">A block for this builder</h2>
-<p>This paragraph is inside <code>.. if-builder:: html</code>, so it is part of the
-page.</p>
-<p>The name is matched case-insensitively, so this block is included too:</p>
-<p>Written as <code>HTML</code>, included all the same.</p>
-<h2 id="a-block-for-another-builder">A block for another builder</h2>
-<p>The next block names sphinx-simplepdf’s own PDF builder, so nothing between
-here and the following section reaches the page — and nothing in it is
-reported, because naming another builder is the ordinary use of the directive
-rather than a mistake.</p>
-<h2 id="the-body-is-spliced-not-wrapped">The body is spliced, not wrapped</h2>
-<p>This is what <code>.. if-builder::</code> offers over Sphinx’s own <code>.. only::</code>, and
-why sphinx-simplepdf’s documentation recommends it: an included body is
-contributed to the enclosing document rather than nested inside a container, so
-headings, hyperlink targets and toctrees written inside it are real structure.</p>
-<a id="if-builder-spliced-target"></a>
-<h2 id="a-heading-written-inside-the-block">A heading written inside the block</h2>
-<p>The heading above is a genuine section of this page — it appears in the
-navigation and takes its level from this document’s own adornment sequence.
-The target above it is a document target, so <a href="if_builder.html#if-builder-spliced-target">this reference</a> resolves to it from outside the block.</p>
-<h2 id="nested-blocks">Nested blocks</h2>
-<p>The directive nests, and each level is decided on its own.</p>
-<p>The outer block is for this builder.</p>
-<p>So is the inner one, so this line is on the page.</p>
-<h2 id="what-is-reported">What is reported</h2>
-<p>An argument naming no builder anyone knows is reported as
-<code>if-builder.unknown-builder</code> and the block is left out. Upstream leaves it
-out silently, which makes a typo indistinguishable from a deliberate exclusion.</p>
-<p>A directive with no argument names no builder at all. It is reported as
-<code>if-builder.missing-builder</code> and drawn as an error block quoting its source,
-so the content is not lost without trace.</p>
-<div class="directive-error">
-<p class="directive-error-message">if-builder: needs the name of a builder, such as 'html'</p>
-<pre class="directive-error-source">.. if-builder::
-
-   There is no builder name above, so this build cannot decide whether to keep
-   this paragraph.</pre>
+<h1 id="text-for-one-format">Text for one format</h1>
+<p><code>.. if-builder::</code> keeps its content only if the site is built in the format that
+it names. rinx only builds <code>html</code>, so everything else is left out. This is
+useful for pages that Sphinx turns into a PDF, too.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> if-builder<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> html</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Click on the apple.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> if-builder<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> latex</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   Turn the page to see the apple.</span></span></pre></div>
 </div>
-<p>A selected block with no content is reported as <code>if-builder.empty-body</code>: the
-directive was written to contribute something and contributed nothing. The same
-emptiness on a branch that was <em>not</em> selected is silent, since only the taken
-branch can be wrong about it.</p>
+<div class="result docutils container">
+<p>Click on the apple.</p>
+</div>
+</div>
+<p>The directive comes from the Sphinx extension <a href="https://sphinx-simplepdf.readthedocs.io/en/latest/directives.html">sphinx-simplepdf</a>.</p>
+<h2 id="what-is-left-out">What is left out</h2>
+<p>What is left out is not even read. It may use directives that rinx does not know,
+and pages that do not exist:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">There is nothing below this line.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> if-builder<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> simplepdf</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> some-pdf-only-directive<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   <span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> toctree<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">      a_page_that_does_not_exist</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>There is nothing below this line.</p>
+</div>
+</div>
+<h2 id="what-is-kept">What is kept</h2>
+<p>What is kept becomes a part of the page, as if the directive were not there. It
+may contain sections and labels:</p>
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> if-builder<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> html</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext">   <span class="hl-punctuation hl-definition hl-comment hl-restructuredtext">..</span> _on-the-web:</span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-comment hl-line hl-double-dot hl-restructuredtext"></span>   On the web</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   ----------</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   This is a section like any other.</span></span></pre></div>
+</div>
+<p>Blocks can also stand in each other.</p>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<ul>
+<li><p>A name that no builder has, such as <code>htlm</code>, is reported. The extension leaves
+the content out silently.</p>
+</li>
+<li><p>An empty block is reported if it would be kept.</p>
+</li>
+<li><p>The content has no <code>&lt;div&gt;</code> of its own around it.</p>
+</li>
+<li><p><code>.. only::</code> of Sphinx is not supported.</p>
+</li>
+</ul>
 
       
       <nav class="page-relations">
-        <a class="prev" href="includes.html">&larr; Includes</a>
-        <a class="next" href="toctree/index.html">Toctree Directives &rarr;</a>
+        <a class="prev" href="rst_prolog/index.html">&larr; Text for all pages</a>
+        <a class="next" href="jinja/index.html">Jinja templates &rarr;</a>
       </nav>
       
     </main>

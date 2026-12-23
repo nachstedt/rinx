@@ -179,6 +179,21 @@ hr {
   font-weight: 600;
 }
 
+/* The `:caption:` of a toctree. */
+.sidebar-nav .caption {
+  margin: 1.5rem 0 0.25rem;
+  padding: 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-header);
+}
+
+.sidebar-nav .caption:first-child {
+  margin-top: 0;
+}
+
 /* ── Collapsible navigation ───────────────────────────────────────── */
 
 /* pydata-sphinx-theme's markup: an entry with children keeps its link
@@ -517,6 +532,12 @@ tbody.modindex-group:has(.modindex-toggle:not(:checked)) tr.modindex-submodule {
 
 .document code.hl-code {
   border-color: transparent;
+}
+
+/* Code that is a link, such as a download or a function's name, has the colour
+   of a link. */
+.document a code:where(:not(.hl-code)) {
+  color: var(--primary);
 }
 
 .document pre {
@@ -872,7 +893,8 @@ details.admonition[open] summary {
 }
 
 .document .results > .result > :first-child { margin-top: 0; }
-.document .results > .result > :last-child { margin-bottom: 0; }
+.document .results > .result > :last-child,
+.document .results > .result > [class^="highlight-"]:last-child > .highlight.hl-code { margin-bottom: 0; }
 
 /* ── Dropdowns (sphinx-design's `.. dropdown::`) ────────────────────── */
 
@@ -1398,6 +1420,8 @@ blockquote p.attribution {
 
 .line-block {
   margin: 1em 0;
+  color: #334155;
+  font-size: 1.05rem;
 }
 
 .line-block .line-block {
@@ -1431,6 +1455,13 @@ figcaption > p:first-child {
   margin-top: 0;
   font-weight: 600;
   color: var(--text);
+}
+
+/* `:figwidth: image`: the caption asks for no width of its own, so the figure
+   is as wide as the picture and the caption wraps below it. */
+figure[style*="fit-content"] > figcaption {
+  width: 0;
+  min-width: 100%;
 }
 
 /* Everything after a figure's caption. Set back to body colour and weight so
@@ -1502,6 +1533,11 @@ figure.align-center {
   border: 1px solid var(--border);
   text-align: center;
   transition: transform 0.3s ease;
+}
+
+.plantuml-diagram > :last-child,
+.plantuml-diagram > :last-child > :last-child {
+  margin-bottom: 0;
 }
 
 .plantuml-diagram:hover {
@@ -1606,6 +1642,10 @@ dl.glossary dd {
   border-left: 2px solid var(--border);
   color: #475569;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+dl.glossary > dd:last-child {
+  margin-bottom: 0;
 }
 
 dl.glossary dd p:last-child {
@@ -1737,6 +1777,9 @@ dl.py dd, dl.c dd {
   color: #475569;
 }
 
+/* An object without a description, such as a module, has no bar to show. */
+dl.py dd:empty, dl.c dd:empty { display: none; }
+
 dl.py dd > :first-child, dl.c dd > :first-child { margin-top: 0; }
 dl.py dd > :last-child, dl.c dd > :last-child { margin-bottom: 0; }
 
@@ -1787,8 +1830,9 @@ dl.py dd > p.canonical {
 
 /* A card, like an admonition, since an entity is a self-contained block that
    interrupts the prose around it. The accent is on the left edge for the same
-   reason, and the type badge repeats the colour so the two read as one unit. */
-.entity {
+   reason, and the type badge repeats the colour so the two read as one unit.
+   A link to an entity has the class too, and is no card. */
+.entity:not(.xref) {
   margin: 2rem 0;
   border: 1px solid var(--border);
   border-left: 5px solid var(--primary);
@@ -1875,7 +1919,16 @@ dl.py dd > p.canonical {
   color: var(--text-muted);
 }
 
-.entity-content,
+/* A paragraph, whose general margin would leave an empty band in the card of
+   an entity without a text. */
+.document .entity-header {
+  margin: 0;
+}
+
+.entity-content {
+  padding: 1.25rem 1.25rem 0;
+}
+
 .entity-section {
   padding: 0 1.25rem;
 }
@@ -2043,6 +2096,33 @@ dl.py dd > p.canonical {
   border-top: none;
 }
 
+/* ── Entity updates (`.. entity-update::` / `.. needextend::`) ─────── */
+
+/* A note about another entity, so it is quieter than the card of one. */
+.entity-update {
+  margin: 1.5rem 0;
+  padding: 0.875rem 1.25rem;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.document .entity-update-target {
+  margin-bottom: 0.5rem;
+}
+
+.entity-update-justification > :last-child {
+  margin-bottom: 0;
+}
+
+/* ── Entity charts (`.. entity-pie::`, `.. entity-bar::`) ──────────── */
+
+.entity-pie-figure svg,
+.entity-bar-figure svg {
+  max-width: 100%;
+  height: auto;
+}
+
 /* ── Audit events ──────────────────────────────────────────────────── */
 
 /* The counter-example to the entity box: `audit-event` reads as prose, so it
@@ -2170,28 +2250,30 @@ table td p:last-child {
   margin-bottom: 0;
 }
 
-/* `.. list-table::`'s `:align:` option only has a visible effect once the
- * table is narrower than the page, so list-tables size to their content by
- * default instead of inheriting the 100%-width rule above; `:width:` (an
+/* An `:align:` only has a visible effect once the table is narrower than the
+ * page, so an aligned table, and every list and CSV table, sizes to its
+ * content instead of inheriting the 100%-width rule above; `:width:` (an
  * inline `style` attribute) always wins over this when given. */
-table.list-table {
+table.list-table,
+table.csv-table,
+table[class*="align-"] {
   width: auto;
 }
 
-table.list-table.align-left {
+table.align-left {
   margin-right: auto;
 }
 
-table.list-table.align-center {
+table.align-center {
   margin-left: auto;
   margin-right: auto;
 }
 
-table.list-table.align-right {
+table.align-right {
   margin-left: auto;
 }
 
-table.list-table caption {
+table caption {
   caption-side: top;
   text-align: left;
   font-style: italic;
@@ -2243,6 +2325,11 @@ math {
     "Noto Sans Math", math;
   font-size: 1.05em;
 }
+
+/* The spacing browsers give rows, columns and fractions, which the reset above
+   takes away. The columns of `aligned` override it inline. */
+mtd { padding: 0.5ex 0.4em; }
+mfrac { padding-inline: 1px; }
 
 div.math .eqno {
   /* The number sits at the right margin, as in a printed paper. */

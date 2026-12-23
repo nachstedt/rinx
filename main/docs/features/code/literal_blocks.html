@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Literal Blocks — rinx</title>
+  <title>Literal blocks — rinx</title>
   <link rel="stylesheet" href="../../../default.css">
   <script defer src="../../../version_switcher.js"></script>
 </head>
@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,19 +29,14 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../rules.html">Bazel rules</a>
+            <a href="../../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 ancestor has-children">
             <a href="../index.html">Features</a>
@@ -65,23 +62,55 @@
               <summary><span class="toctree-toggle" role="img" aria-label="Toggle Code"></span></summary>
               <ul>
                 
-          <li class="toctree-l3 current">
-            <a href="literal_blocks.html">Literal Blocks</a>
+          <li class="toctree-l3 current has-children">
+            <a href="literal_blocks.html">Literal blocks</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Literal blocks"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="literal_blocks.html#what-becomes-of-the-colons">What becomes of the colons</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="literal_blocks.html#quoting-without-indentation">Quoting without indentation</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="literal_blocks.html#highlighting">Highlighting</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="literal_blocks.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="code_blocks.html">Code Blocks</a>
+            <a href="code_blocks.html">Code blocks</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="doctests.html">Doctest Directives</a>
+            <a href="literalinclude.html">Code from a file</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="rst_example.html">Source and Result</a>
+            <a href="doctests.html">Tested examples</a>
+            
+          </li>
+        
+          <li class="toctree-l3">
+            <a href="rst_example.html">Source and result</a>
             
           </li>
         
@@ -91,7 +120,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="../media/index.html">Images, math and downloads</a>
+            <a href="../media/index.html">Images, diagrams and formulas</a>
             
           </li>
         
@@ -126,12 +155,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../entities.html">Entities</a>
+            <a href="../../entities/index.html">Entities</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../entities/index.html">Entities</a>
+            <a href="../../rules.html">Bazel rules</a>
             
           </li>
         
@@ -139,6 +173,11 @@
             <a href="../../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../../vscode.html">VS Code Extension</a>
@@ -150,8 +189,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            <a href="../../compatibility.html">Supported features</a>
             
           </li>
         
@@ -162,77 +206,118 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
         <a class="prev" href="index.html">&larr; Code</a>
-        <a class="next" href="code_blocks.html">Code Blocks &rarr;</a>
+        <a class="next" href="code_blocks.html">Code blocks &rarr;</a>
       </nav>
       
-      <h1 id="literal-blocks">Literal Blocks</h1>
-<p>Literal blocks render content verbatim inside a <code>&lt;pre&gt;</code> element. There are
-two ways to introduce them in reStructuredText.</p>
-<p>Like Sphinx, a <code>::</code> block is still syntax-highlighted: it names no language
-of its own, so it takes whichever one <code>.. highlight::</code> last set.</p>
-<h2 id="plain-introduction">Plain <code>::</code> Introduction</h2>
-<p>A paragraph ending with <code>::</code> introduces the following indented block as a
-literal block. The <code>::</code> is either removed entirely (standalone, or after a
-space) or reduced to a single <code>:</code> (when it follows text directly):</p>
+      <h1 id="literal-blocks">Literal blocks</h1>
+<p>Two colons at the end of a paragraph start a literal block. Its text is shown
+exactly as typed, with every space, and no markup in it is read.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">This</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">verbatim</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">text</span></span>.</span>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">It</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">preserves</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-function hl-builtin hl-python">all</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">spacing</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">and</span>    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">gaps</span></span>.</span>
-<span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Blank</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">lines</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">inside</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">the</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">block</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">are</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">also</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">preserved</span></span>.</span></pre></div>
-<p>A <code>::</code> after a space, or on a line of its own, is removed entirely — the
-“partially minimized” form, which ends this paragraph without a colon</p>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext">This is how the baskets are stacked<span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   apples   apples   apples</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">       pears    pears</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">           *wasps*</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>This is how the baskets are stacked:</p>
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">The</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">paragraph</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">above</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ends</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">in</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">form<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span>, <span class="hl-keyword hl-operator hl-logical hl-python">not</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">form:<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-accessor hl-dot hl-python">.</span></span></pre></div>
-<p>A backslash escapes the marker: this paragraph ends in two colons, and the
-indented line below it is a block quote, not a literal block::</p>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">apples</span></span>   <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">apples</span></span>   <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">apples</span></span></span>
+<span class="hl-source hl-python">    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pears</span></span>    <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">pears</span></span></span>
+<span class="hl-source hl-python">        <span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">wasps</span></span><span class="hl-keyword hl-operator hl-arithmetic hl-python">*</span></span></pre></div>
+</div>
+</div>
+<p>A blank line does not end the block. The first line that is indented no further
+than the paragraph does.</p>
+<h2 id="what-becomes-of-the-colons">What becomes of the colons</h2>
+<p>Directly after a word, one colon is left. After a space, or on a line of their
+own, both are gone:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext">The label says<span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   Keep cool.</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span><span class="hl-meta hl-raw hl-block hl-restructuredtext">The label says it all <span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   Keep cool.</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   Keep cool.</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>The label says:</p>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Keep</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cool</span></span>.</span></pre></div>
+<p>The label says it all</p>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Keep</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cool</span></span>.</span></pre></div>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Keep</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cool</span></span>.</span></pre></div>
+</div>
+</div>
+<p>A backslash keeps both and starts no block. What is indented below is then an
+ordinary quote:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext">Note the two colons\<span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"><span class="hl-markup hl-raw hl-restructuredtext">   Keep *cool*.</span></span></span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Note the two colons::</p>
 <blockquote>
-<p>This line is quoted text, rendered with <em>inline markup</em>.</p>
+<p>Keep <em>cool</em>.</p>
 </blockquote>
-<p>A standalone <code>::</code> (with no preceding text) silently introduces the block
-without rendering any paragraph at all:</p>
-<div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">No</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">paragraph</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">emitted</span></span> <span class="hl-meta hl-statement hl-loop hl-for hl-python"><span class="hl-keyword hl-control hl-loop hl-for hl-python">for</span> <span class="hl-meta hl-generic-name hl-python">a</span> <span class="hl-meta hl-generic-name hl-python">standalone</span> &quot;<span class="hl-invalid hl-illegal hl-missing-in hl-python">:</span></span><span class="hl-punctuation hl-separator hl-annotation hl-variable hl-python">:</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">.</span></span></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Only</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">this</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">literal</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">block</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">appears</span></span>.</span></pre></div>
-<h2 id="code-block-directive"><code>.. code-block::</code> Directive</h2>
-<p>The <code>.. code-block::</code> directive takes a language and every presentation
-option Sphinx defines. Highlighting happens during the build, into HTML
-carrying one CSS class per token — see <a href="code_blocks.html#code-blocks">Code Blocks</a> for the full set of
-options.</p>
-<p>Python example:</p>
-<div class="highlight-python notranslate">
-<div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-function hl-python"><span class="hl-storage hl-type hl-function hl-python"><span class="hl-keyword hl-declaration hl-function hl-python">def</span></span> <span class="hl-entity hl-name hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">greet</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-begin hl-python">(</span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-variable hl-parameter hl-python">name</span></span><span class="hl-meta hl-function hl-parameters hl-annotation hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-parameter hl-python">:</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">str</span></span></span><span class="hl-meta hl-function hl-parameters hl-python"><span class="hl-punctuation hl-section hl-parameters hl-end hl-python">)</span></span><span class="hl-meta hl-function hl-python"> </span><span class="hl-meta hl-function hl-annotation hl-return hl-python"><span class="hl-punctuation hl-separator hl-annotation hl-return hl-python">-&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-support hl-type hl-python">str</span></span></span><span class="hl-meta hl-function hl-python"><span class="hl-punctuation hl-section hl-function hl-begin hl-python">:</span></span></span>
-<span class="hl-source hl-python">    <span class="hl-keyword hl-control hl-flow hl-return hl-python">return</span> <span class="hl-storage hl-type hl-string hl-python">f</span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-interpolated hl-python"><span class="hl-string hl-quoted hl-double hl-python">Hello, </span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-begin hl-python">{</span><span class="hl-source hl-python hl-embedded"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">name</span></span></span></span><span class="hl-meta hl-interpolation hl-python"><span class="hl-punctuation hl-section hl-interpolation hl-end hl-python">}</span></span><span class="hl-string hl-quoted hl-double hl-python">!<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span>
-<span class="hl-source hl-python"></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-support hl-function hl-builtin hl-python">print</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">greet</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">World<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
 </div>
-<p>Bash example:</p>
-<div class="highlight-bash notranslate">
-<div class="highlight hl-code"><pre>
-<span class="hl-source hl-shell hl-bash"><span class="hl-comment hl-line hl-number-sign hl-shell"><span class="hl-punctuation hl-definition hl-comment hl-begin hl-shell">#</span></span><span class="hl-comment hl-line hl-number-sign hl-shell">!/usr/bin/env bash</span></span>
-<span class="hl-source hl-shell hl-bash"><span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-set hl-shell">set</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> -euo pipefail</span></span>
-<span class="hl-source hl-shell hl-bash"></span>
-<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-control hl-loop hl-for hl-shell">for</span><span class="hl-meta hl-group hl-for hl-shell"> file <span class="hl-keyword hl-control hl-in hl-shell">in</span> <span class="hl-keyword hl-operator hl-regexp hl-quantifier hl-shell">*</span>.rst</span><span class="hl-keyword hl-operator hl-logical hl-continue hl-shell">;</span> <span class="hl-keyword hl-control hl-loop hl-do hl-shell">do</span></span>
-<span class="hl-source hl-shell hl-bash">    <span class="hl-meta hl-function-call hl-shell"><span class="hl-support hl-function hl-echo hl-shell">echo</span></span><span class="hl-meta hl-function-call hl-arguments hl-shell"> <span class="hl-string hl-quoted hl-double hl-shell"><span class="hl-punctuation hl-definition hl-string hl-begin hl-shell">&quot;</span>Processing <span class="hl-meta hl-group hl-expansion hl-parameter hl-shell"><span class="hl-punctuation hl-definition hl-variable hl-shell">$</span><span class="hl-variable hl-other hl-readwrite hl-shell">file</span></span><span class="hl-punctuation hl-definition hl-string hl-end hl-shell">&quot;</span></span></span></span>
-<span class="hl-source hl-shell hl-bash"><span class="hl-keyword hl-control hl-loop hl-end hl-shell">done</span></span></pre></div>
 </div>
-<p>No-language code block (<code>.. code-block::</code> without an argument):</p>
-<div class="highlight-default notranslate">
+<h2 id="quoting-without-indentation">Quoting without indentation</h2>
+<p>The block need not be indented if each of its lines starts with the same
+punctuation character. That suits a quoted mail:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">plain</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">verbatim</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">content</span></span></span>
-<span class="hl-source hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">no</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">language</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-invalid hl-illegal hl-name hl-python">class</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">emitted</span></span></span></pre></div>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext">The cellar wrote<span class="hl-markup hl-raw hl-restructuredtext"><span class="hl-punctuation hl-definition hl-raw hl-restructuredtext">::</span></span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-raw hl-block hl-restructuredtext"></span>&gt; The cider is ready.</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">&gt; Bring glasses.</span></span></pre></div>
 </div>
+<div class="result docutils container">
+<p>The cellar wrote:</p>
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">The</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">cider</span></span> <span class="hl-keyword hl-operator hl-logical hl-python">is</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">ready</span></span>.</span>
+<span class="hl-source hl-python"><span class="hl-keyword hl-operator hl-comparison hl-python">&gt;</span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">Bring</span></span> <span class="hl-meta hl-qualified-name hl-python"><span class="hl-meta hl-generic-name hl-python">glasses</span></span>.</span></pre></div>
+</div>
+</div>
+<h2 id="highlighting">Highlighting</h2>
+<p>A literal block names no language, so it is highlighted in the one the page or
+the site has set: see <a href="code_blocks.html#highlight-directive">One language for the whole page</a>. To name one for a single
+block, use a <a class="reference internal" href="code_blocks.html"><span class="doc">code block</span></a>.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a class="reference internal" href="code_blocks.html"><span class="doc">Code blocks</span></a>, for captions, line numbers and emphasis.</p>
+</li>
+<li><p><code>literal-block.expected</code> in <a href="../../diagnostics.html#diagnostics">Diagnostic codes</a>: two colons with no block
+below them.</p>
+</li>
+</ul>
 
       
       <nav class="page-relations">
         <a class="prev" href="index.html">&larr; Code</a>
-        <a class="next" href="code_blocks.html">Code Blocks &rarr;</a>
+        <a class="next" href="code_blocks.html">Code blocks &rarr;</a>
       </nav>
       
     </main>

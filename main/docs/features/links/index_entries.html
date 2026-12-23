@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Index Entries — rinx</title>
+  <title>Index entries — rinx</title>
   <link rel="stylesheet" href="../../../default.css">
   <script defer src="../../../version_switcher.js"></script>
 </head>
@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,19 +29,14 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../rules.html">Bazel rules</a>
+            <a href="../../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 ancestor has-children">
             <a href="../index.html">Features</a>
@@ -64,7 +61,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="../media/index.html">Images, math and downloads</a>
+            <a href="../media/index.html">Images, diagrams and formulas</a>
             
           </li>
         
@@ -76,22 +73,17 @@
               <ul>
                 
           <li class="toctree-l3">
-            <a href="hyperlinks.html">Hyperlinks and Targets</a>
+            <a href="hyperlinks.html">Web links and targets</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="any_role.html">The :any: Role</a>
+            <a href="references.html">Links to pages and sections</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="doc_role.html">The :doc: Role</a>
-            
-          </li>
-        
-          <li class="toctree-l3">
-            <a href="numref.html">The :numref: Role</a>
+            <a href="numref.html">Links by number</a>
             
           </li>
         
@@ -100,18 +92,40 @@
             
           </li>
         
-          <li class="toctree-l3 current">
-            <a href="index_entries.html">Index Entries</a>
+          <li class="toctree-l3 current has-children">
+            <a href="index_entries.html">Index entries</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Index entries"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="index_entries.html#kinds-of-entries">Kinds of entries</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="index_entries.html#in-a-sentence">In a sentence</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="index_entries.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+              </ul>
+            </details>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="registry_roles.html">Registry Roles: :pep:, :rfc:, :cve: and :cwe:</a>
+            <a href="registry_roles.html">PEP, RFC, CVE and CWE</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="intersphinx/index.html">Linking into other sites</a>
+            <a href="intersphinx/index.html">Links into other sites</a>
             
           </li>
         
@@ -146,12 +160,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../entities.html">Entities</a>
+            <a href="../../entities/index.html">Entities</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../entities/index.html">Entities</a>
+            <a href="../../rules.html">Bazel rules</a>
             
           </li>
         
@@ -159,6 +178,11 @@
             <a href="../../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../../vscode.html">VS Code Extension</a>
@@ -170,8 +194,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../benchmark.html">Benchmarking Rinx</a>
+            <a href="../../compatibility.html">Supported features</a>
             
           </li>
         
@@ -182,65 +211,133 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
         <a class="prev" href="glossary.html">&larr; Glossary</a>
-        <a class="next" href="registry_roles.html">Registry Roles: :pep:, :rfc:, :cve: and :cwe: &rarr;</a>
+        <a class="next" href="registry_roles.html">PEP, RFC, CVE and CWE &rarr;</a>
       </nav>
       
-      <h1 id="index-entries">Index Entries</h1>
-<p>This page demonstrates the <code>.. index::</code> directive and the <code>:index:</code> role,
-which add entries to the site-wide general index (<code>genindex.html</code>, linked
-from the sidebar).
-Domain objects (see the Domains page) and glossary terms (see the Glossary
-page) are automatically added to the same index — nothing extra is needed for
-those.</p>
-<h2 id="single-entries">Single Entries</h2>
+      <h1 id="index-entries">Index entries</h1>
+<p>Each site has a <a href="../../../genindex.html">general index</a>, like the last pages
+of a book. <code>.. index::</code> adds what follows it to the index, and shows nothing.</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> index<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span> grafting</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Two trees can be joined into one.</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <span id="index-0"></span>
-<p>A <em>single</em> entry adds one top-level term to the index.</p>
-<h2 id="single-entries-with-a-subentry">Single Entries with a Subentry</h2>
+<p>Two trees can be joined into one.</p>
+</div>
+</div>
+<p>Names of functions, classes and options, and the terms of a <a class="reference internal" href="glossary.html"><span class="doc">glossary</span></a> are in the index without your help.</p>
+<h2 id="kinds-of-entries">Kinds of entries</h2>
+<table class="list-table">
+<colgroup>
+<col style="width: 45.00%" />
+<col style="width: 55.00%" />
+</colgroup>
+<thead>
+<tr>
+<th><p>You write</p>
+</th>
+<th><p>The index lists</p>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><code>grafting, budding</code></p>
+</td>
+<td><p>Two entries</p>
+</td>
+</tr>
+<tr>
+<td><p><code>single: apple; storage</code></p>
+</td>
+<td><p><em>storage</em> under <em>apple</em></p>
+</td>
+</tr>
+<tr>
+<td><p><code>pair: apple; storage</code></p>
+</td>
+<td><p><em>storage</em> under <em>apple</em>, and <em>apple</em> under <em>storage</em></p>
+</td>
+</tr>
+<tr>
+<td><p><code>triple: apple; pear; quince</code></p>
+</td>
+<td><p>Each of the three with the other two</p>
+</td>
+</tr>
+<tr>
+<td><p><code>see: perry; cider</code></p>
+</td>
+<td><p><em>perry</em>, see <em>cider</em></p>
+</td>
+</tr>
+<tr>
+<td><p><code>seealso: juice; must</code></p>
+</td>
+<td><p><em>juice</em>, see also <em>must</em></p>
+</td>
+</tr>
+<tr>
+<td><p><code>! grafting</code></p>
+</td>
+<td><p>The entry in bold, as the main one</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>For several entries, write one on each line:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"><span class="hl-meta hl-other hl-directive hl-restructuredtext"><span class="hl-punctuation hl-definition hl-directive hl-restructuredtext">..</span> index<span class="hl-punctuation hl-separator hl-key-value hl-restructuredtext">::</span></span></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   ! single: apple; storage</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   pair: wasp; harvest</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">   see: perry; cider</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext"></span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Store apples in a cool place.</span></span></pre></div>
+</div>
+<div class="result docutils container">
 <span id="index-1"></span>
-<p>A subentry nests under its parent term in the rendered index.</p>
-<h2 id="pair-entries">Pair Entries</h2>
-<span id="index-2"></span>
-<p>A <em>pair</em> entry is shorthand for two reciprocal single entries: “loop;
-statement” and “statement; loop”.</p>
-<h2 id="triple-entries">Triple Entries</h2>
-<span id="index-3"></span>
-<p>A <em>triple</em> entry expands into three entries, each pairing one value against
-the other two.</p>
-<h2 id="comma-shorthand-entries">Comma-Shorthand Entries</h2>
-<span id="index-4"></span>
-<p>Multiple single entries can be declared on the directive’s argument line,
-comma-separated, without repeating <code>single:</code> for each.</p>
-<h2 id="main-entries">Main Entries</h2>
-<span id="index-5"></span>
-<p>Prefixing a whole entry with <code>!</code>, before the entry type, marks it as the
-“main” definition, which is emphasized in the rendered index.</p>
-<h2 id="see-and-see-also-entries">See and See-Also Entries</h2>
-<span id="index-6"></span>
-<p>A <em>see</em> entry sends the reader from one term to another instead of linking to
-this page: the index lists “see loop” under <em>goto</em>. A <em>seealso</em> entry does the
-same alongside the term’s own links, as “see also loop” under <em>iteration</em>.</p>
-<h2 id="the-index-role">The <code>:index:</code> Role</h2>
-<p>The role indexes the place it is written and shows its text there, unlinked.
-A bare target is one single entry, so <span class="target" id="index-7"></span>interpreter is listed as
-<em>interpreter</em>, and <span class="target" id="index-8"></span>interpreter; startup nests <em>startup</em> under it —
-the text still reads exactly as written. A comma does not split a bare
-target: <span class="target" id="index-9"></span>spam, eggs is one term. A leading <code>!</code> marks the
-<span class="target" id="index-10"></span>main entry and is not shown.</p>
-<p>With an explicit title the target is one <code>.. index::</code> line, so the role can
-write any entry type: <span class="target" id="index-11"></span>loops and statements
-indexes a pair, <span class="target" id="index-12"></span>jumping around a redirect, and
-<span class="target" id="index-13"></span>breakfast two comma-separated terms, the second main.</p>
+<p>Store apples in a cool place.</p>
+</div>
+</div>
+<h2 id="in-a-sentence">In a sentence</h2>
+<p><code>:index:</code> adds its text to the index and shows it. Any other kind of entry goes
+into angle brackets:</p>
+<div class="results docutils container">
+<div class="highlight-rst notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">Turn the <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>index<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span><span class="hl-markup hl-other hl-command hl-restructuredtext"><span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span>press<span class="hl-punctuation hl-definition hl-interpreted hl-restructuredtext">`</span></span> slowly, and <span class="hl-entity hl-name hl-tag hl-restructuredtext"><span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span>index<span class="hl-punctuation hl-definition hl-field hl-restructuredtext">:</span></span>`clean it</span></span>
+<span class="hl-text hl-restructuredtext"><span class="hl-meta hl-paragraph hl-restructuredtext">&lt;pair: press; cleaning&gt;` afterwards.</span></span></pre></div>
+</div>
+<div class="result docutils container">
+<p>Turn the <span class="target" id="index-2"></span>press slowly, and <span class="target" id="index-3"></span>clean it afterwards.</p>
+</div>
+</div>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
+<ul>
+<li><p><code>:name:</code> is not supported on <code>.. index::</code>.</p>
+</li>
+<li><p>An entry that lacks a part, such as a pair with only one word, is reported
+where it is written.</p>
+</li>
+</ul>
 
       
       <nav class="page-relations">
         <a class="prev" href="glossary.html">&larr; Glossary</a>
-        <a class="next" href="registry_roles.html">Registry Roles: :pep:, :rfc:, :cve: and :cwe: &rarr;</a>
+        <a class="next" href="registry_roles.html">PEP, RFC, CVE and CWE &rarr;</a>
       </nav>
       
     </main>

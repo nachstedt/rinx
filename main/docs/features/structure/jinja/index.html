@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>🧩 Templated Sources — rinx</title>
+  <title>Jinja templates — rinx</title>
   <link rel="stylesheet" href="../../../../default.css">
   <script defer src="../../../../version_switcher.js"></script>
 </head>
@@ -19,6 +19,8 @@
       </div>
       <nav class="sidebar-nav">
         
+        
+        <p class="caption"><span class="caption-text">Start</span></p>
         <ul class="nav-tree">
         
           <li class="toctree-l1">
@@ -27,19 +29,14 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../../rules.html">Bazel rules</a>
+            <a href="../../../showcase.html">Real projects</a>
             
           </li>
         
-          <li class="toctree-l1">
-            <a href="../../../syntax.html">Supported syntax</a>
-            
-          </li>
+        </ul>
         
-          <li class="toctree-l1">
-            <a href="../../../compatibility.html">Compatibility status</a>
-            
-          </li>
+        <p class="caption"><span class="caption-text">Writing</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1 ancestor has-children">
             <a href="../../index.html">Features</a>
@@ -64,7 +61,7 @@
           </li>
         
           <li class="toctree-l2">
-            <a href="../../media/index.html">Images, math and downloads</a>
+            <a href="../../media/index.html">Images, diagrams and formulas</a>
             
           </li>
         
@@ -86,42 +83,69 @@
               <ul>
                 
           <li class="toctree-l3">
-            <a href="../includes.html">Includes</a>
+            <a href="../toctree/index.html">Table of contents</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="../if_builder.html">Conditional content by builder</a>
+            <a href="../contents.html">Contents of a page</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="../toctree/index.html">Toctree Directives</a>
+            <a href="../sectnum.html">Numbered sections</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="../contents/index.html">Contents Directives</a>
+            <a href="../includes.html">Text from another file</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="../sectnum/index.html">Sectnum Directives</a>
+            <a href="../rst_prolog/index.html">Text for all pages</a>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="../rst_prolog/index.html">Prolog and Epilog</a>
+            <a href="../if_builder.html">Text for one format</a>
             
           </li>
         
-          <li class="toctree-l3 current">
-            <a href="index.html">🧩 Templated Sources</a>
+          <li class="toctree-l3 current has-children">
+            <a href="index.html">Jinja templates</a>
+            
+            <details open>
+              <summary><span class="toctree-toggle" role="img" aria-label="Toggle Jinja templates"></span></summary>
+              <ul>
+                
+          <li class="toctree-l4">
+            <a href="index.html#shared-templates">Shared templates</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="index.html#braces-as-text">Braces as text</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="index.html#differences-from-sphinx">Differences from Sphinx</a>
+            
+          </li>
+        
+          <li class="toctree-l4">
+            <a href="index.html#see-also">See also</a>
+            
+          </li>
+        
+              </ul>
+            </details>
             
           </li>
         
           <li class="toctree-l3">
-            <a href="../generated/index.html">Generated documents</a>
+            <a href="../generated/index.html">Generated pages</a>
             
           </li>
         
@@ -146,12 +170,17 @@
           </li>
         
           <li class="toctree-l1">
-            <a href="../../../entities.html">Entities</a>
+            <a href="../../../entities/index.html">Entities</a>
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Building with Bazel</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../../entities/index.html">Entities</a>
+            <a href="../../../rules.html">Bazel rules</a>
             
           </li>
         
@@ -159,6 +188,11 @@
             <a href="../../../intersphinx.html">Linking between documentation sites</a>
             
           </li>
+        
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Editors</span></p>
+        <ul class="nav-tree">
         
           <li class="toctree-l1">
             <a href="../../../vscode.html">VS Code Extension</a>
@@ -170,8 +204,13 @@
             
           </li>
         
+        </ul>
+        
+        <p class="caption"><span class="caption-text">Reference</span></p>
+        <ul class="nav-tree">
+        
           <li class="toctree-l1">
-            <a href="../../../benchmark.html">Benchmarking Rinx</a>
+            <a href="../../../compatibility.html">Supported features</a>
             
           </li>
         
@@ -182,79 +221,106 @@
         
         </ul>
         
+        
       </nav>
     </aside>
     <main class="document">
       
       <nav class="page-relations">
-        <a class="prev" href="../rst_prolog/index.html">&larr; Prolog and Epilog</a>
-        <a class="next" href="loops.html">Generating Repetitive Content &rarr;</a>
+        <a class="prev" href="../if_builder.html">&larr; Text for one format</a>
+        <a class="next" href="../generated/index.html">Generated pages &rarr;</a>
       </nav>
       
       <div class="admonition note">
   <p class="admonition-title">Note</p>
-<p>Page source: <code>jinja/index.rst</code> — release 0.1.</p>
-<p>This box is written once, in <code>_templates/page_header.rst</code>, and rendered
-into every page that includes it. <code>page</code> comes from the <code>{% set %}</code> at
-the top of the including document; <code>release</code> comes from the library’s
-<code>jinja_context</code>.</p>
+<p>This page is about the harvest of 2031.</p>
 </div>
 <a id="jinja-index"></a>
-<h1 id="templated-sources">🧩 Templated Sources</h1>
-<p>Real Sphinx projects template their <code>.rst</code> files by connecting the
-<code>source-read</code> event in <code>conf.py</code> and running each file through Jinja2.
-There is no Sphinx feature for it and rinx cannot run a <code>conf.py</code>, so
-the same transform is a declared step of the build instead: set <code>jinja = True</code>
-on the <code>rinx_library</code>, and every source in it is rendered as a Jinja
-template before it is parsed.</p>
-<p>It is off by default. A document is free to contain <code>{{</code> and
-<code>{%</code> as text, and most projects mean nothing by them.</p>
-<ul>
-  <li><a href="loops.html">Generating Repetitive Content</a></li>
-  <li><a href="literal.html">Jinja That Is Not Jinja</a></li>
-</ul>
-<h2 id="including-a-shared-fragment">Including a shared fragment</h2>
-<p>The note at the top of this page is the whole reason the feature exists. This
-document opens with</p>
+<h1 id="jinja-templates">Jinja templates</h1>
+<p>The pages of a library can be <a href="https://jinja.palletsprojects.com">Jinja</a>
+templates. They are filled in before the reStructuredText is read. Sphinx projects
+do this with a <code>source-read</code> hook in <code>conf.py</code>.</p>
+<p>A loop writes what repeats itself:</p>
 <div class="highlight-jinja notranslate">
 <div class="highlight hl-code"><pre>
-<span class="hl-source hl-jinja2"><span class="hl-meta hl-scope hl-jinja2 hl-tag"><span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">{%</span> <span class="hl-keyword hl-control hl-jinja2">set</span> <span class="hl-variable hl-other hl-jinja2">page</span><span class="hl-keyword hl-operator hl-assignment hl-jinja2">=</span><span class="hl-string hl-quoted hl-double hl-jinja2"><span class="hl-punctuation hl-definition hl-string hl-begin hl-jinja2">&quot;</span>jinja/index.rst<span class="hl-punctuation hl-definition hl-string hl-end hl-jinja2">&quot;</span></span> <span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">%}</span></span></span>
-<span class="hl-source hl-jinja2"><span class="hl-meta hl-scope hl-jinja2 hl-tag"><span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">{%</span> <span class="hl-keyword hl-control hl-jinja2">include</span> <span class="hl-string hl-quoted hl-double hl-jinja2"><span class="hl-punctuation hl-definition hl-string hl-begin hl-jinja2">&quot;</span>docs/features/structure/jinja/_templates/page_header.rst<span class="hl-punctuation hl-definition hl-string hl-end hl-jinja2">&quot;</span></span> <span class="hl-keyword hl-control hl-jinja2">with context</span> <span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">%}</span></span></span></pre></div>
+<span class="hl-source hl-jinja2"><span class="hl-meta hl-scope hl-jinja2 hl-tag"><span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">{%</span> <span class="hl-keyword hl-control hl-jinja2">for</span> <span class="hl-variable hl-other hl-jinja2">month</span><span class="hl-punctuation hl-other hl-jinja2">,</span> <span class="hl-variable hl-other hl-jinja2">fruit</span> <span class="hl-keyword hl-control hl-jinja2">in</span> <span class="hl-punctuation hl-other hl-jinja2">[</span><span class="hl-punctuation hl-other hl-jinja2">(</span><span class="hl-string hl-quoted hl-double hl-jinja2"><span class="hl-punctuation hl-definition hl-string hl-begin hl-jinja2">&quot;</span>August<span class="hl-punctuation hl-definition hl-string hl-end hl-jinja2">&quot;</span></span><span class="hl-punctuation hl-other hl-jinja2">,</span> <span class="hl-string hl-quoted hl-double hl-jinja2"><span class="hl-punctuation hl-definition hl-string hl-begin hl-jinja2">&quot;</span>Plums<span class="hl-punctuation hl-definition hl-string hl-end hl-jinja2">&quot;</span></span><span class="hl-punctuation hl-other hl-jinja2">)</span><span class="hl-punctuation hl-other hl-jinja2">,</span> <span class="hl-punctuation hl-other hl-jinja2">(</span><span class="hl-string hl-quoted hl-double hl-jinja2"><span class="hl-punctuation hl-definition hl-string hl-begin hl-jinja2">&quot;</span>September<span class="hl-punctuation hl-definition hl-string hl-end hl-jinja2">&quot;</span></span><span class="hl-punctuation hl-other hl-jinja2">,</span> <span class="hl-string hl-quoted hl-double hl-jinja2"><span class="hl-punctuation hl-definition hl-string hl-begin hl-jinja2">&quot;</span>Pears<span class="hl-punctuation hl-definition hl-string hl-end hl-jinja2">&quot;</span></span><span class="hl-punctuation hl-other hl-jinja2">)</span><span class="hl-punctuation hl-other hl-jinja2">,</span></span></span>
+<span class="hl-source hl-jinja2"><span class="hl-meta hl-scope hl-jinja2 hl-tag">                        <span class="hl-punctuation hl-other hl-jinja2">(</span><span class="hl-string hl-quoted hl-double hl-jinja2"><span class="hl-punctuation hl-definition hl-string hl-begin hl-jinja2">&quot;</span>October<span class="hl-punctuation hl-definition hl-string hl-end hl-jinja2">&quot;</span></span><span class="hl-punctuation hl-other hl-jinja2">,</span> <span class="hl-string hl-quoted hl-double hl-jinja2"><span class="hl-punctuation hl-definition hl-string hl-begin hl-jinja2">&quot;</span>Quinces<span class="hl-punctuation hl-definition hl-string hl-end hl-jinja2">&quot;</span></span><span class="hl-punctuation hl-other hl-jinja2">)</span><span class="hl-punctuation hl-other hl-jinja2">]</span> <span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">%}</span></span></span>
+<span class="hl-source hl-jinja2"><span class="hl-meta hl-scope hl-jinja2 hl-variable"><span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-variable">{{</span> <span class="hl-variable hl-other hl-jinja2">month</span> <span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-variable">}}</span></span></span>
+<span class="hl-source hl-jinja2">   <span class="hl-meta hl-scope hl-jinja2 hl-variable"><span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-variable">{{</span> <span class="hl-variable hl-other hl-jinja2">fruit</span> <span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-variable">}}</span></span></span>
+<span class="hl-source hl-jinja2"><span class="hl-meta hl-scope hl-jinja2 hl-tag"><span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">{%</span> <span class="hl-keyword hl-control hl-jinja2">endfor</span> <span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">%}</span></span></span></pre></div>
 </div>
-<p>A template name resolves against the <strong>source root</strong>, not against the document
-that includes it — which is why the path is spelled in full here, and why the
-same spelling works from every page however deep. That is Jinja’s own rule: the
-<code>FileSystemLoader</code> a <code>conf.py</code> builds is rooted at the Sphinx source
-directory. A <code>.. include::</code> is the other way round, resolving against the
-file it is written in, as docutils does.</p>
-<p>The template is declared in the library’s <code>parse_data</code>, like every other file
-the parser reads, and deliberately <strong>not</strong> in <code>srcs</code> — listing it there would
-publish it as a page of its own as well as rendering it into this one.</p>
-<h2 id="where-a-diagnostic-points">Where a diagnostic points</h2>
-<p>An <code>{% include %}</code> splices a whole file in, so everything below it moves.
-The build tracks that: a warning raised on this line names <em>this</em> document and
-this line, and one raised inside the header names the header. The same holds
-for a <code>.. noqa:</code> comment, which only silences diagnostics from the file it
-was written in.</p>
-<h2 id="what-is-refused">What is refused</h2>
-<p>Three constructs are refused by name rather than rendered into something
-subtly wrong:</p>
+<dl>
+<dt>August</dt>
+<dd><p>Plums</p>
+</dd>
+<dt>September</dt>
+<dd><p>Pears</p>
+</dd>
+<dt>October</dt>
+<dd><p>Quinces</p>
+</dd>
+</dl>
+<p><strong>Bazel setup:</strong> set <code>jinja</code> for the library. <code>jinja_context</code> holds values for
+all of its pages. Files that the templates include go into <code>parse_data</code>.</p>
+<div class="highlight-python notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-python"><span class="hl-meta hl-qualified-name hl-python"><span class="hl-variable hl-function hl-python"><span class="hl-meta hl-generic-name hl-python">rinx_library</span></span></span></span><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-begin hl-python">(</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">name</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">harvest<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">srcs</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">index.rst<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">jinja</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-constant hl-language hl-python">True</span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">jinja_context</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-begin hl-python">{</span></span><span class="hl-meta hl-mapping hl-key hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">year<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-separator hl-mapping hl-key-value hl-python">:</span></span><span class="hl-meta hl-mapping hl-python"> </span><span class="hl-meta hl-mapping hl-value hl-python"><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">2031<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span></span><span class="hl-meta hl-mapping hl-python"><span class="hl-punctuation hl-section hl-mapping hl-end hl-python">}</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python">    <span class="hl-variable hl-parameter hl-python">parse_data</span> <span class="hl-keyword hl-operator hl-assignment hl-python">=</span> <span class="hl-meta hl-sequence hl-list hl-python"><span class="hl-punctuation hl-section hl-sequence hl-begin hl-python">[</span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python"><span class="hl-punctuation hl-definition hl-string hl-begin hl-python">&quot;</span></span></span><span class="hl-meta hl-string hl-python"><span class="hl-string hl-quoted hl-double hl-python">_templates/box.rst<span class="hl-punctuation hl-definition hl-string hl-end hl-python">&quot;</span></span></span><span class="hl-punctuation hl-section hl-sequence hl-end hl-python">]</span></span><span class="hl-punctuation hl-separator hl-arguments hl-python">,</span></span></span>
+<span class="hl-source hl-python"><span class="hl-meta hl-function-call hl-arguments hl-python"><span class="hl-punctuation hl-section hl-arguments hl-end hl-python">)</span></span></span></pre></div>
+</div>
+<p>Without <code>jinja = True</code>, braces are ordinary text.</p>
+<h2 id="shared-templates">Shared templates</h2>
+<p>The box at the top of this page comes from a template that any page can include:</p>
+<div class="highlight-jinja notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-jinja2">.. note::</span>
+<span class="hl-source hl-jinja2"></span>
+<span class="hl-source hl-jinja2">   This page is about the <span class="hl-meta hl-scope hl-jinja2 hl-variable"><span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-variable">{{</span> <span class="hl-variable hl-other hl-jinja2">topic</span> <span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-variable">}}</span></span> of <span class="hl-meta hl-scope hl-jinja2 hl-variable"><span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-variable">{{</span> <span class="hl-variable hl-other hl-jinja2">year</span> <span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-variable">}}</span></span>.</span></pre></div>
+</div>
+<p>The page sets <code>topic</code> itself. <code>year</code> comes from <code>jinja_context</code>.</p>
+<div class="highlight-jinja notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-jinja2"><span class="hl-meta hl-scope hl-jinja2 hl-tag"><span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">{%</span> <span class="hl-keyword hl-control hl-jinja2">set</span> <span class="hl-variable hl-other hl-jinja2">topic</span> <span class="hl-keyword hl-operator hl-assignment hl-jinja2">=</span> <span class="hl-string hl-quoted hl-double hl-jinja2"><span class="hl-punctuation hl-definition hl-string hl-begin hl-jinja2">&quot;</span>harvest<span class="hl-punctuation hl-definition hl-string hl-end hl-jinja2">&quot;</span></span> <span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">%}</span></span></span>
+<span class="hl-source hl-jinja2"><span class="hl-meta hl-scope hl-jinja2 hl-tag"><span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">{%</span> <span class="hl-keyword hl-control hl-jinja2">include</span> <span class="hl-string hl-quoted hl-double hl-jinja2"><span class="hl-punctuation hl-definition hl-string hl-begin hl-jinja2">&quot;</span>docs/features/structure/jinja/_templates/box.rst<span class="hl-punctuation hl-definition hl-string hl-end hl-jinja2">&quot;</span></span> <span class="hl-keyword hl-control hl-jinja2">with context</span> <span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">%}</span></span></span></pre></div>
+</div>
+<p>The path of a template starts at the root of the workspace, on every page.</p>
+<h2 id="braces-as-text">Braces as text</h2>
+<p>To show braces on a page that is a template, put them between these two:</p>
+<div class="highlight-jinja notranslate">
+<div class="highlight hl-code"><pre>
+<span class="hl-source hl-jinja2"><span class="hl-comment hl-block hl-jinja2 hl-raw"><span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">{%</span> <span class="hl-keyword hl-control hl-jinja2">raw</span> <span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">%}</span>{{ this is not filled in }}<span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">{%</span> <span class="hl-keyword hl-control hl-jinja2">endraw</span> <span class="hl-entity hl-other hl-jinja2 hl-delimiter hl-tag">%}</span></span></span></pre></div>
+</div>
+<h2 id="differences-from-sphinx">Differences from Sphinx</h2>
 <ul>
-<li><p><strong>Whitespace-control modifiers</strong> (<code>{%-</code>,
-<code>-%}</code>), because in reStructuredText a silently
-changed indent changes what a block contains.</p>
+<li><p><code>jinja_context</code> takes the place of <code>html_context</code>.</p>
 </li>
-<li><p><strong>A computed template name</strong>, because the build declares every file an
-action reads before it runs.</p>
+<li><p>A value that is not defined is reported. Jinja leaves it out silently.</p>
 </li>
-<li><p><strong>An undefined value</strong>, which Jinja2 would substitute with the empty string.</p>
+<li><p>The variants that remove spaces, <code>{%-</code> and
+<code>-%}</code>, are not supported.</p>
+</li>
+<li><p>The name of an included template must be written out. It cannot be computed.</p>
+</li>
+<li><p>A warning names the line that you wrote, also in a loop or an included template.</p>
+</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><p><a class="reference internal" href="../generated/index.html"><span class="doc">Generated pages</span></a>, for pages that need more than a template.</p>
+</li>
+<li><p><code>jinja.undefined-value</code> and <code>jinja.template-not-found</code> in
+<a href="../../../diagnostics.html#diagnostics">Diagnostic codes</a>.</p>
 </li>
 </ul>
 
       
       <nav class="page-relations">
-        <a class="prev" href="../rst_prolog/index.html">&larr; Prolog and Epilog</a>
-        <a class="next" href="loops.html">Generating Repetitive Content &rarr;</a>
+        <a class="prev" href="../if_builder.html">&larr; Text for one format</a>
+        <a class="next" href="../generated/index.html">Generated pages &rarr;</a>
       </nav>
       
     </main>
