@@ -421,9 +421,7 @@ fn test_lsp_completes_a_label_defined_in_another_document() {
             "position": { "line": 0, "character": 10 },
         }),
     );
-    let Message::Response(completed) = server.receive() else {
-        panic!("expected the completion");
-    };
+    let completed = server.response();
 
     // Then
     let capabilities = &initialized.response_result.expect("initialized")["capabilities"];
@@ -475,9 +473,7 @@ fn test_lsp_completes_a_directive_s_name_as_a_snippet_and_its_options() {
                 "position": { "line": line, "character": character },
             }),
         );
-        let Message::Response(completed) = server.receive() else {
-            panic!("expected the completion");
-        };
+        let completed = server.response();
         completed.response_result.expect("a completion")["items"]
             .as_array()
             .expect("items")
@@ -537,9 +533,7 @@ fn test_lsp_completes_a_role_s_name_as_a_snippet() {
             "position": { "line": 2, "character": 5 },
         }),
     );
-    let Message::Response(completed) = server.receive() else {
-        panic!("expected the completion");
-    };
+    let completed = server.response();
 
     // Then
     let items = completed.response_result.expect("a completion")["items"]
@@ -590,9 +584,7 @@ fn test_lsp_completes_a_method_by_its_name_in_the_current_class() {
             "position": { "line": 6, "character": 17 },
         }),
     );
-    let Message::Response(completed) = server.receive() else {
-        panic!("expected the completion");
-    };
+    let completed = server.response();
 
     // Then
     let list = completed.response_result.expect("a completion");

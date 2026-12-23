@@ -1,6 +1,12 @@
 //! A client for the `rinx lsp` process, shared by the tests that speak to it:
 //! it spawns the server, frames messages with lsp-server's own `Message`, and
 //! bounds every wait so a hung server fails a test rather than stalling it.
+//!
+//! The server volunteers notifications from the workspace scan and from
+//! renders whenever those get done, in no order relative to its answers to
+//! the client. So a wait for one kind of message passes over notifications of
+//! another. It does not pass over a request, which the client would have to
+//! answer: a test expecting one waits for it by name.
 
 use std::io::BufReader;
 use std::process::{Child, ChildStdin, Command, ExitStatus, Stdio};
@@ -89,17 +95,14 @@ impl Server {
         response
     }
 
-    /// The parameters of the next message, which must be a
-    /// `publishDiagnostics`.
+    /// The parameters of the next `publishDiagnostics`.
     pub(crate) fn published(&self) -> Value {
-        match self.receive() {
-            Message::Notification(notification)
-                if notification.method == "textDocument/publishDiagnostics" =>
-            {
-                notification.params
-            }
-            other => panic!("expected publishDiagnostics, got {other:?}"),
-        }
+        next_published(std::iter::repeat_with(|| self.receive()))
+    }
+
+    /// The server's next response.
+    pub(crate) fn response(&self) -> Response {
+        next_response(std::iter::repeat_with(|| self.receive()))
     }
 
     /// The parameters of every `publishDiagnostics` up to and including the
@@ -139,4 +142,115 @@ impl Drop for Server {
         let _ = self.child.kill();
         let _ = self.child.wait();
     }
+}
+
+/// The parameters of the first `publishDiagnostics` among `messages`, which
+/// only other notifications may precede.
+fn next_published(messages: impl IntoIterator<Item = Message>) -> Value {
+    for message in messages {
+        match message {
+            Message::Notification(notification)
+                if notification.method == "textDocument/publishDiagnostics" =>
+            {
+                return notification.params;
+            }
+            Message::Notification(_) => {}
+            other => panic!("expected publishDiagnostics, got {other:?}"),
+        }
+    }
+    panic!("the messages ended without publishDiagnostics");
+}
+
+/// The first response among `messages`, which only notifications may precede.
+fn next_response(messages: impl IntoIterator<Item = Message>) -> Response {
+    for message in messages {
+        match message {
+            Message::Response(response) => return response,
+            Message::Notification(_) => {}
+            Message::Request(request) => panic!("expected a response, got {request:?}"),
+        }
+    }
+    panic!("the messages ended without a response");
+}
+
+fn status() -> Message {
+    Notification::new("rinx/status".to_string(), json!({ "state": "ready" })).into()
+}
+
+fn publish(uri: &str) -> Message {
+    Notification::new(
+        "textDocument/publishDiagnostics".to_string(),
+        json!({ "uri": uri, "diagnostics": [] }),
+    )
+    .into()
+}
+
+fn server_request() -> Message {
+    Request::new(
+        RequestId::from(1),
+        "client/registerCapability".to_string(),
+        json!({}),
+    )
+    .into()
+}
+
+#[test]
+fn test_next_published_passes_over_a_status_sent_first() {
+    // Given — the scan finishing just before the document is diagnosed
+    let messages = [status(), publish("file:///a.rst"), publish("file:///b.rst")];
+
+    // When
+    let published = next_published(messages);
+
+    // Then
+    assert_eq!(published["uri"], "file:///a.rst");
+}
+
+#[test]
+#[should_panic(expected = "expected publishDiagnostics")]
+fn test_next_published_refuses_a_request() {
+    // Given
+    let messages = [server_request(), publish("file:///a.rst")];
+
+    // When / Then
+    next_published(messages);
+}
+
+#[test]
+#[should_panic(expected = "expected publishDiagnostics")]
+fn test_next_published_refuses_a_response() {
+    // Given
+    let messages = [
+        Response::new_ok(RequestId::from(2), json!(null)).into(),
+        publish("file:///a.rst"),
+    ];
+
+    // When / Then
+    next_published(messages);
+}
+
+#[test]
+fn test_next_response_passes_over_what_a_render_publishes_first() {
+    // Given — a render finishing just before the request is answered
+    let answer = Response::new_ok(RequestId::from(2), json!("answer"));
+    let messages = [status(), publish("file:///a.rst"), answer.into()];
+
+    // When
+    let response = next_response(messages);
+
+    // Then
+    assert_eq!(response.id, RequestId::from(2));
+}
+
+#[test]
+#[should_panic(expected = "expected a response")]
+fn test_next_response_refuses_a_request() {
+    // Given
+    let messages = [
+        server_request(),
+        Response::new_ok(RequestId::from(2), json!(null)).into(),
+    ];
+
+    // When / Then
+    next_response(messages);
 }
