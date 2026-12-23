@@ -17,6 +17,7 @@
 use crate::blocks::field_marker::split_field_marker;
 use crate::context::ParseCtx;
 use crate::diagnostics::Diagnostics;
+use crate::indent::unindent_body_lines;
 use rinx_ast::{Diagnostic, DiagnosticCode, DiagnosticSubject, Span, TokenKind, TokenModifiers};
 
 use super::spec::{OptionSet, OptionSpec, OptionSupport, OptionValue};
@@ -31,9 +32,10 @@ pub(in crate::directives) struct OptionLine {
     /// option can point at the line the author wrote rather than at the
     /// directive as a whole.
     pub line_index: usize,
-    /// Whether the value runs on below the option's own line, so its
-    /// characters are no one range of it.
-    pub continued: bool,
+    /// The value line by line, where `value` joins them with spaces: what
+    /// stands beside the name, which may be nothing, then each line the value
+    /// runs on over, with its indentation.
+    pub value_lines: Vec<String>,
 }
 
 impl OptionLine {
@@ -51,7 +53,7 @@ impl OptionLine {
     /// Exactly the characters of the value — `None` for an empty one, one
     /// continued onto the lines below, or one read from no source line.
     pub(in crate::directives) fn value_span(&self, ctx: &ParseCtx<'_>) -> Option<Span> {
-        if self.continued || self.value.is_empty() {
+        if self.value_lines.len() > 1 || self.value.is_empty() {
             return None;
         }
         // `:name:`, then the blanks before the value.
@@ -68,6 +70,21 @@ impl OptionLine {
             ctx.position(self.line_index, start)?
                 .to(ctx.position(self.line_index, end)?),
         )
+    }
+
+    /// The value with its line breaks, as docutils hands it to a directive:
+    /// the lines below the name lose their common indentation, and nothing
+    /// written beside the name is no line.
+    pub(in crate::directives) fn multiline_value(&self) -> String {
+        let Some((beside, below)) = self.value_lines.split_first() else {
+            return String::new();
+        };
+        let below: Vec<&str> = below.iter().map(String::as_str).collect();
+        std::iter::once(beside.as_str())
+            .filter(|beside| !beside.is_empty())
+            .chain(unindent_body_lines(&below))
+            .collect::<Vec<_>>()
+            .join("\n")
     }
 }
 
@@ -96,8 +113,9 @@ pub(in crate::directives) fn record_option_names(options: &[OptionLine], ctx: &P
 /// option block as a *field list*, and a field body continues on any following
 /// line indented past the field marker. Since these lines arrive already
 /// unindented, an option starts at column 0 and a continuation is simply a
-/// line that is indented at all. Continuations are joined with a single space,
-/// which is what a field body's text does when it is normalized — `CPython`'s
+/// line that is indented at all. Continuations are joined with a single space
+/// — [`OptionLine::multiline_value`] keeps them apart — which is what a field
+/// body's text does when it is normalized — `CPython`'s
 /// `pathlib.rst` wraps one `:alt:` across five lines, and without this the
 /// last four would be read as directive content.
 pub(in crate::directives) fn scan_option_lines(
@@ -134,7 +152,7 @@ pub(in crate::directives) fn scan_option_lines(
             previous.value.push_str(line);
             previous.raw.push(' ');
             previous.raw.push_str(line);
-            previous.continued = true;
+            previous.value_lines.push(raw_line.trim_end().to_string());
             index += 1;
             continue;
         }
@@ -152,7 +170,7 @@ pub(in crate::directives) fn scan_option_lines(
             value: value.to_string(),
             raw: line.to_string(),
             line_index: index,
-            continued: false,
+            value_lines: vec![value.to_string()],
         });
         index += 1;
     }
@@ -608,7 +626,7 @@ mod tests {
             value: String::new(),
             raw: format!(":{name}:"),
             line_index: 0,
-            continued: false,
+            value_lines: vec![String::new()],
         })
     }
 
@@ -777,7 +795,7 @@ mod tests {
             value: String::new(),
             raw: ":bogus:".to_string(),
             line_index: 0,
-            continued: false,
+            value_lines: vec![String::new()],
         };
 
         // When
@@ -993,13 +1011,32 @@ mod tests {
     }
 
     #[test]
-    fn test_scan_option_lines_marks_a_value_continued_below() {
+    fn test_scan_option_lines_keeps_the_lines_of_a_value_continued_below() {
         // When
         let (options, _) = scan_option_lines(&lines(&[":alt: one", "   two", ":name: x"]));
 
         // Then
-        assert!(options[0].continued);
-        assert!(!options[1].continued);
+        assert_eq!(options[0].value_lines, ["one", "   two"]);
+        assert_eq!(options[1].value_lines, ["x"]);
+    }
+
+    #[test]
+    fn test_multiline_value_keeps_line_breaks_and_relative_indentation() {
+        for (written, expected) in [
+            (vec![":alt: one"], "one"),
+            (vec![":alt:"], ""),
+            (
+                vec![":alt: one", "   two", "     three"],
+                "one\ntwo\n  three",
+            ),
+            (vec![":alt:", "     one", "   two"], "  one\ntwo"),
+        ] {
+            // Given
+            let (options, _) = scan_option_lines(&lines(&written));
+
+            // When / Then
+            assert_eq!(options[0].multiline_value(), expected);
+        }
     }
 
     #[test]

@@ -19,7 +19,7 @@
 //! re-render every page that includes it. That is correct rather than a gap.
 
 use crate::directives::invocation::{DirectiveInvocation, ParseState};
-use crate::directives::option_value::Classes;
+use crate::directives::option_value::{Classes, MultilineText};
 use crate::directives::spec::{Arguments, DirectiveSpec};
 use rinx_ast::{
     CodeBlock, CodeBlockSource, CodeLanguage, DiagnosticCode, Directive, IncludeSite, Named, Node,
@@ -34,6 +34,7 @@ use crate::directives::options::{
     DirectiveOptions, OptionLine, classify_options, directive_options,
 };
 use crate::headings::Adornment;
+use crate::include_stack::{IncludedPart, find_include_cycle};
 
 use super::code_block::{Clip, ClippedText, check_encoding};
 use crate::tab_expansion::{TabWidth, expand_tabs};
@@ -46,9 +47,10 @@ const DIRECTIVE: &str = "include";
 ///
 /// Well past anything a real document nests — shared fragments are two or
 /// three deep at most — so hitting it means something is wrong that a cycle
-/// check did not catch, such as a directory of files each including the next.
-/// A limit rather than unbounded recursion because the parser must not be able
-/// to overflow its stack on an input it was handed.
+/// check did not catch, such as a directory of files each including the next,
+/// or a file including one part of itself after another. A limit rather than
+/// unbounded recursion because the parser must not be able to overflow its
+/// stack on an input it was handed.
 const MAX_DEPTH: usize = 16;
 
 /// The options `.. include::` accepts, as written.
@@ -121,7 +123,10 @@ pub(in crate::directives) fn parse_include(
     if !check_encoding(options.encoding.as_deref(), DIRECTIVE, diagnostics, span) {
         return vec![contributed_nothing(argument, body_lines)];
     }
-    if ctx.include_stack().len() >= MAX_DEPTH {
+    // Nothing in a file that is only shown is parsed, so it neither nests nor
+    // repeats, and a file may show itself.
+    let shown = options.literal || options.code.is_some();
+    if !shown && ctx.include_stack().len() >= MAX_DEPTH {
         return vec![malformed(
             argument,
             body_lines,
@@ -149,17 +154,6 @@ pub(in crate::directives) fn parse_include(
         }
     };
 
-    if let Some(chain) = closes_a_cycle(ctx, &file.id) {
-        return vec![malformed(
-            argument,
-            body_lines,
-            DiagnosticCode::IncludeCycle,
-            format!("{DIRECTIVE}: '{path}' includes itself: {chain}"),
-            span,
-            diagnostics,
-        )];
-    }
-
     // The file is searched as it was written and only the selected part's tabs
     // are expanded, in docutils' order: a marker is compared with the file's
     // own tabs. Sphinx's `.. literalinclude::` does it the other way round.
@@ -171,7 +165,6 @@ pub(in crate::directives) fn parse_include(
     else {
         return vec![contributed_nothing(argument, body_lines)];
     };
-    let shown = options.literal || options.code.is_some();
     // docutils keeps the tabs of a file shown under a negative width; one it
     // parses has them expanded whatever the width.
     if shown && options.tab_width.is_some_and(i32::is_negative) {
@@ -188,6 +181,22 @@ pub(in crate::directives) fn parse_include(
         return vec![Node::directive(block)];
     }
 
+    let part = IncludedPart {
+        file: file.id,
+        clip: options.clip,
+    };
+    if let Some((code, problem)) = refuse_repetition(&part, path, selected.len(), ctx, diagnostics)
+    {
+        return vec![malformed(
+            argument,
+            body_lines,
+            code,
+            format!("{DIRECTIVE}: {problem}"),
+            span,
+            diagnostics,
+        )];
+    }
+
     // The included text is parsed under a context that starts again at line 1
     // and stamps this file onto every span it builds, so a diagnostic from
     // inside the fragment names the fragment. `adornment_order` is *not*
@@ -195,15 +204,15 @@ pub(in crate::directives) fn parse_include(
     // own adornment sequence, which is what makes transclusion transparent.
     // A selection is rebased on the line it starts at, so a position inside it
     // is still a line of the file rather than of the selected part.
-    let file_id = diagnostics.intern_source_file(&file.id);
+    let file_id = diagnostics.intern_source_file(&part.file);
     diagnostics.record_include_site(IncludeSite {
         directive: span,
         file: file_id,
     });
-    let mut stack: Vec<String> = ctx.include_stack().to_vec();
-    stack.push(file.id.clone());
+    let mut stack = ctx.include_stack().to_vec();
+    stack.push(part.clone());
     let file_ctx = ctx
-        .included(file_id, &file.id, &stack)
+        .included(file_id, &part.file, &stack)
         .nested(lines_above, 0);
     let included_ctx = file_ctx.with_tab_columns(&expansion.columns);
     let text = vertical_whitespace_as_spaces(&expansion.text);
@@ -211,20 +220,30 @@ pub(in crate::directives) fn parse_include(
     parse_blocks(&lines, adornment_order, diagnostics, &included_ctx)
 }
 
-/// The include chain ending at `id` when `id` is already being included, or
-/// `None` when it is not.
-///
-/// The chain is rendered for the message because the offending edit may be in
-/// any link of it, and an author looking at the innermost file has no way to
-/// see how they got there.
-fn closes_a_cycle(ctx: &ParseCtx<'_>, id: &str) -> Option<String> {
-    let stack = ctx.include_stack();
-    if !stack.iter().any(|open| open == id) {
+/// Why `part`, whose `length` bytes would be parsed, must not be included:
+/// it repeats an include it is written in, or files are repeated without
+/// end in sight. `None` when it may be, having counted it.
+fn refuse_repetition(
+    part: &IncludedPart,
+    path: &str,
+    length: usize,
+    ctx: &ParseCtx<'_>,
+    diagnostics: &mut Diagnostics,
+) -> Option<(DiagnosticCode, String)> {
+    let document = ctx.document_id();
+    if let Some(chain) = find_include_cycle(document.as_deref(), ctx.include_stack(), part) {
+        return Some((
+            DiagnosticCode::IncludeCycle,
+            format!("'{path}' includes itself: {chain}"),
+        ));
+    }
+    if diagnostics.spend_include_budget(&part.file, length) {
         return None;
     }
-    let mut chain: Vec<&str> = stack.iter().map(String::as_str).collect();
-    chain.push(id);
-    Some(chain.join(" -> "))
+    Some((
+        DiagnosticCode::IncludeTotalExceeded,
+        format!("files included repeatedly add up to too much text; '{path}' was not included"),
+    ))
 }
 
 /// The node a `:literal:` or `:code:` include produces: the file's text shown
@@ -275,9 +294,9 @@ directive_options! {
         /// `:name:`.
         Name(Named<TargetName>) => (["name"], "A label to reference a literal or code block by."),
         /// `:start-after:`.
-        StartAfter(String) => (["start-after"], "Includes the file from right after the first place holding this text."),
+        StartAfter(MultilineText) => (["start-after"], "Includes the file from right after the first place holding this text."),
         /// `:end-before:`.
-        EndBefore(String) => (["end-before"], "Includes the file up to the next place holding this text."),
+        EndBefore(MultilineText) => (["end-before"], "Includes the file up to the next place holding this text."),
         /// `:start-line:`.
         StartLine(i32) => (["start-line"], IncludeInvalidLineRange, "The first line included, counted from zero, or from the end if negative."),
         /// `:end-line:`.
@@ -306,8 +325,8 @@ fn parse_options(
             IncludeOption::NumberLines => options.number_lines = true,
             IncludeOption::Class(classes) => options.classes = classes.0,
             IncludeOption::Name(name) => options.name = Some(name),
-            IncludeOption::StartAfter(text) => options.clip.start_after = Some(text),
-            IncludeOption::EndBefore(text) => options.clip.end_before = Some(text),
+            IncludeOption::StartAfter(text) => options.clip.start_after = Some(text.0),
+            IncludeOption::EndBefore(text) => options.clip.end_before = Some(text.0),
             IncludeOption::StartLine(index) => options.clip.start_line = Some(index),
             IncludeOption::EndLine(index) => options.clip.end_line = Some(index),
             IncludeOption::TabWidth(width) => options.tab_width = Some(width),
@@ -383,6 +402,10 @@ mod tests {
                     text: text.clone(),
                 })
                 .ok_or_else(|| format!("cannot read '{path}': no such file"))
+        }
+
+        fn document_id(&self) -> Option<String> {
+            Some("guide.rst".to_string())
         }
     }
 
@@ -775,6 +798,136 @@ mod tests {
 
         // Then — reported once, at the point the chain closes
         assert_eq!(codes(&document), vec![DiagnosticCode::IncludeCycle]);
+    }
+
+    #[test]
+    fn test_a_file_may_include_another_part_of_itself() {
+        // Given a file whose first part includes its second
+        let file =
+            "P1\n\n.. include:: part.txt\n   :start-after: TWO\n\n.. ENDONE\n\n.. TWO\n\nP2\n";
+
+        // When
+        let document = parse_document(
+            &[("part.txt", file)],
+            ".. include:: part.txt\n   :end-before: ENDONE\n",
+        );
+
+        // Then
+        assert_eq!(codes(&document), vec![]);
+        assert_eq!(paragraphs(&document.nodes), ["P1", "P2"]);
+    }
+
+    #[test]
+    fn test_a_part_that_includes_itself_is_reported_as_a_cycle() {
+        // Given a part included whole, then by its start line again and again
+        let document = parse_document(
+            &[(
+                "loop.rst",
+                "Text.\n\n.. include:: loop.rst\n   :start-line: 0\n",
+            )],
+            ".. include:: loop.rst\n",
+        );
+
+        // Then — as docutils, which compares the options as written
+        assert_eq!(codes(&document), vec![DiagnosticCode::IncludeCycle]);
+        assert_eq!(paragraphs(&document.nodes), ["Text.", "Text."]);
+    }
+
+    #[test]
+    fn test_a_file_may_show_itself() {
+        for option in [":literal:", ":code: rst"] {
+            // Given
+            let file = format!("Example:\n\n.. include:: lit.txt\n   {option}\n");
+
+            // When
+            let document = parse_document(&[("lit.txt", &file)], ".. include:: lit.txt\n");
+
+            // Then
+            assert_eq!(codes(&document), vec![]);
+            assert_eq!(code_block_content_at(&document, 1), file.trim_end());
+        }
+    }
+
+    #[test]
+    fn test_a_file_including_one_part_after_another_stops_at_the_depth_limit() {
+        // Given a file whose every part is an include of the part below it
+        let file = (1..=40)
+            .map(|part| {
+                let start = part * 4;
+                let end = start + 3;
+                format!(".. include:: deep.txt\n   :start-line: {start}\n   :end-line: {end}\n\n")
+            })
+            .collect::<Vec<_>>()
+            .concat();
+
+        // When
+        let document = parse_document(
+            &[("deep.txt", &file)],
+            ".. include:: deep.txt\n   :end-line: 3\n",
+        );
+
+        // Then
+        assert_eq!(codes(&document), vec![DiagnosticCode::IncludeDepthExceeded]);
+    }
+
+    #[test]
+    fn test_a_file_shown_below_the_depth_limit_is_still_shown() {
+        // Given a chain of the greatest depth, whose last file shows another
+        let mut files: Vec<(String, String)> = (0..MAX_DEPTH - 1)
+            .map(|index| {
+                (
+                    format!("f{index}.rst"),
+                    format!(".. include:: f{}.rst\n", index + 1),
+                )
+            })
+            .collect();
+        files.push((
+            format!("f{}.rst", MAX_DEPTH - 1),
+            ".. include:: end.txt\n   :literal:\n".to_string(),
+        ));
+        files.push(("end.txt".to_string(), "Shown.\n".to_string()));
+        let files: Vec<(&str, &str)> = files
+            .iter()
+            .map(|(name, text)| (name.as_str(), text.as_str()))
+            .collect();
+
+        // When
+        let document = parse_document(&files, ".. include:: f0.rst\n");
+
+        // Then
+        assert_eq!(codes(&document), vec![]);
+        assert_eq!(code_block_content(&document), "Shown.");
+    }
+
+    #[test]
+    fn test_a_marker_over_two_lines_is_searched_with_its_line_break() {
+        // Given
+        let files = [("m.txt", "one\ntwo\nKept.\nthree\nfour\n")];
+
+        // When
+        let document = parse_document(
+            &files,
+            ".. include:: m.txt\n   :start-after: one\n     two\n   :end-before:\n     three\n     four\n",
+        );
+
+        // Then
+        assert_eq!(codes(&document), vec![]);
+        assert_eq!(paragraphs(&document.nodes), ["Kept."]);
+    }
+
+    #[test]
+    fn test_a_document_including_all_of_itself_is_refused_at_once() {
+        // Given
+        let text = "Text.\n\n.. include:: guide.rst\n";
+
+        // When
+        let document = parse_document(&[("guide.rst", text)], text);
+
+        // Then — its text is not repeated, and the problem is in the document
+        assert_eq!(codes(&document), vec![DiagnosticCode::IncludeCycle]);
+        assert_eq!(paragraphs(&document.nodes), ["Text."]);
+        let span = document.diagnostics[0].span.expect("positioned");
+        assert_eq!(span.file, None);
     }
 
     #[test]
@@ -1204,10 +1357,15 @@ mod tests {
 
     /// The content of the code block `document` starts with.
     fn code_block_content(document: &rinx_ast::Document) -> &str {
+        code_block_content_at(document, 0)
+    }
+
+    /// The content of the code block that is node `index` of `document`.
+    fn code_block_content_at(document: &rinx_ast::Document, index: usize) -> &str {
         let Some(Node::Directive {
             directive: Directive::CodeBlock(block),
             ..
-        }) = document.nodes.first()
+        }) = document.nodes.get(index)
         else {
             panic!("expected a code block, got {:?}", document.nodes);
         };
@@ -1351,12 +1509,37 @@ mod tests {
     }
 
     #[test]
-    fn test_closes_a_cycle_says_no_for_a_file_not_being_included() {
-        // Given a context with nothing open
+    fn test_refuse_repetition_refuses_an_open_part_and_too_much_repeated_text() {
+        // Given a context with one part open
         let loader = FakeFiles::with(&[]);
-        let ctx = ParseCtx::new(Domain::Py, &loader);
+        let base = ParseCtx::new(Domain::Py, &loader);
+        let open = IncludedPart {
+            file: "a.rst".to_string(),
+            clip: Clip::default(),
+        };
+        let other = IncludedPart {
+            file: "b.rst".to_string(),
+            clip: Clip::default(),
+        };
+        let stack = [open.clone()];
+        let ctx = base.included(FileId::new(0), "a.rst", &stack);
+        let mut diagnostics = Diagnostics::default();
+        let mut refusal = |part, length| {
+            refuse_repetition(part, "x", length, &ctx, &mut diagnostics).map(|(code, _)| code)
+        };
 
         // When / Then
-        assert_eq!(closes_a_cycle(&ctx, "shared.rst"), None);
+        assert_eq!(refusal(&other, 1), None);
+        assert_eq!(refusal(&open, 1), Some(DiagnosticCode::IncludeCycle));
+
+        // Given the other file was included before
+        diagnostics.intern_source_file("b.rst");
+        let too_much = refuse_repetition(&other, "x", usize::MAX, &ctx, &mut diagnostics);
+
+        // Then
+        assert_eq!(
+            too_much.map(|(code, _)| code),
+            Some(DiagnosticCode::IncludeTotalExceeded)
+        );
     }
 }

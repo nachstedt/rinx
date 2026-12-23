@@ -182,6 +182,19 @@ impl OptionValueType for LengthOrPercentage {
     }
 }
 
+/// Free text whose line breaks matter: a marker searched in a file, or lines
+/// shown as written. A [`String`] joins the lines of a value with spaces.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(in crate::directives) struct MultilineText(pub(in crate::directives) String);
+
+impl OptionValueType for MultilineText {
+    const VALUE: OptionValue<'static> = OptionValue::Text;
+
+    fn read(line: &OptionLine, _ctx: &ParseCtx<'_>) -> Result<Self, String> {
+        Ok(Self(line.multiline_value()))
+    }
+}
+
 /// Text that must not be empty.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(in crate::directives) struct NonEmptyText(pub(in crate::directives) String);
@@ -422,7 +435,7 @@ mod tests {
             value: value.to_string(),
             raw: format!(":option: {value}"),
             line_index: 0,
-            continued: false,
+            value_lines: vec![value.to_string()],
         }
     }
 

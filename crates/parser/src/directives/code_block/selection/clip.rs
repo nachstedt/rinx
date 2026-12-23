@@ -18,9 +18,11 @@ use crate::diagnostics::Diagnostics;
 ///
 /// Nothing is validated until [`Self::apply`], the only place the file's
 /// contents are known and so the only one where a line past its end can be
-/// detected.
-#[derive(Default)]
-pub(in crate::directives) struct Clip {
+/// detected. Two of them are the same clip only when they are written alike,
+/// which is what tells an include that repeats from one that takes another
+/// part of the file.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(crate) struct Clip {
     /// `:start-line:` — a **0-based** index, negative counting from the end;
     /// the line at it is included.
     pub start_line: Option<i32>,

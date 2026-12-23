@@ -34,6 +34,8 @@ pub(super) fn report_missing_marker(
     } else {
         "appears nowhere in the file"
     };
+    // A marker may span lines; the message stays on one.
+    let needle = needle.replace('\n', "\\n");
     diagnostics.push(Diagnostic::at(
         DiagnosticCode::IncludeTextNotFound,
         format!("{directive}: {option} text '{needle}' {place}"),
@@ -60,6 +62,25 @@ mod tests {
             vec![DiagnosticCode::IncludeEmptySelection]
         );
         assert!(diagnostics[0].message.contains("which has 5"));
+    }
+
+    #[test]
+    fn test_report_missing_marker_keeps_a_marker_over_two_lines_on_one() {
+        // Given
+        let mut diagnostics = Diagnostics::default();
+
+        // When
+        report_missing_marker(
+            FILE,
+            "a\nb",
+            ":start-after:",
+            "include",
+            &mut diagnostics,
+            None,
+        );
+
+        // Then
+        assert!(diagnostics[0].message.contains("'a\\nb'"));
     }
 
     #[test]

@@ -143,6 +143,11 @@ impl ParseFileLoader for WorkspaceFiles<'_> {
         reads.texts.insert(resolved, text.clone());
         Ok(LoadedFile { id, text })
     }
+
+    fn document_id(&self) -> Option<String> {
+        let resolved = rinx_ast::normalize_path(&self.document);
+        Some(resolved.to_string_lossy().into_owned())
+    }
 }
 
 #[cfg(test)]
@@ -181,6 +186,20 @@ mod tests {
         ));
         assert!(!reads_at_or_under(&reads, Path::new("/docs/_share")));
         assert!(!reads_at_or_under(&reads, Path::new("/elsewhere")));
+    }
+
+    #[test]
+    fn test_document_id_is_the_id_a_file_naming_the_document_loads_under() {
+        // Given
+        let dir = temp_directory("document_id", &[("index.rst", "Text.\n")]);
+        let open = DocumentStore::default();
+        let loader = WorkspaceFiles::for_document(&dir.join("index.rst"), None, &open);
+
+        // When
+        let file = loader.load("index.rst", None).expect("read the file");
+
+        // Then
+        assert_eq!(loader.document_id(), Some(file.id));
     }
 
     #[test]

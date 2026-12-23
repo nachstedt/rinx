@@ -3,6 +3,8 @@
 
 use rinx_ast::{Diagnostic, FileId, IncludeSite, Suppression};
 
+use crate::include_budget::IncludeBudget;
+
 /// The collector every block-level parser is handed.
 ///
 /// Diagnostics and suppressions travel together because they are produced by
@@ -23,6 +25,7 @@ pub(crate) struct Diagnostics {
     suppressions: Vec<Suppression>,
     source_files: Vec<String>,
     include_sites: Vec<IncludeSite>,
+    include_budget: IncludeBudget,
 }
 
 impl Diagnostics {
@@ -58,6 +61,15 @@ impl Diagnostics {
     /// Records an `.. include::` whose file is about to be parsed in.
     pub(crate) fn record_include_site(&mut self, site: IncludeSite) {
         self.include_sites.push(site);
+    }
+
+    /// Counts an include of `length` bytes of `file` against what may be
+    /// included repeatedly, or returns `false` when it is too much. The first
+    /// include of a file, before [`Self::intern_source_file`] records it,
+    /// always fits.
+    pub(crate) fn spend_include_budget(&mut self, file: &str, length: usize) -> bool {
+        let repeated = self.source_files.iter().any(|known| known == file);
+        !repeated || self.include_budget.spend(length)
     }
 
     /// The include sites recorded so far, leaving none behind — for the
@@ -187,6 +199,19 @@ mod tests {
         assert_eq!(diagnostics.suppressions().len(), 1);
         assert_eq!(diagnostics.len(), 0);
         assert!(!diagnostics.is_empty());
+    }
+
+    #[test]
+    fn test_the_first_include_of_a_file_fits_whatever_its_length() {
+        // Given
+        let mut diagnostics = Diagnostics::default();
+
+        // When / Then
+        assert!(diagnostics.spend_include_budget("a.rst", usize::MAX));
+        diagnostics.intern_source_file("a.rst");
+        assert!(diagnostics.spend_include_budget("a.rst", 1));
+        assert!(!diagnostics.spend_include_budget("a.rst", usize::MAX));
+        assert!(diagnostics.spend_include_budget("b.rst", usize::MAX));
     }
 
     #[test]

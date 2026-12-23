@@ -11,6 +11,8 @@ pub(crate) mod document_roles;
 pub(crate) mod entity_schema;
 pub(crate) mod explicit_title;
 pub(crate) mod headings;
+pub(crate) mod include_budget;
+pub(crate) mod include_stack;
 pub(crate) mod indent;
 pub(crate) mod inline;
 pub(crate) mod line_endings;

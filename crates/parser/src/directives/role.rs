@@ -634,7 +634,7 @@ mod tests {
             value: "A_b  C".to_string(),
             raw: ":class: A_b  C".to_string(),
             line_index: 0,
-            continued: false,
+            value_lines: vec!["A_b  C".to_string()],
         };
         let mut diagnostics = Diagnostics::default();
 

@@ -27,6 +27,7 @@ mod report;
 #[cfg(test)]
 mod test_support;
 
-pub(in crate::directives) use clip::{Clip, ClippedText};
+pub(crate) use clip::Clip;
+pub(in crate::directives) use clip::ClippedText;
 pub(in crate::directives) use encoding::check_encoding;
 pub(in crate::directives) use lines::LineSelection;

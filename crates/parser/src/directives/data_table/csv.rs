@@ -13,8 +13,9 @@ use crate::blocks::parse_blocks;
 use crate::context::ParseCtx;
 use crate::directives::body::join_body_lines;
 use crate::directives::error_node::malformed_node;
+use crate::directives::option_value::MultilineText;
 use crate::directives::options::{
-    DirectiveOptions, classify_options, directive_options, scan_option_lines,
+    DirectiveOptions, OptionLine, classify_options, directive_options, scan_option_lines,
 };
 use crate::directives::table_options::TableOption;
 use crate::directives::table_widths::widths_for_columns;
@@ -43,7 +44,7 @@ impl CsvSource {
             CsvSourceOption::File(value) => (&mut self.file, value),
             CsvSourceOption::Url(value) => (&mut self.url, value),
             CsvSourceOption::Encoding(value) => (&mut self.encoding, value),
-            CsvSourceOption::Header(value) => (&mut self.header, value),
+            CsvSourceOption::Header(value) => (&mut self.header, value.0),
         };
         *field = Some(value);
     }
@@ -59,7 +60,7 @@ directive_options! {
         /// `:encoding:`.
         Encoding(String) => (["encoding"], "The text encoding of the `:file:`."),
         /// `:header:`.
-        Header(String) => (["header"], "Header rows, as CSV data, above the content's."),
+        Header(MultilineText) => (["header"], "Header rows, as CSV data, above the content's."),
     }
 }
 
@@ -202,7 +203,7 @@ pub(in crate::directives) fn parse_csv_table(
 }
 
 /// The value of the option starting on the block line `line_index`, with the
-/// tabs it was written with.
+/// tabs and line breaks it was written with.
 fn option_value_with_tabs(
     invocation: &DirectiveInvocation<'_, '_>,
     line_index: usize,
@@ -216,7 +217,7 @@ fn option_value_with_tabs(
         .map(|(index, line)| invocation.ctx.text_with_tabs(index, line))
         .collect();
     let (options, _) = scan_option_lines(&lines);
-    options.into_iter().next().map(|option| option.value)
+    options.first().map(OptionLine::multiline_value)
 }
 
 /// Obtains the CSV text, from the directive body or from `:file:`.
@@ -707,6 +708,35 @@ mod tests {
             panic!("Expected DataTable directive");
         };
         assert_eq!(header_rows, 1);
+    }
+
+    #[test]
+    fn test_parse_csv_table_header_option_over_two_lines_is_two_rows() {
+        // Given
+        let body_lines = vec![
+            "   :header: Fruit, Colour",
+            "      Name, Hue",
+            "",
+            "   Apple, Red",
+        ];
+
+        // When
+        let (directive, diagnostics) = parse(&body_lines);
+
+        // Then
+        assert!(diagnostics.is_empty(), "{diagnostics:?}");
+        assert_eq!(
+            cell_texts(&directive),
+            vec![
+                vec!["Fruit", "Colour"],
+                vec!["Name", "Hue"],
+                vec!["Apple", "Red"]
+            ]
+        );
+        let Directive::DataTable { header_rows, .. } = directive else {
+            panic!("Expected DataTable directive");
+        };
+        assert_eq!(header_rows, 2);
     }
 
     #[test]

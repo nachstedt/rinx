@@ -19,6 +19,7 @@
 
 use rinx_parser::{self as parser, LoadedFile, ParseFileLoader};
 use std::cell::RefCell;
+use std::path::Path;
 
 /// Reads paths relative to the file the directive was written in, remembering
 /// the ones it could not read.
@@ -69,6 +70,11 @@ impl ParseFileLoader for DocumentRelativeFiles {
             }
         }
     }
+
+    fn document_id(&self) -> Option<String> {
+        let resolved = rinx_ast::normalize_path(Path::new(&self.doc_path));
+        Some(resolved.to_string_lossy().into_owned())
+    }
 }
 
 /// A [`parser::ParseCtx`] for a document that can read the files it names.
@@ -99,6 +105,20 @@ mod tests {
             std::fs::write(target, contents).expect("write temp file");
         }
         dir
+    }
+
+    #[test]
+    fn test_document_id_is_the_id_a_file_naming_the_document_loads_under() {
+        // Given a document path written with a detour
+        let dir = temp_document("document_id", &[("guide/index.rst", "Text.\n")]);
+        let doc_path = dir.join("guide/../guide/index.rst");
+        let loader = DocumentRelativeFiles::for_document(doc_path.to_str().expect("utf-8 path"));
+
+        // When
+        let file = loader.load("index.rst", None).expect("read the file");
+
+        // Then
+        assert_eq!(loader.document_id(), Some(file.id));
     }
 
     #[test]

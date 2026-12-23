@@ -445,6 +445,8 @@ Directives
      - - ``:parser:`` is not supported.
        - ``:encoding:`` is UTF-8 only.
        - Options that select nothing are reported.
+       - Includes nest at most 16 deep, and files included repeatedly add up to
+         at most 16 MiB.
        - The file must be declared in ``parse_data``, and not in ``srcs``.
    * - ``.. literalinclude::``
      - ✅ ℹ️
