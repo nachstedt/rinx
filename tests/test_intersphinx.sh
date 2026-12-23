@@ -29,7 +29,7 @@ if ! grep -q 'class="reference external" href="[./]*docs/site_site_out/docs/feat
     echo "ERROR: the sibling site's :any: does not resolve through the inventory."
     exit 1
 fi
-if ! grep -q 'class="reference external" href="[./]*docs/site_site_out/docs/features/links/doc_role.html"[^>]*>The :doc: Role</a>' "$SIBLING_PAGE"; then
+if ! grep -q 'class="reference external" href="[./]*docs/site_site_out/docs/features/links/references.html"[^>]*>Links to pages and sections</a>' "$SIBLING_PAGE"; then
     echo "ERROR: the sibling site's :external:doc: does not resolve through the inventory."
     exit 1
 fi

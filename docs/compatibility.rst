@@ -70,13 +70,10 @@ Inline markup
        text)
      - ✅
      -
-   * - ``:ref:`` role
+   * - :ref:`Links to sections <ref-role>` (``:ref:``)
      - ✅ ℹ️
-     - - A label on a figure, table or code block without a caption shows
-         the label; Sphinx warns.
-   * - ``:term:`` role
-     - ✅
-     -
+     - - A label without a title shows its name; Sphinx warns.
+       - A leading ``!`` has no special meaning.
    * - :doc:`features/text/roles`: ``:program:``
      - ✅
      -
@@ -84,44 +81,16 @@ Inline markup
        ``.target``, trailing ``target()``
      - ✅
      -
-   * - Named and anonymous hyperlink references
+   * - :doc:`Web links and targets <features/links/hyperlinks>`, named and
+       anonymous
+     - 🔶
+     - - A bare web or e-mail address is not turned into a link.
+       - A name given to two things is reported and links to neither.
+       - A line that starts with ``.. _`` and is no target is reported, not
+         hidden as a comment.
+   * - :doc:`Targets in a sentence <features/links/hyperlinks>` (``_`text```)
      - ✅ ℹ️
-     - - A named reference resolves within its own document, as in docutils:
-         against its external targets, labels and section titles.
-       - Embedded URIs may be relative (``<#anchor>``, ``<page.html>``) or
-         aliases (``<name_>``), targets may be indirect (``.. _a: b_``), and
-         the text of `` `text <uri>`_ `` names a target, all as in docutils.
-       - A target's name ends at a colon followed by a blank or the end of
-         the line, so ``.. _py:mod: url`` names ``py:mod``, as do the escaped
-         ``.. _py\:mod: url`` and the backquoted ``.. _`py: mod`: url``. A
-         ``.. _`` line that is no target is reported as ``target.malformed``
-         and kept as a paragraph. The name and the destination may wrap onto
-         indented lines. Blanks after the ``_`` are allowed, where
-         docutils silently reads the line as a comment.
-       - A name one document gives two meanings — two labels, a label and a
-         ``:name:``, or two different URLs — is reported as
-         ``target.duplicate-name`` at the later definition, as docutils'
-         "Duplicate explicit target name". Neither definition is a target:
-         ``name_`` and ``:ref:`` report ``link.ambiguous-target`` rather than
-         link the last one, as Sphinx does for a duplicate label. Only the
-         first definition writes its anchor ``id``.
-       - A name starting with an underscore is written escaped or in
-         backquotes (``.. _`_a`: url``): ``.. __a: url`` is malformed.
-       - An anonymous target without a destination (``.. __:``, or ``__`` on
-         a line of its own) leads to what follows it.
-       - A target without a destination directly above another target leads
-         where that one does (chaining). ``:ref:`` reaches an indirect target
-         of a label or section, but none leading to a URL, as in Sphinx.
-       - A document with more or fewer anonymous references than anonymous
-         targets links as many as pair up, in order; docutils links none.
-       - A label or section whose ``id`` would be a glossary term's, an
-         equation's, an entity's or an index entry's gets a number after
-         it, wherever it is written. Sphinx numbers a term written later
-         instead.
-   * - Inline internal targets (``_`text```)
-     - ✅ ℹ️
-     - - ``:ref:`` and ``:any:`` without a title show the target's name; Sphinx
-         warns, as an inline target has no title.
+     - - ``:ref:`` without a title shows the target's name; Sphinx warns.
    * - :doc:`Smart typography <features/text/typography>` (``"``, ``'``,
        ``---``, ``--``, ``...``)
      - 🔶
@@ -144,108 +113,38 @@ Inline markup
        ``:math:numref:`` role
      - ❌
      - ``:eq:`` does the same.
-   * - ``:any:`` role
+   * - :ref:`Links to anything <any-role>` (``:any:``)
      - ✅ ℹ️
-     - - A target naming several things is reported as
-         ``link.ambiguous-any`` and not linked; Sphinx warns and links the
-         first.
-       - Glossary terms are found; Sphinx 9's ``:any:`` misses them.
-       - A label above no heading is found, showing the label, as ``:ref:``
-         does here; Sphinx's ``:any:`` does not find it.
-       - Entities are found, since each is a label.
-   * - ``:doc:`` role
+     - - A name of several things is reported, not linked to the first.
+       - Terms and labels without a title are found; Sphinx misses them.
+   * - :ref:`Links to pages <doc-role>` (``:doc:``)
      - ✅ ℹ️
-     - - A leading ``/`` resolves from the Bazel workspace root, where every
-         document's path starts, not from the directory holding the site's
-         sources — as a toctree entry's does.
-       - A target ending in ``.rst`` is found; Sphinx looks for a document
-         named ``….rst`` and finds nothing.
-       - An unknown document is drawn as a broken link and reported as
-         ``link.broken-doc``; Sphinx shows the target as plain text.
+     - - A leading ``/`` stands for the root of the workspace.
+       - The path may end in ``.rst``.
    * - :doc:`features/media/downloads` (``:download:``)
      - ✅ ℹ️
      - - The file must be declared in ``downloads``.
        - It keeps its path under ``_downloads/``.
-   * - ``:numref:`` role
+   * - :doc:`Links by number <features/links/numref>` (``:numref:``)
      - ✅ ℹ️
-     - - A title Sphinx could not apply, such as one with no ``%s`` or
-         ``{number}``, is reported while parsing as
-         ``numref.invalid-format``; Sphinx warns while resolving it, and
-         crashes on an unbalanced brace.
-       - An unknown label is drawn as a broken link and reported as
-         ``link.broken-numref``; Sphinx shows the text.
-       - A section numbered by ``.. sectnum::`` shows its number; Sphinx
-         numbers only sections a ``:numbered:`` toctree reaches.
-       - ``numfig_format`` accepts ``{number}``, which Sphinx cannot write
-         in front of a caption, and refuses ``{name}`` when the site config
-         loads.
-       - ``:external:numref:`` is refused as ``numref.external``, since an
-         ``objects.inv`` holds no numbers.
+     - - Sections that ``.. sectnum::`` numbers have a number, too.
+       - ``numfig_format`` takes ``{number}``, but not ``{name}``.
    * - :doc:`features/text/roles`: ``:code:``
      - ✅ ℹ️
      - - Simpler HTML, and other grammars than Pygments'.
-   * - ``:pep:`` role
+   * - :doc:`PEP, RFC, CVE and CWE <features/links/registry_roles>`
+       (``:pep:``, ``:rfc:``, ``:cve:``, ``:cwe:``)
      - ✅ ℹ️
-     - - Only ASCII digits are a number: ``+8``, ``8_0`` and non-ASCII
-         digits, which Python's ``int()`` accepts, are refused.
-       - A target that is not a number is reported as ``pep.invalid-number``
-         and shown as its source text; Sphinx reports an error and shows a
-         ``problematic`` node.
-       - The PEP index is ``rinx.toml``'s ``pep_base_url``, not a
-         ``docutils.conf`` setting.
-       - Its index anchor is numbered after the document's ``.. index::``
-         anchors rather than in document order among them.
-   * - docutils' ``:pep-reference:`` role
+     - - ``:cve:`` checks its target.
+       - The addresses are set in ``rinx.toml``, not in ``docutils.conf``.
+   * - :doc:`Plain links to PEPs and RFCs <features/links/registry_roles>`
+       (``:pep-reference:``, ``:rfc-reference:``)
      - ✅ ℹ️
-     - - Only ASCII digits are a number, as for ``:pep:``.
-       - A target that is not a number from 0 to 9999 is reported as
-         ``pep-reference.invalid-number`` and shown as its source text;
-         docutils reports an error and shows a ``problematic`` node.
-       - The PEP index is ``rinx.toml``'s ``pep_base_url``, and the page is
-         always ``pep-%04d``: docutils' ``pep_file_url_template`` cannot be
-         changed.
-   * - ``:rfc:`` role
-     - ✅ ℹ️
-     - - Only ASCII digits are a number, as for ``:pep:``.
-       - A target that is not a number is reported as ``rfc.invalid-number``
-         and shown as its source text; Sphinx reports an error and shows a
-         ``problematic`` node.
-       - The RFC index is ``rinx.toml``'s ``rfc_base_url``, not a
-         ``docutils.conf`` setting.
-       - Its index anchor is numbered after the document's ``.. index::``
-         anchors, as for ``:pep:``.
-   * - ``:cve:`` role
-     - ✅ ℹ️
-     - - A target must be a year and a sequence number (``2024-3094``),
-         optionally followed by ``#`` and an anchor; anything else is
-         reported as ``cve.invalid-id`` and shown as its source text.
-         Sphinx accepts any target, so a full ``CVE-2024-3094`` links
-         ``id=CVE-CVE-2024-3094`` there without a warning; here it is
-         refused with a hint to drop the prefix.
-       - Its index anchor is numbered as for ``:pep:``.
-   * - ``:cwe:`` role
-     - ✅ ℹ️
-     - - Only ASCII digits are a number, as for ``:pep:``; anything else is
-         reported as ``cwe.invalid-number`` and shown as its source text.
-       - Its index anchor is numbered as for ``:pep:``.
-   * - docutils' ``:rfc-reference:`` role
-     - ✅ ℹ️
-     - - Only ASCII digits are a number, as for ``:pep:``.
-       - A target that is not a number of at least 1 is reported as
-         ``rfc-reference.invalid-number`` and shown as its source text;
-         docutils reports an error and shows a ``problematic`` node.
-       - The RFC index is ``rinx.toml``'s ``rfc_base_url``.
-   * - ``:index:`` role
-     - ✅ ℹ️
-     - - Its index anchor is numbered after the document's ``.. index::``
-         anchors, in document order among the registry roles' anchors, as
-         for ``:pep:``.
-       - An entry its type cannot split is reported as
-         ``index-role.invalid-single``, ``index-role.invalid-pair``,
-         ``index-role.invalid-triple``, ``index-role.invalid-see`` or
-         ``index-role.invalid-seealso`` while parsing, and makes no entry;
-         Sphinx warns only while building the index. The text is shown in
-         both.
+     - - ``pep_file_url_template`` is not supported.
+   * - :doc:`Index entries in a sentence <features/links/index_entries>`
+       (``:index:``)
+     - ✅
+     -
    * - :doc:`features/text/roles`: ``:sub:``/``:subscript:`` and
        ``:sup:``/``:superscript:``
      - ✅ ℹ️
@@ -387,12 +286,9 @@ Directives
    * - :ref:`highlight-directive` (``.. highlight::``)
      - ✅ ℹ️
      - - Applies to the rest of the document, not just the enclosing block.
-   * - ``.. index::``
+   * - :doc:`features/links/index_entries` (``.. index::``)
      - 🔶
      - - ``:name:`` is not supported.
-   * - ``.. index::`` ``see``/``seealso`` entries
-     - ✅
-     -
    * - :doc:`Admonitions <features/boxes/admonitions>` (``.. note::``,
        ``.. warning::``, …, ``.. admonition::``)
      - 🔶
@@ -922,14 +818,11 @@ Standard (``std``)
    * - ``.. program::``
      - ✅
      -
-   * - ``.. glossary::`` and ``:term:``
+   * - :doc:`features/links/glossary` (``.. glossary::``, ``:term:``)
      - ✅ ℹ️
-     - - A directive or target between the entries is reported
-         (``glossary.dropped-markup``), which Sphinx drops without a word, and
-         text above the first term is shown.
-       - A ``:term:`` that several terms match only in another case is reported
-         as ``link.ambiguous-target`` and not linked; Sphinx links the last
-         one it read.
+     - - A directive between the terms is left out with a warning.
+       - A link that fits several terms only in another case is reported, not
+         linked.
    * - .. _compatibility-envvar:
 
        ``.. envvar::`` and ``:envvar:``
@@ -1005,7 +898,8 @@ Linking between sites (intersphinx)
      - - An inventory is a pinned build input, never fetched (see
          :ref:`intersphinx`).
        - Version 1 inventories are refused.
-   * - ``:external:`` / ``:external+name:``
+   * - :doc:`Links into other sites <features/links/intersphinx/index>`
+       (``:external:``, ``:external+name:``)
      - ✅
      -
 

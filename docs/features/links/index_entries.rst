@@ -1,81 +1,69 @@
-Index Entries
+.. _index-entries:
+
+Index entries
 =============
 
-This page demonstrates the ``.. index::`` directive and the ``:index:`` role,
-which add entries to the site-wide general index (``genindex.html``, linked
-from the sidebar).
-Domain objects (see the Domains page) and glossary terms (see the Glossary
-page) are automatically added to the same index — nothing extra is needed for
-those.
+Each site has a `general index <../../../genindex.html>`_, like the last pages
+of a book. ``.. index::`` adds what follows it to the index, and shows nothing.
 
-Single Entries
----------------
+.. rst-example::
 
-.. index:: single: execution
+   .. index:: grafting
 
-A *single* entry adds one top-level term to the index.
+   Two trees can be joined into one.
 
-Single Entries with a Subentry
--------------------------------
+Names of functions, classes and options, and the terms of a :doc:`glossary
+<glossary>` are in the index without your help.
 
-.. index:: single: execution; context
+Kinds of entries
+----------------
 
-A subentry nests under its parent term in the rendered index.
+.. list-table::
+   :header-rows: 1
+   :widths: 45 55
 
-Pair Entries
-------------
+   * - You write
+     - The index lists
+   * - ``grafting, budding``
+     - Two entries
+   * - ``single: apple; storage``
+     - *storage* under *apple*
+   * - ``pair: apple; storage``
+     - *storage* under *apple*, and *apple* under *storage*
+   * - ``triple: apple; pear; quince``
+     - Each of the three with the other two
+   * - ``see: perry; cider``
+     - *perry*, see *cider*
+   * - ``seealso: juice; must``
+     - *juice*, see also *must*
+   * - ``! grafting``
+     - The entry in bold, as the main one
 
-.. index:: pair: loop; statement
+For several entries, write one on each line:
 
-A *pair* entry is shorthand for two reciprocal single entries: "loop;
-statement" and "statement; loop".
+.. rst-example::
 
-Triple Entries
---------------
+   .. index::
+      ! single: apple; storage
+      pair: wasp; harvest
+      see: perry; cider
 
-.. index:: triple: module; import; package
+   Store apples in a cool place.
 
-A *triple* entry expands into three entries, each pairing one value against
-the other two.
+In a sentence
+-------------
 
-Comma-Shorthand Entries
-------------------------
+``:index:`` adds its text to the index and shows it. Any other kind of entry goes
+into angle brackets:
 
-.. index:: BNF, grammar, syntax
+.. rst-example::
 
-Multiple single entries can be declared on the directive's argument line,
-comma-separated, without repeating ``single:`` for each.
+   Turn the :index:`press` slowly, and :index:`clean it
+   <pair: press; cleaning>` afterwards.
 
-Main Entries
-------------
+Differences from Sphinx
+-----------------------
 
-.. index:: ! single: Python
-
-Prefixing a whole entry with ``!``, before the entry type, marks it as the
-"main" definition, which is emphasized in the rendered index.
-
-See and See-Also Entries
-------------------------
-
-.. index::
-   see: goto; loop
-   seealso: iteration; loop
-
-A *see* entry sends the reader from one term to another instead of linking to
-this page: the index lists "see loop" under *goto*. A *seealso* entry does the
-same alongside the term's own links, as "see also loop" under *iteration*.
-
-The ``:index:`` Role
---------------------
-
-The role indexes the place it is written and shows its text there, unlinked.
-A bare target is one single entry, so :index:`interpreter` is listed as
-*interpreter*, and :index:`interpreter; startup` nests *startup* under it —
-the text still reads exactly as written. A comma does not split a bare
-target: :index:`spam, eggs` is one term. A leading ``!`` marks the
-:index:`!main entry` and is not shown.
-
-With an explicit title the target is one ``.. index::`` line, so the role can
-write any entry type: :index:`loops and statements <pair: loop; statement>`
-indexes a pair, :index:`jumping around <see: jump; goto>` a redirect, and
-:index:`breakfast <spam, !eggs>` two comma-separated terms, the second main.
+- ``:name:`` is not supported on ``.. index::``.
+- An entry that lacks a part, such as a pair with only one word, is reported
+  where it is written.

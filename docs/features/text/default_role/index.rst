@@ -61,7 +61,7 @@ Differences from Sphinx
 See also
 --------
 
-:doc:`../../links/any_role`, for the role ``any``.
+:ref:`any-role`, for the role ``any``.
 
 .. toctree::
    :hidden:

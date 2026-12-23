@@ -21,20 +21,11 @@ Supported:
 
 - Headings, lists, quotations, inline markup, smart typography, roles,
   substitutions and comments: :ref:`features-text`.
-- Hyperlinks, named and anonymous.
-- Inline internal targets, which make a phrase of a sentence something to link
-  to, by its text within the page and with a titled ``:ref:`` from any page:
-
-  .. code-block:: rst
-
-     The _`cache key` covers every input.
-
-     A changed `cache key`_ runs the action again; see
-     :ref:`what it covers <cache key>`.
+- Links to the web and to targets on the page: :ref:`features-links`.
 - Drawn tables, list tables and CSV tables: :ref:`features-tables`.
-- ``.. include::``, ``.. contents::`` and ``.. sectnum::``. Substitutions and roles every page shares can live in a
-  library's ``rst_prolog`` or ``rst_epilog`` file, which is parsed with each
-  document (see :ref:`rules`).
+- ``.. include::``, ``.. contents::`` and ``.. sectnum::``. Substitutions and
+  roles every page shares can live in a library's ``rst_prolog`` or
+  ``rst_epilog`` file, which is parsed with each document (see :ref:`rules`).
 
 Not yet supported: footnotes and citations, field lists beyond a document's
 leading ``:orphan:``, ``.. raw::``, ``.. class::``, ``.. role::`` with a base
@@ -48,69 +39,12 @@ Supported:
 
 - ``.. toctree::`` (including ``:glob:``, ``:numbered:``, ``:maxdepth:`` and
   ``:hidden:``), with navigation, previous/next links and the general index.
-- The ``:ref:``, ``:doc:`` and ``:term:`` roles, and ``:any:``, which searches labels, documents, terms, options,
-  equations and domain objects at once and reports a target naming several
-  of them as ``link.ambiguous-any`` rather than guessing. A ``:doc:`` names a
-  page relative to the one it is written on (``:doc:`../install```), or from
-  the Bazel workspace root with a leading ``/`` (``:doc:`/docs/install```), as
-  a toctree entry does.
+- Links to pages, sections, numbers, terms, PEPs and other sites, the glossary
+  and the general index: :ref:`features-links`.
 - Images, figures, diagrams, math and downloads: :ref:`features-media`.
-- The ``:numref:`` role, which links a figure, table, code block or section
-  and shows its number: ``Fig. 2``, ``Table 1.3``. Figures, tables and code
-  blocks are numbered only when the site sets ``numfig = true`` (see
-  :ref:`site-config`), which also writes each number in front of its caption.
-  Only captioned ones are numbered, counting across the site in toctree order
-  and starting again under each chapter of a ``:numbered:`` toctree. A section
-  shows the number a ``:numbered:`` toctree gave it. An explicit title is the
-  format: ``:numref:`Figure {number}: {name} <fig-label>``` shows the number
-  and the caption, and ``%s`` works as well as ``{number}``.
-- The ``:pep:`` role, which links a Python Enhancement Proposal —
-  ``:pep:`8``` shows **PEP 8** — and lists the mention in the general index
-  under *Python Enhancement Proposals*. ``:pep:`8#naming``` links a section of
-  the PEP, and ``:pep:`Style guide <8>``` shows a title of its own. Links go
-  to ``https://peps.python.org/`` unless the site sets ``pep_base_url`` (see
-  :ref:`site-config`); a target that is not a number is shown as written and
-  reported as ``pep.invalid-number``.
-- The ``:rfc:`` role, which links an IETF Request for Comments the same way:
-  ``:rfc:`2324``` shows **RFC 2324**, links ``rfc2324.html`` below
-  ``https://datatracker.ietf.org/doc/html/`` unless the site sets
-  ``rfc_base_url``, and lists the mention under *RFC*. A ``section-``,
-  ``appendix-`` or ``page-`` anchor is spelled out, so
-  ``:rfc:`2324#section-2.3``` shows **RFC 2324 Section 2.3**. A target that
-  is not a number is reported as ``rfc.invalid-number``.
-- The ``:cve:`` and ``:cwe:`` roles, which link a Common Vulnerabilities and
-  Exposures record and a Common Weakness Enumeration entry:
-  ``:cve:`2024-3094``` shows **CVE 2024-3094** and ``:cwe:`787``` shows
-  **CWE 787**, each listed in the general index under the registry's name.
-  A ``:cve:`` target is the identifier's year and sequence number; anything
-  else — including the full ``CVE-2024-3094``, whose prefix the link already
-  adds — is reported as ``cve.invalid-id``. A ``:cwe:`` target that is not a
-  number is reported as ``cwe.invalid-number``.
-- docutils' ``:pep-reference:`` role, ``:pep:``'s plainer sibling:
-  ``:pep-reference:`8``` links ``pep-0008`` below the same ``pep_base_url``
-  and shows *PEP 8*, with no general index entry, no bold and no trailing
-  slash. Its target is a number from 0 to 9999 and nothing else — no title,
-  no ``#`` anchor; anything else is shown as written and reported as
-  ``pep-reference.invalid-number``.
-- docutils' ``:rfc-reference:`` role, ``:rfc:``'s plainer sibling:
-  ``:rfc-reference:`2822#section-3``` links ``rfc2822.html#section-3`` below
-  the same ``rfc_base_url`` and shows *RFC 2822*, with no general index entry
-  and no bold. Its target is a number of at least 1 with an optional ``#``
-  section; anything else is reported as ``rfc-reference.invalid-number``.
 - Admonitions, ``.. seealso::`` and version changes: :ref:`features-boxes`.
 - Literal blocks, code blocks, code from a file and tested examples:
   :ref:`features-code`.
-- ``.. glossary::`` and ``.. index::``, whose ``see:`` and ``seealso:``
-  entries the general index lists as an unlinked "see …" or "see also …"
-  under their term. A glossary's terms are listed there too, each under its
-  first letter or the index key written after it, as in ``term : key``.
-- The ``:index:`` role, which indexes the place it is written and shows its
-  text there: ``:index:`interpreter``` is one ``single`` entry — commas
-  included, and with ``;`` nesting a subentry — and a leading ``!`` marks it
-  main without being shown. With an explicit title the target is one
-  ``.. index::`` line, as in ``:index:`loops <pair: loop; statement>```. An
-  entry its type cannot split is reported under the role's own codes, such as
-  ``index-role.invalid-pair``, and its text is still shown.
 - The Python domain (``py:function``, ``py:class``, ``py:method``,
   ``py:module``, … and their roles), the C domain (``c:function``,
   ``c:struct``, ``c:macro``, …) and the standard domain's ``.. program::`` and
@@ -124,8 +58,7 @@ Supported:
   case-sensitive, as in Sphinx: ``PyObject_Malloc`` and ``PyObject_MALLOC``
   are two objects, and a reference that differs only in case is reported
   with the spelling it may have meant.
-- Linking to other sites through their ``objects.inv``, and writing one; see
-  :ref:`intersphinx`.
+- Publishing an ``objects.inv`` for other sites; see :ref:`intersphinx`.
 
 Not yet supported: autodoc, ``.. only::``, and the ``:envvar:`` and
 ``:confval:`` objects.

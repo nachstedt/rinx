@@ -1,72 +1,81 @@
+.. _glossary-page:
+
 Glossary
 ========
 
-This page demonstrates the ``.. glossary::`` directive and the ``:term:`` role.
+``.. glossary::`` explains terms, and ``:term:`` links to the explanation.
 
-.. glossary::
+.. rst-example::
 
-   environment
-      A structure where information about all documents under the root is
-      saved, used for cross-referencing.
+   .. glossary::
 
-   builder
-      A class (or function) that takes parsed documents and performs an
-      output action, such as rendering HTML.
+      pomace
+         What is left of the fruit in the press.
 
-   configuration directory
-   configuration folder
-      The directory containing the ``conf.py`` (or ``rinx.toml``)
-      file. Multiple terms can share the same definition.
+      must
+         The juice of freshly pressed fruit. The rest is :term:`pomace`.
 
-   .. A comment between the entries is not shown. Neither is a commented-out
-      entry.
+   Do not throw away the :term:`pomace`. Feed :term:`the rest <pomace>`
+   to the pigs.
 
-   ``conf.py`` *file*
-      A term may hold inline markup. It is named by its text alone, so
-      :term:`conf.py file` links here.
+A term can be linked to from every page of the site, and is listed in the
+:doc:`general index <index_entries>`.
 
-   7-bit clean : S
-      Every term is listed in the general index. This one is found under
-      *S*, its index key, instead of among the symbols.
+Several terms, one explanation
+------------------------------
 
-   CSS
-      A term keeps its case, on the page and in ``objects.inv``. A reference
-      finds it in any case: :term:`css`.
+.. rst-example::
 
-   Make
-      The build tool. It is another term than :term:`make`, since a reference
-      looks for the exact spelling first.
+   .. glossary::
 
-   make
-      To build a target with :term:`Make`.
+      windfall
+      fallen fruit
+         Good for cider, if you are faster than the wasps.
 
-Sorted Glossary
+Alphabetical order
+------------------
+
+``:sorted:`` puts the terms in order:
+
+.. rst-example::
+
+   .. glossary::
+      :sorted:
+
+      quince
+         Hard, sour, and wonderful once cooked.
+
+      medlar
+         Eaten when it looks as if it were too late.
+
+Terms and links
 ---------------
 
-Using the ``:sorted:`` option, terms are displayed alphabetically regardless
-of the order they appear in the source.
+A term may contain markup. You link to it by its text alone. The first letter
+decides where the index lists it, unless you write another key after a colon:
 
-.. glossary::
-   :sorted:
+.. rst-example::
 
-   Python
-      The programming language in which Sphinx is originally implemented.
+   .. glossary::
 
-   Rust
-      A systems programming language focused on safety, speed, and
-      concurrency. Rinx is implemented in Rust.
+      *Malus* tree
+         An apple tree, for botanists.
 
-   reStructuredText
-      The markup language used as input by Sphinx and Rinx,
-      commonly abbreviated as RST.
+      1st pressing : F
+         The best juice. In the index, it stands under *F*.
 
-The ``std`` Spelling
---------------------
+   A :term:`malus tree` gives us the :term:`1st pressing`.
 
-The glossary belongs to the ``std`` domain, so ``.. std:glossary::`` is the
-same directive, as ``:std:term:`` is the same role: :std:term:`toolchain`.
+As here, a link finds a term in another case. If two terms differ only in case,
+such as ``Make`` and ``make``, write the one you mean exactly.
 
-.. std:glossary::
+``.. std:glossary::`` and ``:std:term:`` are other names for the two.
 
-   toolchain
-      The compiler and tools a build runs.
+Differences from Sphinx
+-----------------------
+
+- A directive or a target between the terms is left out with a warning. Sphinx
+  leaves it out silently. A comment is fine.
+- Text above the first term is shown.
+- If only case tells two terms apart, and your link matches neither exactly, the
+  build warns. Sphinx links to one of them.
