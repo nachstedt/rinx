@@ -18,6 +18,33 @@ pub(crate) struct TabExpansion {
     pub(crate) columns: TabColumns,
 }
 
+impl TabExpansion {
+    /// `text` with its tabs left alone, so no column moves.
+    pub(crate) fn unchanged(text: String) -> Self {
+        Self {
+            text,
+            columns: TabColumns::default(),
+        }
+    }
+
+    /// The same expansion, its tabs keyed by the lines of the file the text was
+    /// taken from, where `lines_above` lines stand above it.
+    pub(crate) fn moved_down(self, lines_above: usize) -> Self {
+        let lines_above = u32::try_from(lines_above).unwrap_or(u32::MAX);
+        Self {
+            text: self.text,
+            columns: TabColumns {
+                lines: self
+                    .columns
+                    .lines
+                    .into_iter()
+                    .map(|(line, tabs)| (line.saturating_add(lines_above), tabs))
+                    .collect(),
+            },
+        }
+    }
+}
+
 /// The span of expanded columns one tab became, 0-based and end-exclusive.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct ExpandedTab {
@@ -25,7 +52,8 @@ struct ExpandedTab {
     end: u32,
 }
 
-/// Where the tabs of an expanded text stood, keyed by 1-based line.
+/// Where the tabs of an expanded text stood, keyed by 1-based line — of the
+/// text, or of the file it was selected from after [`TabExpansion::moved_down`].
 ///
 /// Built only by [`expand_tabs`], so its spans always agree with the text it
 /// expanded. A line with no tab has no entry and maps every column to itself.
@@ -64,18 +92,14 @@ impl TabColumns {
 /// how docutils spells the opt-out, so it is a signed value rather than a
 /// `usize` that would have to invent a sentinel.
 pub(crate) fn expand_tabs(text: &str, width: i32) -> TabExpansion {
-    let unchanged = || TabExpansion {
-        text: text.to_string(),
-        columns: TabColumns::default(),
-    };
     // A non-positive width is docutils' "leave tabs alone", so the conversion
     // below cannot fail — but it is written fallibly rather than cast, since a
     // silent wrap here would pad every line to four billion columns.
     let Ok(width) = u32::try_from(width) else {
-        return unchanged();
+        return TabExpansion::unchanged(text.to_string());
     };
     if width == 0 {
-        return unchanged();
+        return TabExpansion::unchanged(text.to_string());
     }
     let mut out = String::with_capacity(text.len());
     let mut columns = TabColumns::default();
@@ -162,6 +186,28 @@ mod tests {
 
         // Then
         assert!(!expanded.text.ends_with('\n'));
+    }
+
+    #[test]
+    fn test_unchanged_keeps_the_tabs_and_moves_no_column() {
+        // Given / When
+        let expansion = TabExpansion::unchanged("a\tb".to_string());
+
+        // Then
+        assert_eq!(expansion.text, "a\tb");
+        assert_eq!(expansion.columns, TabColumns::default());
+    }
+
+    #[test]
+    fn test_moved_down_keys_the_tabs_by_the_files_lines() {
+        // Given a text taken from below two lines of its file
+        let expansion = expand_tabs("\tx", 8).moved_down(2);
+
+        // When / Then — its first line is the file's third, and only that one
+        // holds a tab
+        assert_eq!(expansion.text, "        x");
+        assert_eq!(expansion.columns.file_column(3, 9), 2);
+        assert_eq!(expansion.columns.file_column(1, 9), 9);
     }
 
     #[test]
