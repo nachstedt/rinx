@@ -1,18 +1,16 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
+import { quickFixEdit } from './quickFixes';
 import { waitFor } from './wait';
 
-/** The quick fixes VS Code collects for the start of `line` of `document`. */
-async function quickFixesAt(document: vscode.TextDocument, line: number): Promise<vscode.CodeAction[]> {
-    const at = new vscode.Range(line, 0, line, 0);
-    const found = await vscode.commands.executeCommand<(vscode.CodeAction | vscode.Command)[]>(
-        'vscode.executeCodeActionProvider',
-        document.uri,
-        at,
-        vscode.CodeActionKind.QuickFix.value,
-    );
-    // A `Command` names its command by a string, an action by an object.
-    return (found ?? []).filter((action): action is vscode.CodeAction => typeof action.command !== 'string');
+const SUPPRESS = 'Suppress directive.unknown with .. noqa:';
+
+/** An untitled document showing `content`, once the server has reported a problem in it. */
+async function openWithProblem(content: string): Promise<vscode.TextDocument> {
+    const document = await vscode.workspace.openTextDocument({ language: 'restructuredtext', content });
+    await vscode.window.showTextDocument(document);
+    await waitFor('the unknown directive', () => vscode.languages.getDiagnostics(document.uri).length > 0);
+    return document;
 }
 
 suite('Language server quick fixes (e2e)', () => {
@@ -22,22 +20,10 @@ suite('Language server quick fixes (e2e)', () => {
 
     test('a noqa quick fix silences the diagnostic it is offered for', async () => {
         // Given — an unknown directive inside a note's body
-        const document = await vscode.workspace.openTextDocument({
-            language: 'restructuredtext',
-            content: '.. note::\n\n   First.\n\n   .. foo::\n',
-        });
-        await vscode.window.showTextDocument(document);
-        await waitFor('the unknown directive', () => vscode.languages.getDiagnostics(document.uri).length > 0);
+        const document = await openWithProblem('.. note::\n\n   First.\n\n   .. foo::\n');
 
         // When
-        // VS Code adds fixes of its own (its chat's "Fix"), so ours is found by title.
-        const fixes = await quickFixesAt(document, 4);
-        const fix = fixes.find((action) => action.title === 'Suppress directive.unknown with .. noqa:');
-        assert.ok(
-            fix?.edit,
-            `the noqa fix with its edit, among ${JSON.stringify(fixes.map((action) => action.title))}`,
-        );
-        await vscode.workspace.applyEdit(fix.edit);
+        await vscode.workspace.applyEdit(await quickFixEdit(document.uri, new vscode.Range(4, 0, 4, 0), SUPPRESS));
 
         // Then — written at the body's indentation, and the squiggle gone
         assert.strictEqual(
@@ -46,5 +32,23 @@ suite('Language server quick fixes (e2e)', () => {
         );
         await waitFor('no diagnostics', () => vscode.languages.getDiagnostics(document.uri).length === 0);
         await vscode.commands.executeCommand('workbench.action.revertAndCloseActiveEditor');
+    });
+
+    test('a quick fix is offered though a provider registered meanwhile cancels the request', async () => {
+        // Given
+        const document = await openWithProblem('.. foo::\n');
+
+        // When — a provider for another language is registered while VS Code asks for the fixes
+        const asked = quickFixEdit(document.uri, new vscode.Range(0, 0, 0, 0), SUPPRESS);
+        const registered = vscode.languages.registerCodeActionsProvider('plaintext', { provideCodeActions: () => [] });
+        try {
+            const edit = await asked;
+
+            // Then
+            assert.ok(edit.has(document.uri));
+        } finally {
+            registered.dispose();
+            await vscode.commands.executeCommand('workbench.action.revertAndCloseActiveEditor');
+        }
     });
 });
